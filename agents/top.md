@@ -1,7 +1,7 @@
 ---
 industry: technology
 region: Global
-updated: 2026-11-28
+updated: 2026-11-29
 ---
 
 # 🎯 Agentes AI — Technology
@@ -382,3 +382,67 @@ Consecuencias que importan y que un pase futuro no debe volver a descubrir:
   pública, pero `github.com` devuelve **403 para todos los repos** vía `curl` (nota 2 de esta
   sección, corroborada por el pase 8 de `retail-kb`). Por eso la fila de Testaro dice **n/d** y no
   un número: **no hay fuente de estrellas para un repo que la API no indexa.**
+
+---
+
+## Pase 14 (2026-11-29) — el plano del **gobierno del dato**: linaje, contrato, catálogo y calidad
+
+**Plano nuevo, elegido por censo de vocabulario sobre la KB ANTES de buscar:** `OpenLineage` 0,
+`Marquez` 0, `OpenMetadata` 0, `Amundsen` 0, `Dagster` 0, `dbt` 0, `Airflow` 0, `data contract` 0,
+`lineage` 0, `data quality` 0, `data mesh` 0, `feature store` 0, `Trino` 0, `Iceberg` 0 sobre
+6.672 líneas y 13 pases. `DataHub` daba 2 y `Qdrant` 6, ambos como almacén vectorial, nunca como
+catálogo. **Es el primer pase cuyo sujeto es el dato que el agente LEE, y no el agente.**
+
+### El hallazgo que ordena la tabla: en esta capa la licencia no prohíbe *usar*, prohíbe **entregar**
+
+Los **cinco agentes texto-a-SQL más estrellados del mundo suman 101.771 ★ y ninguno tiene una
+licencia permisiva lisa y adoptable.** No es una coincidencia de muestra: es la estructura del piso.
+
+| Agente | Repo | ★ | Licencia real (leída por bytes) | Estado | Por qué no se puede entregar |
+|---|---|---|---|---|---|
+| Chat2DB | [OtterMind/Chat2DB](https://github.com/OtterMind/Chat2DB) | 28.377 | `LicenseRef-Chat2DB` — Apache-2.0 **modificada**, 8.615 B | activo 2026-11-11 | Permite uso interno y self-host. **Prohíbe sin autorización escrita**: *External Product or Service, Managed Delivery, Embedded Product Use*, white-label, OEM y **distribución en forma de objeto a un tercero independiente** |
+| pandas-ai | [sinaptik-ai/pandas-ai](https://github.com/sinaptik-ai/pandas-ai) | 23.968 | MIT Expat **salvo `pandasai/ee/`**, 1.581 B | **parado 2025-10-28** (13 meses) | Open-core: el carve-out `/ee/` tiene licencia propia. Adoptable **si se excluye ese árbol** |
+| Vanna | [vanna-ai/vanna](https://github.com/vanna-ai/vanna) | 23.781 | **MIT limpia** | **ARCHIVADO** 2026-02-02 | La licencia es la mejor del grupo y el repo **está archivado**: el más estrellado adoptable está muerto |
+| WrenAI | [Canner/WrenAI](https://github.com/Canner/WrenAI) | 18.424 | **Tabla de ruteo**, 2.214 B | activo 2026-11-27 | Apache-2.0 por ruta hoy, `docs/**` CC BY 4.0, y **envía `LICENSE-AGPL-3.0` (34.583 B) preventivamente** para módulos futuros |
+| SQLBot | [dataease/SQLBot](https://github.com/dataease/SQLBot) | 7.221 | **GPLv3 modificada**, 840 B | activo 2026-11-27 | (1) prohíbe quitar el LOGO de la consola → **veta el white-label**; (2) el contribuidor acepta que *el productor puede endurecer la licencia* |
+
+Las cuatro prohibiciones que nombra Chat2DB —*External Product or Service, Managed Delivery,
+Embedded Product Use*, OEM— **son la descripción literal del modelo de un estudio de servicios**.
+Para Globant el permiso de "uso interno" vale cero: el negocio entero es entregar a un tercero
+independiente. **Leer sólo el SPDX de la API habría marcado estos cinco como utilizables.**
+
+### La puerta de escape que la licencia promete y **no existe**
+
+El `LICENSE` de Chat2DB dice textualmente que *"todas las releases anteriores a la 5.3.0, incluida
+la 0.3.7 y los tags históricos anteriores, siguen bajo Apache License 2.0"*. Verificado:
+
+- `git ls-remote --tags` sobre OtterMind/Chat2DB → **el tag más antiguo que existe es `v5.3.0`**.
+- `v0.3.7` y `0.3.7` → **HTTP 404**. `v5.3.0` ya trae el `LICENSE` modificado de 8.615 B.
+- `OtterMind/Chat2DB`, `codePhiliaX/Chat2DB` y `chat2db/Chat2DB` tienen **el mismo HEAD**
+  (`96428d5`): son redirecciones del mismo repo. Ninguno sirve un tag pre-5.3.0.
+
+**La concesión se refiere a artefactos que ningún remoto alcanzable entrega.** Y sí existen, en
+**otro repositorio**: `alibaba/Chat2DB` (HEAD `9b5969a`, repo distinto) conserva tags `v1.0.x`, y
+`v1.0.1/LICENSE` **es Apache-2.0 íntegra de 11.357 B**. La puerta existe; no está donde la licencia
+dice que está.
+
+### Agentes y MCP del plano que **sí** son adoptables (verificados, 2026-11-29)
+
+| Agente | Repo | ★ | Licencia | Último push | Para qué sirve |
+|---|---|---|---|---|---|
+| DB-GPT | [eosphoros-ai/DB-GPT](https://github.com/eosphoros-ai/DB-GPT) | 20.342 | MIT | 2026-11-29 | El **único** del tramo alto con licencia permisiva lisa, activo y entregable. Framework agéntico sobre bases de datos. APAC (China) |
+| DBHub | [bytebase/dbhub](https://github.com/bytebase/dbhub) | 4.021 | MIT | 2026-11-25 | Pasarela MCP universal a Postgres/MySQL/SQLite/SQL Server — el conector de lectura más estrellado y limpio |
+| Datus-agent | [Datus-ai/Datus-agent](https://github.com/Datus-ai/Datus-agent) | 1.952 | Apache-2.0 (11.470 B) | 2026-11-29 | Agente de ingeniería de datos; el `NOASSERTION` de la API era falso |
+| dash | [agno-agi/dash](https://github.com/agno-agi/dash) | 2.279 | Apache-2.0 (11.339 B) | 2026-07-10 | Agente de análisis; **5 meses sin push**, vigilar |
+| dbt-mcp | [dbt-labs/dbt-mcp](https://github.com/dbt-labs/dbt-mcp) | 626 | Apache-2.0 | 2026-11-25 | MCP **oficial de dbt Labs**: expone modelos, linaje y la capa semántica al agente |
+| mcp-alchemy | [runekaagaard/mcp-alchemy](https://github.com/runekaagaard/mcp-alchemy) | 420 | **MPL-2.0** | 2026-10-15 | MCP vía SQLAlchemy. Copyleft **por fichero**: se enlaza sin contaminar el resto |
+| altimate-code | [AltimateAI/altimate-code](https://github.com/AltimateAI/altimate-code) | 824 | MIT | 2026-11-28 | Agente sobre proyectos dbt |
+| dbt-doctor | [Astoriel/dbt-doctor](https://github.com/Astoriel/dbt-doctor) | 102 | MIT | 2026-09-29 | **La pieza más estrellada del mundo que audita gobierno de dato con LLM** — y son 102 ★ |
+| data-olympus | [knaisoma/data-olympus](https://github.com/knaisoma/data-olympus) | 31 | Apache-2.0 | 2026-11-28 | Gobierno del dato vía MCP; vivo y diminuto |
+| sqlchat | [sqlchat/sqlchat](https://github.com/sqlchat/sqlchat) | 5.853 | MIT | 2026-10-21 | Cliente conversacional de BD |
+
+**Notas de medición.** (1) `mcp-snowflake-server` ([isaacwasserman](https://github.com/isaacwasserman/mcp-snowflake-server),
+184 ★, **GPL-3.0**, parado 2025-10-07) queda fuera de la tabla adoptable: GPL-3.0 en un servidor
+que se despliega para un cliente es decisión de arquitecto, no de default. (2)
+[defog-ai/sqlcoder](https://github.com/defog-ai/sqlcoder) (4.046 ★, Apache-2.0) **no se tabula como
+agente**: es un modelo, y su último push es de **2024-05-23**.

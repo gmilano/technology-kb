@@ -1,7 +1,7 @@
 ---
 industry: technology
 region: Global
-updated: 2026-11-28
+updated: 2026-11-29
 ---
 
 # 🗺️ Mapa de mercado — Technology
@@ -440,6 +440,42 @@ fuente primaria localizable; se registran para poder reconocerlas en un pliego, 
 > el **repo** no se mantiene. Un cliente del sector público con fecha 2027-04-26 necesita ese
 > expediente y la herramienta de referencia está abandonada.
 
+
+#### Pase 14 (2026-11-29) — gobierno del dato: **NA es el autor de casi todo el substrato permisivo**
+
+**Medición de autoría, y es la concentración más fuerte que ha registrado esta KB en un plano.**
+Prácticamente todo el substrato Apache-2.0 del gobierno del dato es de origen norteamericano:
+Airflow y Iceberg (Apache Software Foundation), `dbt-core` (dbt Labs), Dagster, Prefect, Unity
+Catalog (Databricks), DataHub (origen LinkedIn), Trino, `deequ` (AWS), `DataProfiler` (Capital One),
+`data-contract-template` (PayPal), Dataverse (Harvard IQSS), Great Expectations, Delta Lake.
+**44.169 ★ de catálogo y linaje Apache-2.0 íntegra, y la autoría es casi toda de aquí.**
+
+**La consecuencia comercial es la inversa de lo que parece.** Como el substrato es permisivo y
+abundante, **en NA el diferencial no está en traer software: está en la capa que no existe** — los
+133 ★ de capa agéntica frente a 44.169 ★ de substrato (TREND 47). Un encargo norteamericano llega
+con Airflow, dbt y un catálogo ya instalados; lo que no tiene es la pieza que **lee el linaje y
+decide**.
+
+**Y la baja también es de aquí:** `amundsen-io/amundsen` (4.781 ★, origen Lyft) está **ARCHIVADO**
+desde 2026-09-10. Es el catálogo que más stacks norteamericanos tienen instalado y ya no se
+mantiene → **mercado de migración identificable, con artefacto y fecha.**
+
+**Postura regulatoria (fuentes secundarias, ninguna primaria alcanzable):** no hay ley federal de
+IA; el empuje normativo es estatal y **no coordinado**. Varias normas entraron en vigor el
+**1 de enero de 2026**, entre ellas la *Responsible AI Governance Act* de Texas y las leyes de
+transparencia y de datos de entrenamiento de California. En Canadá la ausencia de marco federal
+empuja el gobierno a las provincias. Encuestas de despacho y consultora (Dentons, PwC Canada)
+describen la misma brecha: se aplica la guía de gobierno **selectivamente** y casi nadie tiene un
+sistema de gestión **auditable e integrado**.
+
+> **NO CITABLE, y es el dato que más se pediría.** La cifra de Gartner que circula —*60% de los
+> proyectos de IA abandonados hasta 2026 por dato no apto*— **no se pudo verificar en fuente
+> primaria: `gartner.com` está fuera de los dominios permitidos de esta sesión** (ENOTFOUND). Lo
+> mismo el 85% de fallos atribuido a calidad de dato y el coste de 12,9 M USD/año: **repetidos por
+> secundarias y sin confirmar.** Por la regla 3 del P31, mientras no haya cifra de daño en fuente
+> primaria **esto es un hueco, no una oportunidad cuantificada** — se vende el mecanismo (linaje
+> auditable, contrato en CI), no el porcentaje.
+
 ### EMEA
 
 > **Actualización del pase 10 (2026-11-23).**
@@ -750,6 +786,43 @@ vendor**; la única autoritativa del bloque es el DNB. **Se declara el hueco en 
 > pone en el front-end de un cliente EMEA es superficie regulada por dos regímenes a la vez.** Esa
 > frase es vendible en una reunión de compras y casi nadie la está diciendo.
 
+
+#### Pase 14 (2026-11-29) — gobierno del dato: **EMEA escribió el contrato, y es la pieza más limpia del plano**
+
+**Hallazgo de autoría: el tramo de contrato de dato es europeo y es MIT.**
+[`datacontract/datacontract-cli`](https://github.com/datacontract/datacontract-cli) (1.118 ★,
+**MIT**, push 2026-11-26) y su especificación (421 ★, MIT) son de origen alemán;
+[`ckan/ckan`](https://github.com/ckan/ckan) (5.170 ★, AGPL-3.0-or-later) es de la Open Knowledge
+Foundation británica y es **el portal de datos abiertos del sector público mundial**;
+[`opendatadiscovery/odd-platform`](https://github.com/opendatadiscovery/odd-platform) (1.442 ★,
+Apache-2.0) completa el tramo. **Es la única región cuya contribución al plano es una norma
+—el contrato— y no un producto.**
+
+Eso encaja con la postura regulatoria mejor que en ninguna otra región: el contrato de dato es
+**exactamente el artefacto que pide un régimen que exige trazabilidad documentada.**
+
+**Postura regulatoria (secundarias; los números de los reglamentos sí son verificables):** el
+Reglamento de IA está en fase de implementación, y el **AI Omnibus** —acuerdo político de
+Parlamento, Consejo y Comisión del **7 de mayo de 2026**— **aplaza a diciembre de 2027 las
+obligaciones de alto riesgo del Anexo III**, con la adopción formal aún pendiente. El marco de
+datos lo forman el **Data Act (Reglamento (UE) 2023/2854)** y el **Data Governance Act (Reglamento
+(UE) 2022/868)**; una comentarista lo llama el mayor cambio en contratos de datos en dos décadas.
+Hay además un *Digital Omnibus* que propondría simplificar requisitos de gobierno del dato para
+entrenamiento vía reforma del RGPD. **Reino Unido y UE divergen**, así que un encargo multinacional
+rastrea dos regímenes, no uno.
+
+**La madurez, medida y floja (secundarias, dirección defendible y números no):** se reporta **82%**
+de organizaciones con órgano de gobierno de IA y **sólo 9%** que lo describen como maduro; **37%**
+ve seguridad y privacidad como barrera considerable. **La brecha europea no es de política escrita:
+es de implementación auditable** — que es precisamente lo que un contrato de dato en CI (P38)
+produce como subproducto.
+
+**Soberanía como criterio de compra:** se reportan **15 "AI factories"** operativas bajo el AI
+Continent Action Plan antes de final de 2026, y estudios de proveedor describen despliegues que
+avanzan **perdiendo visibilidad del dato que los alimenta**. Para EMEA eso convierte el linaje en
+argumento de soberanía, no sólo de calidad: **saber de dónde salió el dato y dónde está es el mismo
+trabajo técnico.**
+
 ### APAC
 
 > **Actualización del pase 10 (2026-11-23) — el mapa regulatorio, por país y con fechas.**
@@ -1028,6 +1101,41 @@ un hueco de cobertura, no evidencia de ausencia.**
 > implementación cubre tres jurisdicciones**, igual que el pase 8 de `retail-kb` encontró que un
 > element string GS1 correcto cubría China e India a la vez. Y el atraso declarado de Japón **con
 > fecha a 16 meses** es el gancho comercial más concreto de APAC en este plano.
+
+
+#### Pase 14 (2026-11-29) — gobierno del dato: **APAC escribió la capa agéntica, y es la que no se puede entregar**
+
+**La inversión regional más nítida de este pase.** El tramo texto-a-SQL —la capa agéntica del
+plano— es **abrumadoramente de autoría APAC**: `OtterMind/Chat2DB` (28.377 ★, China),
+`eosphoros-ai/DB-GPT` (20.342 ★, China), `Canner/WrenAI` (18.424 ★, Taiwán), `dataease/SQLBot`
+(7.221 ★, FIT2CLOUD, China), `jeecgboot/jimureport` (8.646 ★, GPL-3.0, China), más
+`apache/gravitino` (3.443 ★, Apache-2.0, origen Datastrato) en el tramo de catálogo.
+
+**Y es exactamente el tramo con las licencias menos entregables del plano** (TREND 46): Apache-2.0
+modificada que prohíbe *Managed Delivery* y OEM, GPLv3 modificada que prohíbe quitar el logo, tabla
+de ruteo con AGPL preenviada. **APAC tiene la capa que al resto del mundo le falta, y la licencia
+con la que un estudio de servicios no puede trabajar sin negociar.**
+
+La excepción importa y es la recomendación operativa para la región: **`eosphoros-ai/DB-GPT` es
+MIT limpia, viva (push 2026-11-29) y entregable** — el único artefacto del tramo alto que reúne las
+tres cosas, y es de aquí.
+
+**Postura regulatoria, fragmentada (secundarias):** Singapur tiene marcos **voluntarios**, no ley
+específica; India publicó guía nacional de gobierno de IA en **noviembre de 2025** (MeitY); Vietnam
+legisla gobierno del dato e IA a ritmo muy alto; Australia, China, Japón, Corea y Singapur van por
+caminos distintos. **No hay un régimen APAC: hay una matriz.**
+
+**La soberanía es el criterio de compra, y eso favorece a este plano:** se reporta que cerca de
+**la mitad** de las empresas de la región harán de los controles de soberanía —infraestructura
+en-región y residencia del dato— un criterio **principal** de elección de plataforma de nube e IA.
+Residencia del dato es una pregunta de **catálogo y linaje**, no de modelo: se contesta con
+OpenMetadata/DataHub + OpenLineage (Apache-2.0, entregables), no con el agente.
+
+**Reconocimiento alto, ejecución baja (secundarias, dirección defendible y números no):** se
+reporta **93%** de empresas APAC que reconocen que la IA obliga a mirar calidad y gobierno del
+dato, con el seguimiento muy por detrás; y **49%** que señalan infraestructura insuficiente para
+dato en tiempo real como barrera. **El discurso ya está ganado en la región; lo que falta es el
+artefacto auditable.**
 
 ### LATAM
 
@@ -1388,6 +1496,56 @@ insumo que todo rewrite posterior necesita**. → **Receta 24.**
 > conformidad hecho para un cliente EMEA bajo EN 301 549 **se reutiliza casi íntegro** en LATAM, sin
 > esperar a que se fije el plazo local. **Es el plano con el mayor reuso transregional de los que
 > midió esta KB.**
+
+
+#### Pase 14 (2026-11-29) — gobierno del dato: **LATAM sí tiene substrato MIT vivo, en otra capa**
+
+**Esto corrige el hallazgo por defecto de esta KB sobre la región.** El patrón habitual de trece
+pases es "LATAM es el vacío mejor medido". **En este plano no lo es.** Existe un substrato de
+autoría latinoamericana, **con licencia MIT, mantenido y con push de este mes**:
+
+| Repo | ★ | Licencia | Último push | Qué es |
+|---|---|---|---|---|
+| [datosgobar/georef-ar-api](https://github.com/datosgobar/georef-ar-api) | 183 | **MIT** | 2026-11-25 | Normalización geográfica. **La pieza LATAM más estrellada y activa del plano** |
+| [datosgobar/paquete-apertura-datos](https://github.com/datosgobar/paquete-apertura-datos) | 55 | NOASSERTION | 2026-11-14 | Empaquetado de apertura de datos |
+| [datosgobar/portal-andino](https://github.com/datosgobar/portal-andino) | 52 | **MIT** | 2025-10-08 | Distribución argentina de CKAN. **Parada hace 13 meses**: se mira, no se hereda |
+| [datosgobar/series-tiempo-ar-api](https://github.com/datosgobar/series-tiempo-ar-api) | 41 | **MIT** | 2026-10-19 | API de series de tiempo |
+| [datosgobar/data-cleaner](https://github.com/datosgobar/data-cleaner) | 32 | **MIT** | 2026-10-26 | Limpieza de dato **con reglas en español** |
+| [datosgobar/datos.gob.ar](https://github.com/datosgobar/datos.gob.ar) | 38 | AGPL-3.0 | **2018-03-18** | El portal nacional. **Muerto hace más de ocho años** |
+
+`org:datosgobar` = **102 repos**; `org:dadosgovbr` = **11**. **Pero la capa es otra.** Lo que
+existe en LATAM es substrato de **publicación** de dato abierto (portales, geo, series, limpieza),
+**no de gobierno** (linaje, contrato, catálogo). Y el autor es **una oficina de gobierno, no una
+empresa**: la oferta comercial del plano en la región es cero.
+
+**La medición que lo prueba, y es el hueco mejor definido:** `calidad de datos` = **1.542** y
+`qualidade de dados` = **1.442** —volumen comparable al inglés— frente a **`linaje de datos` = 19**
+y **`linhagem de dados` = 34** (TREND 50). **La calidad se dice en español y portugués; el linaje
+no.** Es justo el término que pide la norma cuando pregunta de dónde salió un dato: hay que
+**escribir** el glosario, no traducirlo.
+
+**Postura regulatoria, y hay un reloj corriendo (secundarias; la fecha de la ley chilena es el dato
+más accionable del pase):**
+
+- **Chile**: la **Ley 21.719** de protección de datos **entra en vigor el 1 de diciembre de 2026**
+  — **dos días después de este pase**. El proyecto de ley de IA sigue en el Congreso, y el Consejo
+  para la Transparencia advirtió contra regulación "excesiva o prematura". Chile lidera la región en
+  preparación (**39º** global en el índice de AI Readiness; Brasil **65º**) y CENIA publicó
+  **Latam-GPT** en febrero, modelo abierto entrenado con datos de la región.
+- **Brasil**: el marco general de IA sigue **en comisión especial de la Cámara, sin fecha de
+  votación confirmada**, con una propuesta asociada que haría de la **ANPD el regulador de IA por
+  defecto** junto a los sectoriales.
+- **Patrón regional**: el enfoque **sigue el modelo europeo**, adaptando plantillas de la UE a las
+  autoridades de protección locales.
+
+**Qué vender aquí, en consecuencia.** La entrada en vigor de la ley chilena en dos días es una
+obligación **con fecha, sujeto y autoridad** — y la pregunta que genera (¿de dónde salió este dato
+y quién lo tocó?) **se contesta con linaje y contrato, que son Apache-2.0 y MIT y se entregan sin
+condiciones** (P37, P38). Es el único caso del pase donde hay **obligado con nombre y reloj**, así
+que por la regla del pagador (P33) **es oportunidad y no hueco** — a diferencia del 60% de Gartner,
+que no se pudo verificar en fuente primaria. La receta de portal público (P40) parte de CKAN con el
+AGPL declarado y de las piezas MIT de `datosgobar`, que son **el único código del plano escrito en
+la región y todavía vivo**.
 
 ## Posicionamiento Globant
 

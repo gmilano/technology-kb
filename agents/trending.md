@@ -1,8 +1,61 @@
 ---
 industry: technology
 region: Global
-updated: 2026-11-28
+updated: 2026-11-29
 ---
+
+## 2026-11-29 — pase 14 (10:38 UTC): el plano del **gobierno del dato**, y la licencia que prohíbe entregar
+
+**Puntero enfermo por TERCERA vez consecutiva y es la misma avería de p969/p970.** `rotation.json`
+marcaba `next: 4` (media), pero el remoto desmiente el puntero: `media-kb` tenía **dos** pases de
+hoy (pass 64 a las 06:53, pass 65 a las 08:00), `retail-kb` uno (pass 9, 08:59) y `travel-kb` uno
+(14ª pasada, 09:58). Reconstrucción: healthcare avanzó el puntero a 4 a las 05:38 y **las cuatro
+ejecuciones siguientes hicieron su industria, pushearon su KB y murieron antes del paso 5**. Las
+ejecuciones **sí** avanzan por la rotación (4→5→6); lo que no persiste es el puntero. Se aplicó el
+precedente: procesar el industry **realmente** siguiente —technology, índice 7, último pase
+2026-11-28 12:54, **22 h de antigüedad**— y avanzar a 8 (education) **en el mismo turno que el push**.
+
+**Plano nuevo por censo de vocabulario hecho ANTES de buscar:** 14 términos del plano del dato
+(`OpenLineage`, `Marquez`, `OpenMetadata`, `Amundsen`, `Dagster`, `dbt`, `Airflow`, `data contract`,
+`lineage`, `data quality`, `data mesh`, `feature store`, `Trino`, `Iceberg`) → **0 menciones en
+6.672 líneas y 13 pases**. Primer pase cuyo sujeto es **el dato que el agente lee**, no el agente.
+
+**El hallazgo del pase, y es de los más vendibles que ha producido esta KB:** los **cinco agentes
+texto-a-SQL más estrellados del mundo suman 101.771 ★ y ninguno tiene licencia permisiva lisa.**
+`OtterMind/Chat2DB` (28.377 ★) usa una Apache-2.0 **modificada** que permite uso interno y
+self-host y **prohíbe sin autorización escrita**: *External Product or Service*, *Managed
+Delivery*, *Embedded Product Use*, white-label, OEM y **distribución en forma de objeto a un
+tercero independiente**. Esas cuatro prohibiciones **son la descripción literal del modelo de un
+estudio de servicios**: el permiso que concede es exactamente el que a Globant no le sirve.
+`dataease/SQLBot` (7.221 ★) prohíbe quitar el logo de su consola —veta el white-label— y hace que
+el contribuidor acepte que *el productor puede endurecer la licencia después*.
+
+**La puerta de escape que la licencia promete y no existe:** el `LICENSE` de Chat2DB dice que las
+releases anteriores a 5.3.0 "incluida la 0.3.7" siguen bajo Apache-2.0. El tag más antiguo que
+existe es **`v5.3.0`**; `v0.3.7` → **404**; y `OtterMind`, `codePhiliaX` y `chat2db` son
+**redirecciones del mismo HEAD (`96428d5`)**. El artefacto Apache-2.0 sí existe, en **otro repo**:
+`alibaba/Chat2DB` (HEAD `9b5969a`), tag `v1.0.1`, Apache-2.0 íntegra de 11.357 B.
+
+**La única MIT limpia del tramo alto está archivada:** `vanna-ai/vanna`, **23.781 ★, MIT,
+ARCHIVADO** el 2026-02-02. El agente adoptable más popular del plano está muerto; el único vivo,
+permisivo y entregable del tramo alto es `eosphoros-ai/DB-GPT` (20.342 ★, MIT, push 2026-11-29).
+
+**Agentes adoptables verificados (licencia leída por bytes):** DB-GPT 20.342 ★ MIT ·
+`bytebase/dbhub` 4.021 ★ MIT · `agno-agi/dash` 2.279 ★ Apache-2.0 (**5 meses sin push**) ·
+`Datus-ai/Datus-agent` 1.952 ★ Apache-2.0 11.470 B · `AltimateAI/altimate-code` 824 ★ MIT ·
+`dbt-labs/dbt-mcp` 626 ★ Apache-2.0 (**el único MCP oficial de un fabricante** del plano) ·
+`runekaagaard/mcp-alchemy` 420 ★ MPL-2.0 · `Astoriel/dbt-doctor` 102 ★ MIT ·
+`knaisoma/data-olympus` 31 ★ Apache-2.0.
+
+**Recuentos de la capa agéntica (línea base falsable):** `data lineage LLM stars:>=5` = **6** ·
+`data quality agent LLM stars:>=5` = **10** · `data engineering agent LLM stars:>=10` = **11** ·
+`data catalog agent stars:>=10` = **13** · `text to SQL agent stars:>=100` = **20** ·
+`data governance mcp server` = **37** · `lineage mcp server` = **93** · `dbt MCP server` = **125** ·
+`data catalog MCP server` = **136** · `datahub mcp` = **171** · `openlineage mcp` = **9**.
+
+**Concentración regional del tramo:** el texto-a-SQL es **abrumadoramente de autoría APAC**
+(Chat2DB y SQLBot/FIT2CLOUD de China, WrenAI/Canner de Taiwán, DB-GPT/eosphoros-ai de China,
+`jeecgboot/jimureport` 8.646 ★ GPL-3.0) y es **justo el tramo con las licencias menos entregables**.
 
 ## 2026-11-28 — pase 13 (12:39 UTC): el plano de la **accesibilidad digital**
 

@@ -1,8 +1,72 @@
 ---
 industry: technology
 region: Global
-updated: 2026-11-28
+updated: 2026-11-29
 ---
+
+## 2026-11-29 — pase 14 (10:38 UTC): el substrato del dato está sano, y **`NOASSERTION` cambia de signo según la altura**
+
+**El hallazgo de licencia del pase, y es nuevo en esta familia de KBs:** `NOASSERTION` en la API de
+GitHub **significa lo contrario según el piso del stack**.
+
+- **Abajo (substrato):** falso negativo que esconde algo **permisivo**. `IQSS/dataverse` (1.081 ★)
+  es **Apache-2.0 íntegra de 10.889 B** y la API no la ve **porque el fichero antepone una frase de
+  concesión antes del texto** — la quinta causa de falso NOASSERTION que nombró `healthcare-kb`
+  c13, confirmada aquí en otra industria.
+- **Arriba (producto desplegable):** esconde **lo no-open-source**. `treeverse/lakeFS` (5.594 ★) es
+  **BUSL-1.1** (7.475 B). `airbytehq/airbyte` (22.460 ★) y `sodadata/soda-core` (2.466 ★) son
+  **Elastic License 2.0** (3.793 y 3.804 B).
+
+**Primera vez que esta KB mide un plano donde el falso `NOASSERTION` apunta en la dirección CARA**:
+un filtro prudente que descarte `NOASSERTION` pierde Dataverse (usable); un filtro permisivo que lo
+acepte se trae Airbyte y lakeFS (no usables). **Ninguna heurística sobre el campo `license`
+resuelve este plano: hay que leer el fichero.**
+
+**Séptima forma del defecto de licencia, y la peor hasta ahora: la licencia depende de la RAMA.**
+`alibaba/Chat2DB` tiene tres licencias simultáneas: Apache-2.0 en `developing_test`,
+`multi_datasource`, `v1.1`, `shanhexi`, `string_head`, `test_0622` (11.335–11.357 B); **MIT** en
+`bugfix`, `native`, `refactor-color` (1.064–1.071 B); y **`main` —la rama por defecto— NO TIENE
+LICENCIA** (404 en `LICENSE`, `LICENSE.txt`, `LICENSE.md`, `COPYING` y `license`). Nueve de diez
+ramas tienen licencia y **la única que no la tiene es la que entrega un `git clone`.** Las seis
+formas anteriores se resolvían leyendo más ficheros; **esta sólo se resuelve enumerando refs.**
+
+**Dos tablas de ruteo más, donde el `LICENSE` raíz no concede nada sino que dice dónde mirar:**
+`cube-js/cube` (21.313 ★) son **254 B** que dicen "Apache-2.0 por defecto salvo que la cabecera o
+el `LICENSE` del paquete diga otra cosa". `metabase/metabase` (50.662 ★) son **855 B**: AGPL fuera
+de `enterprise/`, licencia comercial dentro. Y `Canner/WrenAI` (18.424 ★, 2.214 B) **declara que su
+propio `LICENSE` no es la autoridad** —"donde el manifiesto y este fichero discrepen, el manifiesto
+manda"— y **no hay manifiesto en la raíz** (`pyproject.toml`, `package.json`, `Cargo.toml` → 404):
+nombra una autoridad que no está donde se la buscaría. Envía además `LICENSE-AGPL-3.0` (34.583 B)
+**preventivamente**, para módulos que aún no existen.
+
+**Defecto de canal nuevo: un `422` de `search/repositories` NO es evidencia de inexistencia.**
+`dbt-labs/dbt-core`, `great-expectations/great_expectations` y `ydataai/ydata-profiling` devuelven
+*"the listed users and repositories cannot be searched..."* y **los tres resuelven por
+`git ls-remote` y sirven su `LICENSE` por `raw.githubusercontent.com`** (Apache-2.0 11.343 B,
+Apache-2.0 11.357 B y MIT 1.133 B). Buscarlos por nombre es peor: `great expectations data quality`
+devuelve **tutoriales de 23–34 ★ y ningún repo canónico**. Un censo que tratara el 422 como cero
+habría declarado vacío el tramo de calidad de dato, que es el más poblado del plano. **Y confirma
+la nota del pase 13:** `curl -sI https://github.com/...` da **403 para todo** vía el proxy de esta
+sesión; las 60 URLs de este pase se verificaron con `git ls-remote` (**60/60 vivas, 0 muertas**).
+
+**Baja de consolidación, la primera en el plano del dato:** `amundsen-io/amundsen` —4.781 ★, 958
+forks, Apache-2.0, el catálogo de referencia de origen Lyft— **ARCHIVADO**, último push 2026-09-10.
+Un encargo que lo encuentre en un stack heredado está ante una migración, no ante una opción.
+
+**El substrato, en cambio, es el tramo más limpio que ha medido esta KB:** las ocho piezas de
+orquestación y lago son **Apache-2.0 íntegra sin excepción ni carve-out** — `apache/airflow`
+47.735 ★, `PrefectHQ/prefect` 24.256 ★, `dagster-io/dagster` 16.488 ★, `trinodb/trino` 13.554 ★,
+`apache/iceberg` 9.460 ★, `delta-io/delta` 9.086 ★, `apache/hudi` 6.397 ★, `dbt-core`. Y el tramo
+de catálogo igual: OpenMetadata 15.903 ★, DataHub 13.035 ★, Unity Catalog 3.593 ★, Gravitino
+3.443 ★, OpenLineage 2.791 ★, Marquez 2.316 ★, Atlas 2.164 ★, Egeria 924 ★ — **44.169 ★ de
+Apache-2.0 íntegra.** `apache/superset` (75.729 ★, Apache-2.0) es la plataforma más estrellada
+**y** la más permisiva del plano.
+
+**Contaminación de término medida:** `data contract stars:>=10` = **230** y el primer resultado por
+estrellas es **`blockchain-etl/ethereum-etl` (3.129 ★)**. Desagregado: blockchain **46**,
+dbt/warehouse **34**, schema validation **1**. El tramo real son **cuatro repos**. Y el borde de
+repos nuevos (`created:>2026-10-01 stars:>=10`) devuelve **tres y los tres son ruido**: **este
+plano crece por madurez del substrato, no por fundación de proyectos.**
 
 ## 2026-11-28 — pase 13 (12:39 UTC): los motores de accesibilidad, y **la licencia doble que la API no puede expresar**
 

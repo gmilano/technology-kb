@@ -1,7 +1,7 @@
 ---
 industry: technology
 region: Global
-updated: 2026-11-28
+updated: 2026-11-29
 ---
 
 # 🏗️ Repos fundacionales — Technology
@@ -951,3 +951,84 @@ quiere *un* número— y es **MIT**, y la banca la paga un cliente, no una funda
    (CLA) [Learn More](./pages/license.md)"*. El destino (1.911 B) es la **W3C Software and Document
    Notice and License**, que es permisiva. El `NOASSERTION` de la API es aquí **defendible** —no es
    una licencia SPDX estándar— pero **sí existe una licencia y sí es usable**.
+
+---
+
+## Pase 14 (2026-11-29) — fundaciones del **gobierno del dato**
+
+**La estructura de licencia de este plano, medida: el piso es el tramo más limpio que ha medido
+esta KB.** Dieciocho piezas de substrato, Apache-2.0 íntegra (11.3 kB) o MIT en casi todas, y
+`NOASSERTION` casi siempre falso. El problema no está abajo.
+
+### Linaje y catálogo — el substrato permisivo
+
+| Repo | ★ | Forks | Licencia | Último push | Papel |
+|---|---|---|---|---|---|
+| [open-metadata/OpenMetadata](https://github.com/open-metadata/OpenMetadata) | 15.903 | 2.551 | Apache-2.0 (11.356 B) | 2026-11-29 | Catálogo + linaje + calidad + glosario en un solo producto. El más completo del plano |
+| [datahub-project/datahub](https://github.com/datahub-project/datahub) | 13.035 | 3.757 | Apache-2.0 (11.365 B) | 2026-11-29 | Catálogo de metadatos de origen LinkedIn; el de ecosistema de conectores más grande |
+| [unitycatalog/unitycatalog](https://github.com/unitycatalog/unitycatalog) | 3.593 | 711 | Apache-2.0 | 2026-11-26 | Catálogo abierto multiformato (Databricks). Gobierno de tabla **y** de modelo/función |
+| [apache/gravitino](https://github.com/apache/gravitino) | 3.443 | 1.006 | Apache-2.0 | 2026-11-29 | "Lago de metadatos" federado; proyecto Apache de alto nivel. Origen APAC (Datastrato) |
+| [OpenLineage/OpenLineage](https://github.com/OpenLineage/OpenLineage) | 2.791 | 580 | Apache-2.0 | 2026-11-29 | **El estándar de linaje**, no un producto: spec + integraciones. Proyecto LF AI & Data |
+| [MarquezProject/marquez](https://github.com/MarquezProject/marquez) | 2.316 | 415 | Apache-2.0 | 2026-11-23 | Implementación de referencia de OpenLineage (servidor + UI) |
+| [apache/atlas](https://github.com/apache/atlas) | 2.164 | 912 | Apache-2.0 | 2026-11-27 | Gobierno del mundo Hadoop. Vivo, pero su gravedad es legado |
+| [opendatadiscovery/odd-platform](https://github.com/opendatadiscovery/odd-platform) | 1.442 | 151 | Apache-2.0 | 2026-10-19 | Descubrimiento + linaje, ligero. EMEA |
+| [odpi/egeria](https://github.com/odpi/egeria) | 924 | 266 | Apache-2.0 | 2026-11-28 | Metadatos **federados entre organizaciones** — el único del plano pensado para cruzar fronteras de empresa |
+
+> **Baja a registrar: el pionero del tramo está archivado.**
+> [amundsen-io/amundsen](https://github.com/amundsen-io/amundsen) — 4.781 ★, 958 forks,
+> Apache-2.0 — **ARCHIVADO**, último push 2026-09-10. Fue el catálogo de referencia (origen Lyft).
+> Cuarto cadáver de consolidación que anota esta KB, y el primero en el plano del dato. **Un
+> encargo que lo encuentre en un stack heredado está ante una migración, no ante una opción.**
+
+### Contrato de dato — el tramo más joven y el más limpio
+
+| Repo | ★ | Licencia | Último push | Papel |
+|---|---|---|---|---|
+| [bitol-io/open-data-contract-standard](https://github.com/bitol-io/open-data-contract-standard) | 1.255 | Apache-2.0 | 2026-11-17 | **ODCS**, el estándar de contrato de dato de LF AI & Data. La especificación con gobierno neutral |
+| [datacontract/datacontract-cli](https://github.com/datacontract/datacontract-cli) | 1.118 | **MIT** | 2026-11-26 | La herramienta: valida, testea y genera desde un contrato. EMEA (Alemania) |
+| [paypal/data-contract-template](https://github.com/paypal/data-contract-template) | 493 | Apache-2.0 | — | La plantilla que PayPal liberó; el antecedente corporativo de ODCS |
+| [datacontract/datacontract-specification](https://github.com/datacontract/datacontract-specification) | 421 | **MIT** | 2026-10-03 | La especificación que implementa el CLI |
+
+### Calidad y validación
+
+| Repo | ★ | Licencia | Último push | Nota |
+|---|---|---|---|---|
+| [unionai-oss/pandera](https://github.com/unionai-oss/pandera) | 4.540 | **MIT** (1.071 B) | 2026-11-24 | Validación declarativa de dataframes. **La más permisiva del tramo y está viva** |
+| [awslabs/deequ](https://github.com/awslabs/deequ) | 3.663 | Apache-2.0 | 2026-10-20 | Calidad a escala sobre Spark (AWS) |
+| [elementary-data/elementary](https://github.com/elementary-data/elementary) | 2.439 | Apache-2.0 | 2026-11-27 | Observabilidad de dato **nativa de dbt** |
+| [capitalone/DataProfiler](https://github.com/capitalone/DataProfiler) | 1.601 | Apache-2.0 | 2026-11-17 | Perfilado + detección de PII. Capital One |
+| [great-expectations/great_expectations](https://github.com/great-expectations/great_expectations) | n/d | Apache-2.0 (11.357 B, rama `develop`) | — | El framework de expectativas de referencia. **★ no medible: el índice de `search` devuelve 422 para este repo** (ver nota de canal) |
+| [ydataai/ydata-profiling](https://github.com/ydataai/ydata-profiling) | n/d | **MIT** (1.133 B, rama `master`) | — | Perfilado automático de dataset. **★ no medible por el mismo 422** |
+
+### Orquestación, transformación y lago (sobre lo que se apoya todo lo anterior)
+
+| Repo | ★ | Licencia | Último push |
+|---|---|---|---|
+| [apache/airflow](https://github.com/apache/airflow) | 47.735 | Apache-2.0 | 2026-11-29 |
+| [PrefectHQ/prefect](https://github.com/PrefectHQ/prefect) | 24.256 | Apache-2.0 | 2026-11-28 |
+| [dagster-io/dagster](https://github.com/dagster-io/dagster) | 16.488 | Apache-2.0 | 2026-11-25 |
+| [trinodb/trino](https://github.com/trinodb/trino) | 13.554 | Apache-2.0 | 2026-11-28 |
+| [apache/iceberg](https://github.com/apache/iceberg) | 9.460 | Apache-2.0 | 2026-11-29 |
+| [delta-io/delta](https://github.com/delta-io/delta) | 9.086 | Apache-2.0 | 2026-11-29 |
+| [apache/hudi](https://github.com/apache/hudi) | 6.397 | Apache-2.0 | 2026-11-29 |
+| [dbt-labs/dbt-core](https://github.com/dbt-labs/dbt-core) | n/d | Apache-2.0 (11.343 B) | — (★ no medible: 422 de índice) |
+
+**Las ocho piezas de orquestación y lago son Apache-2.0 íntegra, sin excepción y sin carve-out.**
+Es el tramo sobre el que un encargo puede construir sin preguntar nada a nadie.
+
+### Defecto de canal nuevo, y corrige una regla de esta KB
+
+**Un `422` de `search/repositories` con `repo:owner/name` NO es evidencia de que el repo no exista.**
+Tres repos canónicos del plano —`dbt-labs/dbt-core`, `great-expectations/great_expectations`,
+`ydataai/ydata-profiling`— devuelven *"the listed users and repositories cannot be searched either
+because the resources do not exist or you do not have permission to view them"*, y los tres
+**resuelven por `git ls-remote` y sirven su `LICENSE` por `raw.githubusercontent.com`**. Buscarlos
+por nombre es peor: `great expectations data quality` devuelve **tutoriales de 23–34 ★ y ningún
+repo canónico**. Un censo que tratara el 422 como cero habría declarado vacío el tramo de calidad
+de dato, que es justamente el más poblado.
+
+**Y confirma la nota del pase 13 sobre `curl`:** `curl -sI https://github.com/...` devuelve **403
+para todos los repos** vía el proxy de esta sesión, así que el verificador que pide el manual no
+funciona aquí. Lo que **sí** funciona, y es lo que se usó para las 60 URLs de este pase:
+`git ls-remote` para existencia y `raw.githubusercontent.com` para leer licencias por bytes
+(HTTP 200 en todos los casos probados).

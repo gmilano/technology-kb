@@ -1,7 +1,7 @@
 ---
 industry: technology
 region: Global
-updated: 2026-11-28
+updated: 2026-11-29
 ---
 
 # 🧩 Patrones de composición — Technology
@@ -1292,3 +1292,93 @@ copyleft en el camino si se usa el stack de la receta 25.
 
 ---
 *Ver también: `verticals/solutions.md` (plataformas) y `intel/market.md` (contexto regional).*
+
+---
+
+## Pase 14 (2026-11-29) — recetas del plano del **gobierno del dato**
+
+Las cuatro recetas usan **sólo** piezas verificadas en este pase (licencia leída por bytes,
+existencia por `ls-remote` el 2026-11-29). Ninguna incluye Airbyte, lakeFS, Soda Core, Chat2DB,
+SQLBot ni WrenAI: están nombradas como contraejemplos y **por qué** quedan fuera.
+
+### P37 — El agente de linaje, que es la pieza que falta (brecha de 332x)
+
+**El hueco:** el substrato de linaje suma 44.169 ★ y lo que lo lee con un LLM suma 133 ★.
+
+**Cómo se arma, todo Apache-2.0:**
+
+1. **Emisión** — [`OpenLineage/OpenLineage`](https://github.com/OpenLineage/OpenLineage) (2.791 ★,
+   Apache-2.0) como **especificación**, no como producto: sus integraciones de Airflow/Spark emiten
+   eventos `RunEvent` sin que haya que escribir el modelo de datos.
+2. **Almacén y API** — [`MarquezProject/marquez`](https://github.com/MarquezProject/marquez)
+   (2.316 ★, Apache-2.0), implementación de referencia; su API REST es el punto de lectura.
+3. **Catálogo de negocio** — [`open-metadata/OpenMetadata`](https://github.com/open-metadata/OpenMetadata)
+   (15.903 ★, Apache-2.0) para glosario, propietario y clasificación. Es lo que convierte un grafo
+   técnico en una respuesta que un humano acepta.
+4. **La pieza a escribir** — un servidor MCP que exponga tres herramientas sobre Marquez:
+   `upstream_of(dataset)`, `downstream_of(dataset)` y `owner_of(dataset)`. Se parte de
+   [`knaisoma/data-olympus`](https://github.com/knaisoma/data-olympus) (31 ★, Apache-2.0, vivo) en
+   lugar de empezar de cero.
+5. **Cliente** — [`dbt-labs/dbt-mcp`](https://github.com/dbt-labs/dbt-mcp) (626 ★, Apache-2.0) ya
+   resuelve el lado dbt; el MCP propio cubre lo que dbt no ve (Spark, cargas externas, BI).
+
+**Por qué es defendible:** las cinco piezas son Apache-2.0 íntegra, **se pueden entregar
+compiladas, con la marca del cliente y operadas por el estudio** — las cuatro cosas que las
+licencias del TREND 46 prohíben.
+
+### P38 — Puerta de contrato de dato en CI (la receta más corta y la de licencia más limpia)
+
+[`datacontract/datacontract-cli`](https://github.com/datacontract/datacontract-cli) (1.118 ★,
+**MIT**) + [`bitol-io/open-data-contract-standard`](https://github.com/bitol-io/open-data-contract-standard)
+(1.255 ★, Apache-2.0) como esquema + [`unionai-oss/pandera`](https://github.com/unionai-oss/pandera)
+(4.540 ★, **MIT**) para la aserción en runtime.
+
+- El contrato ODCS vive en el repo del **productor** del dato, no del consumidor.
+- `datacontract test` corre en el pull request: si el esquema o la expectativa se rompe, **falla el
+  PR del que rompió el dato**, no el dashboard del que lo consume tres días después.
+- `pandera` valida el dataframe en el borde del pipeline con el mismo contrato como fuente.
+- La plantilla de [`paypal/data-contract-template`](https://github.com/paypal/data-contract-template)
+  (493 ★, Apache-2.0) sirve de punto de partida corporativo ya revisado por un legal grande.
+
+**MIT + Apache-2.0 + MIT: cero condiciones de entrega.** Es la receta que se puede proponer en la
+primera reunión sin consultar a nadie.
+
+### P39 — Texto-a-SQL entregable, esquivando las cinco licencias del TREND 46
+
+**Núcleo**: [`eosphoros-ai/DB-GPT`](https://github.com/eosphoros-ai/DB-GPT) (20.342 ★, **MIT**,
+push 2026-11-29) — el único del tramo alto permisivo, vivo y entregable.
+**Acceso a datos**: [`bytebase/dbhub`](https://github.com/bytebase/dbhub) (4.021 ★, MIT) como MCP
+de lectura, o [`runekaagaard/mcp-alchemy`](https://github.com/runekaagaard/mcp-alchemy) (420 ★,
+**MPL-2.0** — copyleft **por fichero**: se enlaza sin contaminar el resto del entregable).
+**Capa semántica**: Cube **sólo tras enumerar los `LICENSE` de los paquetes que se empaqueten** (su
+raíz son 254 B de ruteo), o tablas y métricas definidas en dbt-core (Apache-2.0) si se quiere
+evitar esa auditoría.
+**Juicio de la respuesta**: el agente propone SQL, el contrato de P38 valida la forma del resultado
+y un humano aprueba la primera ejecución contra producción.
+
+**Contraejemplos y el motivo exacto:** Chat2DB (*Managed Delivery* y OEM prohibidos), SQLBot (no se
+puede quitar el logo → no hay white-label), WrenAI (AGPL-3.0 ya preenviada para módulos futuros),
+pandas-ai (carve-out `/ee/` + 13 meses parado), Vanna (MIT perfecta, **archivada**).
+
+### P40 — Portal de dato público para sector público LATAM, con el AGPL declarado
+
+[`ckan/ckan`](https://github.com/ckan/ckan) (5.170 ★, **AGPL-3.0-or-later**) como portal —
+es lo que usa el sector público en todo el mundo— más las piezas argentinas **MIT** ya escritas y
+vivas, que son el único substrato de este plano con autoría LATAM:
+
+- [`datosgobar/georef-ar-api`](https://github.com/datosgobar/georef-ar-api) (183 ★, MIT, push
+  2026-11-25) — normalización geográfica, la pieza LATAM más estrellada y activa del plano.
+- [`datosgobar/data-cleaner`](https://github.com/datosgobar/data-cleaner) (32 ★, MIT, push
+  2026-10-26) — limpieza de dato **con reglas escritas en español**.
+- [`datosgobar/series-tiempo-ar-api`](https://github.com/datosgobar/series-tiempo-ar-api) (41 ★,
+  MIT, push 2026-10-19) — series de tiempo.
+- Catálogo encima: OpenMetadata (Apache-2.0), **no** el propio CKAN, para que la parte que se
+  personaliza y entrega quede fuera del alcance del AGPL.
+
+**La trampa a declarar en la propuesta:** CKAN es una app web bajo AGPL. Alojarla modificada para el
+organismo **activa la cesión de fuente de las modificaciones**. Se presupuesta como lo que es —las
+modificaciones del portal se publican— y se deja fuera del AGPL todo lo que el estudio quiera
+conservar, poniéndolo en el catálogo Apache-2.0 y en servicios propios que hablen por API.
+**`datosgobar/portal-andino`** (52 ★, MIT, parado 2025-10-08) es la distribución argentina de CKAN
+ya empaquetada: útil como referencia de integración, **pero parada hace 13 meses** — se mira, no se
+hereda.

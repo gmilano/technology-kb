@@ -1,7 +1,7 @@
 ---
 industry: technology
 region: Global
-updated: 2026-11-28
+updated: 2026-11-29
 ---
 
 # 🏭 Verticales de partida — Technology
@@ -192,3 +192,53 @@ el módulo y la configuración, no un fork del core.
    incumplimiento. NVDA (GPL-2.0+, se *usa*, no se enlaza) y los assessments guiados de
    `accessibility-insights-web` (MIT) cubren la parte que decide un humano. **Presupuestar esa
    parte explícitamente** es la diferencia entre una auditoría que cierra y una que rebota.
+
+---
+
+## Pase 14 (2026-11-29) — plataformas reales del plano del dato
+
+El "Odoo" de este plano no es uno: son **dos familias con licencias opuestas**. La de visualización
+y portal es copyleft o ELv2; la de catálogo es Apache-2.0. Esa frontera decide la arquitectura de
+un encargo antes que cualquier criterio técnico.
+
+### Plataformas desplegables y personalizables con IA encima
+
+| Plataforma | Repo | ★ | Licencia (leída por bytes) | Push | Qué es y qué implica |
+|---|---|---|---|---|---|
+| Apache Superset | [apache/superset](https://github.com/apache/superset) | 75.729 | **Apache-2.0** | 2026-11-29 | BI/exploración. **La plataforma más estrellada del plano y la más permisiva**: se empaqueta, se rebrandea y se entrega sin condiciones. El default de este plano |
+| Grafana | [grafana/grafana](https://github.com/grafana/grafana) | 78.314 | **AGPL-3.0** | 2026-11-29 | Observabilidad. Es **una app web**: alojarla para un cliente activa la cesión de fuente de las modificaciones. Operar sí; derivada distribuida, con abogado |
+| Metabase | [metabase/metabase](https://github.com/metabase/metabase) | 50.662 | **Tabla de ruteo**, 855 B | 2026-11-29 | AGPL fuera de `enterprise/`; **Metabase Commercial License dentro**. Adoptable si se excluye ese árbol |
+| Airbyte | [airbytehq/airbyte](https://github.com/airbytehq/airbyte) | 22.460 | **Elastic License 2.0**, 3.793 B | 2026-11-26 | El estándar de hecho de ingesta EL — **y no es open source**. ELv2 prohíbe ofrecerlo como servicio gestionado. **Punto de bloqueo más probable de todo el plano** |
+| Cube | [cube-js/cube](https://github.com/cube-js/cube) | 21.313 | **Tabla de ruteo de 254 B** | 2026-11-29 | Capa semántica. El `LICENSE` raíz dice "Apache-2.0 por defecto salvo que la cabecera o el `LICENSE` del paquete diga otra cosa": hay que enumerar paquetes |
+| lakeFS | [treeverse/lakeFS](https://github.com/treeverse/lakeFS) | 5.594 | **BUSL-1.1**, 7.475 B | 2026-11-26 | Versionado tipo git sobre el lago. **Business Source License: no es open source.** El `NOASSERTION` de la API lo ocultaba |
+| CKAN | [ckan/ckan](https://github.com/ckan/ckan) | 5.170 | **AGPL-3.0-or-later** (aviso, 2.504 B) | 2026-11-25 | **El portal de datos abiertos del sector público mundial.** Open Knowledge Foundation. Para encargos de gobierno es la pieza, con el AGPL asumido y declarado |
+| Soda Core | [sodadata/soda-core](https://github.com/sodadata/soda-core) | 2.466 | **Elastic License 2.0**, 3.804 B | 2026-11-28 | Calidad de dato como código — **tampoco open source**. Sustituir por `pandera` (MIT) o Great Expectations (Apache-2.0) |
+| Dataverse | [IQSS/dataverse](https://github.com/IQSS/dataverse) | 1.081 | **Apache-2.0** (10.889 B) | 2026-11-27 | Repositorio de datos de investigación (Harvard IQSS). Permisivo y vivo |
+
+### El patrón de licencia de este plano, y es nuevo en esta KB
+
+**`NOASSERTION` en la API cambia de significado según la altura del stack:**
+
+- **Abajo** (substrato): `NOASSERTION` es casi siempre **falso negativo** y esconde algo
+  permisivo. `IQSS/dataverse` es Apache-2.0 íntegra y la API no la ve **porque el fichero
+  antepone una frase de concesión antes del texto** — exactamente la quinta causa de falso
+  NOASSERTION que nombró el ciclo 13 de `healthcare-kb`, confirmada aquí en otra industria.
+- **Arriba** (producto desplegable): `NOASSERTION` esconde **lo contrario** — BUSL-1.1 (lakeFS),
+  Elastic License 2.0 (Airbyte, Soda Core) o una tabla de ruteo (Metabase, Cube, WrenAI).
+
+**Es la primera vez que esta KB mide un plano donde el falso `NOASSERTION` apunta en la dirección
+CARA.** En `healthcare-kb` el error estaba en marcar como prohibido lo que era adoptable; aquí el
+error es el inverso y peor: **un filtro por `license=NOASSERTION` que descarte por prudencia habría
+descartado Dataverse (usable) y un filtro que acepte lo no-SPDX habría aceptado Airbyte y lakeFS
+(no usables).** Ninguna heurística sobre el campo `license` resuelve este plano: hay que leer el
+fichero.
+
+### Lo que esto fija para un encargo
+
+1. **Ingesta**: no empezar por Airbyte. Es ELv2. Alternativa permisiva: conectores propios sobre
+   el substrato Apache-2.0, o Airflow/Dagster como orquestador con operadores propios.
+2. **Catálogo**: OpenMetadata o DataHub, ambos Apache-2.0 íntegra. Sin discusión de licencia.
+3. **Visualización**: Superset (Apache-2.0) si hay que rebrandear o entregar; Grafana/Metabase sólo
+   con la frontera AGPL/`enterprise/` entendida y presupuestada.
+4. **Versionado de lago**: lakeFS está vetado para entrega. Iceberg + Delta (Apache-2.0) cubren
+   snapshot y time-travel sin salir de lo permisivo.

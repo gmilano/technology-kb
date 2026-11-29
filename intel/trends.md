@@ -1,7 +1,7 @@
 ---
 industry: technology
 region: Global
-updated: 2026-11-28
+updated: 2026-11-29
 ---
 
 # 📡 Tendencias — Technology
@@ -1058,3 +1058,98 @@ movía el día del pase) y el pase 13 de `travel-kb` la encontró en el registro
 protocolos abiertos con campo tipado y **cero conectores**). **Tercera industria, misma conclusión:
 no estimar la salud de un plano por la autoridad de quien lo publica.**
 
+
+## 46. En el plano del dato la licencia no prohíbe usar: prohíbe **entregar**
+
+Trece pases midieron si el código del plano era *adoptable*. Este mide algo distinto y más caro:
+si es **entregable**. Los cinco agentes texto-a-SQL más estrellados del mundo suman **101.771 ★** y
+**ninguno** tiene licencia permisiva lisa:
+
+- `OtterMind/Chat2DB` (28.377 ★) — Apache-2.0 **modificada** (`LicenseRef-Chat2DB`, 8.615 B).
+  Permite uso interno y self-host; **prohíbe sin autorización escrita** *External Product or
+  Service*, *Managed Delivery*, *Embedded Product Use*, white-label, OEM y **distribución en forma
+  de objeto a un tercero independiente**.
+- `sinaptik-ai/pandas-ai` (23.968 ★) — MIT **salvo `pandasai/ee/`**; parado desde 2025-10-28.
+- `vanna-ai/vanna` (23.781 ★) — MIT limpia y **ARCHIVADO** (2026-02-02).
+- `Canner/WrenAI` (18.424 ★) — tabla de ruteo por path, con `LICENSE-AGPL-3.0` **preenviada**.
+- `dataease/SQLBot` (7.221 ★) — GPLv3 **modificada**: prohíbe quitar el logo de la consola.
+
+Las cuatro prohibiciones de Chat2DB son **la descripción literal del trabajo de un estudio de
+servicios**. El permiso de "uso interno" que concede es exactamente el que a Globant no le sirve.
+**Regla que sale de aquí: en este plano la pregunta de licencia no es "¿puedo usarlo?" sino "¿puedo
+dárselo al cliente compilado, con su marca, operándolo yo?". Son cuatro preguntas distintas y estas
+licencias contestan "no" a las cuatro por separado.**
+
+## 47. La asimetría más limpia que ha medido esta KB: **332x entre el dato y quien lo lee**
+
+El substrato de linaje y catálogo —OpenMetadata 15.903, DataHub 13.035, Unity Catalog 3.593,
+Gravitino 3.443, OpenLineage 2.791, Marquez 2.316, Atlas 2.164, Egeria 924— suma **44.169 ★, todo
+Apache-2.0 íntegra**. La capa agéntica que *leería* ese substrato suma **133 ★**: `dbt-doctor`
+(102 ★, MIT, parado 2026-09-29) y `data-olympus` (31 ★, Apache-2.0, vivo). **332x.**
+
+Y los recuentos lo confirman desde el otro lado: `topic:data-lineage` = **728**,
+`topic:data-catalog` = **595**, `data governance stars:>=50` = **40** — contra
+`data lineage LLM stars:>=5` = **6** y `data catalog agent stars:>=10` = **13**.
+
+Es la misma forma de brecha que el pase 11 encontró en la jaula y el 13 en la verificación, pero
+**un piso más abajo y con el substrato en mejor estado que en ningún plano anterior**: aquí no
+falta el cimiento ni falta la licencia. Falta únicamente la pieza que lee el metadato y decide.
+`dbt-labs/dbt-mcp` (626 ★, Apache-2.0, activo) es el único artefacto **oficial de un fabricante**
+que cruza esa frontera.
+
+## 48. Séptima forma del defecto de licencia: **la licencia depende de la rama, y la rama por defecto no tiene**
+
+`alibaba/Chat2DB` —repo distinto del Chat2DB actual, HEAD `9b5969a` frente a `96428d5`— tiene
+**tres licencias simultáneas repartidas por rama**, verificado fichero a fichero:
+
+| Ref | `LICENSE` | Bytes |
+|---|---|---|
+| `main` (**rama por defecto**) | **NO EXISTE** (404 en `LICENSE`, `LICENSE.txt`, `LICENSE.md`, `COPYING`, `license`) | — |
+| `developing_test`, `multi_datasource`, `v1.1`, `shanhexi`, `string_head`, `test_0622` | Apache-2.0 | 11.335–11.357 |
+| `bugfix`, `native`, `refactor-color` | MIT | 1.064–1.071 |
+| tag `v1.0.1` | Apache-2.0 | 11.357 |
+
+**Nueve de diez ramas tienen licencia; la única que no la tiene es la que te entrega un `git clone`.**
+Las seis formas anteriores que anotó esta KB (subdirectorio, manifiesto, cabecera SPDX parcial,
+doble fichero, aviso en lugar de texto, stub de R) se resolvían leyendo *más ficheros*. Esta sólo se
+resuelve **enumerando refs**, y ninguna herramienta de cumplimiento que esta KB haya visto lo hace.
+
+Y tiene consecuencia práctica inmediata: **es el único sitio donde existe el Apache-2.0 pre-5.3.0
+que el `LICENSE` de Chat2DB promete y su propio repo no sirve** (tag más antiguo `v5.3.0`; `v0.3.7`
+→ 404 en los tres nombres que redirigen al mismo HEAD).
+
+## 49. **El término `data contract` está contaminado por blockchain**, y el recuento oficial infla 7x
+
+`data contract stars:>=10` = **230**, y el **primer resultado por estrellas es
+`blockchain-etl/ethereum-etl` (3.129 ★)**. Desagregado:
+
+- `data contract blockchain stars:>=10` = **46**
+- `"data contract" dbt OR warehouse stars:>=10` = **34**
+- `data contract schema validation stars:>=10` = **1**
+
+El tramo real de contrato de dato son **cuatro repos** (ODCS 1.255 ★ Apache-2.0, datacontract-cli
+1.118 ★ MIT, plantilla de PayPal 493 ★ Apache-2.0, la spec 421 ★ MIT), no 230. **Segunda
+confirmación de la regla de los dos modos** (TREND 33 y el `agent` de `healthcare-kb` c13): el
+mismo término da dos poblaciones distintas según el cualificador, y **el recuento de un tercero
+sobre "contratos de datos" es inservible por construcción**.
+
+Corolario medido en el borde nuevo: `data lineage OR data catalog OR data contract
+created:>2026-10-01 stars:>=10` devuelve **tres repos y los tres son ruido** (dos de criptomonedas,
+uno de research). **El borde de repos nuevos de este plano está vacío** — el plano crece por
+madurez del substrato existente, no por fundación de proyectos.
+
+## 50. El idioma del cliente, medido por tercera vez: **el linaje no se dice en español ni en portugués**
+
+| Término | ES | PT |
+|---|---|---|
+| calidad / qualidade de dados | **1.542** | **1.442** |
+| catálogo / catalogo de datos | **982** | — |
+| gobierno / governança de dados | **436** | **444** |
+| **linaje / linhagem de dados** | **19** | **34** |
+
+La calidad de dato se nombra en español y portugués con volumen comparable al inglés. **El linaje,
+no: 19 y 34.** Es el término del plano que no ha hecho el salto de idioma, y es justamente el que
+la regulación pide cuando pregunta de dónde salió un dato. Para un encargo en LATAM o Iberia esto
+no es trivia lingüística: significa que **la documentación, los mensajes de error y el glosario del
+linaje habrá que escribirlos, no traducirlos** — el coste de localización que midió el TREND 18
+(30–60% más) se aplica aquí sobre una base que casi no existe.
