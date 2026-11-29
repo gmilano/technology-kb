@@ -4,6 +4,58 @@ region: Global
 updated: 2026-11-29
 ---
 
+## 2026-11-29 — pase 15 (22:40 UTC): el substrato PQC está **vivísimo**, y la octava forma del defecto de licencia es **la ceguera a la negación**
+
+**Actividad medida en la rama por defecto** (no `pushed_at`), porque `gh api` está bloqueado para
+repos de terceros en esta sesión y **las estrellas son inobtenibles — se escribió `n/d`, nunca un
+número inventado** (confirma el hallazgo de p13 por otra causa: alcance de sesión, no el falso
+negativo 422).
+
+| Repo | Licencia (bytes) | HEAD rama def. | Señal |
+|---|---|---|---|
+| [randombit/botan](https://github.com/randombit/botan) | BSD-2 (`license.txt` minúscula) | **2026-11-29** | Commit **el día del pase** |
+| [pq-code-package/mldsa-native](https://github.com/pq-code-package/mldsa-native) | Apache-2.0 íntegra | 2026-11-28 | ML-DSA, sucesor designado de PQClean |
+| [aws/aws-lc](https://github.com/aws/aws-lc) | Apache-2.0 **o** ISC | 2026-11-28 | Ver la nota de la negación |
+| [pq-code-package/mlkem-native](https://github.com/pq-code-package/mlkem-native) | Apache-2.0 íntegra | 2026-11-26 | ML-KEM |
+| [openssl/openssl](https://github.com/openssl/openssl) | Apache-2.0 (10.175 B, **sin APPENDIX = concesión completa**) | 2026-11-26 | Rama `master` |
+| [oscarnoblesse/quantum-analyst-ai](https://github.com/oscarnoblesse/quantum-analyst-ai) | Apache-2.0 íntegra | 2026-11-26 | El agente más sustancial del plano (474 ficheros) |
+| [open-quantum-safe/liboqs](https://github.com/open-quantum-safe/liboqs) | MIT (árbol mixto) | 2026-11-24 | v0.16.0 |
+| [cbomkit/sonar-cryptography](https://github.com/cbomkit/sonar-cryptography) | Apache-2.0 íntegra | 2026-11-23 | **El único motor de descubrimiento real** (1.872 ficheros), y sólo Java + Python |
+| [PQClean/PQClean](https://github.com/PQClean/PQClean) | **sin licencia en raíz** (por esquema) | 2026-08-04 | **RETIRADO**, archivado en sólo lectura |
+
+### La capa de transporte **ya está migrando por defecto, por debajo de la empresa**
+
+Dato que cambia el discurso comercial: **OpenSSH 9.9 añadió `mlkem768x25519-sha256` y en 10.0 pasó a
+ser el esquema de intercambio de claves POR DEFECTO**, y GitHub introdujo intercambio híbrido
+post-cuántico para SSH (nov-2025). **Nadie en el cliente aprobó un proyecto PQC y sin embargo parte
+de su tráfico ya es híbrido.** Eso parte el encargo en dos mitades de precio muy distinto: lo que
+migra solo al actualizar paquetes, y lo que exige decisión (certificados de larga vida, firma de
+código, HSM, documentos con confidencialidad ≥10 años).
+
+### ⚠️ OCTAVA FORMA DEL DEFECTO DE LICENCIA: **ceguera a la negación**
+
+`aws/aws-lc` fue clasificado **GPL** por el lector de bytes de esta KB. **Es falso: la única mención
+de GPL en los 20.338 B es la frase que lo RECHAZA** — *«Amazon expressly elects to distribute the
+package under the 3-Clause BSD License and **NOT** under GNU General Public License Version 2»*. Las
+siete formas anteriores iban de **dónde vive** el texto; ésta va de **la polaridad del texto**.
+**Un clasificador debe leer la FRASE, no el token:** comprobar negación (`NOT under`,
+`expressly elects`, `except`, `does not apply`) en ±2 líneas de cualquier acierto de copyleft. Sin
+eso se descarta una librería que trae ML-KEM y commiteó el día anterior.
+
+**Causa de fondo:** un `LICENSE` largo en un **fork** (`aws-lc` ← BoringSSL ← OpenSSL) es la
+**narrativa de un linaje**, no una concesión. Se parsea por secciones.
+
+### Y el arreglo *Mozilla-primero* queda validado fuera de retail
+
+[`openbao/openbao`](https://github.com/openbao/openbao) (MPL-2.0, 15.958 B) **nombra «GNU Affero
+General Public» en la línea 77**, en la definición de *Secondary License*. El clasificador acertó
+**porque prueba Mozilla antes que Affero** — el arreglo de `retail-kb` p10, ahora confirmado en otra
+industria y sobre otro repo. En paralelo,
+[`hashicorp/vault`](https://github.com/hashicorp/vault) dio `UNRECOGNISED` (4.942 B) y es
+**BUSL-1.1 con `Licensor: IBM`** y una cláusula de no-competencia: **`UNRECOGNISED` sobre un repo
+famoso = sospechar re-licenciamiento source-available y buscar el fork de fundación.**
+
+
 ## 2026-11-29 — pase 14 (10:38 UTC): el substrato del dato está sano, y **`NOASSERTION` cambia de signo según la altura**
 
 **El hallazgo de licencia del pase, y es nuevo en esta familia de KBs:** `NOASSERTION` en la API de

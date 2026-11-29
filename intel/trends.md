@@ -1153,3 +1153,107 @@ la regulación pide cuando pregunta de dónde salió un dato. Para un encargo en
 no es trivia lingüística: significa que **la documentación, los mensajes de error y el glosario del
 linaje habrá que escribirlos, no traducirlos** — el coste de localización que midió el TREND 18
 (30–60% más) se aplica aquí sobre una base que casi no existe.
+
+---
+
+# Pase 15 (2026-11-29) — tendencias del plano **post-cuántico**
+
+## 51. La ley de la red se reescribe con un solo mecanismo: **se abre lo AMORTIZABLE, falta lo que es A MEDIDA**
+
+Cuatro pases habían dejado cuatro enunciados distintos: `retail-kb` p8 («un plazo legal cercano
+produce OSS más rápido que una oportunidad de lucro»), `travel-kb` p13 («un plazo coordina
+voluntarios de ESTÁNDARES, no de INTEGRACIÓN»), `technology-kb` p13 («se abre lo que alguien
+internaliza como coste propio») y `retail-kb` p10 («quien debe OPERAR un esquema publica código;
+quien debe DECLARAR en él se lo guarda»).
+
+PQC es el test más duro disponible: **plazo a 4-9 años (no cercano), SIN litigio, y el deber cae
+sobre todos**. Medición:
+
+| Capa | Repos | Licencia | Actividad | Veredicto |
+|---|---|---|---|---|
+| Algoritmo / librería | 13 | **11 permisivos, 0 copyleft en el núcleo** | **8 commitearon en 9 días**; `botan` el día del pase | **El tier más sano medido por esta KB** |
+| Descubrimiento / CBOM | 4 | 4 permisivos, **el estándar también** (ECMA-424) | 1 motor real, **sólo Java+Python** | Delgado pero vivo |
+| Decisión / agente | 4 | 3 Apache-2.0, 1 MIT | 0 ★ comprobables | **Casi vacío, y su mejor repo mide un fracaso** |
+
+**El mecanismo que explica los cuatro enunciados a la vez: se abre lo que es AMORTIZABLE ENTRE
+USUARIOS y falta lo que es A MEDIDA POR ORGANIZACIÓN.** NIST corrió un concurso público de ocho
+años: **el algoritmo era bien público antes de que existiera plazo alguno**. En cambio *«cuál de MIS
+40.000 certificados, en MI parque, bajo MI regulador, se mueve primero»* no se amortiza con nadie, y
+está a cero. Encaja también con lo previo: estándares (amortizable → abierto), operar un esquema
+regulatorio (amortizable entre todos los declarantes → abierto), expediente/integración/conector (a
+medida → vacío), declaración EPR (a medida **y** ventaja comercial → vacío).
+
+**FALSIFICADOR:** un plano donde un artefacto a medida por organización haya producido igualmente
+una herramienta OSS mantenida y multi-contribuidor.
+**PREDICCIÓN:** hasta 2027 el hueco se cierra **desde la librería** (`liboqs`/`openssl` con ganchos
+de inventario, `cert-manager`/`step-ca` con perfiles de emisión PQC), **no** desde un agente nuevo.
+
+## 52. Octava forma del defecto de licencia: **ceguera a la negación**
+
+`aws/aws-lc` fue clasificado **GPL** por el lector de bytes. La única mención de GPL en 20.338 B es
+la frase que **lo rechaza**: *«Amazon expressly elects to distribute the package under the 3-Clause
+BSD License and NOT under GNU General Public License Version 2»*. Las siete formas anteriores iban de
+**dónde vive** el texto (badge vacío, `NOASSERTION`, Apache modificada, SPDX parcial, licencia que
+depende de la rama…). **Ésta va de la POLARIDAD: el texto nombra una licencia para descartarla.**
+
+**Regla: leer la FRASE, no el token.** Comprobar negación (`NOT under`, `expressly elects`, `except`,
+`does not apply`, `is not licensed under`) en ±2 líneas de todo acierto de copyleft. Corolario: **un
+`LICENSE` largo en un fork es la narrativa de un linaje** (`aws-lc` ← BoringSSL ← OpenSSL), **no una
+concesión** — se parsea por secciones.
+
+## 53. `UNRECOGNISED` es una señal, y el sustituto suele ser **un fork de fundación**
+
+`hashicorp/vault` dio `UNRECOGNISED` con 4.942 B: es **BUSL-1.1**, con **`Licensor: IBM`** y un
+*Additional Use Grant* que **prohíbe ofrecerlo a terceros en hosted o embebido para competir con la
+versión paga**. No es adoptable para servicio gestionado. **El sustituto ya existe y es MPL-2.0:
+`openbao/openbao`**, cuyo `LICENSE` aún abre con *«Copyright (c) 2015 HashiCorp, Inc.»* — el punto
+de fork, visible en los bytes. **Regla: `UNRECOGNISED` sobre un repo famoso ⇒ sospechar
+re-licenciamiento source-available y BUSCAR EL FORK DE FUNDACIÓN.** Y el arreglo *Mozilla-antes-que-
+Affero* de `retail-kb` p10 queda **validado fuera de retail**: OpenBao nombra «GNU Affero General
+Public» en su línea 77 (definición de *Secondary License*) y aun así se clasificó bien.
+
+## 54. **Tres slugs de org, un commit** — y el buscador entrega siempre el más viejo
+
+`IBM/sonar-cryptography`, `PQCA/sonar-cryptography` y `cbomkit/sonar-cryptography` resuelven **al
+mismo sha `7755c8bf2269`**; el README nombra **`cbomkit/`** como canónico, y el buscador me dio
+`IBM/`. Rastro de un proyecto corporativo **donado a una alianza de la Linux Foundation** y luego
+movido a su propia org. **Regla: varios slugs al mismo sha ⇒ renombrado o donación; citar el que
+nombra el README, porque los redirects se retiran.** Forma hermana del sexto slug muerto de la red:
+`johannschiffer/quantumsentry-mcp`, sujeto de un how-to publicado y **sin repo que exista** — *el
+artículo sobrevive al código*, igual que `ZeroTwentyFifty` en `retail-kb` p10.
+
+## 55. **Un artefacto, cuatro regímenes — con UNA excepción regional que lo vuelve pasivo**
+
+Las cuatro regiones convergen en **los mismos dos algoritmos NIST**: **ML-KEM (FIPS 203)** y
+**ML-DSA (FIPS 204)** — NA por IR 8547, EMEA por el roadmap y BSI, APAC por la lista aprobada de
+CRYPTREC y por ASD, **LATAM por el `DOC-ICP-01.01` v.6.0 de Brasil**. Incluso el KpqC coreano es
+**aditivo** (doble pila), no sustitutivo. Es **mejor reuso transregional que el WCAG 2.1 AA que midió
+p13**, porque la cripto es **idéntica bit a bit** mientras la conformidad de accesibilidad es
+dependiente de juicio: aquí sólo cambia **el paquete de evidencia**.
+
+**⚠️ Y la excepción, que hay que decir antes de firmar: ASD (Australia) NO RECOMIENDA híbridos**,
+mientras NIST, el roadmap de la UE y el GTT brasileño los contemplan explícitamente. **Un perfil
+híbrido global `X25519MLKEM768` es exactamente lo que Australia no quiere.** No existe «un artefacto,
+cuatro regímenes» sin esta nota al pie.
+
+## 56. La capa de transporte **ya migró sola**, y eso parte el encargo en dos precios
+
+**OpenSSH 9.9 añadió `mlkem768x25519-sha256` y en 10.0 pasó a ser el intercambio de claves POR
+DEFECTO**; GitHub introdujo intercambio híbrido post-cuántico para SSH (nov-2025). **Nadie en el
+cliente aprobó un proyecto PQC y parte de su tráfico ya es híbrido.** Consecuencia comercial: separar
+**lo que migra solo al actualizar paquetes** (TLS/SSH moderno) de **lo que exige decisión** —
+certificados de larga vida, firma de código, HSM, documentos con confidencialidad ≥10 años,
+protocolos propietarios y dispositivos embebidos. **Cobrar lo segundo y no lo primero**; y usar el
+primero como prueba de que la transición ya empezó sin permiso.
+
+## 57. Fuentes primarias **inalcanzables** en este entorno: etiquetar la confianza, no simularla
+
+`digital-strategy.ec.europa.eu`, `www.ncsc.gov.uk` y `www.gov.br` **fallan todos en resolución DNS**
+(fuera de la allowlist de red de la sesión). **Toda fecha regulatoria de este pase está corroborada
+sólo por fuentes secundarias**, y se etiquetó por nivel de corroboración. Es el **inverso** de la
+regla de `retail-kb` p10 («no cites un porcentaje sin leer el diario oficial»): **cuando el diario
+oficial es inalcanzable, lo honesto es declarar el nivel de confianza, no fingir la lectura.**
+Trabajo nombrado: re-verificar la **tabla de IR 8547**, el **texto del roadmap del NIS CG** y la
+**IN ITI nº 35** en cuanto haya red. Y segundo límite del entorno: **`gh api` está bloqueado para
+repos de terceros**, así que **las estrellas son inobtenibles — se escribió `n/d`, nunca un número**
+(confirma p13 por otra causa: alcance de sesión, no el falso negativo 422).

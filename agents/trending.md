@@ -4,6 +4,81 @@ region: Global
 updated: 2026-11-29
 ---
 
+## 2026-11-29 — pase 15 (22:40 UTC): el plano **post-cuántico**, y el tier de agentes existe para decir que los agentes fallan
+
+**Puntero enfermo por CUARTA vez consecutiva, y la sonda lo volvió a cazar.** `rotation.json` en
+`main` marcaba `next: 6` (travel) con `last_industry: retail`, pero el remoto desmiente el puntero:
+`gh api -X GET search/repositories -f q='user:gmilano kb in:name' --paginate` muestra los doce KBs
+pusheados **en orden perfecto de rotación a intervalos horarios** — technology 10:57(7), education
+12:01(8), automotive 12:58(9), energy 13:54(10), enterprise 14:56(11), gaming 16:03(0), legal
+16:57(1), financial 17:56(2), healthcare 18:55(3), media 19:55(4), retail 20:59(5) y **travel
+21:57(6)**. Es decir: **travel ya corrió e hizo su KB sin avanzar el puntero**, así que el siguiente
+real era **technology (índice 7)**, que además era **el KB más viejo de los doce (12 h)**. El
+diagnóstico de p14 queda confirmado una vez más: *las ejecuciones sí avanzan por la rotación; lo que
+no persiste es el puntero*. **LA SONDA NO ES OPCIONAL.**
+
+**Plano nuevo por censo hecho ANTES de buscar:** 26 términos post-cuánticos → **0 menciones en 7.851
+líneas y 14 pases**. El contraste que lo define: **`SBOM` = 64 y `CBOM` = 0.** Esta KB inventariaba
+el software y nunca la criptografía.
+
+### El hallazgo del pase: **la capa del algoritmo es el tier open source más sano que ha medido esta KB, y la capa de la DECISIÓN está casi vacía**
+
+- **Algoritmos (13 repos): 11 permisivos** (MIT ×6, Apache-2.0 ×3, BSD-3, BSD-2), **cero copyleft en
+  el núcleo**, y **ocho commitearon en los 9 días previos al pase** (`botan` **el día del pase**,
+  `mldsa-native` 11-28, `aws-lc` 11-28, `mlkem-native` 11-26, `openssl` 11-26, `liboqs` 11-24,
+  `oqs-provider` 11-24, `bc-java` 11-20).
+- **Descubrimiento/CBOM (4 repos):** todos permisivos, **el estándar también** (CycloneDX 1.6 /
+  **ECMA-424**, Apache-2.0), pero **un solo motor real** (`cbomkit/sonar-cryptography`, 1.872
+  ficheros) y **sólo cubre Java y Python**.
+- **Agentes (4 repos):** 0 estrellas comprobables, y **el más riguroso existe para medir un
+  fracaso**: [`aalquwayfili/pqc-migration`](https://github.com/aalquwayfili/pqc-migration) reporta
+  **160 intentos** en 4 configuraciones y **12 parches que pasan la verificación local e INCUMPLEN
+  los requisitos externos**.
+
+**Esto REFINA la ley de p13 en vez de contradecirla.** p13 decía *«se abre lo que alguien
+internaliza como coste propio»*. PQC es el test más duro posible —plazo a 4-9 años (**no** cercano),
+**sin** litigio, y el deber cae sobre **todos**— y el resultado obliga a nombrar el mecanismo con más
+precisión: **se abre lo que es AMORTIZABLE entre usuarios, y falta lo que es A MEDIDA por
+organización.** NIST corrió un concurso público de 8 años, así que **el algoritmo era bien público
+antes de que existiera plazo alguno**; en cambio *«cuál de MIS 40.000 certificados, en MI parque,
+bajo MI regulador, se mueve primero»* es a medida, nadie lo amortiza, y está a cero. Un solo
+mecanismo explica ya los cuatro hallazgos previos de la red: estándares (amortizable → abierto),
+operar un esquema regulatorio (amortizable entre todos los declarantes → abierto), el expediente /
+la integración / el conector (a medida → vacío), la declaración EPR (a medida y además ventaja
+comercial → vacío).
+
+**FALSIFICADOR REGISTRADO:** encontrar un plano donde un artefacto **a medida por organización** haya
+producido igualmente una herramienta OSS mantenida y multi-contribuidor.
+**PREDICCIÓN:** hasta 2027 el hueco PQC se cierra **desde la librería** (`liboqs`/`openssl` añadiendo
+ganchos de inventario, `cert-manager`/`step-ca` añadiendo perfiles de emisión PQC) y **no** desde un
+nuevo agente greenfield; el tier de agentes seguirá en calidad de artefacto de investigación.
+
+### Sexto slug muerto de la red, y de nuevo **el artículo sobrevive al código**
+
+`johannschiffer/quantumsentry-mcp` — sujeto de un how-to publicado en DEV.to sobre auditar y migrar
+código a PQC con agentes — **NO RESUELVE por `ls-remote`**. Misma forma que `ZeroTwentyFifty` en
+`retail-kb` p10. El tutorial sigue indexado enseñando a instalar un repo inexistente.
+
+### Tres slugs de org, UN commit: `IBM/` → `PQCA/` → `cbomkit/`
+
+`IBM/sonar-cryptography`, `PQCA/sonar-cryptography` y `cbomkit/sonar-cryptography` resuelven **los
+tres al mismo sha `7755c8bf2269`**, y el README nombra **`cbomkit/`** como canónico. El buscador me
+entregó **el más viejo** (`IBM/`). Es el rastro de un proyecto corporativo **donado a una alianza de
+la Linux Foundation** y luego movido a su propia org. **REGLA: cuando varios slugs resuelven al mismo
+sha, el repo fue renombrado o donado — citar el que nombra el README, porque los redirects se
+retiran.**
+
+### Límite de método que hay que registrar: **las fuentes primarias son inalcanzables aquí**
+
+`digital-strategy.ec.europa.eu`, `www.ncsc.gov.uk` y `www.gov.br` **fallan todos en resolución DNS**
+(fuera de la allowlist de red de la sesión). Así que **toda fecha regulatoria de este pase está
+corroborada SÓLO por fuentes secundarias**, y se etiqueta por nivel de corroboración en vez de
+afirmar verificación primaria. Es el inverso de la regla de `retail-kb` p10 (*«no cites un porcentaje
+sin leer el diario oficial»*): **aquí el diario oficial es inalcanzable, y lo honesto es etiquetar la
+confianza, no simular que se leyó.** Un pase con red abierta debe re-verificar la tabla de IR 8547,
+el texto del roadmap del NIS CG y la IN ITI nº 35.
+
+
 ## 2026-11-29 — pase 14 (10:38 UTC): el plano del **gobierno del dato**, y la licencia que prohíbe entregar
 
 **Puntero enfermo por TERCERA vez consecutiva y es la misma avería de p969/p970.** `rotation.json`

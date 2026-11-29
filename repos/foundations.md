@@ -1032,3 +1032,93 @@ para todos los repos** vía el proxy de esta sesión, así que el verificador qu
 funciona aquí. Lo que **sí** funciona, y es lo que se usó para las 60 URLs de este pase:
 `git ls-remote` para existencia y `raw.githubusercontent.com` para leer licencias por bytes
 (HTTP 200 en todos los casos probados).
+
+---
+
+## Pase 15 (2026-11-29) — fundaciones del plano **post-cuántico**: el tier más sano que ha medido esta KB
+
+Todas las filas: existencia confirmada por `git ls-remote`, **fecha = HEAD de la rama por defecto**
+(no `pushed_at` — el defecto que `technology-kb` p13 midió en 26 meses), licencia **leída en bytes**
+con el clasificador que **prueba Mozilla ANTES que Affero**. **★ = `n/d`** porque `gh api` está
+bloqueado para terceros en esta sesión.
+
+### Capa 1 — Algoritmos y librerías (**11 de 13 permisivas, CERO copyleft en el núcleo**)
+
+| Repo | Licencia (bytes leídos) | HEAD rama def. | ★ | Para qué sirve |
+|---|---|---|---|---|
+| [open-quantum-safe/liboqs](https://github.com/open-quantum-safe/liboqs) | **MIT** (`LICENSE.txt` 1.324 B) | 2026-11-24 | n/d | La librería de referencia del plano, v0.16.0. **Componentes internos con licencia distinta** (`mlkem-native_*` = MIT **o** Apache-2.0 **o** ISC; `falcon/pqclean_*_aarch64` = Apache-2.0): el raíz es MIT, el árbol es mixto. Proyecto de la **PQCA / Linux Foundation** |
+| [open-quantum-safe/oqs-provider](https://github.com/open-quantum-safe/oqs-provider) | **MIT** (1.169 B) | 2026-11-24 | n/d | Provider de OpenSSL 3 que mete PQC en TLS sin tocar la app. **Es la pieza que hace el híbrido X25519MLKEM768 sin escribir cripto** |
+| [open-quantum-safe/liboqs-python](https://github.com/open-quantum-safe/liboqs-python) | **MIT** (1.079 B) | — | n/d | Binding Python |
+| [open-quantum-safe/liboqs-java](https://github.com/open-quantum-safe/liboqs-java) | **MIT** (`LICENSE` 1.072 B) | — | n/d | Binding Java. **Rama por defecto `master`**, no `main` |
+| [open-quantum-safe/profiling](https://github.com/open-quantum-safe/profiling) | **MIT** (1.074 B) | — | n/d | Medición de coste: el dato que falta en toda conversación de rendimiento PQC |
+| [pq-code-package/mlkem-native](https://github.com/pq-code-package/mlkem-native) | **Apache-2.0** íntegra (16.119 B) | 2026-11-26 | n/d | **ML-KEM (FIPS 203)**. Sucesor designado de PQClean para KEM |
+| [pq-code-package/mldsa-native](https://github.com/pq-code-package/mldsa-native) | **Apache-2.0** íntegra (16.152 B) | 2026-11-28 | n/d | **ML-DSA (FIPS 204)**. Sucesor designado para firma |
+| [pq-code-package/slhdsa-c](https://github.com/pq-code-package/slhdsa-c) | **Apache-2.0** íntegra (13.441 B) | 2026-11-04 | n/d | **SLH-DSA (FIPS 205, ex-SPHINCS+)**. La firma hash-based, la apuesta conservadora |
+| [openssl/openssl](https://github.com/openssl/openssl) | **Apache-2.0** (10.175 B) | 2026-11-26 | n/d | **Fichero CORTO sin `APPENDIX`, NO una Apache recortada**: `grep -c APPENDIX` = 0 y el resto es el texto estándar = **concesión completa**. Es el matiz que `retail-kb` p10 midió en `dpp-core` (10.786 B) — **un Apache corto no es un Apache con alcance limitado**. Rama `master` |
+| [bcgit/bc-java](https://github.com/bcgit/bc-java) | **MIT** (`LICENSE.md` 1.171 B) | 2026-11-20 | n/d | Bouncy Castle: la vía PQC del mundo Java/JVM, donde está el backend bancario de LATAM e Iberia |
+| [aws/aws-lc](https://github.com/aws/aws-lc) | **Apache-2.0 O ISC** (agregado de 20.338 B) | 2026-11-28 | n/d | **LEER LA NOTA DE ABAJO: el clasificador por palabras clave dice «GPL» y es FALSO.** Fork de BoringSSL ← OpenSSL. Código nuevo Apache-2.0 **o** ISC; integra `mlkem-native`/`mldsa-native` |
+| [cloudflare/circl](https://github.com/cloudflare/circl) | **BSD-3** (3.028 B) | 2026-11-16 | n/d | La librería Go del plano |
+| [randombit/botan](https://github.com/randombit/botan) | **BSD-2** (`license.txt` **minúscula** 1.311 B) | **2026-11-29 (el día del pase)** | n/d | C++. El nombre del fichero en minúscula es el defecto de grafía que ya quemó a esta KB en NVDA y WordPress: **`raw` distingue mayúsculas** |
+
+### Capa 2 — Inventario criptográfico y **CBOM** (el estándar es Apache-2.0; la herramienta, una)
+
+| Repo | Licencia (bytes leídos) | HEAD rama def. | Ficheros | Para qué sirve |
+|---|---|---|---|---|
+| [cbomkit/sonar-cryptography](https://github.com/cbomkit/sonar-cryptography) | **Apache-2.0** íntegra (11.365 B) | 2026-11-23 | **1.872** | **El motor real del descubrimiento.** Plugin de Sonar que detecta criptografía en **Java y Python — y SÓLO en esos dos**, lo que define el punto ciego de todo el tier |
+| [cbomkit/cbomkit](https://github.com/cbomkit/cbomkit) | **Apache-2.0** íntegra (11.365 B) | 2026-11-20 | 237 | El toolset que envuelve al plugin: escanea repos git y emite **CBOM CycloneDX**, con visor |
+| [CycloneDX/specification](https://github.com/CycloneDX/specification) | **Apache-2.0** íntegra (11.341 B) | 2026-11-19 | 1.080 | **El estándar, y es permisivo**: CBOM es extensión de CycloneDX, soporte criptográfico nativo desde **1.6**, publicado como **ECMA-424**. Rama `master` |
+| [lashlux96/cbom-scout](https://github.com/lashlux96/cbom-scout) | **MIT** (842 B) | 2026-10-31 | 23 | CLI Python que **siempre** escribe un CBOM CycloneDX. Tiene `--fail-on-vulnerable` (exit 1 ante cripto Shor-vulnerable) = **el gate de CI ya hecho**. Pequeño pero es la pieza de pipeline |
+
+### Capa 3 — Listas y referencia
+
+| Repo | Licencia (bytes leídos) | HEAD rama def. | Nota |
+|---|---|---|---|
+| [bro256/Awesome-PQC-Resources](https://github.com/bro256/Awesome-PQC-Resources) | **MIT** (1.067 B) | 2026-11-24 | 2 ficheros, pero con licencia explícita |
+| [veorq/awesome-post-quantum](https://github.com/veorq/awesome-post-quantum) | **SIN fichero de licencia en la raíz** (`ls-tree` = sólo `README.md`) | 2026-11-01 | La lista más citada, de JP Aumasson. Rastrea migraciones de AWS, Cloudflare, Google Cloud, Meta, Red Hat. **Se cita, no se redistribuye** |
+
+### Capa 0 — **El muerto que dejó mapa**, y es un modelo para toda la red
+
+| Repo | Licencia | HEAD rama def. | Estado |
+|---|---|---|---|
+| [PQClean/PQClean](https://github.com/PQClean/PQClean) | **SIN licencia en la raíz** (`ls-tree` = `BADGES.md`, `CONTRIBUTING.md`, `README.md`, `SECURITY.md`); el licenciamiento es **por esquema**, en subdirectorios | 2026-08-04, rama `master` | **RETIRADO Y ARCHIVADO EN SÓLO LECTURA** |
+| [rustpq/pqcrypto](https://github.com/rustpq/pqcrypto) | **SIN licencia en la raíz** | 2026-09-16 | La vía Rust. Vivo, pero sin concesión declarada en raíz |
+
+> **PQClean es el primer proyecto muerto de esta red que responde él mismo la pregunta
+> «¿hay un hermano `-core`/`-native`?».** Su README lleva un **mapa de sucesión por algoritmo**:
+> ML-KEM → [`mlkem-native`](https://github.com/pq-code-package/mlkem-native), ML-DSA →
+> [`mldsa-native`](https://github.com/pq-code-package/mldsa-native), SLH-DSA →
+> [`slhdsa-c`](https://github.com/pq-code-package/slhdsa-c), cobertura amplia →
+> [`liboqs`](https://github.com/open-quantum-safe/liboqs), más punteros para Falcon/FN-DSA, HQC y
+> Classic McEliece. Y añade el aviso que ningún repo se pone: *«list reflects the landscape at
+> archival time and may go stale»*. **Regla: antes de declarar muerto un proyecto, LEER SU README —
+> a veces el mapa ya está escrito.**
+>
+> **Y el defecto que esconde:** PQClean **no tiene licencia en la raíz** porque licencia por esquema.
+> Un filtro de licencia-en-raíz puntúa como *sin licencia* **la colección de implementaciones de
+> referencia más citada del plano**. Tres repos del plano comparten la forma (PQClean,
+> `rustpq/pqcrypto`, `veorq/awesome-post-quantum`).
+
+### ⚠️ OCTAVA FORMA DEL DEFECTO DE LICENCIA — **CEGUERA A LA NEGACIÓN** (`aws/aws-lc`)
+
+El clasificador por bytes de esta KB —el que cinco pases han ido afinando contra el badge y contra
+`NOASSERTION`— **clasificó `aws/aws-lc` como GPL**. Es falso, y la causa es nueva: **la única
+aparición de GPL en el fichero es la frase que lo RECHAZA.** Líneas 123-126:
+
+> *«The Jitter Entropy library is dual-licensed under a BSD-style license and the GNU General Public
+> License Version 2. **Amazon expressly elects to distribute the package under the 3-Clause BSD
+> License and NOT under GNU General Public License Version 2.**»*
+
+Las siete formas anteriores eran sobre **dónde vive** el texto (badge que apunta a nada,
+`NOASSERTION` que esconde algo permisivo, Apache **modificada**, SPDX **parcial** de un dual,
+licencia que **depende de la rama**…). Esta octava es sobre **la polaridad**: el texto nombra una
+licencia **para descartarla**, y un matcher de tokens lee el rechazo como adopción.
+
+**REGLA, y hay que copiarla a las doce industrias: UN CLASIFICADOR DE LICENCIAS DEBE LEER LA FRASE,
+NO EL TOKEN.** Antes de clasificar cualquier acierto de copyleft, comprobar en ±2 líneas si hay
+negación (`NOT under`, `expressly elects`, `except`, `does not apply`, `is not licensed under`).
+Sin eso se descarta **una librería que trae ML-KEM y que commiteó el día anterior al pase**.
+
+**Y la causa de fondo, que generaliza:** el `LICENSE` de 20.338 B de `aws-lc` **no es una concesión,
+es la NARRATIVA de un linaje de forks** (`aws-lc` ← BoringSSL ← OpenSSL) que nombra ISC, Apache-2.0,
+SSLeay, BSD-3, MIT y GPL-2(rechazada), cada una para una parte del árbol. **Un fichero de licencia
+largo en un fork es un MAPA, no una concesión: se parsea por secciones, no por palabras clave.**

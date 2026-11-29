@@ -242,3 +242,57 @@ fichero.
    con la frontera AGPL/`enterprise/` entendida y presupuestada.
 4. **Versionado de lago**: lakeFS está vetado para entrega. Iceberg + Delta (Apache-2.0) cubren
    snapshot y time-travel sin salir de lo permisivo.
+
+---
+
+## Pase 15 (2026-11-29) — **PKI y ciclo de vida de certificados**: donde la migración PQC aterriza de verdad
+
+La migración post-cuántica no se ejecuta en la librería de cripto: se ejecuta en **la plataforma que
+emite, rota y revoca certificados**. Ése es el sistema personalizable sobre el que el estudio pone
+IA y automatización, igual que Odoo en ERP u OpenMRS en salud. Licencias **leídas en bytes**, fecha
+= **HEAD de la rama por defecto**.
+
+| Plataforma | Repo | Licencia (bytes leídos) | HEAD rama def. | Qué es y qué implica para el estudio |
+|---|---|---|---|---|
+| **step-ca** | [smallstep/certificates](https://github.com/smallstep/certificates) | **Apache-2.0** íntegra (11.351 B) | 2026-11-26 | **La opción permisiva del tier y la recomendada por defecto.** CA online con ACME, provisioners y automatización. Rama `master` |
+| **cert-manager** | [cert-manager/cert-manager](https://github.com/cert-manager/cert-manager) | **Apache-2.0** íntegra (11.357 B) | **2026-11-29 (el día del pase)** | El controlador de certificados de facto en Kubernetes (proyecto CNCF). **Es el punto donde un perfil PQC se aplica a miles de workloads sin tocar las apps.** Rama `master` |
+| **OpenBao** | [openbao/openbao](https://github.com/openbao/openbao) | **MPL-2.0** (15.958 B) | 2026-11-26 | Custodia de claves y secretos. **El fork de la Linux Foundation que SÍ es open source** — ver la trampa de abajo |
+| **EJBCA Community** | [Keyfactor/ejbca-ce](https://github.com/Keyfactor/ejbca-ce) | **LGPL** (26.436 B) | 2026-08-31 | La PKI empresarial open source más completa (CA, VA, RA, soporte HSM). **Copyleft LGPL**: se enlaza, no se absorbe. 3 meses sin mover |
+| **Dogtag PKI** | [dogtagpki/pki](https://github.com/dogtagpki/pki) | **LGPL** (18.092 B) | 2026-11-25 | La PKI del ecosistema Red Hat/IdM. **LGPL** también. Rama `master` |
+
+> **El tier de plataformas PKI está dominado por LGPL, no por MIT/Apache** — al contrario que la capa
+> de algoritmos, que es permisiva entera. Para un encargo de Globant eso define la arquitectura: **el
+> motor PQC (MIT/Apache) se compone libremente; la PKI copyleft se enlaza y se habla por API**, y las
+> dos piezas Apache-2.0 del tier (`step-ca` y `cert-manager`) son por donde se entra cuando el cliente
+> no quiere copyleft en su árbol.
+
+### ⚠️ La trampa de licencia de este tier: **`UNRECOGNISED` de 4.942 B no es «falta licencia», es «source-available»**
+
+El clasificador por bytes devolvió **`UNRECOGNISED`** sobre
+[`hashicorp/vault`](https://github.com/hashicorp/vault) (4.942 B). No es un fallo del clasificador:
+es **BUSL-1.1 (Business Source License)**, y los parámetros del fichero dicen exactamente lo que un
+estudio de servicios necesita saber:
+
+- **`Licensor: International Business Machines Corporation (IBM)`** — no HashiCorp. IBM es ahora el
+  licenciante del producto.
+- **`Additional Use Grant`**: permite uso en producción **siempre que no se ofrezca el software a
+  terceros «on a hosted or embedded basis in order to compete with IBM Corp's paid version(s)»**.
+
+Es decir: **Vault no es adoptable para un servicio gestionado ni para embeberlo en un producto del
+cliente que compita con la versión paga.** Y el sustituto no se busca, ya existe y es un **fork de
+fundación**: `openbao/openbao`, **MPL-2.0**, cuyo propio `LICENSE` sigue abriendo con
+*«Copyright (c) 2015 HashiCorp, Inc.»* — el punto de bifurcación, visible en los bytes.
+
+**REGLA: cuando el clasificador diga `UNRECOGNISED` sobre un repo famoso, sospechar un
+RE-LICENCIAMIENTO a source-available y BUSCAR EL FORK DE FUNDACIÓN.** `UNRECOGNISED` es una señal
+para leer, no un fallo para ignorar. Es la misma avería que `technology-kb` p14 midió arriba del
+stack (lakeFS BUSL-1.1, Airbyte y Soda con Elastic License 2.0): **el piso de producto desplegable
+es donde vive lo no-open-source.**
+
+### Y la confirmación cruzada del arreglo *Mozilla-primero*
+
+`openbao/openbao` **nombra «GNU Affero General Public» en su línea 77**, dentro de la definición de
+*Secondary License* que todo MPL-2.0 incluye. El clasificador lo leyó **correctamente como MPL-2.0
+porque prueba Mozilla ANTES que Affero** — el arreglo que `retail-kb` p10 encontró en `ecologits`.
+**Primera validación del arreglo fuera de retail, en otra industria y sobre otro repo.** Sin ese
+orden, la plataforma de custodia de claves del tier quedaría condenada como copyleft de red.

@@ -476,6 +476,43 @@ sistema de gestión **auditable e integrado**.
 > primaria **esto es un hueco, no una oportunidad cuantificada** — se vende el mecanismo (linaje
 > auditable, contrato en CI), no el porcentaje.
 
+
+#### Pase 15 (2026-11-29) — PQC: **Norteamérica avanzó, y rompe la racha de dos industrias retirándose**
+
+> **Confianza:** sólo fuentes secundarias. `digital-strategy.ec.europa.eu`, `www.ncsc.gov.uk` y
+> `www.gov.br` **no resuelven DNS** en esta sesión (fuera de la allowlist de red), así que **ninguna
+> fecha de este plano se verificó en el documento oficial**. Se etiqueta la corroboración; no se
+> simula lectura primaria.
+
+**NIST IR 8547 quedó FINAL el 2026-10-27** (corroborado por ≥4 fuentes secundarias). Lo decisivo es
+que **la versión final ENDURECIÓ el borrador de 2024**:
+
+- Todo algoritmo de clave pública cuántico-vulnerable aprobado queda **deprecado después de 2030** y
+  **prohibido después de 2035**, **con independencia del tamaño de clave**.
+- El borrador sólo aplicaba el escalón 2030 a los parámetros de 112 bits, y dejaba **P-256,
+  RSA-3072 y Ed25519** tranquilos hasta 2035. **La final eliminó ese hueco**: esos tres parámetros
+  —los que están de hecho desplegados— **entran en el escalón de 2030**.
+- Federal, vía Executive Order + memo de OMB: **establecimiento de clave PQC para HVA y sistemas de
+  alto impacto antes del 2030-12-31**, y **firma digital PQC antes del 2031-12-31**.
+- **Lo que IR 8547 NO dice:** cuánto dura el estatus de *legacy use* para esos algoritmos. Queda
+  abierto y no se debe vender como resuelto.
+- **Híbridos: las fuentes se contradicen.** Una aclaración del `pqc-forum` de 2024 decía que la
+  prohibición de 2035 no pretendía cubrir esquemas híbridos que incluyan un PQC aprobado; sobre si
+  la **deprecación de 2030** alcanza a los híbridos **no hay acuerdo entre fuentes**. No fijar un
+  contrato sobre este punto sin leer la tabla oficial.
+
+**Por qué importa para esta KB más allá del plano:** `retail-kb` p10 midió el retroceso de NA en
+FSMA 204 y `technology-kb` p13 el de la Regla del Título II de la ADA (+1 año). **Éste es el primer
+plazo norteamericano que esta KB ve ENDURECERSE en tres pases consecutivos**, y además sin litigio
+de por medio. La hipótesis «NA siempre se retira» queda falsada: **depende de si la obligación es
+sobre una conducta observable (accesibilidad, trazabilidad) o sobre un ARTEFACTO TÉCNICO
+sustituible (un algoritmo). El artefacto no se puede posponer negociando.**
+
+**Oportunidad concreta, y es la de menor fricción de las cuatro regiones:** el deber federal 2030/2031
+es **sobre inventario y sustitución**, no sobre opinión. Un CBOM con clasificación de confidencialidad
+≥10 años es un entregable medible, y el escalón de 2030 ahora **incluye P-256 y RSA-3072**, que es
+literalmente todo el parque TLS instalado.
+
 ### EMEA
 
 > **Actualización del pase 10 (2026-11-23).**
@@ -823,6 +860,48 @@ avanzan **perdiendo visibilidad del dato que los alimenta**. Para EMEA eso convi
 argumento de soberanía, no sólo de calidad: **saber de dónde salió el dato y dónde está es el mismo
 trabajo técnico.**
 
+
+#### Pase 15 (2026-11-29) — PQC: **el primer hito de la UE cae en 32 días, y NO obliga a las empresas**
+
+> **Confianza:** secundaria. El texto del NIS Cooperation Group no se pudo leer (`ec.europa.eu` no
+> resuelve en esta sesión). Las fechas están corroboradas por ≥5 fuentes secundarias concordantes.
+
+**Coordinated Implementation Roadmap for the Transition to PQC**, adoptado en **junio de 2025** por
+los Estados miembros con apoyo de la Comisión, tras la **Recomendación (UE) 2024/1101** (abril 2024).
+
+| Hito | Fecha | Qué exige |
+|---|---|---|
+| Milestone 1 | **2026-12-31** | Todos los Estados miembros implementan los *First Steps*, establecen **hoja de ruta nacional inicial** e **inician** planificación y pilotos para casos de uso de riesgo **alto y medio** (inventarios criptográficos y mapas de dependencia) |
+| Milestone 2 | **2030-12-31** | Casos de uso de **alto riesgo** totalmente migrados; mejoras *quantum-safe* **activadas por defecto** |
+| Milestone 3 | **2035-12-31** | **Riesgo medio** completado y riesgo bajo en lo factible |
+
+**⚠️ EL PUNTO QUE EVITA SOBREVENDER, Y HAY QUE DECIRLO EN LA PRIMERA REUNIÓN: el Milestone 1 obliga
+a los ESTADOS MIEMBROS, NO A LAS EMPRESAS.** La Recomendación 2024/1101 y el roadmap se dirigen a los
+Estados; **no crean por sí mismos una obligación horizontal para toda empresa europea**. Es la misma
+distinción que `retail-kb` p10 tuvo que hacer en NA entre fechas de **programa** (Circular Action
+Alliance) y fechas de **estatuto**. Vender «el 31 de diciembre vence tu inventario» a un cliente
+privado de la UE es incorrecto; lo correcto es que **su regulador sectorial y sus clientes públicos
+empezarán a pedirlo a partir de esa fecha**, y que NIS2 es la vía por la que aterriza.
+
+- **Alto riesgo** = compromiso dañino a **10+ años** / confidencialidad exigida ≥10 años, o impacto
+  significativo. Sectores nombrados: **energía, telecomunicaciones, finanzas, salud, agua,
+  transporte**.
+- **Nacional, corroboración más débil (una fuente por país):** Alemania con **inventario
+  criptográfico completo a fin de 2026**; Italia con **hoja de ruta nacional a fin de 2026**.
+  Verificar en documentos nacionales antes de citar a un cliente.
+- **Disenso registrado:** el *task force* del CEPS **cuestionó públicamente** la fecha de 2035 y el
+  criterio de priorización. El plazo no es consenso técnico pacífico.
+
+**Reino Unido (NCSC, publicado marzo 2025) — y aquí sí hay fechas que muerden al sector privado:**
+**2028** = completar descubrimiento y evaluación, definir estrategia de migración y tener **plan
+inicial que cubra la TOTALIDAD del parque**; **2031** = ejecutar las migraciones de máxima
+prioridad; **2035** = migración completa de todos los sistemas, productos y servicios. El NCSC
+**admite** que algo de legado será difícil para 2035.
+
+**La oportunidad EMEA es el hito de 2028 del NCSC, no el de 2026 de la UE:** «plan que cubra la
+totalidad del parque» es exactamente un CBOM con priorización, es auditable, y tiene un destinatario
+que ya lo pide por escrito.
+
 ### APAC
 
 > **Actualización del pase 10 (2026-11-23) — el mapa regulatorio, por país y con fechas.**
@@ -1136,6 +1215,44 @@ reporta **93%** de empresas APAC que reconocen que la IA obliga a mirar calidad 
 dato, con el seguimiento muy por detrás; y **49%** que señalan infraestructura insuficiente para
 dato en tiempo real como barrera. **El discurso ya está ganado en la región; lo que falta es el
 artefacto auditable.**
+
+
+#### Pase 15 (2026-11-29) — PQC: **Australia tiene el plazo más temprano del mundo y es la única hostil al híbrido**
+
+> **Confianza:** secundaria; trackers y consultoras. Donde las fuentes se contradicen, se dice.
+
+- **Australia (ASD) — el plazo real más agresivo del planeta:** **cesar criptografía asimétrica
+  tradicional a FIN DE 2030**, cinco años antes del 2035 de UE/UK/NIST. Pasos intermedios: plan de
+  transición refinado hacia **fin de 2026** y **comienzo de la transición en sistemas críticos a fin
+  de 2028**. **⚠️ ASD NO RECOMIENDA esquemas híbridos** (no los prohíbe). **Su carácter obligatorio
+  está DISPUTADO entre fuentes**: una lo da como vinculante para sistemas de gobierno, otra califica
+  la guía de no vinculante. Decirlo así al cliente.
+- **Singapur — dos vías, y la vinculante no menciona cuántica:** el *Quantum-Safe Migration
+  Handbook* de la **CSA** fija para dueños de **CII**: **planes de migración al 2027-03-31**,
+  **compra *quantum-safe-ready* desde el 2028-01-01** y **migración completa a fin de 2031**. **El
+  Handbook es NO obligatorio, y el vinculante *Cybersecurity Code of Practice* NO tiene requisito
+  cuántico** — la misma distinción programa-vs-estatuto que hubo que hacer en NA y la UE. Aparte,
+  **MAS** declaró el **2026-07-28** que emitiría expectativas supervisoras **durante 2026**:
+  **SIN CONFIRMAR si ya se emitieron** — quedan 32 días del año y es una pregunta abierta concreta
+  para el próximo pase.
+- **Japón (CRYPTREC):** guía PQC de **abril 2025** y **ML-KEM incorporado a la lista de cifrados
+  aprobados**. Hoja de ruta de migración del gobierno nacional esperada **~mayo 2027**. Transición
+  completa estimada **~2035**, pero **un tracker lo marca TBD: tratar 2035 como ESTIMACIÓN, no como
+  fecha**.
+- **Corea del Sur (KpqC):** **4 algoritmos nacionales seleccionados en enero de 2025** y tres rondas
+  de pilotos de gobierno. **Ninguno está aún validado para uso gubernamental y el esquema vinculante
+  (KCMVP) tiene CERO entradas PQC.** Consecuencia de ingeniería real y facturable: **las
+  organizaciones pueden necesitar soportar NIST *y* KpqC a la vez — doble pila, no sustitución.**
+
+**Nota de continuidad:** `retail-kb` p10 declaró Japón y Corea como **brecha de cobertura** de esta
+red («ambos con esquemas maduros y ninguna obligación fechada encontrada»). **Este pase cierra parte
+de esa brecha con fechas concretas** para los dos, y la deja abierta sólo en el carácter vinculante.
+
+**Oportunidad APAC, y es la más específica de las cuatro:** **el perfil híbrido NO es un entregable
+global.** Un `X25519MLKEM768` que satisface a NIST, a la UE y a Brasil es exactamente lo que ASD **no
+recomienda**. Vender «un artefacto, cuatro regímenes» sin esa excepción es un error técnico
+localizable en Canberra. Y en Corea, el trabajo es **doble pila**, que es más caro y nadie lo está
+cotizando.
 
 ### LATAM
 
@@ -1546,6 +1663,52 @@ que por la regla del pagador (P33) **es oportunidad y no hueco** — a diferenci
 que no se pudo verificar en fuente primaria. La receta de portal público (P40) parte de CKAN con el
 AGPL declarado y de las piezas MIT de `datosgobar`, que son **el único código del plano escrito en
 la región y todavía vivo**.
+
+
+#### Pase 15 (2026-11-29) — PQC: **LATAM por delante de su narrativa por SEXTA vez, y esta vez por delante de EMEA**
+
+> **Confianza:** secundaria (`www.gov.br` no resuelve en esta sesión), pero **la página del propio
+> regulador apareció en resultados** y los identificadores normativos son nombrados y numerados por
+> ≥3 fuentes brasileñas concordantes, incluida la ANCD.
+
+**Brasil ya PUSO PQC EN PRODUCCIÓN, y eso invierte el relato por completo:**
+
+- **Instrução Normativa ITI nº 35, de 30 de enero de 2026** — implementó algoritmos post-cuánticos
+  **en los servicios de la ICP-Brasil, incluida la firma avanzada de gov.br**.
+- **`DOC-ICP-01.01` v.6.0** incorporó **ML-DSA y ML-KEM** a los estándares de la ICP-Brasil.
+- **Portaria nº 38, de 16 de junio de 2026** (DOU 2026-06-26) creó el **GTT-PQC/ICP-Brasil**, con
+  entregables nombrados: **diagnóstico de riesgo cuántico, plan de migración con cronograma,
+  propuesta de actualización normativa y estrategia híbrida clásico/post-cuántico**.
+- **Matiz que las fuentes brasileñas señalan ellas mismas y hay que respetar:** crear el grupo **no
+  equivale** a la migración completa de la ICP-Brasil; sus resultados alimentan decisiones
+  normativas **futuras**.
+
+**El contraste que debería cambiar cómo se prioriza esta región:** mientras el **primer hito de la UE
+está a 32 días y sólo pide que los Estados miembros redacten inventarios**, **Brasil metió ML-KEM y
+ML-DSA en una PKI nacional hace diez meses**, con instrumento normativo numerado y fechado. En este
+plano **LATAM no va por detrás de EMEA: va por delante.** Es la **sexta vez consecutiva** que esta red
+de KBs encuentra a LATAM adelantada a su narrativa, así que **la hipótesis por defecto «allí no pasa
+nada» debe considerarse refutada y dejar de usarse como supuesto de trabajo.**
+
+**México — sin obligación fechada, pero con movimiento institucional:** un estudio académico regional
+indica que **México aún no ha desarrollado estrategia nacional** en la materia; *Expansión*
+(2026-10-20) reporta la creación de un **Consejo Consultivo** de cómputo cuántico que vigilará la
+seguridad de la industria. La recomendación operativa que circula (vía IQSEC, proveedor) es la de
+siempre: **empezar por el inventario de algoritmos, llaves y certificados**. **No hay fecha
+obligatoria que vender.**
+
+**Chile, Colombia y Argentina — BRECHA DE COBERTURA DECLARADA, NO BAJA ACTIVIDAD.** Una búsqueda
+dirigida en español y portugués sobre política cuántica/post-cuántica **no devolvió NADA** para Chile
+ni Colombia, y nada para Argentina en este plano. **Eso es un hueco de mi medición, no una ausencia
+comprobada** — y es relevante porque esta misma KB registra a Chile como líder regional de IA
+(Latam-GPT). **Trabajo nombrado para el próximo pase: CSIRT de Chile, MinTIC de Colombia y los
+instrumentos del ITI brasileño leídos en el DOU directamente.**
+
+**Oportunidad LATAM:** Brasil es el **único caso del mundo, entre los medidos en este pase, donde un
+regulador nacional ya emitió el instrumento Y ya desplegó los algoritmos en un servicio ciudadano
+masivo**. Eso convierte a la ICP-Brasil en **referencia de implantación citable ante reguladores de
+otras regiones** — un activo de credibilidad que no se compra, y que el estudio puede usar en una
+conversación EMEA o APAC donde todavía todo es hoja de ruta.
 
 ## Posicionamiento Globant
 

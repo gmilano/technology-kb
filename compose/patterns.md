@@ -1382,3 +1382,101 @@ conservar, poniéndolo en el catálogo Apache-2.0 y en servicios propios que hab
 **`datosgobar/portal-andino`** (52 ★, MIT, parado 2025-10-08) es la distribución argentina de CKAN
 ya empaquetada: útil como referencia de integración, **pero parada hace 13 meses** — se mira, no se
 hereda.
+
+---
+
+## Pase 15 (2026-11-29) — recetas del plano **post-cuántico**
+
+Todas las piezas citadas fueron verificadas en este pase: existencia por `ls-remote`, licencia leída
+en bytes, fecha = HEAD de la rama por defecto.
+
+### P41 — El **CBOM que declara su propio punto ciego** (la receta base, y la que evita el fraude)
+
+**Piezas:** [`cbomkit/sonar-cryptography`](https://github.com/cbomkit/sonar-cryptography)
+(Apache-2.0, 1.872 ficheros) como motor + [`cbomkit/cbomkit`](https://github.com/cbomkit/cbomkit)
+(Apache-2.0) para escanear repos git y emitir CBOM + **CycloneDX 1.6 / ECMA-424**
+([`CycloneDX/specification`](https://github.com/CycloneDX/specification), Apache-2.0) como formato +
+[`lashlux96/cbom-scout`](https://github.com/lashlux96/cbom-scout) (MIT) con `--fail-on-vulnerable`
+como **gate de CI ya hecho** (exit 1 ante cripto Shor-vulnerable).
+
+**Cableado:** `sonar-cryptography` corre en el pipeline sobre el repo → `cbomkit` consolida a CBOM
+CycloneDX → `cbom-scout --fail-on-vulnerable` rompe el build → el CBOM se archiva como evidencia
+fechada.
+
+**⚠️ LA PARTE QUE NO ES OPCIONAL, y es la lección del 30-40% de p13 aplicada a este plano:
+`sonar-cryptography` sólo detecta criptografía en **Java y Python**.** Un CBOM que no emita una
+categoría explícita **`no-escaneado`** para Go, Rust, C/C++, .NET, firmware y dependencias binarias
+está **afirmando cobertura que no tiene**. La regla de p13 se traslada literal: **un informe que
+devuelve un porcentaje de cumplimiento sin categoría de «no cubierto» miente por construcción.**
+Para C/C++ y binarios hay que decir que **no hay herramienta abierta** y presupuestar inspección
+manual.
+
+### P42 — **Un artefacto, cuatro regímenes** — con la excepción australiana escrita en el contrato
+
+**Piezas:** [`open-quantum-safe/oqs-provider`](https://github.com/open-quantum-safe/oqs-provider)
+(MIT) sobre [`openssl/openssl`](https://github.com/openssl/openssl) (Apache-2.0) para terminación
+TLS **híbrida X25519MLKEM768 sin escribir cripto**; alternativa en C
+[`aws/aws-lc`](https://github.com/aws/aws-lc) (Apache-2.0 **o** ISC) que ya integra
+`mlkem-native`/`mldsa-native`; firma **ML-DSA** vía
+[`bcgit/bc-java`](https://github.com/bcgit/bc-java) (MIT) en backend JVM o
+[`pq-code-package/mldsa-native`](https://github.com/pq-code-package/mldsa-native) (Apache-2.0) en C;
+Go vía [`cloudflare/circl`](https://github.com/cloudflare/circl) (BSD-3).
+
+**Cableado:** un único perfil criptográfico (ML-KEM-768 para establecimiento de clave, ML-DSA para
+firma) + **cuatro paquetes de evidencia distintos y nada más**: tabla de IR 8547 para NA, hoja de
+ruta del NIS CG / NCSC-2028 para EMEA, lista CRYPTREC + CII Handbook para APAC, `DOC-ICP-01.01` v6.0
+para LATAM. **La cripto es idéntica bit a bit; sólo cambia la portada.**
+
+**⚠️ EXCEPCIÓN QUE INVALIDA LA RECETA EN UNA REGIÓN: ASD (Australia) NO RECOMIENDA híbridos.** Para
+un encargo australiano hay que planificar **PQC puro** y un plazo de **fin de 2030**, no 2035. No
+vender el mismo perfil en Canberra.
+
+### P43 — **Emisión PQC sobre una PKI adoptable** (y no sobre la que ya no es open source)
+
+**Piezas:** [`smallstep/certificates`](https://github.com/smallstep/certificates) (step-ca,
+**Apache-2.0**) o [`Keyfactor/ejbca-ce`](https://github.com/Keyfactor/ejbca-ce) (**LGPL** — se
+enlaza, no se absorbe) como CA + [`cert-manager/cert-manager`](https://github.com/cert-manager/cert-manager)
+(**Apache-2.0**, commit el día del pase) para aplicar el perfil a miles de workloads sin tocar las
+apps + [`openbao/openbao`](https://github.com/openbao/openbao) (**MPL-2.0**) para custodia de claves.
+
+**⚠️ NO usar `hashicorp/vault`: es BUSL-1.1 con `Licensor: IBM` y una cláusula que prohíbe ofrecerlo
+a terceros en hosted o embebido para competir con la versión paga.** Para un estudio de servicios eso
+es exactamente el caso de uso. **OpenBao es el fork de fundación y es el que se cotiza.**
+
+**Cableado:** `cert-manager` como punto único donde cambia el perfil → emisión por step-ca/EJBCA →
+claves en OpenBao → el CBOM de P41 verifica que lo emitido coincide con lo inventariado. **Este es el
+sitio donde la migración ocurre de verdad**: no en la librería, sino en quien emite y rota.
+
+### P44 — El **agente que propone y jamás mergea**, calibrado contra una medición de fracaso
+
+**La evidencia que fija el diseño:** [`aalquwayfili/pqc-migration`](https://github.com/aalquwayfili/pqc-migration)
+(Apache-2.0) midió **160 intentos** en 4 configuraciones de agente local: **12 parches finales pasan
+la verificación local y FALLAN los requisitos externos**. Y el issue #9 de
+[`SeivenBell/tq-ledger`](https://github.com/SeivenBell/tq-ledger) (Apache-2.0) argumenta que **el
+descubrimiento es un commodity**: un agente que sólo *encuentra* cripto vulnerable no supera a un
+escáner estático.
+
+**Por tanto el agente NO hace el descubrimiento ni tiene permiso de merge.** Cableado: CBOM de P41
+(determinista) → el agente **propone un diff** y **justifica la prioridad** (confidencialidad ≥10
+años, vida del certificado, exposición) → **gate de interoperabilidad obligatorio: el parche debe
+negociar contra una SEGUNDA implementación independiente** (`liboqs` ↔ `aws-lc` ↔ `bc-java`), que es
+precisamente el requisito externo que los 12 parches del estudio incumplieron → revisión humana →
+merge. Base opcional:
+[`oscarnoblesse/quantum-analyst-ai`](https://github.com/oscarnoblesse/quantum-analyst-ai)
+(Apache-2.0, 474 ficheros) ya trae inventario CBOM, riesgo **Mosca** y demostrador híbrido, pero **se
+declara en desarrollo**: se usa como andamio, no como producto.
+
+### P45 — La **priorización por Mosca**, que es el entregable que nadie puede amortizar (y por eso se cobra)
+
+El trend 51 mide que la capa de decisión está vacía **porque es a medida por organización**. Eso la
+convierte en el servicio, no en el software. **Cableado:** CBOM de P41 → clasificar cada activo por
+**años de confidencialidad requeridos** y **vida del certificado** → aplicar el **teorema de Mosca**
+(si *vida de los datos* + *tiempo de migración* > *tiempo hasta el ordenador cuántico*, ya se va
+tarde) → salida: una lista ordenada de qué se mueve antes de **2030** (escalón de IR 8547 — y ahora
+**incluye P-256 y RSA-3072**, o sea todo el parque TLS instalado) y qué puede esperar a **2035**.
+
+**El argumento que hace vendible esto HOY, con plazo a cuatro años: *harvest now, decrypt later*.**
+El tráfico y los documentos capturados hoy se descifran después, así que para cualquier dato con
+confidencialidad **≥10 años** el plazo efectivo **ya venció**. Es el único argumento del plano que no
+depende de una fecha regulatoria — y por tanto el único que funciona igual en las cuatro regiones,
+**incluidas México, Chile, Colombia y Argentina, donde no hay obligación fechada que citar.**

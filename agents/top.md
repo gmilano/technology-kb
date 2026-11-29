@@ -446,3 +446,44 @@ dice que está.
 que se despliega para un cliente es decisión de arquitecto, no de default. (2)
 [defog-ai/sqlcoder](https://github.com/defog-ai/sqlcoder) (4.046 ★, Apache-2.0) **no se tabula como
 agente**: es un modelo, y su último push es de **2024-05-23**.
+
+---
+
+## Pase 15 (2026-11-29, 22:40 UTC) — el plano de la **criptografía post-cuántica (PQC)**
+
+**Censo de vocabulario hecho ANTES de buscar, como manda el método:** 26 términos del plano
+(`post-quantum`, `poscuántica`, `PQC`, `CBOM`, `ML-KEM`, `ML-DSA`, `liboqs`, `Kyber`, `Dilithium`,
+`SPHINCS`, `crypto-agility`, `HNDL`, `harvest now`, `FIPS`, `HSM`, `PKI`, `ACME`, `mTLS`, `TLS`,
+`X509`…) → **0 menciones en 7.851 líneas y 14 pases**. Contraste que define el plano: **`SBOM` = 64
+menciones pero `CBOM` = 0** — esta KB tenía el inventario del *software* y nunca había mirado el
+inventario de la *criptografía*.
+
+**Las 9 apariciones de `quantum` eran la trampa de nombre de org** que esta KB ya había registrado
+tres veces (`sandbox-quantum/switch`), sin notar nunca que **SandboxAQ es justamente una empresa de
+descubrimiento criptográfico**. La trampa estaba bien anotada; la pista comercial que contenía, no.
+
+### Agentes del plano — **4 filas reales, y la quinta candidata NO EXISTE**
+
+Verificación: existencia por `git ls-remote` (la autoridad), fecha = **HEAD de la rama por defecto**
+(no `pushed_at`), licencia **leída del fichero en bytes**. **Estrellas = `n/d`**: en esta sesión
+`gh api` está bloqueado para repos de terceros, así que no hay número que publicar — y no se inventa uno.
+
+| Agente | Repo | Licencia (bytes leídos) | HEAD rama def. | ★ | Qué hace y qué vale |
+|---|---|---|---|---|---|
+| quantum-analyst-ai | [oscarnoblesse/quantum-analyst-ai](https://github.com/oscarnoblesse/quantum-analyst-ai) | **Apache-2.0** íntegra (11.357 B, con APPENDIX) | 2026-11-26 | n/d | Copiloto **multi-agente** de migración: inventario criptográfico **CycloneDX 1.6 CBOM**, riesgo por **Mosca**, y demostrador TLS 1.3 **híbrido X25519MLKEM768**. LLM local + MCP. **474 ficheros** — el más sustancial del tier. El propio repo se declara *en desarrollo* |
+| PQC-Guard AI | [ShahyanAhmedKiani/PQC-Guard-AI-Autonomous-Post-Quantum-Cryptography-Migration-Suite](https://github.com/ShahyanAhmedKiani/PQC-Guard-AI-Autonomous-Post-Quantum-Cryptography-Migration-Suite) | **MIT** (1.076 B) | 2026-09-13 | n/d | Agentes autónomos que escanean Python con RSA/ECC, piden a un LLM refactor a **ML-KEM** y verifican en sandbox. **24 ficheros**: es una prueba de concepto, no una suite |
+| pqc-migration *(artefacto de investigación)* | [aalquwayfili/pqc-migration](https://github.com/aalquwayfili/pqc-migration) | **Apache-2.0** íntegra (11.358 B) | 2026-10-11 | n/d | **La fila más valiosa del tier y mide un FRACASO**: *«Can Coding Agents Migrate to Post-Quantum Cryptography?»* — **160 intentos**, 4 configuraciones de agente local, y **12 parches finales pasan la verificación local pero INCUMPLEN los requisitos externos**. Es la línea de base honesta contra la que medir cualquier promesa de migración automática |
+| tq-ledger | [SeivenBell/tq-ledger](https://github.com/SeivenBell/tq-ledger) | **Apache-2.0** íntegra (11.357 B) | 2026-10-25 | n/d | **838 ficheros**. Su propio issue #9 argumenta que *el descubrimiento es un commodity y no es el cuello de botella*, así que un agente que sólo **encuentra** cripto vulnerable aporta poco sobre un escáner estático. Vale por el argumento tanto como por el código |
+
+**La quinta candidata y por qué no es una fila:** `johannschiffer/quantumsentry-mcp` —sujeto de un
+artículo publicado en DEV.to (*«How to Audit and Migrate Codebases to NIST Post-Quantum Cryptography
+with AI Agents: A QuantumSentry MCP Server»*)— **NO RESUELVE por `ls-remote`**. Es el **sexto slug
+muerto** de esta red de KBs y repite la forma exacta del caso `ZeroTwentyFifty` de `retail-kb` p10:
+**el artículo sobrevive al código**. El tutorial sigue indexado y enseñando a instalar un repo que
+no existe.
+
+> **Lo que se buscó y no se encontró, dicho como ausencia y no como silencio:** no hay **ningún**
+> agente de migración PQC con licencia, mantenedores múltiples y tracción medible. Los cuatro que
+> existen suman **0 estrellas comprobables**, y el más riguroso de ellos está escrito **para
+> demostrar que los agentes todavía no saben hacer esta tarea**. Quien venda hoy «migración PQC
+> automática» está vendiendo algo que la literatura del propio plano mide como no funcional.
