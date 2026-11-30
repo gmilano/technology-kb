@@ -1,7 +1,7 @@
 ---
 industry: technology
 region: Global
-updated: 2026-11-29
+updated: 2026-11-30
 ---
 
 # 🏭 Verticales de partida — Technology
@@ -296,3 +296,64 @@ es donde vive lo no-open-source.**
 porque prueba Mozilla ANTES que Affero** — el arreglo que `retail-kb` p10 encontró en `ecologits`.
 **Primera validación del arreglo fuera de retail, en otra industria y sobre otro repo.** Sin ese
 orden, la plataforma de custodia de claves del tier quedaría condenada como copyleft de red.
+
+---
+
+## Pase 16 (2026-11-30) — el tier vertical del plano i18n/l10n: **el TMS, la plataforma en la que entran humanos**
+
+Esto es el equivalente de Odoo o OpenMRS para este plano: **sistemas reales, desplegables y
+personalizables con IA encima**. Y es exactamente la capa donde **se concentra todo lo no permisivo**
+del plano, igual que el p15 midió en el *suelo de producto desplegable* (Vault BUSL, Airbyte
+Elastic-2.0) — pero **por un mecanismo distinto: aquí es copyleft, no *source-available*.**
+
+| Plataforma | Repo | Licencia **leída de los bytes** | ★ | Push | Qué es y qué implica desplegarla para un cliente |
+|---|---|---|---|---|---|
+| **Weblate** | [WeblateOrg/weblate](https://github.com/WeblateOrg/weblate) | **GPL-3.0** (35.149 B) — **NO es AGPL**, ver abajo | **6.193** | **2026-11-30** | El TMS open source dominante: *continuous localization* atada a git, 10+ formatos, sugerencias de MT, control de calidad. **GPL-3.0 no tiene cláusula de red**, así que **hospedarlo como servicio no dispara por sí mismo obligación de entregar fuente** |
+| **Pontoon** | [mozilla/pontoon](https://github.com/mozilla/pontoon) | **BSD-3-Clause** (1.525 B) | 1.682 | 2026-11-27 | El TMS con el que Mozilla localiza Firefox. **La única pieza del tier con licencia permisiva de verdad**: modificable y redistribuible sin obligación recíproca. Traducción en contexto |
+| **Tolgee** | [tolgee/tolgee-platform](https://github.com/tolgee/tolgee-platform) | **Apache-2.0 en la raíz** (11.865 B) **+ `ee/` y `/webapp/src/ee` bajo *Tolgee EE License v1*: SÓLO NO COMERCIAL** | 4.166 | **2026-11-30** | TMS orientado a *developers*, con traducción en contexto desde el propio UI. **Leer la nota de abajo antes de proponerlo** |
+| **LibreTranslate** | [LibreTranslate/LibreTranslate](https://github.com/LibreTranslate/LibreTranslate) | **AGPL-3.0** (34.523 B) | **17.886** | 2026-11-25 | El API de traducción autoalojada más popular del plano (y el repo con más estrellas de todo el plano). **Copyleft de RED**: si se expone por red a terceros, la obligación de fuente alcanza las modificaciones |
+| **inlang** | [opral/monorepo](https://github.com/opral/monorepo) | **MIT** (1.082 B) | n/d (422) | — | TMS *git-native*: el catálogo es un fichero del repo y la revisión de traducción es un PR. El encaje natural si el cliente ya vive en GitHub |
+| **Pootle** *(fin de vida)* | [translate/pootle](https://github.com/translate/pootle) | **GPL-3.0** (35.147 B) | 1.501 | 2024-08-26 | **No proponer**: su README pide mantenedores y **redirige explícitamente a Weblate** |
+| **Okapi Framework** | [okapiframework/okapi](https://gitlab.com/okapiframework/okapi) *(GitLab)* | **Apache-2.0** íntegra (11.372 B) | 10 ★ / 20 forks | 2026-11-25 | No es un TMS sino **la capa de filtros** que alimenta a cualquiera de ellos. **La pieza que un estudio puede incrustar en un producto propio sin obligación recíproca** |
+
+### Las dos trampas de este tier, y ambas se leen en los bytes
+
+**1) Weblate es GPL-3.0, no AGPL — y yo mismo lo clasifiqué mal antes de corregirlo.** Mi
+clasificador por bytes, el que cinco pases han afinado, leyó **AGPL-3.0** porque el fichero contiene
+`Affero`. La causa: **la §13 de la GPL-3.0 se TITULA literalmente «Use with the GNU Affero General
+Public License»** — es la cláusula de compatibilidad, no el objeto de la licencia. La línea 1 del
+fichero dice `GNU GENERAL PUBLIC LICENSE / Version 3`. **Y el campo SPDX de GitHub decía GPL-3.0,
+es decir, la API tenía razón y mi lectura de bytes estaba equivocada.** Afectaba a cuatro repos:
+Weblate, Translate Toolkit, amagama y translation-finder. **Consecuencia comercial de la corrección,
+que es lo que importa: el TMS dominante del sector SÍ se puede hospedar para un cliente** — la
+conclusión contraria, que es la que estaba a punto de escribir, habría descartado la pieza central
+del plano por un error de instrumento. *Discriminador correcto: la §13 de la AGPL-3.0 se titula
+«Remote Network Interaction»; la que **menciona** Affero en su §13 **no es** Affero.*
+
+**2) «Tolgee es Apache-2.0» es media verdad, y la otra mitad es exactamente el caso de uso de un
+estudio de servicios.** El `LICENSE` de la raíz **empieza con un preámbulo** antes del texto Apache:
+*«Tolgee monorepo uses multiple licenses… All content that resides under the "ee/" and
+"/webapp/src/ee" directory… is licensed under the license defined in "ee/LICENSE"»*. Y ese
+`ee/LICENSE` (4.640 B) es la **Tolgee EE License version 1**, que dice:
+
+- *«You can use software made available under this license for **non-commercial purposes only**»*
+- *«**You may not provide the software to third parties as a hosted or managed service**, where the
+  service provides users with access to any substantial set of the features or functionality»*
+- prohíbe mover, desactivar o eludir la funcionalidad de **clave de licencia**
+
+Es **la misma forma** que el p15 documentó en HashiCorp Vault (BUSL con *Additional Use Grant* que
+veta ofrecerlo hospedado), ahora en un repo cuyo badge público dice Apache-2.0. **Y la API de GitHub
+lo da `NOASSERTION`**, porque el preámbulo del monorepo le impide detectar la licencia. Tolgee es
+proponible **sólo si el despliegue excluye `ee/`**; con `ee/` incluido, hospedarlo para un cliente
+está vetado por el propio fichero. *Nota aparte: un comparativo de vendedor consultado en la
+investigación afirma que «Tolgee es MIT con 4.500 estrellas». **Ni la licencia ni la cifra.***
+
+### El AGPL cae exactamente donde más duele, y no es casualidad
+
+De las siete piezas del tier, **la única con copyleft de red es LibreTranslate** — es decir,
+**precisamente el componente cuyo propósito entero es ser llamado por red**. El TMS donde entran
+personas es GPL-3.0 (hospedable), la capa de filtros es Apache-2.0 (incrustable), y el *endpoint* de
+traducción es AGPL-3.0. Quien monte «MT autoalojada para el cliente» con LibreTranslate sin leer la
+licencia está construyendo la obligación recíproca sobre el único componente que la dispara. **La
+salida existe y es permisiva:** `argos-translate` (MIT, 6.701 ★) sirve el mismo caso offline, y
+`LTEngine` **también es AGPL-3.0**, así que no es la salida.

@@ -1,7 +1,7 @@
 ---
 industry: technology
 region: Global
-updated: 2026-11-29
+updated: 2026-11-30
 ---
 
 # 🧩 Patrones de composición — Technology
@@ -1480,3 +1480,135 @@ El tráfico y los documentos capturados hoy se descifran después, así que para
 confidencialidad **≥10 años** el plazo efectivo **ya venció**. Es el único argumento del plano que no
 depende de una fecha regulatoria — y por tanto el único que funciona igual en las cuatro regiones,
 **incluidas México, Chile, Colombia y Argentina, donde no hay obligación fechada que citar.**
+
+---
+
+# Pase 16 (2026-11-30) — recetas del plano **i18n / localización**
+
+### P46 — **El catálogo con una sola fuente de verdad de plural y género** (y por qué no se escribe a mano)
+
+**Problema que se ve en producción:** el producto despliega un único `es` y un único `en`, el plural
+está cableado con un `if (n === 1)`, y al entrar polaco (3 formas), árabe (6) o ruso (3) el catálogo
+se rompe en sitios que no aparecen en los tests.
+
+**Montaje concreto:**
+1. **Datos de locale:** [`unicode-org/cldr`](https://github.com/unicode-org/cldr) (**Unicode-3.0**)
+   como **única** fuente de reglas de plural y género. No derivar reglas propias: CLDR es el estándar
+   además del código.
+2. **Runtime:** [`unicode-org/icu`](https://github.com/unicode-org/icu) (**Unicode-3.0**) o, en JS,
+   [`formatjs/formatjs`](https://github.com/formatjs/formatjs) (**MIT por paquete** — ojo, no hay
+   `LICENSE` en la raíz: citar `packages/<pkg>/LICENSE.md` en el informe de licencias del cliente).
+3. **Extracción en build:** [`lingui/js-lingui`](https://github.com/lingui/js-lingui) (**MIT**) para
+   que el mensaje se extraiga del código y no se mantenga a mano, o
+   [`i18next/i18next`](https://github.com/i18next/i18next) (**MIT**) si el cliente ya lo tiene.
+4. **Para asimetría dura** (una lengua necesita 3 formas donde otra necesita 1):
+   [`projectfluent/fluent`](https://github.com/projectfluent/fluent) (**Apache-2.0**), que la modela
+   como ciudadana de primera clase en vez de forzar una clave por variante.
+
+**Lo que esta receta compra y hay que decirlo así:** las 9 piezas de esta capa son **permisivas sin
+excepción** (ningún copyleft), así que **todo esto es incrustable en un producto propietario del
+cliente sin obligación recíproca.** Es la capa más segura del plano desde el punto de vista legal y
+la que más gente reimplementa a mano sin necesidad.
+
+### P47 — **TMS auto-hospedado para un cliente sin heredar una obligación de red** (la receta que decide la licencia antes de la arquitectura)
+
+**La decisión, en una tabla, con la licencia leída de los bytes:**
+
+| Pieza | Licencia real | ¿Hospedable para un cliente? |
+|---|---|---|
+| [`WeblateOrg/weblate`](https://github.com/WeblateOrg/weblate) (6.193 ★) | **GPL-3.0** — **no AGPL**, su §13 sólo *menciona* Affero | **SÍ.** GPL-3.0 **no tiene cláusula de red**: hospedarlo no dispara por sí mismo entrega de fuente |
+| [`mozilla/pontoon`](https://github.com/mozilla/pontoon) (1.682 ★) | **BSD-3-Clause** | **SÍ, y sin reciprocidad alguna.** La única permisiva de verdad del tier |
+| [`tolgee/tolgee-platform`](https://github.com/tolgee/tolgee-platform) (4.166 ★) | **Apache-2.0 en raíz + `ee/` NO COMERCIAL** | **Sólo excluyendo `ee/` y `/webapp/src/ee`.** Su `ee/LICENSE` prohíbe literalmente *«provide the software to third parties as a hosted or managed service»* |
+| [`LibreTranslate/LibreTranslate`](https://github.com/LibreTranslate/LibreTranslate) (17.886 ★) | **AGPL-3.0** | **Con frontera.** Copyleft de **red**: exponerlo a terceros alcanza las modificaciones |
+| [`argosopentech/argos-translate`](https://github.com/argosopentech/argos-translate) (6.701 ★) | **MIT** | **SÍ.** La salida permisiva para MT local. *(`LTEngine` **no** lo es: también AGPL-3.0)* |
+
+**Montaje recomendado:** **Weblate** (GPL-3.0) como TMS + **Okapi** (Apache-2.0, GitLab) como capa de
+filtros a XLIFF + **argos-translate** (MIT) como motor de sugerencias. **Resultado: ni una sola
+obligación de red en el camino.** Si el cliente exige LibreTranslate por su API, **desplegarlo sin
+modificar** y mantener las modificaciones propias en un servicio separado que lo consuma.
+
+**Paso que no se puede omitir:** generar el informe de licencias **leyendo los ficheros**, y para la
+capa de modelos **declarar explícitamente la licencia de los PESOS** aparte de la del código (P48).
+
+### P48 — **MT soberana por región, con la licencia de los PESOS en el contrato** (no la del repositorio)
+
+**El fallo que esta receta previene** es el de la tendencia 60: el equipo lee `Apache-2.0` en el
+repositorio, despliega el modelo, y los **pesos** eran no comerciales.
+
+**Receta, por región, con lo verificado y lo no verificado separado:**
+
+| Región | Pieza | Licencia del **código** (leída) | Licencia de los **PESOS** |
+|---|---|---|---|
+| APAC / India | [`AI4Bharat/IndicTrans2`](https://github.com/AI4Bharat/IndicTrans2) | **MIT** (1.129 B, verificada) | citada **MIT** por listados oficiales — **no verificada**, HF inalcanzable |
+| APAC / Japón | [`pfnet/plamo-translate-cli`](https://github.com/pfnet/plamo-translate-cli) | **Apache-2.0** (11.356 B, verificada) | **PLaMo Community License** — **leída en el README del repo**, hay que leer sus términos antes de usarla comercialmente |
+| APAC / SEA | [`aisingapore/sealion`](https://github.com/aisingapore/sealion) | **no hay fichero** | **depende del modelo base**; el README advierte de restricciones comerciales si deriva de Llama3 |
+| Global permisivo | [`Helsinki-NLP/Opus-MT`](https://github.com/Helsinki-NLP/Opus-MT) | **MIT** (verificada) | citada **CC-BY-4.0** — no verificada |
+| Global permisivo | MADLAD-400 (Google) | — | citada **Apache-2.0** — no verificada |
+| **A EVITAR salvo licencia aparte** | **NLLB-200** (código en [`facebookresearch/fairseq`](https://github.com/facebookresearch/fairseq), **ARCHIVADO**) | **MIT** (verificada) | citada **CC-BY-NC-4.0**: **prohíbe uso comercial**, y la restricción **se hereda a los *fine-tunes*** |
+
+**Cláusula concreta para el contrato:** *«el proveedor declara la licencia de los pesos de cada
+modelo desplegado, por artefacto, y no la del repositorio que lo contiene»*. **Es una frase y evita
+el modo de fallo más caro del plano.** Y la regla operativa: **el modelo con más cobertura de idiomas
+del mercado (NLLB-200, 200 lenguas) es precisamente el que no se puede usar comercialmente** — quien
+compare sólo por número de idiomas elige el inutilizable.
+
+### P49 — **El traductor que propone y el evaluador que lo frena** (y nunca el mismo modelo juzgándose)
+
+**Por qué:** el *reflection workflow* de `translation-agent` hace que **el mismo LLM** critique su
+propia traducción. Es un patrón útil y **no es una compuerta de calidad**: un modelo es mal juez de
+sí mismo. El p15 ya formuló la versión criptográfica de esta regla (**el agente que propone y jamás
+mergea**, verificado contra una **segunda implementación independiente**); aquí la independencia la
+aporta un **modelo de evaluación entrenado para eso**, y los tres son **Apache-2.0**:
+
+1. **Propuesta:** [`lingodotdev/lingo.dev`](https://github.com/lingodotdev/lingo.dev)
+   (**Apache-2.0**) en CI, o el patrón de reflexión de
+   [`andrewyng/translation-agent`](https://github.com/andrewyng/translation-agent) (**MIT**)
+   **reimplementado** — el repo lleva **sin commits desde 2024-08-04**, no es dependencia.
+2. **Compuerta:** [`Unbabel/COMET`](https://github.com/Unbabel/COMET) (**Apache-2.0**) en modo
+   **QE sin referencia** —es el único modo utilizable en producción, donde no hay traducción humana
+   contra la que comparar— y [`google-research/metricx`](https://github.com/google-research/metricx)
+   (**Apache-2.0**) como **segunda opinión independiente**; estudios de 2026 los sitúan a la par en
+   correlación con juicio humano.
+3. **Regresión:** [`mjpost/sacrebleu`](https://github.com/mjpost/sacrebleu) (**Apache-2.0**) para que
+   la métrica sea **reproducible entre ejecuciones** — existe precisamente porque el BLEU casero no
+   era comparable.
+4. **Umbral y destino:** por debajo del umbral **no se publica: se encola a revisión humana en el
+   TMS** (P47). La automatización que no tiene a dónde escalar no es automatización, es publicación
+   sin control.
+
+**Lo que esta receta sí promete:** detectar regresión de calidad por par de idiomas. **Lo que no:**
+decidir **qué no se traduce**, ni aplicar la terminología de la marca — eso no existe abierto
+(tendencia 58) y es exactamente la parte que se factura.
+
+### P50 — **La lengua minoritaria como criterio de ADJUDICACIÓN** (el caso galés, y el producto con dos regímenes a la vez)
+
+**El mecanismo, que es el más limpio del plano:** el **estándar 89** de las *Welsh Language Standards
+(No. 10) Regulations 2026* (WSI 2026/99, Schedule 3) obliga al organismo público a dar a su personal
+corrector ortográfico y gramatical en galés **e interfaces en galés *donde exista una***. **Esa
+cláusula no obliga al vendedor a nada: obliga al comprador a PREFERIR el producto que la tenga.**
+Convierte la localización en **criterio de adjudicación**, no en coste de marketing. Los estándares
+**40–45** (Schedule 1, Part 1) cubren **webs y apps**; los **48–49**, redes sociales.
+
+**Montaje para ganar ese punto de la licitación:**
+1. Catálogo con **P46** (CLDR + ICU), con el galés como *locale* de primera clase y no como
+   traducción tardía.
+2. **Pontoon** (**BSD-3-Clause**) como TMS, por traducción **en contexto**: el galés institucional
+   penaliza la traducción sin contexto visual.
+3. **Okapi** (**Apache-2.0**) para extraer e inyectar sin tocar el código fuente del producto.
+4. **Evidencia** con **P49**: la licitación pide demostrar cobertura, no prometerla.
+
+**Y la pieza que se vende en Norteamérica con la misma arquitectura y el argumento inverso:** un
+producto con usuarios en **EEUU y en Quebec** vive bajo **dos regímenes opuestos dentro de un solo
+mercado** — la **EO 14224** retiró el empuje federal al acceso lingüístico, y la **Loi 96** exige
+francés en la interfaz, por defecto, en todos los elementos de cara al usuario. **Eso no lo resuelve
+un proveedor de traducción: lo resuelve una arquitectura de catálogos por jurisdicción**, en la que
+el *locale* se decide por la **jurisdicción del usuario** y no por su preferencia de navegador, y en
+la que **existe un fallback auditable** por pantalla. Es el argumento más vendible del plano porque
+**no requiere que el cliente crea en la IA**: requiere que tenga usuarios en Montreal.
+
+> **Aviso de confianza para las cuatro regiones de estas recetas:** `legislation.gov.uk`,
+> `welshlanguagecommissioner.wales`, `legisquebec.gouv.qc.ca`, `oqlf.gouv.qc.ca`, `bhashini.gov.in`
+> y `huggingface.co` **no resuelven DNS en esta sesión**. Los números de estándar y las fechas de
+> este bloque están **corroborados por fuentes secundarias y citas indexadas del articulado**, no
+> leídos en el instrumento. **No llevar una fecha de este bloque a un contrato sin releerla en la
+> fuente.**

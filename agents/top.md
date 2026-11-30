@@ -1,7 +1,7 @@
 ---
 industry: technology
 region: Global
-updated: 2026-11-29
+updated: 2026-11-30
 ---
 
 # 🎯 Agentes AI — Technology
@@ -487,3 +487,38 @@ no existe.
 > existen suman **0 estrellas comprobables**, y el más riguroso de ellos está escrito **para
 > demostrar que los agentes todavía no saben hacer esta tarea**. Quien venda hoy «migración PQC
 > automática» está vendiendo algo que la literatura del propio plano mide como no funcional.
+
+---
+
+## Pase 16 (2026-11-30) — el plano de **internacionalización y localización (i18n/l10n)**
+
+**Por qué este plano y no otro:** censo acotado **antes** de buscar, 31 términos con `-w` sobre las
+8.528 líneas de la KB: `i18n` 0, `localization`/`localisation` 0, `l10n` 0, `gettext` 0, `ICU` 0,
+`CLDR` 0, `translation` 0, `locale` 0, `pluralization` 0, `RTL`/`bidi` 0, `unicode` 0, `Weblate` 0,
+`Crowdin` 0, `Transifex` 0, `Tolgee` 0, `LibreTranslate` 0, `transcreation` 0. Sólo dos términos
+puntúan: `multilingual` 4 (todas sobre *embeddings*) y `NIS2` 1 (prosa del p15). **El contraste que
+define el plano:** esta KB ya midió **cuatro veces el COSTE del idioma** —tendencias 18, 19, 34 y
+sobre todo la 50, *«el linaje no se dice en español ni en portugués»*— y **nunca había mirado la
+herramienta**. Tenía el síntoma registrado por cuadruplicado y el instrumental en cero.
+
+### El tier de agentes: 6 filas reales, y la fila más citada del mundo está **abandonada**
+
+Estrellas y fechas **obtenidas de verdad** este pase (ver tendencia 61: corrige la regla heredada de
+p13/p15 de que eran inobtenibles). Licencia **leída de los bytes** del fichero en la rama por
+defecto, nunca del campo de la API.
+
+| Agente | Repo | Licencia (bytes) | ★ | Último push | Qué hace y qué le falta |
+|---|---|---|---|---|---|
+| **translation-agent** (Andrew Ng) | [andrewyng/translation-agent](https://github.com/andrewyng/translation-agent) | **MIT** (1.066 B) | 5.817 | **2024-08-04** | El *reflection workflow* canónico: traducir → que el LLM critique su propia traducción → reescribir con las sugerencias. **Es la referencia que todo el mundo cita y lleva 2 años y 4 meses sin un commit.** Úsese como patrón, no como dependencia |
+| **lingo.dev** | [lingodotdev/lingo.dev](https://github.com/lingodotdev/lingo.dev) | **Apache-2.0** íntegra (10.929 B, **con APPENDIX** — corta sólo por ser Markdown) | 5.396 | 2026-11-20 | CLI + acción de CI que localiza ficheros de recursos y *commitea* el resultado. El más cercano a «agente de l10n en el pipeline» con licencia permisiva y actividad real |
+| **inlang / SDK** | [opral/monorepo](https://github.com/opral/monorepo) | **MIT** (1.082 B) | **n/d** | — | TMS basado en git: el catálogo vive en el repo y el *review* de traducción es un PR. **Dos slugs, un mismo sha `e32c449`** (`opral/inlang` resuelve al mismo HEAD) y **ambos dan 422 en `search/repositories`** aunque `ls-remote` los sirve: es el falso negativo 422 de p13, no un renombrado |
+| **llm-subtrans** | [machinewrapped/llm-subtrans](https://github.com/machinewrapped/llm-subtrans) | **MIT** (1.071 B) | 670 | 2026-11-28 | Traduce subtítulos (SRT/SSA/ASS/VTT) con LLM manteniendo el *timing*. Pequeño, vivo y con un dominio acotado: el ejemplo limpio de agente de l10n que **sí** funciona porque el formato impone la segmentación |
+| **plamo-translate-cli** | [pfnet/plamo-translate-cli](https://github.com/pfnet/plamo-translate-cli) | **Apache-2.0** íntegra (11.356 B) **en el CÓDIGO** — los **pesos** van bajo *PLaMo Community License* | 365 | **2026-11-30 (el día del pase)** | El modelo de traducción que **la Digital Agency de Japón eligió para despliegue on-premise en los ministerios**. Y es el caso de laboratorio de la **décima forma del defecto de licencia**: el campo de licencia dice Apache-2.0 y es cierto *del CLI*; el README línea 77 dice que el modelo se distribuye bajo otra licencia distinta |
+| **LTEngine** | [LibreTranslate/LTEngine](https://github.com/LibreTranslate/LTEngine) | **AGPL-3.0** (34.523 B) | 216 | 2026-11-20 | API de traducción local con LLM vía `llama.cpp`, **compatible con el API de LibreTranslate**: sustituye el motor sin tocar el cliente. **Copyleft de red** — ver receta P47 antes de exponerlo a un cliente |
+
+**Lo que se buscó y NO existe, dicho como ausencia y no como silencio:** no hay **ningún** agente
+open source que haga el trabajo que de verdad se factura en l10n —**decidir qué NO se traduce**
+(nombres de producto, claves, literales técnicos), **propagar una memoria de traducción de marca** y
+**resolver el género y el plural de la lengua destino a partir del contexto de la frase origen**. Lo
+que existe son envoltorios de un LLM con un *prompt* de reflexión. **La pieza que falta no es un
+modelo: es el estado de la marca**, y por eso no está abierta (ver tendencia 58).

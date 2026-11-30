@@ -1,7 +1,7 @@
 ---
 industry: technology
 region: Global
-updated: 2026-11-29
+updated: 2026-11-30
 ---
 
 # 🗺️ Mapa de mercado — Technology
@@ -513,6 +513,48 @@ es **sobre inventario y sustitución**, no sobre opinión. Un CBOM con clasifica
 ≥10 años es un entregable medible, y el escalón de 2030 ahora **incluye P-256 y RSA-3072**, que es
 literalmente todo el parque TLS instalado.
 
+
+#### Pase 16 (2026-11-30) — i18n/l10n: **la única región donde el deber de idioma RETROCEDIÓ, y se parte en dos por dentro**
+
+**El hecho, y es el único de su tipo en las cuatro regiones:** la **Executive Order 14224** del
+**2025-03-01** designó el inglés como **lengua oficial de los Estados Unidos** y **revocó la EO
+13166** (*«Improving Access to Services for Persons with Limited English Proficiency»*, del
+2000-08-11). Un memorando del Attorney General del **2025-07-14** la implementó rescindiendo la guía
+derivada, y el sitio `lep.gov` quedó suspendido en julio de 2025. **Todas las demás regiones de este
+plano endurecieron o mantuvieron su obligación lingüística; Norteamérica la derogó.**
+
+**Lo que NO desapareció, y es lo que sostiene la demanda:** una *executive order* **no deroga una
+ley del Congreso**. Siguen vigentes el **Title VI** de la Civil Rights Act, la **§1557** de la ACA
+(sanidad), la **ADA** y la legislación **estatal**. El propio texto de la EO 14224 aclara que los
+jefes de agencia **no están obligados** a retirar materiales ya existentes en otros idiomas: deja la
+decisión a su discreción. **Traducción comercial: el presupuesto de *language access* dejó de venir
+de un mandato federal y pasó a venir del suelo estatutario y del riesgo de litigio** — que es un
+comprador distinto, más cauto y más jurídico, pero no un comprador ausente.
+
+**Y la región se parte por dentro: Quebec va en la dirección exactamente opuesta.** La *Charte de la
+langue française* reformada por la **Loi 96** impone obligaciones de **francés en la interfaz** de
+software y aplicaciones, cobertura de **todos los elementos de cara al usuario** (no una traducción
+parcial), francés **por defecto** para usuarios en Quebec, y alcanza a correos transaccionales,
+facturas y mensajes de error. Del lado laboral, un empleador no puede exigir el uso de software
+exclusivamente en otra lengua **cuando existe versión francesa**. En contratos de adhesión, la
+versión francesa debe entregarse al cliente **desde el 2023-06-01**.
+
+> **Confianza, etiquetada y no simulada (regla heredada del p15):** `legisquebec.gouv.qc.ca` y
+> `oqlf.gouv.qc.ca` **no resuelven DNS** en esta sesión, así que **nada de lo anterior sobre la Loi
+> 96 se leyó en la fuente primaria**: son fuentes secundarias, y además **mayoritariamente blogs de
+> proveedores de traducción**, que tienen interés comercial en maximizar el alcance de la norma. Dos
+> afirmaciones concretas **NO quedaron corroboradas** y no deben llevarse a una reunión: *(a)* que
+> la obligación sobre software entró en vigor en **junio de 2025**, y *(b)* un **umbral de 25
+> empleados** (rebajado desde 50). **Trabajo nombrado para un pase con red: leer la Charte en
+> Légis Québec y la guía del OQLF.** La EO 14224 sí está corroborada por múltiples fuentes
+> independientes, incluido el registro federal (90 FR 11363).
+
+**La oportunidad, y es de arquitectura y no de traducción:** un producto que se venda en EEUU **y**
+en Quebec vive bajo **dos regímenes opuestos a la vez** —uno que acaba de retirar el empuje federal
+y otro que exige paridad de interfaz— dentro de **un solo mercado norteamericano**. Eso no se
+resuelve con un proveedor de traducción: se resuelve con **una arquitectura de catálogos por
+jurisdicción**, que es precisamente la receta **P50**. Es el argumento más vendible del plano en esta
+región porque **no depende de que el cliente crea en la IA**, sino de que tiene usuarios en Montreal.
 ### EMEA
 
 > **Actualización del pase 10 (2026-11-23).**
@@ -902,6 +944,54 @@ prioridad; **2035** = migración completa de todos los sistemas, productos y ser
 totalidad del parque» es exactamente un CBOM con priorización, es auditable, y tiene un destinatario
 que ya lo pide por escrito.
 
+
+#### Pase 16 (2026-11-30) — i18n/l10n: **la región que convierte el idioma en requisito de ADQUISICIÓN, y el regulador que ya escribió sobre IA**
+
+**El hallazgo más accionable del plano entero, y es galés.** Las **Welsh Language Standards (No. 10)
+Regulations 2026** (WSI **2026/99**) fijan, en su **Schedule 1, Part 1**, los estándares **40 a 45**
+sobre **sitios web y aplicaciones** (y aclaran que **no** aplican a redes sociales, que van por los
+estándares 48 y 49). Pero la pieza que cambia una conversación de compras es el **estándar 89**
+(Schedule 3), sobre **software para el personal**: obliga al organismo a proporcionar **corrector
+ortográfico y gramatical en galés** e **interfaces en galés *donde exista una***.
+
+**Esa cláusula —*«donde exista una»*— es una obligación que viaja del comprador al proveedor.** No
+obliga a un vendedor de software a hacer nada; obliga al organismo público a **preferir** el producto
+que tenga interfaz en galés. Convierte la localización en un **criterio de adjudicación**, no en un
+coste de marketing. Es el mecanismo más limpio que ha visto esta KB para que una minoría lingüística
+genere demanda real de producto.
+
+**Y el regulador ya se pronunció sobre IA:** la Comisionada de la Lengua Galesa publicó el
+**2025-07-22** una **declaración de política regulatoria sobre la inteligencia artificial y la
+lengua galesa** (documento bilingüe). Un regulador lingüístico que escribe sobre IA **antes** de que
+el mercado se lo pida es, para un estudio, una fuente de requisitos redactados.
+
+**Irlanda: la ley existe y el estándar que la haría operable sigue sin escribirse.** El informe anual
+de la *Coimisinéir Teanga* (reportado el **2026-07-17**) dice que, **más de cuatro años después** de
+la **Official Languages (Amendment) Act 2021**, los **estándares de competencia lingüística** —la
+pieza angular que definiría *qué* servicios se ofrecen en irlandés— **siguen sin implementar**, con
+**plazos estatutarios incumplidos**, incluido el de las guías de servicios. **Es exactamente el
+patrón que esta KB ya nombró en travel p14: *la ley obliga, el esquema existe, el evaluador no está
+escrito*.** Para un estudio significa que en Irlanda **no hay todavía un requisito técnico contra el
+que construir**, y conviene decirlo en vez de vender un plazo que el propio regulador declara
+incumplido. Nota de alcance: las competencias de la Comisionada alcanzan a **organismos públicos**,
+no a empresas privadas; una empresa privada entra por **contrato con un organismo en ámbito**.
+
+> **Conflicto registrado y NO resuelto:** una guía secundaria de diseño web cita los estándares **52
+> y 57** para los deberes de web y apps, numeración que **no coincide** con las Regulations 2026.
+> **Prevalece el texto legal (40–45 y 89); no usar los números del blog.** Y el dato de cumplimiento
+> *«webs al 91%, antes 64%»* aparece en un informe de aseguramiento **sin año identificable** en la
+> fuente consultada: no citarlo con fecha.
+
+> **Confianza etiquetada:** `legislation.gov.uk` y `welshlanguagecommissioner.wales` **no resuelven
+> DNS** en esta sesión. Los números de estándar vienen de **citas textuales del articulado
+> indexadas por el buscador** —mejor que un blog de proveedor, pero **no es lectura directa del
+> instrumento**. Trabajo nombrado: leer WSI 2026/99 Schedule 1 Part 1 y Schedule 3 en la fuente.
+
+**Separación que hay que mantener para no vender humo:** la **European Accessibility Act** (plazo
+**2025-06-28**, y **2030-06-28** para servicios ya en operación antes de esa fecha) es una norma de
+**accesibilidad**, no de **idioma**. Esta KB ya midió el plano de accesibilidad en el p13: **no
+mezclar los dos planos en una propuesta**, porque el comprador y el criterio de conformidad son
+distintos. En el articulado del **DSA** revisado no aparece obligación lingüística horizontal.
 ### APAC
 
 > **Actualización del pase 10 (2026-11-23) — el mapa regulatorio, por país y con fechas.**
@@ -1254,6 +1344,52 @@ recomienda**. Vender «un artefacto, cuatro regímenes» sin esa excepción es u
 localizable en Canberra. Y en Corea, el trabajo es **doble pila**, que es más caro y nadie lo está
 cotizando.
 
+
+#### Pase 16 (2026-11-30) — i18n/l10n: **la región que PRODUJO la capa abierta del plano, y un gobierno que ya compró un modelo de traducción**
+
+**APAC no es aquí un mercado que adopta: es el sitio donde se escribió el código.** De las piezas
+permisivas de traducción medidas en este pase, **las dos más específicas por idioma son asiáticas**:
+
+| Pieza | Origen | Licencia (bytes) | Dato |
+|---|---|---|---|
+| [AI4Bharat/IndicTrans2](https://github.com/AI4Bharat/IndicTrans2) | India (IIT Madras / **Bhashini**, Digital India) | **MIT** (1.129 B) | Traducción para **las 22 lenguas constitucionales** de la India, con el corpus **BPCC** y los *benchmarks* **IN22** abiertos. El mayor esfuerzo de MT abierta por número de lenguas de un solo país |
+| [pfnet/plamo-translate-cli](https://github.com/pfnet/plamo-translate-cli) | Japón (Preferred Networks) | **Apache-2.0** en el código; **pesos bajo *PLaMo Community License*** | **La Digital Agency japonesa lo seleccionó para despliegue on-premise en los ministerios**, citando desarrollo doméstico y requisitos de seguridad. Push **el día de este pase** |
+| [aisingapore/sealion](https://github.com/aisingapore/sealion) | Singapur (AI Singapore) | **sin fichero de licencia**; README: MIT *«as much as possible»*, pero **depende del modelo base** | LLM multilingüe para lenguas del Sudeste Asiático. El caso que **documenta por escrito** la décima forma del defecto de licencia |
+
+**La compra japonesa es el dato que cambia una conversación comercial**, y hay que leerlo con
+precisión: un gobierno **eligió un modelo de traducción concreto para correr dentro de sus
+ministerios** y la razón declarada fue **procedencia doméstica y seguridad**, no calidad. Es el
+precedente más fuerte del plano de que la soberanía lingüística se compra. Contexto: el **segundo
+Plan Básico de IA** se aprobó en Consejo de Ministros el **14 de julio** (revisa el de diciembre de
+2025) y es **estrategia, no ley**; la norma japonesa —la **AI Promotion Act**— es deliberadamente
+flexible y pro-innovación, y el plan habla de *«open AI sovereignty»*, evitar dependencia de un solo
+proveedor o país.
+
+**Corea: la ley más dura de la región y dinero nombrado.** La **AI Basic Act** está **en vigor**, lo
+que convierte a Corea en **la primera jurisdicción después de la UE** con una ley integral de IA. El
+Gobierno comprometió **₩530.000 millones (~390 M USD)** para que **cinco** empresas construyan LLM
+soberanos: **Naver Cloud, SK Telecom, LG AI Research, NC AI y Upstage**. *Fuente única, verificar:*
+una de las fuentes afirma que **Naver Cloud fue excluido del programa por incumplir un requisito de
+soberanía** — no corroborado, no usarlo en una propuesta.
+
+**Indonesia y el Sudeste Asiático:** dos **Reglamentos Presidenciales** sobre IA siguen **en proceso
+de aprobación** tras consultas con la industria, con finalización **objetivo 2026** — es decir,
+**todavía no hay norma**. Modelos locales en producción: **Sahabat AI** (Indonesia) e **ILMU**
+(Malasia). Singapur empuja **SEA-LION** dentro de su *National AI Strategy 2.0*.
+
+**El dato de demanda, con su cautela:** un estudio basado en Accenture reporta que **64% de las
+empresas del Sudeste Asiático** planean aumentar la inversión en IA soberana en dos años, mientras
+**sólo 25% de las organizaciones APAC** extienden hoy la soberanía **a los modelos** y no sólo a los
+datos, con el **coste** como barrera principal. **Son cifras de consultora, no de regulador**, y el
+hueco entre esos dos números es precisamente donde entra un integrador. **No hay en la región ningún
+mandato gubernamental de usar modelos locales**: el precedente más fuerte sigue siendo la elección
+japonesa, que fue una **decisión de compra**, no una obligación.
+
+> **Hueco declarado, no silencio:** **China** quedó medida sólo por fuentes de consultora
+> (iniciativa *«AI Plus»*, 15º Plan Quinquenal 2026–2030) y **no se encontró nada específico sobre
+> obligación lingüística ni sobre herramienta de localización abierta china** en este plano. **Es un
+> hueco de mi medición, no una ausencia medida.** `bhashini.gov.in` **no resuelve DNS** en esta
+> sesión, así que el papel de Bhashini se apoya en fuentes secundarias y en el repo de AI4Bharat.
 ### LATAM
 
 > **Actualización del pase 10 (2026-11-23) — el estado legislativo, corregido por país.**
@@ -1710,6 +1846,56 @@ masivo**. Eso convierte a la ICP-Brasil en **referencia de implantación citable
 otras regiones** — un activo de credibilidad que no se compra, y que el estudio puede usar en una
 conversación EMEA o APAC donde todavía todo es hoja de ruta.
 
+
+#### Pase 16 (2026-11-30) — i18n/l10n: **la región donde el corpus se está construyendo A MANO, y con una ley detrás**
+
+**Paraguay es el caso más instructivo del plano y no aparece en ningún ranking.** La **Ley 4251/10
+«De Lenguas»** sostiene un trabajo administrativo continuo y fechado: la **Secretaría de Políticas
+Lingüísticas (SPL)** entregó en **marzo de 2026** la traducción al **guaraní** de la *Guía
+institucional digital para proveedores del Estado* (contratación pública) y del organigrama de la
+agencia de seguridad viaria, y en **mayo de 2026** la de misión, visión, política de control interno
+y valores de la **Procuraduría General de la República**. El guaraní es cooficial y **lo habla la
+mayoría de la población**: no es una lengua testimonial en un formulario.
+
+**Y el dato que conecta con la ley de la red de esta KB:** el proyecto **GuaraníA** (CIDIT) **convocó
+voluntarios** para traducir texto del castellano al guaraní **con el fin explícito de que las
+herramientas digitales manejen la lengua con naturalidad** —la convocatoria cerró el **31 de
+marzo**—. Es decir: **el corpus que falta se está generando por trabajo voluntario coordinado por el
+Estado**, no por una empresa. Encaja exactamente con el mecanismo que el p15 formuló: **se abre lo
+amortizable**. Un corpus de guaraní **se amortiza entre todos los hablantes de guaraní**, así que se
+abre; una memoria de traducción de marca no se amortiza con nadie, así que no existe abierta.
+Precedentes de software libre en la lengua: **Mageia** ofrece localización al guaraní **desde 2005**,
+hay diccionario de **LibreOffice/OpenOffice** hecho por voluntarios, y **Google Translate** añadió
+guaraní en **2022**.
+
+**México: el diagnóstico lo escribió el propio Congreso.** Un documento de la **Gaceta Parlamentaria
+(2026-06-29)** sostiene que la legislación sobre lenguas indígenas **no ha seguido el ritmo de la
+digitalización** y que a la ley *«le faltan desarrollos reglamentarios suficientes para una
+aplicación uniforme, sistemática y verificable»*. **Es una autocrítica legislativa, que vale más que
+un informe de proveedor:** nombra el hueco —falta de reglamento verificable— sin que haya que
+inferirlo. Para un estudio: en México **no hay fecha obligatoria que citar**, y conviene no
+inventarla.
+
+**La oportunidad real de LATAM en este plano, y no es traducir al español.** Toda la región
+«ya está en español», y por eso el plano parece vacío. Lo que **sí** hay es:
+
+1. **Variante y registro**, no idioma: el es-MX, es-AR, es-CO y el pt-BR difieren en tratamiento
+   (*tú/vos/usted*), terminología financiera y formato. **CLDR y ICU modelan esto y casi nadie lo
+   usa**: el 90% de los productos despliega un único `es` y acepta el coste.
+2. **Lenguas cooficiales e indígenas como requisito del sector público**, con Paraguay como el
+   caso con instrumento legal y trabajo administrativo verificable en 2026.
+3. **La asimetría que esta KB ya midió cuatro veces** (tendencias 18/19/34/50): la documentación
+   técnica, el linaje del dato y los contratos de datos **no se escriben en español ni en
+   portugués**. Eso es trabajo de localización **hacia dentro** del cliente, no hacia su mercado.
+
+> **Hueco declarado explícitamente, porque el silencio se confunde con cobertura:** se buscó en
+> español y portugués y **NO se encontró** *(a)* ningún estándar o guía de **«español neutro»** para
+> localización de software con respaldo institucional, y *(b)* **nada** sobre política de
+> localización, lenguas indígenas en servicios digitales o herramienta abierta en **Chile, Colombia
+> ni Argentina** en este plano. **Es un hueco de mi medición, no una ausencia medida**, y pesa
+> porque esta misma KB registra a Chile como referente regional de IA (Latam-GPT). Trabajo nombrado
+> para el próximo pase: el INALI mexicano, el Ministerio de Culturas de Bolivia (36 lenguas
+> oficiales) y la Secretaría de Políticas Lingüísticas paraguaya leída en su propio sitio.
 ## Posicionamiento Globant
 
 | Palanca | Por qué es defendible |

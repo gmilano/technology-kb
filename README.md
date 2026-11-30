@@ -1,7 +1,7 @@
 ---
 industry: technology
 region: Global
-updated: 2026-11-23
+updated: 2026-11-30
 ---
 
 # 💻 Technology KB
@@ -48,7 +48,14 @@ technology-kb/
     (expediente de equivalencia), 23 (registro DORA, EMEA) y 24 (cosecha de conocimiento, LATAM y
     APAC) + `repos/foundations.md` → 🧠 comprensión. **El entregable no es el código migrado: es la
     evidencia de que hace lo mismo. En el 97% de los fallos el agente cree que acertó.**
-12. **Mantenerse al día**: el curador automático actualiza este KB por rotación horaria.
+12. **Producto que se vende en más de un idioma (o en más de una jurisdicción lingüística)**:
+    `compose/patterns.md` → Receta **P46** (catálogo con una sola fuente de plural y género), **P47**
+    (TMS auto-hospedado **sin heredar copyleft de red**), **P48** (MT soberana, con la licencia de
+    los **PESOS** en el contrato y no la del repo) y **P50** (la lengua minoritaria como criterio de
+    adjudicación) + `intel/market.md` → la región que toque. **Dos avisos que ahorran un
+    rehacer: Weblate es GPL-3.0 y SÍ se puede hospedar; y el modelo con más idiomas del mercado
+    (NLLB-200, 200 lenguas) tiene los pesos CC-BY-NC, es decir NO comercial.**
+13. **Mantenerse al día**: el curador automático actualiza este KB por rotación horaria.
     `agents/trending.md` y `repos/trending.md` son **append-only**: la sección más reciente arriba
 
 ## Estado de verificación (2026-11-23 — pase 12)

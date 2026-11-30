@@ -1,9 +1,88 @@
 ---
 industry: technology
 region: Global
-updated: 2026-11-29
+updated: 2026-11-30
 ---
 
+## 2026-11-30 — pase 16 (10:40 UTC): el substrato i18n es **permisivo sin excepción**, y el incumbente del sector **no está en GitHub**
+
+**Estrellas obtenidas de verdad, y eso CORRIGE una regla heredada.** p13 y p15 concluyeron que *«las
+estrellas son inobtenibles, `gh api` está bloqueado para repos de terceros»* y escribieron `n/d` en
+todas las filas. **Es cierto sólo del endpoint por repo**: `gh api repos/{owner}/{repo}` sigue
+devolviendo **403**, pero **`gh api -X GET search/repositories -f q="repo:OWNER/NAME"` SÍ FUNCIONA** y
+devuelve `full_name`, `license.spdx_id`, `stargazers_count`, `pushed_at` y `archived`. Se midieron
+**45 repos** así. **Copiar esto a las doce industrias: las estrellas sí se pueden citar.** Límite
+real del método: **puede dar 422 en un repo público vivo** (`opral/monorepo` y `opral/inlang`, ambos
+servidos por `ls-remote`, ambos 422) — es el falso negativo que p13 ya había visto. `ls-remote` sigue
+siendo la autoridad sobre existencia; `search` sobre métricas.
+
+### La estructura del plano, en una frase: **lo permisivo es lo que define CÓMO se dice algo; lo no permisivo es lo que un estudio DESPLEGARÍA**
+
+| Capa | Repos | Licencias | Veredicto |
+|---|---|---|---|
+| **A — formato de mensaje y datos de locale** | 9 | ICU **Unicode-3.0**, CLDR **Unicode-3.0**, formatjs **MIT por paquete**, i18next/lingui/vue-i18n **MIT**, Babel **BSD-3**, Fluent **Apache-2.0** | **9 de 9 permisivas, CERO copyleft.** Es el estándar además del código |
+| **B — filtros, segmentación, XLIFF/TMX** | 3 | Okapi **Apache-2.0** *(GitLab)*, Translate Toolkit **GPL-3.0**, amagama **GPL-3.0** | La capa de más valor reutilizable, y su mejor pieza **no está en GitHub** |
+| **C — motores y modelos MT** | 11 | código MIT/MPL-2.0/Apache-2.0; **pesos, otra cosa** | Aquí la licencia **se parte en dos** |
+| **D — evaluación (COMET, sacreBLEU, MetricX)** | 3 | **Apache-2.0 las tres** | La capa que decide si el agente sirve es la más limpia |
+| **E — muerta / renombrada / fuera de plataforma** | 3 | — | Ver abajo |
+
+**NOVENA FORMA DEL DEFECTO DE LICENCIA — el manifiesto de dependencias anexado.** Mi clasificador por
+bytes puntuó **`unicode-org/icu` como GPL-3.0**. El fichero tiene **27.715 B** y su estructura es:
+línea 1 `UNICODE LICENSE V3`, línea 41 **`SPDX-License-Identifier: Unicode-3.0`** (el proyecto
+**declara su propia licencia dentro del fichero**), y línea 45 el encabezado **`Third-Party Software
+Licenses`**, tras el cual vienen ISC, BSD, MIT y **GPL** — esta última **sólo** para `config.sub` y
+`config.guess`, los scripts de autoconf, **cada uno con la excepción de Autoconf** y con el propio
+fichero confirmando que *«the condition for the exception is fulfilled»*. **ICU es Unicode-3.0
+permisiva.** La forma nueva: **el fichero declara su licencia y luego ANEXA un manifiesto de las
+licencias de sus dependencias; un clasificador que lea el fichero completo puntúa el proyecto con la
+licencia de sus dependencias.** Arreglo, barato: **si el fichero contiene `SPDX-License-Identifier:`,
+esa línea gana; y todo lo que siga a un encabezado de terceros es MANIFIESTO, no concesión.** Es la
+aplicación literal de la regla de p15 (*parsear por SECCIÓN, no por palabra clave*) con el añadido de
+que **aquí la frontera de sección es un encabezado literal y detectable por máquina.**
+
+**Y LA CAUSA RAÍZ SE UNIFICA — las cláusulas de compatibilidad NOMBRAN otras licencias.** Mi
+clasificador también leyó **Weblate, Translate Toolkit, amagama y translation-finder como AGPL-3.0**.
+Los cuatro son **GPL-3.0**. Causa: **la §13 de la GPL-3.0 se TITULA «Use with the GNU Affero General
+Public License»**. Buscar `Affero` en el cuerpo convierte **toda** GPL-3.0 en AGPL. Es **el mismo
+mecanismo** que el *Mozilla-first fix* de retail p10 (la MPL-2.0 nombra la AGPL en su definición de
+*Secondary License*) y que la ceguera a la negación del p15 (aws-lc nombra la GPL para rechazarla).
+**Enunciado general para las doce industrias: un fichero de licencia menciona todas las licencias con
+las que puede combinarse. CLASIFICAR POR EL TÍTULO (líneas 1-6), NUNCA POR LA MENCIÓN.**
+Discriminador cuando haya que mirar el cuerpo: **§13 de AGPL-3.0 = «Remote Network Interaction»;
+§13 de GPL-3.0 = «Use with the GNU Affero GPL». La que la menciona no es.** **Importa
+comercialmente:** la lectura equivocada habría descartado **el TMS dominante del sector** por
+copyleft de red que no tiene.
+
+**La API de GitHub sub-declaró 5 de 45 y sobre-declaró 0** — misma dirección que p15 (5/5 y 0), ahora
+con muestra mayor y **con las cinco causas identificadas**: preámbulo de monorepo (`tolgee`),
+manifiesto de terceros anexado (`icu`), **licencia por paquete sin fichero raíz** (`formatjs`,
+14.757 ★), **licencia por referencia** (`python-fluent`: 559 B que son el **AVISO** del APPENDIX, no
+el texto) y SPDX poco común (`cldr`, Unicode-3.0). **En un caso la API acertó y yo fallé** (Weblate),
+así que la regla *«leer siempre el fichero, nunca el campo»* se matiza: **leer el fichero Y comparar
+con el campo; la discrepancia es la señal, y no siempre gana el fichero.**
+
+**El incumbente de esta industria no está en GitHub, y eso descalifica parcialmente el método.**
+[`okapiframework/okapi`](https://gitlab.com/okapiframework/okapi) —filtros de ~50 formatos a XLIFF,
+segmentación SRX, TMX: **la pieza más reutilizable del plano para un estudio**— vive en **GitLab**,
+es **Apache-2.0 íntegra (11.372 B, con APPENDIX)** y su último movimiento fue **2026-11-25**.
+Resuelve además un **conflicto de fuentes**: su web declara **LGPL** y su FAQ **Apache-2.0** — **gana
+la FAQ, por lectura del artefacto, no por autoridad de la fuente**. Bonus del entorno: **la API de
+GitLab sí entrega estrellas y forks** (10 ★ / 20 forks). Y `omegat-org/omegat`, el slug que
+**Wikidata** publica como repositorio fuente de OmegaT, **no lo sirve GitHub**: OmegaT se desarrolla
+en **SourceForge** bajo **GPL-3.0**. **Una búsqueda de *«github trending»* omite la capa incumbente de
+esta industria por construcción.**
+
+**Corrección al instrumento que heredan los doce KBs:** en esta sesión `ls-remote` devuelve **401
+tanto para un repo inexistente como para uno no servido** — control `gmilano/zzz-does-not-exist-99`
+da el **mismo** 401 que `omegat-org/omegat`. **«No resuelve» ≠ «borrado»**; significa *«no es un repo
+público de GitHub servible desde aquí»*. Los seis slugs muertos del p15 y los seis de travel p10 se
+declararon con este instrumento y merecen la matización.
+
+**Segunda vez que se cumple la regla «leer el README antes de declarar muerto»:** `translate/pootle`
+(GPL-3.0, 1.501 ★, push 2024-08-26) **lleva su propio mapa de sucesión en el README**: *«Maintainers
+needed… Until then, users can use Weblate as an alternative.»* Misma forma que PQClean en el p15.
+
+---
 ## 2026-11-29 — pase 15 (22:40 UTC): el substrato PQC está **vivísimo**, y la octava forma del defecto de licencia es **la ceguera a la negación**
 
 **Actividad medida en la rama por defecto** (no `pushed_at`), porque `gh api` está bloqueado para

@@ -1,7 +1,7 @@
 ---
 industry: technology
 region: Global
-updated: 2026-11-29
+updated: 2026-11-30
 ---
 
 # 📡 Tendencias — Technology
@@ -1257,3 +1257,118 @@ Trabajo nombrado: re-verificar la **tabla de IR 8547**, el **texto del roadmap d
 **IN ITI nº 35** en cuanto haya red. Y segundo límite del entorno: **`gh api` está bloqueado para
 repos de terceros**, así que **las estrellas son inobtenibles — se escribió `n/d`, nunca un número**
 (confirma p13 por otra causa: alcance de sesión, no el falso negativo 422).
+
+---
+
+# Pase 16 (2026-11-30) — tendencias del plano **i18n / localización**
+
+## 58. El plano que cierra un hilo que esta KB abrió **cuatro veces**: medía el COSTE del idioma y nunca la HERRAMIENTA
+
+Censo de 31 términos con `-w` **antes** de buscar: `i18n`, `l10n`, `localization`, `gettext`, `ICU`,
+`CLDR`, `locale`, `pluralization`, `RTL`, `bidi`, `unicode`, `Weblate`, `Tolgee`, `Transifex`,
+`transcreation` → **0 menciones en 8.528 líneas**. Y sin embargo las tendencias **18, 19, 34 y 50**
+ya habían medido el coste del idioma, la 50 con el enunciado más nítido: *«el linaje no se dice en
+español ni en portugués»*. **La KB tenía el síntoma registrado por cuadruplicado y el instrumental
+en cero.** La lección de método, aplicable a los doce KBs: **cuando una tendencia se repite en varios
+pases sin que exista un plano de herramientas que la acompañe, ese plano es el siguiente a medir.**
+
+## 59. Novena forma del defecto de licencia: **el manifiesto de dependencias anexado al fichero**
+
+`unicode-org/icu` (3.656 ★, push el día del pase) puntuó **GPL-3.0** en mi clasificador. Estructura
+real de sus 27.715 B: línea 1 `UNICODE LICENSE V3`; línea 41 **`SPDX-License-Identifier:
+Unicode-3.0`**; línea 45 el encabezado **`Third-Party Software Licenses`** y, debajo, ISC, BSD, MIT y
+**GPL** — ésta **sólo** para `config.sub` y `config.guess` (scripts de autoconf), **cada uno con la
+excepción de Autoconf** y con el propio fichero certificando que la condición de la excepción se
+cumple. **ICU es permisiva.** La forma: **el fichero concede su licencia y después ANEXA el
+inventario de licencias de sus dependencias**; quien lea el fichero entero puntúa el proyecto con la
+licencia de sus dependencias. **Arreglo: si hay `SPDX-License-Identifier:`, esa línea gana; lo que
+siga a un encabezado de terceros es manifiesto, no concesión.** Aplicación literal del *parsear por
+sección* del p15, con la ventaja de que **la frontera es un encabezado detectable por máquina**.
+
+## 60. Décima forma, y es la **firma de este plano**: la licencia no es del REPO, es de **cada artefacto de pesos**, y es **transitiva**
+
+Las ocho formas anteriores trataban de **dónde** vive el texto (badge vacío, `NOASSERTION`, Apache
+modificada, SPDX parcial, licencia según la rama) o de su **polaridad** (ceguera a la negación). Ésta
+es de otra naturaleza: **el repositorio puede ser Apache-2.0 y el artefacto que de verdad se
+despliega puede ser no comercial, porque hereda la licencia del modelo base.** Dos pruebas leídas de
+los bytes:
+
+| Caso | Lo que dice el repo | Lo que dice el artefacto |
+|---|---|---|
+| `aisingapore/sealion` | **no hay fichero de licencia** (8 nombres, 404 todos); API: `NOASSERTION` | Su README: MIT *«as much as possible; however, the exact licensing terms may vary depending on the underlying base model's restrictions»* → si deriva de Llama3, *«certain restrictions on commercial use»*; remite a **la model card de cada modelo** |
+| `pfnet/plamo-translate-cli` | `LICENSE` = **Apache-2.0 íntegra**, 11.356 B; API: Apache-2.0 | README línea 77: **el modelo se distribuye bajo *PLaMo Community License*** |
+
+**SEA-LION es notable porque lo declara por escrito: el propio proyecto avisa de que la pregunta de
+licencia no se responde en su repositorio.** Y el agravante del entorno sesga en una dirección
+conocida: **`huggingface.co` no resuelve DNS en esta sesión**, así que **el artefacto permisivo (el
+código) es alcanzable y el restrictivo (los pesos) no**. Un método que lea sólo lo que alcanza
+**sobre-reporta permisividad en la capa de modelos por construcción**. Por eso NLLB **CC-BY-NC**,
+Tower **no comercial**, Opus-MT **CC-BY-4.0** y MADLAD **Apache-2.0** quedan aquí **etiquetadas como
+secundarias y no verificadas**.
+
+## 61. **Corrección a una regla heredada: las estrellas SÍ son obtenibles**
+
+p13 y p15 concluyeron que `gh api` está bloqueado para repos de terceros y escribieron `n/d` en todas
+las filas. **Es cierto sólo del endpoint por repo:** `gh api repos/{owner}/{repo}` da **403**, pero
+**`gh api -X GET search/repositories -f q="repo:OWNER/NAME"` funciona** y devuelve licencia SPDX,
+estrellas, `pushed_at` y `archived`. Así se midieron **45 repos** en este pase. **Llevarlo a las doce
+industrias.** Límite: **puede dar 422 en un repo público y vivo** (`opral/monorepo` y `opral/inlang`,
+mismo sha `e32c449`, ambos servidos por `ls-remote`, ambos 422) — el falso negativo que ya vio p13.
+**`ls-remote` es la autoridad sobre existencia; `search` sobre métricas.** Y para proyectos en
+GitLab, **la API de GitLab entrega estrellas y forks sin restricción**.
+
+## 62. La causa raíz se unifica: **las cláusulas de compatibilidad nombran otras licencias**
+
+Mi clasificador leyó **Weblate, Translate Toolkit, amagama y translation-finder como AGPL-3.0**. Los
+cuatro son **GPL-3.0**: **la §13 de la GPL-3.0 se titula literalmente «Use with the GNU Affero
+General Public License»**. Buscar `Affero` en el cuerpo convierte **toda** GPL-3.0 en AGPL. Es **el
+mismo mecanismo** que el *Mozilla-first fix* de retail p10 (la MPL-2.0 nombra la AGPL en su
+definición de *Secondary License*) y que la ceguera a la negación del p15 (aws-lc nombra la GPL para
+rechazarla). **Tres familias, un solo mecanismo. Enunciado general: un fichero de licencia menciona
+todas las licencias con las que puede combinarse; CLASIFICAR POR EL TÍTULO (líneas 1-6), NUNCA POR LA
+MENCIÓN.** Discriminador de cuerpo: **§13 de AGPL = «Remote Network Interaction»; §13 de GPL-3.0 =
+«Use with the GNU Affero GPL»**. **Y el matiz que corrige la doctrina de la KB: aquí la API de GitHub
+acertó y mi lectura de bytes falló**, así que *«leer el fichero, nunca el campo»* pasa a ser **leer
+el fichero Y comparar con el campo: la discrepancia es la señal, y no siempre gana el fichero.**
+
+## 63. El AGPL cae **exactamente** sobre el componente cuyo propósito es ser llamado por red
+
+De las siete piezas del tier vertical, **la única con copyleft de red es LibreTranslate** (17.886 ★,
+el repo más estrellado del plano) — es decir, **el *endpoint* de traducción**. El TMS donde entran
+personas es **GPL-3.0** (hospedable, sin cláusula de red); la capa de filtros es **Apache-2.0**
+(incrustable); el *endpoint* es **AGPL-3.0**. Tercera confirmación independiente del *suelo de
+producto desplegable* del p15 (Vault BUSL, Airbyte Elastic-2.0, lakeFS BUSL), **y por un mecanismo
+distinto: aquí no es relicencia *source-available*, es copyleft de red.** Refuerzo del mecanismo
+general: **se abre lo amortizable** — el formato de mensaje se amortiza entre todos los usuarios del
+planeta y es permisivo sin excepción (9 de 9); **la memoria de traducción de una marca no se amortiza
+con nadie, y no existe abierta.** *Falsador pedido por el p15 —un artefacto a medida por organización
+que aun así produzca una herramienta OSS multi-contribuyente— **no apareció en este plano**: el caso
+paraguayo (tendencia 64) es por LENGUA, no por organización, y por tanto amortizable.*
+
+## 64. **Norteamérica es la única región donde el deber de idioma RETROCEDIÓ** — y confirma la ley refinada del p15
+
+La **EO 14224** (2025-03-01) hizo del inglés lengua oficial de EEUU y **revocó la EO 13166**, con
+memorando del AG del 2025-07-14 rescindiendo la guía y `lep.gov` suspendido. **Las otras tres
+regiones endurecieron o mantuvieron; sólo NA derogó.** El p15 había refinado así la ley: *un deber
+sobre un COMPORTAMIENTO OBSERVABLE se posterga por negociación; un deber de reemplazar un ARTEFACTO
+TÉCNICO SUSTITUIBLE no.* El acceso lingüístico es un deber sobre un comportamiento, y **aquí no se
+postergó: se derogó** — el dato más fuerte a favor de la ley, no un contraejemplo. **Y la región se
+parte por dentro:** la **Loi 96** de Quebec impone francés en la interfaz en el mismo mercado
+norteamericano. **El suelo estatutario sobrevive a la EO** (Title VI, §1557 ACA, ADA, leyes
+estatales) porque **una orden ejecutiva no deroga una ley del Congreso**: el presupuesto no
+desapareció, **cambió de comprador**.
+
+## 65. El incumbente de esta industria **no está en GitHub**, y eso descalifica parcialmente el método de la red
+
+La pieza más reutilizable del plano para un estudio —**Okapi Framework**, filtros de ~50 formatos a
+XLIFF, segmentación SRX, TMX, **Apache-2.0 íntegra**, movimiento el 2026-11-25— vive en **GitLab**. Y
+**OmegaT**, el CAT libre más usado, se desarrolla en **SourceForge** bajo GPL-3.0, mientras el slug
+que **Wikidata** publica como su repositorio fuente (`omegat-org/omegat`) **no lo sirve GitHub** —
+peor que el artículo de DEV.to del p15, porque **una base de datos legible por máquinas entrega el
+slug muerto a cualquier software que la consulte**. **Un *brief* que pida «github trending» y «repo
+URL github.com/...» omite la capa incumbente de esta industria por construcción**, y conviene
+decirlo en vez de presentar la capa visible como si fuera el censo. *Corolario del instrumento:* en
+esta sesión `ls-remote` devuelve **401 tanto para un repo inexistente como para uno no servido** —
+control `gmilano/zzz-does-not-exist-99` da el mismo 401 que `omegat-org/omegat`—, así que **«no
+resuelve» ≠ «borrado»**, y los seis slugs muertos del p15 y los seis de travel p10 merecen esa
+matización.

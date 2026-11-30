@@ -1,9 +1,68 @@
 ---
 industry: technology
 region: Global
-updated: 2026-11-29
+updated: 2026-11-30
 ---
 
+## 2026-11-30 — pase 16 (10:40 UTC): el plano **i18n/l10n**, y la licencia deja de ser propiedad del repo
+
+**Puntero enfermo por QUINTA vez consecutiva, y la sonda lo cazó otra vez.** `rotation.json` decía
+`next: 6` (travel) con `last_industry: retail`, pero la sonda de frescura desmiente el puntero:
+**travel ya había corrido hoy a las 09:53** (commit `651c5d9`, *«decimosexta pasada — el plano del
+deber de cuidado»*) **sin escribir el paso 5**. Secuencia real de hoy: education 00:09, automotive
+00:58, energy 01:53, enterprise 02:59, gaming 04:02, legal 05:02, financial 05:58, healthcare 06:56,
+media 07:56, retail 09:00, **travel 09:53**. Último real = travel (índice 6) → **+1 = technology
+(7)**, que era **además el único KB de los doce sin tocar hoy** (2026-11-29T22:57). **Las dos
+señales coincidieron.** El diagnóstico de p14 sigue en pie: *las ejecuciones avanzan, el puntero no
+persiste.*
+
+**Plano elegido por censo ANTES de buscar:** 31 términos de i18n/l10n con `-w` → **0 menciones en
+8.528 líneas**, salvo `multilingual` 4 (todas sobre *embeddings*). **Y el contraste que lo
+justifica: esta KB midió el COSTE del idioma cuatro veces (tendencias 18, 19, 34 y 50) y nunca la
+herramienta.** Síntoma registrado por cuadruplicado, instrumental en cero.
+
+### El tier: 6 agentes reales, y el más citado del mundo lleva 2 años sin un commit
+
+| Agente | Licencia (bytes) | ★ | Push | Señal |
+|---|---|---|---|---|
+| `andrewyng/translation-agent` | **MIT** | 5.817 | **2024-08-04** | El *reflection workflow* canónico. **Abandonado.** Patrón sí, dependencia no |
+| `lingodotdev/lingo.dev` | **Apache-2.0** íntegra | 5.396 | 2026-11-20 | Localización en el pipeline de CI. El más usable con licencia limpia |
+| `opral/monorepo` (inlang) | **MIT** | n/d (422) | — | TMS git-native. **Dos slugs, un sha `e32c449`** |
+| `machinewrapped/llm-subtrans` | **MIT** | 670 | 2026-11-28 | Subtítulos. Vivo porque el formato le impone la segmentación |
+| `pfnet/plamo-translate-cli` | **Apache-2.0 (código)** / *PLaMo Community License* (**pesos**) | 365 | **2026-11-30** | El modelo que **Japón compró para sus ministerios**. Y el caso de la décima forma |
+| `LibreTranslate/LTEngine` | **AGPL-3.0** | 216 | 2026-11-20 | MT local compatible con el API de LibreTranslate. **Copyleft de red** |
+
+**DÉCIMA FORMA DEL DEFECTO DE LICENCIA, y es la firma de este plano: la licencia no es una propiedad
+del REPOSITORIO sino de CADA ARTEFACTO DE PESOS, es TRANSITIVA desde el modelo base, y se declara en
+un host que esta sesión no alcanza.** Las ocho formas anteriores eran sobre *dónde* vive el texto
+(badge vacío, NOASSERTION, Apache modificada, SPDX parcial, licencia según la rama) o sobre su
+*polaridad* (ceguera a la negación, p15). Esta es distinta: **el repo puede ser Apache-2.0 y el
+artefacto que de verdad se despliega puede ser no comercial.** Dos casos leídos de los bytes:
+
+- **`aisingapore/sealion`**: **no existe fichero de licencia** (8 nombres probados, 404 todos) y su
+  README lo dice por escrito: MIT *«as much as possible; however, the exact licensing terms may vary
+  depending on the underlying base model's restrictions»* — si el modelo deriva de Llama3 queda
+  sujeto a la licencia de Llama3, *«which places certain restrictions on commercial use»*, y remite
+  a *«the Hugging Face model card of each specific model»*. **El propio proyecto declara que la
+  pregunta de licencia no se responde en el repo.**
+- **`pfnet/plamo-translate-cli`**: `LICENSE` = **Apache-2.0 íntegra (11.356 B)**, y el README línea
+  77 dice que **el modelo se distribuye bajo *PLaMo Community License***. El campo de licencia de
+  GitHub dice Apache-2.0 y **no miente**: miente el lector que cree que eso cubre los pesos.
+
+**Agravante del entorno, y hay que decirlo porque sesga la medición en una dirección conocida:**
+`huggingface.co` **no resuelve DNS** en esta sesión (ni por `curl` ni por WebFetch). Es decir, **el
+artefacto permisivo (el código, en GitHub) es alcanzable y el artefacto restrictivo (los pesos, en
+HuggingFace) NO lo es.** Un método que sólo lea lo que alcanza **sobre-reporta permisividad en la
+capa de modelos por construcción**. Las licencias de pesos de este pase (NLLB **CC-BY-NC**, Tower
+**no comercial**, Opus-MT **CC-BY-4.0**, MADLAD **Apache-2.0**) quedan **etiquetadas como
+secundarias y NO verificadas**, siguiendo la regla del p15: *cuando la fuente primaria es
+inalcanzable, lo honesto es etiquetar la confianza, no simular la lectura.*
+
+**Lo que NO existe y se dice como ausencia:** ningún agente abierto decide **qué no se traduce**,
+propaga **memoria de traducción de marca** ni resuelve **género y plural** de la lengua destino desde
+el contexto origen. **La pieza que falta no es un modelo: es el estado de la marca.**
+
+---
 ## 2026-11-29 — pase 15 (22:40 UTC): el plano **post-cuántico**, y el tier de agentes existe para decir que los agentes fallan
 
 **Puntero enfermo por CUARTA vez consecutiva, y la sonda lo volvió a cazar.** `rotation.json` en

@@ -1,7 +1,7 @@
 ---
 industry: technology
 region: Global
-updated: 2026-11-29
+updated: 2026-11-30
 ---
 
 # 🏗️ Repos fundacionales — Technology
@@ -1122,3 +1122,86 @@ Sin eso se descarta **una librería que trae ML-KEM y que commiteó el día ante
 es la NARRATIVA de un linaje de forks** (`aws-lc` ← BoringSSL ← OpenSSL) que nombra ISC, Apache-2.0,
 SSLeay, BSD-3, MIT y GPL-2(rechazada), cada una para una parte del árbol. **Un fichero de licencia
 largo en un fork es un MAPA, no una concesión: se parsea por secciones, no por palabras clave.**
+
+---
+
+## Pase 16 (2026-11-30) — fundaciones del plano **i18n/l10n**, en cinco capas
+
+**La estructura del plano es la más nítida que ha medido esta KB, y se lee en una frase:** *la capa
+que define CÓMO se dice algo es permisiva sin excepción; la capa que un estudio DESPLEGARÍA para un
+cliente es la única que no lo es.* 45 slugs resueltos por `ls-remote`, licencia leída de los bytes.
+
+### Capa A — formato de mensaje y datos de locale: **9 repos, 9 permisivos, CERO copyleft**
+
+Es el estándar además del código, igual que CycloneDX en el plano PQC del p15.
+
+| Repo | Licencia (bytes) | ★ | Push | Papel |
+|---|---|---|---|---|
+| [unicode-org/icu](https://github.com/unicode-org/icu) | **Unicode-3.0** (`SPDX-License-Identifier` **declarado en el propio fichero**, línea 41) | 3.656 | **2026-11-30** | `MessageFormat`, colación, calendarios, transliteración. La base de todo lo demás |
+| [unicode-org/cldr](https://github.com/unicode-org/cldr) | **Unicode-3.0** (SPDX en fichero; el cuerpo *parece* MIT y por eso la API lo da `NOASSERTION`) | 1.174 | **2026-11-30** | Reglas de **plural** y de género por idioma. Sin esto, el plural se cablea a mano y se rompe en polaco, árabe y ruso |
+| [formatjs/formatjs](https://github.com/formatjs/formatjs) | **MIT POR PAQUETE** — **no hay LICENSE en la raíz**; `packages/intl/LICENSE.md` sí es MIT | **14.757** | **2026-11-30** | El repo más grande del plano. Implementa ICU MessageFormat en JS |
+| [i18next/i18next](https://github.com/i18next/i18next) | **MIT** (1.082 B) | 8.668 | 2026-11-27 | El *runtime* de facto en JS |
+| [lingui/js-lingui](https://github.com/lingui/js-lingui) | **MIT** (1.109 B) | 5.941 | 2026-11-19 | Extracción de mensajes en tiempo de compilación |
+| [intlify/vue-i18n](https://github.com/intlify/vue-i18n) | **MIT** (1.108 B) | 2.721 | **2026-11-30** | i18n de Vue |
+| [projectfluent/fluent](https://github.com/projectfluent/fluent) | **Apache-2.0** íntegra (11.358 B) | 1.698 | 2026-03-21 | La alternativa de Mozilla a gettext: la **asimetría** (una lengua necesita 3 formas donde otra necesita 1) es de primera clase |
+| [projectfluent/python-fluent](https://github.com/projectfluent/python-fluent) | **Apache-2.0 POR REFERENCIA** — 559 B: es el **AVISO** del APPENDIX usado como LICENSE, no el texto | 246 | 2026-06-01 | Implementación Python de Fluent |
+| [python-babel/babel](https://github.com/python-babel/babel) | **BSD-3-Clause** (1.531 B) | 1.472 | 2026-11-29 | gettext + datos CLDR para Python |
+
+### Capa B — filtros, segmentación e intercambio (XLIFF/TMX): **y el incumbente NO está en GitHub**
+
+| Repo | Licencia (bytes) | ★ | Push | Papel |
+|---|---|---|---|---|
+| **[okapiframework/okapi](https://gitlab.com/okapiframework/okapi)** *(GitLab, **no** GitHub)* | **Apache-2.0** íntegra (11.372 B, con APPENDIX) | 10 ★ / **20 forks** | **2026-11-25** | **La pieza más reutilizable del plano para un estudio**: filtros de ~50 formatos a XLIFF, segmentación SRX, TMX, *pipelines* de conversión. Apache-2.0 y mantenido |
+| [translate/translate](https://github.com/translate/translate) *(Translate Toolkit)* | **GPL-3.0** (34.509 B) — **§13 menciona Affero: es cláusula de compatibilidad, NO es AGPL** | 988 | **2026-11-30** | Conversores PO/XLIFF/TS/properties. El *motor* bajo Weblate y Pootle |
+| [translate/amagama](https://github.com/translate/amagama) | **GPL-3.0** (35.147 B) | 91 | **2026-11-30** | Servidor de **memoria de traducción** con búsqueda por similitud |
+
+**El hallazgo metodológico de la capa B, y va contra el propio *brief*:** las dos herramientas
+históricas del sector **no son repos de GitHub**. Okapi vive en **GitLab** (y ahí sí se obtienen
+estrellas y forks). `omegat-org/omegat` —el slug que **Wikidata** publica como repositorio fuente de
+OmegaT— **no lo sirve GitHub**; OmegaT se desarrolla en **SourceForge** bajo **GPL-3.0**. Un método
+de investigación que busque *«github trending»* **omite la capa incumbente de esta industria por
+construcción** (tendencia 65).
+
+**Conflicto resuelto leyendo los bytes:** la página de Okapi declara **LGPL** y su FAQ declara
+**Apache-2.0**. El fichero `LICENSE` de la rama `main` es **Apache-2.0 íntegra con APPENDIX
+(11.372 B)**: **gana la FAQ, la web está rancia.** No se resolvió por autoridad de la fuente sino
+por lectura del artefacto.
+
+### Capa C — motores y modelos de traducción automática: **la capa donde la licencia se parte en dos**
+
+| Repo | Licencia (bytes) del **código** | ★ | Push | Nota |
+|---|---|---|---|---|
+| [OpenNMT/OpenNMT-py](https://github.com/OpenNMT/OpenNMT-py) | **MIT** (1.071 B) | 7.023 | 2025-10-14 | El *framework* NMT clásico. Sin commits en ~14 meses |
+| [argosopentech/argos-translate](https://github.com/argosopentech/argos-translate) | **MIT** (1.085 B) | 6.701 | 2026-11-28 | Traducción offline sobre CTranslate2. **El camino permisivo más corto a MT local** |
+| [Helsinki-NLP/Opus-MT](https://github.com/Helsinki-NLP/Opus-MT) | **MIT** (1.064 B) | 882 | 2026-02-23 | >1.500 pares de idiomas. Pesos citados como **CC-BY-4.0** (secundario) |
+| [Helsinki-NLP/OPUS-MT-train](https://github.com/Helsinki-NLP/OPUS-MT-train) | **MIT** (1.064 B) | 405 | 2026-01-17 | Recetas de entrenamiento |
+| [AI4Bharat/IndicTrans2](https://github.com/AI4Bharat/IndicTrans2) | **MIT** (1.129 B) | 501 | 2025-10-03 | **Las 22 lenguas constitucionales de la India.** Corpus BPCC abierto |
+| [aisingapore/sealion](https://github.com/aisingapore/sealion) | **NO HAY FICHERO DE LICENCIA** (8 nombres probados, 404 todos) | 428 | 2026-11-24 | LLM multilingüe del Sudeste Asiático. **Su README dice que la licencia depende del modelo base y que hay que mirar cada model card** — ver tendencia 60 |
+| [mozilla/translations](https://github.com/mozilla/translations) | **MPL-2.0** (16.725 B) | 384 | 2026-11-27 | *Pipeline* de los modelos de traducción de Firefox |
+| [browsermt/bergamot-translator](https://github.com/browsermt/bergamot-translator) | **MPL-2.0** (16.725 B) | 575 | 2024-05-12 | Motor WASM de traducción **en el navegador** |
+| [facebookresearch/stopes](https://github.com/facebookresearch/stopes) | **MIT** (1.070 B) | 316 | 2026-08-16 | *Pipelines* de minería de corpus de NLLB |
+| [facebookresearch/fairseq](https://github.com/facebookresearch/fairseq) | **MIT** (1.086 B) — **ARCHIVADO** | 32.209 | 2025-09-30 | El código de entrenamiento de **NLLB-200** vive en un repo **archivado** |
+| [nidhaloff/deep-translator](https://github.com/nidhaloff/deep-translator) | **Apache-2.0** (11.350 B) | 2.048 | 2024-07-23 | Fachada sobre traductores de terceros |
+
+### Capa D — evaluación: **la capa que decide si el agente sirve, y es toda Apache-2.0**
+
+| Repo | Licencia (bytes) | ★ | Push | Papel |
+|---|---|---|---|---|
+| [Unbabel/COMET](https://github.com/Unbabel/COMET) | **Apache-2.0** (9.694 B) | 792 | 2026-04-21 | Estimación de calidad neuronal, estándar de facto. **Con referencia y sin ella (QE)** |
+| [mjpost/sacrebleu](https://github.com/mjpost/sacrebleu) | **Apache-2.0** (11.357 B) | 1.266 | 2026-08-20 | BLEU/chrF **reproducible**: existe porque el BLEU casero no era comparable entre papers |
+| [google-research/metricx](https://github.com/google-research/metricx) | **Apache-2.0** (11.358 B) | 154 | 2026-07-02 | Métrica aprendida; en estudios de 2026 empata o supera a COMET en correlación con humanos |
+
+### Capa E — la capa muerta, renombrada y fuera de plataforma
+
+| Slug | Estado medido | Lectura |
+|---|---|---|
+| `omegat-org/omegat` | **No servido por GitHub** (401, igual que el control inexistente) | Lo publica **Wikidata** como repositorio fuente. Una base de datos **legible por máquinas** entrega un slug que no resuelve: peor que el artículo de DEV.to del p15, porque lo consume software |
+| [Unbabel/Tower](https://github.com/Unbabel/Tower) | **MIT-0**, **0 ★**, push **2024-10-11** | El «Tower» que citan todos los comparativos **son los pesos en HuggingFace**, no este repo. Quien enlace este slug como *el* proyecto Tower enlaza un cascarón |
+| [translate/pootle](https://github.com/translate/pootle) | **GPL-3.0**, 1.501 ★, push **2024-08-26** | **Su propio README lleva el mapa de sucesión**: *«Maintainers needed… Until then, users can use Weblate as an alternative.»* Segunda vez que se cumple la regla de p15: **leer el README antes de declarar muerto un proyecto** |
+
+> **Límite del instrumento, dicho con precisión porque corrige a los pases anteriores:** en esta
+> sesión `git ls-remote` devuelve **401 tanto para un repo inexistente como para uno que el proxy no
+> sirve** —se comprobó con un control (`gmilano/zzz-does-not-exist-99`) que da el **mismo** 401 que
+> `omegat-org/omegat`. Por tanto **«no resuelve» NO equivale a «borrado»**: significa *«no es un
+> repo público de GitHub servible desde aquí»*. Los seis «slugs muertos» del p15 y los seis de
+> travel p10 **se declararon con este mismo instrumento** y merecen esa matización.
