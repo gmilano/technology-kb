@@ -1205,3 +1205,141 @@ por lectura del artefacto.
 > `omegat-org/omegat`. Por tanto **«no resuelve» NO equivale a «borrado»**: significa *«no es un
 > repo público de GitHub servible desde aquí»*. Los seis «slugs muertos» del p15 y los seis de
 > travel p10 **se declararon con este mismo instrumento** y merecen esa matización.
+
+## Pase 17 (2026-11-30) — el plano del aviso: **todo el mundo construyó el LECTOR y el CRA obliga a ESCRIBIR**
+
+**La estructura del plano, medida y no supuesta.** Se resolvieron **43 repositorios** por
+`search/repositories` con `q=repo:OWNER/NAME` y se leyó **cada licencia del ARCHIVO en la rama por
+defecto real** (no del campo de la API, y no suponiendo `main`). El resultado es una asimetría de dos
+órdenes de magnitud entre dos capas que hacen cosas opuestas:
+
+| Capa | Qué hace | Techo de estrellas | Quién la construyó |
+|---|---|---|---|
+| **PRODUCCIÓN del aviso** (autoría, validación, distribución CSAF) | **Escribir** un aviso legible por máquina | **131 ★** | Gobiernos: BSI alemán, CISA |
+| **CONSUMO del aviso** (escáneres, bases de datos) | **Leer** avisos ajenos | **13 378 ★** | Comunidad y grandes plataformas |
+
+> 🔴 **Ratio ≈100:1 a favor del lector.** El reglamento que entró en vigor el **2026-09-11** no pide
+> leer: pide **emitir** un aviso y **presentar** un reporte. **La capa que la ley obliga a usar es la
+> que el open source no construyó**, y la poca que existe la escribió un Estado.
+
+### Capa A — producción del aviso (CSAF 2.0): permisiva, viva y diminuta
+
+| Repo | Licencia (del archivo, bytes) | ★ | Push | Rol |
+|---|---|---|---|---|
+| [cisagov/CSAF](https://github.com/cisagov/CSAF) | **sin archivo de licencia** (campo `NOASSERTION`; README no declara términos) | 131 | 2026-11-30 | Avisos IT/OT de CISA publicados en CSAF 2.0. **El más estrellado de la capa, y no declara licencia.** Rama por defecto `develop`, no `main` |
+| [gocsaf/csaf](https://github.com/gocsaf/csaf) | **Apache-2.0** (+ MIT en partes) — **declarada por convención REUSE/SPDX**, ver trampa abajo | 73 | 2026-11-30 | *Trusted provider*, *checker*, *aggregator*, *downloader*. **Copyright del BSI alemán.** La pieza que DISTRIBUYE conforme al estándar |
+| [BSI-Bund/secvisogram](https://github.com/BSI-Bund/secvisogram) | **Apache-2.0** (11 400 B) | 34 | 2026-10-26 | **El editor web de avisos CSAF 2.0/2.1.** La herramienta con la que un humano ESCRIBE el aviso. 34 ★ |
+| [secvisogram/csaf-cms-backend](https://github.com/secvisogram/csaf-cms-backend) | **MIT** (1 132 B) | 12 | 2026-11-30 | Backend de gestión del ciclo de vida del aviso (flujo de aprobación) |
+| [secvisogram/csaf-validator-lib](https://github.com/secvisogram/csaf-validator-lib) | **Apache-2.0** (11 396 B) | 5 | 2026-11-30 | Biblioteca de validación CSAF. **La pieza para poner en CI** |
+| [secvisogram/csaf-validator-service](https://github.com/secvisogram/csaf-validator-service) | **Apache-2.0** (11 396 B) | 3 | 2026-11-25 | La misma validación como servicio REST |
+| [Vulnogram/Vulnogram](https://github.com/Vulnogram/Vulnogram) | 🔴 **licencia propia v1.0 (enero 2026)** (3 890 B) — **NO es OSI**, ver trampa | 251 | 2026-11-23 | Editor de **registros CVE** (el formato del CNA, no CSAF). **Es la herramienta más estrellada de autoría del plano y su licencia cambió hace once meses** |
+
+### Capa B — VEX: el documento que dice «no nos afecta»
+
+| Repo | Licencia (del archivo, bytes) | ★ | Push | Nota |
+|---|---|---|---|---|
+| [ossf/OpenVEX](https://github.com/ossf/OpenVEX) | **Apache-2.0** (11 356 B) | 12 | **2024-01-02** | La especificación de la OpenSSF. **Sin push en casi dos años**: el estándar que todos citan está quieto |
+| [vulnlog/vulnlog](https://github.com/vulnlog/vulnlog) | **Apache-2.0** (11 356 B) | 22 | 2026-11-30 | Registro de decisiones de vulnerabilidad con salida VEX. Push el día de la medición |
+| [anthonyharrison/lib4vex](https://github.com/anthonyharrison/lib4vex) | **Apache-2.0** (11 356 B) | 21 | 2026-03-09 | Biblioteca de generación/consumo VEX multiformato |
+
+### Capa C — el registro y el dato: **permisivo como DATO, no como SOFTWARE**
+
+| Repo | Licencia (del archivo, bytes) | ★ | Push | Qué es |
+|---|---|---|---|---|
+| [CVEProject/cvelistV5](https://github.com/CVEProject/cvelistV5) | 🔴 **NINGUNA** — regido por los *CVE Program Terms of Use* (página web), sin archivo ni identificador SPDX | 3 342 | 2026-11-30 | **Todos los registros CVE del mundo**, actualizados cada ~7 minutos. **El corpus canónico de vulnerabilidades no tiene licencia abierta de ningún tipo** |
+| [cisagov/vulnrichment](https://github.com/cisagov/vulnrichment) | **CC0-1.0** (7 047 B) | 894 | 2026-11-30 | Enriquecimiento CISA de esos mismos registros (CVSS, CWE, CPE, SSVC). **Dominio público.** Rama `develop` |
+| [github/advisory-database](https://github.com/github/advisory-database) | **CC-BY-4.0** (18 655 B) | 2 581 | 2026-11-30 | La base de avisos de GitHub (GHSA) |
+| [FriendsOfPHP/security-advisories](https://github.com/FriendsOfPHP/security-advisories) | **Unlicense** (1 210 B) | 2 151 | 2026-11-30 | Avisos del ecosistema PHP. Dominio público explícito |
+| [rustsec/advisory-db](https://github.com/rustsec/advisory-db) | **dominio público** declarado en `LICENSE.txt` (1 298 B); campo API `NOASSERTION` | 1 216 | 2026-11-30 | Avisos del ecosistema Rust |
+| [pypa/advisory-database](https://github.com/pypa/advisory-database) | **CC-BY-4.0** (18 655 B) | 379 | 2026-11-30 | Avisos del ecosistema Python (PyPA) |
+| [CVEProject/cve-services](https://github.com/CVEProject/cve-services) | **CC0-1.0** (7 047 B) | 272 | 2026-11-30 | **La API con la que un CNA PUBLICA un registro CVE.** Dominio público, rama `dev` |
+| [psf/advisory-database](https://github.com/psf/advisory-database) | **CC-BY-4.0** (18 655 B) | 49 | 2026-11-25 | Avisos de la Python Software Foundation |
+
+> 🔴 **DEFECTO DE LICENCIA NUEVO PARA LA FLOTA, Y ES EL QUE ROMPE EL FILTRO DE COMPRA DE GLOBANT:
+> en esta capa la licencia es una licencia de CONTENIDO, no de software.** Un filtro
+> «MIT / Apache-2.0 / BSD» —el que esta red de KBs aplica por mandato— devuelve **CERO** de los ocho
+> repositorios de arriba, y los ocho son exactamente los que hacen falta. **CC-BY-4.0, CC0-1.0 y
+> Unlicense no son licencias permisivas de software: son licencias de obra.** Consecuencia práctica
+> y distinta en cada caso: CC-BY-4.0 **impone atribución en el entregable** (tres de las bases la
+> usan), CC0/Unlicense no imponen nada, y `cvelistV5` **no concede nada** porque sus términos son un
+> documento web que puede cambiar sin un *commit*. **Y la inversión que hay que decir en voz alta:
+> el ENRIQUECIMIENTO de CISA es dominio público mientras el REGISTRO BASE no tiene licencia. El
+> derivado es más libre que el original.**
+
+> **BANDAS DE BYTES NUEVAS, las primeras de licencia de CONTENIDO que mide la flota** (y sirven como
+> detector igual que las de software): **CC-BY-4.0 = 18 650–18 655 B** (18 655 idéntico en *tres*
+> dueños no relacionados: GitHub, PyPA y PSF; 18 650 en `google/oss-vulnerability-guide`, **5 bytes
+> menos**); **CC0-1.0 = 7 047 B exactos en TRES dueños no relacionados** (CISA, `disclose` y el CVE
+> Program); **Unlicense = 1 210 B**.
+
+### Capa D — consumo: grande, viva y permisiva de verdad
+
+| Repo | Licencia (del archivo, bytes) | ★ | Push | Nota |
+|---|---|---|---|---|
+| [anchore/grype](https://github.com/anchore/grype) | **Apache-2.0** (11 356 B) | 13 378 | 2026-11-30 | Escáner de vulnerabilidad de imágenes y filesystems, con soporte VEX |
+| [google/osv-scanner](https://github.com/google/osv-scanner) | **Apache-2.0** (11 357 B) | 11 667 | 2026-11-30 | **La pieza más estrellada del plano entero.** Cruza el lockfile contra OSV |
+| [google/osv.dev](https://github.com/google/osv.dev) | **Apache-2.0** (11 357 B) | 3 099 | 2026-11-30 | La infraestructura de la base OSV detrás del escáner |
+| [Ostorlab/KEV](https://github.com/Ostorlab/KEV) | **Apache-2.0** (11 342 B) | 624 | 2026-11-08 | Catálogo de vulnerabilidad **explotada** más amplio que el de CISA. **Es el insumo del disparador del art. 14**, y es Apache |
+| [AppThreat/vulnerability-db](https://github.com/AppThreat/vulnerability-db) | **MIT** (1 065 B) | 159 | 2026-11-24 | Base local de vulnerabilidades, embebible |
+| [hrbrmstr/cisa-known-exploited-vulns](https://github.com/hrbrmstr/cisa-known-exploited-vulns) | **MIT** (1 065 B) | 40 | 2026-11-29 | Espejo del KEV de CISA. ⚠️ **Rama por defecto `batman`** — ver nota de instrumento |
+| [jgamblin/KEV_EPSS](https://github.com/jgamblin/KEV_EPSS) | **Apache-2.0** (11 356 B) | 38 | 2026-11-30 | Cruce KEV × EPSS: explotación conocida contra probabilidad de explotación |
+
+### Capa E — el *intake*: cómo se RECIBE una vulnerabilidad
+
+| Repo | Licencia (del archivo, bytes) | ★ | Push | Nota |
+|---|---|---|---|---|
+| [securitytxt/security-txt](https://github.com/securitytxt/security-txt) | 🔴 **archivo de 269 B que contiene una URL** al aviso de copyright del RFC 9116 | 1 890 | 2026-11-09 | El estándar `security.txt`: el fichero que publica a quién reportar. **Su «licencia» es un documento del IETF por referencia** |
+| [CERTCC/SSVC](https://github.com/CERTCC/SSVC) | 🔴 **DOS licencias en UN archivo**: material **CC BY-NC-4.0** (no comercial) + *«MIT (SEI)-style»* sólo para software en `.github/` y `.agent/` (5 194 B) | 203 | 2026-11-30 | El modelo de priorización de vulnerabilidad del CERT/CC. Ver trampa |
+| [google/oss-vulnerability-guide](https://github.com/google/oss-vulnerability-guide) | **CC-BY-4.0** (18 650 B) | 144 | 2023-10-05 | ⚠️ **ARCHIVADO.** Es una GUÍA, no código: la referencia de Google sobre cómo recibir reportes, congelada |
+| [CERTCC/VINCE](https://github.com/CERTCC/VINCE) | **«MIT (SEI)»** (2 817 B) — MIT más una cláusula de software de terceros; campo API `NOASSERTION` | 113 | 2026-11-13 | **El gestor de casos con el que el CERT/CC coordina de verdad.** La única pieza del lado RECEPTOR |
+| [disclose/dioterms](https://github.com/disclose/dioterms) | **CC0-1.0** (7 047 B) | 77 | 2026-07-30 | Términos estándar de divulgación (*safe harbor* redactado y reutilizable) |
+| [yeswehack/myopenvdp](https://github.com/yeswehack/myopenvdp) | **MIT** (1 082 B) | 37 | **2024-08-08** | Aplicación lista para publicar una política de divulgación. ⚠️ **Sin push en 15 meses** |
+
+> 🔴 **TRAMPA 1 — LA 11.ª FORMA DEL DEFECTO DE LICENCIA DE LA FLOTA, Y LA PRIMERA QUE EXIGE LEER UN
+> DIRECTORIO Y NO UN ARCHIVO.** `gocsaf/csaf` **no tiene `LICENSE` en la raíz** y la API dice
+> `NOASSERTION`. Su licencia se declara por **convención REUSE**: cabecera `SPDX-License-Identifier:
+> Apache-2.0` *en cada archivo* más un **directorio `LICENSES/`** que contiene
+> `LICENSES/Apache-2.0.txt` **y** `LICENSES/MIT.txt` (ambos verificados, HTTP 200). El README lo dice
+> por escrito: *«`csaf` is licensed as Free Software under the terms of the Apache License, Version
+> 2.0»*, con partes bajo otros términos. **Fallan SIMULTÁNEAMENTE el campo de la API y el lector de
+> bytes del archivo raíz que esta flota viene usando durante diecisiete pases.** Y es la pieza de
+> distribución del BSI, o sea la que un estudio querría adoptar. **REGLA: si no hay `LICENSE` en la
+> raíz, buscar `LICENSES/` y cabeceras SPDX ANTES de declarar «sin licencia».**
+
+> 🔴 **TRAMPA 2 — `Vulnogram` RELICENCIÓ EN ENERO DE 2026 Y LA CLÁUSULA NUEVA PROHÍBE ENTRENAR
+> MODELOS.** 251 ★, campo API `NOASSERTION`, archivo `LICENSE.md` de **3 890 B** con el título
+> *«License — Version 1.0 – January 2026»*. Concede uso **sólo «for purposes of CVE related work»** y
+> prohíbe expresamente: ofrecerlo **como SaaS, servicio gestionado o plataforma, comercial o
+> gratuito**; representar una versión hospedada como la oficial; y —**primera vez que esta flota lo
+> mide**— *«Use this software in whole or in parts to generate an AI model»*. **Es el editor de
+> registros CVE más usado del plano, y un estudio no puede ni hospedarlo para un cliente ni usarlo
+> como material de entrenamiento.**
+
+> 🔴 **TRAMPA 3 — `CERTCC/SSVC`: LICENCIA PARTIDA DENTRO DE UN SOLO ARCHIVO, Y LA PARTE VALIOSA ES NO
+> COMERCIAL.** El `LICENSE` abre diciendo *«Different directories in this repository are subject to
+> different licenses»*. El **material** —los árboles de decisión y la documentación, que es lo que
+> una consultora usaría— está bajo **Creative Commons Attribution-NonCommercial 4.0**; la licencia
+> *«MIT (SEI)-style»* aplica **sólo** a los archivos de software de `.github/` y `.agent/`, es decir
+> a la automatización del repo, no al modelo. **Segunda aparición en la flota de la licencia partida
+> en un monorepo** (la primera fue `lobojoel2003/Shiftowed` en retail p11), **pero invertida: allí el
+> corte era app-vs-paquete y aquí es DATO-vs-CÓDIGO.** La API reporta `NOASSERTION` y esconde las
+> dos. *Nota aparte, dicha por el propio CERT/CC en el archivo:* **«This work product was created in
+> part using generative AI.»**
+
+> **TRAMPA 4 — `CERTCC/VINCE` ES MIT PERO FUERA DE LA BANDA MIT.** Declara *«MIT (SEI)»* y sirve
+> **2 817 B** frente a la banda MIT canónica de **1 048–1 183 B** que esta flota confirmó en ocho
+> industrias. La diferencia es una cláusula añadida de cumplimiento de software de terceros. **Un
+> detector de banda de bytes lo clasificaría como «licencia desconocida» y descartaría la única
+> herramienta del lado receptor.** Igual que en retail p11: el filtro conservador produce **falsos
+> negativos**, no sólo falsos positivos.
+
+> **NOTA DE INSTRUMENTO QUE HABRÍA PRODUCIDO CUATRO «REPOS MUERTOS» FALSOS: LA RAMA POR DEFECTO NO ES
+> `main`.** En este plano: `cisagov/CSAF` → `develop`, `cisagov/vulnrichment` → `develop`,
+> `CVEProject/cve-services` → `dev`, `Vulnogram/Vulnogram` → `master`,
+> `FriendsOfPHP/security-advisories` → `master`, `securitytxt/security-txt` → `master`,
+> `cve-search/cve-search` → `master`, `AppThreat/vulnerability-db` → `master`,
+> `yeswehack/myopenvdp` → `master`, `google/osv.dev` → `master`, `DefectDojo/django-DefectDojo` →
+> `master`, `opencve/opencve` → `master`, y **`hrbrmstr/cisa-known-exploited-vulns` → `batman`**.
+> **Leer `raw.githubusercontent.com/{slug}/main/LICENSE` da 404 en trece de los cuarenta y tres y
+> «sin licencia» es la lectura equivocada.** La rama hay que tomarla de `default_branch`, que
+> `search/repositories` ya devuelve en la misma llamada.

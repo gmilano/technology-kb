@@ -4,6 +4,91 @@ region: Global
 updated: 2026-11-30
 ---
 
+## 2026-11-30 — pase 17 (17:56 UTC): **todos construyeron el lector, la ley obliga a escribir**, y en esta capa la licencia es de CONTENIDO
+
+**La asimetría del plano del aviso, medida sobre 43 repositorios resueltos uno por uno con
+`q=repo:OWNER/NAME` y con cada licencia leída del ARCHIVO en su rama por defecto REAL:**
+
+| Capa | Función | Techo ★ | Autor |
+|---|---|---|---|
+| Producción del aviso (CSAF: autoría, validación, distribución) | **escribir** | **131 ★** | BSI alemán, CISA |
+| Consumo del aviso (escáneres, bases) | **leer** | **13 378 ★** | comunidad y plataformas |
+
+**Ratio ≈100:1 a favor del lector, y el reglamento vigente desde el 2026-09-11 no pide leer: pide
+emitir el aviso y presentar el reporte.** El editor con el que un humano escribe un aviso CSAF
+(`BSI-Bund/secvisogram`, Apache-2.0) tiene **34 ★**. El escáner que lee avisos ajenos
+(`google/osv-scanner`, Apache-2.0) tiene **11 667 ★**.
+
+### 🔴 El defecto que rompe el filtro de compra de esta red de KBs
+
+**En la capa de registro y dato, la licencia es una licencia de CONTENIDO, no de software.** Un filtro
+«MIT / Apache-2.0 / BSD» —el que el mandato de estas KBs aplica— devuelve **CERO** de los ocho
+repositorios que importan:
+
+| Repo | Licencia del archivo | Bytes | ★ |
+|---|---|---|---|
+| [github/advisory-database](https://github.com/github/advisory-database) | CC-BY-4.0 | 18 655 | 2 581 |
+| [FriendsOfPHP/security-advisories](https://github.com/FriendsOfPHP/security-advisories) | Unlicense | 1 210 | 2 151 |
+| [rustsec/advisory-db](https://github.com/rustsec/advisory-db) | dominio público declarado | 1 298 | 1 216 |
+| [cisagov/vulnrichment](https://github.com/cisagov/vulnrichment) | CC0-1.0 | 7 047 | 894 |
+| [pypa/advisory-database](https://github.com/pypa/advisory-database) | CC-BY-4.0 | 18 655 | 379 |
+| [CVEProject/cve-services](https://github.com/CVEProject/cve-services) | CC0-1.0 | 7 047 | 272 |
+| [psf/advisory-database](https://github.com/psf/advisory-database) | CC-BY-4.0 | 18 655 | 49 |
+| [CVEProject/cvelistV5](https://github.com/CVEProject/cvelistV5) | **ninguna** — *CVE Program Terms of Use* | — | 3 342 |
+
+**Y la inversión que hay que decir en voz alta: `cvelistV5` —todos los registros CVE del mundo,
+actualizados cada ~7 minutos— NO TIENE licencia ni identificador SPDX, sólo unos términos de uso en
+una página web que pueden cambiar sin un commit; mientras que `vulnrichment`, el ENRIQUECIMIENTO que
+CISA hace de esos mismos registros, es CC0-1.0, dominio público. El derivado es más libre que el
+original.**
+
+### Bandas de bytes nuevas — las primeras de licencia de CONTENIDO de la flota
+
+**CC-BY-4.0 = 18 650–18 655 B** (18 655 idéntico en **tres dueños no relacionados**: GitHub, PyPA,
+PSF; 18 650 en `google/oss-vulnerability-guide`, **5 bytes menos**) · **CC0-1.0 = 7 047 B exactos en
+TRES dueños no relacionados** (CISA, `disclose`, CVE Program) · **Unlicense = 1 210 B**. Bandas de
+software reconfirmadas: **MIT 1 065–1 132 B** (9.ª industria, dentro de 1 048–1 183) · **Apache-2.0
+con cuatro longitudes nuevas: 11 342 / 11 348 / 11 396 / 11 400 B** · **AGPL-3.0 34 282–34 521 B**.
+
+### Cuatro trampas de licencia, las cuatro con el archivo leído
+
+1. 🔴 **11.ª FORMA DEL DEFECTO Y LA PRIMERA QUE EXIGE LEER UN DIRECTORIO:** `gocsaf/csaf` (73 ★, del
+   **BSI**) **no tiene `LICENSE` en la raíz** y la API dice `NOASSERTION`. Declara por **convención
+   REUSE**: cabeceras `SPDX-License-Identifier: Apache-2.0` por archivo + directorio **`LICENSES/`**
+   con `Apache-2.0.txt` **y** `MIT.txt` (ambos HTTP 200). **Fallan a la vez el campo de la API y el
+   lector de bytes del archivo raíz que la flota usa desde hace diecisiete pases.**
+2. 🔴 **`Vulnogram` (251 ★) RELICENCIÓ EN ENERO DE 2026 y prohíbe entrenar modelos.** Licencia propia
+   v1.0, 3 890 B, uso concedido **sólo «for purposes of CVE related work»**, prohibido SaaS/servicio
+   gestionado, y —**primera vez en la flota**— *«Use this software in whole or in parts to generate an
+   AI model»*. Es el editor de registros CVE más estrellado del plano.
+3. 🔴 **`CERTCC/SSVC` (203 ★): dos licencias en UN archivo**, material bajo **CC BY-NC 4.0 (no
+   comercial)** y *«MIT (SEI)-style»* sólo para software en `.github/` y `.agent/`. **Segunda
+   aparición de la licencia partida en monorepo** (la 1.ª fue `Shiftowed`, retail p11) **pero
+   invertida: allí era app-vs-paquete, aquí es DATO-vs-CÓDIGO** — y la parte valiosa (los árboles de
+   decisión) es la no comercial.
+4. **`CERTCC/VINCE` es MIT y cae FUERA de la banda MIT**: *«MIT (SEI)»*, **2 817 B** frente a
+   1 048–1 183 B, por una cláusula añadida de software de terceros. **Un detector de banda lo
+   descartaría, y es la única herramienta desplegable del lado RECEPTOR.** Falso negativo, como en
+   retail p11.
+
+### Nota de instrumento que habría fabricado trece «repos muertos»
+
+**La rama por defecto no es `main` en 13 de los 43**: `cisagov/CSAF`→`develop`,
+`cisagov/vulnrichment`→`develop`, `CVEProject/cve-services`→`dev`, `Vulnogram`→`master`,
+`securitytxt/security-txt`→`master`, `cve-search`→`master`, `opencve`→`master`,
+`google/osv.dev`→`master`, `django-DefectDojo`→`master`, `myopenvdp`→`master`,
+`AppThreat/vulnerability-db`→`master`, `FriendsOfPHP/security-advisories`→`master`, y
+**`hrbrmstr/cisa-known-exploited-vulns`→`batman`**. Leer `/main/LICENSE` da 404 en los trece y «sin
+licencia» sería la lectura equivocada: **la rama se toma de `default_branch`, que
+`search/repositories` devuelve en la MISMA llamada.**
+
+### Y una pieza del estándar que está quieta
+
+[ossf/OpenVEX](https://github.com/ossf/OpenVEX) (Apache-2.0, 12 ★) **sin push desde 2024-01-02**: la
+especificación VEX que todo el mundo cita lleva casi dos años sin tocarse, mientras
+`vulnlog/vulnlog` (Apache, 22 ★) y `anthonyharrison/lib4vex` (Apache, 21 ★) la implementan y sí
+tienen actividad. **El estándar no es el proyecto vivo; las implementaciones lo son.**
+
 ## 2026-11-30 — pase 16 (10:40 UTC): el substrato i18n es **permisivo sin excepción**, y el incumbente del sector **no está en GitHub**
 
 **Estrellas obtenidas de verdad, y eso CORRIGE una regla heredada.** p13 y p15 concluyeron que *«las

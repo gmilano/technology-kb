@@ -555,6 +555,48 @@ y otro que exige paridad de interfaz— dentro de **un solo mercado norteamerica
 resuelve con un proveedor de traducción: se resuelve con **una arquitectura de catálogos por
 jurisdicción**, que es precisamente la receta **P50**. Es el argumento más vendible del plano en esta
 región porque **no depende de que el cliente crea en la IA**, sino de que tiene usuarios en Montreal.
+
+#### Pase 17 (2026-11-30) — el aviso: **NA es el dueño del registro, y su registro no tiene licencia**
+
+**La región que numera las vulnerabilidades del mundo y la que menos las licencia.** Norteamérica
+opera el programa CVE, el catálogo KEV y el enriquecimiento; y el corpus canónico
+—[CVEProject/cvelistV5](https://github.com/CVEProject/cvelistV5), 3 342 ★, todos los registros CVE
+actualizados cada ~7 minutos— **no tiene archivo de licencia ni identificador SPDX**: se rige por los
+*CVE Program Terms of Use*, un documento web que puede cambiar sin un *commit*.
+
+**El riesgo de gobernanza, dicho con la distinción que importa: la plata se resolvió, el gobierno
+no.** CISA declaró en **marzo de 2026** que el programa está plenamente financiado bajo su
+patrocinio, lo que cierra el susto que empezó en abril de 2025 cuando el contrato con MITRE estuvo a
+punto de caducar y se extendió **11 meses**. Pero los términos del contrato **siguen sin divulgarse,
+y según el reporte ni los miembros del CVE Board tienen visibilidad**, con MITRE rehusando dar
+detalles por protecciones legales. La **CVE Foundation**, creada en abril de 2025 por miembros del
+board para reducir la dependencia de un único patrocinador estatal, **quedó reevaluando sus pasos**
+tras la extensión y su rol efectivo sigue sin definirse. ⚠️ **Conflicto registrado y NO resuelto:**
+una fuente lista como pregunta abierta si el financiamiento de MITRE terminó definitivamente el
+**2026-03-16**.
+
+**Lo que NA sí entrega gratis, y es la base de un entregable:** `cisagov/vulnrichment` (894 ★,
+**CC0-1.0**, dominio público) agrega CVSS, CWE, CPE y SSVC a los registros que los CNA dejan
+incompletos, y `CVEProject/cve-services` (272 ★, **CC0-1.0**) es la API con la que un CNA publica.
+**Dominio público puro: se puede embeber, redistribuir y revender sin atribución.**
+
+**NA también co-escribió la doctrina de las otras dos regiones.** El **2026-07-15**, CISA y la NSA
+(EE.UU.) publicaron junto a **JPCERT/CC (Japón), NCSC-NL (Países Bajos) y NCSC-UK** una guía conjunta
+para establecer programas de divulgación coordinada, que reconoce explícitamente el rol de los
+**intermediarios** (coordinadores de terceros y CSIRT nacionales). **Cinco agencias de tres regiones
+firmando el mismo documento: es el activo transregional del plano, y es reutilizable sin licencia
+porque es doctrina pública.**
+
+> **Oportunidad Globant en NA.** El cliente norteamericano típico **consume** CVE y **no publica**
+> avisos legibles por máquina. Dos ventas distintas: *(a)* **higiene del registro** — un cliente que
+> es CNA o quiere serlo necesita autoría y validación de registros, y la herramienta más usada
+> (`Vulnogram`) **dejó de ser open source en enero de 2026** (ver trampa en `repos/foundations.md`),
+> así que hay un hueco de herramienta propia con licencia limpia; *(b)* **el manifiesto de
+> atribución** — montar la capa de consumo sobre `osv-scanner`/`grype` (Apache-2.0) es trivial, pero
+> **el DATO que ingieren es CC-BY-4.0 en tres de las bases principales**, lo que impone atribución en
+> el entregable del cliente. Nadie lo está mirando y es exactamente el tipo de hallazgo de *due
+> diligence* que esta KB ya vende en otros planos.
+
 ### EMEA
 
 > **Actualización del pase 10 (2026-11-23).**
@@ -992,6 +1034,70 @@ no a empresas privadas; una empresa privada entra por **contrato con un organism
 **accesibilidad**, no de **idioma**. Esta KB ya midió el plano de accesibilidad en el p13: **no
 mezclar los dos planos en una propuesta**, porque el comprador y el criterio de conformidad son
 distintos. En el articulado del **DSA** revisado no aparece obligación lingüística horizontal.
+
+#### Pase 17 (2026-11-30) — el aviso: **la única región que escribió el deber Y construyó la máquina, y nadie usa la máquina**
+
+**EMEA es el centro de gravedad de este plano y no está cerca.** Es la única región que, a la vez,
+*(a)* impone por ley presentar el reporte, *(b)* operó la plataforma para recibirlo, *(c)* se
+convirtió en autoridad de numeración y *(d)* **escribió el software abierto con el que se produce el
+aviso**. Y el ecosistema no la acompañó en ninguno de los cuatro frentes.
+
+**El reloj, ya vigente.** Las obligaciones de reporte del CRA (Reglamento (UE) 2024/2847) rigen desde
+el **2026-09-11**: **alerta temprana a las 24 h, notificación a las 72 h, informe final a los 14
+días**, para **vulnerabilidad activamente explotada**, y alcanzan **productos ya puestos en el
+mercado** (art. 69(3)). ENISA desplegó ese mismo día la **capacidad operativa inicial de la Single
+Reporting Platform (SRP)**. **El reporte va al CSIRT coordinador del establecimiento principal del
+fabricante Y a ENISA simultáneamente.** El reporte **voluntario del art. 15 queda diferido a una fase
+posterior**.
+
+> 🔴 **EL DISCRIMINADOR QUE HAY QUE DECIR EN LA PRIMERA REUNIÓN: «UN CVE NO ES UN INFORME DEL ARTÍCULO
+> 14».** ENISA **se convirtió en CVE Root en noviembre de 2025** y el **2026-08-06** anunció que su
+> raíz cubre ya **20 CNAs** —**12 incorporados directamente y 8 transferidos desde la raíz de
+> MITRE**—, entre ellos la **NCIA de la OTAN** y AISLE. Es un cambio de soberanía real sobre quién
+> numera una vulnerabilidad en Europa. **Y no cambia NADA sobre el deber:** ser CNA no descarga el
+> art. 14. Son dos registros, dos relojes y dos destinatarios. **Un cliente que crea que “ya tenemos
+> CVE asignado” cumple, no cumple.**
+
+**La distinción de NIS2 que decide a quién se le vende.** El **artículo 12 de NIS2** obliga a los
+**Estados miembros** —no a las empresas— a designar un CSIRT como **coordinador de divulgación
+coordinada**, a garantizar que cualquiera pueda reportar una vulnerabilidad **de forma anónima** y a
+proteger ese anonimato; y encarga a **ENISA desarrollar y mantener la base europea de
+vulnerabilidades (EUVD)**. **El art. 12 no impone ningún deber a una organización individual.**
+⚠️ **Conflicto registrado y NO resuelto:** una fuente afirma que NIS2 obliga a los Estados a
+*«establecer y hacer cumplir una política de divulgación coordinada»*; las demás remiten a la
+política nacional de gestión de vulnerabilidades del **art. 7(2)(c)**, dentro de la estrategia
+nacional. **Tratado como no verificado: no llevarlo a un contrato sin leer el articulado.**
+
+**EMEA escribió el software, y es software de Estado.** La capa de producción del aviso es, casi
+entera, europea y pública: `gocsaf/csaf` (**Apache-2.0**, 73 ★, *copyright del **BSI** alemán*) hace
+*trusted provider*, *checker*, *aggregator* y *downloader*; `BSI-Bund/secvisogram` (**Apache-2.0**,
+34 ★) es el editor del aviso. Del lado del dato, **CIRCL (Luxemburgo)** sostiene
+`vulnerability-lookup` (**AGPL-3.0**, 624 ★, push el día de la medición) y `cve-search`
+(**AGPL-3.0**, 2 677 ★). **Patrón de licencia regional limpio: la herramienta alemana es permisiva,
+la luxemburguesa es copyleft de red.**
+
+> 🔴 **EL CERO QUE VALE MÁS QUE CUALQUIER PORCENTAJE: la EUVD no tiene cliente abierto.** La base que
+> ENISA mantiene por mandato del art. 12 y donde aterrizan los reportes del CRA tiene **TRES clientes
+> open source en todo GitHub, de 2 ★, 2 ★ y 1 ★** (`seifreed/euvd-cli` MIT, `seeseekey/euvd` Apache
+> **sin push desde 2025-05-25**, `serifyeu/euvd-rs` MIT). **Cinco estrellas en total para la
+> infraestructura de vulnerabilidad de un continente.**
+
+> **Oportunidad Globant en EMEA, y es la más concreta del pase.** El cliente europeo tiene **una
+> obligación vigente, un formato estándar, una plataforma operativa y cero herramienta adoptada**.
+> La receta está en `compose/patterns.md` → **P51** (el expediente del art. 14 que no es un CVE) y
+> **P52** (el emisor de avisos construido con lo que el Estado publicó: `secvisogram` para autoría +
+> `csaf-validator-service` en CI + `gocsaf/csaf` para distribución, **todo Apache-2.0**). **La
+> costura que decide la licencia está documentada: la de `gocsaf/csaf` se resuelve en `LICENSES/`, no
+> en la raíz, y la API de GitHub dice `NOASSERTION`** — exactamente el tipo de error que haría que un
+> comité de arquitectura descarte la pieza correcta.
+>
+> ⚠️ **Confianza etiquetada, no simulada:** `www.enisa.europa.eu` y `complycra.eu` **no resuelven DNS
+> en esta sesión**. Las fechas y el articulado de este bloque están corroborados por **fuentes
+> secundarias** (Help Net Security, nota de investigación de la Cloud Security Alliance, socket.dev,
+> Industrial Cyber) y **no leídos en el Diario Oficial ni en el sitio de ENISA**. Una fuente
+> (`cyberresilienceact.eu`) sostenía que la SRP **no estaba operativa**, lo que parece anterior al
+> lanzamiento. **Releer antes de poner una fecha en un contrato.**
+
 ### APAC
 
 > **Actualización del pase 10 (2026-11-23) — el mapa regulatorio, por país y con fechas.**
@@ -1390,6 +1496,74 @@ japonesa, que fue una **decisión de compra**, no una obligación.
 > obligación lingüística ni sobre herramienta de localización abierta china** en este plano. **Es un
 > hueco de mi medición, no una ausencia medida.** `bhashini.gov.in` **no resuelve DNS** en esta
 > sesión, así que el papel de Bhashini se apoya en fuentes secundarias y en el repo de AI4Bharat.
+
+#### Pase 17 (2026-11-30) — el aviso: **APAC tiene el portal más viejo del mundo y el único régimen que corre CONTRA la divulgación**
+
+**El hallazgo estructural de la región, y es una inversión de signo que rompe cualquier manual
+global.** En EMEA y NA el deber empuja a **publicar** el aviso; **en China el deber empuja a
+entregarlo al Estado y a NO publicarlo**.
+
+🔴 **China — el reglamento RMSV invierte el plano.** Toda empresa que opera en China y descubre una
+vulnerabilidad en un producto de red debe **reportarla al MIIT dentro de 48 horas**, y hacerlo
+**antes de cualquier divulgación a una organización extranjera**. Prohíbe publicar información sobre
+la vulnerabilidad **antes de que exista parche**, salvo coordinación con el fabricante y el MIIT, y
+prohíbe divulgarla a *«organizaciones o individuos del exterior»* antes de que sea pública
+internamente. La base del MIIT (**NVDB**) **comparte los datos con CNCERT/CC y el Ministerio de
+Seguridad Pública** (art. 7, secc. 3), con subbases para productos de red generales, ICS, TI
+gubernamental, vehículos conectados y aplicaciones móviles. ⚠️ **Fechas en conflicto, registradas sin
+resolver:** publicado **julio de 2021** según una fuente, **en vigor septiembre de 2021** según
+otras. ⚠️ **Y el encuadre es contestado:** la mayoría de las fuentes son análisis de política con una
+preocupación declarada sobre el acceso estatal chino al dato de vulnerabilidad. **Para el articulado
+exacto hay que leer el texto oficial de CAC/MPS/MIIT, que NO se leyó en este pase.**
+
+> 🔴 **EL CONFLICTO DURO QUE HAY QUE ESCRIBIR EN EL CONTRATO, NO DESCUBRIR EN LA AUDITORÍA: un
+> fabricante global con presencia en China y producto en el mercado europeo recibe dos órdenes
+> incompatibles sobre el mismo hecho.** El CRA le exige reportar a ENISA y al CSIRT coordinador en
+> 24 h; el RMSV le exige reportar al MIIT en 48 h **y no divulgar al exterior antes de la publicación
+> doméstica**. **Un único *playbook* global de divulgación es un pasivo legal exactamente en ese
+> par.** Ver `compose/patterns.md` → **P54**.
+
+**Japón — la infraestructura más antigua del plano, y está viva.** **JVN** (Japan Vulnerability
+Notes) lo operan **conjuntamente IPA y JPCERT/CC desde 2004**: es **el portal nacional de
+coordinación en operación continua más antiguo que midió esta KB**, y sus entradas incluyen
+descripción, **análisis propio de JPCERT/CC**, notas del fabricante y solución recomendada. Sigue
+produciendo: avisos con fecha **2026-11-27** en el momento de la medición, con casos de coordinación
+real (una extensión de Chrome de DeepL, `web2py`, EspoCRM). **Y Japón exporta doctrina:** JPCERT/CC
+**co-firmó la guía conjunta de CVD del 2026-07-15** junto a CISA, NSA, NCSC-NL y NCSC-UK.
+
+**India — el reloj más corto de la región para incidentes.** Las *Directions* de **CERT-In (2022)**
+siguen vigentes en 2026 y exigen reportar incidentes especificados **dentro de 6 horas** desde que se
+**advierte** el incidente o se notifica a la entidad —**el plazo corre desde el conocimiento, no
+desde el inicio del incidente**—, admitiendo un primer reporte parcial. Además: punto de contacto
+registrado, **retención de logs 180 días** y relojes sincronizados. ⚠️ **No corroborado:** una fuente
+describe *Directions* del RBI de julio de 2026 con reporte en 6 h vía plataforma **DAKSH**; sin
+corroboración independiente, **registrado como afirmación no verificada**. **Hueco declarado: las
+fuentes no cubren las reglas de divulgación de vulnerabilidades de CERT-In, sólo de incidentes.**
+
+**Australia — tres relojes independientes sobre el mismo evento.** SOCI Act **s 30BC**: incidente
+crítico con **impacto significativo** en la disponibilidad → **12 horas** a ASD/ACSC; impacto
+**relevante** menor → **72 horas** (definiciones en s 12N y s 12M). Y **separado del SOCI**, el
+**Cyber Security Act 2024 s 27** obliga a reportar un **pago de ransomware en 72 horas** desde el
+pago o desde conocer que se hizo —**incluido el pago hecho por una aseguradora o un negociador en
+nombre de la entidad**—, con la *Ransomware Payment Reporting Rules* en vigor desde **2025-05-30**.
+**Los tres plazos corren por separado, y la notificación bajo la Privacy Act es un cuarto.**
+⚠️ **No verificado:** una guía menciona *«June 2026 Enhanced Rules deadlines»* sin detalle.
+
+> **HUECO DECLARADO EXPLÍCITAMENTE, PORQUE EL SILENCIO SE CONFUNDE CON COBERTURA — COREA.** Se buscó
+> divulgación coordinada de **KISA** para 2026 y **no se encontró nada**: ni programa, ni política, ni
+> artefacto. **Es un hueco de mi medición, no una ausencia medida**, y pesa porque esta misma KB
+> registra a Corea con marco de IA vinculante (AI Framework Act) y con criptografía nacional propia
+> (KpqC, pase 15). **Trabajo nombrado para el próximo pase: el sitio de KISA y KrCERT/CC leídos
+> directamente, y en coreano.** Tampoco se midieron Taiwán, Singapur ni el resto del SEA en este
+> plano.
+
+> **Oportunidad Globant en APAC.** La venta no es herramienta: **es el mapa de relojes y la
+> arquitectura que lo soporta**. Un cliente manufacturero con producto en Europa, operación en China
+> y clientes en Australia tiene **cuatro deberes con cuatro destinatarios y dos de ellos en tensión
+> directa**. El entregable es el **expediente por jurisdicción con una decisión de ruteo explícita**,
+> y Japón aporta la pieza reutilizable: **JVN y la guía conjunta de cinco agencias son doctrina
+> pública**, o sea andamiaje gratis.
+
 ### LATAM
 
 > **Actualización del pase 10 (2026-11-23) — el estado legislativo, corregido por país.**
@@ -1896,6 +2070,69 @@ inventarla.
 > porque esta misma KB registra a Chile como referente regional de IA (Latam-GPT). Trabajo nombrado
 > para el próximo pase: el INALI mexicano, el Ministerio de Culturas de Bolivia (36 lenguas
 > oficiales) y la Secretaría de Políticas Lingüísticas paraguaya leída en su propio sitio.
+
+#### Pase 17 (2026-11-30) — el aviso: **LATAM tiene el reloj MÁS CORTO del mundo y cero herramienta, y el deber que falta no es el de incidente sino el de vulnerabilidad**
+
+**El dato que reordena la región en este plano, y contradice la narrativa por séptima vez en esta
+KB: Chile tiene el plazo de notificación más corto que se midió en CUALQUIER región de este pase.**
+La **Ley 21.663** —**la primera ley específica de ciberseguridad de LATAM**, en vigor desde **marzo de
+2025**— crea el **CSIRT Nacional** en sus **artículos 24 a 31** y exige reportar alertas de
+**servicios esenciales al CSIRT en 3 HORAS**. Comparación directa con lo medido este pase: **Chile
+3 h < India 6 h < Australia 12 h < UE 24 h < China 48 h**. **La región que todos asumen rezagada tiene
+el reloj más agresivo del mundo.**
+
+**Brasil tiene plazo, y es de OTRA cosa — la distinción decide a quién se le vende.** La
+**Resolução CD/ANPD nº 15/2024** fija **3 días hábiles** para comunicar a la ANPD, contados **desde el
+conocimiento, por el controlador, de que el incidente afectó datos personales** y no desde la fecha
+del incidente; **20 días hábiles** para complementar la información; registro interno obligatorio
+**mínimo 5 años** incluso sin deber de notificar; y **plazo doble (6 días hábiles) para agentes de
+pequeño porte**. ⚠️ **Conflicto registrado y NO resuelto:** una fuente dice **2 días hábiles** como
+recomendación y otra **72 horas**; ambas chocan con los 3 días hábiles de la mayoría. **Y la
+distinción que importa: esto es DATO PERSONAL, no VULNERABILIDAD.** Un cliente brasileño que cumple
+la ANPD **no tiene cubierto nada** del deber tipo art. 14, porque ese deber **no existe** en su
+jurisdicción.
+
+> 🔴 **EL HUECO REGULATORIO, Y ESTÁ CONFIRMADO POR LA RECOMENDACIÓN MISMA QUE PIDE LLENARLO.** Un
+> documento de **EU CyberNet** sobre ciberseguridad en América Latina **recomienda** *«activar
+> mecanismos de divulgación coordinada de vulnerabilidades (CVD/VDP) con **safe harbor nacional**,
+> lineamientos para pruebas autorizadas, plazos y canales estandarizados»*. **Que un organismo lo
+> recomiende en 2026 es la prueba de que no existe.** No se encontró política de divulgación
+> coordinada para **Chile, Colombia ni México**. Es decir: **la región legisló el deber de reportar
+> el INCIDENTE y no legisló cómo se RECIBE una vulnerabilidad.** Son los dos lados del plano, y LATAM
+> tiene uno solo.
+
+**Lo poco que hay del resto, con la calidad de la fuente dicha.** **México:** la Política Nacional de
+Ciberseguridad de 2017 estaría en actualización y **sin obligaciones formales por ley para entidades
+subnacionales** — *fuente de baja calidad, marcada como tal, verificar*. **Colombia:** no se encontró
+política de divulgación coordinada; sólo aparece un **plazo de notificación de 6 horas en una guía
+comercial**, **sin respaldo normativo localizado ⇒ no verificado**.
+
+> 🔴 **LA OFERTA ABIERTA DE LA REGIÓN EN ESTE PLANO ES CERO, Y ES UN CERO LIMPIO.** De los 43
+> repositorios resueltos y verificados en este pase, **ninguno tiene autoría ni origen
+> latinoamericano**. No hay cliente del CSIRT chileno, no hay herramienta de expediente para la ANPD
+> en su dimensión de vulnerabilidad, no hay implementación regional de CSAF. **Contrasta de frente
+> con el plano fiscal del KB travel (donde Brasil tenía la capa OSS más fuerte del mundo, por mandatar
+> desde 2008) y con el plano EPR de retail p10 (donde LATAM lideraba en ley Y en herramienta). Aquí
+> lidera en PLAZO y no tiene nada construido.**
+
+> **Oportunidad Globant en LATAM, y es la más defendible del pase porque nace de una asimetría
+> medida.** *(a)* **El reloj de 3 horas de Chile no se cumple con proceso humano**: es el único plazo
+> del pase que **obliga** a automatización de detección→clasificación→notificación, y no hay producto
+> abierto que lo haga. Es un entregable de arquitectura, no de consultoría. *(b)* **El *safe harbor*
+> hay que escribirlo en el CONTRATO, no esperarlo de la ley**: como no existe marco nacional de CVD,
+> un programa de recepción de vulnerabilidades en Chile, Colombia o México se sostiene sobre términos
+> privados — y esos términos **ya están redactados y son dominio público**:
+> [disclose/dioterms](https://github.com/disclose/dioterms) (**CC0-1.0**, 77 ★). **Traducirlos y
+> adaptarlos a jurisdicción local es trabajo facturable con insumo gratuito y sin obligación de
+> atribución.** *(c)* La capa de consumo es Apache-2.0 y se despliega igual que en cualquier región;
+> **lo que no se puede importar es el expediente, porque el deber es distinto.**
+>
+> **Hueco declarado para el próximo pase:** no se leyeron fuentes primarias — **el texto de la Ley
+> 21.663 en el Diario Oficial de Chile, la Resolução CD/ANPD nº 15/2024 en el DOU, ni los documentos
+> del CSIRT colombiano**. **Regla alcanzada por cuarto plano de cumplimiento consecutivo de la flota:
+> no citar plazo, porcentaje ni fecha de vigencia sin leer el diario oficial.** Y Argentina, Perú y
+> Uruguay **no se buscaron** en este plano.
+
 ## Posicionamiento Globant
 
 | Palanca | Por qué es defendible |

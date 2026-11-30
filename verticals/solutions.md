@@ -357,3 +357,47 @@ traducción es AGPL-3.0. Quien monte «MT autoalojada para el cliente» con Libr
 licencia está construyendo la obligación recíproca sobre el único componente que la dispara. **La
 salida existe y es permisiva:** `argos-translate` (MIT, 6.701 ★) sirve el mismo caso offline, y
 `LTEngine` **también es AGPL-3.0**, así que no es la salida.
+
+## Pase 17 (2026-11-30) — la plataforma de gestión de vulnerabilidad: **la capa que un estudio desplegaría es la que no puede revender**
+
+Este es el *tier* adoptable del plano del aviso: sistemas reales, con UI y base de datos, que se
+personalizan y sobre los que se pone IA encima —el equivalente a Odoo en ERP u OpenMRS en salud—.
+**Y aquí el gradiente de licencia es brutal y decide la arquitectura comercial, no el papeleo.**
+
+| Plataforma | Repo | Licencia (leída del archivo, bytes) | ★ | Stack | Qué resuelve, y qué permite el contrato |
+|---|---|---|---|---|---|
+| **DefectDojo** | [DefectDojo/django-DefectDojo](https://github.com/DefectDojo/django-DefectDojo) | **BSD-3-Clause** (1 494 B) | 5 304 | Python/Django, Postgres | **La pieza más estrellada del tier y la ÚNICA con licencia permisiva clásica.** Orquestación de gestión de vulnerabilidad: ingiere la salida de ~200 escáneres, deduplica, asigna y mide. **Es la base por defecto de un entregable de Globant: BSD-3 permite hospedarlo, rebrandearlo y venderlo como servicio gestionado.** Rama `master` |
+| **OpenCVE** | [opencve/opencve](https://github.com/opencve/opencve) | 🔴 **Business Source License 1.1** (4 687 B) — campo API `NOASSERTION` | 2 997 | Python, Postgres | Monitoreo y alerta de CVE por vendor/producto, autoalojable. **PROHIBIDO para el caso de uso del estudio:** ver bloque rojo |
+| **cve-search** | [cve-search/cve-search](https://github.com/cve-search/cve-search) | **AGPL-3.0** (34 521 B) | 2 677 | Python, MongoDB | Base local e interrogable de CVE/CPE sin depender de la API del NVD. **Copyleft de red: hospedarlo para un cliente obliga a ofrecer el fuente de las modificaciones.** De CIRCL (Luxemburgo) |
+| **Vulnerability-Lookup** | [vulnerability-lookup/vulnerability-lookup](https://github.com/vulnerability-lookup/vulnerability-lookup) | **AGPL-3.0** (`LICENSE.md`, 34 282 B) | 624 | Python | **La pieza europea viva del plano**: correlaciona fuentes múltiples (CVE, GHSA, EUVD, CSAF) y permite comentar/anotar. Push el día de la medición. De **CIRCL**. ⚠️ Su predecesor `CIRCL/cve-portal` (88 ★) está **ARCHIVADO** |
+| **VINCE** | [CERTCC/VINCE](https://github.com/CERTCC/VINCE) | **«MIT (SEI)»** (2 817 B) | 113 | Python/Django | **El gestor de casos de divulgación coordinada del CERT/CC**, el software con el que un coordinador nacional lleva un caso multi-vendor. **Licencia efectivamente permisiva**, y es la única pieza desplegable del lado RECEPTOR del plano |
+| **Secvisogram** | [BSI-Bund/secvisogram](https://github.com/BSI-Bund/secvisogram) | **Apache-2.0** (11 400 B) | 34 | JS, web | El editor de avisos CSAF. **Apache-2.0 del BSI alemán: adoptable sin reservas**, y es la pieza que materializa la obligación de publicar un aviso legible por máquina |
+| **Dependency-Track** | [DependencyTrack/dependency-track](https://github.com/DependencyTrack/dependency-track) | **Apache-2.0** (`LICENSE.txt`) | 4 507 | Java, Postgres | *(ya tabulada en el pase 9, se referencia por su rol aquí)* Guarda el SBOM de cada versión desplegada y avisa cuando una dependencia vieja se vuelve vulnerable. **Responde la pregunta exacta que dispara el reloj del art. 14** |
+
+> 🔴 **LA RESTRICCIÓN DE COMPRA DEL PASE, Y ESTÁ ESCRITA EN EL PÁRRAFO QUE NADIE LEE: `opencve/opencve`
+> (2 997 ★) ES BSL 1.1 Y SU CLÁUSULA PROHÍBE EXACTAMENTE EL MODELO DE NEGOCIO DE UN ESTUDIO.** El
+> *Additional Use Grant* dice, literalmente, que se puede usar **siempre que NO se use para un
+> «Security Monitoring and Alerting Service»**, definido en el propio archivo como *«a commercial
+> offering that allows third parties (other than your employees and contractors) to access the
+> functionality of the Licensed Work so that such third parties directly benefit from the security
+> monitoring and alerting features»*. **Un cliente es un tercero.** Es decir: se puede usar
+> internamente para Globant, y **no** se puede montar «monitoreo de CVE gestionado» para un cliente
+> sobre OpenCVE. Licensor `Opencve.io`, texto (c) MariaDB Corporation Ab, y el aviso propio del BSL:
+> *«The Business Source License is not an Open Source license»*. **La salida existe y hay que
+> fecharla: Change Date 2030-08-14, Change License Apache-2.0** — a diferencia de `akaunting` (retail
+> p11), donde la licencia diferida era GPLv3 y por tanto la salida tampoco era permisiva, **aquí la
+> salida SÍ es permisiva, pero faltan casi cuatro años.**
+
+> **CONFIRMACIÓN Y EXTENSIÓN DEL DETECTOR DE BSL DE RETAIL p11.** Esa KB propuso *«`NOASSERTION` a
+> ~3,6 KB = firma de BSL»*. Aquí dispara correctamente con **4 687 B**, así que la banda se extiende a
+> **≈3,6–4,7 KB** y el detector **sobrevive a su segunda industria**. Sigue por encima de MIT
+> (1,0–1,2 KB) y por debajo de Apache (11,3–11,4 KB), o sea que la banda sigue siendo propia y
+> discriminante. **Segundo acierto independiente ⇒ promoverlo de «detector nuevo» a regla de la
+> flota.**
+
+> **EL GRADIENTE, DICHO COMO DECISIÓN DE ARQUITECTURA Y NO COMO ANÉCDOTA.** En la capa de
+> *plataforma* de este plano: **una sola pieza permisiva clásica** (DefectDojo, BSD-3), **dos AGPL**
+> (cve-search y Vulnerability-Lookup, las dos de CIRCL, o sea que el software europeo del plano es
+> copyleft de red), **una BSL que prohíbe el caso de uso** (OpenCVE) y **una MIT-con-apéndice**
+> (VINCE). **Traducción comercial: el núcleo del entregable es DefectDojo, el enriquecimiento
+> europeo entra como servicio externo consultado y NO como código embebido, y OpenCVE no entra.**

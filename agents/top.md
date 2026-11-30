@@ -522,3 +522,47 @@ open source que haga el trabajo que de verdad se factura en l10n —**decidir qu
 **resolver el género y el plural de la lengua destino a partir del contexto de la frase origen**. Lo
 que existe son envoltorios de un LLM con un *prompt* de reflexión. **La pieza que falta no es un
 modelo: es el estado de la marca**, y por eso no está abierta (ver tendencia 58).
+
+## Pase 17 (2026-11-30) — el plano del **aviso**: la capa agéntica envuelve la CONSULTA, nunca la PRESENTACIÓN
+
+**Censo de control ANTES de buscar, sobre el corpus clonado y con `-w` en los acrónimos:** `CVE` 0,
+`KEV` 0, `CSAF` 0, `PSIRT` 0, `CVD` 0, *coordinated disclosure* 0, *vulnerability disclosure* 0,
+*security advisory* 0, *breach notification* 0, *incident report* 0, **contra `SBOM` 66 y `CRA` 27**.
+Es decir: **esta KB ya conocía el PLAZO del CRA (pase 9) y nunca midió quién RECIBE el reporte, quién
+NUMERA la vulnerabilidad ni en qué FORMATO se publica el aviso.** Ese es el plano de este pase.
+
+**El hallazgo de la capa agéntica, y es una frontera limpia: todos los servidores MCP de este plano
+LEEN una base de vulnerabilidades; ninguno PRESENTA un reporte ante una autoridad.** La obligación
+legal vive exactamente del otro lado de esa frontera.
+
+| Agente / servidor MCP | Repo | Licencia (leída del archivo) | ★ | Último push | Qué hace, y de qué lado de la frontera cae |
+|---|---|---|---|---|---|
+| **cve-mcp** | [badchars/cve-mcp](https://github.com/badchars/cve-mcp) | **MIT** (1 070 B) | 33 | 2026-09-17 | Expone consulta de CVE a un agente. **Lado CONSULTA.** El más estrellado del plano y son 33 ★: la capa entera es diminuta |
+| **exploitdb-mcp-server** | [Cyreslab-AI/exploitdb-mcp-server](https://github.com/Cyreslab-AI/exploitdb-mcp-server) | **MIT** (1 067 B) | 33 | 2026-09-20 | Busca exploits públicos para un CVE. **Lado CONSULTA**, y además responde *«¿está explotado?»*, que es el disparador del artículo 14 — pero no dispara nada |
+| **echelongraph-mcp** | [echelongraph/echelongraph-mcp](https://github.com/echelongraph/echelongraph-mcp) | **MIT** (1 068 B) | 26 | 2026-11-30 | Grafo de inteligencia de seguridad vía MCP. Push el día de la medición. **Lado CONSULTA** |
+| **cra-article14-triage** | [ddodevski/cra-article14-triage](https://github.com/ddodevski/cra-article14-triage) | **MIT** | 2 | 2026-11-28 | **La única pieza medida que decide SI NACE EL DEBER**: qué vulnerabilidad de un SBOM dispara la decisión de reportar bajo el art. 14 del CRA. **Creado el 2026-09-12 — el día SIGUIENTE a que la obligación empezó a vincular** |
+| **cra-readiness-skill** | [Killerz007/cra-readiness-skill](https://github.com/Killerz007/cra-readiness-skill) | **Apache-2.0** | 5 | 2026-11-02 | *Skill* neutral de agente para preparación CRA. **Es una SKILL, no un servidor**: se copia dentro del agente, y por eso su licencia importa más que su estrella (ver trampa del KB travel: la skill es lo que nadie abre el LICENSE) |
+| **cra-clock** | [GautamTalksDev/cra-clock](https://github.com/GautamTalksDev/cra-clock) | **Apache-2.0** | 1 | 2026-10-10 | El reloj del art. 14. Su descripción es la tesis del plano: *«24 hours starts the moment you know»* — **el plazo corre desde el CONOCIMIENTO, no desde el parche ni desde la publicación** |
+| **vulnclock** | [CrOsman/vulnclock](https://github.com/CrOsman/vulnclock) | **Apache-2.0** | 1 | 2026-10-23 | Vigilancia de SBOM y vulnerabilidad conocida para el CRA sobre npm, Composer y Android |
+| **cra-scope-cli** | [Usingthefork/cra-scope-cli](https://github.com/Usingthefork/cra-scope-cli) | **Apache-2.0** | 1 | 2026-08-01 | Prepara la notificación del art. 14 desde la línea de comandos. **Único creado ANTES de la vigencia** (2026-05-17) y el único sin push en cuatro meses |
+| **bugsecure-mcp** | [kulinda-sec/bugsecure-mcp](https://github.com/kulinda-sec/bugsecure-mcp) | **Apache-2.0** | 2 | 2026-11-30 | MCP de una plataforma de *bug bounty*: navegar programas y trabajar reportes. **El único del lado INTAKE**, y es del lado del investigador, no del receptor |
+| **secobserve-mcp** | [nh4ttruong/secobserve-mcp](https://github.com/nh4ttruong/secobserve-mcp) | **MIT** (1 066 B) | 2 | 2026-11-20 | MCP sobre gestión de vulnerabilidades/SBOM. **Lado CONSULTA** |
+| **dtrack-mcp** | [drewrukin/dtrack-mcp](https://github.com/drewrukin/dtrack-mcp) | **MIT** (1 074 B) | 1 | 2026-04-25 | MCP sobre Dependency-Track. **Lado CONSULTA**, y es el complemento agéntico de la pieza que el pase 9 ya había identificado como la que responde *«¿qué desplegamos hace seis meses?»* |
+| **euvd-cli** | [seifreed/euvd-cli](https://github.com/seifreed/euvd-cli) | **MIT** (1 068 B) | 2 | 2026-05-19 | Cliente de la **base europea EUVD**. No es un agente, y se tabula por lo que su existencia demuestra: ver la fila siguiente |
+
+> 🔴 **EL DATO QUE DEBE CAMBIAR UNA PRIORIZACIÓN, Y ES UN CERO: la base de datos a la que el CRA
+> enruta los reportes no tiene cliente abierto.** Búsqueda `EUVD api client` devuelve **TRES
+> repositorios en todo GitHub**, con **2 ★, 2 ★ y 1 ★**: `seifreed/euvd-cli` (MIT), `seeseekey/euvd`
+> (Apache-2.0, **sin push desde 2025-05-25**) y `serifyeu/euvd-rs` (MIT). **La EUVD es el registro
+> europeo de vulnerabilidades que ENISA mantiene por mandato del artículo 12 de NIS2, y el
+> ecosistema abierto le dedicó cinco estrellas en total.**
+
+> **CORRECCIÓN METODOLÓGICA A UNA CONCLUSIÓN DEL PASE 9 DE ESTA MISMA KB, y la regla sale para la
+> flota entera.** El pase 9 midió `CRA cyber resilience act sbom stars:>=50` → **1 repo, y era una
+> awesome-list**, y concluyó que *«un reglamento con obligaciones de reporte vigentes no tiene ni una
+> herramienta open source que lo nombre»*. **El conteo era correcto y la conclusión era un artefacto
+> del instrumento:** la capa existe —cinco repositorios del art. 14, todos permisivos, todos de autor
+> único— y **vive entera por debajo del piso de 50 ★ porque es más joven que su primera curva de
+> estrellas**. Cuatro de los cinco fueron *creados* después del 2026-08-01. **REGLA NUEVA: cuando el
+> deber tiene fecha de vigencia RECIENTE, hay que quitar el piso de estrellas y ordenar por
+> `created_at`, o el instrumento informa un vacío donde hay un nacimiento.**

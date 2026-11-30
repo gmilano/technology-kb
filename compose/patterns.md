@@ -1612,3 +1612,145 @@ la que **existe un fallback auditable** por pantalla. Es el argumento más vendi
 > este bloque están **corroborados por fuentes secundarias y citas indexadas del articulado**, no
 > leídos en el instrumento. **No llevar una fecha de este bloque a un contrato sin releerla en la
 > fuente.**
+
+## Recetas del pase 17 (2026-11-30) — el plano del aviso
+
+> **Numeración verificada antes de escribir** con `grep -n '^### P[0-9]'`: el máximo existente era
+> **P50** (pase 16), así que este pase usa **P51–P55**. *(El esquema cambió de «Receta 1-28» a «P37+»
+> en el pase 14 y nada lo anuncia: comprobarlo siempre.)*
+
+### P51 — **El expediente del artículo 14, que NO es un CVE** *(la receta de EMEA)*
+
+**El problema que resuelve, dicho como lo dirá el cliente:** *«ya asignamos CVE, estamos cubiertos»*.
+**No lo están.** El reporte del art. 14 del CRA va al **CSIRT coordinador del establecimiento
+principal Y a ENISA simultáneamente**, con **24 h de alerta temprana, 72 h de notificación y 14 días
+de informe final**, por **vulnerabilidad activamente explotada**, y alcanza **productos ya puestos en
+el mercado**. Numerar es catalogar; reportar es notificar.
+
+**El cableado concreto, pieza por pieza:**
+
+| Paso | Pieza | Licencia | Qué aporta exactamente |
+|---|---|---|---|
+| 1. ¿Qué desplegamos que hoy es un problema? | [DependencyTrack/dependency-track](https://github.com/DependencyTrack/dependency-track) | Apache-2.0 | Guarda el SBOM de **cada versión desplegada** y avisa cuando una dependencia vieja se vuelve vulnerable |
+| 2. ¿Está explotada? | [Ostorlab/KEV](https://github.com/Ostorlab/KEV) + [jgamblin/KEV_EPSS](https://github.com/jgamblin/KEV_EPSS) | Apache-2.0 / Apache-2.0 | KEV más amplio que el de CISA, cruzado con EPSS. **Es el disparador del deber**, no un *nice to have* |
+| 3. ¿Nace la obligación? | [ddodevski/cra-article14-triage](https://github.com/ddodevski/cra-article14-triage) | MIT | **La única pieza abierta que decide si una vulnerabilidad del SBOM dispara el art. 14.** 2 ★ y creada el día después de la vigencia: se adopta como semilla, no como producto |
+| 4. El reloj | [GautamTalksDev/cra-clock](https://github.com/GautamTalksDev/cra-clock) | Apache-2.0 | *«24 hours starts the moment you know»*: el plazo corre **desde el conocimiento**, no desde el parche |
+| 5. Emitir el aviso | **P52** (abajo) | Apache-2.0 | El aviso legible por máquina |
+
+**Entregable facturable:** el **expediente con sello de tiempo** — qué se supo, cuándo se supo, quién
+lo supo, qué se envió y a quién. **Métrica correcta, y es la de capacidad probatoria, no de ahorro de
+tiempo:** *¿puede el cliente demostrar, seis meses después, la hora de conocimiento?*
+
+> **CUATRO NEGATIVAS ESCRITAS, porque son las que evitan el daño:** **(1)** no presentar la asignación
+> de CVE como cumplimiento del art. 14; **(2)** no usar `cra-article14-triage` como motor de decisión
+> en producción sin revisión humana — **2 ★, autor único, once semanas de vida**; **(3)** no fijar el
+> inicio del reloj en la fecha del parche; **(4)** **no citar las fechas de este bloque en un contrato
+> sin releerlas en el Diario Oficial de la UE y en el sitio de ENISA** — ambos **no resolvieron DNS**
+> en el pase que las midió, y están corroboradas por fuentes secundarias.
+
+### P52 — **El emisor de avisos legible por máquina, construido con lo que el ESTADO publicó**
+
+**Toda la cadena de producción del aviso es Apache-2.0 y la escribió el BSI alemán o CISA.** Es el
+caso raro en que la pieza correcta es gratis, permisiva y además la que el regulador usa.
+
+| Paso | Pieza | Licencia (leída del archivo) | Rol |
+|---|---|---|---|
+| Autoría | [BSI-Bund/secvisogram](https://github.com/BSI-Bund/secvisogram) | **Apache-2.0** (11 400 B) | Editor web CSAF 2.0/2.1 — donde un humano escribe el aviso |
+| Flujo de aprobación | [secvisogram/csaf-cms-backend](https://github.com/secvisogram/csaf-cms-backend) | **MIT** (1 132 B) | Ciclo de vida del aviso (borrador → revisión → publicado) |
+| Validación en CI | [secvisogram/csaf-validator-service](https://github.com/secvisogram/csaf-validator-service) | **Apache-2.0** (11 396 B) | Rechaza el aviso mal formado **antes** de publicarlo |
+| Distribución | [gocsaf/csaf](https://github.com/gocsaf/csaf) | **Apache-2.0** (+MIT en partes) | *Trusted provider*, *aggregator*, *downloader* conforme al estándar |
+
+> 🔴 **LA COSTURA QUE DECIDE LA LICENCIA, Y UN COMITÉ DE ARQUITECTURA LA VA A LEER MAL:** `gocsaf/csaf`
+> **no tiene `LICENSE` en la raíz** y la API de GitHub dice **`NOASSERTION`**. Su licencia se declara
+> por **convención REUSE**: cabeceras `SPDX-License-Identifier: Apache-2.0` **en cada archivo** más un
+> directorio **`LICENSES/`** con `Apache-2.0.txt` y `MIT.txt`. **Quien filtre por el campo de la API,
+> o por bytes del archivo raíz, descarta la única pieza de distribución conforme que existe.**
+> **Resolver la licencia en `LICENSES/` y en las cabeceras, y documentarlo en el informe de *due
+> diligence* del cliente.**
+
+**Y una advertencia de producto, no de licencia:** [ossf/OpenVEX](https://github.com/ossf/OpenVEX)
+(Apache-2.0) **no tiene push desde 2024-01-02**. Para VEX, construir sobre
+[vulnlog/vulnlog](https://github.com/vulnlog/vulnlog) (Apache, push el día de la medición) o
+[lib4vex](https://github.com/anthonyharrison/lib4vex) (Apache), **no sobre la especificación quieta**.
+
+### P53 — **El manifiesto de atribución: la capa de consumo que no se puede revender tal cual** *(la receta de NA)*
+
+**El error que comete todo el mundo:** verificar que `osv-scanner` y `grype` son Apache-2.0, concluir
+«permisivo», y entregar. **El código es permisivo y el DATO no lo es.**
+
+**El procedimiento, que es el entregable:**
+
+1. **Clasificar cada fuente de datos por la obligación que arrastra, no por si es «abierta»:**
+   **CC-BY-4.0 ⇒ atribución obligatoria en el entregable** (`github/advisory-database` 2 581 ★,
+   `pypa/advisory-database` 379 ★, `psf/advisory-database` 49 ★); **CC0-1.0 / Unlicense ⇒ sin
+   obligación** (`cisagov/vulnrichment` 894 ★, `CVEProject/cve-services` 272 ★,
+   `FriendsOfPHP/security-advisories` 2 151 ★, `rustsec/advisory-db` 1 216 ★); **sin licencia ⇒
+   términos de uso revocables** (`CVEProject/cvelistV5` 3 342 ★).
+2. **Preferir el camino CC0 donde exista**: el enriquecimiento de CISA es dominio público y cubre
+   CVSS/CWE/CPE/SSVC, que es la mayor parte de lo que el cliente necesita.
+3. **Producir el manifiesto**: un archivo por entregable que lista fuente → licencia → texto de
+   atribución exigido. **Eso es el producto facturable de esta receta.**
+
+> **LAS CUATRO PIEZAS QUE NO ENTRAN, con el motivo leído del archivo:** **(1)** `opencve/opencve`
+> (2 997 ★) es **BSL 1.1** y su *Additional Use Grant* **prohíbe expresamente** ofrecerlo como
+> *«Security Monitoring and Alerting Service»* a terceros — **un cliente es un tercero**; salida
+> Change Date **2030-08-14** a Apache-2.0. **(2)** `Vulnogram` (251 ★) tiene **licencia propia de
+> enero de 2026** que prohíbe SaaS/servicio gestionado **y prohíbe usarlo para entrenar un modelo**.
+> **(3)** Los árboles de decisión de `CERTCC/SSVC` (203 ★) son **CC BY-NC 4.0, NO COMERCIAL** — la
+> licencia tipo MIT de ese repo cubre sólo los archivos de `.github/` y `.agent/`. **(4)**
+> `cve-search` y `vulnerability-lookup` son **AGPL-3.0**: se consultan como servicio externo, **no se
+> embeben** en el entregable.
+
+### P54 — **Cuatro regímenes, cuatro relojes, un solo incidente** *(la receta de APAC, y la que tiene un conflicto duro)*
+
+**La matriz, con la fuente de cada plazo:**
+
+| Jurisdicción | Plazo | Destinatario | Disparador |
+|---|---|---|---|
+| **Chile** | **3 horas** | CSIRT Nacional (Ley 21.663, arts. 24–31) | Alerta de servicio esencial. **El plazo más corto medido en cualquier región** |
+| **India** | **6 horas** | CERT-In | Desde que se **advierte** el incidente. Admite primer reporte parcial |
+| **Australia** | **12 h** / **72 h** | ASD/ACSC (SOCI s 30BC) | Impacto significativo (s 12N) / relevante (s 12M). **+ 72 h por pago de ransomware**, Cyber Security Act 2024 s 27, **reloj independiente** |
+| **UE** | **24 h** / 72 h / 14 d | CSIRT coordinador **+ ENISA** | Vulnerabilidad **activamente explotada** (CRA art. 14) |
+| **China** | **48 horas** | **MIIT** (RMSV) | Vulnerabilidad en producto de red, **antes de divulgar al exterior** |
+| **Brasil** | **3 días hábiles** | ANPD (Res. CD/ANPD 15/2024) | **Dato personal, NO vulnerabilidad** — no cubre el deber tipo art. 14 |
+
+> 🔴 **EL CONFLICTO QUE VA EN EL CONTRATO Y NO EN LA AUDITORÍA:** un fabricante con producto en el
+> mercado europeo **y** operación en China recibe dos órdenes incompatibles sobre el mismo hecho — el
+> CRA exige reportar a ENISA en 24 h; el RMSV exige reportar al MIIT y **no divulgar a una
+> organización extranjera antes de la publicación doméstica**. **Un único *playbook* global de
+> divulgación es un pasivo legal exactamente en ese par.** El entregable es una **decisión de ruteo
+> explícita, firmada por el cliente y por su abogado local** — no una recomendación técnica.
+
+**Entregable:** la matriz anterior instanciada sobre los productos y mercados reales del cliente, con
+**un reloj por obligación** (no uno global) y los conflictos escritos **como conflictos**.
+⚠️ **Conflictos registrados y no resueltos en la medición:** Brasil 3 días hábiles vs 2 vs 72 h; RMSV
+publicado jul-2021 vs vigente sep-2021; *«June 2026 Enhanced Rules»* de SOCI sin detalle; Colombia 6 h
+sólo en guía comercial; RBI/DAKSH jul-2026 sin corroborar. **Ninguna fecha de este bloque va a un
+contrato sin leer el diario oficial.**
+
+### P55 — **El *intake*: recibir una vulnerabilidad sin romper el *safe harbor*** *(la receta de LATAM)*
+
+**Por qué es la receta de LATAM:** la región legisló el deber de reportar el **incidente** y **no**
+legisló cómo se **recibe** una vulnerabilidad. No hay política de CVD en Chile, Colombia ni México —
+y **EU CyberNet la RECOMIENDA con *safe harbor* nacional, lo que prueba que falta**. Conclusión
+operativa: **el *safe harbor* hay que escribirlo en el contrato, porque no se puede heredar de la
+ley.**
+
+| Paso | Pieza | Licencia | Rol |
+|---|---|---|---|
+| Publicar a quién reportar | [securitytxt/security-txt](https://github.com/securitytxt/security-txt) → **usar el estándar RFC 9116** | el repo es doc del IETF por referencia (269 B) | El fichero `/.well-known/security.txt`. **Es un estándar, no una dependencia** |
+| Los términos | [disclose/dioterms](https://github.com/disclose/dioterms) | **CC0-1.0** (7 047 B) | **Términos de divulgación y *safe harbor* ya redactados, en dominio público.** Traducir y adaptar a jurisdicción local = trabajo facturable con insumo gratis y sin atribución |
+| El portal | [yeswehack/myopenvdp](https://github.com/yeswehack/myopenvdp) | **MIT** (1 082 B) | App lista para publicar una política de divulgación. ⚠️ **Sin push desde 2024-08-08: adoptar como base a mantener, no como producto vivo** |
+| El gestor de casos | [CERTCC/VINCE](https://github.com/CERTCC/VINCE) | **«MIT (SEI)»** (2 817 B) | **El software con el que el CERT/CC coordina casos multi-vendor de verdad.** Efectivamente permisivo pese al `NOASSERTION` de la API |
+| La doctrina | Guía conjunta CVD del **2026-07-15** (CISA, NSA, JPCERT/CC, NCSC-NL, NCSC-UK) | documento público | **Cinco agencias de tres regiones**: andamiaje gratuito y citable ante un comité |
+
+**Entregable:** el canal de recepción **con sus términos**, y el expediente que demuestra que el
+reporte anónimo es posible y que el anonimato se protege — que es, literalmente, lo que el art. 12 de
+NIS2 exige **al Estado** y que ningún Estado latinoamericano montó todavía. **Métrica correcta:
+tiempo desde la recepción hasta el acuse, y proporción de reportes que reciben acuse** — no volumen de
+reportes, porque premiar volumen incentiva ruido.
+
+> **FRONTERA DURA, heredada del patrón 47 de retail p11 y aplicable igual aquí:** **leer los términos
+> del investigador, NO adoptar su postura.** Un programa de *intake* se construye para recibir, no
+> para litigar; y **nada de lo que se reciba se publica sin coordinación con el fabricante afectado**,
+> que es precisamente lo que el estándar significa.

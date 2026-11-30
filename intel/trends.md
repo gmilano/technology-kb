@@ -1372,3 +1372,129 @@ esta sesión `ls-remote` devuelve **401 tanto para un repo inexistente como para
 control `gmilano/zzz-does-not-exist-99` da el mismo 401 que `omegat-org/omegat`—, así que **«no
 resuelve» ≠ «borrado»**, y los seis slugs muertos del p15 y los seis de travel p10 merecen esa
 matización.
+
+## 66. **Todos construyeron el lector y la ley obliga a escribir** — la asimetría de dos órdenes de magnitud del plano del aviso
+
+Medido sobre 43 repositorios resueltos uno por uno, con cada licencia leída del archivo en su rama por
+defecto real: la capa que **produce** un aviso legible por máquina tiene techo de **131 ★**
+(`cisagov/CSAF`), y el editor con el que un humano lo escribe, `BSI-Bund/secvisogram`, tiene **34 ★**.
+La capa que **consume** avisos ajenos tiene techo de **13 378 ★** (`anchore/grype`), con
+`google/osv-scanner` en 11 667 ★. **Ratio ≈100:1 a favor del lector.** El CRA, vigente desde el
+**2026-09-11**, no pide leer: pide **emitir** el aviso y **presentar** el reporte.
+
+**Por qué pasó, y es económico y no técnico:** leer avisos ajenos beneficia a quien lo hace de
+inmediato; escribirlos beneficia a terceros y sólo se vuelve obligatorio cuando hay una ley. **La capa
+del lector se construyó por interés propio durante quince años; la del escritor nació por mandato
+hace once semanas y la escribió un Estado.** Falsador pre-registrado: si en 2027 aparece un emisor
+CSAF comunitario con >1 000 ★ y sin autoría gubernamental, el mecanismo queda refutado.
+
+## 67. **La licencia de esta capa es de CONTENIDO, y un filtro permisivo de software devuelve CERO**
+
+Las ocho bases de datos de avisos que importan están bajo **CC-BY-4.0** (`github/advisory-database`
+2 581 ★, `pypa/advisory-database` 379 ★, `psf/advisory-database` 49 ★), **CC0-1.0**
+(`cisagov/vulnrichment` 894 ★, `CVEProject/cve-services` 272 ★), **Unlicense**
+(`FriendsOfPHP/security-advisories` 2 151 ★) o **dominio público declarado** (`rustsec/advisory-db`
+1 216 ★). **Ninguna es MIT, Apache-2.0 ni BSD**, así que el filtro de compra que esta red de KBs
+aplica por mandato las descarta todas — y son exactamente las que hacen falta.
+
+**Y no son equivalentes entre sí, que es el error que se va a cometer:** **CC-BY-4.0 impone
+atribución en el entregable del cliente** (tres de las bases principales), CC0 y Unlicense no imponen
+nada. **Primera regla operativa: en un plano de datos, el filtro no debe preguntar «¿es permisiva?»
+sino «¿qué obligación arrastra al entregable?».**
+
+## 68. 🔴 **El corpus canónico de vulnerabilidades del mundo no tiene licencia, y su derivado es dominio público**
+
+[CVEProject/cvelistV5](https://github.com/CVEProject/cvelistV5) (3 342 ★) publica **todos los
+registros CVE**, actualizados cada ~7 minutos, y **no tiene archivo de licencia ni identificador
+SPDX**: se rige por los *CVE Program Terms of Use*, un documento en una página web **que puede cambiar
+sin un commit y sin aviso en el repositorio**. En cambio `cisagov/vulnrichment` (894 ★), que
+**enriquece esos mismos registros** con CVSS, CWE, CPE y SSVC, es **CC0-1.0, dominio público**.
+
+**El derivado es más libre que el original.** Consecuencia práctica: una arquitectura que dependa del
+registro base depende de términos revocables y no versionados; una que dependa del enriquecimiento de
+CISA no depende de nada. **Eso es una decisión de diseño, no un detalle legal.**
+
+## 69. **La capa agéntica envuelve la CONSULTA y nunca la PRESENTACIÓN** — y la obligación vive al otro lado
+
+Los once servidores MCP y CLIs medidos en este plano **leen** una base de vulnerabilidades: `cve-mcp`
+(MIT, 33 ★), `exploitdb-mcp-server` (MIT, 33 ★), `echelongraph-mcp` (MIT, 26 ★), `secobserve-mcp`
+(MIT, 2 ★), `dtrack-mcp` (MIT, 1 ★). **Ninguno presenta un reporte ante una autoridad.** El único
+cercano al *intake*, `bugsecure-mcp` (Apache, 2 ★), está del lado del **investigador**, no del
+receptor.
+
+**Es la tercera variante del discriminador que la flota viene refinando.** Retail p11 lo formuló así:
+*«si el Estado publica endpoint direccionable, la capa agéntica envuelve al Estado; si no publica
+nada, envuelve al titular del dato»*. **Aquí el Estado SÍ publica endpoint —la Single Reporting
+Platform de ENISA está operativa— y la capa agéntica igual no lo envuelve.** Refinamiento: **hace
+falta endpoint *y* tiempo**; el endpoint tiene once semanas y la capa que lo envolverá está naciendo
+(ver tendencia 70).
+
+## 70. **Una fecha de vigencia recluta desarrolladores, y se ve en `created_at` — no en las estrellas**
+
+Cinco repositorios del artículo 14 del CRA, todos permisivos, todos de autor único, ninguno con más
+de 5 ★: `cra-readiness-skill` (Apache, 5 ★), `cra-article14-triage` (MIT, 2 ★),
+`cra-scope-cli` (Apache, 1 ★), `cra-clock` (Apache, 1 ★), `vulnclock` (Apache, 1 ★). **Cuatro de los
+cinco fueron creados después del 2026-08-01, y `cra-article14-triage` fue creado el 2026-09-12: el día
+siguiente a que la obligación empezó a vincular.**
+
+**Es el mecanismo de retail p11 confirmado en otra industria con otro disparador.** Allí: *«una
+reclamación financiera por incidente recluta a un desarrollador; un coste de cumplimiento difuso
+no»*. **Aquí el reclutador no es dinero: es una FECHA.** Y la consecuencia es metodológica — ver
+tendencia 71.
+
+## 71. **Un piso de estrellas no puede ver una capa más joven que su primera curva de estrellas**
+
+El **pase 9 de esta misma KB** midió `CRA cyber resilience act sbom stars:>=50` → **1 repo, y era una
+awesome-list**, y concluyó que el reglamento *«no tiene ni una herramienta open source que lo
+nombre»*. **El conteo era exacto y la conclusión era un artefacto del instrumento:** la capa existía
+y crecía **íntegramente por debajo del umbral**, porque un repositorio creado hace diez semanas no
+puede tener cincuenta estrellas.
+
+> **Regla para las doce industrias: cuando el deber medido tiene fecha de vigencia reciente, quitar
+> `stars:>=N` y ordenar por `created_at`.** Un piso de estrellas es un filtro de madurez disfrazado de
+> filtro de calidad, y en terreno nuevo informa un vacío donde hay un nacimiento. **Corolario: todo
+> «cero» que esta red publique sobre un plano regulatorio joven debe decir con qué umbral se midió.**
+
+## 72. **«Un CVE no es un informe del artículo 14»** — dos registros, dos relojes, dos destinatarios
+
+ENISA **se volvió CVE Root** (noviembre 2025) y al **2026-08-06** su raíz cubre **20 CNAs**, **12
+incorporados directamente y 8 transferidos desde la raíz de MITRE**, incluida la **NCIA de la OTAN**.
+Es un desplazamiento real de soberanía sobre quién numera una vulnerabilidad en Europa. **Y no altera
+el deber en nada:** el reporte del art. 14 va al **CSIRT coordinador del establecimiento principal y a
+ENISA simultáneamente**, con **24 h / 72 h / 14 días**, y alcanza **productos ya puestos en el
+mercado** (art. 69(3)).
+
+**La confusión es predecible y cara:** un cliente que asigna CVE cree estar cumpliendo. **Numerar es
+catalogar; reportar es notificar a una autoridad.** *(Fechas y articulado de esta tendencia:
+corroborados por fuentes secundarias — `www.enisa.europa.eu` no resuelve DNS en esta sesión.)*
+
+## 73. **El deber de RECIBIR es del Estado y el de REPORTAR es de la empresa** — y LATAM sólo legisló uno
+
+El **artículo 12 de NIS2** obliga a los **Estados miembros** a designar un CSIRT coordinador de
+divulgación, a permitir el reporte **anónimo** y a proteger ese anonimato, y encarga a ENISA la base
+europea EUVD. **No impone deber alguno a una organización individual.** El CRA, en cambio, obliga al
+**fabricante**. **Dos instrumentos, dos sujetos: el Estado monta la ventanilla, la empresa presenta el
+papel.**
+
+**Aplicado a LATAM, el diagnóstico es nítido:** la región legisló el deber de reportar el **incidente**
+—**Chile 3 horas** al CSIRT Nacional (Ley 21.663, arts. 24–31), el plazo **más corto medido en
+cualquier región de este pase**; Brasil 3 días hábiles a la ANPD pero **sobre dato personal, no sobre
+vulnerabilidad**— y **no legisló cómo se RECIBE una vulnerabilidad**: no se encontró política de CVD
+en Chile, Colombia ni México, y **EU CyberNet lo RECOMIENDA**, lo que prueba que falta. **Media
+ventanilla, reloj entero.**
+
+## 74. 🔴 **China corre en sentido contrario, y eso convierte un *playbook* global en pasivo legal**
+
+El RMSV obliga a reportar al **MIIT en 48 horas** toda vulnerabilidad en producto de red, **antes de
+cualquier divulgación a una organización extranjera**, y prohíbe publicar antes de que exista parche
+salvo coordinación con fabricante y MIIT; la NVDB comparte con **CNCERT/CC y el Ministerio de
+Seguridad Pública**.
+
+**El choque es concreto y afecta a un fabricante real:** con producto en el mercado europeo y
+operación en China, el CRA exige reportar a ENISA en 24 h y el RMSV exige no divulgar al exterior
+antes de la publicación doméstica. **Mismo hecho, dos órdenes incompatibles.** Es el análogo exacto de
+la excepción australiana del plano PQC (pase 15: *«ASD no recomienda híbridos, así que un perfil
+híbrido global es un pasivo en exactamente una región»*). **Patrón de la flota confirmado por segunda
+vez: en todo plano transregional hay UN par de jurisdicciones donde el artefacto único es ilegal o
+inútil, y el trabajo es encontrarlo antes de firmar.** ⚠️ *Fechas del RMSV en conflicto (julio vs
+septiembre de 2021) y encuadre contestado; texto oficial de CAC/MPS/MIIT no leído.*

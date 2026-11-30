@@ -4,6 +4,78 @@ region: Global
 updated: 2026-11-30
 ---
 
+## 2026-11-30 — pase 17 (17:56 UTC): la capa agéntica del aviso **nace el día después de la ley**, y el piso de estrellas la hacía invisible
+
+**Puntero enfermo por SEXTA vez consecutiva y ya no es anomalía: es el estado normal del archivo.**
+`rotation.json` decía `next: 6` (travel) con `last_industry: retail`, pero la sonda de frescura con
+`>=` en la fecha desmiente el puntero: **travel ya corrió hoy a las 16:56**. Secuencia real de hoy
+por `gh api search/commits -f q='ingest repo:gmilano/X-kb committer-date:>=2026-11-30'`: legal 05:02,
+financial 05:58, healthcare 06:56, media 07:56, retail 09:00, **technology 11:02**, education 11:56,
+automotive 13:01, energy 14:00, enterprise 15:01, gaming 15:59, **travel 16:56**. Último real =
+travel (índice 6) → **+1 = technology (índice 7)**, que además ya tenía pase 16 escrito hoy a las
+11:02 ⇒ **este es el pase 17**, no el 16.
+
+**Plano elegido por censo de control sobre el corpus clonado ANTES de buscar, con `-w` y sensible a
+mayúsculas:** `CVE` 0, `KEV` 0, `CSAF` 0, `PSIRT` 0, `CVD` 0, *coordinated disclosure* 0,
+*vulnerability disclosure* 0, *security advisory* 0, *breach notification* 0 — **contra `SBOM` 66 y
+`CRA` 27**. La KB conocía el PLAZO y nunca midió **quién recibe el reporte, quién numera la
+vulnerabilidad y en qué formato se publica el aviso**.
+
+**TRAMPA DE SUBCADENA, 8.º PASE CONSECUTIVO DE LA FLOTA, y esta vez el español la causa:** sin `-w` y
+sin sensibilidad a mayúsculas, `SEC` daba **297** (dentro de *SECurity*, *SECtor*), `SOCI` **22**
+(dentro de *aSOCIado*), `CISA` **22** (dentro de *preCISA*) y `CRA` **104**. Con `grep -roEw` y
+mayúsculas: `SEC` **0**, `SOCI` **0**, `CISA` **6**, `CRA` **27**. **Tres de los cuatro acrónimos del
+plano eran ruido puro.**
+
+### El hallazgo del pase: la frontera CONSULTA / PRESENTACIÓN
+
+**Los once servidores MCP y CLIs medidos de este plano LEEN una base de vulnerabilidades. Ninguno
+PRESENTA un reporte ante una autoridad.** `cve-mcp` (MIT, 33 ★), `exploitdb-mcp-server` (MIT, 33 ★),
+`echelongraph-mcp` (MIT, 26 ★), `secobserve-mcp` (MIT, 2 ★), `dtrack-mcp` (MIT, 1 ★) consultan;
+`bugsecure-mcp` (Apache, 2 ★) es lo más cercano al *intake* y es **del lado del investigador**. **La
+obligación legal vive al otro lado de esa frontera, y la capa agéntica no la cruzó.**
+
+### 🔴 La corrección metodológica, y es a esta misma KB
+
+El **pase 9** midió `CRA cyber resilience act sbom stars:>=50` → **1 repo, una awesome-list**, y
+escribió que *«un reglamento con obligaciones de reporte vigentes no tiene ni una herramienta open
+source con ≥50★ que lo nombre»*. **El conteo era correcto; la conclusión era un artefacto del
+instrumento.** La capa existe:
+
+| Repo | Licencia | ★ | Creado | Push |
+|---|---|---|---|---|
+| [Killerz007/cra-readiness-skill](https://github.com/Killerz007/cra-readiness-skill) | Apache-2.0 | 5 | 2026-10-06 | 2026-11-02 |
+| [ddodevski/cra-article14-triage](https://github.com/ddodevski/cra-article14-triage) | MIT | 2 | **2026-09-12** | 2026-11-28 |
+| [Usingthefork/cra-scope-cli](https://github.com/Usingthefork/cra-scope-cli) | Apache-2.0 | 1 | 2026-05-17 | 2026-08-01 |
+| [GautamTalksDev/cra-clock](https://github.com/GautamTalksDev/cra-clock) | Apache-2.0 | 1 | 2026-10-07 | 2026-10-10 |
+| [CrOsman/vulnclock](https://github.com/CrOsman/vulnclock) | Apache-2.0 | 1 | 2026-10-23 | 2026-10-23 |
+
+**Cinco repositorios, todos permisivos, todos de autor único, ninguno llega a 6 ★ — y
+`cra-article14-triage` fue CREADO el 2026-09-12, el día SIGUIENTE a que la obligación del art. 14
+empezó a vincular (2026-09-11).** Cuatro de los cinco son posteriores al 2026-08-01.
+
+> **REGLA NUEVA PARA LAS DOCE INDUSTRIAS: un piso de estrellas no puede ver una capa más joven que su
+> primera curva de estrellas.** Cuando el deber tiene fecha de vigencia reciente, hay que **quitar
+> `stars:>=N` y ordenar por `created_at`**, o el instrumento informa un vacío donde hay un
+> nacimiento. Es el espejo exacto de la regla de retail p11 («una reclamación financiera por
+> incidente recluta a un desarrollador»): **aquí lo que recluta es una FECHA DE VIGENCIA**, y se ve
+> en el `created_at`, no en la estrella.
+
+### El discriminador del plano, en una frase que sirve en una reunión
+
+**«Un CVE no es un informe del artículo 14.»** Ser CNA —poder numerar una vulnerabilidad— **no
+descarga** el deber del CRA: el reporte va al CSIRT coordinador del establecimiento principal **y a
+ENISA simultáneamente**, por la Single Reporting Platform. Son dos registros, dos relojes y dos
+destinatarios distintos, y confundirlos es el error que un cliente va a cometer.
+
+**Huecos declarados como huecos:** `www.enisa.europa.eu` y `complycra.eu` **no resuelven DNS en esta
+sesión**, así que las fechas de la Single Reporting Platform y el detalle del articulado del CRA están
+**corroborados por fuentes secundarias** (ENISA citada indirectamente, Help Net Security, nota de
+investigación de la Cloud Security Alliance, socket.dev) y **no leídos en la fuente primaria**: están
+etiquetados como tales en `intel/market.md` y **no deben ir a un contrato sin releerlos**. Tampoco se
+midió el régimen de la SEC (8-K Item 1.05) ni el de Corea (KISA): se buscó Corea y **no se encontró
+nada** sobre divulgación coordinada para 2026.
+
 ## 2026-11-30 — pase 16 (10:40 UTC): el plano **i18n/l10n**, y la licencia deja de ser propiedad del repo
 
 **Puntero enfermo por QUINTA vez consecutiva, y la sonda lo cazó otra vez.** `rotation.json` decía

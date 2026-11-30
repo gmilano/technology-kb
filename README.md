@@ -55,7 +55,15 @@ technology-kb/
     adjudicación) + `intel/market.md` → la región que toque. **Dos avisos que ahorran un
     rehacer: Weblate es GPL-3.0 y SÍ se puede hospedar; y el modelo con más idiomas del mercado
     (NLLB-200, 200 lenguas) tiene los pesos CC-BY-NC, es decir NO comercial.**
-13. **Mantenerse al día**: el curador automático actualiza este KB por rotación horaria.
+13. **Cliente que debe REPORTAR una vulnerabilidad (no sólo escanearla)**: `compose/patterns.md` →
+    **P51** (el expediente del art. 14, que **no** es un CVE), **P52** (emisor de avisos CSAF con
+    piezas Apache-2.0 del BSI), **P53** (manifiesto de atribución: el código es permisivo y **el DATO
+    no**), **P54** (cuatro regímenes, cuatro relojes) y **P55** (*intake* con *safe harbor* escrito)
+    + `verticals/solutions.md` → el *tier* de plataforma. **Tres avisos que ahorran un rehacer:
+    asignar un CVE NO descarga el deber del art. 14; `OpenCVE` (2 997★) es **BSL 1.1** y su licencia
+    prohíbe ofrecerlo como servicio de monitoreo a terceros, o sea el modelo del estudio; y la base
+    europea **EUVD no tiene cliente abierto** (tres repos, cinco estrellas en total).**
+14. **Mantenerse al día**: el curador automático actualiza este KB por rotación horaria.
     `agents/trending.md` y `repos/trending.md` son **append-only**: la sección más reciente arriba
 
 ## Estado de verificación (2026-11-23 — pase 12)
