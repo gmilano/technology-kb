@@ -1,7 +1,7 @@
 ---
 industry: technology
 region: Global
-updated: 2026-11-30
+updated: 2026-12-01
 ---
 
 # 📡 Tendencias — Technology
@@ -1498,3 +1498,105 @@ híbrido global es un pasivo en exactamente una región»*). **Patrón de la flo
 vez: en todo plano transregional hay UN par de jurisdicciones donde el artefacto único es ilegal o
 inútil, y el trabajo es encontrarlo antes de firmar.** ⚠️ *Fechas del RMSV en conflicto (julio vs
 septiembre de 2021) y encuadre contestado; texto oficial de CAC/MPS/MIIT no leído.*
+
+---
+
+## Pase 18 (2026-12-01) — el plano de la salida: **la licencia se mudó del estándar a la distribución**
+
+### 1. La predicción de healthcare c16 se cumple, y la condición de travel pase 18 queda confirmada
+
+Healthcare c16 cerró con **«quien publica la norma, licencia bien»**. Travel pase 18 le añadió una
+condición al descubrir que el regulador marítimo **no publica nada** (`EMSA maritime` 0,
+`SafeSeaNet` 0, `IMO DCS MRV` 0): *el patrón sólo aplica cuando el normalizador publica*.
+
+**Este pase es el caso de control que faltaba: aquí el normalizador SÍ publica, y la predicción
+acierta sin excepción.** `org:eclipse-edc` = **26 repositorios, y los 10 primeros son Apache-2.0**,
+con el núcleo (429 ★) empujado el día antes del pase. No hay un solo copyleft en la cabeza de la
+organización que escribe el protocolo que la norma europea necesita.
+
+> **El patrón queda cerrado en su forma final, con las tres observaciones que lo sostienen:**
+> **cuando existe un normalizador que publica código, licencia permisivo** (healthcare: `org:gs1`;
+> technology: `org:eclipse-edc`). **Cuando el que obliga no publica, no hay capa de cumplimiento en
+> absoluto** (travel: la OMI escribe la obligación y cero código). **La licencia nunca es el
+> problema en la capa del estándar; el problema aparece una capa más arriba.**
+
+### 2. Y la novedad: **el riesgo de licencia se mudó de arriba a la capa del producto**
+
+En los 17 pases anteriores la frontera de licencia estaba en el **estándar** o en la **vertical**
+(el TMS AGPL del pase 16, la plataforma de vulnerabilidad del 17, el decodificador AIS NC de travel).
+**Aquí el estándar es íntegramente Apache-2.0 y lo que está capturado es la distribución
+productizada:**
+
+- `sovity/edc-ce` — 96 ★, la distribución EDC más estrellada → **Elastic License 2.0 por defecto**.
+- `realopslabs/kubeledger` — 486 ★, el repo más estrellado del plano después del substrato →
+  **Business Source License 1.1**.
+
+**Las dos aparecen en GitHub como `NOASSERTION`**, la misma etiqueta que GitHub usa para «no pudimos
+clasificar». **El mercado ya no cierra el estándar: cierra el despliegue.** Para un estudio eso es
+un cambio de dónde hay que mirar: **la due diligence de licencia dejó de ser sobre el framework y
+pasó a ser sobre la distribución que de verdad se instala.**
+
+### 3. El intervalo deber-herramienta más corto de la KB: **seis semanas y cero agentes**
+
+El **2027-01-12** —seis semanas después de este pase— el Art. 29 del Data Act retira **todos** los
+cargos de conmutación de nube, incluido el egreso del proceso de cambio. La medición de la misma
+hora: `agent cloud switching compliance` **0**, `cloud exit plan automation` **0**,
+`switching charges egress` **0**, `DMA gatekeeper compliance` **0**.
+
+Y el contraste que impide leerlo como inmadurez del tema: `agent cloud cost` **632**,
+`AI agent FinOps` **543**, `LLM agent terraform` **358**. **Casi 1.800 repos de agentes sobre nube y
+coste; cero sobre el deber.**
+
+> **La explicación, y generaliza los tres últimos pases: el agente falta exactamente donde tendría
+> que actuar CONTRA el operador del sistema.** En travel era la declaración a la autoridad (el
+> agente arma, el humano declara). Aquí la contraparte del agente es **quien le factura**: un agente
+> de conmutación debe reclamar a su proveedor que retire un cargo y auditar su factura. **Ese es un
+> hueco de incentivo, no de producto — y por eso lo paga el cliente y no el proveedor.** Tercera
+> industria consecutiva en que la capa agéntica está vacía sobre la obligación y llena sobre la
+> optimización.
+
+### 4. La obligación que nombra a los asistentes de IA — **el dato más accionable del pase**
+
+El **2026-07-16** la Comisión adoptó la **decisión de especificación del Art. 6(7) del DMA** sobre la
+interoperabilidad del sistema operativo de Alphabet **con asistentes de IA rivales** (procedimiento
+abierto el 2026-01-27; cumplimiento indicado **para 2027**). Es la primera vez que una obligación de
+interoperabilidad se dirige nominalmente a **asistentes de IA de terceros**: el derecho de un agente
+ajeno a alcanzar las funciones del SO deja de ser un favor comercial y pasa a ser exigible.
+
+**Matices que hay que llevar siempre junto al dato:** una decisión de especificación **no declara
+incumplimiento y no lleva multa** (Art. 8(2) DMA). **Y NO ES CITABLE** el detalle: el razonamiento
+completo **todavía no es público**, de modo que la lista exacta de funciones y las condiciones
+finales de «integridad» no son hechos. La lectura de que la Comisión estaría *flexibilizando* el
+concepto de integridad es **opinión de un comentarista, no norma.**
+
+### 5. Las colisiones de nombre del pase, medidas (cada una cuesta una hora si no está escrita)
+
+- **`Gaia-X` = 210 repos y el nombre está TRIPLE-RESERVADO.** El primero con **1.281 ★** es
+  `alibaba/GaiaX`, **un motor de plantillas de tarjetas para móvil**; el segundo (47 ★) es
+  `gaia-dpci/GaiaXPy`, **espectros del telescopio Gaia de la ESA**; el tercero, una plataforma de IA
+  empresarial china. **La iniciativa europea de soberanía del dato no aparece en los tres primeros.**
+  Buscar «Gaia-X» por estrellas no encuentra Gaia-X.
+- **`data portability export` = el primero con 373 ★ es `zszszszsz/.config`, un fichero de
+  configuración de OpenWrt**; le siguen una demo de Big-O en Java y un detector de phishing. **Cero
+  herramientas de portabilidad en la cabeza.** *(Y es la segunda vez que un `.config` de OpenWrt
+  encabeza una búsqueda de esta KB: ya pasó con `port community system` en travel pase 18. Hay una
+  familia de repos de configuración que contamina cualquier término genérico.)*
+- **`cloud cost opensource finops` = 5 resultados y los tres últimos son listas «Awesome-» del mismo
+  autor con 0 ★.** El término es inútil; la herramienta real (`opencost`, 6.838 ★) no lo contiene.
+- `eclipse dataspace` = 55 · `dataspace connector` = 77 · `Catena-X` = 62 · `IDSA dataspace protocol`
+  = **3**. **La capa del estándar se encuentra por organización (`org:eclipse-edc`), nunca por
+  término.**
+
+### 6. El defecto de red y el de canal, cuarto pase consecutivo — con una capacidad NUEVA medida
+
+`eur-lex.europa.eu` y los portales `*.ec.europa.eu` **no resuelven desde esta sesión** (fuera del
+dominio permitido), igual que `climate.ec.europa.eu` en travel y `fda.gov` en healthcare c16. **Por
+eso todo el derecho de la UE de este pase es secundario concordante y así está marcado con un bloque
+de advertencia propio en `intel/market.md`.** WebSearch sí funciona; `github.com` y
+`raw.githubusercontent.com` sí resuelven, y por eso **licencias y metadatos son de primera mano.**
+
+**Y la capacidad nueva, que corrige al alza la nota de canal de travel pase 18:** aquella decía que
+sólo `search/repositories` funcionaba sobre repos no adjuntados. **También funciona
+`search/code`** — fue lo que permitió muestrear los encabezados de `sovity/edc-ce`. Lo que sigue
+dando **403** es `repos/{owner}/{repo}/contents`. **Regla: para un repo ajeno, `search/repositories`
++ `search/code` + `raw.githubusercontent.com` cubren casi todo; `contents` no está disponible.**

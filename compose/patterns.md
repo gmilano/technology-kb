@@ -1,7 +1,7 @@
 ---
 industry: technology
 region: Global
-updated: 2026-11-30
+updated: 2026-12-01
 ---
 
 # 🧩 Patrones de composición — Technology
@@ -1754,3 +1754,124 @@ reportes, porque premiar volumen incentiva ruido.
 > del investigador, NO adoptar su postura.** Un programa de *intake* se construye para recibir, no
 > para litigar; y **nada de lo que se reciba se publica sin coordinación con el fabricante afectado**,
 > que es precisamente lo que el estándar significa.
+
+## Recetas del pase 18 (2026-12-01) — el plano de la salida
+
+Las cuatro se montan sobre la misma pila verificada: **`eclipse-edc/Connector` (Apache-2.0,
+10.172 B) + `opencost` (Apache-2.0, 11.358 B) + `crossplane` (Apache-2.0, 11.374 B) + `opentofu`
+(MPL-2.0, 16.048 B — inventario de ficheros tocados)**. Ninguna usa `sovity/edc-ce` del lado
+servidor (Elastic 2.0) ni `kubeledger` como servicio (BSL 1.1).
+
+### P56 — **El libro mayor de la conmutación: separar el egreso que la ley perdona del que sigue pagándose** *(la receta de EMEA, y la única con fecha de caducidad)*
+
+**El problema que factura:** el 2027-01-12 el Art. 29 retira los cargos de conmutación, **pero no el
+tráfico saliente ordinario a usuarios finales, ni el inter-zona, ni el inter-región.** El cliente
+que reclame «todo el egreso» pierde; el que no reclame nada paga de más. **Nadie puede reclamar lo
+que no puede separar en su propia factura.**
+
+**Cómo se arma:**
+1. `opencost` instrumenta el clúster y atribuye coste por carga, namespace y destino de tráfico.
+   Es la única pieza abierta que produce el número por línea.
+2. Se marca cada flujo con una etiqueta de **propósito**: `switching` (parte del proceso de cambio)
+   vs. `operational` (servicio normal). La etiqueta la pone el plan de migración, no el agente.
+3. `eclipse-edc/Connector` ejecuta la transferencia del dato **bajo contrato legible por máquina**,
+   de modo que cada transferencia del proceso de conmutación **queda registrada con su contrato** —
+   esa es la evidencia de que el flujo era `switching` y no tráfico ordinario.
+4. `VictoriaMetrics` retiene la serie temporal del período de referencia: la reclamación se hace
+   contra una factura pasada, así que la evidencia tiene que sobrevivir al ciclo de facturación.
+5. El LLM **redacta la reclamación y la tabla de respaldo; no la envía.** (Patrón 18 de travel: el
+   agente arma, el humano declara.)
+
+**Lo vendible NO es un optimizador de egreso.** Es **el libro mayor que sostiene la reclamación** —
+y la razón es la misma que en travel P51: hay **dos métricas sobre el mismo flujo** (coste de
+conmutación vs. coste operativo) y **minimizar una reclasifica la otra**, lo cual es exactamente lo
+que una auditoría del proveedor va a atacar. El entregable defendible es la trazabilidad, no el
+ahorro.
+
+> **El punto abierto que hay que escribir en el contrato, porque la norma no lo resuelve:** el Art.
+> 29(1) **no dice cuál es el momento relevante** (aviso, inicio de transición, o facturación). Para
+> una migración que cruza el 2027-01-12 **eso decide quién paga.** Se fija por contrato ahora, no
+> por interpretación después. Y la propuesta de **Digital Omnibus del 2025-11-19** toca el Art. 31:
+> **el texto aún puede moverse.**
+
+### P57 — **El conector de dataspace como implementación anticipada del derecho brasileño** *(la receta de LATAM, y la única que se puede empezar antes de que exista la norma)*
+
+**La situación:** el Art. 18 de la LGPD **ya concede** portabilidad, pero «de acuerdo con la
+reglamentación de la ANPD» — y **ese reglamento no existe**. La ANPD, ahora **Agencia** (Ley
+15.352/2026), puso los derechos del titular en su **Mapa de Temas Prioritarios 2026-2027**
+(publicado 2025-12-24) y acumula quejas sobre portabilidad. Y desde el **2026-01-26** hay
+**adecuación mutua UE-Brasil** (Resolución CD/ANPD 32/2026).
+
+**La apuesta, y es de riesgo bajo por una razón concreta:** con adecuación mutua vigente y la IBA
+sosteniendo que América Latina sigue el modelo de la UE, **el formato europeo es el candidato
+natural del reglamento que falta.** Implementar hoy el protocolo Apache-2.0 que EMEA ya tiene vivo
+es construir la pieza que la ANPD todavía no especificó, **sobre un puente de adecuación que ya
+existe**.
+
+**Cómo se arma:**
+1. `awslabs/minimum-viable-dataspace-on-aws` (**MIT-0**) como andamio desplegable — MIT-0 significa
+   **ni deber de atribución**, lo que simplifica el entregable al cliente.
+2. `eclipse-edc/Connector` + `eclipse-edc/IdentityHub` para identidad del participante y contrato.
+3. El perfil de política se modela con ODRL. **`catenax-eV/cx-odrl-profile` es CC-BY-4.0: es texto.**
+   Si se adapta, **la atribución viaja con el documento, no con el binario.**
+4. La entrega al titular se produce en **formato estructurado y de uso común** (el estándar que el
+   Art. 18 ya exige) y, además, **transferible a otro controlador** — que es la mitad que casi nadie
+   implementa y la que el reglamento va a exigir.
+
+**Posición comercial:** llegar **antes** del reglamento con una implementación que ya habla el
+formato probable. **Si el reglamento sale europeo, el trabajo está hecho; si sale distinto, el
+conector es configurable por jurisdicción** — que es precisamente lo que el paper de CIGI (feb-2026)
+describe como el estado del mundo: *clusters de interoperabilidad, no un estándar único.*
+
+### P58 — **La mitad difícil de Utah: exportar es un botón, transferir es un protocolo** *(la receta de NA)*
+
+**El recorte:** la **Utah Digital Choice Act (vigente 2026-07-01)** obliga a los servicios de redes
+sociales no sólo a **exportar en formato legible por máquina**, sino **a soportar la transferencia a
+otra plataforma usando estándares abiertos o públicamente documentados**. South Dakota replica
+**desde julio de 2027**. **No hay regla federal ni de la FTC sobre egreso de nube: en NA el deber es
+de destino, no de tarifa.**
+
+**Cómo se arma, y el atajo es real:** quien ya tenga el conector de P57 **ya cumple la mitad
+difícil**, porque el protocolo de dataspace *es* un estándar públicamente documentado. Lo que falta
+es el recorte de alcance:
+1. `eclipse-edc/Connector` expone el punto de transferencia hacia la plataforma destino.
+2. `eclipse-edc/FederatedCatalog` permite que la plataforma receptora **descubra** qué se puede
+   transferir sin centralizar nada.
+3. `microsoft/PAX` (MIT) es el precedente de forma a imitar para el log de auditoría: el incumbente
+   ya publicó cómo se exporta auditoría de M365 de forma portable.
+4. La exportación por titular se audita con la misma evidencia de P56.
+
+> **No citar como ley** a New York, Minnesota, South Carolina, Virginia ni California: un roundup de
+> junio-2026 los menciona siguiendo el camino, **pero los reporta en trámite y no se confirmó su
+> estado.** Vigentes y verificados: Utah (2026-07-01), South Dakota (julio 2027), y portabilidad
+> genérica sin deber de transferencia en Kentucky, Indiana y Arkansas.
+
+### P59 — **El producto con dos regímenes opuestos en la misma región** *(la receta de APAC, y la que tiene el conflicto duro)*
+
+**El conflicto, y no se resuelve con una bandera de configuración:** la **PIPC coreana extendió en
+abril-2026 la portabilidad a todos los sectores principales de la economía** — el régimen más amplio
+medido fuera de la UE. Y **la DPDP Act de la India NO incluye derecho de portabilidad**: no es un
+retraso, es una ausencia de diseño. **El mismo producto que en Seúl es obligatorio, en Delhi no tiene
+base legal que lo exija.**
+
+**Cómo se arma, y la decisión de arquitectura es la receta:**
+1. **Un solo conector, perfiles por jurisdicción.** `eclipse-edc` + `crossplane` permiten que el
+   plano de control sea el mismo y cambie la **política**, no el despliegue.
+2. **Corea:** el derecho se ejerce en todos los sectores → el conector se configura con el perfil
+   más amplio y se instrumenta la entrega al titular como en P57.
+3. **India:** sin deber de portabilidad, **el valor se mueve a residencia y transferencia** — la
+   DPDP permite transferencias al exterior salvo país restringido (**no se encontró lista
+   notificada**) y no impone localización universal, aunque **reglas sectoriales como pagos sí
+   aplican**. El perfil indio es de *soberanía*, no de *salida*.
+4. **Japón: hueco declarado.** No se encontró tratamiento de portabilidad ni interoperabilidad de
+   nube bajo la APPI. **El perfil japonés se deja sin construir y se dice por qué**, en vez de
+   asumir que aplica el coreano.
+
+> **La trampa comercial de APAC:** Forrester reporta que **Singapur, Australia, Nueva Zelanda y Corea
+> del Sur superan a la mayoría de NA y Europa en adopción empresarial de IA.** Es tentador vender el
+> producto europeo tal cual a un comprador más maduro. **No funciona:** la madurez de adopción es
+> alta y **la convergencia regulatoria es la más baja de las cuatro regiones.** Lo que se vende en
+> APAC es el conector configurable; lo que no se vende es el cumplimiento europeo envasado.
+>
+> **FECHAS EN DISCREPANCIA, no resueltas:** notificación de las DPDP Rules **13 vs. 14 de noviembre
+> de 2025** y deberes principales **13 vs. 14 de mayo de 2027**. No citar un día sin el Gazette.

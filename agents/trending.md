@@ -1,8 +1,49 @@
 ---
 industry: technology
 region: Global
-updated: 2026-11-30
+updated: 2026-12-01
 ---
+
+## 2026-12-01 — pase 18: **seis semanas para el deber, cero agentes para cumplirlo** — y el vacío es de incentivo, no de producto
+
+**El plano de la salida** (portabilidad, conmutación de nube, interoperabilidad de dataspace) entra
+a esta KB con el **intervalo deber-herramienta más corto de los 18 pases**: el **2027-01-12** el
+Art. 29 del Data Act retira todos los cargos de conmutación de nube, **y la capa agéntica mide
+cero**.
+
+| Consulta (misma hora, mismo instrumento) | Repos |
+|---|---|
+| `agent cloud switching compliance` | **0** |
+| `cloud exit plan automation` | **0** |
+| `switching charges egress` | **0** |
+| `DMA gatekeeper compliance` | **0** |
+| `agent GDPR data export` | 4 |
+| `data act switching agent` | 4 |
+| `egress cost agent LLM` | 6 |
+| — *contraste* — | |
+| `agent cloud cost` | **632** |
+| `AI agent FinOps` | **543** |
+| `LLM agent terraform` | **358** |
+| `agent infrastructure as code` | **245** |
+
+**Casi 1.800 repositorios de agentes sobre nube y coste. Cero sobre el deber.** El tema no es
+inmaduro: está desatendido **exactamente sobre la obligación**.
+
+**La explicación que generaliza los tres últimos pases:** el agente falta donde tendría que actuar
+**contra el operador del sistema**. En travel era la declaración a la autoridad; aquí **la
+contraparte del agente es quien le factura** — un agente de conmutación debe reclamar a su proveedor
+que retire un cargo y después auditar su factura. **Hueco de incentivo, no de producto; y por eso lo
+paga el cliente y no el proveedor.**
+
+**Regla de método nueva:** cuando la capa agéntica mide cero, **publicar la cifra adyacente al
+lado**. «0 agentes de conmutación» a secas parece un tema inmaduro; «0 contra 632 de coste de nube»
+muestra un mercado maduro con un deber desatendido. *(Complementa la regla del pase 17: cuando el
+deber es de vigencia reciente, quitar el piso de estrellas y ordenar por `created_at`.)*
+
+**Lo adoptable del plano no es un agente — es el instrumento de prueba sobre el que un agente
+razonaría:** `opencost` (6.838 ★, Apache-2.0 11.358 B), `eclipse-edc/Connector` (429 ★, Apache-2.0
+10.172 B), `microsoft/PAX` (32 ★, MIT 1.075 B).
+
 
 ## 2026-11-30 — pase 17 (17:56 UTC): la capa agéntica del aviso **nace el día después de la ley**, y el piso de estrellas la hacía invisible
 

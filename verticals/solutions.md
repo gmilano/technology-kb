@@ -1,7 +1,7 @@
 ---
 industry: technology
 region: Global
-updated: 2026-11-30
+updated: 2026-12-01
 ---
 
 # 🏭 Verticales de partida — Technology
@@ -401,3 +401,75 @@ personalizan y sobre los que se pone IA encima —el equivalente a Odoo en ERP u
 > copyleft de red), **una BSL que prohíbe el caso de uso** (OpenCVE) y **una MIT-con-apéndice**
 > (VINCE). **Traducción comercial: el núcleo del entregable es DefectDojo, el enriquecimiento
 > europeo entra como servicio externo consultado y NO como código embebido, y OpenCVE no entra.**
+
+## Pase 18 (2026-12-01) — el tier vertical del plano de la salida: **la plataforma que un estudio desplegaría es, otra vez, la que no puede revender**
+
+**Hay vertical real en este plano** — a diferencia de travel pase 18, donde la recomendación fue «no
+uses la vertical del sector» porque *no existía*. Aquí existe, está viva, y se parte en dos por la
+licencia.
+
+### Desplegables y personalizables con IA encima — **verificados y entregables**
+
+| Plataforma | Repo | ★ | Licencia (bytes leídos) | Qué es, en una línea |
+|---|---|---|---|---|
+| **Eclipse EDC** | [eclipse-edc/Connector](https://github.com/eclipse-edc/Connector) | 429 ★ | Apache-2.0 (10.172 B) | El conector de dataspace de referencia: contrato de uso + transferencia controlada |
+| **FIWARE Data Space Connector** | [FIWARE/data-space-connector](https://github.com/FIWARE/data-space-connector) | 61 ★ | Apache-2.0 (11.357 B) | Distribución integrada y opinada; la ruta más corta a un dataspace que arranca |
+| **Tractus-X SDK** | [eclipse-tractusx/tractusx-sdk](https://github.com/eclipse-tractusx/tractusx-sdk) | 15 ★ | Apache-2.0 (11.560 B) | Middleware de dataspace e industria (linaje Catena-X) |
+| **MDS Connector** | [Mobility-Data-Space/mds-edc](https://github.com/Mobility-Data-Space/mds-edc) | 8 ★ | Apache-2.0 (11.357 B) | EDC adaptado a un dataspace sectorial **en producción real** |
+| **Minimum Viable Dataspace on AWS** | [awslabs/minimum-viable-dataspace-on-aws](https://github.com/awslabs/minimum-viable-dataspace-on-aws) | 11 ★ | **MIT-0** (947 B) | Dataspace mínimo desplegable; **MIT sin ni siquiera deber de atribución** |
+| **Prometheus-X Connector** | [Prometheus-X-association/dataspace-connector](https://github.com/Prometheus-X-association/dataspace-connector) | 17 ★ | MIT (1.059 B) | Conector de un consorcio europeo de dataspaces de educación/skills |
+
+### ⚠️ Las dos que NO se pueden entregar, y ninguna de las dos lo dice en la etiqueta de GitHub
+
+**1. `sovity/edc-ce` — 96 ★, la distribución EDC más estrellada. GitHub: `NOASSERTION`.**
+El `LICENSE` son **440 bytes** y dice que el código está bajo **(i) Elastic License 2.0** o
+**(ii) Apache-2.0**, «según indique el encabezado aplicable» para `*.java, *.kt, *.kts, *.ts, *.tsx`
+y el `NOTICE` en los demás casos, y que **«el defecto en todo el repositorio es la Elastic License
+2.0»** salvo indicación en contrario. El `NOTICE` nombra **exactamente seis directorios** como
+Apache-2.0, que producen **exactamente cuatro paquetes publicados** usables bajo Apache-2.0
+(3 Maven + 1 NPM: `de.sovity.edc:client`, `:mappers-lib`, `:jsonld-lib`, `@sovity.de/edc-client`).
+**Todo lo demás es Elastic License 2.0**, que prohíbe ofrecer el software como servicio gestionado
+a terceros — que es precisamente lo que hace un estudio.
+
+> **La lectura correcta, y es una frontera que corre POR DENTRO del repo:** **el CLIENTE es
+> Apache-2.0, el SERVIDOR es Elastic 2.0.** Se puede construir contra él; no se puede hospedarlo
+> para un cliente. **Y la trampa de muestreo es real y la documentamos porque caímos en ella:** se
+> muestrearon cinco ficheros `.java` y **los cinco traían encabezado Apache-2.0** — porque los cinco
+> caían dentro de los seis directorios exentos. **Muestrear encabezados CONFIRMA lo que el repo
+> niega.** La única lectura válida es el `NOTICE`, que enumera las excepciones de forma cerrada.
+
+**2. `realopslabs/kubeledger` — 486 ★, contabilidad de recursos de Kubernetes. GitHub:
+`NOASSERTION`. Es Business Source License 1.1, y el archivo contiene el texto de Apache-2.0.**
+El `LICENSE` mide **2.103 B** cuando el Apache-2.0 canónico mide 11.357 B. Esa anomalía de tamaño es
+lo que lo delató. Dentro: parámetros BSL 1.1 con `Change License: Apache License, Version 2.0` y
+`Change Date:` el **cuarto aniversario** de la publicación de cada versión — y un
+**Additional Use Grant** que permite uso en producción **salvo** para prestar un SaaS/PaaS/IaaS
+**que compita con los productos de RealOps Labs**. Debajo de los parámetros, el fichero **adjunta el
+texto íntegro de Apache-2.0**.
+
+> **Patrón nuevo, y es el más engañoso de las once formas de la puerta de licencia: un fichero de
+> licencia puede CONTENER el texto permisivo que NO ES.** Un `grep "Apache License 2.0"` sobre este
+> fichero devuelve **verdadero**. La concesión operativa es BSL 1.1 con cuatro años de retardo; el
+> Apache-2.0 que aparece es **la licencia FUTURA, no la vigente**. Las diez formas anteriores
+> fallaban por ausencia, abreviatura, ubicación, metadatos, titular sin rellenar o cuerpo dañado.
+> **Esta falla por INCLUSIÓN: el texto correcto está ahí, y no rige.** Lo que lo detecta no es el
+> grep sino **el recuento de bytes** — y en esta KB el control de 11.357 B acaba de pagar por
+> segunda vez.
+
+### Lo que esto fija para un encargo
+
+1. **El conector se toma de `eclipse-edc` o de `FIWARE`, no de la distribución más estrellada.**
+   La más estrellada (`sovity/edc-ce`, 96 ★) es la que no se puede hospedar.
+2. **La pila entregable del plano:** `eclipse-edc/Connector` (Apache-2.0) como motor de contrato y
+   transferencia + `opencost` (Apache-2.0) como prueba de coste + `crossplane` (Apache-2.0) como
+   plano de control multi-proveedor + `opentofu` (**MPL-2.0: inventario de ficheros tocados**) como
+   materializador. **Nunca `sovity/edc-ce` del lado servidor, nunca `kubeledger` como servicio.**
+3. **El perfil ODRL de Catena-X (`catenax-eV/cx-odrl-profile`) es CC-BY-4.0: es TEXTO.** Si el
+   entregable incluye una copia adaptada del perfil, **la obligación viaja con el DOCUMENTO, no con
+   el binario** — exactamente el reparto código/especificación que travel pase 18 encontró en
+   Signal K (Apache-2.0 el código, CC BY-SA la especificación). **Segunda confirmación del mismo
+   reparto en una industria distinta: dentro de un mismo estándar, la licencia se parte.**
+4. **`fundacionctic/connector-building-blocks` es EUPL-1.2 y eso no es permisivo: es recíproco.** Su
+   `LICENSE` de 13.826 B incluye el apéndice de licencias compatibles (por eso un grep encuentra
+   AGPL, GPL, EPL y CC dentro del mismo fichero **sin que el repo sea ninguna de ellas** — es la
+   lista de compatibilidad de la EUPL, no una licencia múltiple). **Falso positivo documentado.**

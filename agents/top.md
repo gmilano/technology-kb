@@ -1,7 +1,7 @@
 ---
 industry: technology
 region: Global
-updated: 2026-11-30
+updated: 2026-12-01
 ---
 
 # 🎯 Agentes AI — Technology
@@ -566,3 +566,55 @@ legal vive exactamente del otro lado de esa frontera.
 > estrellas**. Cuatro de los cinco fueron *creados* después del 2026-08-01. **REGLA NUEVA: cuando el
 > deber tiene fecha de vigencia RECIENTE, hay que quitar el piso de estrellas y ordenar por
 > `created_at`, o el instrumento informa un vacío donde hay un nacimiento.**
+
+## Pase 18 (2026-12-01) — el plano de **la salida**: el deber con fecha más cercana de la KB y **CERO agentes**
+
+**La medición, hecha antes de buscar candidatos y repetida con cuatro formulaciones:**
+
+| Consulta | Repos en todo GitHub |
+|---|---|
+| `agent cloud switching compliance` | **0** |
+| `cloud exit plan automation` | **0** |
+| `data act switching agent` | 4 |
+| `egress cost agent LLM` | 6 |
+| `agent GDPR data export` | 4 |
+| `switching charges egress` | **0** |
+| `DMA gatekeeper compliance` | **0** |
+
+**No hay filas que escribir y eso es el hallazgo, no un fallo del instrumento.** El Art. 29 del
+Data Act retira todos los cargos de conmutación de nube el **2027-01-12 — seis semanas después de
+este pase** — y **no existe en el mundo un solo agente, ni un plan de salida automatizado, para el
+deber.** Es el intervalo deber-herramienta más corto medido en los 18 pases de esta KB.
+
+### Contraste que impide leerlo como «el tema es nuevo»
+
+El mismo instrumento, la misma hora: `AI agent FinOps` = **543**, `agent cloud cost` = **632**,
+`LLM agent terraform` = **358**, `agent infrastructure as code` = **245**. **Hay casi 1.800
+repositorios de agentes sobre nube y coste, y cero sobre el deber de dejar ir al cliente.** La capa
+agéntica de este plano no está vacía por falta de interés en la nube ni por falta de interés en
+agentes: **está vacía exactamente sobre la obligación.** El agente optimiza la factura del que se
+queda; nadie automatiza la salida del que se va.
+
+> **Por qué la ausencia es estructural y no coyuntural:** un agente de conmutación tiene que
+> **declarar a un proveedor que el cliente ejerce un derecho**, y después **auditar la factura del
+> proveedor** para comprobar que el cargo retirado efectivamente se retiró. Eso es adversarial: la
+> contraparte del agente es quien le cobra. En los 18 pases, **cada vez que el agente tenía que
+> actuar CONTRA el interés de quien opera el sistema, la capa estaba en cero** (travel: la
+> declaración a la autoridad; healthcare c16; aquí: la factura del hiperescalador). **No es un hueco
+> de producto, es un hueco de incentivo — y por eso lo paga el cliente, no el proveedor.**
+
+### Lo adoptable que sí existe, y no es un agente: es el instrumento de prueba
+
+Ninguno de los tres es «agente»; son **la evidencia sobre la que un agente razonaría**, y sin ellos
+cualquier reclamación del Art. 29 es una afirmación sin número detrás.
+
+| Repo | ★ | Licencia verificada | Qué aporta al deber |
+|---|---|---|---|
+| [opencost/opencost](https://github.com/opencost/opencost) | 6.838 ★ | Apache-2.0 (11.358 B) | Atribuye coste por carga: **la única forma de separar egreso de conmutación de egreso operativo** |
+| [eclipse-edc/Connector](https://github.com/eclipse-edc/Connector) | 429 ★ | Apache-2.0 (10.172 B) | Mueve el dato bajo contrato legible por máquina, con la transferencia registrada |
+| [microsoft/PAX](https://github.com/microsoft/PAX) | 32 ★ | MIT (1.075 B) | Exporta el log de auditoría de M365: portabilidad real publicada por el incumbente |
+
+**Regla de método que este pase añade:** cuando la capa agéntica mide cero, **hay que medir también
+la capa adyacente y publicar las dos cifras juntas.** «0 agentes de conmutación» solo es
+interpretable al lado de «632 agentes de coste de nube»: el primero sin el segundo parece un tema
+inmaduro, y los dos juntos muestran que el tema está maduro y el deber desatendido.

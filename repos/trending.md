@@ -1,8 +1,70 @@
 ---
 industry: technology
 region: Global
-updated: 2026-11-30
+updated: 2026-12-01
 ---
+
+## 2026-12-01 — pase 18: **el estándar es todo Apache-2.0 y lo que está capturado es la DISTRIBUCIÓN** — y una licencia que contiene el texto que no es
+
+**19 repositorios resueltos uno por uno con `git ls-remote` (0 muertos) y ~15 licencias leídas por
+BYTES desde `raw.githubusercontent.com`.** La estructura del plano de la salida es **la inversa de
+travel pase 18**:
+
+| Capa | Techo ★ | Licencia dominante | Estado |
+|---|---|---|---|
+| Substrato de portabilidad | **31.046 ★** | MPL-2.0 / Apache-2.0 | Vivo, empujado el día del pase |
+| Estándar de dataspace | 429 ★ | **Apache-2.0 al 100 %** (26 repos de org) | Vivo |
+| Distribución de proveedor | 486 ★ | **BSL 1.1 / Elastic 2.0** | Vivo y **no entregable** |
+| Agente del deber | **0** | — | No existe |
+
+### El hallazgo de licencia del pase, y es la **undécima forma** de la puerta — falla por INCLUSIÓN
+
+**`realopslabs/kubeledger` (486 ★, GitHub dice `NOASSERTION`) es Business Source License 1.1, y su
+fichero de licencia CONTIENE el texto íntegro de Apache-2.0.** `Change License: Apache License,
+Version 2.0`, `Change Date:` el cuarto aniversario de cada versión, más un *Additional Use Grant*
+que prohíbe prestar un SaaS/PaaS/IaaS que compita con RealOps Labs.
+
+> **Un `grep "Apache License 2.0"` sobre ese fichero devuelve VERDADERO.** El Apache-2.0 que
+> aparece es **la licencia futura, no la vigente**. Las diez formas anteriores fallaban por
+> ausencia, abreviatura, ubicación, metadatos, titular sin rellenar o cuerpo dañado. **Esta falla
+> porque el texto correcto SÍ está ahí y no rige.** Lo que lo detectó **no fue el grep sino el
+> recuento de bytes: 2.103 B donde el Apache-2.0 canónico mide 11.357 B.**
+
+**Y la segunda, con la frontera corriendo POR DENTRO del repo:** `sovity/edc-ce` (96 ★, la
+distribución EDC más estrellada, también `NOASSERTION`) declara en 440 B que **el defecto de todo el
+repositorio es Elastic License 2.0**; el `NOTICE` nombra **seis directorios** exentos que producen
+**cuatro paquetes** Apache-2.0. **El cliente es Apache-2.0, el servidor es Elastic 2.0.**
+**Trampa de muestreo documentada porque caímos en ella:** los cinco `.java` muestreados traían
+encabezado Apache-2.0 **porque los cinco caían en los directorios exentos.** Muestrear encabezados
+**confirma lo que el repo niega**; la única lectura válida es el `NOTICE`.
+
+### Nota de método: el control de 11.357 B necesita un matiz
+
+El Apache-2.0 de `eclipse-edc` mide **10.172 B** (omite el apéndice *«How to apply»*), el de FIWARE y
+`opencost` **11.357/11.358 B**, `tractusx-sdk` **11.560 B** y `crossplane` **11.374 B**. **Los cuatro
+son Apache-2.0 legítimos.** Regla afinada: **el tamaño sirve para detectar lo DEMASIADO CORTO, no
+para identificar la licencia** — hay que leer el nombre.
+**Falso positivo documentado:** `fundacionctic/connector-building-blocks` (EUPL-1.2, 13.826 B) hace
+coincidir un grep con AGPL, GPL, EPL y CC **sin ser ninguna de ellas**: es el apéndice de licencias
+compatibles de la EUPL. *(Y la EUPL es **recíproca**, no permisiva.)*
+
+### La capa muerta, tercera vez en esta KB que el más citado del mundo está abandonado
+
+`FraunhoferISST/DataspaceConnector` — **106 ★ / 86 f, Apache-2.0, último push 2022-03-31**: la
+implementación de referencia del conector IDS, **cuatro años y ocho meses sin commit**. El EDC de
+Eclipse es su sucesor designado. **Quien busque «IDS connector» por estrellas aterriza en el muerto.**
+
+### Colisiones medidas
+
+**`Gaia-X` = 210 repos y el nombre está TRIPLE-RESERVADO:** el primero (**1.281 ★**) es
+`alibaba/GaiaX`, un motor de plantillas de tarjetas para móvil; el segundo, espectros del telescopio
+**Gaia de la ESA**; el tercero, una plataforma de IA empresarial china. **La iniciativa europea no
+está en los tres primeros.** · **`data portability export`**: el primero con 373 ★ es
+`zszszszsz/.config`, **un fichero de OpenWrt** — segunda vez que un `.config` de OpenWrt encabeza una
+búsqueda de esta KB tras `port community system` en travel. · **`cloud cost opensource finops`** = 5
+resultados, tres son listas «Awesome-» del mismo autor con 0 ★. **La capa del estándar se encuentra
+por organización (`org:eclipse-edc`), nunca por término.**
+
 
 ## 2026-11-30 — pase 17 (17:56 UTC): **todos construyeron el lector, la ley obliga a escribir**, y en esta capa la licencia es de CONTENIDO
 

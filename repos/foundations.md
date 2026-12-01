@@ -1,7 +1,7 @@
 ---
 industry: technology
 region: Global
-updated: 2026-11-30
+updated: 2026-12-01
 ---
 
 # 🏗️ Repos fundacionales — Technology
@@ -1343,3 +1343,84 @@ defecto real** (no del campo de la API, y no suponiendo `main`). El resultado es
 > **Leer `raw.githubusercontent.com/{slug}/main/LICENSE` da 404 en trece de los cuarenta y tres y
 > «sin licencia» es la lectura equivocada.** La rama hay que tomarla de `default_branch`, que
 > `search/repositories` ya devuelve en la misma llamada.
+
+## Pase 18 (2026-12-01) — el plano de **la salida**: portabilidad, conmutación de nube e interoperabilidad de dataspace
+
+**El plano:** el derecho del cliente a **irse** — llevarse el dato, cambiar de proveedor, y exigir
+que un tercero alcance una función que hoy está cerrada. Censo de ancla ANTES de buscar, sobre
+10.181 líneas: `connected product` 0, `switching` 0, `FRAND` 0, `data holder` 0, `data space` 0,
+`Gaia-X` 0, `IDSA` 0, `Eclipse Dataspace` 0, `DMA` 0 (y `digital markets act` 0, verificado para
+descartar fallo de vocabulario), `Crossplane` 0, `OpenTofu` 0, `multicloud` 0, `vendor lock` 0.
+**Plano virgen.** Cuidado medido: `egress` daba 14 y **no era este plano** — en esta KB «egress»
+significaba *cortafuegos de egreso de red del agente*, no egreso de datos de nube; se verificó el
+contexto antes de declarar el plano virgen.
+
+### La estructura, y es **la inversa exacta de travel pase 18**
+
+En travel el voluntario navegaba y el obligado no programaba: substrato vivo y permisivo, capa de
+cumplimiento en cero. **Aquí el substrato ES enorme y la capa del estándar TAMBIÉN está viva y
+permisiva.** Lo que está capturado es **el medio productizado**.
+
+| Capa | Qué es | Techo ★ | Licencia dominante | Estado |
+|---|---|---|---|---|
+| Substrato de portabilidad | Motores que hacen portable la infra | **31.046 ★** | MPL-2.0 / Apache-2.0 | Vivo, empujado el día del pase |
+| Estándar de dataspace | El protocolo que la norma necesita | 429 ★ | **Apache-2.0 al 100 %** | Vivo, 26 repos de organización |
+| Distribución de proveedor | El producto desplegable | 486 ★ | **BSL 1.1 / Elastic 2.0** | Vivo y **no entregable** |
+| Agente del deber | Automatizar la conmutación | **0** | — | **No existe** |
+
+### Capa A — el substrato de portabilidad: permisivo salvo el insignia, que es copyleft de archivo
+
+| Repo | ★ / forks | Licencia (leída por bytes) | Para qué sirve en el plano |
+|---|---|---|---|
+| [opentofu/opentofu](https://github.com/opentofu/opentofu) | 31.046 ★ / 1.450 f | **MPL-2.0** (16.048 B) | Declarar la infra una vez y re-materializarla en otro proveedor. **El insignia NO es permisivo** |
+| [crossplane/crossplane](https://github.com/crossplane/crossplane) | 12.286 ★ / 1.309 f | Apache-2.0 (11.374 B) | Plano de control que abstrae el proveedor: la capa que hace barata la conmutación |
+| [opencost/opencost](https://github.com/opencost/opencost) | 6.838 ★ / 942 f | Apache-2.0 (11.358 B) | **La prueba del coste.** Sin esto no se puede separar egreso de conmutación de egreso operativo |
+| [VictoriaMetrics/VictoriaMetrics](https://github.com/VictoriaMetrics/VictoriaMetrics) | 18.257 ★ | Apache-2.0 | Serie temporal donde se guarda la evidencia del período de referencia |
+| [microsoft/PAX](https://github.com/microsoft/PAX) | 32 ★ / 7 f | **MIT** (1.075 B, Microsoft Corporation) | *Portable Audit eXporter*: exportación de logs de auditoría de M365. Portabilidad real, de autor incumbente |
+
+> **⚠️ MPL-2.0 NO es Apache-2.0, y en este plano la diferencia es operativa.** OpenTofu
+> (31.046 ★, empujado el **2026-12-01**, el día del pase) es **copyleft de ARCHIVO**: el archivo
+> modificado debe publicarse. No contamina el binario entero como la GPL, pero **sí obliga sobre
+> cada fichero tocado**. Para un estudio que forkea el motor y lo adapta a un cliente, eso es un
+> inventario de ficheros, no una decisión de arquitectura. **Se puede diseñar alrededor** (extensión
+> y proveedor aparte, sin tocar el core) — a diferencia de la NC de travel P40, contra la que no hay
+> ingeniería.
+
+### Capa B — el estándar: **26 repos de organización y los 10 primeros TODOS Apache-2.0**
+
+| Repo | ★ / forks | Licencia | Último push | Papel |
+|---|---|---|---|---|
+| [eclipse-edc/Connector](https://github.com/eclipse-edc/Connector) | 429 ★ / 302 f | Apache-2.0 (10.172 B) | 2026-11-30 | **El núcleo.** Control plane + data plane del EDC |
+| [eclipse-edc/IdentityHub](https://github.com/eclipse-edc/IdentityHub) | 46 ★ / 65 f | Apache-2.0 (10.172 B) | 2026-11-30 | Identidad y credenciales verificables del participante |
+| [eclipse-edc/FederatedCatalog](https://github.com/eclipse-edc/FederatedCatalog) | 12 ★ / 19 f | Apache-2.0 | 2026-03-19 | Catálogo federado: descubrir qué dato hay sin centralizarlo |
+| [FIWARE/data-space-connector](https://github.com/FIWARE/data-space-connector) | 61 ★ / 17 f | Apache-2.0 (11.357 B) | 2026-11-30 | Distribución FIWARE integrando componentes de dataspace |
+| [eclipse-tractusx/tractusx-sdk](https://github.com/eclipse-tractusx/tractusx-sdk) | 15 ★ / 28 f | Apache-2.0 (11.560 B) | 2026-11-27 | SDK de dataspace e industria de Tractus-X |
+
+> **Dato de control de bytes, y es nuevo:** el Apache-2.0 de `eclipse-edc` mide **10.172 B** en
+> ambos repos, no los **11.357 B** canónicos que esta KB usa como control desde travel pase 18. La
+> diferencia es el apéndice *«How to apply the Apache License»*, que eclipse-edc omite. **10.172 B
+> y 11.357 B son los dos Apache-2.0 legítimos; 11.560 B (tractusx) y 11.374 B (crossplane) son
+> variantes con encabezado propio.** Un chequeo por tamaño exacto daría falso positivo: **hay que
+> leer el nombre de la licencia, y usar el tamaño sólo para detectar lo que es DEMASIADO corto.**
+
+### Capa C — las distribuciones: aquí está el producto y aquí está la trampa
+
+| Repo | ★ / forks | GitHub dice | Lo que dice el ARCHIVO | Entregable |
+|---|---|---|---|---|
+| [sovity/edc-ce](https://github.com/sovity/edc-ce) | 96 ★ / 42 f | `NOASSERTION` | **Elastic License 2.0 por DEFECTO** (LICENSE de 440 B) | **Sólo el cliente** |
+| [realopslabs/kubeledger](https://github.com/realopslabs/kubeledger) | 486 ★ / 56 f | `NOASSERTION` | **Business Source License 1.1** (2.103 B) | **No como servicio** |
+| [Mobility-Data-Space/mds-edc](https://github.com/Mobility-Data-Space/mds-edc) | 8 ★ / 4 f | Apache-2.0 | Apache-2.0 (11.357 B) | **Sí** |
+| [awslabs/dataspace-connector-on-aws](https://github.com/awslabs/dataspace-connector-on-aws) | 11 ★ / 1 f | Apache-2.0 | Apache-2.0 (10.141 B) | **Sí** |
+| [awslabs/minimum-viable-dataspace-on-aws](https://github.com/awslabs/minimum-viable-dataspace-on-aws) | 11 ★ / 4 f | `MIT-0` | **MIT No Attribution** (947 B) | **Sí, y sin atribución** |
+| [Prometheus-X-association/dataspace-connector](https://github.com/Prometheus-X-association/dataspace-connector) | 17 ★ / 23 f | MIT | **MIT por CUERPO, sin línea de título** (1.059 B) | **Sí** |
+| [fundacionctic/connector-building-blocks](https://github.com/fundacionctic/connector-building-blocks) | 13 ★ / 3 f | EUPL-1.2 | **EUPL-1.2** (13.826 B, con apéndice de compatibilidad) | **Con reciprocidad** |
+| [catenax-eV/cx-odrl-profile](https://github.com/catenax-eV/cx-odrl-profile) | 10 ★ / 4 f | CC-BY-4.0 | **Creative Commons** (18.657 B) | **Es TEXTO, no código** |
+
+### Capa D — la capa muerta, y es la más estrellada de los conectores IDS
+
+[FraunhoferISST/DataspaceConnector](https://github.com/FraunhoferISST/DataspaceConnector) —
+**106 ★ / 86 f, Apache-2.0, último push 2022-03-31.** Es la *implementación de referencia del
+conector IDS* y lleva **cuatro años y ocho meses sin un commit**. Es el conector IDS más estrellado
+de GitHub y está abandonado: el EDC de Eclipse es su sucesor designado. **Quien busque «IDS
+connector» por estrellas aterriza en el muerto.** Mismo patrón que `i18n` pase 16 y que el lector
+de avisos del pase 17: **en esta KB la fila más citada del mundo está abandonada por tercera vez.**

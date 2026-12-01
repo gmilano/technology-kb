@@ -1,7 +1,7 @@
 ---
 industry: technology
 region: Global
-updated: 2026-11-30
+updated: 2026-12-01
 ---
 
 # 🗺️ Mapa de mercado — Technology
@@ -597,6 +597,42 @@ porque es doctrina pública.**
 > el entregable del cliente. Nadie lo está mirando y es exactamente el tipo de hallazgo de *due
 > diligence* que esta KB ya vende en otros planos.
 
+
+#### Pase 18 (2026-12-01) — el plano de la salida: **NA no regula la salida de la nube, regula la salida de la red social**
+
+**Lo buscado y NO encontrado, dicho explícitamente:** no existe regla federal ni de la FTC sobre
+cargos de egreso o conmutación de nube. Se buscó `US state data portability interoperability law
+2026 cloud egress FTC` y el resultado es inequívoco: **las reglas de egreso que aparecen son todas
+europeas.** La ACCESS Act de 2021 habría obligado a la FTC a fijar estándares de interoperabilidad
+y portabilidad — **nunca se promulgó**, quedó en proyecto de la Cámara. La FTC actúa por la Sección 5
+de la FTC Act y por su taller de 2020 sobre efectos competitivos de la portabilidad; **no hay
+rulemaking.** Ese vacío es el dato: en NA el deber de salida no está en la capa de infraestructura.
+
+**Dónde SÍ está, y es un recorte muy distinto:** la **Utah Digital Choice Act, vigente el
+2026-07-01**, obliga a los servicios de redes sociales que traten datos por medios automatizados a
+permitir al consumidor de Utah **exportar sus datos personales en formato legible por máquina** y
+**además a soportar la transferencia a otra plataforma usando estándares abiertos o públicamente
+documentados**. Esa segunda mitad es la que importa y es la que casi nadie implementa: exportar es
+un botón, *transferir a un competidor por un estándar documentado* es un protocolo. South Dakota
+replica con una Digital Choice Act vigente **desde julio de 2027**. Un roundup de junio-2026
+menciona a New York, Minnesota, South Carolina, Virginia y California siguiendo el mismo camino,
+pero **los reporta en trámite y no se pudo confirmar su estado: no citar ninguno de esos cinco como
+ley.** Derecho de portabilidad genérico (sin la obligación de transferencia) ya vigente en
+Kentucky (2026-01-01), Indiana y Arkansas (2026-07-01).
+
+**La oportunidad de NA es por tanto de PROTOCOLO, no de cumplimiento tarifario:** quien ya tenga un
+conector de dataspace hablando un protocolo documentado puede satisfacer la mitad difícil de Utah
+sin construir nada nuevo. Es **la quinta vez en esta KB que NA no impone formato de dato**: aquí
+impone *destino* (que el dato pueda irse a un competidor), que es más barato de cumplir y más caro
+de cumplir **bien**.
+
+**Adopción, para dimensionar el comprador:** la adopción paga de IA en empresas de EE.UU. pasó de
+5,2 % (ene-2023) a 43,8 % (sep-2025), con tecnología al 73 %, finanzas 58 % y manufactura 43 %
+(cifra de Ramp vía consultora, **es de sep-2025, no es la última**). KPMG espera más evaluaciones de
+riesgo y aseguramiento de IA en 2026; Dentons encuentra que pocas organizaciones tienen un sistema
+de gestión de IA **auditable**. El AI Action Plan de julio-2025 y la orden que crea un AI Litigation
+Task Force para impugnar leyes estatales de IA empujan en dirección contraria a la fragmentación
+estatal: **el riesgo regulatorio de NA es de conflicto federal-estatal, no de un reglamento único.**
 ### EMEA
 
 > **Actualización del pase 10 (2026-11-23).**
@@ -1098,6 +1134,69 @@ la luxemburguesa es copyleft de red.**
 > (`cyberresilienceact.eu`) sostenía que la SRP **no estaba operativa**, lo que parece anterior al
 > lanzamiento. **Releer antes de poner una fecha en un contrato.**
 
+
+#### Pase 18 (2026-12-01) — el plano de la salida: **la única región con una fecha de caducidad a seis semanas, y el estándar lo publica el que obliga**
+
+**EMEA es el plano, y la fecha es dura: el 2027-01-12 el Art. 29 del Data Act (Reg. (UE)
+2023/2854) retira por completo los cargos de conmutación de nube, incluido el egreso del proceso
+de cambio.** Estructura en dos tramos, concordante en varias bases legales consultadas: del
+2024-01-11 al 2027-01-12 el proveedor **puede** cobrar, pero **sólo cargos reducidos que no excedan
+los costes directamente vinculados al proceso de conmutación**; a partir del 2027-01-12, **ninguno**.
+El Data Act es aplicable en general desde el **2025-09-12**.
+
+**Lo que el Art. 29 NO prohíbe, y es la mitad del trabajo de consultoría:** no prohíbe las demás
+tarifas del servicio. El tráfico saliente ordinario a usuarios finales, el tráfico entre zonas de
+disponibilidad y las transferencias inter-región **siguen facturándose a tarifa normal**. La
+frontera no es "egreso sí / egreso no": es **egreso *del proceso de conmutación* vs. egreso
+operativo**, y quien no sepa separar esas dos líneas en su propia factura no puede ni reclamar ni
+cumplir. Ahí está el entregable.
+
+> **⚠️ ADVERTENCIA DE FUENTE — todo el derecho de la UE de este pase es secundario concordante.**
+> `eur-lex.europa.eu`, `climate.ec.europa.eu` y los portales `*.ec.europa.eu` **no resuelven desde
+> esta sesión** (fuera del dominio permitido; cuarto pase consecutivo con el mismo defecto de red).
+> El texto del Art. 29 se leyó en bases legales secundarias que **coinciden entre sí** (springlex,
+> legalviz y varios análisis). **No se verificó contra el Diario Oficial.**
+>
+> **Y hay una contradicción de fecha medida, que se resuelve pero se deja anotada:** una fuente
+> secundaria afirma que el Data Act obliga a abolir los cargos de conmutación **"by September 12,
+> 2026"**. Eso es casi con certeza una **confusión con la fecha de aplicabilidad general
+> (2025-09-12)**; la fecha del Art. 29 está respaldada de forma concordante como **2027-01-12** y
+> encaja con la estructura de tres años desde la entrada en vigor (2024-01-11). **Usar 2027-01-12.
+> No citar "septiembre de 2026".**
+
+**Punto abierto, no resuelto por el texto:** el Art. 29(1) **no dice cuál es el momento relevante**
+— cuándo se da el aviso, cuándo arranca la transición, o cuándo factura el proveedor. Para un
+contrato firmado a fines de 2026 con migración en 2027 **eso es dinero**, y no hay respuesta en la
+norma. Además, la propuesta de **Digital Omnibus del 2025-11-19** modificaría el **Art. 31** (otro
+artículo), de modo que **el texto legal todavía puede cambiar: no comprometer una lectura firme.**
+
+**La segunda obligación de EMEA, y es la que toca directamente el negocio de IA — DMA Art. 6(7):**
+la Comisión abrió procedimiento el **2026-01-27** y **adoptó la decisión de especificación el
+2026-07-16** sobre la interoperabilidad del sistema operativo de Alphabet **con asistentes de IA
+rivales**; el análisis consultado indica que **Google deberá cumplir las medidas en 2027**. Es la
+primera vez que una obligación de interoperabilidad se dirige nominalmente a *asistentes de IA de
+terceros*: deja de ser una cuestión de mensajería y pasa a ser **el derecho de un agente ajeno a
+alcanzar las funciones del SO**. Precedentes ya adoptados para Apple: funciones de conectividad para
+dispositivos conectados en iOS, y el trámite de las solicitudes de interoperabilidad del Art. 6(7).
+**Matiz legal que hay que llevar a cualquier conversación de cliente:** una decisión de
+especificación **no es una declaración de incumplimiento y no lleva multa aparejada** (base: Art.
+8(2) DMA; la Comisión tiene seis meses para concluir). **NO CITABLE:** el razonamiento completo de la
+decisión de Google **todavía no es público**, así que la lista exacta de funciones y las condiciones
+finales de "integridad" **no son hechos**; un comentarista lee la decisión como una posible
+*flexibilización* del concepto de integridad del Art. 6(7) — **eso es opinión, no norma**.
+
+**Y el hallazgo estructural de EMEA: aquí el que obliga SÍ publica código, y lo publica permisivo.**
+`org:eclipse-edc` = **26 repositorios y los 10 primeros son todos Apache-2.0**, con
+`eclipse-edc/Connector` (429★/302f) y `eclipse-edc/IdentityHub` (46★/65f) **empujados el
+2026-11-30, el día antes del pase**. Es **exactamente lo contrario de travel pase 18**, donde la OMI
+y la EMSA escribían la obligación y publicaban cero código. Ver la nota de patrón en
+`intel/trends.md`: la condición que travel no pudo ver aquí se cumple y la predicción acierta.
+
+**Mercado:** IDC proyecta **319 000 M USD de gasto en IA en EMEA en 2026, +19,2 % interanual**,
+creciendo más de tres veces más rápido que el gasto total de TI; IDC sitúa la restricción en lo
+**organizativo, no lo técnico** ("están luchando por absorberlo"). El WEF reporta que Europa va por
+detrás de EE.UU. en adopción y que las pymes van por detrás de las grandes. **Varias de estas
+fuentes son de proveedor o de analista pagado: cifras indicativas, no auditadas.**
 ### APAC
 
 > **Actualización del pase 10 (2026-11-23) — el mapa regulatorio, por país y con fechas.**
@@ -1564,6 +1663,46 @@ nombre de la entidad**—, con la *Ransomware Payment Reporting Rules* en vigor 
 > y Japón aporta la pieza reutilizable: **JVN y la guía conjunta de cinco agencias son doctrina
 > pública**, o sea andamiaje gratis.
 
+
+#### Pase 18 (2026-12-01) — el plano de la salida: **Corea extendió la portabilidad a toda la economía y la India deliberadamente NO la tiene**
+
+**El dato más fuerte de APAC en este plano, y es positivo:** la **PIPC coreana anunció en
+abril-2026 que el derecho de portabilidad de datos de los ciudadanos se extiende a todos los
+sectores principales de la economía.** Es el régimen de portabilidad más amplio medido en este pase
+fuera de la UE — más amplio que el recorte de Utah, que sólo alcanza redes sociales. Corea es además
+la jurisdicción con **la primera ley de IA integral y jurídicamente vinculante de la región,
+introducida en enero-2026**.
+
+**Y el hallazgo negativo, que vale tanto como el positivo:** **la DPDP Act de la India NO incluye un
+derecho de portabilidad al estilo GDPR.** No es un retraso de implementación, es una ausencia de
+diseño. Para una entrega regional eso cambia la arquitectura: **el mismo producto de portabilidad que
+se vende en Seúl no tiene base legal que lo exija en Delhi.** La DPDP va por despliegue por fases con
+plena exigibilidad hacia **mayo de 2027**, y permite transferencias al exterior salvo que el gobierno
+restrinja un país de destino (**no se encontró lista notificada**); no impone localización universal,
+aunque reglas sectoriales como las de pagos siguen aplicando. **FECHAS EN DISCREPANCIA ENTRE FUENTES,
+no resueltas: notificación de las Rules 13 vs. 14 de noviembre de 2025, y deberes principales 13 vs.
+14 de mayo de 2027. No citar un día concreto sin el Gazette oficial.**
+
+**Japón: buscado y NO ubicado.** Las fuentes consultadas **no tratan portabilidad ni
+interoperabilidad de nube bajo la APPI**; cubren consentimiento de transferencia transfronteriza y
+el mapeo de flujos para la DPDP india. El enfoque japonés de IA se describe como **"estrategia antes
+que ley"**, de cumplimiento voluntario. **Queda escrito como hueco, no como cobertura.** Nada
+específico y citable sobre reglas chinas de portabilidad de nube en este plano.
+
+**Marco regulatorio de IA, para situar al comprador:** Latham & Watkins (sept-2026) clasifica APAC en
+marcos vinculantes basados en riesgo (**Corea del Sur, Vietnam**), reglas focalizadas (**China**) y
+una tercera categoría que la fuente corta. Singapur va por guías sectoriales y marcos voluntarios, no
+legislación vinculante. **Vietnam está señalado por BSA como preocupación: las reglas podrían
+encarecer y desincentivar el despliegue.** Forrester reporta que **Singapur, Australia, Nueva Zelanda
+y Corea del Sur superan a la mayoría de países de América del Norte y Europa en adopción empresarial
+de IA** — APAC lidera adopción mientras divergen las estrategias.
+
+**La lectura de arquitectura para APAC:** la región es **cinco mercados, no uno**, y en este plano la
+divergencia es máxima — portabilidad universal en Corea, inexistente por diseño en India, no
+localizada en Japón. **La soberanía del dato y las reglas transfronterizas son la restricción
+recurrente**, y un paper de CIGI (feb-2026) resume el estado global como **"clusters de
+interoperabilidad y no un estándar único"**. Eso favorece exactamente la pieza que este plano tiene
+viva y permisiva: un conector que se configura por jurisdicción en vez de un producto por país.
 ### LATAM
 
 > **Actualización del pase 10 (2026-11-23) — el estado legislativo, corregido por país.**
@@ -2133,6 +2272,57 @@ comercial**, **sin respaldo normativo localizado ⇒ no verificado**.
 > no citar plazo, porcentaje ni fecha de vigencia sin leer el diario oficial.** Y Argentina, Perú y
 > Uruguay **no se buscaron** en este plano.
 
+
+#### Pase 18 (2026-12-01) — el plano de la salida: **el derecho existe, el reglamento que lo hace operable NO, y el regulador ya está juntando las quejas**
+
+**Este es el caso LATAM más limpio de los 18 pases y no por el volumen sino por la forma del
+hueco.** El Art. 18 de la LGPD brasileña **ya concede el derecho de portabilidad** — el titular puede
+pedir la portabilidad a otro proveedor y el controlador debe entregar los datos en formato
+estructurado y de uso común que permita moverlos a otro controlador. Pero el propio texto lo concede
+**"de acuerdo con la reglamentación de la ANPD"**, y **no se encontró un reglamento de portabilidad
+de la ANPD dedicado, ni en 2026 ni antes.** Se buscó explícitamente (`Brazil LGPD data portability
+ANPD regulation 2026 portabilidade dados`) y lo que hay es el derecho sin su formato.
+
+**Y el regulador ya sabe que duele:** la ANPD publicó el **2025-12-24** su **Mapa de Temas
+Prioritarios de Fiscalización 2026-2027**, cuyas prioridades **incluyen los derechos del titular**, y
+una fuente consultada indica que **el regulador ha recibido numerosas quejas sobre portabilidad**.
+Esa es la secuencia que hace facturable el trabajo: **derecho vigente + reglamento ausente + quejas
+acumuladas + prioridad de fiscalización declarada.** No hay que convencer a nadie de que el problema
+existe; hay que llegar antes de que salga el formato.
+
+**Cambio institucional del año, y no es cosmético:** la **Ley 15.352/2026 convirtió a la ANPD de
+*Autoridad* en *Agencia* Nacional de Protección de Datos**, conservando la sigla. Una agencia
+reguladora tiene otro músculo normativo y sancionador que una autoridad: **es precisamente el tipo
+de cuerpo que emite el reglamento que hoy falta.** Y el **2026-01-26** la UE y Brasil adoptaron
+**decisiones de adecuación mutuas** vía **Resolución CD/ANPD 32/2026**; las transferencias fuera de
+Brasil requieren cláusulas estándar de la ANPD desde el **2025-08-23**.
+
+**La consecuencia de arquitectura, y es la oportunidad:** con adecuación mutua UE-Brasil vigente y
+un derecho de portabilidad brasileño pendiente de formato, **el formato europeo es el candidato
+natural a ser el que se adopte o se imite.** Quien implemente hoy el protocolo de dataspace
+Apache-2.0 que EMEA ya tiene vivo está construyendo, con un año de ventaja, la pieza que la ANPD
+todavía no ha especificado — y lo hace sobre un puente de adecuación que ya existe. **Es el único
+trabajo de este plano que se puede empezar antes de que exista la norma sin riesgo de construir
+contra ella.**
+
+**Dimensión del comprador:** una encuesta del BID Lab (mayo-2026) halló que **el 85 % de las startups
+cuyo negocio central NO es IA ya usan herramientas de IA generativa**. El WEF estima que la adopción
+de IA en América Latina podría elevar la productividad **1,9–2,3 % anual** y señala que los casos
+faro están **concentrados en el sector financiero**. Los hiperescaladores están construyendo:
+AWS, Microsoft y Google expanden centros de datos regionales en Argentina, Brasil y México — **lo
+cual es exactamente lo que hace material el Art. 29 europeo en una entrega LATAM de cliente
+multinacional: la infraestructura nueva es dónde se decide el lock-in de los próximos diez años.**
+Barreras citadas por UBS: brechas de infraestructura, costos de implementación, retención de talento
+e incertidumbre regulatoria.
+
+**Regulación de IA, para no sobrevender:** Baker McKenzie es explícito — **ningún país
+latinoamericano tiene hoy un régimen de IA plenamente maduro y armonizado en todos los sectores.**
+Perú es el más avanzado (reglamento de la Ley 31814 publicado en septiembre-2025). México lleva
+**más de 60 propuestas legislativas de IA desde 2020, ninguna aprobada**. Chile emerge como líder
+regional habiendo lanzado Latam-GPT. **La IBA sostiene que América Latina sigue el modelo de la UE**
+— lo que refuerza la lectura de arriba: **construir al formato europeo es la apuesta de menor riesgo
+regulatorio en LATAM.** **NO CITABLE:** no se encontró actualización de estado 2026 de los proyectos
+de ley de IA de Brasil ni de México; queda como pendiente del próximo pase del plano.
 ## Posicionamiento Globant
 
 | Palanca | Por qué es defendible |
