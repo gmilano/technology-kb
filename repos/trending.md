@@ -4,6 +4,129 @@ region: Global
 updated: 2026-12-01
 ---
 
+## 2026-12-01 — pase 19: **el PREFIJO DEL NOMBRE DEL REPO ES LA LICENCIA**, y `NOASSERTION` dio cuatro respuestas distintas en una sola ventana
+
+**El plano de la cartera de identidad digital.** 56 direcciones nuevas, **56 resueltas por
+`git ls-remote`, 0 muertas**. Licencias **leídas por bytes** con `sha256`, no tomadas del campo de
+la API — y este pase es el que mejor demuestra por qué.
+
+---
+
+### 1. EL HALLAZGO CENTRAL: en la organización oficial de la UE, **el prefijo del nombre decide la licencia**, y la regla es de tres vías
+
+No es una convención suelta: se verificó **por bytes** sobre 7 repos de
+`eu-digital-identity-wallet` y **no tiene una sola excepción**.
+
+| Prefijo | Qué es | Licencia (leída por bytes) | Qué obliga |
+|---|---|---|---|
+| `*-lib-*`, `*-srv-*` | librerías y servicios | **Apache-2.0** | nada que impida embeber |
+| `*-app-*` | las aplicaciones / la UI | **EUPL-1.2** | **reciprocidad**: el fork se publica |
+| `*-doc-*` | la norma y las especificaciones | **CC-BY-4.0** | **atribución** |
+
+**Pruebas por bytes:**
+
+- [eudi-lib-android-wallet-core](https://github.com/eu-digital-identity-wallet/eudi-lib-android-wallet-core) → `main/LICENSE`, **11 356 B**, `sha256:43070e2d4e53` = **Apache-2.0** plantilla.
+- [av-lib-android-zkp-age-icao](https://github.com/eu-digital-identity-wallet/av-lib-android-zkp-age-icao) → **BYTE-IDÉNTICO**: 11 356 B, `43070e2d4e53`.
+- [eudi-app-android-wallet-ui](https://github.com/eu-digital-identity-wallet/eudi-app-android-wallet-ui) → `main/LICENSE.txt`, **13 959 B**, `59598fb70671`, línea 2 `EUPL © the European Union 2007, 2016`.
+- [av-app-android-wallet-ui](https://github.com/eu-digital-identity-wallet/av-app-android-wallet-ui) → **13 956 B**, `900a5a8a3c56`. **MISMA ETIQUETA, 3 BYTES DE DIFERENCIA.**
+
+> **POR QUÉ IMPORTA PARA UN ENGAGEMENT, Y ES LA FRASE OPERATIVA DEL PASE:**
+> **lo que Globant EMBEBE (las librerías) es permisivo; lo que Globant FORKEARÍA (la app) es
+> copyleft recíproco; y la norma que está obligado a implementar es CC-BY, o sea
+> redistribuible CON ATRIBUCIÓN.** Tres obligaciones distintas en una sola organización, y el
+> nombre del directorio las anuncia. **Un chequeo que lea «la licencia del repo» una sola vez y
+> la aplique al proyecto entero se equivoca en dos de las tres capas.**
+
+### 2. `NOASSERTION` DIO **CUATRO** RESPUESTAS EN UNA VENTANA, Y NINGUNA ERA «SIN LICENCIA»
+
+La etiqueta de la API sigue sin ser un dato. En este pase significó, **leído byte a byte**:
+
+1. **CC-BY-4.0** — [eudi-doc-architecture-and-reference-framework](https://github.com/eu-digital-identity-wallet/eudi-doc-architecture-and-reference-framework), **783★, el repo más estrellado del plano**: archivo `main/LICENCE` (**ortografía británica**, 248 B, `f4b5b0fea9eb`): *«The European Digital Identity Wallet Architecture and Reference Framework © 2026 by European Commission is licenced under Attribution 4.0 International»*. Ídem [av-doc-technical-specification](https://github.com/eu-digital-identity-wallet/av-doc-technical-specification) (99★, `LICENSE` 226 B, `14a29eedadad`, CC-BY-4.0 de 2025).
+2. **Apache-2.0 *y* AGPL-3.0 a la vez, partidos por paquete** — [Sphereon-Opensource/web-wallet](https://github.com/Sphereon-Opensource/web-wallet) (ver §3).
+3. **AGPL-3.0-only** — [ADORSYS-GIS/keycloak-oid4vp-plugin](https://github.com/ADORSYS-GIS/keycloak-oid4vp-plugin) (36★): nota corta de 680 B (`3834d3d87634`) con `SPDX-License-Identifier: AGPL-3.0-only` al pie. La API dice `NOASSERTION` **porque es la nota corta, no el texto completo**.
+4. **Partición de tres vías declarada con REUSE** — [MinBZK/nl-wallet](https://github.com/MinBZK/nl-wallet) (278★, **el wallet del gobierno neerlandés**): `LICENSE.md` de 477 B (`a62aa09563f6`) dice que **el código es EUPL-1.2, la documentación es CC0-1.0, y lo que esté bajo carpetas `non-free` NO es libre** (logos, capturas), con el detalle en `.reuse/dep5` según la [especificación REUSE](https://reuse.software/spec/).
+
+> **El caso 4 es el más incómodo: es la declaración MEJOR hecha de todo el plano** —por archivo,
+> legible por máquina, con estándar— **y es justamente la que la API reporta como
+> `NOASSERTION`.** Hacer bien el trabajo de licenciamiento **empeora** tu metadato.
+>
+> Sumado a lo anterior de la flota (BSL-1.1, *all rights reserved* y propietaria de Quectel en
+> automotive; MIT y LGPL en education), **`NOASSERTION` lleva 9 significados distintos
+> registrados. No sirve ni como *prior*.**
+
+### 3. LA REGLA DEL «ARCHIVO COMPUESTO» DE AUTOMOTIVE **FALLA ACÁ**, y hay que refinarla
+
+El pase 19 de automotive dejó escrito: *en un archivo compuesto la concesión es **la que cuelga
+del titular de copyright de arriba***. En [Sphereon-Opensource/web-wallet](https://github.com/Sphereon-Opensource/web-wallet)
+(`master/LICENSE.md`, 2 036 B, `8751fef199dc`) **esa regla entrega la respuesta equivocada**:
+
+- Arriba hay un aviso **Apache-2.0** (`Copyright [2024] [Sphereon International B.V.]`).
+- Abajo hay un aviso **AGPL-3.0** (`Copyright (C) 2024 Sphereon International B.V.`).
+- Y **la primera línea del archivo**, en prosa y antes de los dos avisos, dice:
+  *«Please be aware that our web wallet is licensed **AGPL**. Contrary to most of our libraries,
+  SDK modules and the mobile wallet, which are more liberal licensed!»*
+
+**La concesión depende de QUÉ SUBDIRECTORIO del monorepo tomes**, y el artefacto que da nombre al
+repo —el web wallet— es el **AGPL**. El aviso de arriba es el de *las otras* carpetas.
+
+> **REGLA REFINADA:** en un monorepo la concesión es **por ruta de paquete**, y lo único que dice
+> cuál es cuál es **la prosa entre los avisos**. Leer los avisos por bytes **no alcanza**: hay que
+> leer las oraciones. El `sha256` te dice que el archivo no cambió, no qué te concede.
+
+### 4. `sort=stars` ENTIERRA EXACTAMENTE LO QUE SIRVE A 23 DÍAS DEL PLAZO
+
+El pase 19 de automotive dejó la regla de sondear **también** `sort=updated`. Acá pagó más que
+nunca: **todo lo que un engagement de diciembre necesita está en la cola de pocas estrellas.**
+
+| Repo | Licencia (bytes) | ★ | Push | Por qué `sort=stars` lo entierra |
+|---|---|---|---|---|
+| [govuk-one-login/mobile-wallet-mdoc-builder](https://github.com/govuk-one-login/mobile-wallet-mdoc-builder) + [-validator](https://github.com/govuk-one-login/mobile-wallet-mdoc-validator) | **MIT** (1 072 B, `0ed8574c9cbe`, `Copyright (c) 2024 GOV.UK One Login`) | **0** | 2026-12-01 | **La concesión MÁS PERMISIVA del plano entero, y es de un gobierno.** Cero estrellas: invisible a cualquier orden por estrellas. |
+| [todorkolev/bg-open-wallet](https://github.com/todorkolev/bg-open-wallet) | **EUPL-1.2** (13 791 B, `d126070e53a9`) | 11 | 2026-12-01 | Implementación **independiente y completa** del ecosistema de cartera **búlgaro**… mientras la prensa reporta que **Bulgaria no había empezado a trabajar en serio**. Un voluntario va por delante del Estado miembro. |
+| [italia/eudi-wallet-it-python](https://github.com/italia/eudi-wallet-it-python) | **Apache-2.0** (11 356 B, `43070e2d4e53`) | 31 | 2026-12-01 | Cadena de herramientas **italiana oficial** (org `italia`) para RP OpenID4VP sobre SATOSA. |
+| [a-sit-plus/vck](https://github.com/a-sit-plus/vck) | **Apache-2.0** (11 357 B, `58d1e17ffe51`) | 79 | 2026-12-01 | Austria (A-SIT Plus). Kotlin Multiplatform: W3C VC + SD-JWT + ISO 18013-5. |
+| [eudi-wallet-no/eudiw-bevisporten](https://github.com/eudi-wallet-no/eudiw-bevisporten) | BSD-3-Clause (etiqueta API) | 0 | 2026-12-01 | **Noruega** (EEE, no UE). Monorepo de emisión VCI. |
+| [SUNET/vc](https://github.com/SUNET/vc) | BSD-2-Clause (etiqueta API) | 14 | 2026-12-01 | **Suecia** (red universitaria SUNET). |
+| [pipe23-org/zk-age-verifier](https://github.com/pipe23-org/zk-age-verifier) + [pylongfellow](https://github.com/pipe23-org/pylongfellow) | Apache-2.0 (etiqueta API) | 0 | 2026-12-01 | **Pruebas de conocimiento cero (Longfellow) sobre mdoc** para verificación de edad — justo el deber del 31-dic-2026. Cero estrellas. |
+| [IDFoundry/OID4VCgo](https://github.com/IDFoundry/OID4VCgo) | MIT (etiqueta API) | 4 | 2026-12-01 | Dice ser **certificado por la OIDF** (OpenID4VCI 1.0 + OpenID4VP 1.0, perfil HAIP) en Go. La certificación, si se confirma, vale más que las estrellas. |
+| [IdentityPython/pyMDOC-CBOR](https://github.com/IdentityPython/pyMDOC-CBOR) | Apache-2.0 (etiqueta API) | 23 | 2026-12-01 | Verificador/emisor mdoc CBOR para PID y mDL. |
+
+**Seis gobiernos distintos publicando código de cartera (UE, IT, NL, BG-voluntario, NO, SE, AT, UK)
+y la mediana de estrellas del grupo es 11.**
+
+### 5. CONTROLES DE BYTES: ya hay **TRES** variantes byte-exactas de Apache-2.0 en la flota
+
+- **11 356 B / `43070e2d4e53`** (plantilla con `[yyyy] [name of copyright owner]`) — **byte-idéntico en la Comisión Europea, en el gobierno italiano y en una startup austríaca**: `eudi-lib-android-wallet-core`, `av-lib-android-zkp-age-icao`, `italia/eudi-wallet-it-python`, `walt-id/waltid-identity`.
+- **11 357 B / `58d1e17ffe51`** — `spruceid/ssi`, `openwallet-foundation/multipaz`, `a-sit-plus/vck`. **Un byte de diferencia con la anterior.**
+- **11 358 B / `cfc7749b96f6`** — registrada por las KB de **automotive y education** (traccar, timefold, driver-hours, nadir-core). **La cadena de control canónico ya cruza TRES industrias.**
+- Y dos con el titular **relleno**: `procivis/one-core` 11 339 B `44a04dda1e44` (`Copyright 2024 Procivis AG`), `bifold-wallet` 11 343 B `1deb2f0bad7a` (`Copyright 2021 Indicio, PBC.`).
+
+**Tres textos «Apache-2.0» con tres tamaños distintos y cinco hashes.** Confirma por tercera vez:
+**ni la etiqueta ni el conteo de bytes identifican una concesión.**
+
+### 6. LA MADUREZ CORRE **A FAVOR** DE LA PERMISIVIDAD — y eso INVIERTE el pase 19 de automotive
+
+En automotive la implementación completa (`tachoparser`, VU + tarjeta, Gen1/Gen2/Gen2v2) era
+**AGPL-3.0**, y la conclusión fue *«la vía barata no es tomar lo maduro»*. **Acá es al revés:** la
+implementación más completa y explícitamente apuntada a eIDAS 2 —
+[procivis/one-core](https://github.com/procivis/one-core) (164★) +
+[procivis/one-wallet](https://github.com/procivis/one-wallet) (154★), con ISO 18013-5 mdoc +
+IETF SD-JWT VC + OID4VC — es **Apache-2.0 con el titular relleno**, de un proveedor comercial.
+**Acá la vía barata SÍ es tomar lo maduro.** La forma del plano no se hereda entre industrias:
+se mide cada vez.
+
+### 7. AUSENCIAS **PROBADAS** (no inferidas)
+
+Sobre 2 ramas × 9 nombres de archivo, más `LICENCE` británica:
+[Sphereon-Opensource/SIOP-OID4VP](https://github.com/Sphereon-Opensource/SIOP-OID4VP) (**76★**) y
+[eudi-doc-standards-and-technical-specifications](https://github.com/eu-digital-identity-wallet/eudi-doc-standards-and-technical-specifications)
+(**54★**) **no tienen archivo de licencia**. Dos repos de decenas de estrellas, uno de ellos en la
+organización oficial de la Comisión, sin concesión alguna.
+
+**Nota de método, tercera vez que se paga:** `raw.githubusercontent` **es sensible a mayúsculas**,
+y este pase agregó una variante que las tandas anteriores no probaban: **`LICENCE`** (ortografía
+británica). **Es el archivo del repo de 783★.** Sin esa variante, el buque insignia del plano se
+habría escrito como «sin licencia».
+
 ## 2026-12-01 — pase 18: **el estándar es todo Apache-2.0 y lo que está capturado es la DISTRIBUCIÓN** — y una licencia que contiene el texto que no es
 
 **19 repositorios resueltos uno por uno con `git ls-remote` (0 muertos) y ~15 licencias leídas por

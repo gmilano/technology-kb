@@ -1875,3 +1875,119 @@ base legal que lo exija.**
 >
 > **FECHAS EN DISCREPANCIA, no resueltas:** notificación de las DPDP Rules **13 vs. 14 de noviembre
 > de 2025** y deberes principales **13 vs. 14 de mayo de 2027**. No citar un día sin el Gazette.
+
+## Recetas del pase 19 (2026-12-01) — el plano de la cartera de identidad
+
+**Numeración tomada del máximo REAL del archivo** (`grep -oE '^### P[0-9]+' compose/patterns.md | grep -oE '[0-9]+' | sort -n | tail -1` ⇒ **59**, sin IDs duplicados). **Este pase numera P60–P63.**
+
+**Frontera común a las cuatro, heredada de education c19 y automotive c19 y reafirmada:**
+**el agente calcula, arma y recomienda; la persona responsable decide y emite.** Ninguna de estas
+recetas autoriza a un agente a aceptar o rechazar una identidad por sí mismo.
+
+### P60 — **El verificador que distingue «parseable» de «ADMISIBLE»** *(la receta de EMEA, y la que tiene la puerta dura)*
+
+**El problema.** A 23 días del plazo todas las librerías del plano saben **decodificar** una
+presentación. **Ninguna decide si es ADMISIBLE.** Son preguntas distintas y la segunda es la que
+se discute en una auditoría: ¿verifica la **firma**? ¿el **emisor** estaba en la lista de confianza
+**en la fecha de la presentación**? ¿el **nivel de garantía** alcanza para este flujo? ¿la
+credencial estaba **vigente y no revocada**?
+
+**Cómo se arma, con nombres concretos:**
+
+1. **Decodificación** — [`eudi-lib-jvm-openid4vp-kt`](https://github.com/eu-digital-identity-wallet/eudi-lib-jvm-openid4vp-kt) (Apache-2.0, 37★) para OpenID4VP y [`eudi-lib-jvm-sdjwt-kt`](https://github.com/eu-digital-identity-wallet/eudi-lib-jvm-sdjwt-kt) (Apache-2.0, 28★) para SD-JWT. Para mdoc/ISO 18013-5: [`openwallet-foundation/multipaz`](https://github.com/openwallet-foundation/multipaz) (Apache-2.0, 303★).
+2. **El endpoint** — partir de [`eudi-srv-verifier-endpoint`](https://github.com/eu-digital-identity-wallet/eudi-srv-verifier-endpoint) (Apache-2.0, 68★), que **es el de referencia y es permisivo**. No forkear `eudi-app-*`: son EUPL-1.2.
+3. **LA PUERTA DURA, que es lo que se vende.** Igual que en P58 de automotive un `.DDD` sin firma verificada **no es un registro débil, no es un registro**: acá **una presentación cuya firma no verifica, o cuyo emisor no estaba en la lista de confianza en esa fecha, NO ES UNA IDENTIDAD.** Se rechaza, no se puntúa.
+4. **La evidencia** — **instantáneas inmutables y fechadas** de la lista de confianza, por el mismo motivo que P59 de automotive: el hecho que se discute después es *«este emisor figuraba como confiable EN ESTA FECHA»*, y eso no se puede reconstruir desde el estado de hoy.
+5. **Conformidad** — [`ForkbombEu/credimi`](https://github.com/ForkbombEu/credimi) (**AGPL-3.0**, 19★) como banco de pruebas de interoperabilidad, **operado como servicio separado, nunca vendorizado**.
+6. **La norma** — el [ARF](https://github.com/eu-digital-identity-wallet/eudi-doc-architecture-and-reference-framework) es **CC-BY-4.0** (leído por bytes en `main/LICENCE`): **se puede citar y redistribuir en el entregable, con atribución a la Comisión Europea.** Hacerlo: es la diferencia entre «cumplimos el ARF» y una tabla de requisitos trazada al texto.
+
+**La frontera, y es la pieza de IA del plano.** Si el flujo incluye un **agente actuando por una
+persona**, el mandato se modela aparte: [`plenipo-net/plenipo`](https://github.com/plenipo-net/plenipo)
+(Apache-2.0, **2★**, empujado hoy) es **el único repo del plano** que lo intenta, y su tesis —
+*«Mandates, not full powers»* — es la correcta: **un agente recibe un mandato acotado y
+verificable, no el poder general del titular.** Con 2 estrellas **esto es I+D, y se presupuesta
+como I+D**, no como dependencia.
+
+**Lo que NO se promete:** que la cartera exista en el Estado miembro del cliente el 24 de
+diciembre. Ver P61.
+
+### P61 — **El conmutador por jurisdicción: aceptar cartera sin ASUMIR cartera** *(la receta transversal de EMEA, y la única que el incumplimiento vuelve obligatoria)*
+
+**El problema, que nadie escribió y es el riesgo real del 24-dic.** Las fuentes reportan que
+Alemania lanza el **2027-01-02**, que Países Bajos probablemente no llegue, que Bulgaria no
+empezó, que Malta sale parcial y que Polonia no tenía ley aprobada al 2026-12-01. ⇒ **el día del
+plazo la disponibilidad NO será uniforme en los 27.** Un flujo que **exija** cartera excluye
+ciudadanos; uno que **no la acepte** incumple en cuanto aparezca.
+
+**Qué se construye:** una **matriz de disponibilidad por jurisdicción**, versionada y fechada, que
+el flujo consulta en tiempo de ejecución para decidir **qué método de identificación ofrecer en
+qué país** — con camino de respaldo (eID nacional previo, verificación documental) **siempre
+activo**, no como excepción.
+
+**Cómo:**
+
+1. **Entrada de datos**: estado declarado por Estado miembro + **presencia observable de
+   implementación** (p. ej. [`todorkolev/bg-open-wallet`](https://github.com/todorkolev/bg-open-wallet)
+   existe **mientras se reporta que Bulgaria no empezó**: la señal del repo y la señal del Estado
+   **no coinciden, y las dos se registran**).
+2. **Instantáneas inmutables**: la pregunta de auditoría es *«¿qué ofrecía este país cuando
+   atendimos a este ciudadano?»*.
+3. **Reporte de EXCEPCIONES, no dashboard** (misma regla que P61 de automotive): avisar cuando un
+   país **cambia de estado**, no mostrar 27 semáforos verdes que nadie mira.
+4. **Decir por escrito en el SOW** que la matriz es una **observación**, no una certificación: las
+   fuentes de este pase son **secundarias** (`eur-lex` y `digital-strategy.ec.europa.eu` dan
+   HTTP 000) y **la existencia misma del plazo está en disputa** (lectura de Garrigues).
+
+**Y el deber gemelo:** la verificación de edad corre por **Recomendación (UE) 2026/1035**, que
+**no es vinculante** y pide solución para el **2026-12-31** (un proveedor dice 2026-12-06). ⇒ la
+misma matriz debe llevar **dos columnas, no una**: cartera y edad son deberes distintos con
+relojes distintos. Lo abierto para edad —
+[`av-lib-android-zkp-age-icao`](https://github.com/eu-digital-identity-wallet/av-lib-android-zkp-age-icao)
+(20★) y [`pipe23-org/zk-age-verifier`](https://github.com/pipe23-org/zk-age-verifier) (0★), ambos
+Apache-2.0 — **ya resuelve el mecanismo criptográfico** (probar «mayor de 18» sin revelar la fecha
+de nacimiento). **Está publicado, es permisivo, y casi nadie lo mira.**
+
+### P62 — **El verificador mDL que no asume cartera, y el puente al IAM que ya opera el cliente** *(la receta de NA, y la que tiene la trampa de licencia más cara)*
+
+**La forma de NA es distinta y hay que diseñar para ella:** el estándar es público
+(**ISO/IEC 18013-5**, con las *mDL Implementation Guidelines* **v1.6 de julio-2026** de AAMVA
+encima), pero **la aceptación la decide el reconocimiento de la TSA** y la credencial viaja en
+**carteras propietarias** (Apple/Google Wallet). **21–22 estados + Puerto Rico** emiten, y la
+activación reportada es **~7% de los titulares elegibles** (21% en Arizona, 1% en Alaska). **No
+hay marco federal**: se reporta discusión en el Congreso sin legislación aprobada.
+
+**Consecuencia de diseño:** un flujo que dependa de mDL en NA **falla el 93% de las veces**. El
+mDL es un **camino adicional**, nunca el principal.
+
+**Cómo se arma:**
+
+1. **Verificación mdoc** — [`openwallet-foundation/multipaz`](https://github.com/openwallet-foundation/multipaz) (Apache-2.0, 303★) o, en Python, [`IdentityPython/pyMDOC-CBOR`](https://github.com/IdentityPython/pyMDOC-CBOR) (Apache-2.0, 23★). Para el camino MIT puro: [`govuk-one-login/mobile-wallet-mdoc-builder`](https://github.com/govuk-one-login/mobile-wallet-mdoc-builder) + [`-validator`](https://github.com/govuk-one-login/mobile-wallet-mdoc-validator) — **MIT verificado por bytes, de un gobierno, 0★**.
+2. **La cartera, si hace falta una propia** — [`digital-credential-frameworks/bifold-wallet`](https://github.com/digital-credential-frameworks/bifold-wallet) (Apache-2.0 por bytes, `Copyright 2021 Indicio, PBC.`, 204★): **la base open source más seria de la región**.
+3. **EL PUENTE AL IAM, Y ACÁ ESTÁ LA TRAMPA.** El cliente ya opera **Keycloak** (Apache-2.0, 38 161★). El plugin que le enchufa OID4VP — [`ADORSYS-GIS/keycloak-oid4vp-plugin`](https://github.com/ADORSYS-GIS/keycloak-oid4vp-plugin) (36★) — **la API dice `NOASSERTION` y el archivo dice `AGPL-3.0-only`** (680 B, `sha256:3834d3d87634`, con línea SPDX). **Un plugin corre DENTRO del proceso de Keycloak: el límite HTTP/RPC que salvó a Odoo/OpenEduCat NO salva acá.** ⇒ dos opciones y las dos se presupuestan explícitamente: **(a)** operar Keycloak como servicio con fuente disponible, o **(b)** usar la alternativa permisiva [`openwallet-foundation/acapy-vc-authn-oidc`](https://github.com/openwallet-foundation/acapy-vc-authn-oidc) (**Apache-2.0**, 157★), que hace credencial→OIDC **sin** entrar en el proceso del IAM. **(b) es la recomendación.**
+
+### P63 — **El verificador transfronterizo de Mercosur: construir lo que la región no publicó** *(la receta de LATAM, y la única del pase que arranca en cero)*
+
+**El hecho.** LATAM **tiene identidad digital a escala**: `gov.br` con **>171 millones** de
+usuarios y **tres niveles de garantía** (bronce / plata / **oro**, el oro por reconocimiento facial
+contra registros electorales o leyendo el QR de la nueva **CIN**); México con **CURP biométrica** +
+**Llave MX** (SSO cuya autenticación, según una fuente, pide **poco más que CURP, correo y
+teléfono** — mucho más débil que el nivel oro brasileño); y **Mercosur aprobó el reconocimiento
+mutuo de identidades digitales** para servicios públicos entre Estados parte.
+
+**Y la oferta open source es CERO**, medido con **tres formas de consulta distintas** ordenadas por
+`pushed_at`. **Brecha declarada, no cobertura.**
+
+**Por qué eso es la receta y no una excusa:** el reconocimiento mutuo de Mercosur es
+**exactamente** el problema que EMEA resolvió — verificación transfronteriza con niveles de
+garantía heterogéneos — **y EMEA publicó el formato, el código permisivo y la norma CC-BY**.
+⇒ **se porta, no se inventa.**
+
+1. **Sustrato**: [`openwallet-foundation/credo-ts`](https://github.com/openwallet-foundation/credo-ts) (Apache-2.0, 362★) o [`procivis/one-core`](https://github.com/procivis/one-core) (Apache-2.0 por bytes, 164★) — **permisivos, sin obligación de publicar el entregable**.
+2. **El mapeo que es el entregable real**: una tabla de **equivalencia de niveles de garantía** entre `gov.br` (bronce/plata/oro), la CURP biométrica mexicana y lo que cada Estado parte acepte. **Es trabajo de dominio, no de código, y es lo que ningún repo del mundo tiene.**
+3. **La puerta dura de P60 vale igual**: una identidad de otro Estado parte **cuya cadena de confianza no verifica no es una identidad**.
+4. **Lo que NO se promete:** nada sobre plazos. **No se ubicó instrumento de cartera para Chile, Argentina, Colombia ni Perú**, y los detalles de ICP-Brasil y de la CNBV mexicana son de **grado secundario** (`www.gov.br` no resuelve en esta sesión, defecto heredado del pase 18).
+
+> **Advertencia de alcance para las cuatro recetas:** **ninguna fuente legal primaria se pudo
+> leer** en este pase (`eur-lex.europa.eu`, `digital-strategy.ec.europa.eu`, `eudi.dev`,
+> `docs.eudi.dev`, `www.aamva.org` ⇒ **HTTP 000**). Fechas, artículos y cifras son **secundarios**
+> y así están marcados. Licencias, estrellas y `pushed_at`: **de primera mano**.

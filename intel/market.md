@@ -633,6 +633,56 @@ riesgo y aseguramiento de IA en 2026; Dentons encuentra que pocas organizaciones
 de gestión de IA **auditable**. El AI Action Plan de julio-2025 y la orden que crea un AI Litigation
 Task Force para impugnar leyes estatales de IA empujan en dirección contraria a la fragmentación
 estatal: **el riesgo regulatorio de NA es de conflicto federal-estatal, no de un reglamento único.**
+
+#### Pase 19 (2026-12-01) — la cartera de identidad: **el estándar es público, pero la ACEPTACIÓN la decide la TSA y la cartera es propietaria**
+
+> **Confianza:** licencias / estrellas / `pushed_at` **de primera mano**. Todo dato regulatorio es
+> **SECUNDARIO**: `www.aamva.org` da **HTTP 000** por el proxy en esta sesión.
+
+**El diseño de la región, y es el que menos oferta abierta produce de los que publican algo.**
+El estándar técnico es público — **ISO/IEC 18013-5**, con las *mDL Implementation Guidelines*
+**v1.6 (julio-2026)** de AAMVA encima, que añaden requisitos propios de Norteamérica y que,
+según su propio texto, cubren **cualquier credencial de identidad móvil**, no sólo licencias.
+Pero:
+
+- **La aceptación cuelga de un reconocimiento, no del cálculo correcto.** El conteo de referencia
+  está definido como *«credenciales que la TSA acepta en su control»*: **21 estados + Puerto Rico**
+  según el toolkit de AAMVA de **abril-2026**, **22 + Puerto Rico** según un tercero al
+  **18-nov-2026**. Una fuente dice **38 estados** y **se descarta por falta de respaldo**.
+  La definición TSA **es más estrecha que «emite»** y no cubre pilotos ni aceptación en recintos.
+- **La credencial viaja en cartera PROPIETARIA** (Apple Wallet / Google Wallet), con estados que
+  sólo ofrecen app propia. **No hay cartera que construir.**
+- **Tener programa no es tener uso:** a fin de 2025 sólo **~7%** de los titulares elegibles había
+  activado un mDL, con **21% en Arizona y 1% en Alaska**.
+- **No hay marco federal.** Se reporta discusión en el Congreso **sin legislación aprobada** (dato
+  fechado abril-2026).
+
+**La oferta abierta, que es delgada y hay que decirlo:** la pieza real de la región es
+[`digital-credential-frameworks/bifold-wallet`](https://github.com/digital-credential-frameworks/bifold-wallet)
+(**204★**, **Apache-2.0** leído por bytes: 11 343 B `sha256:1deb2f0bad7a`,
+`Copyright 2021 Indicio, PBC.`), cartera React Native extensible de linaje canadiense. Se ubicó
+además [`Northern-Block/vc-artifact-registry`](https://github.com/Northern-Block/vc-artifact-registry)
+(0★, **sin licencia**). **Contra >20 repos de la Comisión Europea y ocho gobiernos publicando
+código en EMEA, NA aporta esencialmente un repo.**
+
+**Y el camino MIT de este plano NO es norteamericano:** es
+[`govuk-one-login/mobile-wallet-mdoc-builder`](https://github.com/govuk-one-login/mobile-wallet-mdoc-builder)
+y su `-validator`, **MIT por bytes, del gobierno británico, 0★** — construyen y validan el mismo
+formato mdoc que exige AAMVA. **La herramienta más permisiva para el estándar de NA la publicó
+otra región.**
+
+**Oportunidad, y la forma es «camino adicional», nunca principal:**
+
+- **Un verificador mdoc con ~7% de cobertura asumida.** Un flujo que dependa de mDL falla el 93%
+  de las veces: el diseño correcto lleva **doble camino siempre activo** (ver **P62**).
+- **El puente al IAM instalado**, que es donde está el dinero y donde está la trampa: el plugin
+  OID4VP para Keycloak es **AGPL-3.0-only** (verificado por bytes) y **corre dentro del proceso**,
+  así que el límite RPC no salva. La alternativa permisiva es
+  [`acapy-vc-authn-oidc`](https://github.com/openwallet-foundation/acapy-vc-authn-oidc)
+  (**Apache-2.0**, 157★). **Esa elección es una línea de presupuesto, no un detalle.**
+- **Reconciliar el parque contra el reconocimiento TSA** con instantáneas fechadas, por el mismo
+  motivo que P59 de automotive: lo que se discute después es *«esto era aceptable EN ESA FECHA»*.
+
 ### EMEA
 
 > **Actualización del pase 10 (2026-11-23).**
@@ -1197,6 +1247,77 @@ creciendo más de tres veces más rápido que el gasto total de TI; IDC sitúa l
 **organizativo, no lo técnico** ("están luchando por absorberlo"). El WEF reporta que Europa va por
 detrás de EE.UU. en adopción y que las pymes van por detrás de las grandes. **Varias de estas
 fuentes son de proveedor o de analista pagado: cifras indicativas, no auditadas.**
+
+#### Pase 19 (2026-12-01) — la cartera de identidad: **23 DÍAS AL DEBER, y la región publicó formato, CÓDIGO PERMISIVO y norma CC-BY — las tres capas**
+
+> **Confianza:** licencias / estrellas / bytes **de primera mano**. **Todo dato legal es
+> SECUNDARIO:** `eur-lex.europa.eu`, `digital-strategy.ec.europa.eu`, `eudi.dev` y
+> `docs.eudi.dev` dan **HTTP 000** por el proxy. **Sexto pase consecutivo con este defecto.**
+> Donde las fuentes discrepan **se imprime la discrepancia**.
+
+**EL RELOJ: 2026-12-24 — veintitrés días.** Por **Art. 5a(1) del Reg. (UE) 2024/1183** cada
+Estado miembro debe ofrecer **al menos una** cartera de identidad digital (24 meses desde la
+entrada en vigor de los actos de ejecución, el **2024-12-24**). La **aceptación obligatoria por
+partes privadas reguladas** llega el **2027-12-24**. **Es el intervalo deber-herramienta más corto
+que esta KB ha medido** — y, al contrario del pase 18, **la herramienta existe**.
+
+**DISPUTA QUE NO SE RESUELVE, SE IMPRIME:** Garrigues sostiene que **no hay plazo específico** y
+que la obligación aplica *desde que las carteras estén disponibles en cada Estado miembro*; la
+mayoría de las otras fuentes tratan el **2026-12-24** como fecha dura atribuida al Art. 5a(1).
+
+**EL INCUMPLIMIENTO ES EL DATO COMERCIAL, y está reportado abiertamente:** Alemania lanzaría su
+cartera estatal el **2027-01-02** (nueve días tarde); **Países Bajos** ha señalado que
+probablemente no llegue; **Bulgaria** no habría empezado a trabajar en serio; **Malta** saldría
+con funcionalidad parcial; **Polonia** no tenía ley aprobada en el Sejm al **2026-12-01**. Un
+análisis sitúa en **menos de un tercio** los Estados que cumplen los indicadores de preparación.
+⇒ **el 24 de diciembre la disponibilidad NO será uniforme en los 27** (ver **P61**).
+
+**EL DEBER GEMELO, con su propio reloj y su propio conflicto:** la **Recomendación (UE) 2026/1035**
+del **29-abr-2026** pide una solución de **verificación de edad** para el **2026-12-31**; un
+proveedor cita **2026-12-06**. **Y el hecho operativo no es la fecha: es que una Recomendación NO
+es vinculante.** El *blueprint* salió en julio-2025, segunda versión en octubre-2025, con **cinco
+o siete** países piloto según la fuente, y despliegue a los 27 reportado para **enero-2027**.
+
+**LA REGIÓN PUBLICÓ LAS TRES CAPAS, Y POR ESO TIENE EL ÚNICO ECOSISTEMA RICO DEL PLANO:**
+
+1. **El formato** (mdoc / SD-JWT VC / OID4VC).
+2. **La implementación de referencia, permisiva** — >20 repos en `eu-digital-identity-wallet`, y
+   **la licencia la decide el prefijo del nombre, verificado por bytes sin excepción**:
+   `*-lib-*` y `*-srv-*` → **Apache-2.0**; `*-app-*` → **EUPL-1.2**; `*-doc-*` → **CC-BY-4.0**.
+3. **La norma, redistribuible** — el [ARF](https://github.com/eu-digital-identity-wallet/eudi-doc-architecture-and-reference-framework)
+   (**783★**, el repo más estrellado del plano) es **CC-BY-4.0**, leído en `main/LICENCE`
+   (**ortografía británica**, 248 B, `sha256:f4b5b0fea9eb`). La API lo reporta `NOASSERTION`.
+
+**OCHO GOBIERNOS PUBLICANDO CÓDIGO DE CARTERA, y la mediana del grupo es 14★:** la Comisión;
+**Italia** ([`italia/eudi-wallet-it-python`](https://github.com/italia/eudi-wallet-it-python),
+Apache-2.0, 31★); **Países Bajos** ([`MinBZK/nl-wallet`](https://github.com/MinBZK/nl-wallet),
+278★, **EUPL-1.2 código / CC0-1.0 docs / `non-free` no libre**, declarado con **REUSE**);
+**Austria** ([`a-sit-plus/vck`](https://github.com/a-sit-plus/vck), Apache-2.0, 79★);
+**Suecia** ([`SUNET/vc`](https://github.com/SUNET/vc), BSD-2-Clause, 14★);
+**Noruega** ([`eudi-wallet-no/eudiw-bevisporten`](https://github.com/eudi-wallet-no/eudiw-bevisporten),
+BSD-3-Clause, 0★, **y Noruega no es UE**); **Reino Unido**
+([`govuk-one-login/mobile-wallet-mdoc-builder`](https://github.com/govuk-one-login/mobile-wallet-mdoc-builder),
+**MIT**, 0★, **la concesión más permisiva de todo el plano**); y **Bulgaria por voluntario**
+([`todorkolev/bg-open-wallet`](https://github.com/todorkolev/bg-open-wallet), EUPL-1.2, 11★,
+**existiendo mientras se reporta que el Estado no empezó**).
+
+**La fiscalización ya es técnica, no declarativa:** las G2V2 del plano de automotive se leen sin
+detener el vehículo; acá el equivalente es la **conformidad e interoperabilidad**, y existe
+instrumento: [`ForkbombEu/credimi`](https://github.com/ForkbombEu/credimi) (**AGPL-3.0**, 19★).
+**A 23 días del plazo, la conformidad es el cuello de botella y tiene 19 estrellas.**
+
+**Oportunidades:**
+
+- **El verificador ADMISIBLE** (no «parseable»): firma, lista de confianza **fechada**, nivel de
+  garantía, revocación. Ninguna librería del plano lo decide. **P60.**
+- **El conmutador por jurisdicción** con doble columna (cartera / edad) y reporte de excepciones.
+  **Lo vuelve obligatorio el incumplimiento, no la norma. P61.**
+- **La verificación de edad con cero-conocimiento**, cuyo mecanismo **ya está publicado y es
+  permisivo** (`av-lib-android-zkp-age-icao` 20★, `pipe23-org/zk-age-verifier` 0★) **y casi nadie
+  mira**.
+- **El mandato de un agente de IA anclado en la cartera** — frontera real, **un solo repo**
+  ([`plenipo`](https://github.com/plenipo-net/plenipo), Apache-2.0, **2★**). **I+D, no dependencia.**
+
 ### APAC
 
 > **Actualización del pase 10 (2026-11-23) — el mapa regulatorio, por país y con fechas.**
@@ -1703,6 +1824,77 @@ localizada en Japón. **La soberanía del dato y las reglas transfronterizas son
 recurrente**, y un paper de CIGI (feb-2026) resume el estado global como **"clusters de
 interoperabilidad y no un estándar único"**. Eso favorece exactamente la pieza que este plano tiene
 viva y permisiva: un conector que se configura por jurisdicción en vez de un producto por país.
+
+#### Pase 19 (2026-12-01) — la cartera de identidad: **TRES diseños distintos en una sola región, y en dos de ellos NO HAY CARTERA QUE CONSTRUIR**
+
+> **Confianza:** licencias / estrellas **de primera mano**; **todo dato regulatorio y toda cifra
+> de despliegue es SECUNDARIO** (ninguna fuente primaria de gobierno resolvió en esta sesión).
+
+**APAC no tiene «una velocidad»: tiene tres arquitecturas incompatibles entre sí.** Esto es más
+consecuente que cualquier diferencia de ritmo, porque **determina si hay software que construir.**
+
+**(1) JAPÓN y COREA — la credencial va a una cartera PROPIETARIA.**
+La **My Number Card** japonesa entró en **Apple Wallet el 2025-06-24**, reportada como **la primera
+identidad nacional en Apple Wallet fuera de EEUU**, usando Face ID / Touch ID en lugar del PIN para
+comprobaciones de identidad, **edad** y residencia. El lanzamiento en **Android / Google Wallet**
+tiene fecha **2026-10-20**, reportada como **objetivo, no como lanzamiento confirmado**. Dos
+condiciones que importan y están sin cerrar: el teléfono debe llevar **un chip de seguridad que
+cumpla especificaciones del gobierno**, y **la Agencia Digital no ha publicado ni los criterios ni
+la lista de dispositivos compatibles**; además se estudian salvaguardas para **restringir el uso de
+la tarjeta móvil si aparecen vulnerabilidades graves**. Escala: **~104,18 millones** de tarjetas a
+fin de julio-2026. **Corea** tiene el ID móvil **en vivo desde marzo-2025** con **15 bancos
+integrados** y la misma validez que la cédula física; y el gobierno **ordenó a las tres operadoras
+renombrar y rediseñar su servicio PASS** para evitar confusión con el ID estatal.
+
+> ⇒ **En Japón y Corea no hay cartera open source que construir, y no la habrá: el artefacto que
+> importa es de Apple y Google.** Lo que queda es **el lado verificador**. Publicar el estándar no
+> produce nada abierto cuando el artefacto no es implementable por terceros.
+
+**(2) SINGAPUR — federación OIDC, no cartera.** Singpass es un **proveedor de identidad federado**:
+**no hay credencial en manos del usuario**, hay una llamada a una API del Estado. La pieza abierta
+es un *helper* de **relying party**:
+[`GovTechSG/singpass-myinfo-oidc-helper`](https://github.com/GovTechSG/singpass-myinfo-oidc-helper)
+(**MIT**, 32★, último push 2026-07-09). **Un engagement que trate Singapur como «cartera» diseña el
+sistema equivocado:** no hay presentación que verificar offline, hay un contrato de API.
+
+**(3) INDIA — la única plataforma de identidad nacional OPEN SOURCE del mundo.** **MOSIP**, creado
+en 2018 en el IIIT-Bangalore, **MPL-2.0** (verificado por bytes: 16 724 B `sha256:4b89d4518bd1`,
+**byte-idéntico** entre [`mosip/mosip`](https://github.com/mosip/mosip) y
+[`mosip/esignet`](https://github.com/mosip/esignet)), registrado como **bien público digital de la
+ONU**, con los gobiernos eligiendo sus propios proveedores de biometría e integradores.
+**MPL-2.0 es copyleft de ARCHIVO:** módulos nuevos en archivos nuevos pueden quedar propietarios;
+**modificar un archivo de MOSIP obliga a publicar ese archivo.** Es la copyleft más manejable del
+plano. Dentro de la plataforma hay **una excepción MIT** verificada por bytes
+([`mosip/android-registration-client`](https://github.com/mosip/android-registration-client),
+1 093 B `fa668fc3547b`, marcado `WIP` por sus autores) y la documentación está en **CC0-1.0** —
+**dominio público sin ni siquiera atribución, el contraste exacto con el CC-BY de la UE sobre el
+mismo tipo de artefacto**.
+
+**CONTEO DE PAÍSES EN DISPUTA, cuatro cifras y ninguna elegida:** **14** despliegues nacionales,
+**16+**, **«más de 15»**, y **«más de 25 adoptando o explorando»** (documento del propio gobierno
+indio, marzo-2026) — la diferencia depende de si se cuentan pilotos. India reporta **24 MoU** de
+cooperación en India Stack / DPI (otras fuentes: 23–25). Cifras de **Fayda** (Etiopía, basada en
+MOSIP) de una misión del Banco Mundial de marzo-2026: **>39 M** de registros, **>9 M** de tarjetas,
+**>78 M** de transacciones de autenticación — **de blog secundario, sin verificar contra el informe**.
+
+**Un dato transfronterizo que vale anotar:** un piloto **UE–Japón** de interoperabilidad de
+carteras habría demostrado emisión, presentación y verificación **cruzando fronteras**, pero el
+**reconocimiento mutuo legal sigue necesitando acuerdos y reglas de responsabilidad**.
+
+**Oportunidades, y son tres distintas porque son tres arquitecturas (P62 cubre la forma):**
+
+- **JP/KR: sólo verificador.** No prometer cartera. El valor está en aceptar credenciales que viven
+  en Apple/Google Wallet, y en **seguir la lista de dispositivos con chip homologado cuando se
+  publique** — hoy no existe.
+- **SG: integración de relying party**, con `singpass-myinfo-oidc-helper` (MIT) como base. Modelo
+  de API, no de credencial.
+- **IN: la zona de aterrizaje más grande del plano.** MOSIP + eSignet es una plataforma completa y
+  permisiva-de-archivo que ya operan Estados. Y la propia plataforma está construyendo su capa de
+  IA ([`mosip/mosip-ai-toolkit`](https://github.com/mosip/mosip-ai-toolkit), MIT, 0★,
+  seis semanas de vida): **señal de dirección, no herramienta lista**.
+- **No se ubicó** instrumento de cartera para **Australia** ni **ASEAN fuera de Singapur**.
+  **Hueco declarado, no cobertura.**
+
 ### LATAM
 
 > **Actualización del pase 10 (2026-11-23) — el estado legislativo, corregido por país.**
@@ -2323,6 +2515,70 @@ regional habiendo lanzado Latam-GPT. **La IBA sostiene que América Latina sigue
 — lo que refuerza la lectura de arriba: **construir al formato europeo es la apuesta de menor riesgo
 regulatorio en LATAM.** **NO CITABLE:** no se encontró actualización de estado 2026 de los proyectos
 de ley de IA de Brasil ni de México; queda como pendiente del próximo pase del plano.
+
+#### Pase 19 (2026-12-01) — la cartera de identidad: **la región tiene identidad a escala y CERO software abierto, y el hueco tiene forma de problema ya resuelto en EMEA**
+
+> **Confianza:** el cero de oferta abierta es **medido y de primera mano** (tres formas de consulta
+> sobre `search/repositories`, ordenando por `pushed_at`). **Todo dato regulatorio es SECUNDARIO**:
+> `www.gov.br` **no resuelve** en esta sesión, defecto heredado del pase 18, y varias fuentes son
+> proveedores de verificación de identidad **con interés comercial en el tema**.
+
+**LO QUE LA REGIÓN SÍ TIENE, y es más de lo que su narrativa admite — sexta vez que pasa en esta KB:**
+
+- **Brasil, `gov.br`:** una identidad digital nacional con **más de 171 millones** de usuarios y
+  **tres niveles de garantía** fijados por ordenanza federal — **bronce / plata / oro**. El nivel
+  **oro** se obtiene por **reconocimiento facial contra registros electorales** o **leyendo el QR
+  de la nueva Carteira de Identidade Nacional (CIN)**. **Es un modelo de niveles explícito, que es
+  exactamente la pieza que un verificador necesita.**
+- **Brasil tiene además adecuación de datos con la UE:** se reporta la **Decisión de Ejecución
+  (UE) 2026/179** reconociendo protección adecuada de datos personales. **Eso quita el obstáculo
+  jurídico a un flujo transfronterizo UE–Brasil**, que es justamente donde la oferta falta.
+- **México:** despliegue de la **CURP biométrica** como identidad digital nacional, integrada con la
+  plataforma de autenticación estatal **Llave MX** (SSO entre sistemas integrados). **Y una
+  asimetría que hay que decir:** según una fuente, Llave MX autentica con **poco más que CURP,
+  correo y teléfono** — **sustancialmente más débil que el nivel oro brasileño**. Se reporta además
+  una resolución de **biometría facial de la CNBV** para verificación en el sector financiero
+  (**DOF 1-jul-2026**).
+- **MERCOSUR APROBÓ EL RECONOCIMIENTO MUTUO DE IDENTIDADES DIGITALES** para servicios públicos
+  entre Estados parte, junto con el lanzamiento de identidad móvil en Brasil. **Éste es el hallazgo
+  regional del pase.**
+- **Movimiento regulatorio ancho:** se reporta que entre **marzo-2025 y el 1-dic-2026** México,
+  Perú, Argentina, Brasil, Chile y Colombia **reemplazaron, reformaron o empezaron a aplicar**
+  reglas de identidad y datos personales. Una evaluación califica el ecosistema de **sólido en
+  Brasil y Chile, real pero más estrecho en Perú y Argentina, e inmaduro en México**.
+
+**Y LA OFERTA OPEN SOURCE ES CERO. MEDIDO, NO SUPUESTO.** Tres formas de consulta distintas,
+ordenando por `pushed_at`: **(a)** `Brasil/Brazil/Mercosur` × `eIDAS/verifiable credential/OID4VCI/mdoc`;
+**(b)** `"verifiable credential"` + Brazil; **(c)** `"ICP-Brasil"`. **Ningún repositorio de origen
+latinoamericano de cartera de identidad o credencial verificable.** Lo que devolvieron las
+consultas fue europeo ([`SUNET/vc`](https://github.com/SUNET/vc) Suecia,
+[`eudi-wallet-no/eudiw-bevisporten`](https://github.com/eudi-wallet-no/eudiw-bevisporten) Noruega)
+o brasileño de otro tema por completo (propuestas de energía solar, control de horario,
+anonimización de PDFs).
+
+> **BRECHA DECLARADA, NO COBERTURA.** Y es la **séptima** región-plano consecutiva de la flota
+> donde LATAM tiene el problema y no el software.
+
+**Oportunidades — y por una vez el hueco tiene la forma de algo ya resuelto en otra región:**
+
+- **EL VERIFICADOR TRANSFRONTERIZO DE MERCOSUR (P63).** El reconocimiento mutuo es **exactamente**
+  el problema que EMEA resolvió — verificación cruzada con niveles de garantía heterogéneos — y
+  **EMEA publicó formato, código Apache-2.0 y norma CC-BY-4.0**. ⇒ **se porta, no se inventa.**
+  Sustrato: [`credo-ts`](https://github.com/openwallet-foundation/credo-ts) (Apache-2.0, 362★) o
+  [`procivis/one-core`](https://github.com/procivis/one-core) (Apache-2.0 por bytes, 164★), **los
+  dos permisivos y sin obligación de publicar el entregable**.
+- **EL ENTREGABLE REAL ES DE DOMINIO, NO DE CÓDIGO:** la **tabla de equivalencia de niveles de
+  garantía** entre bronce/plata/oro de `gov.br`, la CURP biométrica mexicana y lo que acepte cada
+  Estado parte. **Ningún repositorio del mundo tiene eso**, y sin eso el reconocimiento mutuo es
+  una declaración sin aritmética. La asimetría ya medida (oro brasileño vs. Llave MX con
+  CURP+correo+teléfono) **es el primer renglón de esa tabla y ya es un problema**.
+- **El corredor UE–Brasil**, que la adecuación de datos (UE) 2026/179 deja jurídicamente despejado
+  y que **nadie implementó**.
+- **Lo que NO se promete:** **no se ubicó instrumento de cartera de identidad para Chile,
+  Argentina, Colombia ni Perú**, y los detalles de ICP-Brasil y de la resolución CNBV son de grado
+  secundario y **deben re-chequearse contra el DOF y el Diário Oficial** antes de cualquier
+  compromiso contractual.
+
 ## Posicionamiento Globant
 
 | Palanca | Por qué es defendible |

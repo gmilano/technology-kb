@@ -1600,3 +1600,153 @@ sólo `search/repositories` funcionaba sobre repos no adjuntados. **También fun
 `search/code`** — fue lo que permitió muestrear los encabezados de `sovity/edc-ce`. Lo que sigue
 dando **403** es `repos/{owner}/{repo}/contents`. **Regla: para un repo ajeno, `search/repositories`
 + `search/code` + `raw.githubusercontent.com` cubren casi todo; `contents` no está disponible.**
+
+## Pase 19 (2026-12-01) — el plano de la **cartera de identidad**: cuatro regiones, cuatro ARQUITECTURAS distintas, y sólo una invita al open source
+
+### 1. El reloj: **23 días**, y la preparación está abiertamente rota
+
+El **2026-12-24**, por Art. 5a(1) del Reg. (UE) 2024/1183, cada Estado miembro debe ofrecer al
+menos una cartera de identidad digital (24 meses desde la entrada en vigor de los actos de
+ejecución, el 2024-12-24). La aceptación obligatoria por **partes privadas reguladas** llega el
+**2027-12-24**.
+
+**Es el intervalo más corto que esta KB midió: el pase 18 entró con seis semanas, éste con tres
+semanas y un día.** Y, a diferencia del pase 18, **la herramienta sí existe** — lo que no existe
+es quien decida con ella.
+
+**DISPUTA QUE SE IMPRIME EN VEZ DE RESOLVERSE:** un despacho (Garrigues) sostiene que **no hay
+plazo específico** y que la obligación aplica *desde el momento en que las carteras estén
+disponibles en cada Estado miembro*; la mayoría de las otras fuentes tratan el 2026-12-24 como
+fecha dura y la atribuyen al Art. 5a(1). **No se cita ninguna como única.**
+
+**Incumplimiento reportado, y es el dato que ordena el plano** (todo de grado secundario):
+Alemania lanzaría su cartera estatal el **2027-01-02**, nueve días después de la fecha legal;
+**Países Bajos** ha señalado que probablemente no llegue; **Bulgaria** no habría empezado a
+trabajar en serio; **Malta** lanzaría con funcionalidad parcial; y en **Polonia** el proyecto de
+ley **no había pasado el Sejm al 2026-12-01**. Un análisis sitúa en **menos de un tercio** los
+Estados que cumplen los indicadores de preparación.
+
+> **La consecuencia comercial es la que nadie escribió:** si una fracción grande de los 27 no
+> ofrece cartera el 24 de diciembre, **el lado del verificador no puede asumir disponibilidad
+> uniforme**. Un flujo que exija cartera excluye ciudadanos; uno que no la acepte incumple cuando
+> aparezca. **La pieza que falta es un conmutador por jurisdicción, y es justamente lo que
+> P61 construye.**
+
+### 2. El deber paralelo de **verificación de edad**, con el conflicto de fechas sin resolver
+
+La Recomendación (UE) **2026/1035** del **29-abr-2026** pide a los Estados ofrecer una solución de
+verificación de edad para el **2026-12-31**. **Es una Recomendación: NO es vinculante**, y ese es
+el hecho operativo — no la fecha. Un proveedor cita en cambio el **2026-12-06**; **las dos se
+imprimen**. El *blueprint* de la Comisión salió en julio-2025 con segunda versión en octubre-2025,
+y el número de países piloto se reporta como **cinco** o **siete** según la fuente.
+
+**Lo abierto que ya existe para esto, y es de 0–20★:**
+[`av-lib-android-zkp-age-icao`](https://github.com/eu-digital-identity-wallet/av-lib-android-zkp-age-icao)
+(20★, Apache-2.0, ZKP de edad sobre datos ICAO) y
+[`pipe23-org/zk-age-verifier`](https://github.com/pipe23-org/zk-age-verifier) + [`pylongfellow`](https://github.com/pipe23-org/pylongfellow)
+(0★, Apache-2.0, Longfellow ZK sobre mdoc). **El mecanismo —probar «mayor de 18» sin revelar la
+fecha de nacimiento— está resuelto y publicado permisivamente, y casi nadie lo mira.**
+
+### 3. **LA LECCIÓN TRANSVERSAL: lo que hay que publicar no es la regla ni el formato, es la IMPLEMENTACIÓN DE REFERENCIA**
+
+El pase 19 de **automotive** concluyó: *lo que hay que publicar para que exista oferta abierta no
+es la regla, es el **formato de fichero***. **Este pase lo refina, porque acá hay un caso que
+automotive no tenía: una región publicó el formato Y el código Y la norma.**
+
+| Región | Qué publica el regulador | Oferta open source resultante |
+|---|---|---|
+| **EMEA** | **formato + implementación de referencia (Apache-2.0) + norma (CC-BY-4.0)** | **La más rica del plano:** >20 repos de la Comisión, **8 gobiernos** con código propio (UE, IT, NL, BG-voluntario, NO, SE, AT, UK), ecosistema privado permisivo (procivis, walt.id, Sphereon, a-sit-plus) |
+| **NA** | **un estándar** (ISO 18013-5 vía AAMVA v1.6) **+ un reconocimiento** (aceptación TSA) | **Delgada:** `bifold-wallet` (204★) y poco más. 21–22 estados + Puerto Rico emiten, **~7% de activación** |
+| **APAC (JP/KR)** | **nada abierto: la credencial va a carteras PROPIETARIAS** (Apple/Google Wallet) | **Cero carteras abiertas** — no hay cartera que construir, sólo verificadores |
+| **APAC (SG)** | **una API federada** (OIDC) | **Un helper de RP** (MIT, 32★). No hay credencial en manos del usuario |
+| **APAC (IN)** | **una plataforma entera, en abierto** (MOSIP, MPL-2.0) | **La única plataforma de identidad nacional open source del mundo**, 14–25 países |
+| **LATAM** | **identidad a escala, implementación cerrada** | **CERO.** Ver §6 |
+
+**EL MECANISMO, y es más fino que el de automotive:** un **formato** es una especificación que
+cualquiera puede implementar, así que los voluntarios la implementan — eso ya lo sabíamos. Pero
+**una implementación de referencia permisiva convierte al voluntario en contribuyente**: no tiene
+que empezar de cero, tiene que *portar*. Por eso EMEA tiene ocho gobiernos con código y NA, con un
+estándar igual de público, tiene uno. **Y al revés: cuando la credencial se entrega a través de
+una cartera propietaria (Japón, Corea), publicar el estándar no produce NADA abierto, porque el
+artefacto que importa no es implementable por terceros.**
+
+> **Refina c16 («quien publica la norma licencia bien»), c18 («sólo cuando el normalizador
+> publica») y el pase 19 de automotive («el formato de fichero»):**
+> **la oferta abierta escala con el ARTEFACTO MÁS COMPLETO que el regulador publica, y la
+> implementación de referencia vale más que el formato.** Un regulador puede publicar formato y
+> norma y seguir teniendo un ecosistema pobre si no publica código que se pueda portar.
+
+### 4. Las **tres** colisiones de vocabulario del pase, medidas (la segunda es nueva en la flota)
+
+| Clase | Evidencia | ¿Se filtra sola? |
+|---|---|---|
+| **Subcadena** | `DID` ingenuo = **3**, con `\b` = **0** | **Sí**, con `\b` |
+| **CO-PROPIEDAD de vocabulario** *(clase nueva)* | `identity wallet` por estrellas: **#1** es [unicity-sphere/sphere-sdk](https://github.com/unicity-sphere/sphere-sdk) (**5 384★**, SDK cripto de «agentes económicos autónomos»), **6,9× el buque insignia de la UE** (783★). Además `airdrop-agent` (112★) y `Rastaman4e/-1` (83★, **que es el texto de términos de NiceHash**). 3 de los 12 primeros no son del plano | **No.** «identity», «wallet», «credential», «SSI» son vocabulario **nativo** de dos industrias legítimas |
+| **«AGENTE» ya significa otra cosa** | `identity agent credential` por estrellas → **cero** repos del plano; los 10 primeros son identidad **para agentes de IA** (`phantom` 1 500★, `wirken` 221★) más `jettbrains/-L-` (177★) que **es el informe «W3C Strategic Highlights September 2019»**. Y `wallet AND ("AI agent" OR "LLM")` = **VACÍO** | **No.** Sólo leyendo descripciones |
+
+**La diferencia con automotive importa:** allá la observabilidad de agentes de IA **tomó prestado**
+el léxico del tacógrafo (apropiación de metáfora). Acá **las dos industrias son dueñas legítimas
+de las mismas palabras desde siempre**, y la cripto gana por estrellas. **Pasa incluso dentro de
+una sola organización:** el repo más estrellado de `spruceid` es `siwe` (1 123★, Sign-In with
+**Ethereum**, muerto desde 2025-05-30) y el pertinente y vivo es `ssi` (266★). **Elegir por
+estrellas dentro del org correcto entrega el repo equivocado y además muerto.**
+
+### 5. La madurez corre **A FAVOR** de la permisividad — y eso **invierte** la forma de los cuatro pases anteriores de la flota
+
+En healthcare c16, travel c18, education c19 y automotive c19 el patrón era: substrato permisivo,
+capa de dominio sin licencia o copyleft duro. **Acá es al revés.** La implementación más completa
+del plano — [procivis/one-core](https://github.com/procivis/one-core) (164★) +
+[one-wallet](https://github.com/procivis/one-wallet) (154★), con eIDAS 2 + ISO 18013-5 mdoc +
+SD-JWT VC + OID4VC — es **Apache-2.0 con el titular relleno** (`Copyright 2024 Procivis AG`), de
+un proveedor comercial. Y el substrato entero (OpenWallet Foundation, walt.id, a-sit-plus, las
+librerías de la Comisión) es **Apache-2.0 sin una sola excepción**.
+
+**Lo copyleft del plano está en los BORDES, no en el centro, y son exactamente tres piezas:**
+el **plugin de Keycloak** (AGPL-3.0-**only**), el **web wallet de Sphereon** (AGPL por paquete) y
+las **apps de referencia** de la Comisión (EUPL-1.2). ⇒ **la vía barata acá SÍ es «tomar lo
+maduro»**, lo contrario de la conclusión de automotive. **La forma del plano no se hereda entre
+industrias: se mide cada vez.**
+
+### 6. El cero de LATAM es **real y está medido**, y es una oportunidad, no una ausencia de actividad
+
+LATAM **tiene identidad digital a escala**: `gov.br` con >171 millones de usuarios y tres niveles
+de garantía (bronce/plata/**oro**, el oro por reconocimiento facial contra registros electorales o
+leyendo el QR de la nueva **CIN**); México despliega la **CURP biométrica** integrada con
+**Llave MX**; y **Mercosur aprobó el reconocimiento mutuo de identidades digitales** para
+servicios públicos entre Estados parte.
+
+**Y la oferta open source es CERO.** Se buscó con **tres formas de consulta distintas**
+(`Brasil/Brazil/Mercosur` + `eIDAS/verifiable credential/OID4VCI/mdoc`; `"verifiable credential"` +
+Brazil; `"ICP-Brasil"`), ordenando por `pushed_at`. **Ningún repo de origen latinoamericano de
+cartera o credencial verificable.** Los aciertos eran europeos (SUNET/Suecia, Noruega) o
+brasileños de otro tema (propuestas solares, control de horario, anonimización de PDFs).
+
+> **ESTO ES UNA BRECHA DECLARADA, NO COBERTURA.** Y el contraste la hace accionable: **el
+> reconocimiento mutuo de Mercosur es un problema de verificación transfronteriza —exactamente el
+> problema que EMEA resolvió publicando formato + código— y no tiene ni una implementación
+> abierta.** La región consume stacks estatales y propietarios.
+
+### 7. El defecto de red, **SEXTO pase consecutivo**, y el de canal, que sigue vigente
+
+**No se leyó ni un texto regulatorio primario.** `eur-lex.europa.eu`,
+`digital-strategy.ec.europa.eu`, `eudi.dev`, `docs.eudi.dev` y `www.aamva.org` **dan todos
+HTTP 000** por el proxy (como `climate.ec.europa.eu` en c18, `fda.gov` en c16 y
+`eld.fmcsa.dot.gov` en automotive). ⇒ **toda fecha, cifra y artículo legal de este pase es de
+grado SECUNDARIO y así está marcado.** Donde las fuentes discrepan **se imprimió la discrepancia**.
+
+`github.com` y `raw.githubusercontent.com` **sí resuelven**, y por eso licencias, estrellas,
+`pushed_at` y bytes de licencia **son de primera mano**.
+
+**Defecto de canal de c16, reconfirmado:** `gh api repos/{owner}/{repo}` da **403** para repos no
+adjuntados, mientras `search/repositories` con `repo:owner/name` **devuelve los mismos campos de
+los mismos repos**. Cuarta vez que se paga; úsese siempre `search/repositories`.
+
+### 8. No citable / marcado para re-chequeo
+
+- La **certificación OIDF** de `IDFoundry/OID4VCgo` (lo dice su descripción; `openid.net` no resuelve).
+- El conteo de países MOSIP: **14**, **16+**, **«más de 15»** y **«más de 25 adoptando o explorando»** (fuente del propio gobierno indio) — **cuatro cifras, ninguna elegida**.
+- El conteo de estados mDL en NA: **21 + Puerto Rico** (toolkit AAMVA abr-2026), **22 + Puerto Rico** (tercero, 18-nov-2026) y **38** (una fuente, **descartada por falta de respaldo**). La definición está atada a **aceptación TSA**, que es más estrecha que «emite».
+- El plazo de verificación de edad: **2026-12-31** (Rec. 2026/1035) vs **2026-12-06** (proveedor).
+- La existencia de plazo vinculante EUDI: fecha dura vs lectura de Garrigues.
+- Japón: lanzamiento Android de My Number el **2026-10-20** reportado como *objetivo*, no confirmado; los criterios del chip de seguridad **no están publicados**; 104,18 M de tarjetas a fin de julio-2026.
+- **No se ubicó** instrumento de cartera de identidad para Australia, ASEAN (fuera de Singapur), Chile, Argentina, Colombia ni Perú.

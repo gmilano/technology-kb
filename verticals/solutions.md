@@ -473,3 +473,43 @@ texto íntegro de Apache-2.0**.
    `LICENSE` de 13.826 B incluye el apéndice de licencias compatibles (por eso un grep encuentra
    AGPL, GPL, EPL y CC dentro del mismo fichero **sin que el repo sea ninguna de ellas** — es la
    lista de compatibilidad de la EUPL, no una licencia múltiple). **Falso positivo documentado.**
+
+## Pase 19 (2026-12-01) — el tier vertical del plano de la cartera de identidad: **el IAM que ya opera el cliente es la zona de aterrizaje, y el puente a la cartera es AGPL-only**
+
+Modelo de este archivo: plataformas que **un equipo ya opera**, no frameworks vacíos. En este
+plano hay cuatro reales y entregables, y **tres trampas que la etiqueta de GitHub no declara**.
+
+### Desplegables y personalizables con IA encima — **verificados y entregables**
+
+| Plataforma | Repo | Licencia (verificada) | Stars | Stack | Caso de uso |
+|------------|------|----------------------|-------|-------|-------------|
+| **Keycloak** | [keycloak/keycloak](https://github.com/keycloak/keycloak) | **Apache-2.0** | 38161 | Java, Quarkus, Postgres | El IAM open source que **ya está desplegado** en buena parte del parque empresarial. Es la zona de aterrizaje natural: la cartera no reemplaza el IAM, **se enchufa como un método de autenticación más**. Pero ver la trampa 1: el puente a OID4VP **no** es Apache. |
+| **MOSIP** | [mosip/mosip](https://github.com/mosip/mosip) | **MPL-2.0** (16 724 B, `4b89d4518bd1`) | 90 | Java, Spring, Kubernetes | Plataforma de identidad nacional **modular**, bien pública digital de la ONU. **MPL-2.0 es copyleft de ARCHIVO**: un módulo nuevo en archivos nuevos puede quedar propietario; **modificar un archivo de MOSIP obliga a publicar ese archivo**. Es la licencia más manejable de las copyleft del plano. Desplegada en 14–25 países (el conteo está en disputa, ver `intel/market.md`). |
+| **eSignet** | [mosip/esignet](https://github.com/mosip/esignet) | **MPL-2.0** (16 724 B, `4b89d4518bd1` — **byte-idéntico a `mosip/mosip`**) | 43 | Java, Spring | El servicio **OIDC** de MOSIP: convierte una identidad nacional en un proveedor de identidad estándar. Es la pieza que un engagement de APAC integra, y la que hace de puente entre el modelo federado y el de credencial. |
+| **Procivis One** | [procivis/one-core](https://github.com/procivis/one-core) + [one-wallet](https://github.com/procivis/one-wallet) | **Apache-2.0** (11 339 B `44a04dda1e44` / 10 930 B `12bcdde1c829`, `Copyright 2024 Procivis AG`) | 164 + 154 | Rust, React Native | **La implementación más completa y permisiva del plano**: eIDAS 2, ISO 18013-5 mdoc, IETF SD-JWT VC, OID4VC. Un proveedor comercial publicando su núcleo en Apache-2.0 **con el titular relleno**. Es el camino corto si el cliente acepta una base de proveedor. |
+
+### ⚠️ Las tres que NO se pueden entregar tal cual, y ninguna lo dice en la etiqueta de GitHub
+
+| Plataforma | Repo | Lo que dice la API | Lo que dice el ARCHIVO (leído por bytes) | Consecuencia |
+|---|---|---|---|---|
+| **Keycloak + OID4VP** | [ADORSYS-GIS/keycloak-oid4vp-plugin](https://github.com/ADORSYS-GIS/keycloak-oid4vp-plugin) | `NOASSERTION` | **AGPL-3.0-only** (680 B, `3834d3d87634`, con `SPDX-License-Identifier: AGPL-3.0-only` al pie) | **La trampa más cara del plano.** El plugin que conecta el IAM que el cliente ya opera con la cartera es **AGPL-3.0-*only*** (ni «or later»). El límite HTTP/RPC **no salva acá**: un plugin corre **dentro** del proceso de Keycloak. ⇒ o se opera Keycloak entero como servicio con su fuente disponible, o **se escribe el puente de cero**. Presupuestarlo desde el día uno. |
+| **Sphereon Web Wallet** | [Sphereon-Opensource/web-wallet](https://github.com/Sphereon-Opensource/web-wallet) | `NOASSERTION` | **Apache-2.0 *y* AGPL-3.0 partidos POR PAQUETE** (2 036 B, `8751fef199dc`) | El propio archivo dice: *«our web wallet is licensed **AGPL**. Contrary to most of our libraries, SDK modules and the mobile wallet, which are more liberal licensed»*. **El artefacto que da nombre al repo es el AGPL; el aviso Apache de arriba es el de las *otras* carpetas.** ⇒ tomar `packages/` elegidos, nunca el monorepo. |
+| **NL Wallet** | [MinBZK/nl-wallet](https://github.com/MinBZK/nl-wallet) | `NOASSERTION` | **Tres vías declaradas con REUSE** (477 B, `a62aa09563f6`): código **EUPL-1.2**, documentación **CC0-1.0**, y carpetas `non-free` **que NO son libres** (logos, capturas) | La declaración **mejor hecha de todo el plano** —por archivo, legible por máquina, con `.reuse/dep5`— y la API la reporta como si no existiera. ⇒ se puede partir de la base, **pero hay que purgar `non-free/` antes de cualquier captura o demo con marca**. Y EUPL obliga reciprocidad sobre el código. |
+
+### Y las carteras oficiales de la UE, que son EUPL-1.2 por convención de nombre
+
+Las apps de referencia de la Comisión — [eudi-app-android-wallet-ui](https://github.com/eu-digital-identity-wallet/eudi-app-android-wallet-ui)
+(244★), [eudi-app-ios-wallet-ui](https://github.com/eu-digital-identity-wallet/eudi-app-ios-wallet-ui)
+(93★), [av-app-android-wallet-ui](https://github.com/eu-digital-identity-wallet/av-app-android-wallet-ui)
+(309★) — son **todas EUPL-1.2, verificadas por bytes**, mientras **todas** las librerías
+`*-lib-*` y servicios `*-srv-*` de la misma organización son **Apache-2.0**. No es azar: **el
+prefijo del nombre del repo es la licencia** (ver `repos/trending.md` §1).
+
+### Lo que esto fija para un encargo
+
+**La división facturable es la misma que encontraron los pases de education y automotive, y por
+tercera vez:** estas plataformas **administran la identidad** (cuentas, credenciales, emisión,
+federación) y **ninguna determina el deber** — si este Estado miembro ya ofrece cartera, si la
+presentación recibida es **admisible** y no sólo parseable, qué nivel de garantía exige el flujo,
+y qué pasa cuando un agente de IA actúa por la persona. **Eso es lo que no viene en la caja**, y
+es exactamente el contenido de P60–P63.

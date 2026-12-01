@@ -4,6 +4,99 @@ region: Global
 updated: 2026-12-01
 ---
 
+## 2026-12-01 — pase 19: **23 días para el deber, y el único agente del plano tiene 2 estrellas** — la palabra «agente» ya fue tomada por otra categoría
+
+**El plano de la cartera de identidad** (eIDAS 2, EUDI Wallet, credencial verificable, mDL, mdoc)
+entra a esta KB con el **plazo más corto jamás medido acá: 23 días.** El **2026-12-24**, por
+Art. 5a(1) del Reg. (UE) 2024/1183, cada Estado miembro debe ofrecer al menos una cartera. El pase
+18 entró con seis semanas; éste entra con tres semanas y un día.
+
+**VIRGEN POR CENSO DE ANCLA, HECHO ANTES DE BUSCAR**, sobre 10 902 líneas y 9 archivos: `eIDAS` 0,
+`EUDI` 0, `wallet` 0, `MOSIP` 0, `mDL` 0, `ISO 18013` 0, `AAMVA` 0, `OpenID4VC` 0, `SD-JWT` 0,
+`Singpass` 0, `Aadhaar` 0, `OpenWallet` 0, `Keycloak` 0, `passkey` 0, `WebAuthn` 0, `FIDO` 0,
+`selective disclosure` 0, `DIDComm` 0, `biometric` 0, `KYC` 0.
+
+**Lo que NO era virgen se declara en vez de revenderse:** `dataspace` 21, `interoperab` 17,
+`OAuth` 11, `Data Act` 7, `gov.br` 5, `portability` 4, `OIDC` 3, `identity` 3, `consent` 3,
+`SSO` 2 — y **un solo** `verifiable credential`:
+[thunder-id/thunderid](https://github.com/thunder-id/thunderid), ya listado en
+`repos/foundations.md`. Los 5 `gov.br` y los 7 `Data Act` son del pase 18 y hablan de
+portabilidad, no de identidad.
+
+**TRAMPA DE SUBCADENA CAZADA EN EL PRIMER CENSO:** `DID` ingenuo da **3**, con `\b` da **0** — los
+tres son `DID` dentro de un token mayor. **Cuarta KB consecutiva donde el censo ingenuo mentiría**
+(`ELD`/`MES` en automotive, `IMO` en travel, `508B`-dentro-de-un-sha256 en education). El censo
+se hace con `\b` o no se hace.
+
+---
+
+### El hallazgo del pase: **tres colisiones de vocabulario a la vez, y la del medio es la que rompe ESTE archivo**
+
+Este plano tiene **tres** clases de falso positivo, y sólo la primera se mata con `\b`:
+
+**(1) Subcadena** — `DID` → 0 con `\b`. Automática.
+
+**(2) CO-PROPIEDAD DE VOCABULARIO (nueva clase).** «identity», «wallet», «credential» y «SSI» son
+el vocabulario **nativo** de dos stacks distintos: la credencial de gobierno y el stack cripto.
+No es apropiación de metáfora como en automotive (donde la observabilidad de agentes *tomó
+prestado* el léxico del tacógrafo): acá **las dos industrias son dueñas legítimas de las mismas
+palabras**, y la cripto gana por estrellas. Medido: `identity wallet` ordenado por estrellas da
+como **#1** a [unicity-sphere/sphere-sdk](https://github.com/unicity-sphere/sphere-sdk) (**5 384★**,
+MIT, «SDK for autonomous economic agents. Give an agent an identity, a wallet») — **6,9× el
+buque insignia de la UE** (783★). También aparecen `setyamickala/airdrop-agent` (112★, granjeo de
+airdrops) y `Rastaman4e/-1` (83★, que **es el texto de términos de servicio de NiceHash**).
+**3 de los 12 primeros no son del plano.** Y pasa *dentro de una sola organización*: el repo más
+estrellado de `spruceid` es [siwe](https://github.com/spruceid/siwe) (**1 123★**, Sign-In with
+**Ethereum**, último push **2025-05-30**, muerto), mientras el vivo y pertinente es
+[spruceid/ssi](https://github.com/spruceid/ssi) (266★, 2026-11-10). **Elegir por estrellas dentro
+del org correcto igual entrega el repo equivocado y además muerto.**
+
+**(3) «AGENTE» YA SIGNIFICA OTRA COSA, Y ESO ROMPE ESTE ARCHIVO EN PARTICULAR.** En el mundo SSI
+«agent» es un **agente de protocolo DIDComm**, no un agente LLM: `openwallet-foundation/acapy` es
+literalmente *Aries Cloud **Agent** Python* (494★) y no tiene nada de IA. Pero al buscar
+`identity agent credential` ordenado por estrellas **no aparece ni un repo de credencial de
+gobierno**: los 10 primeros son herramientas de identidad **para agentes de IA** —
+[ghostwright/phantom](https://github.com/ghostwright/phantom) 1 500★,
+[gebruder/wirken](https://github.com/gebruder/wirken) 221★,
+[DeepTrail/deepsecure](https://github.com/DeepTrail/deepsecure) 52★— más
+`jettbrains/-L-` (177★, GPL-3.0), **que es el informe «W3C Strategic Highlights September 2019»**,
+un repo de documento disfrazado de código.
+
+> **Y la intersección real está VACÍA:** la consulta `wallet AND ("AI agent" OR "LLM")` devuelve
+> **cero resultados**. No «pocos»: cero.
+
+### Consecuencia medida: **la capa agéntica de este plano son 3 repos y 21 estrellas**
+
+| Nombre | Repo | Licencia | Stars | Último push | Descripción |
+|--------|------|----------|-------|-------------|-------------|
+| plenipo | [plenipo-net/plenipo](https://github.com/plenipo-net/plenipo) | **Apache-2.0** | 2 | 2026-12-01 | **El único repo del plano que une cartera y agente de IA**, y su tesis está en el título: *«Mandates, not full powers»* — autorización anclada en la EUDI Wallet para que un agente actúe **con un mandato acotado**, no con poder general. **No lo encuentra NINGUNA búsqueda con vocabulario de agente**: salió sólo al ordenar `openid4vp` por `pushed_at`. 2★ y empujado hoy. |
+| credimi | [ForkbombEu/credimi](https://github.com/ForkbombEu/credimi) | **AGPL-3.0** | 19 | 2026-12-01 | Plataforma de **pruebas automatizadas de conformidad e interoperabilidad** para EUDI. Es lo más cercano a un agente de cumplimiento que existe en el plano, y es **AGPL-3.0**: se opera como servicio separado, no se vendoriza. Con el plazo a 23 días, la conformidad es el cuello de botella y esto tiene 19★. |
+| mosip-ai-toolkit | [mosip/mosip-ai-toolkit](https://github.com/mosip/mosip-ai-toolkit) | **MIT** | 0 | 2026-11-18 | La **propia** plataforma de identidad de APAC construyendo sus activos de IA reutilizables (skills, prompts). MIT, 0★, seis semanas de vida. Señal de dirección, no herramienta lista. |
+
+**Tres filas reales, y se dice que son tres.** No hay cinco agentes en este plano: hay tres, y el
+que importa tiene 2 estrellas. Rellenar hasta cinco con los agentes DIDComm (`acapy` 494★,
+`credo-ts` 362★) sería **mentir sobre la forma del ecosistema** — esos son librerías de protocolo
+y van a `repos/foundations.md`, que es donde los puse. **Esta es la misma decisión de
+clasificación que el pase 12 tomó con las máquinas de grafo de código, y por el mismo motivo: no
+deciden nada.**
+
+### Lo que sí existe y es otro plano (anotado para que un pase futuro no los confunda)
+
+Hay una categoría **adyacente y real** que este pase NO mide: **identidad de agentes** (credencial
+efímera por corrida, rotación de secretos, atestación de carga de trabajo) — `phantom`, `wirken`,
+`deepsecure`, `clayseal-identity`, `graphsentinel/mcp-agents-identity`, `arinyaho/mien`,
+`The-17/agentsecrets-server`, y el `thunder-id/thunderid` que esta KB ya tiene. **Es el problema
+inverso al de este pase:** acá la credencial la presenta **un ciudadano a un Estado**; allá la
+presenta **un proceso a una API**. Comparten el 100% del vocabulario y el 0% del régimen legal.
+**No se deben fusionar en una sola sección.**
+
+### Confianza, declarada
+
+**Licencias, estrellas y `pushed_at`: de primera mano** (`search/repositories` + lectura del
+archivo de licencia por bytes con `sha256`). **Fechas y cifras legales: de grado SECUNDARIO** —
+`eur-lex.europa.eu`, `digital-strategy.ec.europa.eu`, `eudi.dev`, `docs.eudi.dev` y `www.aamva.org`
+**dan todos HTTP 000** por el proxy. **Sexto pase consecutivo con este defecto de red.**
+
 ## 2026-12-01 — pase 18: **seis semanas para el deber, cero agentes para cumplirlo** — y el vacío es de incentivo, no de producto
 
 **El plano de la salida** (portabilidad, conmutación de nube, interoperabilidad de dataspace) entra

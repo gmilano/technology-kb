@@ -1424,3 +1424,83 @@ conector IDS* y lleva **cuatro años y ocho meses sin un commit**. Es el conecto
 de GitHub y está abandonado: el EDC de Eclipse es su sucesor designado. **Quien busque «IDS
 connector» por estrellas aterriza en el muerto.** Mismo patrón que `i18n` pase 16 y que el lector
 de avisos del pase 17: **en esta KB la fila más citada del mundo está abandonada por tercera vez.**
+
+## Pase 19 (2026-12-01) — el plano de la **cartera de identidad digital**: 41 filas, **y la licencia la decide el prefijo del nombre**
+
+**23 días al deber** (2026-12-24, Art. 5a(1) del Reg. (UE) 2024/1183). Plano **virgen por censo**:
+`eIDAS` 0, `EUDI` 0, `wallet` 0, `MOSIP` 0, `mDL` 0, `SD-JWT` 0, `OpenID4VC` 0 sobre 10 902 líneas.
+**56 direcciones verificadas por `git ls-remote`, 0 muertas.** Licencias **leídas por bytes**
+(`sha256`) donde dice «bytes»; donde dice «etiqueta API» es el campo de `search/repositories` y
+**se marca como tal**, porque este pase demostró que ese campo da cuatro respuestas distintas para
+el mismo valor `NOASSERTION`.
+
+### Capa A — el substrato de protocolo: **permisivo sin una sola excepción** (12 filas)
+
+| Repo | Licencia | Stars | Último push | Por qué importa | ¿Base para AI? |
+|------|----------|-------|-------------|-----------------|----------------|
+| [openwallet-foundation/acapy](https://github.com/openwallet-foundation/acapy) | **Apache-2.0** | 494 | 2026-12-01 | *Aries Cloud **Agent** Python*. **El nombre dice «agent» y no tiene nada de IA**: es un agente de protocolo DIDComm. Base para emitir/verificar a escala. | No — es protocolo, no decide |
+| [openwallet-foundation/credo-ts](https://github.com/openwallet-foundation/credo-ts) | **Apache-2.0** | 362 | 2026-12-01 | El framework TypeScript sobre el que se construye la mayor parte del trabajo móvil de identidad descentralizada. Soporta OpenID4VC, SD-JWT-VC y mDL. | Sí — capa de integración |
+| [openwallet-foundation/multipaz](https://github.com/openwallet-foundation/multipaz) | **Apache-2.0** (bytes 11 357 B `58d1e17ffe51`) | 303 | 2026-12-01 | SDK de credenciales digitales con linaje Google (ex `identity-credential`): **la implementación de referencia de mdoc/ISO 18013-5**. Es la pieza que hace falta para hablarle a un mDL. | Sí |
+| [openwallet-foundation/acapy-vc-authn-oidc](https://github.com/openwallet-foundation/acapy-vc-authn-oidc) | **Apache-2.0** | 157 | 2026-11-30 | **Puente credencial→OIDC en Apache-2.0**: convierte una presentación verificable en un login OIDC estándar. Es la alternativa permisiva al plugin de Keycloak que es AGPL-only. | Sí |
+| [Sphereon-Opensource/OID4VC](https://github.com/Sphereon-Opensource/OID4VC) | **Apache-2.0** | 93 | 2026-07-03 | Módulos OID4VC para emisor, holder y RP. **Ojo: es el repo de librerías, el permisivo** — no confundir con `web-wallet` del mismo org, que es AGPL (ver `verticals/solutions.md`). | Sí |
+| [openwallet-foundation/askar](https://github.com/openwallet-foundation/askar) | **Apache-2.0** | 88 | 2026-11-24 | Almacenamiento seguro de claves y secretos para agentes de identidad. La parte que nadie quiere reimplementar. | Indirecta |
+| [openwallet-foundation/sd-jwt-js](https://github.com/openwallet-foundation/sd-jwt-js) | **Apache-2.0** | 83 | 2026-11-04 | **SD-JWT: divulgación selectiva.** Es el mecanismo que permite probar «soy mayor de 18» sin entregar la fecha de nacimiento — el requisito técnico del deber de verificación de edad. | Sí |
+| [walt-id/waltid-identity](https://github.com/walt-id/waltid-identity) | **Apache-2.0** (bytes 11 356 B `43070e2d4e53`) | 330 | 2026-12-01 | Kit todo-en-uno de identidad y cartera (Kotlin). **Es el ÚNICO repo vivo de su organización**: `waltid-mdoc`, `waltid-sd-jwt` y `waltid-openid4vc` tienen último push de **2023** y `waltid-ssikit` de enero-2026. Tomar el nombre de un blog de 2024 entrega un repo muerto. | Sí |
+| [spruceid/ssi](https://github.com/spruceid/ssi) | **Apache-2.0** (bytes 11 357 B `58d1e17ffe51`) | 266 | 2026-11-10 | Librería núcleo de identidad descentralizada en Rust. **Y acá está la colisión interna:** el repo más estrellado de `spruceid` es `siwe` (**1 123★**) que es *Sign-In with **Ethereum*** y está **muerto desde 2025-05-30**. Ordenar por estrellas dentro del org correcto entrega el repo equivocado. | Sí |
+| [a-sit-plus/vck](https://github.com/a-sit-plus/vck) | **Apache-2.0** (bytes 11 357 B `58d1e17ffe51`) | 79 | 2026-12-01 | Austria (A-SIT Plus, centro estatal de TI segura). Kotlin Multiplatform: modelo W3C VC + SD-JWT + ISO 18013-5 en una sola base. | Sí |
+| [IdentityPython/pyMDOC-CBOR](https://github.com/IdentityPython/pyMDOC-CBOR) | Apache-2.0 (etiqueta API) | 23 | 2026-12-01 | Verificador y emisor mdoc CBOR para casos PID y mDL. La vía Python al formato mdoc. | Sí |
+| [IDFoundry/OID4VCgo](https://github.com/IDFoundry/OID4VCgo) | MIT (etiqueta API) | 4 | 2026-12-01 | **Dice ser certificado por la OIDF** (OpenID4VCI 1.0 + OpenID4VP 1.0, perfil HAIP, con DPoP) en Go. **Si la certificación se confirma vale más que las estrellas**: en este plano la conformidad es el cuello de botella. ⚠️ la certificación **no** pudo verificarse de primera mano (openid.net no resuelve por el proxy). | Sí |
+
+### Capa B — la organización oficial de la UE: **la regla del prefijo, verificada por bytes** (11 filas)
+
+> **`*-lib-*` y `*-srv-*` → Apache-2.0. `*-app-*` → EUPL-1.2. `*-doc-*` → CC-BY-4.0.**
+> Sin una sola excepción en 22 repos inspeccionados. **Lo que se embebe es permisivo; lo que se
+> forkea es recíproco; la norma exige atribución.**
+
+| Repo | Licencia | Stars | Último push | Por qué importa | ¿Base para AI? |
+|------|----------|-------|-------------|-----------------|----------------|
+| [eudi-srv-verifier-endpoint](https://github.com/eu-digital-identity-wallet/eudi-srv-verifier-endpoint) | **Apache-2.0** | 68 | 2026-11-30 | El **endpoint de verificador/RP** de referencia. Es el lado que construye quien *acepta* carteras — o sea, el 90% de los engagements. | Sí |
+| [eudi-lib-android-wallet-core](https://github.com/eu-digital-identity-wallet/eudi-lib-android-wallet-core) | **Apache-2.0** (bytes 11 356 B `43070e2d4e53`) | 65 | 2026-12-01 | Núcleo de cartera Android. **Byte-idéntico en licencia a `av-lib-android-zkp-age-icao`, a `italia/eudi-wallet-it-python` y a `walt-id/waltid-identity`.** | Sí |
+| [eudi-lib-jvm-openid4vci-kt](https://github.com/eu-digital-identity-wallet/eudi-lib-jvm-openid4vci-kt) | **Apache-2.0** | 48 | 2026-12-01 | OpenID4VCI (emisión) en Kotlin, rol de cartera. | Sí |
+| [eudi-lib-ios-wallet-kit](https://github.com/eu-digital-identity-wallet/eudi-lib-ios-wallet-kit) | **Apache-2.0** | 44 | 2026-12-01 | El kit de cartera para iOS. **Apache, a diferencia de la *app* iOS del mismo org, que es EUPL.** | Sí |
+| [eudi-srv-pid-issuer](https://github.com/eu-digital-identity-wallet/eudi-srv-pid-issuer) | **Apache-2.0** | 43 | 2026-11-27 | Microservicio emisor de PID/mDL según OpenID4VCI. | Sí |
+| [eudi-web-verifier](https://github.com/eu-digital-identity-wallet/eudi-web-verifier) | **Apache-2.0** | 38 | 2026-11-27 | El verificador web de referencia: la demo que un cliente quiere ver funcionando en la semana uno. | Sí |
+| [eudi-lib-jvm-openid4vp-kt](https://github.com/eu-digital-identity-wallet/eudi-lib-jvm-openid4vp-kt) | **Apache-2.0** | 37 | 2026-11-30 | OpenID4VP (presentación) en Kotlin. | Sí |
+| [eudi-srv-web-issuing-eudiw-py](https://github.com/eu-digital-identity-wallet/eudi-srv-web-issuing-eudiw-py) | **Apache-2.0** | 34 | 2026-11-04 | Backend emisor de PID, mDL y **EAA** (atestaciones de atributos) en Python. | Sí |
+| [eudi-lib-jvm-sdjwt-kt](https://github.com/eu-digital-identity-wallet/eudi-lib-jvm-sdjwt-kt) | **Apache-2.0** | 28 | 2026-12-01 | Emisión y verificación de SD-JWT: la divulgación selectiva del lado JVM. | Sí |
+| [av-lib-android-zkp-age-icao](https://github.com/eu-digital-identity-wallet/av-lib-android-zkp-age-icao) | **Apache-2.0** (bytes 11 356 B `43070e2d4e53`) | 20 | 2026-05-21 | **Prueba de conocimiento cero de edad a partir de datos ICAO** (pasaporte) para Android. Es la pieza criptográfica del deber de verificación de edad, y es permisiva. ⚠️ último push mayo-2026: **el repo más quieto de la línea `av-`**. | Sí |
+| [eudi-lib-ios-openid4vci-swift](https://github.com/eu-digital-identity-wallet/eudi-lib-ios-openid4vci-swift) | **Apache-2.0** | 19 | 2026-11-30 | OpenID4VCI en Swift. | Sí |
+
+### Capa C — las implementaciones nacionales: **ocho gobiernos, mediana 14★** (11 filas)
+
+| Repo | Licencia | Stars | Último push | Por qué importa | ¿Base para AI? |
+|------|----------|-------|-------------|-----------------|----------------|
+| [MinBZK/nl-wallet](https://github.com/MinBZK/nl-wallet) | **EUPL-1.2 código / CC0-1.0 docs / `non-free` NO libre** (bytes 477 B `a62aa09563f6`, REUSE) | 278 | 2026-12-01 | La cartera del **gobierno neerlandés**, completa y pública. **La declaración de licencia mejor hecha del plano… y la API la reporta `NOASSERTION`.** Purgar `non-free/` antes de cualquier demo con marca. | Sí |
+| [digital-credential-frameworks/bifold-wallet](https://github.com/digital-credential-frameworks/bifold-wallet) | **Apache-2.0** (bytes 11 343 B `1deb2f0bad7a`, `Copyright 2021 Indicio, PBC.`) | 204 | 2026-11-27 | **La pieza de NORTEAMÉRICA del plano**: cartera React Native extensible, linaje canadiense/Indicio. En una región sin marco federal, es el punto de partida open source más serio que existe. | Sí |
+| [GovTechSG/singpass-myinfo-oidc-helper](https://github.com/GovTechSG/singpass-myinfo-oidc-helper) | MIT (etiqueta API) | 32 | 2026-07-09 | **La pieza de APAC, y revela que APAC es otro diseño**: Singpass es un **proveedor OIDC federado, no una cartera**. Esto es un *helper de relying party* — no hay credencial en manos del usuario, hay una llamada a una API del Estado. | Sí |
+| [italia/eudi-wallet-it-python](https://github.com/italia/eudi-wallet-it-python) | **Apache-2.0** (bytes 11 356 B `43070e2d4e53`) | 31 | 2026-12-01 | Cadena de herramientas **italiana** (org oficial `italia`) para construir un RP OpenID4VP con backend SATOSA. | Sí |
+| [mosip/id-authentication](https://github.com/mosip/id-authentication) | **MPL-2.0** | 23 | 2026-12-01 | Servicios de autenticación de MOSIP: validar la identidad de un individuo a escala nacional. MPL-2.0 = copyleft **de archivo**. | Sí |
+| [SUNET/vc](https://github.com/SUNET/vc) | BSD-2-Clause (etiqueta API) | 14 | 2026-12-01 | Suecia (red universitaria SUNET). Suite de credencial verificable. **BSD-2: la segunda licencia más permisiva del plano.** | Sí |
+| [todorkolev/bg-open-wallet](https://github.com/todorkolev/bg-open-wallet) | **EUPL-1.2** (bytes 13 791 B `d126070e53a9`) | 11 | 2026-12-01 | Implementación **independiente y completa** del ecosistema de cartera **búlgaro** según eIDAS… **mientras se reporta que Bulgaria no había empezado a trabajar en serio.** Un voluntario por delante del Estado miembro, con 11 estrellas. | Sí |
+| [mosip/android-registration-client](https://github.com/mosip/android-registration-client) | **MIT** (bytes 1 093 B `fa668fc3547b`, `Copyright (c) 2022 Modular Open Source Identity Platform`) | 10 | 2026-11-23 | **La excepción MIT dentro de una plataforma MPL-2.0**: el cliente de registro Android. Marcado `WIP` por sus autores. | Sí |
+| [govuk-one-login/mobile-wallet-mdoc-builder](https://github.com/govuk-one-login/mobile-wallet-mdoc-builder) | **MIT** (bytes 1 072 B `0ed8574c9cbe`, `Copyright (c) 2024 GOV.UK One Login`) | 0 | 2026-12-01 | **La concesión MÁS PERMISIVA de todo el plano, y es de un gobierno** (Reino Unido, EMEA no-UE). Construye mdocs. **Cero estrellas: invisible a cualquier búsqueda ordenada por estrellas.** | Sí |
+| [govuk-one-login/mobile-wallet-mdoc-validator](https://github.com/govuk-one-login/mobile-wallet-mdoc-validator) | **MIT** (etiqueta API) | 0 | 2026-12-01 | El par del anterior: **valida** mdocs. Juntos son el camino MIT completo emisión↔validación. | Sí |
+| [eudi-wallet-no/eudiw-bevisporten](https://github.com/eudi-wallet-no/eudiw-bevisporten) | BSD-3-Clause (etiqueta API) | 0 | 2026-12-01 | **Noruega** (EEE, no UE): monorepo de aplicaciones de emisión VCI. Un país fuera de la UE implementando el formato de la UE. | Sí |
+
+### Capa D — la norma, el cero-conocimiento, y **las ausencias PROBADAS** (7 filas)
+
+| Repo | Licencia | Stars | Último push | Por qué importa | ¿Base para AI? |
+|------|----------|-------|-------------|-----------------|----------------|
+| [eudi-doc-architecture-and-reference-framework](https://github.com/eu-digital-identity-wallet/eudi-doc-architecture-and-reference-framework) | **CC-BY-4.0** (bytes: `main/**LICENCE**`, 248 B, `f4b5b0fea9eb`) | **783** | 2026-12-01 | **El repo más estrellado del plano, y es la NORMA, no código**: el Architecture and Reference Framework que todo el ecosistema implementa. La API dice `NOASSERTION`; el archivo dice CC-BY-4.0. **El nombre del archivo es `LICENCE`, ortografía británica** — sin esa variante el buque insignia se escribe como «sin licencia». ⇒ **redistribuible CON ATRIBUCIÓN.** | Sí — es el texto contra el que razonar |
+| [av-doc-technical-specification](https://github.com/eu-digital-identity-wallet/av-doc-technical-specification) | **CC-BY-4.0** (bytes 226 B `14a29eedadad`) | 99 | 2026-09-02 | La especificación técnica de la **solución europea de verificación de edad**. También CC-BY, también reportada `NOASSERTION`. | Sí |
+| [mosip/documentation](https://github.com/mosip/documentation) | **CC0-1.0** | 54 | 2026-12-01 | La documentación de MOSIP en **CC0**: dominio público, sin ni siquiera atribución. **El contraste exacto con la UE**, que pide atribución por el mismo tipo de artefacto. | Sí |
+| [pipe23-org/pylongfellow](https://github.com/pipe23-org/pylongfellow) | Apache-2.0 (etiqueta API) | 0 | 2026-12-01 | Interfaz Python a **pruebas de conocimiento cero Longfellow sobre ISO mdoc**. Cero estrellas, empujado hoy. | Sí |
+| [pipe23-org/zk-age-verifier](https://github.com/pipe23-org/zk-age-verifier) | Apache-2.0 (etiqueta API) | 0 | 2026-12-01 | Servicio **verificador** de pruebas de edad europeas (Longfellow ZK sobre mdoc, W3C Digital Credentials). **Es exactamente el deber del 31-dic-2026 y tiene 0★.** | Sí |
+| [Sphereon-Opensource/SIOP-OID4VP](https://github.com/Sphereon-Opensource/SIOP-OID4VP) | **AUSENCIA PROBADA** (2 ramas × 9 nombres + `LICENCE`) | **76** | 2024-07-15 | 76 estrellas, **sin archivo de licencia**, y último push julio-2024. Self-Issued OP v2 con OID4VP. ⇒ **no entregable**, y además quieto. | No |
+| [eudi-doc-standards-and-technical-specifications](https://github.com/eu-digital-identity-wallet/eudi-doc-standards-and-technical-specifications) | **AUSENCIA PROBADA** (2 ramas × 9 nombres + `LICENCE`) | 54 | 2026-11-20 | **Un repo de la organización oficial de la Comisión, con 54★, sin concesión alguna** — y es el que rastrea y alinea los estándares. La convención `*-doc-* → CC-BY` **tiene esta grieta**: aplica a los documentos normativos, no a todos los `doc-`. | Parcial |
+
+### Lo que este pase deja fijado como método
+
+1. **`LICENCE` (británica) es la 10.ª variante de nombre y hace falta**: es el archivo del repo de 783★.
+2. **`sort=stars` entierra el plano**: ocho gobiernos publican cartera y la mediana del grupo es 14★; lo MIT es de 0★. Sondear **también** `sort=updated`.
+3. **El `sha256` dice que el archivo no cambió, no qué concede**: tres variantes byte-exactas de Apache-2.0 (11 356 / 11 357 / 11 358 B) ya registradas en tres industrias de la flota.

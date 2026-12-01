@@ -618,3 +618,62 @@ cualquier reclamación del Art. 29 es una afirmación sin número detrás.
 la capa adyacente y publicar las dos cifras juntas.** «0 agentes de conmutación» solo es
 interpretable al lado de «632 agentes de coste de nube»: el primero sin el segundo parece un tema
 inmaduro, y los dos juntos muestran que el tema está maduro y el deber desatendido.
+
+## Pase 19 (2026-12-01) — el plano de la **cartera de identidad**: la palabra «agente» ya está ocupada, y el agente real tiene **2 estrellas**
+
+**El plazo más corto que esta KB midió nunca: 23 días.** El **2026-12-24** (Art. 5a(1) del
+Reg. (UE) 2024/1183) cada Estado miembro debe ofrecer al menos una cartera de identidad digital.
+
+Este plano llega con un problema de vocabulario que **afecta a este archivo más que a ningún
+otro de la KB**, y por eso se documenta acá y no sólo en `repos/trending.md`:
+
+1. **En el mundo SSI, «agent» significa agente de protocolo DIDComm, no agente LLM.**
+   `openwallet-foundation/acapy` es literalmente *Aries Cloud **Agent** Python* (494★) y **no
+   tiene nada de IA**. Lo mismo `credo-ts` (362★) y sus «agents». **Los puse en
+   `repos/foundations.md`, no acá**: son librerías de protocolo, no deciden nada.
+2. **Buscar `identity agent credential` por estrellas no devuelve NI UN repo del plano.** Los 10
+   primeros son herramientas de identidad **para agentes de IA** (`phantom` 1 500★, `wirken` 221★,
+   `deepsecure` 52★) y uno, `jettbrains/-L-` (177★), **es el informe «W3C Strategic Highlights
+   September 2019»**: un documento con forma de repo.
+3. **La intersección real está vacía:** `wallet AND ("AI agent" OR "LLM")` devuelve **cero**.
+
+### Agentes del plano — **3 filas reales, y se dice que son tres**
+
+| Nombre | Repo | Licencia | Stars | Último push | Descripción |
+|--------|------|----------|-------|-------------|-------------|
+| plenipo | [plenipo-net/plenipo](https://github.com/plenipo-net/plenipo) | **Apache-2.0** | 2 | 2026-12-01 | **El único repo que une cartera de identidad y agente de IA.** Su tesis está en el título: *«Mandates, not full powers»* — autorización anclada en la EUDI Wallet para que un agente actúe **con un mandato acotado y verificable**, no con poder general. **Ninguna búsqueda con vocabulario de agente lo encuentra**: apareció sólo ordenando `openid4vp` por `pushed_at`. Empujado hoy. |
+| credimi | [ForkbombEu/credimi](https://github.com/ForkbombEu/credimi) | **AGPL-3.0** | 19 | 2026-12-01 | Plataforma de **conformidad e interoperabilidad automatizada** para EUDI: lo más cercano a un agente de cumplimiento que existe en el plano. **AGPL-3.0 ⇒ se opera como servicio separado, no se vendoriza en un entregable propietario.** A 23 días del plazo la conformidad es el cuello de botella, y esto tiene 19★. |
+| mosip-ai-toolkit | [mosip/mosip-ai-toolkit](https://github.com/mosip/mosip-ai-toolkit) | **MIT** | 0 | 2026-11-18 | La plataforma de identidad de APAC construyendo **sus propios** activos de IA reutilizables. MIT, seis semanas de vida, 0★. Señal de dirección, no herramienta lista. |
+
+**Por qué no hay cinco filas:** porque no hay cinco agentes. Rellenar con `acapy` y `credo-ts`
+—que el buscador ofrece como «agents»— **mentiría sobre la forma del ecosistema**. Es la misma
+decisión de clasificación del pase 12 con las máquinas de grafo de código (~330 000★ que **no**
+entraron acá) y por el mismo motivo declarado: **no deciden nada**.
+
+### El contraste que impide leer esto como «el tema es nuevo»
+
+El tema **no** es nuevo ni pequeño: la capa de **protocolo y plataforma** del mismo plano suma
+**más de 2 600★ vivas** (`keycloak` 38 161★ aparte, `acapy` 494★, `credo-ts` 362★, `walt-id`
+330★, `multipaz` 303★, `nl-wallet` 278★, `ssi` 266★, `bifold-wallet` 204★, `procivis/one-core`
+164★…), ocho gobiernos publican código y la Comisión Europea mantiene **más de 20 repos**.
+**Lo que mide cero es la capa que decide.**
+
+> **Regla de método reafirmada (pase 18 la introdujo, este pase la confirma en otro plano):**
+> cuando la capa agéntica mide cero, hay que **publicar también la cifra de la capa adyacente**.
+> «3 agentes / 21★» a solas parece un tema inmaduro; «3 agentes / 21★ contra >2 600★ de
+> protocolo y 8 gobiernos» muestra un tema **maduro con la capa de decisión desatendida** — que
+> es una oportunidad, no una ausencia.
+
+### La forma del hueco, dicha con precisión
+
+A 23 días del plazo, lo que **no** existe open source no es la cartera (existe, ocho veces) ni el
+verificador (existe, en seis lenguajes). Lo que no existe es **el que decide**:
+
+- **nadie** cruza «¿este Estado miembro ya ofrece cartera?» contra «¿mi flujo la acepta?» — y la
+  respuesta cambió cuatro veces en noviembre;
+- **nadie** decide si una presentación recibida es **admisible** (firma, vigencia del emisor,
+  nivel de garantía) en vez de solamente *parseable*;
+- **nadie** administra el **mandato** de un agente que actúa por una persona — excepto `plenipo`,
+  con 2★.
+
+Las recetas **P60–P63** en `compose/patterns.md` atacan esas tres cosas.
