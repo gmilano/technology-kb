@@ -1,7 +1,7 @@
 ---
 industry: technology
 region: Global
-updated: 2026-12-01
+updated: 2026-12-02
 ---
 
 # 🎯 Agentes AI — Technology
@@ -677,3 +677,85 @@ verificador (existe, en seis lenguajes). Lo que no existe es **el que decide**:
   con 2★.
 
 Las recetas **P60–P63** en `compose/patterns.md` atacan esas tres cosas.
+
+---
+
+## Pase 20 (2026-12-02) — el plano de la **responsabilidad por producto defectuoso**: el software ES un producto, y **la licencia no es un escudo**
+
+**El reloj más corto que jamás midió esta KB: SIETE DÍAS.** El **2026-12-09** vence el plazo de
+transposición de la **Directiva (UE) 2024/2853** (nueva Directiva de Productos Defectuosos, PLD),
+que **deroga la 85/374/CEE** e incluye expresamente al **software en la definición de producto**
+(Art. 4; el considerando 13 alcanza sistemas operativos, firmware, aplicaciones y **sistemas de IA**,
+*irrespective of the method by which the software is supplied*). El pase 19 entró con 23 días; éste
+entra con siete.
+
+**VIRGEN POR CENSO DE ANCLA, HECHO ANTES DE BUSCAR**, sobre 11 280 líneas y 9 archivos:
+`liability` **0**, `product liability` **0**, `PLD` **0**, `2024/2853` **0**, `strict liability` **0**,
+`defect` **0**, `defectiveness` **0**, `burden of proof` **0**, `warranty` **0**, `damages` **0**,
+`indemnity` **0**, `insurance` **0**, `consumer` **0**, `post-market` **0**, `risk register` **0**,
+`disclosure of evidence` **0**, `transposition` **0**, `Directive 85/374` **0**.
+
+Que **`liability` diera CERO en 11 280 líneas de una KB de tecnología** es el hallazgo de curaduría
+del pase: diecinueve pases optimizaron **qué se puede entregar** y ninguno preguntó **quién paga
+cuando lo entregado falla**.
+
+**Y SE DECLARA LO QUE NO ERA VIRGEN, en vez de revenderlo:** `SBOM` 53, `SPDX` 38, `CSAF` 31,
+`sigstore` 15, `CycloneDX` 13, `VEX` 10, `SLSA` 10, `recall` 10, `in-toto` 7, `provenance` 5,
+`model card` 5, `security.txt` 4, `OpenVEX` 3, `OpenTelemetry` 3. El substrato de evidencia ya
+estaba en la KB; **lo que no estaba es el régimen que lo convierte en prueba.**
+
+### La tesis, y es la **inversión** del método de los diecinueve pases anteriores
+
+Esta KB viene afinando una sola idea desde el pase 16 («la licencia deja de ser propiedad del
+repo») hasta el 19 («el prefijo del nombre es la licencia»). El pase 20 la rompe por el otro lado:
+
+> **La permisividad gobierna si PODÉS ENTREGAR. La actividad comercial gobierna si PAGÁS.
+> Son ejes ORTOGONALES, y esta KB sólo había medido uno.**
+
+El **Art. 2(2)** excluye el software libre y de código abierto **sólo cuando se desarrolla o
+suministra FUERA de una actividad comercial** — protege al *mantenedor*, no al *integrador*. El
+**Art. 8(1)** hace responsable **como fabricante** a quien integra un componente en su producto en
+el curso de una actividad comercial, **incluidos los componentes defectuosos integrados bajo su
+control**. Para un estudio que entrega: **MIT y Apache-2.0 no cambian NADA de la exposición.**
+
+### La medición que lo cierra, hecha sobre los bytes de este pase
+
+Se leyeron **19 licencias por bytes** con `sha256`. **18 de 19 contienen renuncia de garantía o
+limitación de responsabilidad** (`AS IS`, `WITHOUT WARRANTIES`, `IN NO EVENT SHALL ... BE LIABLE`).
+La única que no es `Orca-AI-Incident-Archive`, **y no es una excepción real**: es la forma *corta* de
+CC BY 4.0, que omite el descargo que el código legal completo sí trae en su §5.
+
+**Y bajo la PLD esas 18 cláusulas no valen frente al dañado.** El descargo rige la relación
+*licenciante → licenciatario*; la responsabilidad del Art. 8(1) es **objetiva y frente a la
+víctima**, que nunca firmó la licencia. Dicho sin vueltas: **el párrafo en mayúsculas que todo
+repo trae, y que esta KB tabuló 19 veces como «permisivo», no exime de este régimen a quien entrega.**
+
+### Agentes del plano — **6 filas reales, y se dice que son seis**
+
+Todas con URL resuelta por `git ls-remote` y **licencia leída por bytes** (código HTTP **más**
+tamaño, nunca la veracidad de la cadena).
+
+| Agente | Repo | ★ | Licencia (leída por bytes) | Qué hace en este plano | Último push |
+|---|---|---|---|---|---|
+| cra-agent | https://github.com/kulkarnirohit123/cra-agent | 394 | Apache-2.0 — 11 314 B `e056bd027b66` | IA agéntica autónoma para cumplimiento del CRA: escanea repos y tría hallazgos. **El agente más estrellado del plano** | 2026-08-15 |
+| caura | https://github.com/caura-ai/caura | 576 | Apache-2.0 — 11 355 B `fbdb66635fe0` (+ NOTICE 1 650 B) | Memoria compartida **gobernada** para flotas de agentes; es la capa de retención que el Art. 9 vuelve exhibible | 2026-12-01 |
+| EuConform | https://github.com/Hiepler/EuConform | 130 | **MIT** — 1 073 B `65335056589f` | Clasificación de riesgo del AI Act + pruebas de sesgo. **La única fila MIT del tier de agentes** | 2026-11-11 |
+| conductai | https://github.com/sseshachala/conductai | 32 | Apache-2.0 — 11 317 B `53e7bd66d5d4` (+ NOTICE 509 B) | Gobierno en **tiempo de ejecución**: permite, advierte o bloquea cada llamada a modelo y a herramienta **antes** de que ocurra | 2026-12-02 |
+| vex-studio | https://github.com/SecPod-OpenSource/vex-studio | 28 | **Apache-2.0 TRUNCADO** — 10 132 B `545deffeb974` (la API dice `NOASSERTION`) | Autoría guiada de VEX para mantenedores: de cero a documento publicado en un comando | 2026-05-27 |
+| Adsum-IoT-Coder | https://github.com/adsumnetworks/Adsum-IoT-Coder | 28 | Apache-2.0 — 11 344 B `3b811f171e32` (+ NOTICE 1 257 B) | Agente de codificación para firmware IoT embebido (ESP32/ESP-IDF, Nordic) — **donde el software vuelve a ser cosa mueble** | 2026-10-22 |
+
+### La trampa de licencia del tier, y **derrota a la etiqueta de la API**
+
+`vex-studio` aparece como **`NOASSERTION`** en la API de GitHub. La lectura por bytes muestra
+**Apache License Version 2.0 en 10 132 B**: es el texto Apache **recortado**, y por eso el
+clasificador de GitHub no lo empareja. **`NOASSERTION` acá no significa «no hay términos»
+ni «términos raros»: significa Apache-2.0 reeditado.**
+
+### El contraste que impide leer esto como «el tema es nuevo»
+
+No lo es: la capa de evidencia tiene **años** y está sana (`SBOM` 53 y `CSAF` 31 en esta misma KB).
+Lo que no existe es un agente que razone sobre **defectuosidad**. Censo hecho: `cra-agent` (394★) y
+`conductai` (32★) razonan sobre **cumplimiento** y sobre **política de ejecución**; ninguno de los
+seis construye el expediente de «este producto no era defectuoso al momento de su puesta en
+circulación», que es exactamente la carga que la PLD invierte. **El hueco no es de substrato: es de
+la pieza que convierte el substrato en defensa.**

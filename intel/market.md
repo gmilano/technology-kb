@@ -1,7 +1,7 @@
 ---
 industry: technology
 region: Global
-updated: 2026-12-01
+updated: 2026-12-02
 ---
 
 # 🗺️ Mapa de mercado — Technology
@@ -11,6 +11,32 @@ updated: 2026-12-01
 > sí**; están marcadas como rango cuando corresponde. Las cifras de repos son medición propia
 > del **2026-11-23** (pase 6).
 
+## 🔬 GRADO DE FUENTE — leer esto antes de citar cualquier fecha de este archivo (pase 20, 2026-12-02)
+
+Este archivo mezcla dos clases de dato con fiabilidad **muy** distinta, y conviene no confundirlas:
+
+**PRIMARIO — medición propia, reproducible.** Licencias, estrellas, forks y fecha de último push.
+`github.com` y `raw.githubusercontent.com` **sí** resuelven desde este entorno. Toda licencia que
+este archivo y sus hermanos declaran a partir del pase 14 fue **leída por bytes** con `sha256`,
+usando **código HTTP más tamaño** (nunca la veracidad de la cadena), lo que permite distinguir un
+`404` de un `200 con 0 bytes`. En el pase 20: **19 licencias leídas**, **19 URLs resueltas con
+`git ls-remote`, 0 muertas**.
+
+**SECUNDARIO — NO verificado contra el texto legal.** **Toda fecha, artículo y plazo normativo de
+este archivo.** Vienen de bufetes, trackers de práctica profesional y prensa especializada.
+**DEFECTO DE RED, OCTAVO PASE CONSECUTIVO:** los textos primarios siguen inalcanzables.
+Medido el 2026-12-02: `eur-lex.europa.eu` (la propia Directiva 2024/2853) **HTTP 000**,
+`leginfo.legislature.ca.gov` (Cód. Civil CA §1714.46) **HTTP 000**, `planalto.gov.br` (CDC
+brasileño) **HTTP 000**, `law.go.kr` (AI Basic Act coreano) **HTTP 000** — **los cuatro**.
+
+**Regla de uso:** antes de poner una fecha normativa de este archivo en un entregable de cliente,
+**verificarla contra el diario oficial**. Las citas de artículo (PLD Art. 2(2), 4, 8(1), 9, 10;
+CDC art. 12 §3; Ley 24.240 art. 40; Cód. Civil CA §1714.46) están dadas para que **se puedan
+buscar**, no como transcripción verificada.
+
+**Defecto de canal, aún vigente (desde el pase 16):** `gh api repos/{owner}/{repo}` devuelve **403**
+para repos no adjuntados a la sesión, mientras `search/repositories` devuelve **los mismos campos de
+los mismos repos**. Usar `search/repositories`.
 ## El hecho que ordena todo el vertical
 
 **McKinsey (State of AI, survey global 2026): cerca de un tercio de las organizaciones
@@ -683,6 +709,42 @@ otra región.**
 - **Reconciliar el parque contra el reconocimiento TSA** con instantáneas fechadas, por el mismo
   motivo que P59 de automotive: lo que se discute después es *«esto era aceptable EN ESA FECHA»*.
 
+
+#### Pase 20 (2026-12-02) — la responsabilidad por producto: **el Estado se retiró de imponerla y el MERCADO DE SEGUROS la impuso en su lugar**
+
+**El hallazgo de la región, y es el que más sorprende del pase:** en Norteamérica la restricción
+que de verdad ata no es una ley, **es una exclusión en un formulario de póliza.**
+
+- **No hay estatuto federal de responsabilidad por software.** La política federal de 2026 se
+  orientó a **limitar las leyes estatales de IA**, no a añadir deberes. La responsabilidad corre
+  por *tort* del derecho estatal.
+- **Y el Estado retiró explícitamente la propuesta que habría cambiado eso:** la **Estrategia Cyber
+  de EE. UU. de marzo de 2026 abandonó el traslado de responsabilidad a los proveedores de software**
+  en favor de la desregulación (análisis CSIS). Es decir: la vía legislativa se cerró **este año**.
+- **Pero la vía aseguradora se cerró al mismo tiempo y en dirección contraria:** la exclusión
+  **ISO `CG 40 47`, vigente desde enero de 2026**, **saca el daño corporal y material causado por IA
+  de las pólizas estándar de responsabilidad civil general.** El riesgo no desapareció: **dejó de
+  estar cubierto.**
+- **Lo que sí legisló un estado, y es quirúrgico:** el **Código Civil de California §1714.46**, en
+  vigor desde el **1 de enero de 2026**, **prohíbe al demandado alegar que el sistema de IA causó el
+  daño autónomamente.** Mata la defensa de «la máquina decidió sola».
+- Otros relojes estatales ya corriendo: **Texas TRAIGA** y **California SB 53**, ambos vigentes
+  desde el **1 de enero de 2026**; **Colorado** reemplazó su AI Act por una norma más estrecha sobre
+  decisión automatizada, firmada el **14 de mayo de 2026**.
+- Señal judicial temprana: demandas de **marzo de 2026** contra Google y OpenAI empiezan a aplicar
+  doctrina de producto a IA. **Es litigio incipiente, no doctrina establecida** — se marca como tal.
+
+**La forma de la oportunidad, y es distinta a la de EMEA:** acá no se vende cumplimiento (no hay
+norma que cumplir). Se vende **asegurabilidad**. Con `CG 40 47` vigente, el cliente que despliega
+agentes tiene un riesgo **no cubierto** y su broker le va a pedir evidencia para cotizar una póliza
+específica de IA. **El entregable que paga es el expediente que hace cotizable el riesgo:**
+atestación de build (`in-toto/witness`), inventario a nivel producto (`product-sbom-vex`), traza
+retenida (`logfire`), y el registro de que la defensa de autonomía **no está disponible** en
+California. Es trabajo de ingeniería con comprador en el área de riesgo, no en la de legal.
+
+**Lo que NO se encontró, y se declara:** ninguna pieza abierta que produzca un expediente en
+formato que un suscriptor de seguros acepte. `insurance` daba **0** en esta KB antes de este pase y
+la búsqueda en GitHub no devolvió nada ubicable. **Hueco real, y es el más monetizable del pase.**
 ### EMEA
 
 > **Actualización del pase 10 (2026-11-23).**
@@ -1318,6 +1380,70 @@ instrumento: [`ForkbombEu/credimi`](https://github.com/ForkbombEu/credimi) (**AG
 - **El mandato de un agente de IA anclado en la cartera** — frontera real, **un solo repo**
   ([`plenipo`](https://github.com/plenipo-net/plenipo), Apache-2.0, **2★**). **I+D, no dependencia.**
 
+
+#### Pase 20 (2026-12-02) — la responsabilidad por producto: **SIETE DÍAS, y la región te hace responsable UN AÑO ANTES de decirte cómo evitarlo**
+
+**El reloj:** el **2026-12-09** vence la transposición de la **Directiva (UE) 2024/2853**. Deroga la
+**85/374/CEE**, incluye el **software como producto** (Art. 4; considerando 13: SO, firmware,
+aplicaciones y **sistemas de IA**, *irrespective of the method by which the software is supplied*),
+es de **armonización MÁXIMA** (Art. 3 — los Estados **no pueden** divergir salvo que la propia
+Directiva lo permita), y aplica a productos **puestos en el mercado después** de esa fecha; lo ya
+colocado sigue bajo la 85/374/CEE.
+
+### El control experimental está DENTRO de una sola jurisdicción, y es la evidencia más fuerte del pase
+
+Mismo legislador, mismos productos, mismo año:
+
+| Instrumento | Qué impone | Fecha |
+|---|---|---|
+| **PLD 2024/2853** | Responsabilidad **objetiva** por producto defectuoso, software incluido, con carga de prueba aliviada para el dañado | **2026-12-09** (dentro de 7 días) |
+| **AI Act, Anexo III** (alto riesgo autónomo) | Las **obligaciones sustantivas**: gestión de riesgo, datos, documentación técnica, supervisión humana | **2027-12-02** — **diferido** |
+| **AI Act, Anexo I** (IA embebida en producto regulado) | Las mismas, para producto regulado | **2028-08-02** — **diferido** |
+| **Directiva de Responsabilidad por IA (AILD)** | Era **el** instrumento escrito para responsabilidad por IA | **RETIRADA** (feb. 2025) |
+
+El diferimiento lo hizo el **Digital Omnibus — Reg. (UE) 2026/1744**, publicado en el DOUE el
+**2026-07-24** y en vigor desde el **2026-07-27**. **Y no tocó la PLD.**
+
+> **CONCLUSIÓN, Y ES EL HALLAZGO CENTRAL DEL PASE: sos objetivamente responsable del defecto
+> DOCE MESES ANTES de que te digan qué cuenta como diligencia. El deber de ser seguro llega antes
+> que la especificación de la seguridad. Y el único instrumento que se había escrito para resolver
+> esta responsabilidad —la AILD— fue retirado, así que el régimen de productos de 1985 absorbió la
+> IA POR DEFECTO, no por diseño.**
+
+Lo que el Omnibus **no** movió, y sigue en fecha original: prohibiciones, reglas de GPAI,
+transparencia del **Art. 50**, alfabetización en IA, sanciones, y el **marcado legible por máquina
+para sistemas generativos del 2026-12-02 — es decir, HOY**.
+
+### Y la transposición está incompleta, lo cual **agrava** el problema en vez de aliviarlo
+
+Según el seguimiento de práctica profesional (Faegre Drinker, actualización de **octubre de 2026**)
+y un recuento de practicantes:
+
+- **Completada: Hungría, Croacia, Lituania** (tres Estados).
+- **La mayoría sigue en deliberación**, y **varios no llegarían a tiempo**.
+- **Austria, Portugal y Rumanía: sin proyecto de ley público.**
+- **Suecia:** dictamen del *Lagrådet* sobre la ley de productos el **2026-09-10**.
+- **Alemania:** ley autónoma, proyecto de gobierno de **diciembre de 2025**, transposición
+  deliberadamente **1:1**.
+
+**Por qué agrava:** con armonización máxima y transposición desigual, el 2026-12-10 el mismo
+entregable tiene **régimen distinto por Estado miembro**, y en los que no transpusieron la víctima
+puede invocar efecto directo contra el Estado mientras el proveedor queda en la 85/374 — **con la
+diferencia de que la 85/374 NO cubre software**. **Eso no es un período de gracia: es
+incertidumbre sobre cuál de dos regímenes se te aplica, resuelta cliente por cliente.**
+
+### La forma de la oportunidad
+
+Vender **el expediente de defensa**, no cumplimiento: bajo el **Art. 9** el tribunal puede ordenar
+exhibir evidencia y bajo el **Art. 10** la defectuosidad **se presume** si no se exhibe. El
+entregable concreto es el paquete que acredita el **estado del arte al momento de la puesta en
+circulación** (Art. 10(1)(e)) — `in-toto/witness` para fechar y firmar, `product-sbom-vex` para el
+inventario **a nivel producto**, `trustify` + `csaf-walker` para el deber posterior. **Y la
+cláusula de SOW que importa: quién es «fabricante» en el sentido del Art. 8(1) para cada
+componente del entregable.** Si no está escrito, por defecto es quien integró.
+
+**Nota de honestidad sobre fuentes:** todas las fechas legales de este bloque son **secundarias**
+(véase el bloque de GRADO DE FUENTE). `eur-lex.europa.eu` devolvió **HTTP 000** otra vez.
 ### APAC
 
 > **Actualización del pase 10 (2026-11-23) — el mapa regulatorio, por país y con fechas.**
@@ -1895,6 +2021,54 @@ carteras habría demostrado emisión, presentación y verificación **cruzando f
 - **No se ubicó** instrumento de cartera para **Australia** ni **ASEAN fuera de Singapur**.
   **Hueco declarado, no cobertura.**
 
+
+#### Pase 20 (2026-12-02) — la responsabilidad por producto: **la región donde la responsabilidad depende de SI EL SOFTWARE VIAJA DENTRO DE UNA MÁQUINA**
+
+**El hallazgo de la región, y Japón es el caso de control limpio:** en APAC la frontera de la
+responsabilidad no es el sector ni el riesgo, **es el MEDIO DE SUMINISTRO.**
+
+- **Japón — el experimento natural.** La *Product Liability Act* (1994) define producto por
+  referencia a **bien mueble**, y el comentario japonés es explícito en que **el software, IA
+  incluida, NO entra** en su ámbito como producto autónomo. Pero **si un defecto de software hace
+  fallar un producto físico, el fabricante del producto que lo incorpora SÍ responde** bajo la Act.
+  **Mismo defecto, mismo desarrollador, mismo daño: responde si el software viaja dentro de una
+  máquina, no responde si viaja como software.** Fuera de eso queda el *tort* del Código Civil y
+  guías de METI, sin régimen estatutario específico para daño por IA.
+- **Y la frontera se está moviendo, en el único lugar donde el software ya va dentro de la máquina:**
+  el **MLIT** proyecta modificar la *Road Transport Vehicle Act* para imponer **deberes de recall a
+  los desarrolladores de software** de conducción autónoma de **nivel 4**. ⚠️ **Fuente única y muy
+  reciente — se marca para re-chequeo, no se cita como establecido.**
+- **Corea — la ley de IA más adelantada de Asia, y NO trae responsabilidad.** El **AI Basic Act
+  entró en vigor el 2026-01-22**, con categoría de **«IA de alto impacto»** parecida al alto riesgo
+  europeo **pero sin evaluación de conformidad previa obligatoria**. **No introdujo régimen de
+  responsabilidad dedicado:** se resuelve por *tort*, contrato y la *Product Liability Act*
+  existente. ⚠️ **Si esa Act alcanza al software autónomo es DISPUTADO** entre las fuentes
+  consultadas y **no se pudo verificar contra el texto legal** (`law.go.kr` → **HTTP 000**).
+  **Se declara como disputado, no se resuelve.**
+- **China — la más prescriptiva, y por capas.** No hay estatuto único: reglas de IA generativa
+  (2023) más **etiquetado obligatorio de contenido generado (septiembre de 2025)**, con registro y
+  sanciones. El eje es **trazabilidad del contenido**, no responsabilidad por defecto de producto.
+- **Australia — se retiró de imponer deberes.** El **National AI Plan de diciembre de 2025**
+  **abandonó las barreras obligatorias** y se apoya en la ley existente, con reguladores
+  sectoriales; la *SOCI Act* cruza por el lado de infraestructura crítica. El instrumento con
+  dientes sigue siendo la **Australian Consumer Law** y sus garantías legales.
+
+**La asimetría que un encargo tiene que manejar, y es la de la semana que viene:** el **2026-12-09**
+la UE **abole** exactamente la frontera que Japón y Corea conservan (considerando 13:
+*irrespective of the method by which the software is supplied*). **Un mismo producto construido en
+Tokio o Seúl para venderse en ambos mercados queda, desde esa fecha, bajo dos reglas opuestas sobre
+la misma pregunta: ¿el software suelto es un producto?** Europa dice sí; Japón, por su texto, no.
+
+**La forma de la oportunidad:** el trabajo es **el conmutador de régimen por mercado de destino**,
+no un cumplimiento único. Y el nicho real: Corea tiene **obligaciones vinculantes YA** (desde enero)
+y **sin conformidad previa**, lo que significa que la evidencia se produce **ex post** — es
+precisamente el expediente que este plano construye. `vex-studio` y `trustify` sirven igual; lo que
+cambia es a nombre de quién se firma.
+
+**Huecos declarados de verdad (buscados y vacíos):** ninguna pieza abierta de APAC ubicable para
+expediente de defectuosidad; **cero** repos japoneses o coreanos en el substrato de este plano
+—las 9 filas de `repos/foundations.md` son de NA y EMEA—. **La región escribió la regla y no
+publicó la implementación**, que es la inversa exacta de lo que midió el pase 19.
 ### LATAM
 
 > **Actualización del pase 10 (2026-11-23) — el estado legislativo, corregido por país.**
@@ -2579,6 +2753,59 @@ anonimización de PDFs).
   secundario y **deben re-chequearse contra el DOF y el Diário Oficial** antes de cualquier
   compromiso contractual.
 
+
+#### Pase 20 (2026-12-02) — la responsabilidad por producto: **la UE está CONVERGIENDO HACIA LATAM, no liderando — Brasil tiene este régimen desde 1990**
+
+**El hallazgo de la región, y da vuelta la forma narrativa de los diecinueve pases anteriores de
+esta KB.** El patrón habitual acá es «EMEA escribe la norma, LATAM llega tarde o está en cero». **En
+este plano es al revés, y se puede fechar:**
+
+- **Brasil — 1990.** El **CDC (Ley 8.078/1990), art. 12** establece **responsabilidad OBJETIVA** del
+  fabricante/productor por defecto de producto, y su **§3 pone la carga de la prueba en el
+  proveedor** (debe probar que el defecto no existe o la culpa exclusiva del consumidor). La
+  doctrina aplica el art. 12 a **actualización de software defectuosa** —el caso **CrowdStrike** se
+  analizó así en 2026— y evalúa el defecto contra **el estado del arte al momento de la puesta en
+  circulación**. **Eso es, sustancialmente, lo que la UE estrena el 2026-12-09.**
+- **Argentina — 1993.** La **Ley 24.240, art. 40** impone **responsabilidad SOLIDARIA de TODOS los
+  integrantes de la cadena de comercialización** frente al consumidor dañado. **Es MÁS AMPLIA que
+  la PLD** en el eje que más le importa a un integrador: no hay que discutir quién es «fabricante»,
+  responden todos y después se repite. El análisis local ya distingue al **desarrollador que pone el
+  modelo en el mercado** (defectos de diseño y entrenamiento) del **operador que lo implementa**
+  (calidad de la implementación).
+- **Colombia — 2011.** El **Estatuto del Consumidor (Ley 1480/2011)** tiene una definición de
+  «producto» **suficientemente amplia para incluir IA**, aunque sin reglas específicas ni criterios
+  de imputación para cadenas de valor complejas. Un estudio de **2026** concluye que Colombia
+  necesita actualización **tomando a Europa como referente**. El **caso Setzer** se discute
+  localmente **como responsabilidad por producto defectuoso**.
+- **México.** **No hay** disposición federal específica para daño causado por IA. Aplican la **LFPC,
+  art. 32** (información veraz) y **art. 82** (defectos del producto).
+- **Chile — el hueco real de la región.** **No existe** ley que regule la responsabilidad por
+  productos en sentido amplio: se resuelve por **derecho civil común**, analizando las reglas
+  generales en ausencia de ley especial sobre responsabilidad del fabricante.
+
+> **CONCLUSIÓN: lo que la UE pone en vigor en siete días —responsabilidad objetiva por producto con
+> carga de prueba aliviada, software incluido— es aproximadamente la LÍNEA DE BASE BRASILEÑA DE
+> 1990. La novedad europea es la antigüedad latinoamericana.**
+
+**Y la consecuencia operativa para Globant es incómoda y hay que decirla:** una compañía con
+entrega desde LATAM **ya estaba expuesta**, y bajo el art. 40 argentino **con solidaridad de toda la
+cadena**. Lo que cambia el 2026-12-09 no es la exposición del estudio: **es que el cliente europeo
+por fin la tiene también, y por eso ahora la pregunta aparece en el RFP.** El pitch honesto no es
+«te ayudamos a prepararte para la PLD»; es **«llevamos tres décadas entregando bajo este régimen y
+sabemos qué expediente lo sostiene»**. Eso es una ventaja real y es verificable.
+
+**La forma de la oportunidad:** el art. 12 §3 del CDC y el art. 40 de la 24.240 **ya** exigen el
+expediente que el resto del mundo descubre ahora. Un servicio de **expediente de defectuosidad**
+construido para Brasil/Argentina es **directamente reutilizable** para el mercado europeo, con el
+único cambio de nombrar al «fabricante» del Art. 8(1). **Es la única región del pase donde el
+producto se vende dos veces.**
+
+**Huecos declarados de verdad (buscados y vacíos):** **cero** piezas abiertas latinoamericanas en
+este plano —ningún repo de las 9 filas de foundations es de la región—; **ninguna** ley de 2026 en
+LATAM que regule específicamente software o IA como producto defectuoso (se buscó Argentina, México,
+Chile, Colombia y Brasil); y el texto brasileño aprobado por el Senado **remite los daños por IA al
+CDC y al Código Civil** en vez de crear régimen propio, lo que **deja al juez eligiendo entre culpa
+y riesgo**. `planalto.gov.br` → **HTTP 000**, así que todo lo brasileño es fuente secundaria.
 ## Posicionamiento Globant
 
 | Palanca | Por qué es defendible |

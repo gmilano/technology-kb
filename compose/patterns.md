@@ -1,7 +1,7 @@
 ---
 industry: technology
 region: Global
-updated: 2026-12-01
+updated: 2026-12-02
 ---
 
 # 🧩 Patrones de composición — Technology
@@ -1991,3 +1991,211 @@ garantía heterogéneos — **y EMEA publicó el formato, el código permisivo y
 > leer** en este pase (`eur-lex.europa.eu`, `digital-strategy.ec.europa.eu`, `eudi.dev`,
 > `docs.eudi.dev`, `www.aamva.org` ⇒ **HTTP 000**). Fechas, artículos y cifras son **secundarios**
 > y así están marcados. Licencias, estrellas y `pushed_at`: **de primera mano**.
+
+---
+
+## Recetas del pase 20 (2026-12-02) — el plano de la responsabilidad por producto defectuoso
+
+**Numeración:** el máximo real previo en este archivo es **P63**, verificado con el ancla correcta
+—`grep -E '^#{2,4} ' compose/patterns.md | grep -oE '\bP[0-9]+' | grep -oE '[0-9]+' | sort -n | tail -1`—
+que tolera el marcador 🆕 antes del ID. **Sin IDs duplicados en este archivo** (verificado con
+`uniq -d`: salida vacía), a diferencia de `legal`, que tiene once. Este pase numera **P64–P67**.
+
+### ⚖️ LA FRONTERA DE ESTE PLANO, Y ES MÁS DURA QUE LA DE LAS RECETAS ANTERIORES
+
+En los planos anteriores (recetas 58 a 63) la frontera era *el agente calcula, el humano firma*.
+Acá hay una segunda, y es económica, no procesal:
+
+> **EL AGENTE CONSTRUYE EL EXPEDIENTE. EL HUMANO ASUME LA RESPONSABILIDAD —  y bajo el Art. 8(1) de
+> la PLD ese humano es EL INTEGRADOR, no el mantenedor del repo.**
+
+Ninguna de estas cuatro recetas reduce la exposición del estudio: **la documenta**. Vender
+«cumplimiento PLD» como reducción de riesgo es vender algo que no existe —la responsabilidad es
+objetiva, no depende de diligencia—. **Lo que se vende es capacidad de PROBAR no-defectuosidad**, que
+es lo único que el Art. 10 premia. Y la cláusula que **tiene que** estar en todo SOW de este plano:
+**quién es «fabricante» en el sentido del Art. 8(1) para cada componente del entregable.** Si no
+está escrito, por defecto es quien integró — es decir, el estudio.
+
+---
+
+### P64 — **El expediente de puesta en circulación** *(la receta de EMEA, y la que tiene el reloj de siete días)*
+
+**El problema que resuelve.** El Art. 10(1)(e) de la PLD juzga la defectuosidad contra **el estado
+del arte al momento de la puesta en circulación**, no al de hoy. El Art. 9 permite al tribunal
+**ordenar exhibir evidencia** y el Art. 10 **presume defectuosidad si no se exhibe**. Sin un
+artefacto fechado y firmado del día del despliegue, la presunción corre en contra.
+
+**El error de alcance que evita.** Vender «SBOM para la PLD». El SBOM de build lista **componentes**;
+la unidad de análisis de la PLD es **el producto**. Son cosas distintas y el cliente paga por la
+segunda.
+
+**Cómo se arma, pieza por pieza:**
+
+1. **Fechar y firmar lo que ocurrió en el build** → `in-toto/witness`
+   (https://github.com/in-toto/witness, 622★, Apache-2.0 11 346 B `b79aa48ff5bd`). Genera
+   atestaciones firmadas del pipeline. **Es la pieza que hace la fecha no repudiable**, y la fecha
+   es el eje del Art. 10(1)(e).
+2. **Componer el inventario A NIVEL PRODUCTO** → `PrismorSec/product-sbom-vex`
+   (https://github.com/PrismorSec/product-sbom-vex, 23★, Apache-2.0 11 350 B `99238ec0f58b`).
+   Toma los SBOM de build y produce el SBOM **de producto**. Pocas estrellas, pero es **la única
+   fila del plano que opera en la unidad correcta**.
+3. **Sostener el deber posterior a la venta** → `guacsec/trustify`
+   (https://github.com/guacsec/trustify, 92★, Apache-2.0 11 357 B `c71d239df917`) +
+   `scm-rs/csaf-walker` (https://github.com/scm-rs/csaf-walker, 14★, **licencia byte-idéntica**).
+   La PLD mantiene la responsabilidad por defectos nacidos **después** de la circulación
+   —actualización defectuosa, **parche de seguridad no aplicado**— cuando el fabricante conserva
+   control. Esto convierte el triage en obligación de producto, no en tarea de seguridad.
+4. **Retener la traza** → `pydantic/logfire` (MIT 1 099 B `035507b8a1e7`) dentro del entregable, o
+   `parseablehq/parseable` **operado en la cuenta del cliente** (AGPL-3.0 34 523 B `8486a10c4393`,
+   **nunca como componente del entregable**). Horizonte: **10 años**, 25 para daño latente.
+5. **Si hay agentes en el producto** → `caura-ai/caura` (576★, Apache-2.0 11 355 B `fbdb66635fe0`,
+   **+ NOTICE 1 650 B que hay que propagar por §4(d)**) para que la memoria del agente sea
+   gobernada y exhibible.
+
+**La cláusula de SOW, y es la receta entera si hay que elegir una línea:** *«El entregable es un
+expediente de evidencia. No constituye reducción de la responsabilidad objetiva del Art. 8(1), que
+recae en [PARTE] como integrador.»*
+
+**La trampa de jurisdicción que hay que manejar el 2026-12-10.** Con **armonización máxima** y
+transposición desigual (completa en **Hungría, Croacia, Lituania**; **sin proyecto público en
+Austria, Portugal y Rumanía**), el mismo entregable tiene régimen distinto por Estado miembro. **No
+es un período de gracia: es incertidumbre sobre cuál de dos regímenes se aplica.** El expediente se
+construye una vez; **el dictamen de régimen se emite por país de comercialización.**
+
+---
+
+### P65 — **El expediente ASEGURABLE: hacer cotizable un riesgo que la póliza ya excluyó** *(la receta de NA, y la única del pase cuyo comprador NO es legal)*
+
+**El problema que resuelve, y es específico de la región.** La exclusión **ISO `CG 40 47`**, vigente
+desde **enero de 2026**, **saca el daño corporal y material causado por IA de las pólizas estándar
+de responsabilidad civil general.** Al mismo tiempo la vía legislativa se cerró: la **Estrategia
+Cyber de marzo de 2026 abandonó** el traslado de responsabilidad al proveedor de software. Resultado:
+el cliente tiene un riesgo **real y no cubierto**, y para cotizar una póliza específica de IA su
+broker le va a pedir evidencia. **El comprador de esta receta está en el área de riesgo, no en legal.**
+
+**El error de alcance que evita.** Vender cumplimiento. **En NA no hay norma federal que cumplir.**
+Quien venda «compliance de IA» en NA está vendiendo contra un estatuto que no existe; lo que existe
+es una **exclusión de póliza** y un puñado de leyes estatales.
+
+**Cómo se arma:**
+
+1. **El núcleo probatorio es el mismo de P64** (`witness` + `product-sbom-vex`), porque un
+   suscriptor pregunta lo mismo que un tribunal: qué era el producto y cuándo.
+2. **Añadir la capa de control en EJECUCIÓN**, que es lo que un suscriptor sabe tarifar →
+   `sseshachala/conductai` (https://github.com/sseshachala/conductai, 32★, Apache-2.0 11 317 B
+   `53e7bd66d5d4`, + NOTICE 509 B): permite, advierte o **bloquea cada llamada a modelo y a
+   herramienta antes de que ocurra**. Un control preventivo demostrable es un argumento de prima;
+   un log posterior, no.
+3. **Añadir el archivo de incidentes como base de siniestralidad** →
+   `Continuum-AI-Corp/Orca-AI-Incident-Archive` (638★) y
+   `responsible-ai-collaborative/aiid` (282★). **⚠️ LÍMITE DURO DE LICENCIA:** Orca es **CC BY 4.0
+   con grant PARTIDO POR CAPA** — cubre *«the compilation, classification, and written analysis»*,
+   mientras *«the linked source material … is cited under fair use»*. **El corpus subyacente está
+   licenciado para LEERSE, no para REDISTRIBUIRSE.** Se consulta y se cita; **no se empaqueta en el
+   entregable.** `aiid` es Apache-2.0 **por aviso de aplicación** (669 B `d49df1239d26`): la
+   concesión es válida, pero la etiqueta de GitHub dice `NOASSERTION` — **dejar la lectura de bytes
+   escrita en el due diligence** para que nadie la rechace por la etiqueta.
+4. **El dictamen jurisdiccional que vale plata:** en California, el **Cód. Civil §1714.46** (vigente
+   **2026-01-01**) **prohíbe alegar que la IA causó el daño autónomamente**. Es decir: **la defensa
+   de «la máquina decidió sola» no está disponible.** Documentarlo cambia el perfil de riesgo que se
+   presenta. Relojes vecinos: **Texas TRAIGA** y **California SB 53** (ambos 2026-01-01),
+   **Colorado** con norma más estrecha de decisión automatizada (**2026-05-14**).
+
+**El hueco que esta receta explota, y está declarado como hueco:** **no existe pieza abierta que
+produzca el expediente en formato que acepte un suscriptor.** `insurance` daba **0** en esta KB y la
+búsqueda no devolvió nada ubicable. **El formato es el entregable propietario**; el substrato es
+abierto.
+
+---
+
+### P66 — **El conmutador por MEDIO DE SUMINISTRO: el mismo binario con dos regímenes opuestos** *(la receta de APAC, y la que tiene el conflicto duro)*
+
+**El problema que resuelve.** En Japón la *Product Liability Act* define producto por referencia a
+**bien mueble**: el software autónomo **no entra**, pero **si el defecto hace fallar un producto
+físico, el fabricante que lo incorpora SÍ responde**. **La UE abole exactamente esa frontera el
+2026-12-09** (considerando 13: *irrespective of the method by which the software is supplied*).
+**Un producto hecho en Tokio o Seúl para vender en ambos mercados queda, desde esa fecha, bajo dos
+reglas opuestas sobre la misma pregunta.**
+
+**El error de alcance que evita.** Entregar **un** paquete de evidencia «global». La pregunta no es
+el riesgo del sistema: **es cómo se suministra**. El mismo artefacto cambia de régimen según viaje
+embebido o suelto, y el dictamen tiene que decirlo por mercado de destino.
+
+**Cómo se arma:**
+
+1. **Clasificar cada SKU por medio de suministro**, no por riesgo: *(a)* embebido en hardware,
+   *(b)* software suelto / SaaS. Esa clasificación **es** el conmutador.
+2. **Rama embebida** → acá el software ya es «parte de un mueble» y el régimen japonés **aplica
+   igual que el europeo**. Es la rama donde el expediente de P64 sirve **sin cambios**, y donde
+   `adsumnetworks/Adsum-IoT-Coder` (https://github.com/adsumnetworks/Adsum-IoT-Coder, 28★,
+   Apache-2.0 11 344 B `3b811f171e32`) opera: agente de codificación para firmware embebido
+   (ESP32/ESP-IDF, Nordic). **⚠️ Su `NOTICE` (1 257 B) declara que es obra derivada de `Cline`** —
+   la cadena de atribución tiene dos eslabones y **los dos se propagan**.
+3. **Rama suelta** → en Japón queda fuera de la PLA y cae en *tort* del Código Civil (carga de
+   prueba **del demandante**, no del proveedor). **Es la rama barata hoy y la cara el 2026-12-09 si
+   el producto toca la UE.** El dictamen debe fechar ese cambio.
+4. **Corea:** el **AI Basic Act** rige desde **2026-01-22** con «IA de alto impacto» **y SIN
+   evaluación de conformidad previa** → la evidencia se produce **ex post**, que es exactamente lo
+   que este plano construye. `SecPod-OpenSource/vex-studio` (28★, **Apache-2.0 recortado de
+   10 132 B `545deffeb974`, que la API reporta como `NOASSERTION`**) sirve para la autoría guiada de
+   VEX. **⚠️ Si la *Product Liability Act* coreana alcanza al software autónomo está DISPUTADO entre
+   fuentes y `law.go.kr` no resolvió (HTTP 000): el dictamen debe decir «disputado», no elegir.**
+5. **China:** el eje no es defecto de producto sino **trazabilidad de contenido** (reglas de IA
+   generativa de 2023 + **etiquetado obligatorio desde septiembre de 2025**). Es otro plano; se
+   nombra para que no se mezcle.
+6. **Australia:** el **National AI Plan de diciembre de 2025 abandonó las barreras obligatorias**.
+   El instrumento con dientes es la **Australian Consumer Law** y sus garantías legales.
+
+**⚠️ Marcado para re-chequeo, no citable:** el **MLIT** proyectaría imponer **deberes de recall a
+desarrolladores de software** de conducción autónoma **nivel 4** (modificando la *Road Transport
+Vehicle Act*). **Fuente única, muy reciente, de aspecto no oficial.** Si se confirma, **Japón
+movería la frontera justo donde el software ya va dentro de la máquina** — y esta receta se
+simplifica. Verificar antes de prometer.
+
+---
+
+### P67 — **El expediente que se vende DOS VECES: construir para el CDC brasileño y revender a la UE** *(la receta de LATAM, y la única del pase con ventaja de antigüedad)*
+
+**El problema que resuelve, y es una oportunidad comercial antes que técnica.** El **CDC brasileño
+(Ley 8.078/1990), art. 12** ya impone **responsabilidad objetiva** por defecto de producto, y su
+**§3 pone la carga de la prueba EN EL PROVEEDOR**. La **Ley 24.240 argentina, art. 40** impone
+**solidaridad de toda la cadena de comercialización**, que es **más amplia que la PLD** en el eje que
+importa a un integrador: no se discute quién es «fabricante», responden todos. **Lo que la UE
+estrena en siete días es, sustancialmente, la línea de base latinoamericana de 1990.**
+
+**El error de alcance que evita, y es un error de PITCH.** Vender «te preparamos para la PLD» desde
+LATAM es vender al revés. El pitch correcto es **«llevamos tres décadas entregando bajo este régimen
+y sabemos qué expediente lo sostiene»** — y es verificable, no retórica. Lo que cambia el 2026-12-09
+no es la exposición del estudio (**ya existía, y con solidaridad de cadena en Argentina**): es que
+**el cliente europeo por fin la tiene también, y por eso la pregunta aparece en el RFP.**
+
+**Cómo se arma:**
+
+1. **Construir el expediente contra el art. 12 §3 del CDC**, que es el requisito más exigente
+   disponible hoy: el proveedor debe poder **probar que el defecto no existe**. Mismo núcleo que
+   P64 (`witness` + `product-sbom-vex` + `trustify`), con el **estado del arte al momento de la
+   puesta en circulación** como eje —criterio que la doctrina brasileña **ya** aplica y que el Art.
+   10(1)(e) de la PLD **copia**.
+2. **Añadir el mapa de cadena para el art. 40 argentino:** cada integrante de la cadena, con su rol
+   y su aporte al producto. **Es el artefacto que la PLD NO pide y que vuelve trivial el dictamen
+   del Art. 8(1) europeo** — si ya tenés la cadena mapeada, nombrar al «fabricante» es una consulta,
+   no un proyecto.
+3. **Reutilizar hacia EMEA con UN solo cambio:** nombrar al fabricante del Art. 8(1) y emitir el
+   dictamen de régimen por Estado miembro (ver la trampa de transposición de P64). **El expediente
+   no se rehace.**
+4. **Para código heredado, que en la región es la mayoría** → `omonien/DX.Comply`
+   (https://github.com/omonien/DX.Comply, 60★, **MIT** 1 068 B `c21ff066bef5`): CycloneDX para
+   proyectos **Delphi** en un comando. Cruza este plano con el del legado (pase 12): **el código
+   viejo también se pone en circulación**, y sin inventario no hay expediente.
+
+**El límite jurídico que hay que escribir, no insinuar.** El texto de IA aprobado por el Senado
+brasileño **remite los daños a el CDC y al Código Civil** en vez de crear régimen propio, lo que
+**deja al juez eligiendo entre culpa y riesgo**. Un entregable **no puede** prometer cuál se
+aplicará. Dice qué prueba produce y para qué régimen sirve cada pieza.
+
+**Huecos de la región, declarados:** **cero** piezas abiertas latinoamericanas en este plano
+(ninguna de las 9 filas de foundations es de la región); **ninguna** ley de 2026 en LATAM que
+regule específicamente software o IA como producto defectuoso (buscado Argentina, México, Chile,
+Colombia, Brasil); **Chile no tiene régimen general de responsabilidad por productos** y resuelve
+por derecho civil común — **es el único país de la región donde este expediente no tiene norma a la
+que agarrarse**, y conviene decirlo antes de firmar.

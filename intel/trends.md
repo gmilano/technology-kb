@@ -1,7 +1,7 @@
 ---
 industry: technology
 region: Global
-updated: 2026-12-01
+updated: 2026-12-02
 ---
 
 # 📡 Tendencias — Technology
@@ -1750,3 +1750,160 @@ los mismos repos**. Cuarta vez que se paga; úsese siempre `search/repositories`
 - La existencia de plazo vinculante EUDI: fecha dura vs lectura de Garrigues.
 - Japón: lanzamiento Android de My Number el **2026-10-20** reportado como *objetivo*, no confirmado; los criterios del chip de seguridad **no están publicados**; 104,18 M de tarjetas a fin de julio-2026.
 - **No se ubicó** instrumento de cartera de identidad para Australia, ASEAN (fuera de Singapur), Chile, Argentina, Colombia ni Perú.
+
+---
+
+## Pase 20 (2026-12-02) — el plano de la **responsabilidad por producto defectuoso**: cuatro regiones, cuatro mecanismos distintos para la misma pregunta
+
+### 1. El reloj: **SIETE DÍAS**, el más corto que midió esta KB
+
+El **2026-12-09** vence la transposición de la **Directiva (UE) 2024/2853**. Serie de esta KB:
+pase 18 entró con seis semanas, pase 19 con 23 días, **pase 20 con siete días**. La tendencia no es
+casual: la KB se está acercando a planos cuyo deber **ya venció o vence dentro del trimestre**, que
+son los que tienen comprador.
+
+### 2. **EL HALLAZGO CENTRAL: la responsabilidad llega UN AÑO ANTES que el reglamento**
+
+Es un control dentro de **una sola jurisdicción**, que es evidencia más fuerte que cualquier
+comparación entre regiones:
+
+- **PLD 2024/2853** (responsabilidad objetiva, software incluido) → **2026-12-09**.
+- **AI Act Anexo III** (las obligaciones sustantivas que definen la diligencia) → **2027-12-02**,
+  **diferido** por el **Digital Omnibus, Reg. (UE) 2026/1744** (DOUE 2026-07-24, en vigor 2026-07-27).
+- **AI Act Anexo I** → **2028-08-02**, diferido.
+- **AI Liability Directive**, el instrumento escrito *para* esto → **RETIRADO** (feb. 2025).
+
+**El Omnibus movió el reglamento y NO movió la responsabilidad.** Resultado: sos objetivamente
+responsable del defecto **doce meses antes** de que exista la norma que dice qué cuenta como
+diligencia. Y como la AILD se retiró, **el régimen de productos de 1985 absorbió la IA por defecto,
+no por diseño.** Esto refina las lecciones de los pases 17, 18 y 19 (donde el patrón era «la ley
+llega y el ecosistema no la acompaña»): acá **la ley de responsabilidad llegó ANTES que la ley de
+conducta**, que es un desorden de secuencia distinto y peor.
+
+### 3. **LA LECCIÓN TRANSVERSAL, Y CONTRADICE EL MÉTODO DE LOS 19 PASES ANTERIORES DE ESTA KB**
+
+> **La permisividad de la licencia gobierna si PODÉS ENTREGAR. La actividad comercial gobierna si
+> PAGÁS. Son ejes ORTOGONALES, y esta KB sólo había medido uno.**
+
+El **Art. 2(2)** exime al software libre **sólo cuando se desarrolla o suministra fuera de actividad
+comercial** — protege al **mantenedor**, no al integrador. El **Art. 8(1)** hace responsable **como
+fabricante** a quien integra el componente en su producto en actividad comercial. **MIT y Apache-2.0
+no mueven la aguja de la exposición.**
+
+**Y se midió sobre los bytes del propio pase:** de **19 licencias leídas**, **18 contienen renuncia
+de garantía o limitación de responsabilidad** (`AS IS`, `WITHOUT WARRANTIES`, `IN NO EVENT SHALL …
+BE LIABLE`). La única que no —`Orca-AI-Incident-Archive`— **no es excepción real**: es la forma
+*corta* de CC BY 4.0, que omite el descargo que el código legal completo trae en su §5.
+**Bajo la PLD esas 18 cláusulas no valen frente al dañado**, porque el descargo rige la relación
+licenciante→licenciatario y la responsabilidad del Art. 8(1) es frente a **la víctima, que nunca
+firmó la licencia.** El párrafo en mayúsculas que esta KB tabuló diecinueve veces como «permisivo»
+**no exime a quien entrega.**
+
+### 4. Las cuatro regiones usan **cuatro mecanismos distintos**, y ninguna copia a otra
+
+| Región | Quién impone la responsabilidad | Mecanismo | Fecha |
+|---|---|---|---|
+| **EMEA** | El legislador | Responsabilidad **objetiva** por estatuto, armonización máxima | **2026-12-09** |
+| **NA** | **El mercado de seguros** | **Exclusión de póliza** (ISO `CG 40 47`), tras abandonar la vía legislativa | enero 2026 |
+| **APAC** | El texto de 1994 | Frontera por **medio de suministro**: mueble sí, software suelto no | vigente |
+| **LATAM** | El legislador, **hace 30 años** | Responsabilidad objetiva + **carga invertida** (CDC art. 12 §3) / **solidaridad de cadena** (24.240 art. 40) | **1990 / 1993** |
+
+**Dos inversiones que vale la pena fijar:**
+
+- **NA es el caso más interesante del pase:** el Estado **se retiró explícitamente** de imponer
+  responsabilidad (la Estrategia Cyber de marzo de 2026 abandonó el traslado al proveedor de
+  software) **y la aseguradora la impuso en su lugar**, por la vía de **dejar de cubrir el riesgo**.
+  La restricción vinculante no es una ley: **es un formulario de póliza.**
+- **LATAM invierte la forma narrativa de esta KB:** no llega tarde — **llegó en 1990**. Lo que la
+  UE estrena en siete días es aproximadamente la línea de base brasileña del CDC. **La novedad
+  europea es la antigüedad latinoamericana**, y para una compañía que entrega desde LATAM eso es
+  una ventaja verificable, no un eslogan.
+
+### 5. Dos formas de defecto de licencia **nuevas para la flota**, y una derrota al método de esta KB
+
+**(a) EL AVISO DE APLICACIÓN EN LUGAR DEL TEXTO.** `responsible-ai-collaborative/aiid` tiene
+`LICENSE.txt` de **669 B** que **no es la licencia**: es el fragmento de encabezado que el Apéndice
+de Apache-2.0 manda pegar en cada archivo fuente. **La concesión es válida (Apache-2.0 por
+referencia)**, la API dice `NOASSERTION`, y un lector de bytes que busque el **título**
+`Apache License Version 2.0` **tampoco la encuentra, porque el título no está.**
+
+**(b) LA LICENCIA DELIMITADA POR DIRECTORIO Y CONDICIONADA A QUE EL DIRECTORIO EXISTA.**
+`SigNoz/signoz` (32 776★): el `/LICENSE` (1 589 B `449417bc4e96`) concede **«MIT Expat»** a todo
+**salvo** `ee/` y `cmd/enterprise/`, *«if that directory exists»*, que van por `ee/LICENSE`.
+Verificado: `ee/LICENSE` → **200, 2 167 B `f98f80465c27`, licencia Enterprise PROPIETARIA**;
+`cmd/enterprise/LICENSE` → **404**. **Esto derrota el método central de esta KB desde el pase 14:**
+leer el `/LICENSE` raíz por bytes **devuelve «MIT» y se equivoca para todo `ee/`.** La concesión no
+es propiedad del archivo de licencia: **es propiedad del DIRECTORIO en que vive el código.**
+**REGLA NUEVA: ante un `LICENSE` que nombre rutas, resolver CADA ruta y distinguir 404 de 200.**
+
+### 6. El control de bytes más fuerte de la flota: **nueve Apache, nueve tamaños, ninguno canónico**
+
+Nueve archivos Apache-2.0 leídos en una sola ventana: **10 132, 11 308, 11 314, 11 317, 11 344,
+11 346, 11 350, 11 355, 11 357 B** — y **ninguno es el canónico de 11 358**. Dos pares cierran el
+argumento:
+
+- `trustify` y `csaf-walker`: **11 357 B, hash idéntico `c71d239df917`** — y es **el mismo hash que
+  registró legal pase 21**. Byte-identidad **cruzando industrias**.
+- **Colisión de tamaño con hash distinto, dos veces:** Apache 11 314 B → `e056bd027b66` acá vs
+  `a0a36f656691` en legal. AGPL 34 523 B → `8486a10c4393` acá (`parseable`) vs `0d96a4ff68ad` en
+  legal (byte-idéntico al de `OCA/fleet` de automotive).
+
+**Queda fijado por tercera industria: ni la etiqueta ni el tamaño identifican una concesión. Sólo
+el hash.**
+
+### 7. La trampa de búsqueda del pase, y **NO es propia de esta industria** — corrige a legal pase 21
+
+Buscar **`product liability`** en GitHub ordenado por estrellas devuelve **repos cuyo README es un
+texto de licencia o de términos de servicio**: `Rastaman4e/-1` (83★, términos de NiceHash),
+`mdxedia/Awsome-Cash` (37★), `NestieGuilas/Marketing-Platform-` (26★, ToS de Google Analytics),
+`frankmalcolmkembery/GNU-GENERAL-PUBLIC-LICENSE-Version-3-…` (9★), `Noykarde/NoykardeRepository` (8★).
+
+**Y acá está la corrección:** legal pase 21 encontró esta trampa con `electronic court filing` y la
+declaró **«trampa propia de la industria legal»**. **Es falso: `Awsome-Cash` y `NoykardeRepository`
+son LOS MISMOS DOS REPOS que aparecen acá.** La trampa no es de una industria: es de **cualquier
+vocabulario jurídico-comercial**, porque el boilerplate de licencias y de ToS contiene
+`liability`, `product`, `terms`, `warranty`, `court` y `filing`. **Defensa: buscar por el nombre
+del artefacto técnico (`openvex`, `csaf`, `cyclonedx`, `cyber resilience act`), nunca por el
+concepto jurídico.**
+
+### 8. La lección de instrumento de legal pase 21 **se confirmó otra vez**
+
+«Una consulta larga que da cero no es un hueco, es una mala consulta.» La búsqueda de GitHub es
+**AND-restrictiva**: `postmarket surveillance software` devolvió **cero**, mientras
+`cyber resilience act` (un concepto) devolvió **394★, 60★, 58★, 39★, 28★, 28★** en la primera
+página. **Reintentar con un solo concepto antes de declarar vacío.**
+
+### 9. Huecos declarados de verdad (buscados y vacíos)
+
+- **Ninguna pieza abierta que produzca un expediente de defectuosidad en formato que acepte un
+  suscriptor de seguros.** `insurance` daba 0 en esta KB y la búsqueda no devolvió nada ubicable.
+  **Es el hueco más monetizable del pase.**
+- **Cero repos de APAC y cero de LATAM** en el substrato: las 9 filas de `repos/foundations.md` son
+  de NA y EMEA. **APAC escribió la regla y no publicó la implementación** — inversa exacta del
+  pase 19.
+- **Ninguna ley de 2026 en LATAM** que regule específicamente software o IA como producto
+  defectuoso (buscado: Argentina, México, Chile, Colombia, Brasil). **Chile no tiene siquiera
+  régimen general de responsabilidad por productos.**
+- **Ningún agente, de los seis del tier, razona sobre defectuosidad.** Razonan sobre cumplimiento
+  (`cra-agent`) y sobre política de ejecución (`conductai`). El hueco no es de substrato.
+
+### 10. El defecto de red, **OCTAVO pase consecutivo**
+
+`eur-lex.europa.eu` **HTTP 000**, `leginfo.legislature.ca.gov` **HTTP 000**,
+`planalto.gov.br` **HTTP 000**, `law.go.kr` **HTTP 000** — **los cuatro textos primarios de este
+plano, inalcanzables.** Se añadió un bloque de **GRADO DE FUENTE** arriba de `intel/market.md`
+separando lo primario (licencias, estrellas, push: `github.com` y `raw` **sí** resuelven) de lo
+secundario (**toda** fecha legal). El defecto de canal del pase 16 sigue vigente:
+`gh api repos/{owner}/{repo}` da **403** para repos no adjuntados mientras `search/repositories`
+devuelve los mismos campos de los mismos repos.
+
+### 11. No citable / marcado para re-chequeo
+
+- **MLIT (Japón) y los deberes de recall para desarrolladores de software de nivel 4:** fuente
+  única, muy reciente, de aspecto no oficial. **No citar en entregable sin verificar.**
+- **Si la *Product Liability Act* coreana alcanza al software autónomo:** **disputado** entre
+  fuentes; `law.go.kr` inalcanzable. **Se declara disputado, no se resuelve.**
+- **Recuento de transposición de la PLD:** una fuente dice «Hungría, Croacia y Lituania
+  completaron»; el informe de octubre de 2026 de Faegre Drinker es **más cauto** y habla de mayoría
+  en deliberación. **Se dan los dos y no se promedian.**
+- **Demandas de marzo de 2026 contra Google y OpenAI:** litigio **incipiente**, no doctrina.

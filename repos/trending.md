@@ -1,9 +1,85 @@
 ---
 industry: technology
 region: Global
-updated: 2026-12-01
+updated: 2026-12-02
 ---
 
+## 2026-12-02 — pase 20: **NUEVE Apache-2.0, NUEVE tamaños, NINGUNO canónico** — y una licencia cuya concesión la decide el DIRECTORIO
+
+**El plano de la responsabilidad por producto defectuoso.** 19 direcciones nuevas, **19 resueltas
+por `git ls-remote`, 0 muertas**. **19 licencias leídas por bytes** con `sha256` — código HTTP
+**más** tamaño, nunca la veracidad de la cadena.
+
+### El control de bytes más fuerte que midió esta flota
+
+Nueve archivos Apache-2.0 en una sola ventana, **nueve longitudes distintas, y NINGUNA es la
+canónica de 11 358 B**: 10 132 `545deffeb974` (vex-studio, **recortado → `NOASSERTION`**) ·
+11 308 `31d1553aa55e` (future-agi) · 11 314 `e056bd027b66` (cra-agent) · 11 317 `53e7bd66d5d4`
+(conductai) · 11 344 `3b811f171e32` (Adsum-IoT-Coder) · 11 346 `b79aa48ff5bd` (witness) ·
+11 350 `99238ec0f58b` (product-sbom-vex) · 11 355 `fbdb66635fe0` (caura) ·
+11 357 `c71d239df917` (**trustify Y csaf-walker, byte-idénticos**).
+
+**Y DOS COLISIONES DE TAMAÑO CON HASH DISTINTO, que son la prueba limpia de que el tamaño no
+identifica una concesión:**
+
+- Apache **11 314 B** → `e056bd027b66` acá vs **`a0a36f656691` en legal pase 21**.
+- AGPL **34 523 B** → `8486a10c4393` acá (`parseable`) vs **`0d96a4ff68ad` en legal** (que era
+  byte-idéntico al de `OCA/fleet` de automotive).
+
+Byte-identidad **cruzando industrias**: el `c71d239df917` de `trustify`/`csaf-walker` es **el mismo
+hash que registró legal pase 21**. Y **tres MIT de longitudes nuevas**: 1 068 `c21ff066bef5`,
+1 073 `65335056589f`, 1 090 `053399f2004c` — ninguna coincide con los cuatro MIT de 1 071 B de legal.
+
+**REGLA, confirmada por tercera industria: ni la etiqueta ni el tamaño identifican una concesión.
+Sólo el hash sobre los bytes.**
+
+### ⚠️ DOS FORMAS DE DEFECTO NUEVAS PARA LA FLOTA, Y LA SEGUNDA DERROTA EL MÉTODO DE ESTA KB
+
+**(a) EL AVISO DE APLICACIÓN EN LUGAR DEL TEXTO.** `responsible-ai-collaborative/aiid` (282★) trae
+`LICENSE.txt` de **669 B `d49df1239d26`** que **no es la licencia**: es el fragmento de encabezado
+que el Apéndice de Apache-2.0 manda pegar **en cada archivo fuente**. La concesión **es válida**
+(Apache-2.0 por referencia); la API dice `NOASSERTION`; y **un lector de bytes que busque el título
+`Apache License Version 2.0` tampoco la encuentra, porque el título no está.**
+
+**(b) LA LICENCIA DELIMITADA POR DIRECTORIO Y CONDICIONADA A QUE EL DIRECTORIO EXISTA.**
+`SigNoz/signoz` (32 776★): `/LICENSE` (1 589 B `449417bc4e96`) concede **«MIT Expat»** a todo
+**salvo** `ee/` y `cmd/enterprise/`, *«if that directory exists»*, que van por `ee/LICENSE`.
+Verificado por bytes: `ee/LICENSE` → **200, 2 167 B `f98f80465c27`, Enterprise License
+PROPIETARIA** (*«may only be used in production, if you … have agreed to…»*);
+`cmd/enterprise/LICENSE` → **404** (cuerpo de 14 B `d5558cd419c8`, literalmente `404: Not Found`).
+
+**Esto derrota el método central de esta KB desde el pase 14:** leer el `/LICENSE` raíz por bytes
+**devuelve «MIT» y se equivoca para todo `ee/`**. La concesión **no es propiedad del archivo de
+licencia: es propiedad del DIRECTORIO en que vive el código.** Y la delegación puede apuntar a la
+nada **sin que sea un error**, porque está pre-cubierta por la condicional.
+**REGLA NUEVA: ante un `LICENSE` que nombre rutas, resolver CADA ruta y distinguir 404 de 200.**
+
+**(c) Y UN GRANT PARTIDO POR CAPA CON LA CAPA DESCUBIERTA EN *FAIR USE*.**
+`Continuum-AI-Corp/Orca-AI-Incident-Archive` (638★, CC BY 4.0 forma corta, 1 386 B `c66bb6fcbaf8`,
+API `NOASSERTION`) cubre *«the compilation, classification, and written analysis»*, mientras
+*«the linked source material remains the copyright of its respective owners and is cited under fair
+use»*. Es el patrón de `precedent-kr` (legal) y `tachograph-reader` (automotive) **con un giro: la
+capa no cubierta no está bajo otra licencia, está bajo NINGUNA.** Consecuencia: **el corpus de
+incidentes está licenciado para LEERSE, no para REDISTRIBUIRSE.**
+
+### La trampa de búsqueda, y **CORRIGE a legal pase 21**
+
+`product liability` ordenado por estrellas devuelve **repos cuyo README es un texto de licencia o de
+ToS**: `Rastaman4e/-1` (83★), `mdxedia/Awsome-Cash` (37★), `NestieGuilas/Marketing-Platform-` (26★),
+`GNU-GENERAL-PUBLIC-LICENSE-Version-3-…` (9★), `Noykarde/NoykardeRepository` (8★).
+
+**Legal pase 21 declaró esta trampa «propia de la industria legal». Es falso: `Awsome-Cash` y
+`NoykardeRepository` son LOS MISMOS DOS REPOS.** La trampa es de **cualquier vocabulario
+jurídico-comercial**, porque el boilerplate contiene `liability`, `product`, `terms`, `warranty`,
+`court` y `filing`. **Defensa: buscar el artefacto técnico (`openvex`, `csaf`, `cyclonedx`,
+`cyber resilience act`), nunca el concepto jurídico.**
+
+**Y se confirma la lección de instrumento de legal:** `postmarket surveillance software` dio
+**cero** (consulta larga, búsqueda AND-restrictiva) mientras `cyber resilience act` dio
+**394★, 60★, 58★, 39★, 28★, 28★** en la primera página. **Una consulta larga que da cero no es un
+hueco: es una mala consulta.**
+
+---
 ## 2026-12-01 — pase 19: **el PREFIJO DEL NOMBRE DEL REPO ES LA LICENCIA**, y `NOASSERTION` dio cuatro respuestas distintas en una sola ventana
 
 **El plano de la cartera de identidad digital.** 56 direcciones nuevas, **56 resueltas por

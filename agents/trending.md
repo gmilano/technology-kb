@@ -1,9 +1,66 @@
 ---
 industry: technology
 region: Global
-updated: 2026-12-01
+updated: 2026-12-02
 ---
 
+## 2026-12-02 — pase 20: **SIETE DÍAS para el deber, y la licencia PERMISIVA no exime a nadie** — el eje que esta KB nunca midió
+
+**El plano de la responsabilidad por producto defectuoso** (PLD, Directiva (UE) 2024/2853, software
+como producto, responsabilidad objetiva) entra con **el reloj más corto jamás medido acá: siete
+días.** El **2026-12-09** vence la transposición. Serie: pase 18 entró con seis semanas, pase 19 con
+23 días, **éste con siete**.
+
+**VIRGEN POR CENSO DE ANCLA, HECHO ANTES DE BUSCAR**, sobre 11 280 líneas y 9 archivos:
+`liability` **0**, `product liability` **0**, `PLD` **0**, `2024/2853` **0**, `strict liability` **0**,
+`defect` **0**, `defectiveness` **0**, `burden of proof` **0**, `warranty` **0**, `damages` **0**,
+`indemnity` **0**, `insurance` **0**, `consumer` **0**, `post-market` **0**, `risk register` **0**,
+`disclosure of evidence` **0**, `transposition` **0**, `Directive 85/374` **0**.
+
+**Que `liability` diera CERO en 11 280 líneas de una KB de tecnología es el hallazgo de curaduría
+del pase:** diecinueve pases midieron **qué se puede entregar** y ninguno preguntó **quién paga
+cuando lo entregado falla.**
+
+**Se declara lo que NO era virgen, en vez de revenderlo:** `SBOM` 53, `SPDX` 38, `CSAF` 31,
+`sigstore` 15, `CycloneDX` 13, `VEX` 10, `SLSA` 10, `recall` 10, `in-toto` 7, `provenance` 5,
+`model card` 5, `OpenVEX` 3, `OpenTelemetry` 3. **El substrato de evidencia ya estaba; lo que no
+estaba es el régimen que lo convierte en prueba.**
+
+### Los 6 agentes del plano, y ninguno razona sobre defectuosidad
+
+`cra-agent` **394★** (Apache-2.0, 11 314 B `e056bd027b66`) · `caura` **576★** (Apache-2.0, 11 355 B
+`fbdb66635fe0`) · `EuConform` **130★** (**MIT**, 1 073 B `65335056589f`) · `conductai` **32★**
+(Apache-2.0, 11 317 B `53e7bd66d5d4`) · `vex-studio` **28★** (**Apache-2.0 RECORTADO**, 10 132 B
+`545deffeb974`, la API dice `NOASSERTION`) · `Adsum-IoT-Coder` **28★** (Apache-2.0, 11 344 B
+`3b811f171e32`).
+
+**Razonan sobre cumplimiento y sobre política de ejecución. Ninguno construye el expediente de
+«este producto no era defectuoso al ponerse en circulación», que es la carga que la PLD invierte.**
+
+### LA TESIS, Y CONTRADICE EL MÉTODO DE LOS 19 PASES ANTERIORES DE ESTA KB
+
+> **La permisividad gobierna si PODÉS ENTREGAR. La actividad comercial gobierna si PAGÁS.
+> Son ejes ORTOGONALES y esta KB sólo había medido uno.**
+
+El **Art. 2(2)** exime al FOSS **sólo fuera de actividad comercial** (protege al **mantenedor**);
+el **Art. 8(1)** hace responsable **como fabricante** a quien integra en actividad comercial.
+**MIT y Apache-2.0 no mueven la exposición.**
+
+**Y se midió sobre los bytes del propio pase: de 19 licencias leídas, 18 traen renuncia de garantía
+o limitación de responsabilidad.** La única que no —`Orca-AI-Incident-Archive`— **no es excepción
+real**: es la forma *corta* de CC BY 4.0, que omite el descargo que el código legal completo trae en
+§5. **Bajo la PLD esas 18 cláusulas no valen frente al dañado**: el descargo rige
+licenciante→licenciatario, y la responsabilidad del Art. 8(1) es frente a **la víctima, que nunca
+firmó la licencia.**
+
+### El contraste que impide leerlo como «el tema es nuevo»
+
+No lo es. **La responsabilidad objetiva por producto con carga invertida existe en Brasil desde
+1990** (CDC art. 12 §3) y la **solidaridad de cadena en Argentina desde 1993** (Ley 24.240 art. 40).
+**La UE está convergiendo hacia LATAM, no liderando.** Lo que es nuevo es que el cliente europeo
+quede expuesto, y que por eso la pregunta aparezca en el RFP.
+
+---
 ## 2026-12-01 — pase 19: **23 días para el deber, y el único agente del plano tiene 2 estrellas** — la palabra «agente» ya fue tomada por otra categoría
 
 **El plano de la cartera de identidad** (eIDAS 2, EUDI Wallet, credencial verificable, mDL, mdoc)

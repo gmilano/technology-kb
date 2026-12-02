@@ -1,7 +1,7 @@
 ---
 industry: technology
 region: Global
-updated: 2026-12-01
+updated: 2026-12-02
 ---
 
 # 🏭 Verticales de partida — Technology
@@ -513,3 +513,71 @@ federación) y **ninguna determina el deber** — si este Estado miembro ya ofre
 presentación recibida es **admisible** y no sólo parseable, qué nivel de garantía exige el flujo,
 y qué pasa cuando un agente de IA actúa por la persona. **Eso es lo que no viene en la caja**, y
 es exactamente el contenido de P60–P63.
+
+---
+
+## Pase 20 (2026-12-02) — el tier vertical del plano de la responsabilidad: **la plataforma de retención de traza, y la licencia que depende de un DIRECTORIO**
+
+La plataforma que este plano exige no es un ERP ni un CRM: es **dónde vive la traza que el Art. 9 de
+la PLD vuelve exhibible por orden judicial**, con retención suficiente para el régimen —
+**10 años** de responsabilidad general y hasta **25 años** para daño latente. Un estudio que entrega
+un agente y retiene la traza 30 días **no tiene defensa**: tiene un log rotado.
+
+### Desplegables y personalizables con IA encima — **verificados y entregables**
+
+| Plataforma | Repo | ★ | Licencia (leída por bytes) | Por qué entra acá | Push |
+|---|---|---|---|---|---|
+| Logfire | https://github.com/pydantic/logfire | 4 575 | **MIT** — 1 099 B `035507b8a1e7` | Observabilidad de LLM y agentes en producción. **La más limpia del tier: MIT puro, sin capa dual** | 2026-12-01 |
+| future-agi | https://github.com/future-agi/future-agi | 2 307 | **Apache-2.0** — 11 308 B `31d1553aa55e` (+ NOTICE 614 B) | Evaluación + observación de agentes de extremo a extremo. Apache-2.0 con NOTICE: **la atribución es cláusula §4(d), no cortesía** | 2026-12-02 |
+| trustify | https://github.com/guacsec/trustify | 92 | **Apache-2.0** — 11 357 B `c71d239df917` | El lado «¿este CVE me afecta?» del deber posterior a la venta | 2026-12-02 |
+
+### ⚠️ Las dos que NO se pueden entregar tal cual, y **la primera es un tipo de trampa nuevo**
+
+**SigNoz — `https://github.com/SigNoz/signoz` (32 776★) — `NOASSERTION` en la API, y la razón es
+estructural: LA LICENCIA ESTÁ DELIMITADA POR DIRECTORIO Y CONDICIONADA A QUE EL DIRECTORIO EXISTA.**
+
+El `/LICENSE` (1 589 B `449417bc4e96`) dice, textual: *«All content that resides under the "ee/" and
+the "cmd/enterprise/" directory of this repository, **if that directory exists**, is licensed under
+the license defined in "ee/LICENSE"»*, y el resto queda bajo **«MIT Expat»**. Verificado por bytes:
+
+- `ee/LICENSE` → **HTTP 200, 2 167 B `f98f80465c27`** = **SigNoz Enterprise License**, propietaria:
+  *«may only be used in production, if you (and any entity that you represent) have agreed to…»*.
+- `cmd/enterprise/LICENSE` → **HTTP 404** (cuerpo de 14 B, `d5558cd419c8`, que es literalmente
+  `404: Not Found`). **La licencia delega en DOS rutas y UNA NO EXISTE** — de ahí el hedge
+  *«if that directory exists»*.
+
+**Por qué esto es una forma nueva y no «dual licensing» a secas:** la concesión de un archivo **no
+se puede determinar leyendo `/LICENSE`**. Hay que saber **en qué directorio vive el archivo** y
+después buscar un **segundo** fichero de licencia. Un lector de bytes del `/LICENSE` raíz —el método
+de esta KB desde el pase 14— **devuelve «MIT» y se equivoca para todo `ee/`.** Y el `404` muestra
+que la delegación puede apuntar a la nada **sin que eso sea un error**: está pre-cubierto por la
+condicional. **REGLA: ante un `LICENSE` que nombre rutas, resolver CADA ruta y distinguir 404 de
+200 — el mismo test de código-más-tamaño, aplicado a la delegación.**
+
+**Parseable — `https://github.com/parseablehq/parseable` (2 591★) — `AGPL-3.0`, 34 523 B
+`8486a10c4393`.** Es la pieza técnicamente mejor encajada del plano (observabilidad unificada en
+Rust sobre S3, pensada para retención larga y barata — exactamente el requisito de 10/25 años), **y
+es la que no se puede revender.** AGPL en un servicio alcanza al usuario por red. Se usa como
+**almacén operado por el cliente en su cuenta**, nunca como componente del entregable.
+
+### El patrón de licencia de este tier, dicho con honestidad
+
+Los pases 18 y 19 cerraron su tier vertical con la frase «la plataforma que un estudio desplegaría
+es, otra vez, la que no puede revender». **Acá eso NO se repite, y conviene decirlo:** el tier tiene
+**tres filas permisivas y entregables** (Logfire MIT, future-agi Apache-2.0, trustify Apache-2.0) y
+la pieza AGPL es una **alternativa**, no el único camino. **La racha de tres pases se corta.**
+
+Lo que sí se mantiene, y es el patrón real: **la etiqueta de GitHub no anticipa ninguno de los dos
+problemas.** `SigNoz` dice `NOASSERTION` y es MIT-más-propietario-por-directorio; `Parseable` dice
+`AGPL-3.0` y eso sí es exacto. **La etiqueta falla justo donde la estructura es compuesta.**
+
+### Lo que esto fija para un encargo
+
+1. **La retención es un requisito contractual, no una decisión de plataforma.** Si el SOW no fija
+   horizonte de retención de traza, el entregable no tiene defensa bajo el Art. 9. Fijarlo
+   explícitamente, con el régimen (10 años / 25 para latente) citado como razón.
+2. **La frontera de despliegue es la frontera de licencia.** Parseable en la cuenta del cliente;
+   Logfire o future-agi dentro del entregable. Escribirlo en el diagrama de despliegue, no sólo en
+   el inventario de dependencias.
+3. **Presupuestar la atribución.** `future-agi` y `caura` traen `NOTICE`: Apache-2.0 §4(d) obliga a
+   propagarlo. Es una partida de trabajo.

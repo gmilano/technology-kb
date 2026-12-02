@@ -1,7 +1,7 @@
 ---
 industry: technology
 region: Global
-updated: 2026-12-01
+updated: 2026-12-02
 ---
 
 # 🏗️ Repos fundacionales — Technology
@@ -1504,3 +1504,101 @@ el mismo valor `NOASSERTION`.
 1. **`LICENCE` (británica) es la 10.ª variante de nombre y hace falta**: es el archivo del repo de 783★.
 2. **`sort=stars` entierra el plano**: ocho gobiernos publican cartera y la mediana del grupo es 14★; lo MIT es de 0★. Sondear **también** `sort=updated`.
 3. **El `sha256` dice que el archivo no cambió, no qué concede**: tres variantes byte-exactas de Apache-2.0 (11 356 / 11 357 / 11 358 B) ya registradas en tres industrias de la flota.
+
+---
+
+## Pase 20 (2026-12-02) — el substrato de la **responsabilidad por producto**: 9 filas, y **nueve longitudes distintas de Apache-2.0, ninguna canónica**
+
+**El substrato de este plano NO es el razonamiento jurídico: es la PRUEBA.** Bajo el **Art. 9** de
+la PLD el tribunal puede **ordenar al demandado exhibir evidencia**, y bajo el Art. 10 la
+defectuosidad se **presume** si el demandado no la exhibe. Es decir: el artefacto de ingeniería
+(SBOM, atestación, traza, archivo de incidentes) **deja de ser documentación de cumplimiento y pasa
+a ser prueba descargable en juicio.** El substrato existe; lo que cambia es su estatus.
+
+9 direcciones nuevas, **9 resueltas por `git ls-remote`, 0 muertas**. Licencias **leídas por bytes**
+con `sha256`.
+
+### Capa A — la atestación: qué era el producto **al momento de ponerse en circulación** (3 filas)
+
+Ésta es la capa que la PLD vuelve decisiva, porque el Art. 10(1)(e) juzga la defectuosidad contra el
+**estado del arte en el momento de la puesta en circulación**, no contra el de hoy.
+
+| Repo | ★ | Licencia (bytes) | Rol | Push |
+|---|---|---|---|---|
+| https://github.com/in-toto/witness | 622 | Apache-2.0 — 11 346 B `b79aa48ff5bd` | Marco de atestación enchufable: automatiza y **firma** lo que ocurrió en el build. Es el que fija la fecha de forma no repudiable | 2026-11-23 |
+| https://github.com/PrismorSec/product-sbom-vex | 23 | Apache-2.0 — 11 350 B `99238ec0f58b` | «Last mile» del CRA: compone SBOM **a nivel PRODUCTO** desde los SBOM de build. **La unidad de análisis de la PLD es el producto, no el componente** | 2026-03-10 |
+| https://github.com/omonien/DX.Comply | 60 | **MIT** — 1 068 B `c21ff066bef5` | CycloneDX para proyectos **Delphi** en un comando. Cruza este plano con el del legado (pase 12): el código viejo también entra en circulación | 2026-11-21 |
+
+### Capa B — la correlación de vulnerabilidad: el deber **posterior** a la venta (3 filas)
+
+La PLD mantiene la responsabilidad por defectos nacidos **después** de la puesta en circulación
+cuando el fabricante conserva control: actualizaciones defectuosas y **parches de seguridad no
+aplicados**. Eso convierte al triage en una obligación de producto.
+
+| Repo | ★ | Licencia (bytes) | Rol | Push |
+|---|---|---|---|---|
+| https://github.com/guacsec/trustify | 92 | Apache-2.0 — 11 357 B `c71d239df917` | Motor de correlación de vulnerabilidad a escala: ingiere SBOM, CVE y advisories y responde «¿me afecta?» | 2026-12-02 |
+| https://github.com/scm-rs/csaf-walker | 14 | Apache-2.0 — 11 357 B `c71d239df917` | Librería y CLI para CSAF y SBOM. **BYTE-IDÉNTICO al de `trustify`** — mismo tamaño y mismo hash | 2026-11-27 |
+| https://github.com/datosh/nixos-vex | 36 | **MIT** — 1 090 B `053399f2004c` | Feed OpenVEX + módulo NixOS que evalúa los CVE **contra la configuración real del sistema**, no contra el catálogo | 2026-11-22 |
+
+### Capa C — el archivo de incidentes: la evidencia **del otro lado** (3 filas)
+
+Lo que un demandante usaría. Y es la capa donde **la licencia deja de ser de software y pasa a ser
+de CONTENIDO** — con la consecuencia práctica de que no se puede redistribuir sin atribuir.
+
+| Repo | ★ | Licencia (bytes) | Rol | Push |
+|---|---|---|---|---|
+| https://github.com/Continuum-AI-Corp/Orca-AI-Incident-Archive | 638 | **CC BY 4.0, forma corta** — 1 386 B `c66bb6fcbaf8` (la API dice `NOASSERTION`) | Base abierta de **incidentes reales de agentes de IA**. El repo más estrellado del plano | 2026-11-27 |
+| https://github.com/responsible-ai-collaborative/aiid | 282 | **Apache-2.0 por AVISO DE APLICACIÓN** — 669 B `d49df1239d26` (la API dice `NOASSERTION`) | AI Incident Database: identifica, define y cataloga incidentes de IA | 2026-12-01 |
+| https://github.com/OpenChain-Project/CRA-Compliance | 28 | **CC-BY-4.0, código legal completo** — 18 657 B `9ba9550ad484` | Marco de cumplimiento **organizacional** del CRA (Reg. 2024/2847). Es norma, no código | 2026-12-01 |
+
+### ⚠️ Dos formas de defecto de licencia que esta flota no tenía registradas
+
+**(1) EL AVISO DE APLICACIÓN EN LUGAR DEL TEXTO.** `aiid` trae en `LICENSE.txt` **669 B** que no son
+la licencia Apache: son el **fragmento de encabezado** que el propio Apéndice de Apache-2.0 indica
+pegar *en cada archivo fuente* («Licensed under the Apache License, Version 2.0 … You may obtain a
+copy of the License at http://www.apache.org/licenses/LICENSE-2.0»). **La concesión es válida y es
+Apache-2.0 por referencia**, pero el clasificador no la empareja y devuelve `NOASSERTION`. Un lector
+de bytes que busque `Apache License Version 2.0` como título **tampoco la encuentra**: el título no
+está. **Test correcto: buscar la concesión, no el encabezado del texto canónico.**
+
+**(2) EL GRANT PARTIDO POR CAPA, CON LA CAPA DESCUBIERTA RECLAMADA COMO *FAIR USE*.**
+`Orca-AI-Incident-Archive` dice literalmente que la licencia cubre *«the compilation, classification,
+and written analysis in this repository»*, mientras *«the linked source material remains the
+copyright of its respective owners and is cited under fair use / fair dealing»*. Es el patrón de
+`precedent-kr` (legal, pase 21) y `tachograph-reader` (automotive) **con un giro nuevo: la capa no
+cubierta no está bajo otra licencia, está bajo NINGUNA.** Consecuencia operativa dura:
+**el corpus de incidentes — justo el dato que querrías para probar o refutar defectuosidad — está
+licenciado para LEERSE, no para REDISTRIBUIRSE.** Un entregable que lo empaquete no está cubierto.
+
+### El control de bytes del pase, y es el más fuerte que midió esta flota
+
+**Nueve archivos Apache-2.0 leídos, NUEVE longitudes distintas, y NINGUNA es la canónica de 11 358 B:**
+
+| Bytes | sha256 (12) | Repo |
+|---|---|---|
+| 10 132 | `545deffeb974` | SecPod-OpenSource/vex-studio (**recortado** → `NOASSERTION`) |
+| 11 308 | `31d1553aa55e` | future-agi/future-agi |
+| 11 314 | `e056bd027b66` | kulkarnirohit123/cra-agent |
+| 11 317 | `53e7bd66d5d4` | sseshachala/conductai |
+| 11 344 | `3b811f171e32` | adsumnetworks/Adsum-IoT-Coder |
+| 11 346 | `b79aa48ff5bd` | in-toto/witness |
+| 11 350 | `99238ec0f58b` | PrismorSec/product-sbom-vex |
+| 11 355 | `fbdb66635fe0` | caura-ai/caura |
+| 11 357 | `c71d239df917` | guacsec/trustify **y** scm-rs/csaf-walker (idénticos) |
+
+**Y DOS COLISIONES DE TAMAÑO CON HASH DISTINTO, que son la prueba limpia de que el tamaño no
+identifica una concesión:**
+
+- **Apache-2.0 de 11 314 B:** acá `cra-agent` da `e056bd027b66`; **legal pase 21** registró
+  11 314 B con `a0a36f656691`. Mismo tamaño, **hash distinto**.
+- **AGPL-3.0 de 34 523 B:** acá `parseablehq/parseable` da `8486a10c4393`; **legal pase 21**
+  registró 34 523 B con `0d96a4ff68ad` (byte-idéntico al de `OCA/fleet` de automotive).
+  Mismo tamaño, **hash distinto**.
+
+Y **tres MIT de tres longitudes nuevas**: 1 068 B `c21ff066bef5` (DX.Comply), 1 073 B
+`65335056589f` (EuConform), 1 090 B `053399f2004c` (nixos-vex) — ninguna coincide con los
+cuatro MIT de 1 071 B que registró legal, ni con el de 1 064 B.
+
+**REGLA, ya confirmada por tercera industria: la etiqueta no identifica la concesión y el tamaño
+tampoco. Sólo el hash sobre los bytes.**
