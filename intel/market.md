@@ -1,7 +1,7 @@
 ---
 industry: technology
 region: Global
-updated: 2026-12-02
+updated: 2026-12-03
 ---
 
 # 🗺️ Mapa de mercado — Technology
@@ -745,6 +745,51 @@ California. Es trabajo de ingeniería con comprador en el área de riesgo, no en
 **Lo que NO se encontró, y se declara:** ninguna pieza abierta que produzca un expediente en
 formato que un suscriptor de seguros acepte. `insurance` daba **0** en esta KB antes de este pase y
 la búsqueda en GitHub no devolvió nada ubicable. **Hueco real, y es el más monetizable del pase.**
+
+#### Pase 21 (2026-12-03) — la declaración energética: **el dato no lo pide un registro ambiental, lo piden el regulador tarifario y el fisco**
+
+**La estructura, y es la que distingue a NA de las otras tres regiones:** no hay norma federal que
+obligue a un centro de datos a declarar su energía. La obligación vive en **dos planos estatales
+distintos**, y conviene no confundirlos porque el comprador y el artefacto son distintos:
+
+**(a) Nivel EMPRESA — divulgación climática de California.** `SB 253` cubre empresas con ingresos
+**> US$1.000 M** y `SB 261` **> US$500 M**. CARB movió el primer vencimiento de alcances 1 y 2 del
+10 de agosto al **10 de noviembre de 2026**; la Oficina de Derecho Administrativo aprobó el
+reglamento inicial el **12 de octubre de 2026**, con vigencia el mismo día. **Ese vencimiento ya
+pasó** (hoy es 2026-12-03). Alcance 3 **diferido a 2027**. Penalidades: hasta **US$500.000/año**
+(SB 253) y **US$50.000/año** (SB 261). CARB declaró que **no hará cumplir SB 261** mientras siga en
+pie una medida cautelar de un tribunal federal de apelaciones. ⚠️ **Un rastreador único**
+(regbase.com) afirma que el Noveno Circuito resolvió el **2026-11-09** dejando en pie alcances 1 y 2
+de SB 253 y considerando probablemente inconstitucionales el alcance 3 y SB 261; **no pude
+corroborarlo en una segunda fuente y otra fuente de septiembre decía que no había decisión. No
+citar como resuelto.** Un rastreador menciona además avisos de tasas al **2026-12-10** — **a siete
+días** y sin confirmar.
+
+**(b) Nivel INSTALACIÓN — y acá el dato va al regulador de tarifas y a la base imponible.**
+- **Oregón, POWER Act (HB 3546)**, firmada en 2025: pone las cargas **≥20 MW** en una **clase
+  tarifaria propia**, **exige reporte anual de uso de energía** a los operadores, y aplica un
+  recargo de **1 centavo/kWh** a los de **≥100 MW**. Una fuente dice que la tarifa de Portland
+  General Electric entró en vigor en **junio de 2026**; no lo pude confirmar en fuente primaria.
+- **Virginia**, la de mayor actividad: una ley de 2026 (**HB 496 / SB 553**) obliga a las empresas de
+  **agua** a reportar los volúmenes que suministran a centros de datos, **vigente desde abril de
+  2026**; existe además un reporte **trimestral** de fuentes de energía; **HB 153 / SB 94** exige
+  evaluaciones de sitio para instalaciones **≥100 MW** desde el **2026-07-01**; y hay un impuesto al
+  consumo eléctrico de centros de datos de **US$0,011/kWh** desde **julio de 2026**. El gobernador
+  **vetó HB 1601**, que habría exigido evaluaciones de sitio para instalaciones de alto consumo.
+
+**La cifra que mejor describe el clima regulatorio de NA, y es medida:** Quorum contabilizó **486
+medidas** sobre centros de datos en 2025–2026 y **sólo 42 se convirtieron en ley** — **8,6 %**. Es
+decir: altísima actividad legislativa, baja conversión. **Vender «cumplimiento NA» como una cosa
+única es un error de producto**; lo que hay son ~42 regímenes con umbrales distintos (20 MW, 100 MW,
+US$500 M, US$1.000 M) y destinatarios distintos.
+
+**Hueco de oferta, BUSCADO y vacío:** no existe herramienta abierta que genere la salida con formato
+CARB. Lo más cercano que devolvió la búsqueda son demos de calculadoras de alcance 1 (combustión
+estacionaria) en un *topic* de GitHub, que no son un reporte CARB. Y la **plantilla propia de CARB
+para alcances 1 y 2 es VOLUNTARIA en el ciclo 2026** y desglosa por fuente de emisión
+(electricidad, combustibles, refrigerantes) — o sea que el **esquema de destino existe y es
+estable**, que es la condición que vuelve automatizable un artefacto. **Es el hueco más monetizable
+de la región.**
 ### EMEA
 
 > **Actualización del pase 10 (2026-11-23).**
@@ -1390,6 +1435,57 @@ es de **armonización MÁXIMA** (Art. 3 — los Estados **no pueden** divergir s
 Directiva lo permita), y aplica a productos **puestos en el mercado después** de esa fecha; lo ya
 colocado sigue bajo la 85/374/CEE.
 
+
+#### Pase 21 (2026-12-03) — la declaración energética: **la única región donde el número va a una BASE DE DATOS PÚBLICA y vuelve como ETIQUETA**, y el cumplimiento medido es del 36 %
+
+**El instrumento.** La Directiva de Eficiencia Energética refundida obliga a los centros de datos
+con **≥500 kW de potencia TI instalada** a declarar anualmente energía, **agua** y **calor
+residual** a una **base de datos europea común**, con el set de KPI definido por el **Reglamento
+Delegado (UE) 2024/1364**.
+
+⚠️ **EL NÚMERO DE ARTÍCULO ESTÁ EN DISPUTA ENTRE LAS FUENTES Y HAY QUE CITARLO CON CUIDADO.** El
+**informe propio de la Comisión** (COM(2026) 500 final, Bruselas 21.9.2026) dice que es el
+**artículo 12** el que obliga a los Estados miembros a exigir la publicación del desempeño
+energético, y que el **artículo 11** trata de **auditorías energéticas y sistemas de gestión**.
+Varias guías comerciales y un boletín lo llaman «artículo 11». **Se registran las dos lecturas y se
+prefiere la de la Comisión; no citar «artículo 11» como la base del reporte de centros de datos.**
+Separado de eso, el calendario de auditorías del art. 11 que las fuentes secundarias dan:
+**primeras auditorías al 2026-10-11** para empresas con **>10 TJ/año**, y sistema de gestión tipo
+**ISO 50001** al **2027-10-11** para **>85 TJ/año**.
+
+**El dato duro del pase, y es de la Comisión:** en el **primer período de reporte** declararon
+**770 centros de datos**, «alrededor del **36 %** del total estimado de centros de datos de la UE
+sujetos al requisito»; y en el segundo período la Comisión dice haber recibido ya datos
+preliminares de **al menos un 30 % más**. **Dos tercios de los obligados no declararon en el primer
+ciclo.** Eso convierte la región en un mercado de **remediación**, no de preparación.
+
+**Lo que se añade, y es la vuelta del circuito:** el paquete de la Comisión de **septiembre de 2026**
+incluye un **segundo reglamento delegado** con un **esquema común de calificación**; los centros
+«serán calificados mediante **etiquetas electrónicas generadas automáticamente por la plataforma de
+reporte**» a partir de los KPI comunicados a la base de datos europea conforme al 2024/1364. Según
+una fuente, la Comisión sostiene que el esquema **no añade carga de reporte** al operador. →
+**Consecuencia comercial:** el número declarado deja de ser un trámite y se vuelve **una etiqueta
+pública comparable** entre instalaciones. Eso crea por primera vez un incentivo *competitivo*, no
+sólo de cumplimiento, y es el argumento de venta más fuerte de la región.
+
+⚠️ **Fechas en conflicto, declarado:** la agencia sueca de energía da **2026-05-15** como
+vencimiento para declarar el año completo **2025**; una guía posterior da **2027-05-15** para el año
+calendario **2026**. **Las dos son coherentes con un ciclo anual de mayo**; el año cubierto es lo que
+difiere. Citar «ciclo anual al 15 de mayo» y confirmar el año de cobertura contra la fuente
+nacional.
+
+**Alemania, y las fuentes no coinciden en el umbral:** la Ley de Eficiencia Energética (EnEfG) fija
+límites escalonados; una fuente dice que los centros que entren en operación **desde julio de 2026**
+deben alcanzar **PUE ≤1,2** y **ERF ≥10 %**, y otra da **PUE ≤1,3** para esa misma fecha con el
+mismo ERF. **No pude reconciliarlas: publicar como «PUE ≤1,2 o ≤1,3 según fuente, ERF 10 %» y leer
+el estatuto antes de comprometerse en una propuesta.**
+
+**Y la restricción de método que afecta a todo este bloque:** `eur-lex.europa.eu` **no resuelve**
+desde la red de esta sesión, y en este pase **tampoco resolvieron** `build-up.ec.europa.eu` (el PDF
+del propio COM(2026) 500 final) ni `arxiv.org` ni `ww2.arb.ca.gov`. **Ni la Directiva ni el
+Reglamento Delegado 2024/1364 fueron leídos en forma primaria.** Las cifras de esta sección
+provienen de resúmenes de búsqueda **sobre** documentos de la Comisión y del Consejo, no de los
+documentos.
 ### El control experimental está DENTRO de una sola jurisdicción, y es la evidencia más fuerte del pase
 
 Mismo legislador, mismos productos, mismo año:
@@ -2069,6 +2165,53 @@ cambia es a nombre de quién se firma.
 expediente de defectuosidad; **cero** repos japoneses o coreanos en el substrato de este plano
 —las 9 filas de `repos/foundations.md` son de NA y EMEA—. **La región escribió la regla y no
 publicó la implementación**, que es la inversa exacta de lo que midió el pase 19.
+
+#### Pase 21 (2026-12-03) — la declaración energética: **la región regula el DISEÑO, no el informe** — y Japón obliga a publicar el PUE **en el sitio web del operador**
+
+**El mecanismo de APAC es distinto al de las otras tres y es el más fácil de malinterpretar:** acá el
+Estado no pide principalmente *un informe*; pide que la instalación **cumpla un número**. El
+instrumento es un **techo de PUE** como condición de diseño u operación, y el reporte es
+instrumental a ese techo.
+
+**Japón — el caso más accionable de la región, y con un deber de publicación propia.** La Ley de
+Racionalización del Uso de la Energía se extendió a los centros de datos, con implementación
+esperada en **abril de 2026**. El *benchmark* apunta a un **PUE promedio por operador de 1,4 al
+FY2030**, y cubre a operadores con consumo **≥1.500 kl equivalente de petróleo crudo/año**. **Desde
+las presentaciones del FY2026**, esas presentaciones deben incluir ítems específicos de centro de
+datos: **consumo eléctrico, PUE y objetivos futuros**. Y —el rasgo que no tiene ninguna otra
+región— los **operadores designados están obligados a publicar su PUE real en su propio sitio
+web**. ⚠️ **Umbral para obra nueva en conflicto entre fuentes:** una dice que los centros
+construidos en **FY2029 o después** deben cumplir **PUE ≤1,3**; otra dice que los que entren en
+operación **desde julio de 2026** deben lograr **PUE ≤1,2** anual promedio. **No pude reconciliarlas;
+leer el texto de METI antes de usar cualquiera de las dos en una propuesta.**
+
+**China — el techo como norma de producto.** Las normas obligatorias de desempeño energético (MEPS)
+son **graduadas**: según un informe vinculado a la AIE, el **grado 1** exige **PUE ≤1,3** y el
+**mínimo (grado 3)** **PUE ≤1,5**.
+
+**Singapur — incentivo, no mandato.** IMDA trabaja con la industria en refrigeración, eficiencia de
+servidores y estándares de equipamiento, apuntando a instalaciones con **PUE ≤1,3**. Una fuente lista
+a Singapur entre las jurisdicciones que piden **PUE ≤1,3** para obra nueva, pero **la búsqueda no
+devolvió el instrumento específico**: tratarlo como **objetivo de política**, no como obligación
+citable.
+
+**Y el dato que define el piso regional, que NO es estatal:** la Asia-Pacific Data Centre Association
+lanzó un **acuerdo voluntario**: los centros nuevos que operen al **≥50 % de utilización de
+capacidad TI** deben alcanzar un **PUE promedio regional de 1,4 al enero de 2027**; los existentes,
+**1,45 en clima tropical** y **1,35 en templado** **al 2035**. **Es un compromiso de industria, no un
+mandato de gobierno**, aunque incluye un componente estructurado de interlocución con gobiernos.
+→ **Lectura comercial:** en APAC el primer auditor del número no es un regulador sino **un par de la
+industria y, en Japón, el público** a través del sitio del propio operador. Eso cambia el
+entregable: el artefacto que se vende acá es **defendible y publicable**, no confidencial.
+
+**Huecos declarados de verdad en esta región:**
+- **Corea: no encontré requisito de eficiencia ni de reporte de PUE para centros de datos.** Dos
+  búsquedas, incluida una dirigida a Japón y Corea juntos, no devolvieron nada sobre Corea.
+  **Declarado como hueco de mi cobertura, no como ausencia en el derecho coreano.**
+- **India y Australia: no buscados en este pase** para este plano. Hueco de cobertura.
+- **Oferta de software: CERO repositorios de origen APAC** en las 36 direcciones medidas. La región
+  **escribió el techo y no publicó la implementación** — inversa exacta de lo que pasa con el
+  substrato de medición, que es casi todo NA/EMEA.
 ### LATAM
 
 > **Actualización del pase 10 (2026-11-23) — el estado legislativo, corregido por país.**
@@ -2806,6 +2949,50 @@ LATAM que regule específicamente software o IA como producto defectuoso (se bus
 Chile, Colombia y Brasil); y el texto brasileño aprobado por el Senado **remite los daños por IA al
 CDC y al Código Civil** en vez de crear régimen propio, lo que **deja al juez eligiendo entre culpa
 y riesgo**. `planalto.gov.br` → **HTTP 000**, así que todo lo brasileño es fuente secundaria.
+
+#### Pase 21 (2026-12-03) — la declaración energética: **la región tiene la métrica MÁS PRECISA de las cuatro, y está colgada de un BENEFICIO FISCAL en vez de un deber**
+
+**Por séptimo pase consecutivo de la flota, LATAM está adelante de su narrativa — y esta vez con un
+número que ninguna otra región fijó.**
+
+**Brasil — REDATA, y es ley.** Las fuentes más recientes dicen que el Senado aprobó el régimen
+**Redata** a comienzos de **septiembre de 2026** y que el presidente **Lula lo firmó como ley** ese
+mismo mes. Suspende ciertos tributos sobre equipamiento TIC por **cinco años** para los operadores
+que cumplan condiciones de **energía limpia, agua y mercado interno**. Y la condición de agua es la
+cifra del pase: **uso de agua máximo (WUE) de 0,05 L/kWh, medido anualmente**. ⚠️ Un resumen de
+**diciembre de 2025** describía la iniciativa como **estancada en el Congreso**: esa fuente está
+**desactualizada**, y conviene saberlo porque sigue circulando.
+
+→ **Y acá está la asimetría que importa para vender:** **0,05 L/kWh medido anualmente es la
+obligación numérica más precisa que encontré en las cuatro regiones** — más precisa que el PUE
+promedio por operador de Japón, que el ≥500 kW europeo (que es un *umbral de alcance*, no una meta) y
+que cualquier cosa en NA. Pero **no está colgada de una sanción ambiental: está colgada de la
+suspensión de un tributo**. Eso invierte quién empuja el proyecto dentro del cliente: **el
+comprador no es el área de sostenibilidad ni legal, es FINANZAS/FISCAL**, porque el entregable
+protege un beneficio tributario cuantificable. Es la cuarta forma distinta de la misma pregunta en
+cuatro regiones: **registro público (EMEA), tarifa e impuesto (NA), techo de diseño (APAC),
+condición de incentivo (LATAM)**.
+
+**México — el agua es la restricción, y la transparencia es cero.** Una fuente señala que la nueva
+ley de aguas elimina la posibilidad de apoyarse en asignaciones ligadas a parques industriales o
+terceros y **exige concesiones directas de CONAGUA**; en **Querétaro** la prensa local vincula el
+crecimiento de centros de datos con más apagones y restricciones de agua. Y el dato de
+transparencia, de una fuente basada en AIE: **México no tiene hoy requisitos de reporte de
+emisiones, consumo eléctrico, PUE ni WUE para centros de datos**, aunque se debaten requisitos sobre
+electricidad y agua. ⚠️ **No pude verificar la fecha exacta de la ley de aguas: una fuente da el 10
+de diciembre y otra se refiere a una ley de 2025. No citar fecha.**
+
+**Chile — caso por caso, y la restricción real es la red.** La regulación opera por **evaluación
+ambiental caso por caso**. El cuello de botella está medido: **~2 GW** de carga de centros de datos
+buscando conexión contra **407 MW conectados entre junio de 2020 y mayo de 2026**. La oposición
+local ya cambió un proyecto: objeciones de vecinos y un fallo de tribunal ambiental llevaron a Google
+a **abandonar el diseño original** de su centro de datos de Cerrillos.
+
+**Huecos declarados, y son de cobertura, no de actividad:** no busqué **Argentina, Colombia ni
+Perú** para este plano, y **no encontré las reglas de agua de Brasil más allá de la condición de
+REDATA** ni el detalle del régimen de derechos de agua chileno. **Oferta de software: CERO
+repositorios de origen LATAM** en las 36 direcciones medidas — igual que APAC, y por una vez el cero
+no es el de LATAM solo.
 ## Posicionamiento Globant
 
 | Palanca | Por qué es defendible |
@@ -2821,3 +3008,48 @@ y riesgo**. `planalto.gov.br` → **HTTP 000**, así que todo lo brasileño es f
 
 ---
 *Ver también: `intel/trends.md` (tendencias) y `compose/patterns.md` (recetas por región).*
+
+### Añadido pase 21 (2026-12-03) — posicionamiento en el plano de la declaración energética: **el mismo número, cuatro destinatarios, y por eso no hay una herramienta**
+
+**La tesis del pase, y explica el hueco de oferta en vez de sólo señalarlo.** Las cuatro regiones
+piden **la misma cantidad física** —kWh, litros, calor residual— pero la entregan a **cuatro
+funciones distintas del Estado**:
+
+| Región | Unidad de la obligación | Destinatario del número | Consecuencia de declararlo | Quién compra dentro del cliente |
+|---|---|---|---|---|
+| **EMEA** | La **instalación** (≥500 kW de TI) | **Base de datos europea** común | **Etiqueta electrónica pública** y comparable | Sostenibilidad / Legal |
+| **North America** | La **instalación** (20/100 MW) **y** la **empresa** (US$500 M/1.000 M) | **Regulador tarifario** y **fisco** estatal; CARB a nivel empresa | **Clase tarifaria**, recargo por kWh, impuesto | Finanzas y Regulatorio de energía |
+| **APAC** | El **diseño** (techo de PUE) | **Benchmark industrial**; en Japón, **el sitio web del propio operador** | Incumplir el techo afecta la **licencia para construir/operar** | Ingeniería / Operaciones |
+| **LATAM** | El **insumo** (WUE ≤0,05 L/kWh en Brasil) | **Administrador del incentivo fiscal** | Se **conserva o se pierde la suspensión tributaria** | **Fiscal / Finanzas** |
+
+→ **Por eso no existe «la» herramienta abierta de declaración energética: no existe «el» artefacto.**
+Las 36 direcciones medidas incluyen piezas excelentes para producir **la magnitud** (kepler,
+scaphandre, codecarbon, cloud-carbon-footprint, boaviztapi) y **ninguna** que produzca **el envío**.
+Es el mismo mecanismo que esta KB ya registró en los pases 18, 19 y 20 —*el substrato existe, falta
+la pieza que lo convierte en expediente*— pero con una causa **nueva y más profunda**: en los planos
+anteriores el artefacto era único y nadie lo había escrito; **acá hay cuatro artefactos mutuamente
+incompatibles**, así que la pieza faltante no es un exportador sino **un mapeo**.
+
+**Dónde está el dinero, en orden de cercanía temporal:**
+1. **EMEA, remediación inmediata.** Dos tercios de los obligados **no declararon** en el primer
+   ciclo (770 = ~36 %). El esquema de calificación convierte el número en etiqueta pública, así que
+   el incentivo pasa de cumplir a **no quedar mal comparado**. Es venta de hoy, no de preparación.
+2. **LATAM/Brasil, defensa de un beneficio cuantificable.** WUE ≤0,05 L/kWh anual con un tributo
+   suspendido del otro lado: el caso de negocio se calcula solo y el comprador es Finanzas.
+3. **NA, el hueco de formato.** La plantilla CARB de alcances 1 y 2 es **voluntaria en 2026** y de
+   esquema estable; no hay herramienta abierta que la emita. Con ~42 leyes estatales y **486 medidas
+   propuestas**, lo vendible no es «cumplimiento» sino **un mapeo de umbrales** (20 MW, 100 MW,
+   US$500 M, US$1.000 M).
+4. **APAC, ingeniería antes que informe.** El entregable es **defendible y publicable** (Japón
+   obliga a publicar el PUE propio), lo que lo hace **más** apto para open source, no menos.
+
+**La frontera honesta de este plano, y hay que decirla en la propuesta:** el número que se declara
+depende de **factores de emisión y datos de fabricación** cuya capa abierta es débil y, en el caso de
+`Boavizta/environmental-footprint-data`, **se descalifica a sí misma por escrito** para evaluaciones
+precisas («WE RECOMMAND NOT USING THESE DATA TO MAKE ACCURATE IMPACTS EVALUATIONS»), además de
+declarar su licencia **sólo en prosa del README**. Un estudio puede construir la **cadena de
+medición, trazabilidad y envío**; **no** puede garantizar la exactitud del factor que el regulador
+dará por bueno. **Vender «cumplimiento garantizado» en este plano es vender algo que la capa de datos
+abierta no sostiene.** Lo que sí se vende es **la traza**: de qué medidor salió cada kWh, con qué
+factor se convirtió, y con qué versión del dataset — que es exactamente lo que un esquema de
+calificación público vuelve indispensable.

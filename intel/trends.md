@@ -1,7 +1,7 @@
 ---
 industry: technology
 region: Global
-updated: 2026-12-02
+updated: 2026-12-03
 ---
 
 # 📡 Tendencias — Technology
@@ -1907,3 +1907,163 @@ devuelve los mismos campos de los mismos repos.
   completaron»; el informe de octubre de 2026 de Faegre Drinker es **más cauto** y habla de mayoría
   en deliberación. **Se dan los dos y no se promedian.**
 - **Demandas de marzo de 2026 contra Google y OpenAI:** litigio **incipiente**, no doctrina.
+
+## Pase 21 (2026-12-03) — el plano de la **declaración energética del cómputo**: el mismo número, **cuatro destinatarios**, y por eso no hay herramienta
+
+### 1. El plano, y por qué estaba virgen después de veinte pases
+
+Veinte pases midieron **qué se puede entregar** (substrato, licencias, SBOM, CRA), **cómo se sale**
+(pase 18), **quién es uno** (19) y **quién paga cuando falla** (20). Ninguno preguntó **qué consume
+lo entregado y quién está obligado a declararlo**. Censo ancla previo a toda búsqueda, sobre 12.253
+líneas: `emisiones|emissions` **0**, `sostenibilidad|sustainability` **0**,
+`GHG Protocol|scope 2|scope 3` **0**, `software carbon intensity|green software` **0**, `EED` **0**,
+`2024/1364` **0**, `eficiencia energética` **0**, `uso de agua|water usage` **0**, `EnEfG` **0**,
+`CSRD|ESG` **0**.
+
+### 2. **EL HALLAZGO DE CURADURÍA: la pieza ya estaba en la KB, leída por el eje equivocado**
+
+`sustainable-computing-io/kepler` **ya figuraba** en `repos/foundations.md`, `intel/market.md`,
+`intel/trends.md` y `compose/patterns.md` — siempre como herramienta de **costo** («consumo
+energético por pod»; «`infracost`, `openmeter`, `kepler` — y ninguna sabe qué es un agente»). El
+único `PUE` del archivo estaba dentro de una frase de **precios**. Misma herramienta, **eje
+distinto**: la KB medía kWh como **gasto** y nunca como **obligación declarable**.
+→ **Regla de curaduría para toda la flota: un plano puede estar virgen aunque sus herramientas ya
+estén indexadas.** El censo debe correrse sobre **el vocabulario del deber** (emisiones, reporte,
+declaración, KPI), no sobre los nombres de las herramientas, porque las herramientas se reciclan
+entre ejes y los deberes no.
+
+### 3. **LA TESIS: el mismo número físico va a cuatro funciones distintas del Estado**
+
+| Región | Unidad | Destinatario | Consecuencia |
+|---|---|---|---|
+| EMEA | Instalación ≥500 kW TI | Base de datos europea | **Etiqueta pública** automática |
+| NA | Instalación 20/100 MW **+** empresa US$500 M/1.000 M | Regulador tarifario, fisco, CARB | Clase tarifaria, recargo, impuesto |
+| APAC | **Diseño** (techo de PUE) | Benchmark industrial; en Japón, **el web del operador** | Licencia para construir/operar |
+| LATAM | **Insumo** (WUE ≤0,05 L/kWh, Brasil) | Administrador del incentivo | **Pierde la suspensión tributaria** |
+
+**Y eso explica el hueco en vez de sólo señalarlo:** no hay «la» herramienta abierta porque **no hay
+«el» artefacto**. En los pases 18–20 el artefacto era único y nadie lo había escrito; acá hay
+**cuatro artefactos mutuamente incompatibles**, así que la pieza faltante no es un exportador: es
+**un mapeo**. Es la primera vez que esta KB encuentra un hueco de oferta cuya causa es la
+**fragmentación del destinatario** y no la inmadurez del tier.
+
+### 4. La única pieza que apunta al artefacto europeo **empezó a existir hace cuatro días, y es GPL**
+
+[netxms/netxms#3624](https://github.com/netxms/netxms/issues/3624) — «Green DC Monitor: data center
+energy KPI model and engine (EED Annex II)», **abierto** el 2026-09-04, nombra **PUE, WUE, ERF, REF**
+(CUE después) y cita el **Reglamento Delegado (UE) 2024/1364, Anexo II**. Su registro de actividad
+muestra **dos commits del 2026-11-29** que agregan un módulo `kpidirect` al build de Windows y al
+instalador del servidor; **no hay rama ni PR vinculados**, los incrementos siguen **planificados**, y
+**tres rutas probadas para el módulo dan 404**, así que **su presencia en el árbol de la rama por
+defecto queda SIN CONFIRMAR**. Y por el `COPYING` de NetXMS, el servidor y los módulos son **GPL**:
+la única implementación abierta del KPI regulatorio nace en la capa que **un estudio no puede
+empaquetar como producto propietario**.
+
+### 5. El tier de agentes: **la obligación RECLUTA pero todavía no RETIENE** — y añade la mitad que faltaba a la regla 70
+
+Nueve repos vivos: **ocho creados entre julio y noviembre de 2026** y **ninguno de esos ocho por
+encima de 1 estrella**; el único con 5★ (`zemdom/carbon-aware-scheduling`) es de 2023 y **está
+muerto**. `DadiDevaki1166/EcoTrace` fue creado a las **15:54Z** y empujado por última vez a las
+**15:58Z** del 2026-10-10: **cuatro minutos**. **4 de 9 sin licencia alguna.**
+→ La **regla 70** de esta KB («una fecha de vigencia recluta desarrolladores y se ve en `created_at`,
+no en las estrellas») queda **reproducida en un plano nuevo y a resolución de minutos**. Pero este
+pase le añade la otra mitad: **reclutar no es retener**. Un plano puede tener ocho repos nuevos en
+cinco meses y **cero** oferta mantenida, y una lista ordenada por estrellas lo mostraría como vacío
+cuando en realidad está **hirviendo y abortando**.
+
+### 6. La forma de defecto de licencia del pase: **una errata compartida prueba la dirección de la copia**
+
+`green-coding-solutions/green-metrics-tool` (`LICENSE` 35.429 B `f5d0c50bd5a8`) es un **índice de
+licencias** cuya sección 1 —la que el índice asigna al **código del propio tool**— se titula
+`1. Licening for the CO2.js library Apache License` y a tres líneas empieza
+`GNU AFFERO GENERAL PUBLIC LICENSE`. El `LICENSE` de `thegreenwebfoundation/co2.js` (12.678 B
+`e109b3e89ecf`) trae **la misma errata** en su línea 4 y ahí el encabezado **es correcto**. Los dos
+repiten el mismo párrafo ODbL (líneas 218 y 676).
+→ **La concesión operativa de Green Metrics Tool es AGPL-3.0, bajo un encabezado que dice «Apache
+License» y nombra otro proyecto.** **Undécima forma de defecto de licencia de esta KB**, y la
+primera donde una **errata compartida** permite **fechar y orientar** la copia.
+→ **Regla:** ante un archivo de licencia **con índice y secciones**, el encabezado de sección **no es
+evidencia**; hay que leer **el cuerpo** de la sección que el índice asigna al código.
+
+### 7. Un escalón más en «¿de quién es la concesión?»: **repo → directorio → ARCHIVO**
+
+El pase 20 encontró en SigNoz que la concesión la decidía **el directorio**. El `COPYING` de NetXMS
+sube un escalón **y se subordina a sí mismo** por escrito: «Each source file carries its own license
+notice. **Where a notice and this list disagree, the notice in the file applies.**» Mapa medido:
+librerías núcleo **LGPL-3.0+**; `libnxmb`/`libnxsde`/`libnxdbmgr` **GPL-2.0+**; `netxmsd`, WebAPI y
+**todos** los módulos de integración **GPL**.
+
+### 8. La capa de datos **se descalifica a sí misma** — el hueco más profundo del plano
+
+`Boavizta/environmental-footprint-data` (129★, último push **2023-02-23**, `spdx: null`) declara su
+licencia **sólo en prosa del README** (ODbL 1.0 + DbCL 1.0) **y en el mismo README advierte en
+mayúsculas**: «**WE RECOMMAND NOT USING THESE DATA TO MAKE ACCURATE IMPACTS EVALUATIONS**», porque
+deriva de fichas PCF de fabricantes con metodologías no transparentes y márgenes de error muy
+grandes. El regulador pide un número **exacto y anual**; la capa abierta que lo alimentaría **se
+excluye por escrito de ese uso**.
+→ **Sitio nuevo para la búsqueda de licencias de la flota:** después de `LICENSE*`, `COPYING*` y
+`NOTICE` (retail pase 23), ahora también **la prosa del README**.
+→ **Y el límite de producto que se deriva:** se puede vender **la traza** (qué medidor, qué factor,
+qué versión del dataset); **no** se puede vender exactitud garantizada del factor.
+
+### 9. Calibración de `sha256` — cuarta industria, y la colisión limpia ocurre **dentro** de esta KB
+
+`c71d239df917` (11.357 B) aparece en `scaphandre` y `grid-intensity-go` y **ya estaba** en pase 20
+(`trustify`, `csaf-walker`) y en legal pase 21. `cfc7749b96f6` (11.358 B) en `opencost` **ya estaba**
+en retail pase 23 y en technology pase 16. `8486a10c4393` (34.523 B, AGPL) en `boaviztapi` y
+`electricitymaps-contrib`. **Y la prueba limpia:** `cloud-carbon-footprint` da **11.346 B /
+`8aa8d19d9b2a`** mientras el pase 20 registró **11.346 B / `b79aa48ff5bd`** — **mismo tamaño, hash
+distinto, misma KB**. Tamaños nuevos: **11.365** (`kepler`), **10.174** (`netbox`, Apache recortado),
+**18.657** (CC BY 4.0 **código legal completo**, frente a la **forma corta** de 1.386 B del pase 20).
+**Ni la etiqueta ni el tamaño identifican una concesión, sólo el hash.**
+
+### 10. Cuatro `NOASSERTION`, cuatro causas distintas, y una lección de instrumento reproducida
+
+`green-metrics-tool` (índice con encabezado copiado), `co2.js` (Apache envuelta en preámbulo +
+sección ODbL), `librenms` (**GPLv3 con excepciones** declaradas en una `NOTE` antepuesta,
+`LICENSE.txt` 35.337 B `67c255477940`), `netxms` (mapa componente→licencia).
+Y **el 422 no es certificado de muerte** (retail pase 23): `GreenAlgorithms/green-algorithms-tool` y
+`OpenRemote/openremote` devuelven `422 — cannot be searched` y **ambos están vivos** en `ls-remote`.
+**`ls-remote` = autoridad de existencia; `search/repositories` = autoridad de estrellas.**
+
+### 11. Huecos buscados y vacíos (no asumidos)
+
+- **Ninguna herramienta abierta emite el envío a la base de datos europea.** El FAQ austríaco
+  describe una carga **masiva por archivo** como camino, y **no hay esquema público ni herramienta**
+  que lo produzca.
+- **Ninguna herramienta abierta emite la salida con formato CARB.** Lo más cercano son demos de
+  calculadoras de alcance 1. Y **la plantilla CARB de alcances 1 y 2 es VOLUNTARIA en el ciclo
+  2026** con desglose por fuente — esquema estable, que es la condición de automatizabilidad.
+- **CERO repositorios de origen APAC y CERO de LATAM** en las 36 direcciones medidas: las dos
+  regiones que fijaron los números más duros (techo de PUE; WUE ≤0,05 L/kWh) **no publicaron
+  implementación**.
+- **Corea: ningún requisito de PUE/reporte encontrado** en dos búsquedas → hueco de **mi
+  cobertura**, declarado, no ausencia en el derecho coreano. **India y Australia no buscados.**
+
+### 12. El defecto de red, **NOVENO pase consecutivo**, y se amplió
+
+**Cero textos regulatorios primarios legibles.** `getaddrinfo ENOTFOUND` en
+`eur-lex.europa.eu` (ya conocido), y **nuevos en este pase**: `build-up.ec.europa.eu` (el PDF del
+propio **COM(2026) 500 final**), `arxiv.org` (el *mining study* de herramientas) y `ww2.arb.ca.gov`
+(la página de CARB con el vencimiento). **Resuelven** `github.com` y
+`raw.githubusercontent.com`, que es por qué **las licencias y los bytes de este pase son primarios y
+las fechas legales no lo son.** Toda fecha regulatoria de este pase proviene de resúmenes de
+búsqueda **sobre** documentos de la Comisión, del Consejo y de CARB, **no de los documentos**.
+
+### 13. No citable / marcado para re-chequeo
+
+1. **El número de artículo de la EED**: el informe de la Comisión dice **art. 12**; guías
+   comerciales dicen **art. 11**. **Se registran las dos y se prefiere la de la Comisión.**
+2. **El fallo del Noveno Circuito del 2026-11-09** sobre SB 253/SB 261: **rastreador único**
+   (regbase.com), no corroborado; otra fuente de septiembre decía que no había decisión.
+3. **El umbral alemán de obra nueva**: **PUE ≤1,2 o ≤1,3** desde julio de 2026 según fuente. **No
+   reconciliado.**
+4. **El umbral japonés de obra nueva**: **FY2029 con PUE ≤1,3** vs. **julio 2026 con PUE ≤1,2**. **No
+   reconciliado.**
+5. **El año cubierto por el ciclo de mayo europeo**: 2026-05-15 para CY2025 (agencia sueca) vs.
+   2027-05-15 para CY2026 (guía posterior). **El ciclo anual de mayo sí es consistente.**
+6. **La fecha de la ley de aguas de México**: una fuente da 10 de diciembre, otra refiere a 2025.
+   **No citar fecha.**
+7. **La tarifa de Portland General Electric de junio de 2026** (Oregón): fuente secundaria única,
+   no confirmada en la orden de la comisión reguladora.
+8. **El módulo `kpidirect` de NetXMS**: existencia en el árbol **sin confirmar** (3 rutas → 404).

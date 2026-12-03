@@ -1,7 +1,7 @@
 ---
 industry: technology
 region: Global
-updated: 2026-12-02
+updated: 2026-12-03
 ---
 
 # 🎯 Agentes AI — Technology
@@ -759,3 +759,53 @@ Lo que no existe es un agente que razone sobre **defectuosidad**. Censo hecho: `
 seis construye el expediente de «este producto no era defectuoso al momento de su puesta en
 circulación», que es exactamente la carga que la PLD invierte. **El hueco no es de substrato: es de
 la pieza que convierte el substrato en defensa.**
+
+## Pase 21 (2026-12-03) — el plano de la **declaración energética del cómputo**: ocho repos nacidos en cinco meses, **ninguno por encima de 1 estrella**, y uno que vivió **cuatro minutos**
+
+**El plano.** Veinte pases de esta KB midieron *qué se puede entregar*, *quién paga cuando lo
+entregado falla*, *cómo se sale* y *quién es uno*. Ninguno preguntó **qué consume lo entregado y
+quién está obligado a declararlo**. El censo ancla lo confirma antes de buscar: `emisiones|emissions`
+**0**, `sostenibilidad|sustainability` **0**, `GHG Protocol|scope 2|scope 3` **0**,
+`software carbon intensity|green software` **0**, `EED|Energy Efficiency Directive` **0**,
+`2024/1364` **0**, `eficiencia energética|energy efficiency` **0**, `uso de agua|water usage` **0**,
+`EnEfG` **0** sobre 12.253 líneas.
+
+**Y el hallazgo de curaduría es que la pieza ya estaba en la KB, leída por el eje equivocado.**
+`sustainable-computing-io/kepler` **ya figura** en `repos/foundations.md` y en `compose/patterns.md`
+desde pases anteriores — pero como herramienta de **costo** («consumo energético por pod», y en
+`intel/trends.md`: «`infracost`, `openmeter`, `kepler` — y ninguna sabe qué es un agente»). El único
+`PUE` del archivo vive dentro de una frase de **precios** (`intel/market.md:841`). Misma herramienta,
+**eje distinto**: la KB medía kWh como *gasto* y nunca como *obligación declarable*.
+
+### El tier de agentes, medido — y la respuesta honesta es que **no hay un agente mantenido**
+
+Nueve repos vivos, verificados con `git ls-remote` y medidos con `search/repositories`. Se ordenan
+por lo único que los separa, que es la fecha de creación, **no las estrellas**:
+
+| Repo | Licencia (medida) | ★/forks | Creado | Último push | Qué es realmente |
+|---|---|---|---|---|---|
+| [jeremylongworth-source/AgentSustain](https://github.com/jeremylongworth-source/AgentSustain) | **MIT** | 1★/1f | 2026-10-09 | 2026-12-01 | *Skillsets* de sostenibilidad para agentes (energía, agua, residuos). Lo más cercano a una pieza reutilizable del lote |
+| [mahmudul-islam32/carbon-aware-k8s-scheduler](https://github.com/mahmudul-islam32/carbon-aware-k8s-scheduler) | **MIT** | 1★/0f | 2026-10-29 | 2026-11-04 | Planificador *batch* de K8s que corre Jobs en ventanas limpias de la red **alemana**; falla abierto si no hay dato |
+| [andrzimin72/Carbon-Aware-Deep-Reinforcement-Learning-Platform-](https://github.com/andrzimin72/Carbon-Aware-Deep-Reinforcement-Learning-Platform-) | **Apache-2.0** | 0★/0f | 2026-11-03 | 2026-11-05 | Controlador de K8s con agente PPO recurrente que liga pods a nodos geodistribuidos |
+| [Zalayetha/Carbon-Scout](https://github.com/Zalayetha/Carbon-Scout) | **sin licencia** (`spdx: null`) | 0★/0f | 2026-09-29 | 2026-11-11 | Agente de inteligencia de mercado de carbono; cita POJK, CBAM, GHG Protocol y GRI |
+| [sp-ankitprajapati/carbonledger](https://github.com/sp-ankitprajapati/carbonledger) | **sin licencia** (`spdx: null`) | 0★/0f | 2026-07-23 | 2026-10-28 | Facturas → alcances 1/2/3 → PDF alineado a ESRS E1. El más cercano a **emitir un artefacto regulatorio** |
+| [ksahdsambn/carbonledger](https://github.com/ksahdsambn/carbonledger) | **sin licencia** (`spdx: null`) | 0★/0f | 2026-10-12 | 2026-10-18 | Evidencia mixta (PDF, planillas, fotos) → informe GHG Protocol con traza. Corre en Gemini/Firebase |
+| [vishakha2121/ai-sustainability-agent](https://github.com/vishakha2121/ai-sustainability-agent) | `NOASSERTION` | 0★/0f | 2026-09-19 | 2026-09-19 | Plataforma ESG con ML; creado y empujado **el mismo día** |
+| [DadiDevaki1166/EcoTrace](https://github.com/DadiDevaki1166/EcoTrace) | **sin licencia** (`spdx: null`) | 0★/0f | 2026-10-10 **15:54Z** | 2026-10-10 **15:58Z** | Tres agentes CrewAI: CSV de energía → auditoría en Markdown. **Vivió cuatro minutos** |
+| [zemdom/carbon-aware-scheduling](https://github.com/zemdom/carbon-aware-scheduling) | **sin licencia** (`spdx: null`) | 5★/1f | 2023-01-03 | **2023-01-29** | El **más estrellado** del tier y el **único muerto**: 3 años 10 meses sin push |
+
+**Lo que esa tabla dice, y es el hallazgo del tier:** ocho de los nueve se crearon en los **últimos
+cinco meses** (2026-07 a 2026-11) y **ninguno de esos ocho pasa de 1 estrella**; el único con 5
+estrellas es de 2023 y está muerto. O sea: **la fecha de obligación ya reclutó desarrolladores y se
+ve en `created_at`, nunca en las estrellas** — es la regla 70 de `intel/trends.md` reproducida en un
+plano nuevo, y acá con una resolución que no se había alcanzado: **cuatro minutos** de vida
+medibles. Y **4 de 9 no tienen licencia alguna**, así que la mayoría del tier **no es construible**
+por un estudio, con independencia de su calidad.
+
+**Slug muerto, publicado como código y nunca como enlace:** `MohdAltamish/Carbon-Tracker` —
+descrito rasgo por rasgo por los resúmenes de búsqueda (agente de GitLab Duo que calcula CO₂ por
+job de CI/CD y postea en los Merge Requests, «construido con GitLab Duo Agent Platform +
+Claude»), **404 en `ls-remote`**. Segundo control negativo del pase: `cnaught/carbonlog`, el plugin
+que una nota de prensa de marzo 2026 dice que CNaught liberó, **tampoco resuelve** con ese slug.
+Los dos son el mismo recordatorio: *una descripción con licencia y características no es evidencia
+de existencia; `ls-remote` lo es.*

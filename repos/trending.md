@@ -1,8 +1,101 @@
 ---
 industry: technology
 region: Global
-updated: 2026-12-02
+updated: 2026-12-03
 ---
+
+## 2026-12-03 — pase 21: **una errata compartida prueba quién copió la licencia de quién** — y el encabezado nombra la licencia equivocada
+
+**El plano de la declaración energética.** **36 direcciones probadas**, **34 vivas** con
+`git ls-remote`, **2 muertas**; **19 archivos de licencia leídos por bytes** con `sha256`.
+
+### El hallazgo de bytes del pase: la copia está fechada por una errata
+
+`green-coding-solutions/green-metrics-tool` (261★, GitHub `NOASSERTION`) tiene un `LICENSE` de
+**35.429 B `f5d0c50bd5a8`** que es un **índice de licencias**. Su sección 1 — la que el índice
+asigna al **código fuente del propio tool** — lleva el encabezado
+`1. Licening for the CO2.js library Apache License` y a tres líneas de distancia empieza
+`GNU AFFERO GENERAL PUBLIC LICENSE`. El `LICENSE` de
+[thegreenwebfoundation/co2.js](https://github.com/thegreenwebfoundation/co2.js) (500★, 12.678 B
+`e109b3e89ecf`) trae **la misma errata** —`Licening`— en su **línea 4**, y ahí el encabezado es
+correcto porque el cuerpo **sí** es Apache-2.0. Los dos repiten además el **mismo párrafo ODbL** para
+la grilla de Electricity Maps (co2.js línea 218, GMT línea 676).
+
+→ **La concesión operativa de Green Metrics Tool es AGPL-3.0.** Un lector que confíe en el
+encabezado embarca copyleft de red creyendo que embarca permisiva. **Undécima forma de defecto de
+licencia de esta KB, y la primera en la que una errata compartida permite orientar la copia.**
+
+### Calibración cruzada de `sha256`, y esta vez cruza industrias en los dos sentidos
+
+| Tamaño | `sha256` (12) | Dónde aparece en este pase | Dónde ya estaba registrado |
+|---|---|---|---|
+| 11.357 B | `c71d239df917` | `hubblo-org/scaphandre`, `thegreenwebfoundation/grid-intensity-go` | technology pase 20 (`trustify`, `csaf-walker`) y legal pase 21 — **byte-idéntico** |
+| 11.358 B | `cfc7749b96f6` | `opencost/opencost` | retail pase 23 (`hzbarcea/x12-parser`) y technology pase 16 (`agents/top.md:1264`) |
+| 34.523 B | `8486a10c4393` | `Boavizta/boaviztapi`, `electricitymaps/electricitymaps-contrib` (`LICENSE.md`) | technology pase 20 (AGPL parseable) |
+| 11.346 B | `8aa8d19d9b2a` | `cloud-carbon-footprint/cloud-carbon-footprint` | pase 20 registró **11.346 B con hash `b79aa48ff5bd`** → **colisión de tamaño, hash distinto** |
+| 11.365 B | `bc401ecc97be` | `sustainable-computing-io/kepler` | **tamaño nuevo**: décima longitud de Apache-2.0 de esta KB |
+| 10.174 B | `0d542e0c8804` | `netbox-community/netbox` (`LICENSE.txt`) | **tamaño nuevo**; Apache recortado, vecino del 10.132 B del pase 20 |
+| 18.657 B | `97d24386ff77` | `GreenAlgorithms/green-algorithms-tool` | **CC BY 4.0 código legal COMPLETO**; el pase 20 sólo tenía la **forma corta** de 1.386 B |
+
+**Queda fijado por cuarta industria: ni la etiqueta ni el tamaño identifican una concesión, sólo el
+hash.** Y la colisión 11.346/dos hashes es la prueba limpia, dentro de **la misma** KB.
+
+### Cuatro repos que GitHub no sabe etiquetar, y las cuatro causas son distintas
+
+| Repo | GitHub | Causa real, medida |
+|---|---|---|
+| [green-coding-solutions/green-metrics-tool](https://github.com/green-coding-solutions/green-metrics-tool) | `NOASSERTION` | Índice multi-licencia con encabezado copiado (arriba) |
+| [thegreenwebfoundation/co2.js](https://github.com/thegreenwebfoundation/co2.js) | `NOASSERTION` | Apache canónica **envuelta** en un preámbulo propio + sección ODbL en el mismo archivo |
+| [librenms/librenms](https://github.com/librenms/librenms) | `NOASSERTION` | `LICENSE.txt` 35.337 B `67c255477940` = **GPLv3 con excepciones**, declaradas en una `NOTE` antepuesta |
+| [netxms/netxms](https://github.com/netxms/netxms) | `NOASSERTION` | `COPYING` 5.968 B `73d36a124fcd` = **mapa componente→licencia** (ver abajo) |
+
+### Un escalón más en la escalera «¿de quién es la concesión?»
+
+El pase 20 encontró en SigNoz que la concesión la decidía **el directorio**. `netxms/netxms` sube un
+escalón y lo dice él mismo en `COPYING`:
+
+> «Each source file carries its own license notice. **Where a notice and this list disagree, the
+> notice in the file applies.**»
+
+Y debajo, el mapa: `libnetxms`, `libnxsl`, `libnxdb`, `libnxsnmp`, `libnxclient` → **LGPL-3.0+**;
+`libnxmb`, `libnxsde`, `libnxdbmgr` → **GPL-2.0+**; **`netxmsd` (el servidor), el módulo WebAPI y
+todos los módulos de integración → GPL**. Escalera completa de la flota: **repo → directorio →
+ARCHIVO**, y el archivo de licencia del repo **se subordina expresamente** al aviso por archivo.
+**Consecuencia comercial directa:** el motor de KPI del issue #3624 vive del lado **servidor/módulo**
+= **GPL**, así que un estudio **no puede** construir un producto propietario de reporte EED sobre
+`netxmsd`. Sí puede sobre las librerías LGPL, y sí puede operarlo para el cliente.
+
+### Dos repos sin ninguna concesión, y uno de ellos es la capa de datos
+
+`re-cinq/emissions-data` (0★, último push **2024-04-17**) y
+`Boavizta/environmental-footprint-data` (129★, último push **2023-02-23**) devuelven **`spdx: null`**
+y **no tienen archivo de licencia**. El segundo declara **ODbL 1.0 + DbCL 1.0 únicamente en una
+oración del README** — sitio nuevo para la búsqueda de licencias de la flota, después de `NOTICE`
+(retail pase 23) — y el **mismo README** advierte en mayúsculas
+**«WE RECOMMAND NOT USING THESE DATA TO MAKE ACCURATE IMPACTS EVALUATIONS»**. La capa de datos que
+alimentaría una declaración regulatoria **se descalifica a sí misma, por escrito, para el uso
+preciso**.
+
+### Dos lecciones de instrumento reproducidas
+
+1. **Un 422 del buscador no es un certificado de muerte** (retail pase 23). `GreenAlgorithms/green-algorithms-tool`
+   y `OpenRemote/openremote` devuelven `422 — cannot be searched` y **las dos están vivas** en
+   `ls-remote`. **`ls-remote` es autoridad de existencia; `search/repositories` es autoridad de
+   estrellas. Nunca inferir existencia del buscador.**
+2. **El sufijo en el nombre del archivo de licencia** (retail pase 23). Dos de las concesiones de
+   este pase sólo aparecen con sufijo: `netbox` en `LICENSE.txt`, `electricitymaps` en `LICENSE.md`,
+   y `librenms` **sólo** en `LICENSE.txt`. Un matcher que exija que el nombre **termine** en
+   `license` habría reportado tres repos sin licencia. El patrón correcto sigue siendo
+   `^(licen[cs]e|copying|unlicense|notice)[^/]*$`.
+
+### `pushed_at` vs. último commit — divergencias de este pase
+
+`cloud-carbon-footprint` muestra `pushed 2026-04-23` y es el único del substrato de medición cuyo
+mainline lleva **7 meses** quieto: parece vivo en una lista ordenada por estrellas y **no lo está al
+ritmo del resto**. `scaphandre`, el **más estrellado** del tier de medición (2019★), no tiene push
+desde **2026-07-19** (4 meses y medio). Los que sí se movieron en las últimas 48 h: `kepler`,
+`codecarbon`, `electricitymaps-contrib`, `netxms`, `opencost`, `awesome-green-software`,
+`netbox`, `librenms`, `grafana`, `zabbix`.
 
 ## 2026-12-02 — pase 20: **NUEVE Apache-2.0, NUEVE tamaños, NINGUNO canónico** — y una licencia cuya concesión la decide el DIRECTORIO
 

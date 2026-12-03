@@ -1,7 +1,7 @@
 ---
 industry: technology
 region: Global
-updated: 2026-12-02
+updated: 2026-12-03
 ---
 
 # 🏭 Verticales de partida — Technology
@@ -581,3 +581,44 @@ problemas.** `SigNoz` dice `NOASSERTION` y es MIT-más-propietario-por-directori
    el inventario de dependencias.
 3. **Presupuestar la atribución.** `future-agi` y `caura` traen `NOTICE`: Apache-2.0 §4(d) obliga a
    propagarlo. Es una partida de trabajo.
+
+## Pase 21 (2026-12-03) — el tier vertical de la declaración energética: **la plataforma que ya opera el cliente es un DCIM, y la que apunta al KPI regulatorio es GPL**
+
+El patrón de esta KB se repite por cuarto pase: **la zona de aterrizaje no se compra, ya está
+instalada**. En este plano la plataforma preexistente no es un ERP ni un IAM: es el **DCIM/NMS** que
+el cliente ya usa para operar la instalación, porque es el único sistema que ya tiene el inventario
+de activos, la lectura de PDU y el histórico — los tres insumos del numerador y del denominador de
+un PUE.
+
+| Plataforma | Licencia (medida) | ★ | Último push | Qué aporta a este plano | Reventa |
+|---|---|---|---|---|---|
+| [netbox-community/netbox](https://github.com/netbox-community/netbox) | **Apache-2.0**, `LICENSE.txt` 10.174 B `0d542e0c8804` | 22.004★ | 2026-12-03 | Fuente de verdad de inventario: racks, PDU, circuitos de alimentación, *tenancy*. El denominador por instalación | **Sí — permisiva** |
+| [zabbix/zabbix](https://github.com/zabbix/zabbix) | **AGPL-3.0** | 6.643★ | 2026-12-02 | Telemetría de PDU/UPS por SNMP a escala, con histórico y *trends* | Operar, no revender |
+| [librenms/librenms](https://github.com/librenms/librenms) | **GPL-3.0 con excepciones**, `LICENSE.txt` 35.337 B `67c255477940` | 5.052★ | 2026-12-03 | Descubrimiento automático SNMP; el camino más corto a leer una flota de PDU | Operar, no revender |
+| [netxms/netxms](https://github.com/netxms/netxms) | **mixta**: `netxmsd` y módulos **GPL**, librerías **LGPL-3.0+** | 437★ | 2026-12-02 | **La única que apunta al set de KPI del Anexo II** (issue #3624: PUE, WUE, ERF, REF) | **Servidor GPL: operar sí, producto propietario no** |
+| [grafana/grafana](https://github.com/grafana/grafana) | **AGPL-3.0** | 78.432★ | 2026-12-03 | La capa donde el número se vuelve informe legible y auditable | Operar, no revender |
+| [opendcim/openDCIM](https://github.com/opendcim/openDCIM) | **ningún archivo de licencia resuelve** (15 nombres probados); `spdx: null` | 372★ | 2026-11-21 | DCIM clásico orientado a espacio/energía por rack | **No construible: sin concesión legible** |
+
+### La conclusión del tier, y es la misma forma que el pase 18 y el pase 19 encontraron
+
+**La plataforma que un estudio desplegaría es, otra vez, la que no puede revender.** La única
+permisiva del tier (NetBox, Apache-2.0) es la que tiene el **inventario** y **no** calcula el KPI;
+la única que calcula el KPI regulatorio (NetXMS) es **GPL en la capa servidor**, exactamente donde
+viviría el motor. Y la de licencia más laxa aparente (openDCIM) **no tiene concesión legible** con
+15 nombres de archivo probados, así que no es construible.
+
+→ **La arquitectura que esto dicta, y conviene decirla antes de que un equipo la descubra tarde:**
+inventario en **NetBox** (Apache-2.0, revendible), lectura en **Zabbix o LibreNMS** desplegados
+**en la infraestructura del cliente y operados para el cliente** (AGPL/GPL sin distribución, que es
+la salida limpia de pase 20 reaplicada), y el **cálculo del KPI como código propio del estudio**
+—no como *fork* de `netxmsd`— porque el KPI es lo único que el cliente paga y es justamente lo que
+la licencia GPL de NetXMS impediría empaquetar.
+
+### Y la plataforma que el plano **no** tiene
+
+Ningún sistema abierto de este tier **emite el envío** a la base de datos europea. El FAQ austríaco
+sobre la base de datos europea describe un camino de carga **masiva por archivo**, que sería el punto
+natural de integración, y **no encontré esquema público ni herramienta abierta que lo produzca**.
+`OpenRemote/openremote` entró en la medición por el lado de gestión energética y es un caso de
+instrumento: el buscador devuelve **422 — cannot be searched** y el repo **está vivo** en
+`ls-remote`, así que queda registrado como vivo y **sin métricas obtenibles**.

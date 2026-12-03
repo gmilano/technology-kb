@@ -1,8 +1,56 @@
 ---
 industry: technology
 region: Global
-updated: 2026-12-02
+updated: 2026-12-03
 ---
+
+## 2026-12-03 — pase 21: **ocho repos en cinco meses, ninguno sobre 1 estrella, y uno que vivió cuatro minutos** — la obligación recluta, pero todavía no retiene
+
+**El plano de la declaración energética del cómputo.** La pregunta que esta KB nunca había hecho en
+20 pases: *¿qué consume lo que entregamos y quién está obligado a declararlo?* Censo ancla previo a
+toda búsqueda: `emisiones|emissions` **0**, `sostenibilidad|sustainability` **0**,
+`GHG Protocol|scope 2|scope 3` **0**, `SCI|green software` **0**, `EED` **0**, `2024/1364` **0**,
+`uso de agua|water usage` **0** sobre 12.253 líneas.
+
+**Lo que se movió esta semana, y es verificable al día:** el único intento abierto de emitir el set
+de KPI que pide el **Anexo II** del Reglamento Delegado (UE) 2024/1364 es
+[netxms/netxms#3624](https://github.com/netxms/netxms/issues/3624) — «Green DC Monitor: data center
+energy KPI model and engine (EED Annex II)», **abierto** el **2026-09-04**, que nombra **PUE, WUE,
+ERF y REF** (CUE más adelante). Su registro de actividad muestra **dos commits del 2026-11-29**
+—hace cuatro días— que agregan un módulo `kpidirect` al build de Windows y al instalador del
+servidor; la sección *Development* **no lista rama ni PR**, los incrementos del issue siguen
+**planificados**, y los tres caminos que probé para el módulo (`src/server/kpidirect/…`,
+`src/server/modules/kpidirect/…`, `src/kpidirect/…`) dan **404**, así que **su presencia en el árbol
+de la rama por defecto queda SIN CONFIRMAR**. Es decir: la única pieza abierta que apunta al
+artefacto regulatorio europeo **empezó a existir como código hace cuatro días**, dentro de un
+**servidor GPL**.
+
+**El tier de agentes, medido con `created_at` y no con estrellas** (9 vivos de 10 probados):
+
+| Repo | Licencia | ★ | Creado | Push | Señal |
+|---|---|---|---|---|---|
+| [jeremylongworth-source/AgentSustain](https://github.com/jeremylongworth-source/AgentSustain) | MIT | 1★ | 2026-10-09 | 2026-12-01 | El único con mantenimiento visible este mes |
+| [mahmudul-islam32/carbon-aware-k8s-scheduler](https://github.com/mahmudul-islam32/carbon-aware-k8s-scheduler) | MIT | 1★ | 2026-10-29 | 2026-11-04 | Falla **abierto**: si no hay dato de red, corre igual |
+| [andrzimin72/Carbon-Aware-Deep-Reinforcement-Learning-Platform-](https://github.com/andrzimin72/Carbon-Aware-Deep-Reinforcement-Learning-Platform-) | Apache-2.0 | 0★ | 2026-11-03 | 2026-11-05 | Dos días de vida |
+| [sp-ankitprajapati/carbonledger](https://github.com/sp-ankitprajapati/carbonledger) | sin licencia | 0★ | 2026-07-23 | 2026-10-28 | El que más se acerca a **emitir** un artefacto (ESRS E1) y no se puede usar |
+| [DadiDevaki1166/EcoTrace](https://github.com/DadiDevaki1166/EcoTrace) | sin licencia | 0★ | 2026-10-10 15:54Z | 2026-10-10 15:58Z | **Cuatro minutos** entre creación y último push |
+| [zemdom/carbon-aware-scheduling](https://github.com/zemdom/carbon-aware-scheduling) | sin licencia | 5★ | 2023-01-03 | 2023-01-29 | El más estrellado **es el muerto** |
+
+Las otras tres filas del tier (`Zalayetha/Carbon-Scout`, `ksahdsambn/carbonledger`,
+`vishakha2121/ai-sustainability-agent`) están en `agents/top.md` de este pase con su medición
+completa; son 0★ y sin licencia utilizable.
+
+**La lectura:** ocho de nueve nacieron entre julio y noviembre de 2026 y **ninguno de esos ocho pasa
+de 1 estrella**. Eso es la regla 70 de esta KB (*una fecha de vigencia recluta desarrolladores y se
+ve en `created_at`, no en las estrellas*) reproducida en un plano nuevo, con una resolución que no se
+había alcanzado antes: **minutos**. Pero añade la mitad que faltaba — **reclutar no es retener**: el
+plano ya tiene oferta de intentos y **cero** oferta mantenida. Y **4 de 9 sin licencia** significa
+que la mayor parte del tier no es construible, con independencia de su calidad.
+
+**Controles negativos, publicados como código y nunca como enlace:** `MohdAltamish/Carbon-Tracker`
+(descrito con licencia y rasgos por los resúmenes de búsqueda; **404** en `ls-remote`) y
+`cnaught/carbonlog` (el plugin que una nota de marzo 2026 atribuye a CNaught; **no resuelve** con ese
+slug). 2/2 correctamente muertos.
 
 ## 2026-12-02 — pase 20: **SIETE DÍAS para el deber, y la licencia PERMISIVA no exime a nadie** — el eje que esta KB nunca midió
 

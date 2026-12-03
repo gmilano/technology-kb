@@ -1,7 +1,7 @@
 ---
 industry: technology
 region: Global
-updated: 2026-12-02
+updated: 2026-12-03
 ---
 
 # 🏗️ Repos fundacionales — Technology
@@ -1602,3 +1602,87 @@ cuatro MIT de 1 071 B que registró legal, ni con el de 1 064 B.
 
 **REGLA, ya confirmada por tercera industria: la etiqueta no identifica la concesión y el tamaño
 tampoco. Sólo el hash sobre los bytes.**
+
+## Pase 21 (2026-12-03) — el substrato de la **declaración energética**: 18 filas, y **una licencia cuyo encabezado nombra la licencia equivocada y el proyecto equivocado**
+
+Todas las direcciones resueltas con `git ls-remote` y todas las licencias **leídas por bytes** con
+`sha256` (código HTTP + tamaño, nunca la veracidad de la cadena de GitHub).
+
+### Medición y atribución del consumo
+
+| Repo | Licencia (bytes) | ★/forks | Último push | Qué mide |
+|---|---|---|---|---|
+| [hubblo-org/scaphandre](https://github.com/hubblo-org/scaphandre) | **Apache-2.0** 11.357 B `c71d239df917` | 2019★/133f | 2026-07-19 | Energía por proceso/VM vía RAPL. El más estrellado del substrato de medición |
+| [mlco2/codecarbon](https://github.com/mlco2/codecarbon) | **MIT** 1.135 B `6a2e9da66edc` | 1960★/360f | 2026-12-02 | Emisiones de un entrenamiento/inferencia en Python. Un estudio de 2026 lo señala como la herramienta preferida para cuantificar emisiones |
+| [sustainable-computing-io/kepler](https://github.com/sustainable-computing-io/kepler) | **Apache-2.0** 11.365 B `bc401ecc97be` | 1609★/294f | 2026-12-02 | Potencia por pod/nodo en Kubernetes. **Ya estaba en esta KB como herramienta de costo** |
+| [cloud-carbon-footprint/cloud-carbon-footprint](https://github.com/cloud-carbon-footprint/cloud-carbon-footprint) | **Apache-2.0** 11.346 B `8aa8d19d9b2a` + `NOTICE` 50 B `150052e829be` | 1054★/310f | 2026-04-23 | Emisiones de AWS/GCP/Azure desde las facturas. Mainline quieto desde abril |
+| [Boavizta/boaviztapi](https://github.com/Boavizta/boaviztapi) | **AGPL-3.0** 34.523 B `8486a10c4393` | 102★/44f | 2026-12-01 | API de impacto **de fabricación** (`gwp`, `adp`, `pe`) — el único que cubre el embodied, no sólo el uso |
+| [green-coding-solutions/green-metrics-tool](https://github.com/green-coding-solutions/green-metrics-tool) | **AGPL-3.0 en el cuerpo**, bajo un encabezado que dice «Apache License» — 35.429 B `f5d0c50bd5a8` | 261★/50f | 2026-12-02 | Energía y CO₂ de una arquitectura completa en un banco reproducible. **Ver la trampa de abajo** |
+| [GreenAlgorithms/green-algorithms-tool](https://github.com/GreenAlgorithms/green-algorithms-tool) | **CC BY 4.0**, código legal **completo** 18.657 B `97d24386ff77` | 422 en el buscador, **vivo** en `ls-remote` | — | Calculadora de huella de un cómputo científico. **CC BY sobre software**: concede atribución, no resuelve patentes ni garantía |
+
+### Datos de intensidad de red y de fabricación (la capa que decide el número)
+
+| Repo | Licencia (bytes) | ★/forks | Último push | Nota |
+|---|---|---|---|---|
+| [electricitymaps/electricitymaps-contrib](https://github.com/electricitymaps/electricitymaps-contrib) | **AGPL-3.0** `LICENSE.md` 34.523 B `8486a10c4393` | 4058★/1075f | 2026-12-02 | La fuente de intensidad horaria que casi todo el resto consume |
+| [thegreenwebfoundation/co2.js](https://github.com/thegreenwebfoundation/co2.js) | **Apache-2.0 + ODbL** para el dato embutido — 12.678 B `e109b3e89ecf`, `NOTICE` 562 B `336bb89525dd` | 500★/73f | 2026-11-17 | Dos concesiones en **un** archivo: Apache para el código, ODbL para la grilla de Electricity Maps |
+| [thegreenwebfoundation/grid-intensity-go](https://github.com/thegreenwebfoundation/grid-intensity-go) | **Apache-2.0** 11.357 B `c71d239df917` | 85★/10f | 2026-05-11 | Cliente Go de intensidad. Byte-idéntico a scaphandre en la licencia |
+| [Boavizta/environmental-footprint-data](https://github.com/Boavizta/environmental-footprint-data) | **ODbL 1.0 + DbCL 1.0, declaradas SÓLO en prosa del README**; sin archivo de licencia; `spdx: null` | 129★/36f | **2023-02-23** | El dato de fabricación. **Su propio README desaconseja usarlo para evaluaciones precisas** — ver abajo |
+| [re-cinq/emissions-data](https://github.com/re-cinq/emissions-data) | **sin licencia**, `spdx: null` | 0★/0f | **2024-04-17** | Dataset de factores de emisión. Sin licencia y sin tracción: no es base de nada |
+
+### Especificación, orquestación y la única pieza que apunta al artefacto regulatorio
+
+| Repo | Licencia (bytes) | ★/forks | Último push | Nota |
+|---|---|---|---|---|
+| [Green-Software-Foundation/carbon-aware-sdk](https://github.com/Green-Software-Foundation/carbon-aware-sdk) | **MIT** 1.090 B `b2dd3ac01361` (rama `dev`) | 600★/114f | 2026-11-04 | Decide **cuándo y dónde** correr. Proyecto *graduated*, con aviso propio de que puede pasar a *maintained* o *archived* |
+| [Green-Software-Foundation/if](https://github.com/Green-Software-Foundation/if) | **MIT** 1.082 B `73d83f3016f2` | 184★/54f | 2026-10-24 | Impact Framework: *manifest* declarativo que compone *plugins* de impacto |
+| [Green-Software-Foundation/sci](https://github.com/Green-Software-Foundation/sci) | **ningún archivo de licencia resuelve** (14 nombres probados); GitHub dice `NOASSERTION` | 298★/55f | 2026-01-05 | La especificación SCI. **La norma que todos citan es la que no tiene concesión legible** |
+| [Green-Software-Foundation/awesome-green-software](https://github.com/Green-Software-Foundation/awesome-green-software) | **ningún archivo de licencia resuelve** (14 nombres); `NOASSERTION` | 700★/127f | 2026-12-02 | Índice curado del ecosistema; actualizado ayer |
+| [netxms/netxms](https://github.com/netxms/netxms) | **mixta GPL-2.0+/LGPL-3.0+**, `COPYING` 5.968 B `73d36a124fcd` | 437★/84f | 2026-12-02 | Única implementación abierta que apunta al **set de KPI del Anexo II** del Reglamento Delegado (UE) 2024/1364 — y es un **servidor GPL** |
+| [opencost/opencost](https://github.com/opencost/opencost) | **Apache-2.0** 11.358 B `cfc7749b96f6` + `NOTICE` 347 B `84b7e435b157` | 6839★/942f | 2026-12-02 | Costo por workload (CNCF). El eje **viejo** de esta KB, puesto al lado del nuevo para que se vea la diferencia |
+
+### La trampa de licencia del pase, y es la más caro de equivocarse del substrato
+
+`green-coding-solutions/green-metrics-tool` tiene un `LICENSE` de 35.429 B que **no es una licencia
+sino un índice**:
+
+```
+# License Index
+1. License for Green Metrics Tool Source Code
+2. License for the bundled Electricity Maps Grid Intensity Data
+...
+1. Licening for the CO2.js library Apache License        <- línea 7
+                    GNU AFFERO GENERAL PUBLIC LICENSE    <- línea 10
+```
+
+El índice anuncia que la sección 1 es la licencia **del código de Green Metrics Tool**; el
+encabezado de esa sección dice **«Apache License»** y nombra **otro proyecto** (CO2.js); y el cuerpo
+que sigue es la **AGPL-3.0**. **La concesión operativa es AGPL-3.0** — copyleft de red, lo contrario
+de lo que el encabezado permite suponer.
+
+**Y la dirección de la copia está probada por bytes, no inferida:** el `LICENSE` de
+`thegreenwebfoundation/co2.js` empieza, en su línea 4, con la **misma errata** —
+`Licening for the CO2.js library Apache License` — y en su línea 218 trae el **mismo párrafo ODbL**
+que Green Metrics Tool repite en su línea 676. En co2.js el encabezado es **correcto** (el cuerpo sí
+es Apache). Green Metrics Tool copió el archivo de co2.js, **cambió el cuerpo por AGPL y dejó el
+encabezado**. Una errata compartida fecha y orienta la copia.
+
+→ **Regla nueva, y es la undécima forma de defecto de licencia de esta KB:** cuando un archivo de
+licencia tiene **índice y secciones**, el encabezado de la sección **no es evidencia**; hay que leer
+el **cuerpo** de la sección que el índice asigna al código. Un lector que se detenga en el título
+embarca AGPL creyendo que embarca Apache.
+
+### La segunda trampa, y es peor que una licencia: **el mantenedor del dato desaconseja el uso que la norma exige**
+
+`Boavizta/environmental-footprint-data` no tiene archivo de licencia (GitHub: `spdx: null`); la
+concesión existe **sólo como una oración del README** (ODbL 1.0 + DbCL 1.0). Y en el mismo README,
+el mantenedor escribe en mayúsculas:
+
+> **WE RECOMMAND NOT USING THESE DATA TO MAKE ACCURATE IMPACTS EVALUATIONS**
+
+con el motivo: los datos derivan casi exclusivamente de fichas PCF de fabricantes, cuyas
+metodologías «no son transparentes y tienen márgenes de error muy grandes». El regulador pide un
+**número exacto y anual**; la capa de datos abierta que lo alimentaría **advierte por escrito contra
+usarla para evaluaciones precisas**. Ese es el mecanismo del hueco, medido en bytes y no deducido.
+→ Y añade un **sitio nuevo** a la búsqueda de licencias de la flota: tras `LICENSE*`, `COPYING*` y
+`NOTICE` (pase 23 de retail), ahora también **la prosa del README**.

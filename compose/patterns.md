@@ -1,7 +1,7 @@
 ---
 industry: technology
 region: Global
-updated: 2026-12-02
+updated: 2026-12-03
 ---
 
 # 🧩 Patrones de composición — Technology
@@ -2199,3 +2199,132 @@ regule específicamente software o IA como producto defectuoso (buscado Argentin
 Colombia, Brasil); **Chile no tiene régimen general de responsabilidad por productos** y resuelve
 por derecho civil común — **es el único país de la región donde este expediente no tiene norma a la
 que agarrarse**, y conviene decirlo antes de firmar.
+
+## Recetas del pase 21 (2026-12-03) — el plano de la declaración energética del cómputo
+
+**La frontera de este plano, dicha antes de las recetas:** el estudio puede construir **la cadena de
+medición, la trazabilidad y el envío**; **no** puede garantizar la exactitud del factor de emisión
+que el regulador dará por bueno, porque la capa de datos abierta es débil y
+`Boavizta/environmental-footprint-data` **se descalifica a sí misma por escrito** para evaluaciones
+precisas. **Lo que se vende es la traza, no la exactitud.** Y las cuatro recetas son distintas
+porque **el destinatario del número es distinto en cada región** — no por localización, sino porque
+el artefacto es otro.
+
+### P68 — El expediente de instalación europeo, con la etiqueta como objetivo (EMEA)
+
+**Comprador:** Sostenibilidad/Legal de un operador con instalaciones **≥500 kW de TI**.
+**Por qué ahora:** sólo **770 centros (~36 %)** declararon en el primer ciclo, y el esquema de
+calificación de septiembre de 2026 convierte el número en **etiqueta electrónica pública**. La venta
+es **remediación**, no preparación.
+
+**Cableado concreto:**
+1. **Inventario y denominador** en [netbox-community/netbox](https://github.com/netbox-community/netbox)
+   (**Apache-2.0**, revendible): racks, PDU, circuitos, *tenancy*. Define la frontera de la
+   instalación, que es lo que el ≥500 kW mide.
+2. **Lectura** con [zabbix/zabbix](https://github.com/zabbix/zabbix) (**AGPL-3.0**) o
+   [librenms/librenms](https://github.com/librenms/librenms) (**GPL-3.0 con excepciones**),
+   **desplegados en la infraestructura del cliente y operados para el cliente** — sin distribución,
+   que es la salida limpia del pase 20 reaplicada.
+3. **KPI (PUE, WUE, ERF, REF) como código propio del estudio.** **NO** *forkear* `netxmsd`: por su
+   `COPYING`, servidor y módulos son **GPL** y el KPI es justamente lo único que el cliente paga.
+   Mirar [netxms#3624](https://github.com/netxms/netxms/issues/3624) como **especificación de
+   referencia** del Anexo II, no como dependencia.
+4. **Intensidad de red** con [electricitymaps/electricitymaps-contrib](https://github.com/electricitymaps/electricitymaps-contrib)
+   (**AGPL-3.0**) o [thegreenwebfoundation/grid-intensity-go](https://github.com/thegreenwebfoundation/grid-intensity-go)
+   (**Apache-2.0** — preferir esta si el cálculo va dentro del entregable).
+5. **Envío**: carga **masiva por archivo** a la base de datos europea. **No existe esquema público ni
+   herramienta abierta** que lo produzca: es trabajo a medida y **es el margen de la receta**.
+
+**Cláusula de SOW:** «el entregable es un expediente de KPI con traza por medidor y versión de
+dataset; **no** constituye garantía de la exactitud de los factores de emisión de terceros, ni de la
+calificación que la plataforma europea asigne».
+
+### P69 — El mapeo de umbrales de Estados Unidos (NA), que es un producto distinto de un informe
+
+**Comprador:** **dos** a la vez, y ése es el punto: **Finanzas/Regulatorio de energía** por la
+instalación, y **Sostenibilidad** por la empresa. **No** es un comprador único.
+**Por qué ahora:** Quorum contó **486 medidas** en 2025–2026 y sólo **42 leyes** (**8,6 %**), con
+umbrales que no coinciden: **20 MW** y **100 MW** (Oregón, Virginia) contra **US$500 M** y
+**US$1.000 M** (SB 261/SB 253). El vencimiento de alcances 1 y 2 de SB 253 fue el **2026-11-10** y
+**ya pasó**.
+
+**Cableado concreto:**
+1. **Un registro de obligaciones por instalación y por entidad** —no un informe— que cruce cada sitio
+   contra: clase tarifaria de Oregón (≥20 MW), recargo (≥100 MW), impuesto de Virginia
+   (**US$0,011/kWh** desde julio 2026), reporte de agua de Virginia (**HB 496/SB 553**, abril 2026) y
+   evaluación de sitio (**HB 153/SB 94**, ≥100 MW, 2026-07-01).
+2. **Alcances 1 y 2** con [mlco2/codecarbon](https://github.com/mlco2/codecarbon) (**MIT**, dentro del
+   entregable) y [cloud-carbon-footprint/cloud-carbon-footprint](https://github.com/cloud-carbon-footprint/cloud-carbon-footprint)
+   (**Apache-2.0**) para la parte en nube desde facturas — **advertencia medida: su mainline no se
+   mueve desde 2026-04-23**, así que fijar versión y asumir mantenimiento propio.
+3. **Salida con formato CARB**: la plantilla de alcances 1 y 2 es **voluntaria en el ciclo 2026** y
+   desglosa por fuente (electricidad, combustibles, refrigerantes). **No hay herramienta abierta que
+   la emita** → construirla contra ese desglose. **Esquema estable = automatizable.**
+4. **No prometer «cumplimiento NA».** El entregable es el **mapeo**; el cumplimiento es por
+   jurisdicción.
+
+⚠️ **Antes de proponer:** confirmar el estado del fallo del **Noveno Circuito (2026-11-09)** sobre
+alcance 3 y SB 261 — **rastreador único, no corroborado** — y que CARB sigue sin ejecutar SB 261 por
+la cautelar.
+
+### P70 — El conmutador de diseño de APAC, donde el entregable es **publicable** (APAC)
+
+**Comprador:** **Ingeniería/Operaciones**, no Legal: acá el Estado pide **cumplir un número**, no
+presentar un informe.
+**El rasgo que cambia la arquitectura:** en **Japón**, los operadores designados deben **publicar su
+PUE real en su propio sitio web**, y desde las presentaciones del **FY2026** deben incluir consumo
+eléctrico, PUE y objetivos. **Un entregable que va a ser público es MÁS apto para open source, no
+menos** — la auditabilidad del método es una ventaja, no un riesgo.
+
+**Cableado concreto:**
+1. Clasificar cada instalación por **régimen de techo**, no por riesgo: benchmark japonés
+   (**1,4 promedio por operador al FY2030**, operadores **≥1.500 kl** equivalente de crudo), MEPS
+   chinas (**grado 1 ≤1,3**, **mínimo ≤1,5**), objetivo de Singapur (**≤1,3**, tratarlo como
+   **política**, no como obligación citable) y el acuerdo **voluntario** de la Asia-Pacific Data
+   Centre Association (**1,4 regional al enero de 2027** con ≥50 % de utilización; **1,45 tropical /
+   1,35 templado al 2035**).
+2. **Medición por pod/nodo** con [sustainable-computing-io/kepler](https://github.com/sustainable-computing-io/kepler)
+   (**Apache-2.0**) y por proceso con [hubblo-org/scaphandre](https://github.com/hubblo-org/scaphandre)
+   (**Apache-2.0**) — **advertencia medida: scaphandre es el más estrellado del tier (2019★) y no
+   tiene push desde 2026-07-19**.
+3. **Desplazamiento temporal** con [Green-Software-Foundation/carbon-aware-sdk](https://github.com/Green-Software-Foundation/carbon-aware-sdk)
+   (**MIT**, rama `dev`) — **con el aviso propio del proyecto de que puede pasar a *maintained* o
+   *archived***; y composición declarativa con [Green-Software-Foundation/if](https://github.com/Green-Software-Foundation/if)
+   (**MIT**). **No** depender de `Green-Software-Foundation/sci` como concesión: **ningún archivo de
+   licencia resuelve** (14 nombres probados) aunque sea la especificación que todos citan.
+4. **Publicar el método junto al número**, porque el número va a estar en el sitio del cliente.
+
+⚠️ **No reconciliado:** el techo de obra nueva japonés (**FY2029 ≤1,3** vs. **julio 2026 ≤1,2**).
+**Corea no arrojó requisito alguno en dos búsquedas: hueco de cobertura declarado.**
+
+### P71 — La defensa de un beneficio fiscal en Brasil (LATAM), y el comprador es **Finanzas**
+
+**Comprador:** **Fiscal/Finanzas**, no Sostenibilidad. Es la inversión de comprador más marcada de
+las cuatro recetas y la razón por la que esta receta **se aprueba más rápido**: del otro lado del
+número hay un tributo suspendido, así que el caso de negocio **se calcula solo**.
+**La obligación:** **REDATA**, aprobada por el Senado a comienzos de septiembre de 2026 y firmada ese
+mes, suspende tributos sobre equipamiento TIC por **cinco años** contra condiciones de energía
+limpia, agua y mercado interno — con **WUE máximo de 0,05 L/kWh, medido anualmente**. ⚠️ Un resumen
+de **diciembre de 2025** la describía como estancada: **fuente desactualizada que sigue circulando**.
+
+**Cableado concreto:**
+1. **El medidor de agua es el activo crítico**, no el de energía: la condición es un **cociente**
+   (litros/kWh), así que **numerador y denominador necesitan la misma granularidad temporal**. La
+   mayoría de las instalaciones instrumenta kWh por minuto y agua por **factura mensual** — ése es
+   el defecto que hace inauditable el 0,05 y es lo primero que hay que arreglar.
+2. **Denominador** desde NetBox + Zabbix/LibreNMS (igual que P68); **numerador** desde caudalímetros,
+   con la misma marca de tiempo.
+3. **Impacto de fabricación**, si el cliente quiere el cuadro completo, con
+   [Boavizta/boaviztapi](https://github.com/Boavizta/boaviztapi) (**AGPL-3.0** — **operar, no
+   redistribuir**), y **declarando el límite por escrito**: su capa de datos
+   (`Boavizta/environmental-footprint-data`, sin archivo de licencia, ODbL **sólo en prosa del
+   README**, último push **2023-02-23**) **advierte en mayúsculas contra usarla para evaluaciones
+   precisas**.
+4. **El entregable es un expediente anual defendible ante el administrador del incentivo**, con traza
+   por medidor y versión de dataset — y se **revende a EMEA** con un solo cambio, porque el WUE ya es
+   uno de los KPI que pide el Anexo II.
+
+**Y la restricción regional honesta:** **cero repositorios de origen LATAM** entre las 36 direcciones
+medidas, igual que APAC. **No busqué Argentina, Colombia ni Perú para este plano**, y el régimen de
+derechos de agua chileno y las reglas de agua brasileñas más allá de REDATA quedan **declarados como
+hueco de cobertura**.
