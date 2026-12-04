@@ -1,7 +1,7 @@
 ---
 industry: technology
 region: Global
-updated: 2026-12-03
+updated: 2026-12-04
 ---
 
 # 🎯 Agentes AI — Technology
@@ -809,3 +809,32 @@ Claude»), **404 en `ls-remote`**. Segundo control negativo del pase: `cnaught/c
 que una nota de prensa de marzo 2026 dice que CNaught liberó, **tampoco resuelve** con ese slug.
 Los dos son el mismo recordatorio: *una descripción con licencia y características no es evidencia
 de existencia; `ls-remote` lo es.*
+
+## Pase 22 (2026-12-04) — el plano de la **reparabilidad y la longevidad del software**: el deber venció hace cuatro meses y **el tier de agentes es cero**, porque el artefacto normativo es un `.docx`
+
+**Censo ancladо ANTES de buscar en web** (19 de 20 términos en CERO sobre los 8 ficheros de esta KB): `repair` 0, `reparab` 0, `durabilit` 0, `ecodesign` 0, `spare part` 0, `LineageOS` 0, `postmarketOS` 0, `iFixit` 0, `longevit` 0, `parts pairing` 0, `refurbish` 0, `obsolescen` 0, `Open Repair` 0, `2024/1799` 0, `firmware update` 0, `end of support` 0, `update period` 0; único distinto de cero, `EOL` 1 (incidental, otro sentido).
+
+**FRONTERA DECLARADA CON EL PASE 15 (PQC):** PQC **NO es territorio virgen** en esta KB (59 apariciones, 9 cabeceras; `CBOM` 32/3; `RSA` 44/5) y por eso **no se reabre**. El pase 15 cubrió el inventario criptográfico y la PKI; este pase cubre el inventario **de piezas, información de reparación y vida del sistema operativo**. Cero solape de vocabulario, comprobado: `crypto agility` 0, `cryptographic inventory` 0, `CNSA` 0.
+
+### El tier de agentes, medido — y la respuesta honesta es que **NO EXISTE un agente de este plano**
+
+No hay ningún agente open source mantenido que razone sobre reparabilidad, piezas de repuesto o vida del soporte. Lo que existe es **capa de investigación** y **capa de herramienta de recuperación de dispositivo**, y se listan como lo que son. **Son 4 filas reales y se dice que son cuatro**, en vez de rellenar hasta cinco.
+
+| Activo | Repo / fuente | Licencia (API) | ★ | Último push | Qué es REALMENTE |
+|---|---|---|---|---|---|
+| Suite de la comunidad de reparación | https://github.com/TheRestartProject/restarters.net | GPL-3.0 | 29 | 2026-12-03 | Lo más vivo del plano: empujado **ayer**. Gestiona eventos de reparación y la captura de datos que alimenta ORDS. No es un agente: es la aplicación que produce el dato |
+| Utilidad de flasheo/recuperación MediaTek | https://github.com/bkerler/mtkclient | GPL-3.0 | 1654 | 2026-11-25 | **El repo más estrellado del plano con diferencia**, y es recuperación de dispositivo a bajo nivel, no cumplimiento. GPL-3.0 ⇒ no empotrable en entregable propietario |
+| Clasificación de fallos por LLM desde reporte textual | arXiv 2507.00742 | n/a (paper) | n/a | 2025-07 | **La única pieza que apunta a un agente de este plano**: 27 modelos abiertos de 1B–72B clasificando fallos de hardware a partir de reportes de usuario. Mejores: `llama-3.3-70b-instruct`, `mistral-small-24b-instruct`, `qwen2.5-32b-instruct` |
+| Banco de reparación de hardware | HWE-Bench (arXiv 2604.14709) | n/a (paper) | n/a | 2026-04 | 417 instancias de PR históricos en Verilog/SystemVerilog y Chisel. Los modelos abiertos van **>23 % por detrás** de los propietarios; el mejor abierto, GLM 5.1, 63,1 % |
+
+### ⚠️ TRES HOMÓNIMOS, Y EL DE ESTA KB ES EL PEOR DE LA FLOTA PORQUE **PARECE DE ESTA KB**
+
+Controles negativos declarados. **NO son activos de este plano** y se registran para que un pase futuro no los compile como tales:
+
+| Falso positivo | Repo | ★ | Qué es de verdad | Por qué engaña aquí |
+|---|---|---|---|---|
+| `mangiucugna/json_repair` | https://github.com/mangiucugna/json_repair | 5149 | Repara JSON malformado **de salidas de LLM** | Es el hit más estrellado de `repair` después de una librería GAN, y en una KB de agentes de IA **parece pertinente**. No lo es |
+| `josdejong/jsonrepair` | https://github.com/josdejong/jsonrepair | 2421 | Repara documentos JSON inválidos | Segundo del mismo homónimo, por si el primero se descarta |
+| `AgentDebugX/AgentDebugX` | https://github.com/AgentDebugX/AgentDebugX | 77 | **MIT** — observabilidad y reparación de fallos **de agentes LLM** | Es el ÚNICO MIT que devuelve una búsqueda de «agente + repair», y repara **agentes**, no dispositivos |
+
+**Medición del homónimo, no estimación:** `repair` ordenado por estrellas devuelve `PaddlePaddle/PaddleGAN` (8037), `json_repair` (5149), `go-fastdfs` (4142), `Nanako0129/sepia` (4023), `bilibilitv1.6.6-repair` (2650), `jsonrepair` (2421), `DBRepair` (1782), `UVtools` (1664) ⇒ **0 de 8 son reparación de dispositivos**. Y el tercer orden: «hardware **bug** repair» es reparación de **código Verilog**, no de hardware.

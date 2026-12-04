@@ -1,8 +1,59 @@
 ---
 industry: technology
 region: Global
-updated: 2026-12-03
+updated: 2026-12-04
 ---
+
+## 2026-12-04 — pase 22: **la concesión está dentro de un `.docx`**, y dos de los tres repos de la alianza apuntan fuera de GitHub
+
+### El hallazgo de bytes del pase: hay que **descomprimir Word** para encontrar la licencia
+
+`openrepair/datastandard` sale `NONE` en la API y **no tiene fichero de licencia** (matcher corregido de retail aplicado al árbol completo: 0 aciertos). La concesión está en `word/document.xml` dentro de `Open Repair Data Standard v0.3.docx` (**28.217 B**), literal: «The Open Repair Data Standard and supporting documentation is licensed under the **Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)**». Conteos dentro del binario: `licen` 8, `CC BY` 2, `XML` **0**, `JSON` 1, `schema` 1.
+
+**Defecto nº 14 de esta KB, y el primero de la flota que NINGÚN instrumento de texto puede ver**: ni SPDX, ni la detección de GitHub, ni `grep` del árbol de trabajo. Sólo un ZIP de Word.
+**Defecto nº 15, en el repo hermano**: `openrepair/data` también es `NONE` y sin fichero de licencia, pero su `tableschema.json` declara `"licenses":[{"name":"CC-BY-SA-4.0",…}]` y el README lo repite en prosa. ⇒ **tres aserciones de la concesión, cero ficheros, `NONE` en la API en ambos.**
+⇒ **La escalera de la flota suma dos sitios**: `LICENSE` → `NOTICE` (retail 23) → prosa del README (technology 21) → **`.docx` binario** → **manifiesto de paquete de datos**.
+
+### El árbol de la norma, medido fichero a fichero — y no hay esquema
+
+Clonado e inventariado: **0 `.json`, 0 `.yaml`, 0 `.yml`, 0 `.xsd`, 0 `.csv`**. Lo que hay: **1 `.docx`**, 6 `.pdf`, 5 `.rst`, 8 `.html`, 19 `.js`, **22 `.woff2` + 22 `.woff`**, 1 `.py`. El directorio generado `_build/` **está versionado** (fuentes y jQuery incluidos), y también `nbproject/private/` — configuración privada de NetBeans commiteada. Rama por defecto **`master`**, no `main`.
+⇒ El repo no es una norma: es un **constructor de documentación** cuya entrada es un `.docx` exportado de Google Docs, tal como dice su propio README («A "docx" format file in the root folder. A Google document may be exported as "docx"»).
+
+### Dónde sí vive el esquema, y **confirma el mecanismo de enterprise 36**
+
+En el repo de **datos**, lado ingestión: **7 `tableschema.json`** (raíz 14.486 B + `quests/{batteries,computers,mobiles,printers,tablets,vacuums}`), perfil Frictionless `tabular-data-package`, 3 recursos, **14 campos** con `constraints` reales: `id` con patrón `^[a-z]+-[0-9]+$` y `unique`, `country` `^[A-Z]{3}$`, `year_of_manufacture` `^[0-9]{4}$`.
+
+### ★ El `enum` que es, de hecho, una taxonomía de incumplimiento regulatorio
+
+`repair_barrier_if_end_of_life` tiene **seis** valores cerrados:
+
+| Valor del `enum` | ¿Es una obligación regulada? | Dónde aterriza |
+|---|---|---|
+| `Spare parts not available` | **Sí** | Ecodiseño: piezas a reparadores en 5–10 días hábiles, hasta 7 años tras fin de ventas |
+| `Spare parts too expensive` | **Sí** | Directiva: precio razonable de las piezas |
+| `No way to open product` | **Sí** | Diseño para desmontaje / emparejamiento de piezas |
+| `Repair information not available` | **Sí** | Deber de dar información de reparación |
+| `Lack of equipment` | **Sí** | Acceso no discriminatorio a software/firmware y herramientas |
+| `Product too worn out` | **No** | El único fin de vida genuino |
+
+⇒ **Cinco de los seis valores son deberes regulados; exactamente uno es un hecho de vida del producto.** Y el vocabulario se fijó en 2017–2021, **antes** de la directiva. *La norma abierta ya tenía el vocabulario controlado del incumplimiento que la UE legisló después.*
+
+### El dato está en Git LFS, y el fallo es SILENCIOSO
+
+`.gitattributes` = `*.csv filter=lfs diff=lfs merge=lfs -text`. Un clon sin `git-lfs` entrega **133 bytes** de puntero donde hay **80.391.622 B** (`oid sha256:c1362071b534…a157`). **Reproducido en este pase**: la primera lectura dio 2 filas y país vacío, sin un solo error. ⇒ *un pipeline de ingesta sin LFS informa «dataset vacío» en vez de fallar.*
+
+### La alianza se está yendo de GitHub, y un censo sólo-GitHub lo lee como muerte
+
+`openrepair` tiene **3 repos** y **dos apuntan fuera**: `openrepair/tools` es una **lápida de 100 bytes** («This repository has moved to Codeberg») y el README de `openrepair/data` manda `ords-extra` a `codeberg.org/zenlan/ords-extra`. El slug `openrepair/ords-extra` da **422 + `ls-remote` fallido**, así que *parece* muerto y **no lo está**.
+⚠️ **`codeberg.org` es inalcanzable desde esta red (CONNECT 403): el destino NO se verificó.** Y el defecto de red suma un **segundo tipo de host**: hasta ahora bloqueaba al publicador legal (`eur-lex`, **duodécimo pase consecutivo de la flota sin texto regulatorio primario**); ahora bloquea **una forja de código**. Tercer host del pase: `sil.gobernacion.gob.mx` **no resuelve** (fuera de los dominios permitidos), y ahí estaba el texto primario de la iniciativa mexicana.
+
+### El gemelo ancestral, y las estrellas coinciden
+
+`TheRestartProject/OpenRepairDataStandard` (NONE, **6★**, push 2020-10-21) y `openrepair/datastandard` (NONE, **6★**, push 2024-05-30) comparten descripción y **el mismo número exacto de estrellas**. La norma migró de organización y **las dos copias siguen vivas** (`ls-remote` OK en ambas); la vigente es la segunda. Registrado para que un pase futuro no las cuente como dos normas.
+
+### `pushed_at` vs. contenido normativo — la divergencia más grande que ha medido esta KB
+
+`openrepair/datastandard` tiene `pushed_at` **2024-05-30**, pero el contenido normativo que entrega está fechado **07-12-2021** dentro del `.docx`. **Dos años y medio de diferencia entre el push y la norma, y cinco años entre la norma y hoy.** Venderlo por su fecha de push sería falso. Sexta reproducción en la flota de la regla del pase 8, y la primera en que la fecha real está **dentro de un binario**.
 
 ## 2026-12-03 — pase 21: **una errata compartida prueba quién copió la licencia de quién** — y el encabezado nombra la licencia equivocada
 

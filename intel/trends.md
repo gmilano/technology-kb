@@ -1,7 +1,7 @@
 ---
 industry: technology
 region: Global
-updated: 2026-12-03
+updated: 2026-12-04
 ---
 
 # 📡 Tendencias — Technology
@@ -2067,3 +2067,76 @@ búsqueda **sobre** documentos de la Comisión, del Consejo y de CARB, **no de l
 7. **La tarifa de Portland General Electric de junio de 2026** (Oregón): fuente secundaria única,
    no confirmada en la orden de la comisión reguladora.
 8. **El módulo `kpidirect` de NetXMS**: existencia en el árbol **sin confirmar** (3 rutas → 404).
+
+## Pase 22 (2026-12-04) — el plano de la **reparabilidad y la longevidad del software**: el deber venció hace cuatro meses, el ámbito es universal, y **no hay código porque no hay esquema**
+
+### 1. El hecho que ordena el plano: **el plazo ya pasó y la mayoría no llegó**
+
+La Directiva (UE) 2024/1799 («derecho a reparar») se adoptó el 13-jun-2024, entró en vigor el 30-jul-2024 y debía estar transpuesta **y aplicándose** el **31-jul-2026**. A la fecha de corte sólo un puñado de Estados miembros había notificado la transposición completa, y se abrieron procedimientos de infracción contra **dieciocho** países (fuentes secundarias fechan el anuncio el 25 de septiembre; ⚠️ **el año no queda explícito en las fuentes alcanzadas: verificar antes de citar en cliente**). La plataforma europea de reparación está prevista **operativa en 2027**, y los Estados deben notificar al menos una medida de fomento de la reparación (p. ej. bonos) antes del **31-jul-2029**.
+
+### 2. **El cumplimiento no es un texto, son VEINTISIETE**
+
+La directiva obliga a los Estados, no directamente a los fabricantes. El producto y las obligaciones son de ámbito UE, pero **el texto al que responde una marca es una de 27 leyes nacionales**, y con la transposición incompleta la divergencia es mayor hoy que antes del plazo. ⇒ *un entregable «de la UE» no existe en este plano: existe un conmutador por jurisdicción.*
+
+### 3. La obligación de software, que es la que toca a esta industria — y es **CONDICIONAL**
+
+El Reglamento (UE) 2023/1670 de ecodiseño aplica desde el **20-jun-2025** y exige, para teléfonos (Anexo II, Parte B, punto 6(a)) y tabletas (Anexo II, Parte D, punto 5(a)): actualizaciones de sistema operativo **gratuitas**, para todas las unidades del modelo con el mismo SO, durante **al menos 5 años** desde el fin de comercialización de la última unidad. Cubre tanto las actualizaciones **voluntarias** como las exigidas por derecho de la Unión.
+**La letra importa: el deber se activa «if they provide» actualizaciones.** No obliga a actualizar; obliga a que, **si actualizas, lo hagas para todos, gratis y durante cinco años**. ⇒ *la obligación la dispara una decisión del propio fabricante, lo que la hace muy difícil de auditar desde fuera y muy fácil de instrumentar desde dentro.*
+Además: piezas críticas a reparadores profesionales en **5–10 días hábiles** y hasta **7 años** tras el fin de ventas, y **acceso no discriminatorio al software o firmware** necesario para la sustitución.
+
+### 4. ★★★ EL HALLAZGO CENTRAL: **lo que recluta código no es la obligación ni el artefacto, es el ESQUEMA**
+
+Probado en el árbol, no inferido. `openrepair/datastandard` — el repo **normativo** del único estándar abierto de datos de reparación — contiene **0 `.json`, 0 `.yaml`, 0 `.yml`, 0 `.xsd`, 0 `.csv`**. Es **un `.docx` de 28.217 B** más 6 PDF, renderizado con Sphinx; su TOC conserva los marcadores de Google Docs (`PAGEREF _vnvjqgrmo7z0`), así que **la fuente de verdad de la norma abierta es un documento de Google**. Conteos dentro del binario: `XML` **0**, `JSON` 1, `schema` 1.
+
+| Plano de la flota | Artefacto normativo | ¿Esquema publicado? | Implementaciones |
+|---|---|---|---|
+| Pilar Dos (enterprise 36) | GIR | **Sí** (`GLOBEXML_V1.0.xsd`) | **10 independientes** |
+| Reparabilidad (este pase) | ORDS / información de reparación | **No** (un `.docx`) | **0 validadores, 0 agentes** |
+
+> **FORMULACIÓN: un deber cuyo artefacto es PROSA no recluta a nadie, por grande que sea el plazo o el ámbito. El discriminador es la legibilidad por máquina, y se comprueba contando `.json`/`.yaml`/`.xsd` en el repo de la propia norma.**
+
+**FALSADOR REGISTRADO:** un plano de cumplimiento con artefacto sólo-prosa que aun así tenga capa de herramientas permisiva, mantenida y >50★. Si aparece, esto cae.
+
+### 5. Y **CONFIRMA a enterprise 36 a grano más fino**: el esquema lo escribe quien INGIERE
+
+enterprise 36 observó que el artefacto obligatorio recluta a la parte que debe **procesarlo**, no a la que debe presentarlo — entre partes distintas (HMRC vs. obligados). Aquí el mismo mecanismo se ve **dentro de una sola organización**: el repo normativo no tiene esquema, y el repo de **datos** tiene **siete `tableschema.json`** (raíz 14.486 B + seis en `quests/`), perfil Frictionless `tabular-data-package`, con `constraints` reales. El documento normativo incluso **describe** un manifiesto «including schema, provider details, licence and description» **y no lo publica**. ⇒ *el esquema aparece del lado de quien tiene que cargar los CSV; especificarlo en prosa no lo materializa.*
+
+### 6. **La norma lleva cinco años congelada mientras se construía el régimen entero encima**
+
+ORDS v0.3 está fechada **`Published: 07-12-2021`** dentro del `.docx` (changelog: v0.1 14-nov-2017, v0.2 dic-2020, v0.3 dic-2021). Entre esa fecha y hoy: ecodiseño 2023/1670 (2023), directiva 2024/1799 (2024), plazo de transposición (2026). **El estándar abierto no se movió.** Y su `pushed_at` (2024-05-30) corresponde al constructor de documentación, no al contenido: **venderlo por la fecha de push sería falso**. Sexta reproducción de la regla del pase 8 en la flota, y la primera en que la fecha real vive **dentro de un binario**.
+
+### 7. ★ El `enum` que ya era una taxonomía de incumplimiento **antes de que existiera la ley**
+
+`repair_barrier_if_end_of_life` tiene seis valores cerrados: `Spare parts not available`, `Spare parts too expensive`, `No way to open product`, `Repair information not available`, `Lack of equipment`, `Product too worn out`. **Cinco de los seis son deberes hoy regulados** (plazos y precio de piezas, diseño para desmontaje/emparejamiento, información de reparación, acceso a herramientas y firmware); **exactamente uno** (`Product too worn out`) es un fin de vida genuino. Vocabulario fijado en 2017–2021, ley en 2023–2026. ⇒ *el dato de la comunidad ya estaba estructurado como evidencia de incumplimiento; lo que falta no es el vocabulario, es el esquema publicado y la herramienta.*
+
+### 8. **El código del plano está en los COCHES y la obligación está en los TELÉFONOS**
+
+Los repos de 2026 enmarcados como derecho a reparar son de automoción y televisores: `jakka351/Opium-Den-OEM` (65★, creado 2026-10-28), `dspl1236/VAG-CP-Docs` (34★, creado 2026-03-15, documenta el *Component Protection* de VW), `gediz/bmw-unified-db` (18★, creado 2026-06-24), `danielcamposramos/sony-bravia-linux` (16★, creado 2026-09-13), `RepairYourTech/schem-sync-portal` (11★, creado 2026-01-28). **Los cinco creados en 2026, ninguno antes.**
+**HONESTIDAD SOBRE LA CAUSA: el cúmulo temporal es real, pero el SECTOR NO COINCIDE con el de la norma europea (aparatos y teléfonos), así que NO se afirma que la directiva lo cause.** El mecanismo que sí encaja con lo medido:
+
+> **Aparece CÓDIGO donde la barrera es un PROTOCOLO que se puede revertir; aparece PAPEL donde la barrera es un DEBER.** El emparejamiento de piezas es la única barrera del plano que es a la vez regulada (Oregón, Washington) y técnicamente reversible — y es exactamente donde están los repos.
+
+### 9. El tier de agentes es **cero**, y conviene decirlo en vez de rellenarlo
+
+No existe agente open source mantenido de reparabilidad. Lo utilizable es investigación: arXiv 2507.00742 evalúa **27 modelos abiertos de 1B–72B** clasificando fallos de hardware desde **reportes textuales de usuario** (mejores: `llama-3.3-70b-instruct`, `mistral-small-24b-instruct`, `qwen2.5-32b-instruct`), y HWE-Bench mide que los modelos abiertos van **>23 %** por detrás de los propietarios en tareas de hardware (mejor abierto GLM 5.1, 63,1 %).
+
+### 10. 🔴 **CERO repos permisivos en todo el plano**, y la empresa de reparación del mundo es la trampa
+
+De 15 filas del substrato: 4 copyleft (GPL-3.0 ×3, GPL-2.0 ×1), 4 `NOASSERTION`, 7 `NONE`. **Ni un MIT, ni un Apache-2.0, ni un BSD.** Y `user:iFixit` (113 repos) *parece* desmentirlo: sí tiene MIT — `pulldasher` (panel de PR de GitHub), `Matryoshka` (caché PHP), `git-scripts` — **todo infraestructura, cero reparación**; su código de dominio es GPL-3.0 y legacy (`iFixitAndroid`, `iFixit-iOS` sin empujar en siete años) o `NOASSERTION` (`FixHub`).
+⇒ **Filtrar por licencia sin filtrar por dominio produce un inventario que parece lleno y está vacío.** Reproduce la Tendencia 67 de esta KB (licencia de contenido, filtro permisivo = cero) y la endurece: aquí el permisivo existe, pero sólo fuera del dominio.
+
+### 11. **SEXTO TIPO DE GATE PARA EL CATÁLOGO DE LA FLOTA: EL GATE DE LA AUSENCIA DE ESQUEMA**
+
+Tras acreditación (DSA art. 40), incorporación/nacionalidad (CAC), certificación/lista aprobada (DPP/AMWA), el incumbente a éxito (retail 23) y el artefacto de esquema controlado por un tercero (enterprise 36), este plano añade uno por **defecto**: **no hay ninguna barrera de entrada, y por eso no hay nada.** Sin esquema no hay blanco de conformidad; sin blanco de conformidad nadie puede *declararse* conforme; sin eso no hay diferenciación y nadie construye. **Se dislodga publicando el esquema que la norma sólo describe** — no con una licencia mejor ni con más producto.
+
+### 12. El defecto de red, **DUODÉCIMO pase consecutivo**, y ahora alcanza a una FORJA
+
+`eur-lex.europa.eu` sigue sin resolver desde esta red (**CONNECT tunnel 403**, con host de control conectando normalmente): **doce pases seguidos de la flota sin texto regulatorio primario.** Nuevo este pase: **`codeberg.org` también da CONNECT 403** — el bloqueo ya no afecta sólo al publicador legal, sino a **una forja de código** a la que este plano está migrando activamente; y **`sil.gobernacion.gob.mx` no resuelve** (fuera de los dominios permitidos de la sesión), que es donde estaba el texto primario de la iniciativa mexicana. Los tres quedan como **huecos declarados de cobertura, no como inexistencias**.
+
+### 13. No citable / marcado para re-chequeo
+
+- **Australia: NO citar** que exista puntuación de reparabilidad obligatoria para teléfonos, portátiles y tabletas desde enero de 2026. Lo afirma un blog y **lo contradicen dos fuentes**; no se pudo verificar en fuente oficial australiana.
+- **El año de los 18 procedimientos de infracción** (anuncio «25 de septiembre») no está explícito en las fuentes alcanzadas.
+- **«LATAM es el segundo productor de residuos electrónicos tras EE.UU.»**: la fuente está corrompida en el extracto. **No usar.**
+- **Recuento de estados de EE.UU. con ley de reparación**: las fuentes dan 8, 9, 13 y 23. **Dar rango con el alcance nombrado, nunca una cifra sola.**
+- Texto primario **no leído** en ningún caso: directiva, reglamento de ecodiseño e iniciativa mexicana (ver punto 12).

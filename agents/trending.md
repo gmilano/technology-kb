@@ -1,8 +1,53 @@
 ---
 industry: technology
 region: Global
-updated: 2026-12-03
+updated: 2026-12-04
 ---
+
+## 2026-12-04 — pase 22: **no es la obligación lo que recluta código, es el ESQUEMA** — un deber vencido, ámbito universal, y cero agentes
+
+**El plano:** reparabilidad y longevidad del software (derecho a reparar / ecodiseño). Censo anclado antes de buscar: 19 de 20 términos en CERO en esta KB.
+
+**El hecho que ordena el pase.** La Directiva (UE) 2024/1799 venció su transposición el **31-jul-2026 — hace cuatro meses** — con procedimientos de infracción abiertos contra **dieciocho** Estados miembros, y el Reglamento (UE) 2023/1670 obliga desde el **20-jun-2025** a dar actualizaciones de sistema operativo **gratis durante ≥5 años** tras el fin de comercialización. Deber vencido, ámbito universal, sanción real. **Y el tier de agentes de este plano es CERO.**
+
+### La tesis del pase, y **CONFIRMA al pase 36 de enterprise en vez de refutarlo** — pero a grano más fino
+
+enterprise 36 formuló: *el artefacto obligatorio recluta a la parte que debe PROCESARLO, no a la que debe presentarlo*. Aquí el mecanismo se observa **dentro de una sola organización**, que es una prueba más limpia que la de enterprise:
+
+- `openrepair/datastandard` — el repo **normativo**, lado publicador — contiene **0 ficheros `.json`, 0 `.yaml`, 0 `.yml`, 0 `.xsd`, 0 `.csv`**. Es **un `.docx` de 28.217 B** más 6 PDF, renderizados con Sphinx. El TOC conserva los identificadores de marcador de Google Docs (`PAGEREF _vnvjqgrmo7z0`): **la fuente de verdad de la norma abierta es un Google Doc**.
+- `openrepair/data` — el repo de **datos**, lado ingestión — contiene **SIETE `tableschema.json`** (raíz de 14.486 B + seis en `quests/`), paquete Frictionless `tabular-data-package`, con tipos, `constraints` y `enum`.
+
+⇒ **El esquema ejecutable lo escribe quien tiene que CARGAR los CSV, nunca el organismo que publica la norma.** El documento normativo incluso *describe* un manifiesto «including schema, provider details, licence and description» — **y no publica ningún esquema**. El esquema está especificado en prosa y nunca materializado como artefacto.
+
+### ★★★ FORMULACIÓN NUEVA PARA LA FLOTA, Y ES FALSABLE EN UN COMANDO
+
+> **No es la obligación lo que recluta desarrolladores, ni siquiera el artefacto: es el ESQUEMA LEGIBLE POR MÁQUINA. Un deber cuyo artefacto es PROSA no recluta a nadie, por grande que sea el plazo o el ámbito.**
+
+La comparación directa, con las dos mediciones de la flota:
+
+| Plano | Artefacto normativo | ¿Esquema publicado? | Implementaciones independientes |
+|---|---|---|---|
+| Pilar Dos (enterprise 36) | GIR | **Sí** — `GLOBEXML_V1.0.xsd` | **10** |
+| Reparabilidad (este pase) | Información de reparación / ORDS | **No** — un `.docx` | **0 validadores, 0 agentes** |
+
+**Y la norma lleva CINCO AÑOS congelada**: ORDS v0.3 está fechada `Published: 07-12-2021` dentro del propio documento (changelog: v0.1 14-nov-2017, v0.2 dic-2020, v0.3 dic-2021). La UE construyó un régimen entero encima — 2023/1670 en 2023, 2024/1799 en 2024, plazo en 2026 — y **el estándar abierto de datos de reparación no se movió**. El repo se empujó en 2024-05-30, pero eso fue el constructor de documentación, no el contenido normativo.
+
+**EL TEST, EN UN COMANDO:** contar `.json`/`.yaml`/`.xsd` en el repo de la propia norma. Si da 0, no esperes capa de código, y no lo llames «mercado inmaduro»: es **ausencia de blanco de conformidad**.
+**FALSADOR REGISTRADO:** un plano de cumplimiento cuyo artefacto normativo sea sólo prosa y que aun así tenga una capa de herramientas permisiva, mantenida y con >50 estrellas. Si aparece, esta formulación cae.
+
+### El tier de agentes, dicho sin rellenar
+
+**Cero agentes del plano.** Lo que hay es un *paper* utilizable (arXiv 2507.00742: 27 modelos abiertos de 1B–72B clasificando fallos de hardware desde reportes textuales de usuario; mejores `llama-3.3-70b-instruct`, `mistral-small-24b-instruct`, `qwen2.5-32b-instruct`) y un banco que mide la brecha (HWE-Bench: los abiertos **>23 %** por detrás en tareas de hardware). **Son dos papers y dos herramientas, y se dice que son cuatro filas, no cinco.**
+
+### 🔴 El homónimo de este pase es el más peligroso que ha medido la flota, **porque parece pertenecer a esta KB**
+
+`repair` ordenado por estrellas: **0 de 8 aciertos son reparación de dispositivos**, y **dos son reparadores de JSON de salidas de LLM** — `mangiucugna/json_repair` (5.149★) y `josdejong/jsonrepair` (2.421★). En una KB de agentes de IA eso **no se lee como un falso positivo, se lee como un hallazgo**. Serie de la flota: retail 23 (`tenan`→multi-tenant), enterprise 35 (`egress`→red), enterprise 36 (`GloBE`→el icono), **technology 22 (`repair`→JSON de LLM)**.
+
+**Y un tercer orden nuevo:** «hardware **bug** repair» (HWE-Bench, 417 instancias) es reparación de **código Verilog/Chisel**, y `AgentDebugX` (**MIT**, 77★) repara **agentes LLM**. ⇒ *el único MIT que devuelve «agente + repair» no tiene nada que ver con reparar nada físico.*
+
+### Y el contador de búsqueda mintió por tres órdenes de magnitud
+
+`repairability` devuelve `total_count` = **48.149**. Muestreados los 8 primeros: mtkclient, jsonrepair, cassandra-reaper, ammonia, UVtools, json_repair, DBRepair, pcapfix ⇒ **0 de 8 pertinentes**. GitHub casó el lexema `repair`, no la palabra. **El contador no discrimina nada: MUESTREAR, NUNCA CONTAR.** Sondas de control que sí sirven: `parts pairing` (120) y `repair data standard` (25).
 
 ## 2026-12-03 — pase 21: **ocho repos en cinco meses, ninguno sobre 1 estrella, y uno que vivió cuatro minutos** — la obligación recluta, pero todavía no retiene
 

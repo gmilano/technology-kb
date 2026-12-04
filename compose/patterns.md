@@ -1,7 +1,7 @@
 ---
 industry: technology
 region: Global
-updated: 2026-12-03
+updated: 2026-12-04
 ---
 
 # 🧩 Patrones de composición — Technology
@@ -2328,3 +2328,53 @@ de **diciembre de 2025** la describía como estancada: **fuente desactualizada q
 medidas, igual que APAC. **No busqué Argentina, Colombia ni Perú para este plano**, y el régimen de
 derechos de agua chileno y las reglas de agua brasileñas más allá de REDATA quedan **declarados como
 hueco de cobertura**.
+
+## Recetas del pase 22 (2026-12-04) — el plano de la reparabilidad y la longevidad del software
+
+### P72 — **Publicar el esquema que la norma sólo describe** (la receta base del plano, y la única que dislodga el gate)
+
+**El hueco, medido:** `openrepair/datastandard` describe en prosa un paquete de datos «including schema, provider details, licence and description» y **no publica ningún esquema** (0 `.json`, 0 `.yaml`, 0 `.xsd` en el árbol). El esquema ejecutable existe, pero vive en el repo de **datos** (`openrepair/data`, 7 `tableschema.json`) y nadie lo presenta como el blanco de conformidad que es.
+
+**Qué se construye, concretamente:**
+1. Tomar los **14 campos** del `tableschema.json` raíz de `openrepair/data` como base normativa de facto, con sus `constraints` reales: `id` `^[a-z]+-[0-9]+$` + `unique`, `country` `^[A-Z]{3}$`, `year_of_manufacture` `^[0-9]{4}$`, `product_category_id` `^[0-9]{1,2}$`.
+2. Publicar un **JSON Schema / Frictionless** versionado y un **validador CLI** permisivo (es código propio: no hereda el CC BY-SA del dato).
+3. Añadir los seis `enum` de `repair_barrier_if_end_of_life` como **codelist citable**, y los cuatro de `repair_status`.
+4. Emitir informe de conformidad por fichero: campo, fila, restricción violada.
+
+**Por qué es vendible:** sin blanco de conformidad nadie puede declararse conforme, y por eso el plano tiene 0 validadores y 0 agentes. Quien publique el esquema **define la conformidad** del plano.
+**Frontera de licencia, obligatoria en la propuesta:** el **validador** puede ser MIT/Apache-2.0; los **datos** son **CC BY-SA 4.0** por imposición del propio estándar («Supplied data must be licensed under…»), así que **un dataset derivado se contamina con ShareAlike**. Se entrega el código como producto y el dato como referencia, nunca al revés.
+**Trampa operativa que hay que escribir en el runbook:** los CSV están en **Git LFS** (`*.csv filter=lfs`); sin `git-lfs` el clon entrega **133 bytes** de puntero en lugar de **80.391.622 B** y el pipeline mide un dataset vacío **sin lanzar error**.
+
+### P73 — **El clasificador de barrera: de texto libre del usuario al `enum` que es evidencia de incumplimiento** (NA + EMEA)
+
+**La pieza que encaja, y las dos mitades están verificadas.** ORDS trae **619.873 registros** (416.282 eee / 203.591 non-eee, a fin de jul-2026) con un campo **`problem` de texto libre** y un campo **`repair_barrier_if_end_of_life` de seis valores cerrados**. Y arXiv 2507.00742 evalúa **27 modelos abiertos de 1B–72B** haciendo exactamente esa tarea: clasificar fallos de hardware **desde reportes textuales de usuario**, con mejores resultados en `llama-3.3-70b-instruct`, `mistral-small-24b-instruct` y `qwen2.5-32b-instruct`.
+
+**Cómo se cablea:**
+1. Corpus de entrenamiento/evaluación: el `problem` de ORDS como entrada, el `repair_barrier_if_end_of_life` como etiqueta. **El dato ya viene etiquetado por la comunidad de reparación**: no hay que anotar de cero.
+2. Modelo abierto de la gama media (24B–70B) servido en infraestructura del cliente; **HWE-Bench advierte que los abiertos van >23 % por detrás en tareas de hardware**, así que se mide antes de prometer.
+3. Salida: **cinco de los seis valores del `enum` son deberes regulados** (plazos y precio de piezas, imposibilidad de apertura, falta de información de reparación, falta de herramientas). La clasificación **no es telemetría: es evidencia atribuible a una obligación concreta.**
+4. Agregación por marca, modelo, país (`country` ISO3) y `event_date` ⇒ serie temporal de barreras por fabricante.
+
+**Para quién:** un regulador o una asociación de consumidores que necesita mostrar patrones; un fabricante que quiere saber qué dirá ese análisis **antes** de que lo publique otro. **Y hay que decir el sesgo:** son datos de eventos comunitarios de reparación, no una muestra representativa del mercado.
+
+### P74 — **El conmutador de emparejamiento de piezas, que se cumple en el FIRMWARE y no en un PDF** (la receta de North America)
+
+**La única obligación del plano entero que aterriza dentro del dispositivo.** Washington **HB 1483** (1-ene-2026) prohíbe el emparejamiento de piezas **y** los avisos engañosos sobre piezas de terceros **que no se pueden descartar**; Oregón **SB 1596** lo prohíbe desde dispositivos fabricados a partir de 1-ene-2025 con aplicación escalonada hasta **2027**; Colorado (1-ene-2026), Connecticut (1-jul-2026) y Texas **HB 2963** (1-sep-2026, **excluyendo grandes electrodomésticos con electrónica embebida**) completan el conmutador. California obliga a **7 años** de materiales de reparación; Oregón no fija plazo.
+
+**El entregable es una matriz de decisión que el firmware consulta, no un informe:** `(estado de venta × categoría de producto × fecha de fabricación) → {aceptar pieza de tercero, permitido avisar, aviso descartable obligatorio, plazo de materiales}`. Seis fechas distintas y dos exclusiones específicas ⇒ tabla de reglas con vigencias, no condicionales en el código.
+
+**Referencia técnica del mecanismo, y es automoción:** `dspl1236/VAG-CP-Docs` (34★, `NOASSERTION`, creado 2026-03-15) documenta el *Component Protection* del grupo Volkswagen, que **es** emparejamiento de piezas; `gediz/bmw-unified-db` (18★) aporta base de ECU y códigos de fallo. **`NOASSERTION` ⇒ se leen para entender el mecanismo; no se redistribuyen.**
+**Y el aviso de alcance:** el recuento de estados con ley de reparación se reporta como **8, 9, 13 o 23** según el agregador. En la propuesta se cuenta el universo del cliente, nunca se cita una cifra sola.
+
+### P75 — **El inventario de ventana de soporte: instrumentar la obligación condicional antes de que la pregunten** (la receta de EMEA)
+
+**La obligación es condicional, y ahí está la ventaja.** El Reglamento (UE) 2023/1670 no obliga a actualizar: obliga a que **si** se provee una actualización de SO (voluntaria o legalmente exigida), sea **gratuita, para todas las unidades del modelo con el mismo SO, y disponible ≥5 años** desde el fin de comercialización de la última unidad (Anexo II, Parte B 6(a) teléfonos; Parte D 5(a) tabletas). Más: piezas críticas a reparadores profesionales en **5–10 días hábiles** y hasta **7 años** tras fin de ventas, y **acceso no discriminatorio a software/firmware**.
+
+**Lo que se construye, y ninguna plataforma abierta lo tiene** (medido: `repairability` **0** y `spare part` **0** sobre `odoo/odoo`):
+1. **Registro de modelo** con la fecha de *fin de comercialización de la última unidad* — que es el reloj real y casi nunca está en el ERP.
+2. **Matriz modelo × versión de SO × unidades afectadas**, porque el deber alcanza a *todas* las unidades del modelo con el mismo SO.
+3. **Reloj de piezas** por referencia crítica: 5–10 días hábiles de servicio y vencimiento a 7 años tras fin de ventas.
+4. **Registro de acceso de reparadores** al firmware, con prueba de no discriminación.
+5. Conmutador por **27 leyes nacionales**: la directiva obliga a los Estados, y con transposición incompleta y **18 procedimientos de infracción** abiertos, el texto aplicable es nacional.
+
+**Dónde se apoya lo que ya existe:** Odoo aporta el flujo con **cinco addons de reparación reales** (`addons/repair/`, `mrp_repair/`, `pos_repair/`, `purchase_repair/`, `l10n_din5008_repair/`, verificados en `models/repair.py` y `models/repair_service_line.py`). **Odoo es `NOASSERTION` en la API y LGPL en la práctica: la capa propia se construye como módulo encima, no como fork.** Para el lado de activos: GLPI (GPL-3.0, 6.708★) o Snipe-IT (**AGPL-3.0**, 15.327★, **slug nuevo `grokability/snipe-it`** — el viejo `snipe/snipe-it` da 422). **AGPL en servicio de red obliga a liberar el servicio: para un entregable propietario, GLPI antes que Snipe-IT.**

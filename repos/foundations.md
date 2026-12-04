@@ -1,7 +1,7 @@
 ---
 industry: technology
 region: Global
-updated: 2026-12-03
+updated: 2026-12-04
 ---
 
 # 🏗️ Repos fundacionales — Technology
@@ -1686,3 +1686,72 @@ metodologías «no son transparentes y tienen márgenes de error muy grandes». 
 usarla para evaluaciones precisas**. Ese es el mecanismo del hueco, medido en bytes y no deducido.
 → Y añade un **sitio nuevo** a la búsqueda de licencias de la flota: tras `LICENSE*`, `COPYING*` y
 `NOTICE` (pase 23 de retail), ahora también **la prosa del README**.
+
+## Pase 22 (2026-12-04) — el substrato de la **reparabilidad**: 15 filas, **CERO permisivas**, y la concesión de la norma vive **dentro de un documento de Word binario**
+
+Todas las filas: metadatos por `search/repositories` con el calificador `repo:`, y **liveness re-resuelta con `git ls-remote` al publicar**. `repos/{owner}/{repo}` está fuera del alcance de esta sesión y devuelve 403; el calificador `repo:` sí funciona, y queda anotado como el instrumento que hay que usar.
+
+| Repo | Licencia (API) | ★ | Push | Creado | Qué aporta / por qué está aquí |
+|---|---|---|---|---|---|
+| https://github.com/bkerler/mtkclient | GPL-3.0 | 1654 | 2026-11-25 | 2026-01-18 | Flasheo y recuperación MediaTek. **88 % de las estrellas del plano (1.654 de 1.880) están en esta fila** |
+| https://github.com/jakka351/Opium-Den-OEM | NONE | 65 | 2026-10-29 | 2026-10-28 | Herramientas abiertas para vehículos chinos, enmarcado explícitamente como derecho a reparar. **Creado hace cinco semanas** |
+| https://github.com/dspl1236/VAG-CP-Docs | NOASSERTION | 34 | 2026-11-13 | 2026-03-15 | **La pieza conceptual del plano**: documenta el *Component Protection* del grupo Volkswagen, que ES emparejamiento de piezas — el mecanismo exacto que Oregón y Washington prohibieron |
+| https://github.com/TheRestartProject/restarters.net | GPL-3.0 | 29 | 2026-12-03 | 2018-07-03 | Suite de la comunidad de reparación. **Empujado ayer**: lo más vivo del plano |
+| https://github.com/openrepair/data | NONE | 21 | 2026-10-21 | 2020-04-14 | **El dato del plano**: 619.873 registros (416.282 eee / 203.591 non-eee), actualizado oct-2026 con datos a fin de jul-2026 |
+| https://github.com/gediz/bmw-unified-db | NOASSERTION | 18 | 2026-10-04 | 2026-06-24 | Base unificada de ECU de BMW: diagnóstico y códigos de fallo |
+| https://github.com/danielcamposramos/sony-bravia-linux | GPL-2.0 | 16 | 2026-11-30 | 2026-09-13 | Revival de televisores BRAVIA pre-Android. **El único GPL-2.0 del plano** |
+| https://github.com/RepairYourTech/schem-sync-portal | NOASSERTION | 11 | 2026-07-10 | 2026-01-28 | Portal de esquemas. Descripción literal: «Keep Right to Repair Alive» |
+| https://github.com/TheRestartProject/Fixometer | GPL-3.0 | 10 | 2018-10-09 | — | **ARCHIVADO**, y su propio README redirige a `restarters.net`. Migración documentada, no abandono silencioso |
+| https://github.com/openrepair/datastandard | NONE | 6 | 2024-05-30 | 2019-10-14 | ORDS v0.3. Rama por defecto **`master`**, no `main`. Ver más abajo: **no contiene ningún esquema** |
+| https://github.com/TheRestartProject/OpenRepairDataStandard | NONE | 6 | 2020-10-21 | — | **Gemelo ancestral** del anterior: misma descripción y **exactamente las mismas 6 estrellas**, otra organización. La norma migró de org y las dos copias sobreviven |
+| https://github.com/TheRestartProject/RepairDirectory | GPL-3.0 | 6 | 2024-10-20 | 2017-08-09 | Directorio de negocios de reparación de confianza |
+| https://github.com/TheRestartProject/environmental-impact-data | NONE | 3 | 2021-08-27 | 2021-08-27 | Peso y emisiones CO2e por reparación: **el dato que convierte una reparación en un número reportable** |
+| https://github.com/petzi53/repairData | NOASSERTION | 1 | 2021-10-22 | 2021-10-18 | Paquete R sobre ORDS **v0.21** — dos versiones por detrás de la v0.3 vigente |
+| https://github.com/openrepair/tools | NONE | 0 | 2026-08-25 | — | **LÁPIDA**: README de 100 bytes que dice «This repository has moved to Codeberg». Sin descripción en la API |
+
+### ★★★ LA CIFRA QUE DECIDE LA VENTA: **CERO REPOS PERMISIVOS EN TODO EL PLANO**
+
+De 15 filas: **4 copyleft** (GPL-3.0 ×3, GPL-2.0 ×1), **4 `NOASSERTION`**, **7 `NONE`**. **Ni un solo MIT, Apache-2.0 ni BSD.** El filtro con el que Globant construye devuelve **el conjunto vacío**, y no por falta de búsqueda: es la propiedad del plano.
+
+**Y LA TRAMPA QUE LO HACE PEOR — `user:iFixit` (113 repos) PARECE DESMENTIRLO Y NO LO DESMIENTE.** iFixit sí publica MIT… en lo que no es reparación:
+
+| Repo de iFixit | Licencia | ★ | Push | Dominio real |
+|---|---|---|---|---|
+| https://github.com/iFixit/iFixitAndroid | GPL-3.0 | 174 | 2025-12-09 | App Android **legacy** (así se describe) |
+| https://github.com/iFixit/iFixit-iOS | GPL-3.0 | 170 | 2019-01-12 | App iOS, sin empujar en **siete años** |
+| https://github.com/iFixit/FixHub | NOASSERTION | 49 | 2026-05-01 | Recursos del soldador FixHub |
+| https://github.com/iFixit/pulldasher | **MIT** | 37 | 2026-12-02 | **Panel de pull requests de GitHub** |
+| https://github.com/iFixit/Matryoshka | **MIT** | 23 | 2026-11-25 | **Librería de caché PHP** |
+| https://github.com/iFixit/git-scripts | **MIT** | 17 | 2023-05-31 | **Scripts de ramas de git** |
+
+⇒ **Un filtro permisivo sobre la empresa de reparación más conocida del mundo devuelve cuatro repos MIT y CERO capacidad de reparación.** El permisivo existe en la organización, pero **sólo sobre las partes que no son el dominio**. Es el aviso de instrumento más fuerte del pase: *filtrar por licencia sin filtrar por dominio produce un inventario que parece lleno y está vacío.*
+
+### ⚠️ Y el proveedor que debería ser el tier de referencia publica **tres repos**
+
+`user:Fairphone` = **3 repos**, y es el fabricante cuyo producto entero es la reparabilidad: `android_device_fairphone_FP5` (NONE, 34★, push **2023-12-26**, árbol TWRP), `fairphone-moments` (NOASSERTION, 34★, 2026-09-16), `fairphone-switch-button-settings` (NONE, 13★, 2026-11-25). **Ninguno es stack de reparación.** No hay capa open source del fabricante reparable.
+
+### 🔴 DEFECTO DE METADATOS DE LICENCIA **Nº 14 Y Nº 15** — Y EL Nº 14 ES EL PRIMERO DE LA FLOTA QUE EXIGE **DESCOMPRIMIR UN BINARIO**
+
+`openrepair/datastandard` sale `NONE` en la API y **no tiene fichero de licencia** (buscado con el matcher corregido de retail, `^(licen[cs]e|copying|unlicense|notice)[^/]*$`, sobre el árbol completo: 0 aciertos). La concesión **existe** y es inequívoca, y está **dentro de `word/document.xml` de un `.docx` de 28.217 B**:
+
+> «The Open Repair Data Standard and supporting documentation is licensed under the Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0).»
+
+**Nº 14: NINGÚN escáner SPDX, NINGUNA detección de GitHub y NINGÚN `grep` del árbol de trabajo encuentra esto.** Hay que abrir un ZIP de Word. Medido dentro del documento: `licen` 8 apariciones, `CC BY` 2, `XML` **0**, `JSON` 1, `schema` 1.
+
+**Nº 15: la concesión legible por máquina vive en un manifiesto Frictionless.** `openrepair/data` también sale `NONE` y tampoco tiene fichero de licencia, pero su `tableschema.json` declara `"licenses": [{"name": "CC-BY-SA-4.0", "path": "https://creativecommons.org/licenses/by-sa/4.0/"}]`, y el README lo repite en prosa. **Tres aserciones independientes de la misma concesión, cero ficheros de licencia, y la API dice `NONE` en los dos repos.**
+
+⇒ **Añade DOS sitios nuevos a la escalera de la flota**, que ya iba `LICENSE` canónico → `NOTICE` (retail 23) → **prosa del README** (technology 21) → ahora **documento Word binario** y **manifiesto de paquete de datos**.
+
+### La consecuencia comercial, que es ShareAlike y es dura
+
+El propio documento normativo **impone** la licencia aguas abajo: «Supplied data must be licensed under the Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)». Y deja la cuestión comercial abierta por escrito: «As the Data Standard evolves, licensing will be reviewed in order to best address the potential commercial use of the data by third parties».
+⇒ **La capa de DATOS no entra en un entregable propietario sin contaminarlo con ShareAlike.** El código construido *alrededor* sí. Esa frontera hay que decirla en la propuesta, no descubrirla en la auditoría.
+
+### ⚠️ Dos límites de censo declarados, porque un censo sólo-GitHub los cuenta como ausencia
+
+1. **`openrepair/ords-extra` NO está muerto: se fue de GitHub.** El calificador `repo:` devuelve **422 — cannot be searched** y `ls-remote` falla, pero **dos READMEs vivos** (`openrepair/data` y la lápida `openrepair/tools`) apuntan a `codeberg.org/zenlan/ords-extra`. **`codeberg.org` es inalcanzable desde esta red (CONNECT 403), así que el destino NO se verificó.** Dos de los tres repos GitHub de la Alianza apuntan fuera de GitHub: **la organización está migrando de forja.**
+2. **`user:postmarketOS` devuelve 422**: la capa de longevidad de SO para teléfonos vive en GitLab, fuera de todo censo GitHub. **No es ausencia, es frontera del instrumento.**
+
+### El dato está en **Git LFS**, y un clon ingenuo lee CERO filas sin decirlo
+
+`.gitattributes` = `*.csv filter=lfs diff=lfs merge=lfs -text`. Un `git clone --filter=blob:none --depth 1` entrega un **puntero de 133 bytes** donde debería haber el CSV; el fichero real pesa **80.391.622 B** (`oid sha256:c1362071b53405619e1fa89f8a0b6d0c6ebdfec71b6002e3458223654a29a157`). **Me pasó a mí en este pase**: la primera lectura del CSV devolvió 2 filas y 1 país vacío. ⇒ *cualquier pipeline sin `git-lfs` instalado mide un dataset vacío y no lanza ningún error.*

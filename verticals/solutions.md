@@ -1,7 +1,7 @@
 ---
 industry: technology
 region: Global
-updated: 2026-12-03
+updated: 2026-12-04
 ---
 
 # 🏭 Verticales de partida — Technology
@@ -622,3 +622,34 @@ natural de integración, y **no encontré esquema público ni herramienta abiert
 `OpenRemote/openremote` entró en la medición por el lado de gestión energética y es un caso de
 instrumento: el buscador devuelve **422 — cannot be searched** y el repo **está vivo** en
 `ls-remote`, así que queda registrado como vivo y **sin métricas obtenibles**.
+
+## Pase 22 (2026-12-04) — el tier vertical de la reparabilidad: **el ERP abierto SÍ gestiona la reparación como TRABAJO y no sabe nada de ella como OBLIGACIÓN**
+
+Y esto **invierte el resultado del pase 36 de enterprise**, donde el mismo ERP daba cero. El método es idéntico; la respuesta es la contraria. Por eso se mide, no se asume.
+
+| Plataforma | Repo | Licencia (API) | ★ | Push | Qué cubre del plano |
+|---|---|---|---|---|---|
+| Odoo | https://github.com/odoo/odoo | NOASSERTION | 56313 | 2026-12-04 | **CINCO addons de reparación reales**: `addons/repair/`, `addons/mrp_repair/`, `addons/pos_repair/`, `addons/purchase_repair/`, `addons/l10n_din5008_repair/`, con modelos Python verificados (`models/repair.py`, `models/repair_service_line.py`) |
+| GLPI | https://github.com/glpi-project/glpi | GPL-3.0 | 6708 | 2026-12-03 | Inventario de activos y mesa de ayuda: el lado de *qué equipos hay y cuándo caducan*, no el de reparabilidad |
+| ERPNext | https://github.com/frappe/erpnext | GPL-3.0 | 41851 | 2026-12-04 | Mantenimiento de activos y órdenes de trabajo |
+| Snipe-IT | https://github.com/grokability/snipe-it | AGPL-3.0 | 15327 | 2026-12-03 | Gestión de activos de TI. **OJO AL SLUG: la organización se renombró de `snipe/` a `grokability/`**; el slug viejo devuelve 422 |
+
+### Lo que el tier SÍ tiene y lo que NO, medido con sondas separadas
+
+| Sonda sobre `odoo/odoo` | `total_count` | Veredicto tras MUESTREAR |
+|---|---|---|
+| `repair` | 677 | **REAL**: devuelve `addons/mrp_repair/models/repair.py` y cuatro addons más |
+| `repair_order` | 197 | **CONTAMINADO**: los 8 primeros aciertos son **todos `i18n/*.po`** (fr_BE, fr_CA, es_CL, pl, my, mn, sl, hi) |
+| `spare part` | **0** | No existe |
+| `repairability` | **0** | No existe |
+
+⇒ **El ERP abierto más implantado del mundo gestiona la reparación como una ORDEN DE TRABAJO y no tiene un solo campo sobre reparabilidad ni sobre disponibilidad de piezas.** Esa es exactamente la frontera del encargo: la pieza de flujo ya está construida y es gratis; **la pieza de cumplimiento no existe en ninguna plataforma abierta** y es lo que hay que construir encima.
+
+### 🔴 Y la trampa del `.po` se reproduce por QUINTA vez en la flota — pero esta vez **escondía un VERDADERO positivo**
+
+enterprise 36 midió `GloBE repo:odoo/odoo` → 244 aciertos, **todos** la palabra «globe» en `.po` e iconos, y la capacidad **no existía**. Aquí `repair_order` → 197 aciertos, **todos `.po`**… y la capacidad **sí existe**, visible sólo al muestrear **otra** consulta.
+**REGLA CORREGIDA PARA LA FLOTA: un acierto contaminado por catálogos de traducción NO prueba ausencia, igual que no prueba presencia. Obliga a UNA SEGUNDA SONDA con otro término antes de concluir en cualquiera de los dos sentidos.** Un censo que hubiera parado en `repair_order` habría declarado a Odoo vacío estando lleno — el error inverso del de enterprise 36, con el mismo instrumento.
+
+### La plataforma que el plano **no** tiene
+
+No existe plataforma abierta que produzca el expediente de la Directiva 2024/1799 ni el de ecodiseño: **ninguna gestiona plazos de piezas (5–10 días hábiles / 7 años tras fin de ventas), ni la ventana de ≥5 años de actualizaciones de sistema operativo, ni el acceso no discriminatorio a firmware.** Lo buscado y vacío queda declarado como búsqueda, no como inexistencia probada: `repairability` 0 y `spare part` 0 sobre `odoo/odoo`; y Snipe-IT, GLPI y ERPNext son inventario y mantenimiento, no conformidad de reparabilidad.

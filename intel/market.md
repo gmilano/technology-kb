@@ -1,7 +1,7 @@
 ---
 industry: technology
 region: Global
-updated: 2026-12-03
+updated: 2026-12-04
 ---
 
 # 🗺️ Mapa de mercado — Technology
@@ -790,6 +790,28 @@ para alcances 1 y 2 es VOLUNTARIA en el ciclo 2026** y desglosa por fuente de em
 (electricidad, combustibles, refrigerantes) — o sea que el **esquema de destino existe y es
 estable**, que es la condición que vuelve automatizable un artefacto. **Es el hueco más monetizable
 de la región.**
+
+#### Pase 22 (2026-12-04) — reparabilidad: **la región con MÁS derecho vigente de las cuatro, y la única donde el emparejamiento de piezas ya está prohibido**
+
+Rompe el patrón habitual de esta KB: aquí Norteamérica no va por detrás de EMEA, va **por delante en obligación ejecutable**, y lo hace estado por estado.
+
+| Jurisdicción | Norma | En vigor | Lo que fija |
+|---|---|---|---|
+| Washington | HB 1483 | **1-ene-2026** | Prohíbe el emparejamiento de piezas **y** los avisos engañosos sobre piezas de terceros **que no se pueden descartar** |
+| Colorado | ley de reparación | **1-ene-2026** | Electrónica de consumo |
+| Connecticut | ley de reparación | **1-jul-2026** | Electrónica de consumo |
+| Texas | HB 2963 | **1-sep-2026** | Equipo electrónico digital. **Excluye los grandes electrodomésticos con electrónica embebida**. Primer estado de mayoría republicana en aprobarla |
+| Oregón | SB 1596 | 1-ene-2025 | **Primera prohibición de emparejamiento de piezas de EE.UU.**; aplica a dispositivos fabricados desde 1-ene-2025, con aplicación escalonada **hasta 2027** |
+| California | SB 244 | vigente | Exige mantener materiales de reparación disponibles **7 años** (Oregón no fija plazo) |
+
+**Federal: no hay.** El *Fair Repair Act* (HR 7404 / S 3821) se reintrodujo en **feb-2026** y no se encontró evidencia de aprobación.
+
+⚠️ **CIFRA CON RANGO Y ALCANCE NOMBRADO, porque las fuentes no coinciden:** el número de estados con alguna ley de reparación se reporta como **8, 9, 13 o 23** según el agregador, porque unos cuentan sólo electrónica de consumo y otros incluyen sillas de ruedas, maquinaria agrícola y vehículos. **Nunca presentar una sola cifra**; si el cliente necesita dimensión, se cuenta SU universo: estados donde vende × categorías de producto × fecha de entrada en vigor.
+
+**Dónde está el trabajo, y es REMEDIACIÓN DE PRODUCTO, no informe.** La prohibición del emparejamiento de piezas no se cumple con un documento: obliga a cambiar el **firmware** para que una pieza legítima de tercero funcione y para que ningún aviso no descartable la señale. Es la única obligación del plano entero que aterriza **dentro del dispositivo**. Y es exactamente lo que `dspl1236/VAG-CP-Docs` (34★) documenta del lado de automoción.
+
+**Oportunidad, dicha con su límite:** el conmutador por estado (seis fechas distintas entre ene-2025 y sep-2026, con exclusiones propias en Texas y plazo de 7 años sólo en California) es un problema de reglas por jurisdicción con fechas, que es la forma que esta KB ya sabe vender. Lo que **no** hay es ninguna plataforma abierta que lo modele: medido, `repairability` y `spare part` dan **0** sobre `odoo/odoo`.
+
 ### EMEA
 
 > **Actualización del pase 10 (2026-11-23).**
@@ -1540,6 +1562,32 @@ componente del entregable.** Si no está escrito, por defecto es quien integró.
 
 **Nota de honestidad sobre fuentes:** todas las fechas legales de este bloque son **secundarias**
 (véase el bloque de GRADO DE FUENTE). `eur-lex.europa.eu` devolvió **HTTP 000** otra vez.
+
+#### Pase 22 (2026-12-04) — reparabilidad: **el plazo venció hace cuatro meses, hay 18 infracciones abiertas, y el cumplimiento son 27 textos**
+
+| Instrumento | Fechas | Lo que obliga |
+|---|---|---|
+| Directiva (UE) 2024/1799 | Adoptada 13-jun-2024 · vigor 30-jul-2024 · **transposición y aplicación 31-jul-2026 (VENCIDO)** · plataforma UE **2027** · medidas de fomento notificadas antes de **31-jul-2029** | Derecho a reparar; obliga a los **Estados**, no directamente a los fabricantes |
+| Reglamento (UE) 2023/1670 (ecodiseño) | Aplica desde **20-jun-2025** | **≥5 años de actualizaciones de SO gratis** tras fin de comercialización (Anexo II, Parte B 6(a) teléfonos; Parte D 5(a) tabletas); piezas críticas en **5–10 días hábiles** hasta **7 años** tras fin de ventas; **acceso no discriminatorio a software/firmware** |
+
+**El estado real de la transposición:** sólo un puñado de Estados había notificado transposición completa al vencer el plazo, y se abrieron procedimientos de infracción contra **dieciocho** países (⚠️ el **año** del anuncio del 25 de septiembre no está explícito en las fuentes alcanzadas: **verificar antes de citar**). ⇒ **el entregable no es «cumplir la directiva», es un conmutador de 27 leyes nacionales**, y la divergencia es hoy mayor que antes del plazo.
+
+### ★ El caso que explica por qué no hay herramienta de puntuación: **la Comisión vetó el índice nacional**
+
+Francia construyó el único índice calculado del plano y **los teléfonos quedaron fuera**:
+
+| Producto | Índice de durabilidad francés | Desde |
+|---|---|---|
+| Televisores | **Obligatorio**, nota sobre 10 con pictograma de reloj de arena | 8-ene-2025 |
+| Lavadoras | **Obligatorio**, misma escala | 8-abr-2025 |
+| **Teléfonos y tabletas** | **ABANDONADO** | — |
+
+Francia recibió un **dictamen desfavorable de la Comisión Europea** para teléfonos y tabletas y retiró el proyecto para no duplicar la norma europea; desde **jun-2025** la **etiqueta energética europea** ocupa ese lugar para teléfonos y tabletas, con sus propios criterios (reparabilidad, resistencia de batería, resistencia a golpes, impermeabilidad). Sanciones DGCCRF del índice francés: hasta **15.000 €**. Siguientes categorías previstas en 2026: bicicletas eléctricas, robots de cocina, aparatos de peinado y altavoces.
+
+⇒ **La puntuación calculada no desapareció: SUBIÓ de nivel nacional a nivel UE.** Por eso no existe herramienta abierta de índice de reparabilidad para teléfonos: el único Estado que iba a exigirla fue frenado, y el sustituto europeo es una etiqueta, no un número abierto con fórmula publicada.
+
+**Oportunidad:** la obligación de software (≥5 años de actualizaciones de SO, gratis, para todas las unidades del modelo) es **de esta industria** y es **condicional** — se dispara «if they provide» una actualización. Instrumentarla desde dentro (qué modelos, qué SO, qué ventana, qué unidades) es un problema de inventario de ciclo de vida que **ninguna plataforma abierta cubre**, y es auditable desde fuera sólo con dificultad: ventaja para quien lo construya antes de que se le pregunte.
+
 ### APAC
 
 > **Actualización del pase 10 (2026-11-23) — el mapa regulatorio, por país y con fechas.**
@@ -2212,6 +2260,24 @@ entregable: el artefacto que se vende acá es **defendible y publicable**, no co
 - **Oferta de software: CERO repositorios de origen APAC** en las 36 direcciones medidas. La región
   **escribió el techo y no publicó la implementación** — inversa exacta de lo que pasa con el
   substrato de medición, que es casi todo NA/EMEA.
+
+#### Pase 22 (2026-12-04) — reparabilidad: **dos países, dos formas de VOLUNTARIO, y una afirmación de prensa que NO se pudo verificar**
+
+**India — hay portal e índice propuesto, pero NO hay derecho vinculante.** El Gobierno mantiene un *Right to Repair Portal* y aceptó en **may-2025** una propuesta de **Repairability Index** para mostrarse en punto de venta, comercio electrónico y mediante códigos QR. Pero en **feb-2026** el propio Gobierno declaró que **no existe una disposición específica de la Consumer Protection Act que exija esa visualización**, y un artículo académico de 2026 describe el enfoque indio como **predominantemente voluntario**. ⇒ *existe el artefacto (el índice) y no existe el deber: el inverso exacto del caso europeo, donde existe el deber y no existe el artefacto legible por máquina.*
+
+**Australia — las fuentes se contradicen y se declara como no citable.**
+
+| Afirmación | Fuente | Veredicto |
+|---|---|---|
+| Puntuación de reparabilidad **obligatoria** para teléfonos, portátiles y tabletas desde **ene-2026** | un blog | ⚠️ **NO CITAR** — contradicha por dos fuentes y no verificable en fuente oficial |
+| **No** hay ley específica de derecho a reparar para electrónica de consumo | guía de consumo | Coherente con el resto |
+| La recomendación de etiquetado de la Productivity Commission (2021) **sigue estancada** para electrónica; el piloto de etiquetado **no se implementó** | informe de situación | Coherente |
+| Maquinaria **agrícola**: los Tesoreros estatales y territoriales acordaron el **28-nov-2025** extender el marco a ese sector | guía de consumo | **El único avance firme localizado** |
+
+⇒ **El movimiento real en Australia está en maquinaria agrícola, no en electrónica de consumo.** Es la misma forma que el hallazgo de suministro del pase: el código y el derecho aparecen donde la pieza es un **protocolo y una máquina**, no donde es un teléfono.
+
+**HUECOS DECLARADOS DE APAC, no ausencias probadas:** China, Japón, Corea y Singapur **no se cubrieron** en este plano; no se buscó su régimen de reparabilidad ni su capa de suministro. **La capa de suministro APAC que sí apareció es de automoción y de persona física**: `jakka351/Opium-Den-OEM` (65★, herramientas abiertas para vehículos chinos, **sin licencia**, creado 2026-10-28).
+
 ### LATAM
 
 > **Actualización del pase 10 (2026-11-23) — el estado legislativo, corregido por país.**
@@ -2993,6 +3059,25 @@ Perú** para este plano, y **no encontré las reglas de agua de Brasil más all�
 REDATA** ni el detalle del régimen de derechos de agua chileno. **Oferta de software: CERO
 repositorios de origen LATAM** en las 36 direcciones medidas — igual que APAC, y por una vez el cero
 no es el de LATAM solo.
+
+#### Pase 22 (2026-12-04) — reparabilidad: **una iniciativa que cita a la UE como modelo, y el texto primario NO se pudo leer**
+
+**México es lo único localizado, y está en trámite.** Se presentó al Congreso una **iniciativa con proyecto de decreto** para anclar el «derecho a reparar» en la legislación mexicana, con fecha de sesión **25-jun-2026**, y **cita expresamente la directiva europea como modelo**. **No hay ley aprobada.** Una fuente sectorial anterior confirma que México sólo tiene iniciativas.
+
+⚠️ **TEXTO PRIMARIO NO LEÍDO, Y LA CAUSA ES DE RED:** el PDF de la iniciativa está en `sil.gobernacion.gob.mx` y **el host no resuelve desde esta sesión** (fuera de los dominios permitidos), con los dos instrumentos probados. Queda como **hueco declarado**: el articulado, las obligaciones concretas sobre piezas, información y firmware, y la fecha de entrada en vigor **no se verificaron**.
+
+**Brasil: no se encontró NADA.** Ninguna ley ni iniciativa de derecho a reparar apareció en la búsqueda de este plano. **Es un hueco de cobertura, no una ausencia probada** — y es notable porque Brasil fue la excepción que SÍ legisló en el plano de Pilar Dos (enterprise 36) y en el del expediente del consumidor (CDC). **Lectura obligada para el próximo pase: bases de la Câmara y el Senado.**
+
+**Huecos declarados del resto de la región:** Argentina, Chile, Colombia, Perú y Centroamérica **no localizados** en este plano.
+
+⚠️ **NO CITAR**: la afirmación de que la región es el segundo productor de residuos electrónicos tras EE.UU. aparece en un extracto **corrompido** de la propia iniciativa mexicana y no se pudo confirmar.
+
+### Suministro LATAM: **uno, y es el mejor activo técnico de su tipo en el plano**
+
+`danielcamposramos/sony-bravia-linux` — **GPL-2.0**, 16★, creado 2026-09-13, empujado 2026-11-30 — se describe literalmente como *right-to-repair revival* de televisores BRAVIA pre-Android. Es **el único repo del plano con licencia copyleft clásica explícita** y uno de los cinco nacidos en 2026. **GPL-2.0 ⇒ referencia y aprendizaje sí; empotrado en entregable propietario, no.**
+
+**La forma de la oportunidad en LATAM, dicha sin inflarla:** aquí no hay deber vigente que vender, así que el encargo no es cumplimiento. Lo que hay es **(a)** fabricantes y retailers de la región que exportan a la UE y a los estados de EE.UU. con prohibición de emparejamiento de piezas — para ellos el trabajo es el conmutador por jurisdicción descrito en Norteamérica y EMEA; y **(b)** una iniciativa mexicana que copia el modelo europeo, lo que hace que el trabajo hecho para la UE sea **reutilizable por anticipado** si avanza. Esa es una ventaja de antigüedad, no un mercado existente, y así debe presentarse.
+
 ## Posicionamiento Globant
 
 | Palanca | Por qué es defendible |
