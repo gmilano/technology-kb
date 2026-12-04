@@ -1755,3 +1755,70 @@ El propio documento normativo **impone** la licencia aguas abajo: «Supplied dat
 ### El dato está en **Git LFS**, y un clon ingenuo lee CERO filas sin decirlo
 
 `.gitattributes` = `*.csv filter=lfs diff=lfs merge=lfs -text`. Un `git clone --filter=blob:none --depth 1` entrega un **puntero de 133 bytes** donde debería haber el CSV; el fichero real pesa **80.391.622 B** (`oid sha256:c1362071b53405619e1fa89f8a0b6d0c6ebdfec71b6002e3458223654a29a157`). **Me pasó a mí en este pase**: la primera lectura del CSV devolvió 2 filas y 1 país vacío. ⇒ *cualquier pipeline sin `git-lfs` instalado mide un dataset vacío y no lanza ningún error.*
+
+## Pase 23 (2026-12-04) — el substrato de la **garantía de edad**: **11 filas reales**, y la licencia se parte exactamente por la FRONTERA COMERCIAL
+
+**20 direcciones resueltas por `git ls-remote` el 2026-12-04, 0 muertas. 10 licencias leídas por bytes
+con `sha256`.** El substrato de este plano tiene una propiedad que no había aparecido en 22 pases:
+**está partido en dos mitades con licencias opuestas, y el corte cae justo donde está el cliente.**
+
+### ★★★ La partición que decide el negocio: **CARTERA = copyleft · VERIFICADOR = permisivo**
+
+Mismo organismo (Comisión Europea), mismo blueprint, mismas semanas:
+
+- **Lado CARTERA** (la app que sostiene el CIUDADANO): **EUPL-1.2**, que es **copyleft recíproco**.
+- **Lado VERIFICADOR** (lo que ejecuta la PLATAFORMA OBLIGADA): **Apache-2.0**, permisivo.
+
+**Y el cliente de Globant es la PARTE QUE CONFÍA — la plataforma obligada a preguntar la edad — no el
+ciudadano. El componente que le corresponde es el permisivo.** Por eso este plano **sí es
+construible**, al contrario de lo que sugería la primera lectura de las estrellas.
+**Hay que escribirlo en la propuesta:** reutilizar el lado cartera **contamina el entregable con
+EUPL-1.2** (reciprocidad, y con cláusula de compatibilidad hacia AGPL/GPL); reutilizar el lado
+verificador, no. **No se bifurca la app de la cartera para un entregable propietario.**
+
+### Tier A — el formato de cable **ISO/IEC 18013-5 (mdoc/mDL)**: 7 filas, **7/7 PERMISIVAS**
+
+**Este es el tier que importa, y existe porque hay un ESQUEMA CITABLE detrás** (ver la formulación del
+pase 23 en `agents/trending.md`). Son implementaciones **independientes** del formato que la compuerta
+de edad presenta y verifica. **Son 7 filas y se dice que son 7.**
+
+| Repo | Licencia | ★ | Último empuje | Lenguaje | Qué aporta a una compuerta de edad |
+|---|---|---|---|---|---|
+| [procivis/one-core](https://github.com/procivis/one-core) | **Apache-2.0** (leído: 11.340 B, `d3685c06c1d8`) | 164 | **2026-12-04** | Rust | **El más completo y el más estrellado del tier:** emitir, sostener y verificar credenciales en cualquier dispositivo. Núcleo reutilizable para el lado verificador. |
+| [spruceid/isomdl](https://github.com/spruceid/isomdl) | **Apache-2.0** (leído: 11.357 B, `58d1e17ffe51`, fichero `LICENSE-APACHE`) | 18 | **2026-12-04** | Rust | Implementación de ISO/IEC 18013-5 de referencia práctica. **La biblioteca más limpia para el parseo/validación del mdoc.** |
+| [stelauconseil/mdoc-web-verifier](https://github.com/stelauconseil/mdoc-web-verifier) | **Apache-2.0** | 8 | 2026-11-13 | TypeScript | Lector y verificador mDL/mdoc **en el navegador**. Es el camino corto a una demo de compuerta sin backend. |
+| [tripledownab/tessio-verifier](https://github.com/tripledownab/tessio-verifier) | **Apache-2.0** | 4 | **2026-12-04** | C#/.NET | **Verificador .NET explícitamente para la cartera de identidad de la UE, del lado PARTE QUE CONFÍA.** La fila más alineada con el obligado, y nació hace semanas. |
+| [georgepadayatti/mdoc](https://github.com/georgepadayatti/mdoc) | **Apache-2.0** | 2 | 2026-03-14 | Go | Implementación Go de ISO 18013-5/7. Útil si el cliente ya opera Go; **poca tracción, evaluar antes de depender.** |
+| [sirosfoundation/siros-verifier-cli](https://github.com/sirosfoundation/siros-verifier-cli) | **BSD-2-Clause** | 0 | 2026-11-05 | — | Verificador CLI de proximidad BLE para **depurar** mdoc. **Herramienta de banco de pruebas, no de producción** — y es justo lo que falta cuando se integra en presencia física. |
+| [sriharifortitude/eudicheck](https://github.com/sriharifortitude/eudicheck) | **MIT** | 0 | 2026-11-29 | — | Verifica presentaciones de la cartera de la UE: **SD-JWT VC e ISO 18013-5**. Cubre los dos formatos a la vez; **recién nacido y sin tracción: se lee, no se adopta.** |
+
+### Tier B — el blueprint de la Comisión Europea: 4 filas, y **la normativa no trae esquema**
+
+| Repo | Licencia | ★ | Último empuje | Qué es, y la trampa |
+|---|---|---|---|---|
+| [eu-digital-identity-wallet/av-doc-technical-specification](https://github.com/eu-digital-identity-wallet/av-doc-technical-specification) | **CC-BY-4.0** (API: `NOASSERTION`; fichero de **227 B**, `8e7a9299a281`, que **nombra** la licencia en prosa sin token SPDX) | 99 | 2026-09-02 | **El repo normativo. 25 ficheros, 0 `.json`, 0 `.yaml`, 0 `.xsd`.** El anexo A («Age Verification Profile») es **un `.md` de 1.131.871 B**; hay además un modelo de amenazas de 67.667 B y un anexo B de ZKP. **Es PROSA: no hay blanco de conformidad ejecutable.** Base legal declarada: **DSA art. 28**. |
+| [eu-digital-identity-wallet/av-app-android-wallet-ui](https://github.com/eu-digital-identity-wallet/av-app-android-wallet-ui) | **EUPL-1.2** (leído: 13.957 B, `922e7e3be8ed`) ⚠️ **COPYLEFT** | **309** (52 forks) | 2026-11-07 | Implementación de referencia Android. **El propio repo avisa de que el blueprint no cubre todo lo necesario para producción, y que hay que personalizarlo antes de publicar.** ⚠️ **No bifurcar para entregable propietario.** |
+| [eu-digital-identity-wallet/av-app-ios-wallet-ui](https://github.com/eu-digital-identity-wallet/av-app-ios-wallet-ui) | **EUPL-1.2** (leído: 13.961 B, `7fe97aa18fcf` — mismo texto que el Android más BOM y una línea en blanco) ⚠️ **COPYLEFT** | 20 | 2026-10-15 | Equivalente iOS, Swift. **Nótese el desnivel 309 vs 20: la atención del plano está en Android.** |
+| [eu-digital-identity-wallet/av-verifier-ui](https://github.com/eu-digital-identity-wallet/av-verifier-ui) | **Apache-2.0** (leído: 9.425 B, `30251107b551`; **declarado además en cabecera SPDX del README**, conformidad REUSE) ✅ **PERMISIVO** | **no indexado** (`repo:` → **HTTP 422**, pero `ls-remote` resuelve `7cb50392`) | 2026-06-22 | **LA FILA MÁS IMPORTANTE DEL PASE PARA GLOBANT: el frontend del servicio VERIFICADOR, del lado del obligado, y es Apache-2.0.** 46 ficheros. Último commit: *«feat(trust-info): adapt UI to verifier trust_info report»*. ⚠️ **La API de búsqueda no lo ve: si se audita el plano sólo con la API, esta pieza DESAPARECE.** |
+
+### Lo que NO existe, medido, y es el centro del negocio
+
+- **CERO implementaciones independientes del perfil de la Comisión.** Las únicas implementaciones del
+  blueprint son las del propio publicador. **El esquema invita; la implementación de referencia
+  desplaza.**
+- **CERO repos del lado del OBLIGADO para el régimen de EE.UU. de tiendas de aplicaciones**, que es el
+  único régimen del plano que obliga a la **tienda** y al **sistema operativo** a propagar una señal de
+  edad al desarrollador. Es un deber entre dos partes comerciales **sin proveedor abierto**.
+- **CERO repos latinoamericanos del plano**, pese a que Brasil tiene la norma más estricta de las
+  cuatro regiones (ver `intel/market.md`). **La región que legisló más duro es la que menos código
+  publicó.**
+- **CERO esquemas en el repo normativo** (0 `.json`/`.yaml`/`.xsd` en 25 ficheros).
+
+### ⚠️ Hueco DECLARADO, no ausencia probada
+
+`ageverification.dev` **está fuera de los dominios permitidos de esta sesión** y no pudo leerse. Por
+eso **no se pudo resolver el nombre real** del *verifier backend*, del servicio *issuer* de
+atestaciones de edad ni del *cinema demo*. Probé cinco nombres plausibles por `ls-remote`
+(`av-verifier-backend`, `av-issuer`, `av-age-attestation-issuer`, `av-cinema-verifier`,
+`av-verifier-frontend`) y **los cinco dieron DEAD**. **No afirmo que no existan: afirmo que no pude
+resolver sus nombres, y el Tier B queda por tanto INCOMPLETO.**

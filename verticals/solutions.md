@@ -653,3 +653,73 @@ enterprise 36 midió `GloBE repo:odoo/odoo` → 244 aciertos, **todos** la palab
 ### La plataforma que el plano **no** tiene
 
 No existe plataforma abierta que produzca el expediente de la Directiva 2024/1799 ni el de ecodiseño: **ninguna gestiona plazos de piezas (5–10 días hábiles / 7 años tras fin de ventas), ni la ventana de ≥5 años de actualizaciones de sistema operativo, ni el acceso no discriminatorio a firmware.** Lo buscado y vacío queda declarado como búsqueda, no como inexistencia probada: `repairability` 0 y `spare part` 0 sobre `odoo/odoo`; y Snipe-IT, GLPI y ERPNext son inventario y mantenimiento, no conformidad de reparabilidad.
+
+## Pase 23 (2026-12-04) — el tier vertical de la garantía de edad: **la única compuerta de edad que trae una plataforma abierta implementa justo el mecanismo que Brasil PROHIBIÓ**
+
+**Medido sobre los árboles reales, no sobre la documentación:** clones `--filter=blob:none --depth 1`
+y recuento de rutas por `git ls-tree -r`.
+
+### ★★★ Moodle: **SÍ trae una compuerta de edad — y es AUTODECLARACIÓN, que es exactamente lo ilegal**
+
+`moodle/moodle`, **68.665 ficheros.** Recuento de rutas: `age-verification` 0, `ageverification` 0,
+`age_verification` 0, `age-assurance` 0, `agecheck` 0. **Pero `minor` da 12 y, atribuidas una por una,
+3 son REALES** (las otras 9 son bibliotecas de Google vendorizadas: `OutdatedMinorVersionInfo`,
+`ListMinorVersionsResponse`, `ParentalStatusTargetingOptionDetails` — demografía de Google Ads, no
+protección de menores):
+
+- `public/login/digital_minor.php`
+- `public/auth/classes/output/digital_minor_page.php`
+- `public/lib/templates/auth_digital_minor_page.mustache`
+
+**Leído el código, el mecanismo es inequívoco:** existe `\core_auth\digital_consent` con
+`is_age_digital_consent_verification_enabled()`, una caché `presignup` con una bandera `isminor`, y una
+página terminal que al menor le muestra **datos de contacto de soporte**. Es la compuerta de **edad de
+consentimiento digital** del RGPD art. 8: **el usuario DECLARA su edad y su país, y Moodle consulta la
+edad de consentimiento de ese país.**
+
+**★ Y AHÍ ESTÁ EL HALLAZGO VENDIBLE: la autodeclaración es precisamente el mecanismo que la ECA Digital
+brasileña (Ley 15.211/2025, en vigor desde el 2026-03-17) ELIMINÓ, exigiendo verificación contra datos
+oficiales del Estado; y es el que el estándar «altamente efectivo» de Ofcom NO acepta.**
+
+⇒ **Toda instalación de Moodle que atienda menores en Brasil o en el Reino Unido es NO CONFORME POR
+DISEÑO, y no se arregla con una opción de configuración: hace falta un módulo.** Es el hallazgo de
+mayor valor comercial inmediato del pase, porque **el obligado ya tiene la plataforma puesta, ya tiene
+el punto de inserción escrito (`digital_consent`) y lo que tiene puesto es justo lo que falla.**
+
+### ★★ Keycloak: **trae el mdoc (43 rutas) y NO trae compuerta de edad (0 rutas)**
+
+`keycloak/keycloak`, **13.692 ficheros.** `age-verification` 0 · `age-assurance` 0 · `agecheck` 0 ·
+`minor` **0** · `parental` **0** · `18013` 0 · **`mdoc` 43 y son REALES**: un paquete
+`org.keycloak.mdoc` con `CborUtil`, `MdocAlgorithm`, `MdocCose`, `MdocCredential`, `MdocDeviceKey`,
+`MdocIssuerSignedDocument`, `MdocNamespacedClaims`, `MdocValidityInfo` **y sus tests**
+(`MdocCredentialCreationAndSigningTest`).
+
+> **LA FONTANERÍA DE CREDENCIALES YA ESTÁ DENTRO DEL IAM ABIERTO MÁS USADO. LA COMPUERTA DE EDAD, NO.
+> Eso define el entregable con precisión quirúrgica: no es un IAM nuevo, es un módulo de compuerta
+> sobre el `org.keycloak.mdoc` que Keycloak ya mantiene.**
+
+**Y es el patrón inverso al de Moodle, lo que hace la pareja especialmente útil:** Moodle tiene la
+**compuerta** sin el **mecanismo**; Keycloak tiene el **mecanismo** sin la **compuerta**. **La receta
+P79 en `compose/patterns.md` cablea exactamente esas dos mitades.**
+
+### El resto del tier, con los bloqueos de siempre y uno nuevo
+
+| Plataforma | Licencia | ¿Compuerta de edad? | Lectura |
+|---|---|---|---|
+| [moodle/moodle](https://github.com/moodle/moodle) | **GPL-3.0** | **SÍ, y por autodeclaración** (3 ficheros reales) | El punto de inserción existe y el mecanismo es el equivocado. **GPL-3.0: el módulo es derivado ⇒ presupuéstalo desde la propuesta.** |
+| [keycloak/keycloak](https://github.com/keycloak/keycloak) | **Apache-2.0** | **NO** (0 rutas), pero **sí mdoc** (43 rutas) | **La mejor base del tier: permisiva, y ya habla el formato de cable.** |
+| [eu-digital-identity-wallet/av-verifier-ui](https://github.com/eu-digital-identity-wallet/av-verifier-ui) | **Apache-2.0** | **Es el verificador mismo** | Del lado del obligado. ⚠️ Invisible para la API de búsqueda (422). |
+| [procivis/one-core](https://github.com/procivis/one-core) | **Apache-2.0** | Emisión/tenencia/verificación | 164★, empujado el 2026-12-04. Núcleo para el lado verificador. |
+| Odoo / ERPNext / Dolibarr | AGPL-3.0 (dual) / GPL-3.0 / GPL | **No buscado módulo a módulo** | **HUECO DECLARADO, NO AUSENCIA PROBADA.** No se midió: un ERP no es el sistema de registro de este plano. |
+
+**El sistema de registro de este plano NO es un ERP ni un CRM: es el IAM.** Es la primera vez en esta
+KB que el tier vertical correcto es la gestión de identidad y acceso, y por eso los bloqueos habituales
+de Odoo/ERPNext son **irrelevantes** acá en vez de ser el obstáculo.
+
+### ⚠️ Ruido medido en este mismo tier, para que nadie lo repita
+
+Los 2 aciertos de `mdoc` sobre `moodle/moodle` son **BASURA**:
+`GoogleCloudDocumentaiV1TrainProcessorVersionRequestCusto`**mDoc**`umentExtractionOptions.php` y
+`HTML.Custo`**mDoc**`type.txt`. **`mdoc` es subcadena de `customDocument` y de `CustomDoctype`.**
+Lo mismo con los 5 aciertos de `parental` en Moodle: **todos** son `DisplayVideo/` y `SA360/` de la
+API de Google Ads. **Las rutas se atribuyen una por una o no se cuentan.**

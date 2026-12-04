@@ -2140,3 +2140,98 @@ Tras acreditación (DSA art. 40), incorporación/nacionalidad (CAC), certificaci
 - **«LATAM es el segundo productor de residuos electrónicos tras EE.UU.»**: la fuente está corrompida en el extracto. **No usar.**
 - **Recuento de estados de EE.UU. con ley de reparación**: las fuentes dan 8, 9, 13 y 23. **Dar rango con el alcance nombrado, nunca una cifra sola.**
 - Texto primario **no leído** en ningún caso: directiva, reglamento de ecodiseño e iniciativa mexicana (ver punto 12).
+
+## Pase 23 (2026-12-04) — el plano de la **garantía de edad**: un plano, un deber, **dos artefactos normativos y resultados opuestos**
+
+## 75. **Un plano de cumplimiento no tiene UN artefacto normativo: tiene una PILA — y medir el de arriba siempre dice «prosa»**
+
+El pase 22 dejó un test de un comando: *contar `.json`/`.yaml`/`.xsd` en el repo de la propia norma; si
+da 0, no esperes capa de código*. Este plano lo dispara y **no por la razón que el test suponía**.
+
+El repo normativo de la Comisión Europea (`av-doc-technical-specification`) tiene **25 ficheros, 0
+`.json`, 0 `.yaml`, 0 `.xsd`** — el anexo normativo es **un `.md` de 1.131.871 B** — y pese a eso el
+plano tiene **329★ de implementación de referencia viva**. Pero las implementaciones
+**independientes** no se agrupan alrededor de ese documento: se agrupan alrededor de **ISO/IEC
+18013-5**, el formato de cable, que sí es un esquema citable. **Siete implementaciones independientes,
+en cinco lenguajes, 7 de 7 permisivas, tres empujadas el día de la medición.**
+
+> **El instrumento político (directiva, reglamento, blueprint) es PROSA POR DEFINICIÓN. Hay que BAJAR
+> hasta el formato de cable al que apunta. El esquema que recluta código es el que un implementador
+> debe satisfacer BYTE A BYTE.** La ley del pase 22 se sostiene; lo que estaba mal era **a qué nivel de
+> la pila se aplicaba la medición**.
+
+**Falsador del pase 22, auditado conjunto por conjunto:** pedía «prosa + mantenido + >50★ +
+**permisivo**». La realidad dio **prosa ✓, mantenido ✓, 309★ ✓, permisivo ✗ (EUPL-1.2)**. **Tres de
+cuatro. Lo que salvó la ley es el conjunto que decide el negocio.**
+
+## 76. **Quién publica el esquema determina la licencia del plano entero — y los reguladores no son permisivos**
+
+Cuando el esquema lo publica un **organismo de normalización** (ISO), las implementaciones son de
+terceros y salen **permisivas**: Apache-2.0, BSD-2-Clause, MIT, **7 de 7**. Cuando el **regulador
+publica su propia implementación de referencia**, ésta lleva **su licencia institucional** — EUPL-1.2
+para la Comisión Europea, copyleft recíproco — **y además desplaza a los independientes: nadie
+reescribe lo que el regulador mantiene gratis.** Medido: **CERO implementaciones independientes del
+perfil de la Comisión.**
+
+**★ Y la licencia se parte EXACTAMENTE por la frontera comercial, dentro del mismo organismo y las
+mismas semanas:** lado **CARTERA** (lo que sostiene el ciudadano) **EUPL-1.2 copyleft**; lado
+**VERIFICADOR** (lo que ejecuta la plataforma obligada) **Apache-2.0 permisivo**. **El cliente de
+Globant es la parte que confía, y le toca la mitad permisiva. El plano es construible — pero sólo de un
+lado, y hay que decir de cuál.**
+
+## 77. 🔴 **El tier de ELUSIÓN le saca ~17x al de cumplimiento, y eso convierte la «eficacia» en un requisito de arquitectura**
+
+**5.714★ de herramientas para derrotar la verificación de edad** (`Simple-YouTube-Age-Restriction-Bypass`
+2.468★ MIT · `k-id-age-verifier` 1.774★ sin licencia · `age-verification-bypass` 1.472★ MIT,
+**empujado el día de la medición**) **frente a 329★** de la implementación de referencia de la UE.
+Más `DoesItAgeVerify` (1.893★, BSD-2-Clause), que **audita públicamente** qué sistemas operativos
+abiertos verifican edad.
+
+**Los dos huecos de cumplimiento que midieron terceros dejan de ser desidia y pasan a tener causa:**
+Reuters abrió **50 cuentas** declarando 16 años en Australia y **sólo Kick** pidió prueba;
+CGI.br/NIC.br halló **21 de 25** servicios sin verificación en el registro en Brasil.
+
+> **Consecuencia que va en la propuesta, no en el apéndice: el entregable no es una integración, es
+> EVIDENCIA DE EFICACIA frente a un adversario activo, mantenido y permisivo. Y el regulador ya lo
+> escribió en ese idioma: Ofcom exige demostrar que el método es «altamente efectivo», no haberlo
+> instalado.**
+
+## 78. **LATAM va PRIMERA en este plano, y es la primera vez que esta KB lo mide así**
+
+Brasil, **ECA Digital (Ley 15.211/2025), en vigor desde el 2026-03-17**, es **más estricta que la UE**
+en el punto que más cuesta implementar: **elimina la autodeclaración de edad y exige verificación
+contra datos oficiales del Estado**, además de vincular las cuentas de menores de 16 a sus
+representantes legales, prohibir la publicidad comportamental dirigida a menores y exigir informes
+semestrales de transparencia. **El blueprint europeo, en cambio, es un puente voluntario hasta que las
+carteras EUDI estén disponibles.**
+
+**★ La inversión completa del patrón de la flota:** 22 pases de esta KB y varios de las hermanas
+registraron LATAM como la región peor servida y con oferta cero. **Acá LATAM es la que legisló más
+duro — y sigue teniendo CERO repos regionales del plano.** No es la misma observación: antes la
+ausencia de oferta acompañaba a la ausencia de deber; **ahora hay deber fuerte, obligado solvente,
+plazo vencido y oferta cero. Eso no es un mercado inmaduro: es un hueco de proveedor.**
+
+## 79. ⚠️ **`repo:` 422 no significa «no existe» — y el error estaba en el instrumento, no en los datos**
+
+Tres repos **vivos** que devuelven **HTTP 422** en `repo:`: `block/goose` (**~56,9k★**),
+`All-Hands-AI/OpenHands` y `eu-digital-identity-wallet/av-verifier-ui`. **Un repo de ~57.000 estrellas
+devuelve 422 ⇒ un 422 no informa ni de existencia ni de relevancia.** La regla de travel 39 («test de
+existencia barato y fiable») **cae**, y su propio control negativo (`yealexchen/flyai`, declarado
+inexistente) **resuelve por `ls-remote` a `214bfcc6`**.
+
+> **`repo:` 422 = NO INDEXADO: ausencia de información, no señal con dirección. La prueba de existencia
+> es `git ls-remote`. Un 422 obliga a ABRIR, nunca a DESCARTAR.**
+
+**Es la misma forma epistémica que el mejor hallazgo de travel 39 sobre `NOASSERTION`, cometida un
+nivel más arriba y sobre el propio instrumento. Regla general: cuando un valor de API se convierta en
+un test, pregúntate si es una SEÑAL o un HUECO.**
+**Y el corolario de registro, que es autocrítica de esta KB:** la fila de `goose` guardó **el tamaño de
+licencia sin el hash** (11.340 B) y hoy el fichero mide **11.341 B** — indecidible entre deriva del
+fichero y error de lectura. **UN TAMAÑO SIN HASH NO ES RE-VERIFICABLE.**
+
+**⚠️ Afirmaciones de este pase marcadas NO VERIFICADAS, y no se citan como hechos:** la ventana de
+sanciones de la ANPD brasileña en nov-2026 (fuente única), la Ley 2489 de Colombia (fuente única), la
+prohibición indonesia del 2026-03-28 (fuente única), y **la versión vigente del blueprint europeo y el
+carácter obligatorio del ZKP** (sólo fuentes secundarias: `ageverification.dev` está fuera de los
+dominios permitidos de esta sesión). **NO SE LEYÓ NINGÚN TEXTO REGULATORIO PRIMARIO: DECIMOQUINTO PASE
+CONSECUTIVO DE LA FLOTA SIN INSTRUMENTO PRIMARIO.**

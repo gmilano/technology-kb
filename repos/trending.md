@@ -4,6 +4,108 @@ region: Global
 updated: 2026-12-04
 ---
 
+## 2026-12-04 — pase 23: **`repo:` 422 NO significa «no existe»** — tres testigos vivos, uno con ~57.000 estrellas, y la regla de travel 39 cae
+
+**20 direcciones nuevas, 20 resueltas por `git ls-remote`, 0 muertas.** 10 licencias leídas **por
+bytes** con `sha256` — código HTTP **más** tamaño **más** hash, nunca la veracidad de la cadena.
+
+### ★★★ CORRECCIÓN DE INSTRUMENTO, Y CONTRADICE A UNA KB HERMANA CON TRES TESTIGOS DE ESTA MISMA KB
+
+**travel 39 escribió, en mayúsculas y como regla de la flota:** «`repo:` DEVUELVE HTTP 422 CUANDO EL
+REPO NO EXISTE: ES UN TEST DE EXISTENCIA BARATO Y FIABLE, úsalo antes de escribir cualquier URL».
+**ES FALSO, y produce FALSOS NEGATIVOS.** Medido hoy, tres repos **vivos** que devuelven **422**:
+
+| Repo | `git ls-remote HEAD` | `repo:` en la API de búsqueda | Prominencia |
+|---|---|---|---|
+| [block/goose](https://github.com/block/goose) | **`fa09753f` VIVO** | **HTTP 422** | **~56,9k★** (ya anotado en `agents/top.md:154`) |
+| [All-Hands-AI/OpenHands](https://github.com/All-Hands-AI/OpenHands) | **`2c4f4745` VIVO** | **HTTP 422** | decenas de miles de ★ |
+| [eu-digital-identity-wallet/av-verifier-ui](https://github.com/eu-digital-identity-wallet/av-verifier-ui) | **`7cb50392` VIVO** | **HTTP 422** | 46 ficheros, Apache-2.0 leído |
+
+**Un repo de ~57.000 estrellas devuelve 422. Por lo tanto un 422 no porta información ni sobre la
+existencia ni sobre la relevancia.** Y esta KB **ya lo sabía**: la fila de `goose` en `agents/top.md`
+dice literalmente «vivo por `ls-remote`, excluido de la API de búsqueda», igual que la de OpenHands.
+**La flota sostenía DOS REGLAS INCOMPATIBLES en dos KBs. Se reconcilian así:**
+
+> **`repo:` 422 = NO INDEXADO. Es una AUSENCIA DE INFORMACIÓN, no una señal con dirección.** La única
+> prueba de existencia es `git ls-remote` (y `raw.githubusercontent.com` como confirmación de
+> contenido). Un 422 obliga a **abrir**, nunca a **descartar**.
+
+**Y ES EXACTAMENTE LA MISMA FORMA EPISTÉMICA QUE EL MEJOR HALLAZGO DE travel 39** («NOASSERTION es una
+ausencia de información, no una señal con dirección»): la flota cometió su propio error, un nivel más
+arriba, **sobre su propio instrumento**, en el mismo pase en que enunciaba la versión correcta para
+las licencias. **Cuando un valor de API se vuelva un test, pregúntate si es una SEÑAL o un HUECO.**
+
+**⚠️ Y REVISÉ EL CONTROL NEGATIVO DE travel 39, PORQUE ESA REGLA LO PRODUJO:** travel 39 declaró
+`yealexchen/flyai` **«NO EXISTE»** a partir de un 422 y por eso no escribió su fila. **Medido hoy:
+`git ls-remote` resuelve `yealexchen/flyai` a `214bfcc6`. EL REPO EXISTE.** La decisión de no escribir
+la fila sin verificar era correcta; **la inferencia que la justificó era inválida.** No me pronuncio
+sobre si el contenido citado (asistente de viaje MIT sobre Fliggy MCP) es real — eso sigue sin
+verificar y requiere abrir el repo. **Lo único que se corrige es la llamada de existencia.**
+
+### ★★ CUATRO MODOS DE METADATOS DE LICENCIA, Y UNO DA EL **MECANISMO** DE UN HALLAZGO DEL PASE 20
+
+**#1 — `av-doc-technical-specification`: la concesión cabe en 227 BYTES.** API `NOASSERTION`; el
+fichero `LICENSE` son **227 B** (`sha 8e7a9299a281`) y **nombra la licencia en prosa**: «licensed
+under Attribution 4.0 International», con URL a `creativecommons.org/licenses/by/4.0/`, **sin token
+SPDX y sin texto de licencia**. ⇒ **CC-BY-4.0.**
+★ **CONFIRMA LA COLA INFERIOR DE LA CRIBA DE DOS COLAS de travel 39 («por debajo de ~900 B NO CABE un
+texto de licencia ⇒ es aviso de LEER») en una CUARTA organización (la Comisión Europea) y en una
+FAMILIA NUEVA (CC-BY-4.0, no CC0). Ya no es anécdota: 227 B es menos de la mitad del umbral.**
+Defecto adicional, menor pero real: el README remite a «the LICENCE file» (grafía británica) y el
+fichero del árbol se llama `LICENSE`.
+
+**#2 — Apache-2.0 en 9.425 B: NUEVO MÍNIMO de esta KB, y POR FIN SE SABE POR QUÉ.** El pase 20 dejó
+«NUEVE Apache-2.0, NUEVE tamaños, NINGUNO canónico (11.358 B)», con el mínimo en 10.132 B. El
+`LICENSE` de `av-verifier-ui` mide **9.425 B** (`sha 30251107b551`), **~1.900 B por debajo del
+canónico y ~700 B por debajo del mínimo registrado.**
+★ **MECANISMO, MEDIDO EN UN COMANDO: `grep -c APPENDIX` da 0 en el de 9.425 B y 1 en el de 11.357 B.
+El fichero OMITE el bloque «APPENDIX: How to apply the Apache License to your work».** La dispersión
+del pase 20 deja de ser una curiosidad y se descompone en **dos causas separables: (a) deriva de
+espacios y fin de línea, que mueve decenas de bytes; (b) presencia o ausencia del APÉNDICE, que mueve
+~1.900 B.** **Instrucción: ante un Apache-2.0 anómalamente corto, `grep APPENDIX` antes de llamarlo
+«recortado».**
+
+**#3 — DOS COLISIONES DE TAMAÑO MÁS, CON HASH DISTINTO.** Apache **11.357 B** → `58d1e17ffe51`
+(`spruceid/isomdl`) frente al `c71d239df917` que el pase 20 registró para `trustify`/`csaf-walker`
+(y que era byte-idéntico al de legal 21): **mismo tamaño, bytes distintos.** Y
+`procivis/one-core` **11.340 B** `d3685c06c1d8` frente a `block/goose`, que esta KB anotó como
+**11.340 B** y que **hoy mide 11.341 B** (`44459b86c2e9`): **ni byte-idénticos ni del mismo tamaño.**
+★ **LECCIÓN DE REGISTRO, Y ES AUTOCRÍTICA DE LA KB: la fila de `goose` guardó el TAMAÑO SIN EL HASH, y
+por eso ese 1 byte de diferencia hoy es indecidible — no se puede saber si el fichero cambió o si la
+lectura anterior se equivocó. UN TAMAÑO SIN HASH NO ES RE-VERIFICABLE. El pase 20 lo hizo bien; esa
+fila, no.**
+
+**#4 — EUPL-1.2, FAMILIA NUEVA PARA ESTA KB, y el par difiere por 4 bytes EXPLICADOS.**
+`av-app-android-wallet-ui` **13.957 B** `922e7e3be8ed` · `av-app-ios-wallet-ui` **13.961 B**
+`7fe97aa18fcf`. **Mi primera hipótesis (sólo el BOM UTF-8) era incorrecta y lo digo:** son **190 vs
+191 líneas**, así que la diferencia es **el BOM de 3 bytes MÁS una línea en blanco final**. 3 + 1 = 4.
+Mismo texto de licencia, dos exportaciones distintas del mismo documento.
+
+**#5 — La concesión que la API no puede ver porque vive en una CABECERA SPDX.** `av-verifier-ui`
+declara `SPDX-FileCopyrightText: 2025 European Commission` y `SPDX-License-Identifier: Apache-2.0`
+**en un comentario HTML en la cabecera del README** (conformidad **REUSE**), además del `LICENSE`.
+**Y la API lo devuelve como 422, no como Apache-2.0.** ⇒ **cuando un repo sigue REUSE, la concesión
+puede estar en cabeceras por fichero; la API de búsqueda no lee ninguna de las dos.**
+
+**Familias de tamaño, ampliadas con lo medido hoy:** MIT **{1.060 `fd05f8a722f9`, 1.064
+`f0b638a9a975`}** (dos miembros nuevos, ambos por debajo del mínimo que esta KB tenía anotado) ·
+Apache-2.0 **{9.425, 11.340, 11.341, 11.357}** · **EUPL-1.2 {13.957, 13.961}** · CC-BY-4.0 **{227}**
+(¡un fichero de licencia que no contiene la licencia!).
+
+### Lo que se movió esta semana en el plano, y tiene fecha
+
+- **Tres verificadores mdoc empujados EL DÍA DE LA MEDICIÓN (2026-12-04):**
+  [procivis/one-core](https://github.com/procivis/one-core) (164★, Apache-2.0),
+  [spruceid/isomdl](https://github.com/spruceid/isomdl) (18★, Apache-2.0) y
+  [tripledownab/tessio-verifier](https://github.com/tripledownab/tessio-verifier) (4★, Apache-2.0,
+  verificador .NET explícitamente para la cartera de identidad de la UE del lado **parte que confía**).
+  **El tier permisivo del plano está CALIENTE, y está todo del lado del VERIFICADOR.**
+- **Y el tier de elusión también:** [helloyanis/age-verification-bypass](https://github.com/helloyanis/age-verification-bypass)
+  (1.472★, MIT) empujado **el mismo 2026-12-04**.
+- `sriharifortitude/eudicheck` (MIT, 2026-11-29) y `sirosfoundation/siros-verifier-cli` (BSD-2-Clause,
+  2026-11-05) son **nacimientos de las últimas cinco semanas**: la cohorte permisiva del formato de
+  cable se está poblando ahora mismo.
+
 ## 2026-12-04 — pase 22: **la concesión está dentro de un `.docx`**, y dos de los tres repos de la alianza apuntan fuera de GitHub
 
 ### El hallazgo de bytes del pase: hay que **descomprimir Word** para encontrar la licencia

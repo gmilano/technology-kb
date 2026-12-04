@@ -168,6 +168,39 @@ como mayor pieza de software abierto para hacer el trabajo, **un sample de 234�
 vecina —entender código— tiene un repo de **152 472★**. **El dinero y el código abierto están en
 planos distintos.**
 
+### Garantía de edad, la cifra que ordena el N.º plano — **PEOR DISPERSIÓN QUE HA MEDIDO ESTA KB: 4,09x EN EL MISMO AÑO BASE** (añadido 2026-12-04, pase 23)
+
+Nueve estimaciones comerciales para el **mismo año base 2026**, y no coinciden ni en el orden de
+magnitud. **Todas son estimaciones de consultoría, no cifras auditadas.**
+
+| Fuente | Mercado definido | Base 2026 (USD) | Horizonte | CAGR |
+|---|---|---|---|---|
+| Mordor Intelligence | Plataformas de garantía de edad | **6,11 MM** | 13,97 MM en 2031 | 17,99 % |
+| Mordor Intelligence | Verificación de edad | **6,14 MM** | 13,37 MM en 2031 | 16,84 % |
+| Business Research Insights | Software de verificación de edad | **2,5 MM** | 6,32 MM en 2035 | 12,35 % |
+| Fact.MR | Verificación de edad **y servicios de cumplimiento** | **1,5 MM** | 20,0 MM en 2036 | **29,6 %** |
+| Strategic Revenue Insights | Verificación de edad | 2,10 MM (base **2025**) | 7,65 MM en 2035 | 13,8 % |
+| Dataintelo | Sistemas de verificación de edad | 12,4 MM (base **2025**) | 32,6 MM en 2034 | 11,3 % |
+
+**DISPERSIÓN: 6,14 / 1,5 = 4,09x en el mismo año base.** Travel 39 registró 3,68x y lo llamó la peor
+de la flota; **ésta es peor.** Y hay una autocontradicción del mismo tipo que la de Persistence en
+travel 39: **Mordor publica DOS cifras (6,11 y 6,14) para lo que es discutiblemente el mismo mercado**,
+con CAGR distintos, bajo dos títulos de informe diferentes. Dataintelo parte de **12,4 MM en 2025**,
+**ocho veces la base de Fact.MR**, lo que delata una definición mucho más ancha.
+
+**NINGUNA DE LAS NUEVE DIMENSIONA EL SOFTWARE QUE GLOBANT CONSTRUIRÍA.** Todas miden el mercado del
+**SERVICIO** de verificar edad (proveedores de comprobación como producto). **No existe
+dimensionamiento de la capa de integración, del expediente de eficacia ni del módulo de compuerta sobre
+plataforma existente. NO SE RELLENÓ EL HUECO: SE DECLARA** (octava confirmación de la regla de
+retail 8/10/23).
+
+**Si el cliente pide dimensión, se mide SU universo:** registros/año × jurisdicciones aplicables ×
+umbrales de edad distintos × métodos exigidos; en el Reino Unido, servicios en el ámbito del art. 12 ×
+coste del expediente de eficacia; en Brasil, cuentas de menores a vincular × puntos de autodeclaración
+a sustituir; en EE.UU., apps × seis fechas de vigencia × dos regímenes de ejecución.
+**Única señal de precio localizada, y es de sanción, no de mercado:** 1,35 M £ a un operador y
+50.000 £ por no contestar un requerimiento (Ofcom), y hasta **49,5 M AUD** en Australia.
+
 ## Opportunities by region
 
 ### North America
@@ -811,6 +844,36 @@ Rompe el patrón habitual de esta KB: aquí Norteamérica no va por detrás de E
 **Dónde está el trabajo, y es REMEDIACIÓN DE PRODUCTO, no informe.** La prohibición del emparejamiento de piezas no se cumple con un documento: obliga a cambiar el **firmware** para que una pieza legítima de tercero funcione y para que ningún aviso no descartable la señale. Es la única obligación del plano entero que aterriza **dentro del dispositivo**. Y es exactamente lo que `dspl1236/VAG-CP-Docs` (34★) documenta del lado de automoción.
 
 **Oportunidad, dicha con su límite:** el conmutador por estado (seis fechas distintas entre ene-2025 y sep-2026, con exclusiones propias en Texas y plazo de 7 años sólo en California) es un problema de reglas por jurisdicción con fechas, que es la forma que esta KB ya sabe vender. Lo que **no** hay es ninguna plataforma abierta que lo modele: medido, `repairability` y `spare part` dan **0** sobre `odoo/odoo`.
+
+#### Añadido 2026-12-04 (pase 23) — garantía de edad: **el único régimen que obliga a la TIENDA y al SO, seis fechas, y la silla del obligado vacía**
+
+**Lo que distingue a NA de las otras tres regiones: acá el obligado no es el sitio web, es la TIENDA DE
+APLICACIONES y el SISTEMA OPERATIVO**, que deben establecer la edad y **propagar la señal al
+desarrollador**. Es un deber que corre **entre dos partes comerciales**, y por eso —exactamente como
+formularon enterprise 36 y travel 39— **nadie del lado obligado publicó nada.**
+
+**Estado por jurisdicción (fuentes secundarias; las fechas se contrastan contra el texto legal antes de
+usarse en una propuesta):**
+
+| Jurisdicción | Norma | Estado medido |
+|---|---|---|
+| **Texas** | **SB 2420** | **El único en ejecución.** Bloqueado en dic-2025; el Quinto Circuito levantó la suspensión en may-2026; **el 2026-07-06 la Corte Suprema se negó a impedir su aplicación** por vía de urgencia, **sin resolver el fondo de la Primera Enmienda** (apelación pendiente). Apple comunicó que las cuentas nuevas en Texas quedan sujetas desde el **2026-06-04**. |
+| **Utah** | **SB 142**, modificada por **HB 498** | **Cambió de naturaleza: se eliminó la ejecución por el fiscal general y quedó SÓLO la acción privada** del menor o su tutor. Deberes de los desarrolladores **aplazados al 2027-05-06**. La CCIA retiró su impugnación tras la reforma. |
+| **California / Alabama** | ley de señal de edad a nivel de SO (CA) y de tienda (AL) | **2027-01-01** |
+| **Luisiana** | ley de tienda de aplicaciones | **2027-07-01** |
+
+**LA LECTURA COMERCIAL, Y ES DISTINTA DE LA DE LAS OTRAS REGIONES: acá el porton no es técnico ni de
+certificación, es LITIGIOSO Y ESCALONADO.** Dos regímenes de ejecución exigen **dos artefactos de
+evidencia distintos**: frente a un fiscal general se documenta **conformidad**; frente a una **acción
+privada** se documenta **diligencia defendible ante un jurado**. **Utah es hoy el único de acción
+privada pura y es el que cambia el entregable** (receta P80).
+
+⚠️ **TRAMPA DE DATOS CONFIRMADA:** varios agregadores siguen publicando el **2026-05-06** de Utah y el
+**2026-07-01** de Luisiana, **anteriores a las reformas de 2026**. **No se cita una fecha de un
+agregador en una propuesta.**
+
+**Oferta del lado obligado: CERO.** No hay repo abierto que implemente la propagación de señal de edad
+tienda→desarrollador. **Es la mejor silla vacía del plano en esta región.**
 
 ### EMEA
 
@@ -1588,6 +1651,43 @@ Francia recibió un **dictamen desfavorable de la Comisión Europea** para telé
 
 **Oportunidad:** la obligación de software (≥5 años de actualizaciones de SO, gratis, para todas las unidades del modelo) es **de esta industria** y es **condicional** — se dispara «if they provide» una actualización. Instrumentarla desde dentro (qué modelos, qué SO, qué ventana, qué unidades) es un problema de inventario de ciclo de vida que **ninguna plataforma abierta cubre**, y es auditable desde fuera sólo con dificultad: ventaja para quien lo construya antes de que se le pregunte.
 
+#### Añadido 2026-12-04 (pase 23) — garantía de edad: **la única región con DATOS DE EJECUCIÓN publicados, y el entregable es la PRUEBA, no el método**
+
+**EMEA es la región donde el deber ya produjo sanciones medibles, y eso cambia qué se vende.**
+
+**Reino Unido — Online Safety Act, art. 12 («highly effective age assurance», HEAA):**
+- Ofcom publicó en 2026 su **primera evaluación estatutaria** del uso de garantía de edad, y concluye
+  que las comprobaciones **están ayudando** a impedir el acceso de menores a pornografía.
+- **2026-11-27: Confirmation Decisions a cuatro proveedores** por el art. 12.
+- **Multa récord de 1,35 M £** a **8579 LLC** por no implementar HEAA, **más 50.000 £** por ignorar un
+  requerimiento de información. **23 investigaciones** sobre **88 servicios** adultos, con sanciones a
+  siete proveedores.
+- **Criterio:** el método debe ser **técnicamente preciso, robusto, fiable y justo**. **Quien use
+  *inferencia* de edad debe cambiar de método o DEMOSTRAR que el suyo funciona.**
+- **Evaluación rápida del umbral 16+ (documento fechado 2026-10-29):** capaces de ser altamente
+  efectivos → **cotejo de documento con foto, servicios de identidad digital, comprobación bancaria y
+  estimación facial de edad.**
+- **2026-03: declaración conjunta Ofcom + ICO** — los deberes de seguridad en línea y de protección de
+  datos **se ejecutan juntos**. ⇒ **una compuerta que recoge más de lo necesario incumple por el otro
+  lado.**
+
+**Unión Europea — DSA art. 28 y el blueprint:** la Comisión publicó un **blueprint de verificación de
+edad con implementación de referencia en abierto**, concebido como **puente hasta que las carteras EUDI
+estén disponibles**. **Y acá está la asimetría que define la oportunidad regional:** el blueprint es un
+**puente voluntario**, mientras el régimen británico es un **deber con multas cobradas**.
+
+> **EL PORTON DE EMEA ES PROBATORIO, NO TÉCNICO. El software no abre ese porton instalando un método:
+> lo abre PRODUCIENDO LA EVIDENCIA de que el método es preciso, robusto, fiable y justo — con métricas
+> POR SUBGRUPO, porque «justo» se mide por subgrupo o no se mide** (receta P77).
+
+**Y el modo de fallo más barato de evitar, medido: las 50.000 £ fueron por NO CONTESTAR un
+requerimiento de información, no por fallar la verificación.** Un registro de requerimientos con
+respuesta trazable es la parte más económica del expediente y la que ya generó multa.
+
+**Oferta:** el único tier permisivo útil es el de **estimación facial de edad** (5 repos MIT, ver
+`agents/top.md`) más el **verificador** Apache-2.0 del propio blueprint. ⚠️ **El lado cartera del
+blueprint es EUPL-1.2, copyleft: no se bifurca para un entregable propietario.**
+
 ### APAC
 
 > **Actualización del pase 10 (2026-11-23) — el mapa regulatorio, por país y con fechas.**
@@ -2277,6 +2377,40 @@ entregable: el artefacto que se vende acá es **defendible y publicable**, no co
 ⇒ **El movimiento real en Australia está en maquinaria agrícola, no en electrónica de consumo.** Es la misma forma que el hallazgo de suministro del pase: el código y el derecho aparecen donde la pieza es un **protocolo y una máquina**, no donde es un teléfono.
 
 **HUECOS DECLARADOS DE APAC, no ausencias probadas:** China, Japón, Corea y Singapur **no se cubrieron** en este plano; no se buscó su régimen de reparabilidad ni su capa de suministro. **La capa de suministro APAC que sí apareció es de automoción y de persona física**: `jakka351/Opium-Den-OEM` (65★, herramientas abiertas para vehículos chinos, **sin licencia**, creado 2026-10-28).
+
+#### Añadido 2026-12-04 (pase 23) — garantía de edad: **prohibición en vigor, método NO prescrito, y el hueco de cumplimiento medido por terceros**
+
+**APAC tiene la prohibición más contundente y, a la vez, la especificación más vaga. Esa combinación es
+la oportunidad.**
+
+**Australia — mínimo de edad para redes sociales (en vigor desde dic-2025):**
+- El eSafety Commissioner ha identificado formalmente **diez servicios** como restringidos por edad:
+  Facebook, Instagram, Snapchat, Threads, TikTok, X, YouTube, Kick, Reddit y Twitch.
+- Sanciones **hasta 49,5 M AUD**, determinadas por los tribunales.
+- **Sin penalidad para el menor ni para sus padres**: el deber es **íntegramente de la plataforma**.
+- **LA LEY NO PRESCRIBE MÉTODO.** La guía oficial recomienda un **enfoque por capas** y establece que
+  **ningún australiano puede ser obligado a usar documento de identidad estatal** para probar su edad
+  en línea.
+- **★ EL HUECO, MEDIDO POR UN TERCERO Y ES EL DATO MÁS ÚTIL DE LA REGIÓN:** una prueba reportada por
+  Reuters abrió **50 cuentas** declarando 16 años tras la entrada en vigor y **ninguna** fue requerida
+  de prueba de edad — **con una sola excepción, Kick**, que impidió crear la cuenta sin prueba.
+
+**Resto de la región (fuentes secundarias, y se marca lo que no está confirmado):** Indonesia habría
+prohibido las redes sociales a menores de 16 el **2026-03-28** ⚠️ **(FUENTE ÚNICA, NO VERIFICADO)**;
+Malasia exigiría a las plataformas vetar a los menores de 16 con **verificación por eKYC**; Singapur
+aparece citada con deberes de garantía de edad en transición. **Los métodos exigidos DIFIEREN entre
+estos mercados**, lo que es precisamente lo que encarece un despliegue regional.
+
+> **LECTURA COMERCIAL: cuando la norma PROHÍBE con multa alta pero NO PRESCRIBE MÉTODO, el riesgo del
+> cliente no es elegir mal el método — es no poder DEMOSTRAR que el que eligió funciona. Y con el
+> método libre, la carga probatoria recae entera en la plataforma.** El entregable es el mismo
+> expediente de eficacia de EMEA (P77) con otra carátula, lo que hace de APAC + EMEA **el mayor reuso
+> transregional del plano**. El prohibir sin prescribir también significa que **el enfoque por capas es
+> contractualizable**: se vende la cascada de métodos, no un proveedor.
+
+⚠️ **Y el límite australiano que hay que respetar en el diseño: la prohibición de obligar al documento
+estatal descarta la vía más fácil y empuja justamente hacia la estimación facial de edad y la
+comprobación bancaria** — es decir, hacia el único tier con capa abierta permisiva.
 
 ### LATAM
 
@@ -3077,6 +3211,48 @@ no es el de LATAM solo.
 `danielcamposramos/sony-bravia-linux` — **GPL-2.0**, 16★, creado 2026-09-13, empujado 2026-11-30 — se describe literalmente como *right-to-repair revival* de televisores BRAVIA pre-Android. Es **el único repo del plano con licencia copyleft clásica explícita** y uno de los cinco nacidos en 2026. **GPL-2.0 ⇒ referencia y aprendizaje sí; empotrado en entregable propietario, no.**
 
 **La forma de la oportunidad en LATAM, dicha sin inflarla:** aquí no hay deber vigente que vender, así que el encargo no es cumplimiento. Lo que hay es **(a)** fabricantes y retailers de la región que exportan a la UE y a los estados de EE.UU. con prohibición de emparejamiento de piezas — para ellos el trabajo es el conmutador por jurisdicción descrito en Norteamérica y EMEA; y **(b)** una iniciativa mexicana que copia el modelo europeo, lo que hace que el trabajo hecho para la UE sea **reutilizable por anticipado** si avanza. Esa es una ventaja de antigüedad, no un mercado existente, y así debe presentarse.
+
+#### Añadido 2026-12-04 (pase 23) — garantía de edad: **LATAM VA PRIMERA, y es la primera vez que esta KB lo mide así**
+
+**Brasil legisló más duro que la Unión Europea en el punto que más cuesta implementar.**
+
+**ECA Digital — Ley 15.211/2025, en vigor desde el 2026-03-17** (con sus decretos reglamentarios):
+- **ELIMINA LA AUTODECLARACIÓN DE EDAD.** Las plataformas deben verificar la edad **contra datos
+  oficiales del Estado**. **Éste es el requisito más estricto de las cuatro regiones: ni el Reino Unido
+  ni la UE exigen dato oficial estatal.**
+- **Vinculación obligatoria** de las cuentas de menores de 16 con las de sus **representantes legales**.
+- **Prohibición de publicidad comportamental** dirigida a menores.
+- **Informes semestrales de transparencia** para las grandes plataformas.
+- **Ámbito amplio:** redes sociales, juegos, apps, plataformas de vídeo, **tiendas de aplicaciones y
+  sistemas operativos** dirigidos a menores o con probable acceso de ellos.
+- ⚠️ **NO VERIFICADO (fuente única):** que la ventana de sanciones de la ANPD se abra en **nov-2026**.
+- **La ECA Digital no fija una edad mínima única para redes sociales** (a diferencia de Australia).
+  ⚠️ Una fuente afirmaba una prohibición brasileña a menores de 14 de 2024; **las fuentes de 2026 la
+  contradicen y no se recoge como hecho.**
+
+**El hueco de partida, medido por un tercero local:** un estudio de **CGI.br y NIC.br**, **previo** a
+la ley, halló que **21 de 25 servicios no verificaban la edad en el registro**.
+
+**★★★ LA INVERSIÓN DEL PATRÓN DE LA FLOTA, Y HAY QUE DECIRLA CON PRECISIÓN.** Veintidós pases de esta
+KB y varios de las KBs hermanas registraron LATAM como **la región peor servida, con deber débil y
+oferta cero**. **Acá el deber es el MÁS FUERTE de las cuatro regiones y la oferta sigue siendo CERO: no
+hay un solo repo latinoamericano del plano.**
+
+> **No es la misma observación que en los pases anteriores, y la diferencia es lo que la hace vendible:
+> antes la ausencia de oferta ACOMPAÑABA a la ausencia de deber, y esa era la respuesta correcta de
+> mercado. Acá hay DEBER VENCIDO, ÁMBITO AMPLIO, OBLIGADO SOLVENTE Y OFERTA CERO. Eso no es un mercado
+> inmaduro: es un HUECO DE PROVEEDOR.**
+
+**Y el punto de entrada técnico ya está identificado y medido** (ver `verticals/solutions.md`): la
+única compuerta de edad que trae una plataforma abierta de uso masivo es la de **Moodle**
+(`digital_minor.php` + `\core_auth\digital_consent`) **y es por AUTODECLARACIÓN — exactamente el
+mecanismo que la ECA Digital eliminó.** ⇒ **toda instalación de Moodle que atienda menores en Brasil es
+no conforme por diseño, y la remediación es un módulo, no una opción de configuración.** Receta **P78**.
+
+**Resto de la región:** se buscó en español y sólo apareció material adyacente o sin confirmar.
+⚠️ **Colombia, Ley 2489, citada por una SOLA fuente: NO VERIFICADO, no venderla como marco vigente.**
+Se reporta que legisladores de **México, Colombia y Argentina** miran el modelo australiano, **pero no
+hay norma en vigor localizada en esos tres países.** **Oferta regional de código: CERO.**
 
 ## Posicionamiento Globant
 

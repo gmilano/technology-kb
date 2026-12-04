@@ -4,6 +4,144 @@ region: Global
 updated: 2026-12-04
 ---
 
+## 2026-12-04 — pase 23: **un plano, un deber, DOS artefactos normativos, resultados opuestos** — y el tier de elusión le saca 17x al de cumplimiento
+
+**El plano:** garantía de edad / verificación de edad (*age assurance*) — **la COMPUERTA, el deber del
+que debe PREGUNTAR, y el usuario al que se le niega el paso.** Censo anclado antes de tocar la web:
+**10 de 11 términos en CERO** sobre 13.523 líneas (`age verification` 0, `age assurance` 0,
+`verificación de edad` 0, `age estimation` 0, `Online Safety Act` 0, `COPPA` 0, `age-appropriate` 0,
+`minors` 0, `euCONSENT` 0, `2089` 0; único acierto `menores` 1, en `intel/market.md:212`).
+
+**FRONTERA DECLARADA CONTRA EL PASE 19, y es imprescindible porque comparten vocabulario**
+(`EUDI` 88, `wallet` 177, `mdoc` 42 — todos atribuidos a las secciones del pase 19): el pase 19 midió
+**cómo se TRANSPORTA y se PRESENTA** un atributo (la cartera, el mdoc, el SD-JWT). Este pase mide
+**quién está OBLIGADO A PREGUNTAR** por un atributo concreto y qué pasa con quien no supera la
+compuerta. El pase 19 no tiene obligado; este plano tiene obligado, sanción y datos de ejecución.
+
+### ★★★ EL RESULTADO CENTRAL: pase 22 **SOBREVIVE**, pero sólo después de identificar el artefacto normativo CORRECTO
+
+El pase 22 formuló: *no es la obligación lo que recluta desarrolladores, es el ESQUEMA LEGIBLE POR
+MÁQUINA; un deber cuyo artefacto es PROSA no recluta a nadie*, y registró este falsador: «un plano de
+cumplimiento cuyo artefacto normativo sea sólo prosa y que aun así tenga una capa de herramientas
+**permisiva, mantenida y con >50 estrellas**».
+
+**Este plano casi lo dispara, y el experimento es el más limpio que ha tenido la flota: UN SOLO PLANO,
+UN SOLO DEBER, DOS ARTEFACTOS NORMATIVOS SIMULTÁNEOS, RESULTADOS OPUESTOS.**
+
+| Artefacto normativo del MISMO plano | ¿Esquema legible por máquina? | Implementaciones independientes | Licencias |
+|---|---|---|---|
+| Blueprint de verificación de edad de la Comisión Europea | **NO** — 25 ficheros, **0 `.json` / 0 `.yaml` / 0 `.xsd`**; el anexo normativo es **un `.md` de 1.131.871 B** | **0 independientes** (sólo las apps del propio publicador) | **EUPL-1.2 (copyleft)** |
+| **ISO/IEC 18013-5** (formato de cable mdoc) | **SÍ** — formato de cable citable | **7 independientes**, en Rust, .NET, Go, Java y TypeScript | **7/7 permisivas** (Apache-2.0, BSD-2, MIT) |
+
+**LA MEDICIÓN QUE LO DECIDE:** el test de un comando del pase 22 aplicado al repo normativo
+(`av-doc-technical-specification`) da **0 esquemas** — los únicos 2 `.yml` del árbol son plantillas de
+issues de GitHub, infraestructura, no normativa. Y sin embargo el plano **sí tiene código vivo**: 309★
+y 20★ de implementación de referencia, empujada el 2026-11-07.
+
+⇒ **El falsador del pase 22 tiene CUATRO conjuntos y la realidad satisfizo TRES: prosa ✓, mantenido ✓,
+>50★ ✓, permisivo ✗.** Lo que salvó la ley es exactamente el conjunto que a Globant le decide el
+negocio. **No se dio por refutada ni por confirmada: se midió cuál conjunto la sostiene.**
+
+### ★★★ FORMULACIÓN NUEVA, Y CORRIGE UN ERROR DE MÉTODO QUE LA FLOTA LLEVA 23 PASES COMETIENDO
+
+> **Un plano de cumplimiento no tiene UN artefacto normativo: tiene una PILA de ellos. Medir «¿publica
+> la norma un esquema?» sobre el instrumento POLÍTICO (una directiva, un reglamento, un blueprint de
+> la Comisión) siempre dará PROSA, porque el instrumento político es prosa por definición. HAY QUE
+> BAJAR hasta el FORMATO DE CABLE al que ese instrumento apunta. El esquema que recluta código es el
+> que un implementador debe satisfacer BYTE A BYTE.**
+>
+> **Y el COROLARIO de licencia, que es el que vende:** cuando el esquema lo publica un **organismo de
+> normalización** (ISO), las implementaciones son de terceros y salen **permisivas**. Cuando el
+> **regulador publica su propia implementación de referencia**, ésta lleva **la licencia
+> institucional del regulador** — EUPL-1.2 para la Comisión Europea — **y además SUPRIME a los
+> independientes: nadie reescribe lo que el regulador mantiene gratis.** El esquema INVITA
+> implementaciones permisivas; la implementación de referencia las DESPLAZA.
+
+**EL INSTRUMENTO, Y ES EL HALLAZGO MÁS REUTILIZABLE DEL PASE — BUSCA POR NÚMERO DE NORMA, NO POR FRASE
+DE POLÍTICA.** Precisión medida sobre los 8 primeros resultados por estrellas:
+
+| Consulta | `total_count` | Aciertos en los 8 primeros | Precisión |
+|---|---|---|---|
+| `iso 18013-5 mdoc verifier` | **9** | **7** | **~78 %** |
+| `age verification` | 12.138 | 0 (4 son frameworks de agentes, 3 son elusión) | **0 %** |
+| `age assurance` | 492 | 0 (todo *quality assurance*) | **0 %** |
+| `age restriction compliance platform` | **1** | 0 (unos ToS de NiceHash) | **0 %** |
+
+**El número de norma es una consulta de ALTA PRECISIÓN; la frase de política es de precisión CERO. Y el
+`total_count` se mueve en sentido INVERSO a la utilidad: 12.138 resultados dieron 0 aciertos y 9
+resultados dieron 7.**
+
+### 🔴 TRES ÓRDENES DE RUIDO NUEVOS, Y EL PRIMERO ES EL PEOR QUE PODÍA APARECER EN **ESTA** KB
+
+- **(a) `age` ES PREFIJO DE `agent`.** `age verification` ordenado por estrellas devuelve en el top 8:
+  `SWE-agent/mini-swe-agent` (10.305★), `teaql/teaql-agent-kit` (2.823★),
+  `jnMetaCode/agency-orchestrator` (2.528★), `agentlas-ai/Agentlas-OS` (1.412★). **En una KB de
+  AGENTES de IA, el término del dominio devuelve EL PROPIO SUJETO DE LA KB.** Es el modo de fallo más
+  peligroso de la serie porque **no se lee como falso positivo: se lee como un hallazgo pertinente.**
+  Hermana del `repair`→JSON-de-LLM del pase 22, pero invertida: allí el dominio traía herramientas de
+  LLM; acá el dominio trae agentes.
+- **(b) `assurance` → *quality assurance*.** 0 de 8 aciertos; la palabra regulatoria es homónima de la
+  palabra más común de la ingeniería de software.
+- **(c) `mdoc` ES SUBCADENA DE `customDocument` / `CustomDoctype`.** Los 2 aciertos de `mdoc` en
+  `moodle/moodle` son `...CustoMDOCumentExtractionOptions.php` y `HTML.CustoMDOCtype.txt`: **ruido
+  puro.** Es la hermana inglesa en *camelCase* del aviso `MEDIF` de travel 39 y del `ITAR` de este
+  pase (ver abajo). **Serie de la flota:** `tenan` (retail 23), `egress` (ent 35), `GloBE` (ent 36),
+  `EAD/AtoM` (media 72), `repair` (technology 22), `MEDIF`/morfología de marca (travel 39),
+  **`age`⊂`agent`, `assurance`→QA y `mdoc`⊂`customDocument` (technology 23).**
+
+**Y el ruido del propio CENSO, que casi me hace escribir dos planos falsos:** al explorar candidatos,
+`ITAR` devolvió **100** aciertos y `EAR` **32** sobre esta KB. **Los 100 son basura: en español `itar`
+es subcadena de una terminación verbal productiva** — ev**itar**, ed**itar**, aud**itar**, lim**itar**,
+facil**itar**, habil**itar**, acred**itar**, c**itar**. **REGLA: un acrónimo regulatorio de ≤5 letras
+que sea subcadena de morfología verbal o de marca NO SE PUEDE CONTAR NUNCA, SÓLO MUESTREAR — y el
+riesgo es mayor en una KB escrita en español, donde las terminaciones verbales son fértiles.**
+
+### ★★ EL TIER DE AGENTES, DICHO SIN RELLENAR: **ES CERO, Y LO QUE HAY NO ES UN AGENTE**
+
+**No hay ni un agente de IA del plano.** Lo que existe y es real es un **tier de MEDICIÓN por
+aprendizaje automático** — estimación facial de edad — que es exactamente uno de los métodos que Ofcom
+reconoce capaz de ser «altamente efectivo». **Son 5 filas reales y se dice que son 5, y se dice
+también que son MODELOS, no agentes.** Búsquedas corridas que dieron cero agentes: `age verification`,
+`age assurance`, `age restriction compliance platform`, `zero knowledge proof age`.
+
+### ★★ EL HALLAZGO COMERCIAL DEL PASE: **EL TIER DE ELUSIÓN LE SACA ~17x AL DE CUMPLIMIENTO**
+
+| Tier | Repos | Estrellas sumadas | Licencias | Vivo |
+|---|---|---|---|---|
+| **Elusión** (*bypass*) | 3 | **5.714★** | MIT, MIT, sin licencia | **uno empujado el 2026-12-04, el día de la medición** |
+| Cumplimiento (implementación de referencia de la UE) | 2 apps | **329★** | EUPL-1.2 (copyleft) | 2026-11-07 |
+
+**El código de verificación de edad más estrellado del open source es código para DERROTAR la
+verificación de edad.** `zerodytrash/Simple-YouTube-Age-Restriction-Bypass` 2.468★ MIT ·
+`xyzeva/k-id-age-verifier` 1.774★ sin licencia · `helloyanis/age-verification-bypass` 1.472★ MIT,
+**empujado el día de la medición**.
+
+**POR QUÉ CAMBIA LA PROPUESTA, Y ESTO ES LO QUE HAY QUE DECIRLE AL CLIENTE:** los dos huecos de
+cumplimiento medidos por terceros — Reuters abrió **50 cuentas** declarando 16 años en Australia y
+**sólo Kick** pidió prueba; CGI.br/NIC.br encontró que **21 de 25** servicios no verificaban edad en
+el registro — **dejan de parecer desidia y pasan a tener una explicación: hay una cadena de
+herramientas mantenida, popular y permisiva para derrotar la compuerta.** Un entregable de garantía de
+edad que no se especifique **contra un adversario activo** no es un entregable, es una casilla
+marcada. **Y el estándar de Ofcom ya está escrito en ese idioma: exige demostrar que el método es
+«altamente efectivo», no haberlo instalado.**
+
+### ⚠️ Control negativo y límites de este pase
+
+- **`ageverification.dev` NO ES ALCANZABLE** desde esta sesión (fuera de los dominios permitidos).
+  **Consecuencia declarada, no disimulada:** la lista de componentes del blueprint queda
+  **INCOMPLETA**. Probé por `ls-remote` cinco nombres plausibles del *verifier backend*, del *issuer*
+  y del *cinema demo* (`av-verifier-backend`, `av-issuer`, `av-age-attestation-issuer`,
+  `av-cinema-verifier`, `av-verifier-frontend`) y **los cinco dieron DEAD**. **NO afirmo que esos
+  componentes no existan: afirmo que no pude resolver sus nombres.** Quien pase por acá con el portal
+  habilitado: ciérrese ese hueco.
+- **NO SE LEYÓ NINGÚN TEXTO REGULATORIO PRIMARIO. DECIMOQUINTO PASE CONSECUTIVO DE LA FLOTA SIN
+  INSTRUMENTO PRIMARIO.** Todo el encuadre regulatorio viene de fuentes secundarias (blogs de
+  despachos y de proveedores) salvo donde se cita un documento de Ofcom por su título.
+- **Marcado NO VERIFICADO y no citado como hecho:** la ventana de sanciones de la ANPD brasileña en
+  nov-2026 (una sola fuente), la Ley 2489 de Colombia (una sola fuente), la fecha indonesia del
+  2026-03-28 (una sola fuente), y la versión vigente del blueprint y el carácter obligatorio del ZKP
+  (secundarias, con el portal inalcanzable).
+
 ## 2026-12-04 — pase 22: **no es la obligación lo que recluta código, es el ESQUEMA** — un deber vencido, ámbito universal, y cero agentes
 
 **El plano:** reparabilidad y longevidad del software (derecho a reparar / ecodiseño). Censo anclado antes de buscar: 19 de 20 términos en CERO en esta KB.

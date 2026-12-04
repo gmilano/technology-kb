@@ -2378,3 +2378,154 @@ hueco de cobertura**.
 5. Conmutador por **27 leyes nacionales**: la directiva obliga a los Estados, y con transposición incompleta y **18 procedimientos de infracción** abiertos, el texto aplicable es nacional.
 
 **Dónde se apoya lo que ya existe:** Odoo aporta el flujo con **cinco addons de reparación reales** (`addons/repair/`, `mrp_repair/`, `pos_repair/`, `purchase_repair/`, `l10n_din5008_repair/`, verificados en `models/repair.py` y `models/repair_service_line.py`). **Odoo es `NOASSERTION` en la API y LGPL en la práctica: la capa propia se construye como módulo encima, no como fork.** Para el lado de activos: GLPI (GPL-3.0, 6.708★) o Snipe-IT (**AGPL-3.0**, 15.327★, **slug nuevo `grokability/snipe-it`** — el viejo `snipe/snipe-it` da 422). **AGPL en servicio de red obliga a liberar el servicio: para un entregable propietario, GLPI antes que Snipe-IT.**
+
+## Recetas del pase 23 (2026-12-04) — el plano de la garantía de edad
+
+**Regla de licencia que atraviesa las cinco recetas y va escrita en toda propuesta de este plano:**
+el lado **CARTERA** del blueprint europeo es **EUPL-1.2 (copyleft recíproco)** y el lado
+**VERIFICADOR** es **Apache-2.0**. **Se construye sobre el verificador. No se bifurca la app de la
+cartera para un entregable propietario.**
+
+### P76 — **La compuerta de edad permisiva: verificador propio sobre el formato de cable, no sobre el blueprint** (la receta base del plano)
+
+**El hueco, medido:** hay **0 implementaciones independientes** del perfil de la Comisión Europea
+(su repo normativo tiene 25 ficheros y **0 esquemas**), pero **7 implementaciones independientes y
+permisivas de ISO/IEC 18013-5**. **Se construye contra el formato de cable, que es lo único que tiene
+blanco de conformidad ejecutable.**
+
+**Cómo se cablea, con los repos nombrados:**
+1. **Núcleo de verificación:** [`spruceid/isomdl`](https://github.com/spruceid/isomdl) (Apache-2.0,
+   Rust) para parsear y validar el mdoc, o
+   [`procivis/one-core`](https://github.com/procivis/one-core) (Apache-2.0, 164★) si además hace falta
+   emisión y tenencia. Si la casa es .NET,
+   [`tripledownab/tessio-verifier`](https://github.com/tripledownab/tessio-verifier) (Apache-2.0) ya
+   está escrito **para el lado parte que confía**.
+2. **Fachada de la parte que confía:**
+   [`eu-digital-identity-wallet/av-verifier-ui`](https://github.com/eu-digital-identity-wallet/av-verifier-ui)
+   (**Apache-2.0**, 46 ficheros) como punto de partida del frontend del verificador — su último commit
+   es precisamente *adaptar la UI al informe `trust_info` del verificador*, que es el gancho de
+   confianza que hay que exponer. ⚠️ **Este repo es invisible para la API de búsqueda de GitHub (422):
+   se clona por URL directa.**
+3. **Identidad y sesión:** `keycloak/keycloak` (Apache-2.0), que **ya trae 43 rutas
+   `org.keycloak.mdoc`** (`MdocCose`, `MdocIssuerSignedDocument`, `MdocNamespacedClaims`,
+   `MdocValidityInfo` y tests). **No se escribe un IAM: se escribe el módulo de compuerta encima del
+   mdoc que Keycloak ya mantiene.**
+4. **Banco de pruebas de proximidad:**
+   [`sirosfoundation/siros-verifier-cli`](https://github.com/sirosfoundation/siros-verifier-cli)
+   (BSD-2-Clause) para depurar BLE cuando la compuerta sea presencial.
+5. **Salida:** un booleano por umbral (`≥16`, `≥18`) **y nada más** — ni fecha de nacimiento, ni
+   documento, ni identidad. **El minimizado no es una virtud opcional: es lo que hace que Ofcom y la
+   ICO, que desde marzo de 2026 publican criterio conjunto, no te traten como responsable de un
+   tratamiento desproporcionado.**
+
+**Por qué es vendible:** el obligado necesita la compuerta y el regulador no acepta la autodeclaración.
+**Y la pieza del lado obligado no la publicó nadie: es el hueco de proveedor del plano.**
+
+### P77 — **El expediente de eficacia: lo que Ofcom compra no es el método, es la PRUEBA** (la receta de EMEA)
+
+**El deber, con datos de ejecución reales y no con hipótesis.** Ofcom publicó en 2026 su **primera
+evaluación estatutaria** del uso de garantía de edad; el **2026-11-27** emitió **Confirmation Decisions
+a cuatro proveedores** por el art. 12; multó a **8579 LLC con 1,35 M £** (más **50.000 £** por ignorar
+un requerimiento de información) y acumula **23 investigaciones sobre 88 servicios adultos**. Su
+evaluación rápida del umbral 16+ (**2026-10-29**) reconoce como capaces de ser «altamente efectivos»:
+**cotejo de documento con foto, servicios de identidad digital, comprobación bancaria y estimación
+facial de edad**. Y advierte que **quien use inferencia de edad debe cambiar de método o demostrar que
+el suyo funciona**.
+
+**El entregable es un expediente, no una integración:**
+1. **Banco de evaluación** con
+   [`paplhjak/Facial-Age-Estimation-Benchmark`](https://github.com/paplhjak/Facial-Age-Estimation-Benchmark)
+   (MIT) como armazón comparativo.
+2. **Línea base propia** entrenada/evaluada con
+   [`Ebimsv/Facial_Age_estimation_PyTorch`](https://github.com/Ebimsv/Facial_Age_estimation_PyTorch)
+   (MIT, el más vivo del tier, 2026-11-06).
+3. **Métricas POR SUBGRUPO** (tono de piel, sexo, franja de edad), porque el criterio de Ofcom incluye
+   **justo** además de preciso, robusto y fiable. ⚠️ **El sesgo de los datasets de edad de celebridades
+   es el riesgo central:** [`yiminglin-ai/imdb-clean`](https://github.com/yiminglin-ai/imdb-clean)
+   (MIT) sirve de referencia, **no de prueba de representatividad**.
+4. **Tasa de falsos negativos en la frontera** (17 vs 18 años) como KPI contractual, no la exactitud
+   media: la compuerta se juega en el borde.
+5. **Registro de requerimientos de información** con respuesta trazable. **La multa de 50.000 £ fue por
+   NO CONTESTAR, no por fallar la verificación: es el modo de fallo más barato de evitar y el más
+   tonto de sufrir.**
+
+⚠️ **Si se usa SwinFace** ([`lxq1000/SwinFace`](https://github.com/lxq1000/SwinFace), MIT, 143★,
+el más capaz) **hay que desactivar explícitamente las cabezas de reconocimiento facial**: es
+multitarea, y una compuerta de edad que identifica personas deja de ser minimizadora.
+
+### P78 — **Sustituir la autodeclaración por verificación contra dato oficial** (la receta de LATAM, y es la más urgente del plano)
+
+**El deber ya venció y es el más estricto de las cuatro regiones.** La **ECA Digital** brasileña
+(**Ley 15.211/2025**, en vigor **2026-03-17**) **elimina la autodeclaración de edad** y exige
+verificación con **datos oficiales del Estado**; obliga a **vincular las cuentas de menores de 16 a
+sus representantes legales**, prohíbe la **publicidad comportamental** dirigida a menores y exige
+**informes semestrales de transparencia** a las grandes plataformas. Alcance: redes sociales, juegos,
+apps, plataformas de vídeo, **tiendas de aplicaciones y sistemas operativos**.
+
+**Lo que se construye:**
+1. **Inventario de puntos de autodeclaración** en el estado actual del cliente. **Empieza por el
+   registro, que es donde CGI.br/NIC.br midió que 21 de 25 servicios no verificaban nada.**
+2. **Adaptador de verificación contra dato oficial**, con la verificación **aislada detrás de una
+   interfaz** porque el proveedor de dato oficial cambia por país y es el punto de bloqueo contractual.
+3. **Grafo de vinculación tutor–menor** con su propio ciclo de vida: alta, revocación, mayoría de edad,
+   y **el caso difícil que nadie modela: el menor que cumple 16 durante la vigencia del vínculo.**
+4. **Conmutador de publicidad** que apague el perfilado comportamental por bandera de minoría, **en el
+   servidor de decisión de anuncios, no en el cliente.**
+5. **Generador de informe semestral de transparencia** desde los propios registros de la compuerta.
+
+**Y la oportunidad, dicha sin adornos: Brasil legisló más duro que la UE y tiene CERO repos regionales
+del plano.** Deber fuerte, obligado solvente, plazo vencido, oferta cero.
+⚠️ **NO VERIFICADO (fuente única), no lo cites como hecho:** que la ventana de sanciones de la ANPD se
+abra en nov-2026, y la Ley 2489 de Colombia.
+
+### P79 — **Cablear las dos mitades: Moodle tiene la COMPUERTA sin el MECANISMO, Keycloak el MECANISMO sin la COMPUERTA**
+
+**Las dos mitades están medidas sobre los árboles reales y son complementarias exactas:**
+
+| Plataforma | Ficheros | Compuerta de edad | Formato de cable |
+|---|---|---|---|
+| `moodle/moodle` | 68.665 | **SÍ** — `digital_minor.php`, `digital_minor_page.php` y su plantilla, con `\core_auth\digital_consent` | **NO** |
+| `keycloak/keycloak` | 13.692 | **NO** (0 rutas) | **SÍ** — 43 rutas `org.keycloak.mdoc` |
+
+**El problema concreto:** la compuerta de Moodle es **autodeclaración** (el usuario declara edad y
+país, Moodle consulta la edad de consentimiento) ⇒ **no conforme por diseño en Brasil y frente al
+estándar «altamente efectivo» de Ofcom.**
+
+**La receta, y el punto de inserción ya existe en el código:**
+1. Sustituir el poblado de la bandera `isminor` de la caché `presignup` por una llamada a la compuerta
+   de P76 (verificación mdoc vía Keycloak), **manteniendo la firma de
+   `\core_auth\digital_consent::is_age_digital_consent_verification_enabled()`** para no bifurcar el
+   núcleo.
+2. Conservar `digital_minor_page` como destino del menor, **pero alimentado por una verificación real**.
+3. **Frontera de licencia, obligatoria en la propuesta:** Moodle es **GPL-3.0** ⇒ **el módulo es obra
+   derivada y hereda GPL-3.0**. El verificador de P76 se mantiene **en un servicio separado y
+   Apache-2.0**, consumido por red, **no enlazado dentro del módulo**. Esa separación es lo que
+   preserva el activo reutilizable.
+
+### P80 — **La matriz de señal de edad de tienda y sistema operativo: seis fechas, dos regímenes de ejecución** (la receta de North America)
+
+**El régimen que obliga a la TIENDA y al SISTEMA OPERATIVO, no al sitio web.** Texas **SB 2420** es el
+único en ejecución: bloqueado en dic-2025, el Quinto Circuito levantó la suspensión en may-2026 y el
+**2026-07-06 la Corte Suprema se negó a impedir su aplicación** por la vía de urgencia **sin resolver
+el fondo de la Primera Enmienda**; Apple comunicó a los desarrolladores que las cuentas nuevas en Texas
+quedan sujetas desde el **2026-06-04**. Utah (**SB 142**, modificada por **HB 498**) **eliminó la
+ejecución por el fiscal general y la dejó SÓLO en acción privada** del menor o su tutor, con los
+deberes de los desarrolladores **aplazados al 2027-05-06**. California y Alabama **2027-01-01**,
+Luisiana **2027-07-01**.
+
+**El entregable es una tabla de reglas con vigencias, no condicionales en el código:**
+`(jurisdicción × tipo de obligado: tienda / SO / desarrollador × fecha de cuenta o de fabricación) →
+{exigir señal de edad, propagar señal al desarrollador, requerir consentimiento parental, sin deber}`.
+
+**Las dos trampas que hay que escribir en el runbook:**
+- **Las fechas de las fuentes secundarias se contradicen** (varias siguen publicando el 2026-05-06 de
+  Utah y el 2026-07-01 de Luisiana, anteriores a las reformas de 2026). **Se cuenta el universo del
+  cliente contra el texto legal, no contra un agregador.**
+- **Dos regímenes de ejecución distintos exigen dos diseños de evidencia distintos:** frente a un
+  fiscal general se documenta **conformidad**; frente a una **acción privada** se documenta
+  **diligencia defendible ante un jurado**, que es un artefacto diferente. **Utah es hoy el único de
+  acción privada pura, y es el que cambia el entregable.**
+
+**Y el hueco: CERO repos del lado del obligado para este régimen.** Es un deber que corre entre dos
+partes comerciales (tienda→desarrollador) **sin ningún proveedor abierto**, que es exactamente la
+figura que enterprise 36 y travel 39 identificaron como la silla vacía más vendible.

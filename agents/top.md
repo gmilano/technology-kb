@@ -838,3 +838,70 @@ Controles negativos declarados. **NO son activos de este plano** y se registran 
 | `AgentDebugX/AgentDebugX` | https://github.com/AgentDebugX/AgentDebugX | 77 | **MIT** — observabilidad y reparación de fallos **de agentes LLM** | Es el ÚNICO MIT que devuelve una búsqueda de «agente + repair», y repara **agentes**, no dispositivos |
 
 **Medición del homónimo, no estimación:** `repair` ordenado por estrellas devuelve `PaddlePaddle/PaddleGAN` (8037), `json_repair` (5149), `go-fastdfs` (4142), `Nanako0129/sepia` (4023), `bilibilitv1.6.6-repair` (2650), `jsonrepair` (2421), `DBRepair` (1782), `UVtools` (1664) ⇒ **0 de 8 son reparación de dispositivos**. Y el tercer orden: «hardware **bug** repair» es reparación de **código Verilog**, no de hardware.
+
+## Pase 23 (2026-12-04) — el plano de la **garantía de edad**: **el tier de agentes es CERO**, lo que existe es un tier de MEDICIÓN, y el código más estrellado del plano sirve para **derrotar** la compuerta
+
+**Censo anclado antes de buscar:** 10 de 11 términos en cero sobre 13.523 líneas (`age verification`
+0, `age assurance` 0, `verificación de edad` 0, `age estimation` 0, `Online Safety Act` 0, `COPPA` 0,
+`minors` 0, `euCONSENT` 0; único acierto `menores` 1, atribuido a `intel/market.md:212`).
+**Frontera contra el pase 19:** ese pase midió cómo se **transporta** un atributo; este mide **quién
+está obligado a preguntarlo** y qué pasa con quien no supera la compuerta.
+
+### No hay agentes, y se dice en vez de rellenarse
+
+**CERO agentes de IA del plano.** Búsquedas corridas que devolvieron cero: `age verification`
+(12.138 resultados, **0 pertinentes** en los 8 primeros), `age assurance` (492, **0**),
+`age restriction compliance platform` (**1**, y era un fichero de ToS de NiceHash),
+`zero knowledge proof age` (68, nada con tracción ni mantenimiento).
+
+**Lo que SÍ existe es un tier de MEDICIÓN por aprendizaje automático: estimación facial de edad.** No
+son agentes y no se presentan como tales. **Importan por una razón concreta y verificable:** la
+evaluación rápida de Ofcom del umbral 16+ (documento fechado **2026-10-29**) identifica la
+**estimación facial de edad** entre los métodos capaces de ser «altamente efectivos», junto con el
+cotejo de documento con foto, los servicios de identidad digital y la comprobación bancaria. **Es el
+único de los cuatro métodos con una capa abierta y permisiva real.**
+
+**Son 5 filas y se dice que son 5.** Las 5 resueltas por `ls-remote` el 2026-12-04, 0 muertas.
+
+| Modelo / recurso | Repo | Licencia | ★ | Último empuje | Qué es, y la advertencia |
+|---|---|---|---|---|---|
+| SwinFace | [lxq1000/SwinFace](https://github.com/lxq1000/SwinFace) | **MIT** (leído: 1.064 B, `f0b638a9a975`) | 143 | 2025-10-14 | Transformer Swin multitarea: reconocimiento facial **+ estimación de edad** + atributos + expresión. El más capaz del tier, y el multitarea es su riesgo: **trae reconocimiento facial puesto, y un sistema de garantía de edad que identifica personas deja de ser minimizador de datos.** Hay que desactivar cabezas, no sólo ignorarlas. |
+| Facial Age Estimation (PyTorch) | [Ebimsv/Facial_Age_estimation_PyTorch](https://github.com/Ebimsv/Facial_Age_estimation_PyTorch) | **MIT** (leído: 1.060 B, `fd05f8a722f9`) | 89 | **2026-11-06** | **El más vivo del tier.** Pipeline de entrenamiento y evaluación de estimación de edad, no sólo pesos. Es el punto de partida razonable para una línea base propia. |
+| Facial Age Estimation Benchmark | [paplhjak/Facial-Age-Estimation-Benchmark](https://github.com/paplhjak/Facial-Age-Estimation-Benchmark) | **MIT** | 73 | 2025-07-22 | **Banco comparativo**, no modelo. Es la pieza que exige Ofcom: no sirve instalar un método, hay que **demostrar** que es altamente efectivo. **Esta fila es evidencia, no producto.** |
+| FP-Age | [ibug-group/fpage](https://github.com/ibug-group/fpage) | **MIT** | 62 | 2022-04-02 | Estimación de edad apoyada en *face parsing*, para imágenes «en el mundo real». **DORMIDO desde 2022: se cita como referencia de arquitectura, no se pone en producción.** |
+| IMDB-Clean (dataset) | [yiminglin-ai/imdb-clean](https://github.com/yiminglin-ai/imdb-clean) | **MIT** | 54 | 2023-10-14 | Versión limpiada de IMDB-WIKI para estimación de edad. **Es DATO, no código, y el sesgo demográfico de los datasets de edad de celebridades es el riesgo central de equidad del plano** — Ofcom exige que el método sea «justo», y eso se mide por subgrupo o no se mide. |
+
+### 🔴 El tier que domina el plano por estrellas es el de ELUSIÓN, y hay que diseñar contra él
+
+**Esto no es color: es un requisito de arquitectura.** El código de verificación de edad más estrellado
+del open source es código para **derrotarla**, y suma **5.714★ frente a los 329★** de la
+implementación de referencia de la Comisión Europea: **~17 a 1.**
+
+| Herramienta de elusión | Repo | Licencia | ★ | Último empuje |
+|---|---|---|---|---|
+| Simple YouTube Age Restriction Bypass | [zerodytrash/Simple-YouTube-Age-Restriction-Bypass](https://github.com/zerodytrash/Simple-YouTube-Age-Restriction-Bypass) | **MIT** | 2.468 | 2025-04-11 |
+| k-id age verifier (Discord, Twitch, Kick, Quora) | [xyzeva/k-id-age-verifier](https://github.com/xyzeva/k-id-age-verifier) | **sin licencia** (⇒ sin permiso de uso: no se toca) | 1.774 | 2026-09-25 |
+| age-verification-bypass (extensión de navegador) | [helloyanis/age-verification-bypass](https://github.com/helloyanis/age-verification-bypass) | **MIT** | 1.472 | **2026-12-04, el día de la medición** |
+
+**Y un cuarto repo que no elude sino que AUDITA, y conviene conocerlo porque es el que genera titulares:**
+[BryanLunduke/DoesItAgeVerify](https://github.com/BryanLunduke/DoesItAgeVerify) (**BSD-2-Clause**,
+1.893★, 2026-08-03) rastrea **qué sistemas operativos de código abierto piden verificación de edad**.
+**Señal cultural medible: la vigilancia pública del plano ya tiene casi 1.900★ y está del lado del
+escrutinio, no del cumplimiento.**
+
+**Las dos mediciones independientes del hueco, y ahora tienen causa:** Reuters abrió **50 cuentas**
+declarando 16 años tras entrar en vigor la ley australiana y **sólo Kick** exigió prueba de edad;
+CGI.br/NIC.br halló **21 de 25** servicios sin verificación de edad en el registro en Brasil (estudio
+**previo** a la ley). **Con una cadena de elusión mantenida, popular y permisiva, el incumplimiento
+deja de explicarse por desidia. La consecuencia para la propuesta es directa: se especifica contra un
+adversario activo, y se entrega EVIDENCIA de eficacia, no una integración.**
+
+### ⚠️ Trampas de búsqueda medidas en este pase (no las repitas)
+
+- **`age` es PREFIJO de `agent`:** 4 de los 8 primeros resultados de `age verification` son frameworks
+  de agentes de IA (`mini-swe-agent` 10.305★, `teaql-agent-kit` 2.823★, `agency-orchestrator` 2.528★,
+  `Agentlas-OS` 1.412★). **En esta KB ese ruido se disfraza de hallazgo.**
+- **`assurance` → *quality assurance*:** 0 de 8 pertinentes.
+- **Busca por NÚMERO DE NORMA:** `iso 18013-5 mdoc verifier` → **9 resultados, 7 útiles (~78 %)**;
+  `age verification` → 12.138 resultados, **0 útiles**. **El `total_count` se mueve en sentido inverso
+  a la utilidad.**
