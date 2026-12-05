@@ -1,7 +1,7 @@
 ---
 industry: technology
 region: Global
-updated: 2026-12-04
+updated: 2026-12-05
 ---
 
 # 📡 Tendencias — Technology
@@ -2235,3 +2235,109 @@ prohibición indonesia del 2026-03-28 (fuente única), y **la versión vigente d
 carácter obligatorio del ZKP** (sólo fuentes secundarias: `ageverification.dev` está fuera de los
 dominios permitidos de esta sesión). **NO SE LEYÓ NINGÚN TEXTO REGULATORIO PRIMARIO: DECIMOQUINTO PASE
 CONSECUTIVO DE LA FLOTA SIN INSTRUMENTO PRIMARIO.**
+
+## Pase 24 (2026-12-05) — el plano de la **decisión de empleo automatizada**: el substrato está maduro, el deber venció **anteayer**, y entre los dos hay 3 estrellas
+
+## 80. **El deber más fresco que ha medido la flota: la transposición venció el 2026-12-02, hace TRES DÍAS, y el único artefacto abierto del mundo tiene CERO estrellas**
+
+La Directiva (UE) 2024/2831 sobre mejora de las condiciones laborales en el trabajo en plataformas
+obligaba a los Estados miembros a transponer **el 2 de diciembre de 2026** (art. 29). **Este pase se
+corre el 5 de diciembre de 2026.** Nunca la flota había medido un plano con el reloj tan recién
+vencido: el pase 20 llegó siete días antes de su fecha, el 19 veintitrés días antes, el 22 cuatro
+meses después. **Éste, tres días después.**
+
+Suministro abierto de esa Directiva, censado hoy: `platform work directive` → **11 repos, 1 por
+encima de 10 estrellas, y ese 1 NO ES DEL PLANO** (es `jettbrains/-L-`, 177★, un volcado de un
+informe del W3C de 2019). **El único repo real es
+[CSOAI-ORG/meok-eu-platform-worker-mcp](https://github.com/CSOAI-ORG/meok-eu-platform-worker-mcp),
+MIT, CERO estrellas, un solo push el 2026-10-08.**
+
+> **Una obligación que vence para 27 Estados y recluta UN repo de cero estrellas no tiene un
+> problema de madurez: tiene un problema de destinatario. La Directiva obliga al ESTADO a legislar,
+> no a la empresa a calcular — y un deber de legislar no recluta código.** Es la confirmación más
+> limpia del término (b) que travel 40 propuso: **no basta que exista un obligado; el obligado tiene
+> que ser una máquina que ingiera algo.** Acá el primer obligado es un parlamento.
+
+## 81. ★★★ **La máquina que decide es abierta y abundante; la métrica que la ley le exige es un desierto. 3.352 contra 0.**
+
+**Es la asimetría de suministro más limpia que ha medido esta KB, y son dos consultas emparejadas:**
+
+| Qué se mide | `total_count` | `stars:>=10` |
+|---|---|---|
+| **El sistema que criba personas** (`applicant tracking system`) | **3.352** | **41** |
+| **El número que la ley obliga a publicar** (`adverse impact ratio`) | **3** | **0** |
+| **El test legal que lo define** (`four-fifths rule`, Uniform Guidelines de la EEOC) | **18** | **0** |
+
+El *impact ratio* no es un concepto académico: la **Local Law 144 de Nueva York** obliga a
+**publicar** las tasas de selección y los *impact ratios* por categoría, y la regla de los cuatro
+quintos es el umbral que la EEOC usa desde 1978. **Es un cociente de dos proporciones. Aritmética de
+secundaria. Y no tiene una sola implementación abierta con diez estrellas.**
+
+> **Donde la ley nombra una MÉTRICA y no publica un ESQUEMA, aparecen bibliotecas genéricas y no
+> aparece la métrica.** El pase 22 midió que sin esquema no hay código; el 23 que quien publica el
+> esquema decide la licencia del plano. **Éste añade el tercer término: una métrica nombrada en
+> prosa, sin formato de entrega obligatorio, produce substrato y no produce cumplimiento.** El
+> regulador de Nueva York dice *qué* calcular y no dice *en qué fichero entregarlo* — y eso es
+> suficiente para que nadie escriba el fichero.
+
+## 82. **La CUARTA forma de suministro: substrato consolidado con capa del deber en 3 estrellas — y es la mejor noticia comercial del pase**
+
+La flota tenía tres formas registradas. Travel 38: abundancia con sustancia. Travel 39: cero.
+Travel 40: volumen alto sin un proyecto serio (593 repos, techo de 7★). **Esta es la cuarta y es
+distinta de las tres:**
+
+| Capa | Repos | Estrellas sumadas | Licencias | Estado |
+|---|---|---|---|---|
+| **Substrato de equidad** (métrica, explicación, vigilancia) | 12 | **~27.000** | MIT, Apache-2.0, BSD-2 | Vivo; dos empujados el 2026-12-04 y el 2026-12-05 |
+| **Mapeo al deber** (LL144, 2024/2831) | 4 | **4** | Apache-2.0, MIT ×3 | Tres con un solo *push* |
+
+**1.887 a 1.** Y lo que cambia la propuesta: **lo que falta NO es capacidad técnica.** `fairlearn`
+(2.314★, MIT) ya calcula paridad demográfica; `dssg/aequitas` (780★, MIT) ya emite un informe de
+sesgo sobre decisiones binarias. **Falta el mapeo del artefacto normativo a la métrica, y ése es
+trabajo de dominio, no de ciencia de datos.** ⇒ **Para un estudio es la mejor configuración posible:
+las piezas caras están hechas y son permisivas, y el pegamento —que es lo que el cliente no puede
+comprar— es exactamente donde está la propiedad intelectual.** Es la inversa del pase 18, donde
+había estándar y la distribución estaba capturada.
+
+## 83. 🔴 **Las dos bibliotecas construidas a propósito para este deber son las dos únicas que no se pueden usar**
+
+| Repo | ★ | Badge | **Archivo, leído por bytes** |
+|---|---|---|---|
+| `SeldonIO/alibi-detect` | 2.555 | `NOASSERTION` | **BSL 1.1**, 4.434 B `7669366b3f68` — *«is not an Open Source license»*, dicho por el fichero |
+| `SolasAI/solas-ai-disparity` | 36 | `NOASSERTION` | **CC BY-NC-ND 4.0**, 19.125 B `cb6303892198` — `NonCommercial` ×7 **y** `NoDerivatives` |
+
+El primero es el que uno elegiría para vigilar la deriva de un modelo de contratación; el segundo se
+llama literalmente *disparity* y existe para medir disparidad en decisiones de crédito y empleo.
+**Y son los dos únicos del plano que un cliente no puede recibir.** El resto del substrato —
+`fairlearn`, `AIF360`, `aequitas`, `holisticai`, `LiFT`, `interpret`, `evidently` — es MIT, Apache-2.0
+o BSD-2 y está medido fichero por fichero.
+
+> **Correlación incómoda y honesta: cuanto más específicamente se construyó una pieza PARA este
+> deber, menos permisiva es su licencia.** No afirmo causa con dos puntos. **Sí afirmo la
+> consecuencia operativa: en este plano hay que leer la licencia ANTES de elegir la arquitectura, no
+> después, porque las dos piezas que la arquitectura obvia elegiría son las dos que hay que
+> descartar.**
+
+## 84. ⚠️ **Un término de búsqueda de dos palabras comunes puede devolver 147 repos relevantes y CERO del plano — y esta vez el falso positivo era el plano entero**
+
+`algorithmic management`: **9.746 repos, 147 por encima de 10 estrellas, NINGUNO sobre gestión
+algorítmica de personas.** El primero es detección de anomalías (`anomalib`, 6.453★: *«algorithms»* +
+*«experiment management»*); después, *trading* algorítmico y gestión de cartera. **Si hubiera
+confiado en el censo, este pase habría publicado «plano bien abastecido» con 147 repos de respaldo y
+habría sido falso de principio a fin.**
+
+El pase 23 formuló la regla con la consulta `European Health Data Space`→juego de navegador. **Este
+pase la eleva de anécdota a riesgo metodológico central, porque acá el término engañoso ES EL NOMBRE
+PROPIO DEL PLANO**, no un término auxiliar. Y el segundo caso es peor: `platform work directive`
+ordenado por estrellas pone un informe del W3C y *dumps* de exámenes por encima del único repo real.
+
+> **`total_count` + `stars:>=10` detecta el desierto, pero NO detecta el espejismo. Para eso hay que
+> ABRIR Y LEER LA LISTA ORDENADA POR ESTRELLAS, y hacerlo en los dos extremos: un plano puede estar
+> vacío Y parecer lleno al mismo tiempo. Son dos fallos distintos del mismo instrumento y hacen
+> falta dos comprobaciones distintas.**
+
+**Y la autocrítica que corresponde, porque es de esta KB:** el plano estuvo **nombrado** en
+`intel/market.md` cuatro veces (*«las reglas de Illinois sobre IA en empleo»*, *«la IA aplicada a
+empleo está clasificada como alto riesgo»* en Brasil y Colombia) **a lo largo de 23 pases, y nunca se
+midió su suministro.** Una adyacencia regulatoria mencionada en tres secciones regionales se lee como
+cobertura. **No lo era. Un plano SOBREVOLADO es más peligroso que un plano virgen.**

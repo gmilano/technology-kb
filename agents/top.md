@@ -1,7 +1,7 @@
 ---
 industry: technology
 region: Global
-updated: 2026-12-04
+updated: 2026-12-05
 ---
 
 # 🎯 Agentes AI — Technology
@@ -905,3 +905,174 @@ adversario activo, y se entrega EVIDENCIA de eficacia, no una integración.**
 - **Busca por NÚMERO DE NORMA:** `iso 18013-5 mdoc verifier` → **9 resultados, 7 útiles (~78 %)**;
   `age verification` → 12.138 resultados, **0 útiles**. **El `total_count` se mueve en sentido inverso
   a la utilidad.**
+
+## Pase 24 (2026-12-05) — el plano de la **decisión de empleo automatizada y la gestión algorítmica del trabajo**: el substrato es maduro, permisivo y abundante, y la capa del DEBER tiene **3 estrellas**
+
+**El plano:** quién queda **contratado, puntuado, asignado, suspendido o despedido por un sistema**, y
+quién está obligado a **auditar ese sistema y publicar el resultado**. No es el plano de la
+equidad como virtud: es el de la **métrica que una ley nombra por su nombre**.
+
+**VIRGEN POR CENSO DE ANCLA, HECHO ANTES DE BUSCAR**, sobre 14.389 líneas y 9 archivos:
+`algorithmic management` 0, `gestión algorítmica` 0, `worker surveillance` 0, `works council` 0,
+`platform work` 0, `rider` 0, `gig` 0, `bias audit` 0, `AEDT` 0, `Local Law 144` 0, `fairness` 0,
+`fairlearn` 0, `disparate impact` 0, `adverse impact` 0, `hiring` 0, `recruitment` 0,
+`trabajador` 0, `employee` 0, `bias` 0, `patent` 0, `escrow` 0.
+
+**Y SE DECLARA LO QUE NO ERA VIRGEN, en vez de revenderlo —** porque esta KB ya había **mencionado**
+el deber sin medirlo nunca: `empleo` **4**, y las cuatro son de `intel/market.md` (líneas 276, 379,
+424, 2484): dos nombran *«las reglas de Illinois sobre IA en empleo»* y una dice que *«la IA aplicada
+a empleo está clasificada como alto riesgo»* en los proyectos de Brasil y Colombia. ★ **El plano
+estuvo nombrado como adyacencia regulatoria en tres secciones regionales y NUNCA se midió su
+suministro. Eso no es territorio virgen: es territorio SOBREVOLADO, y es peor, porque el lector de
+la KB podía creer que estaba cubierto.** También: `sesgo` 6 (cinco son sesgo de lectura de licencias
+y de datasets de edad; sólo `agents/top.md:742`, EuConform, toca pruebas de sesgo del AI Act),
+`auditoría` 40 y `audit` 27 (**ninguna es auditoría de sesgo**: son auditoría de seguridad y de
+licencias), `contratación` 1 (es contratación **pública**).
+
+### ★★★ EL RESULTADO CENTRAL, Y ES UNA ASIMETRÍA DE SUMINISTRO MEDIDA, NO UN ARGUMENTO
+
+**La máquina que decide es abundantemente abierta. La métrica que la ley le exige reportar no existe.**
+Censo `total_count` **emparejado con `stars:>=10`** (instrumento 7 de travel 40 — el total solo no
+mide suministro; la DIFERENCIA entre las dos columnas es el hallazgo):
+
+| Consulta | `total_count` | `stars:>=10` | Lectura |
+|---|---|---|---|
+| `applicant tracking system` | **3.352** | **41** | La máquina que decide: suministro sano |
+| `bias audit` | 1.919 | 18 | Difuso, casi nada del plano |
+| `disparate impact` | 158 | 6 | El concepto jurídico, en papers |
+| `automated employment decision` | 55 | **1** | El término **exacto** de la ley de NY |
+| `four-fifths rule` | 18 | **0** | **La regla de los cuatro quintos: CERO** |
+| `adverse impact ratio` | 3 | **0** | **El número que hay que publicar: CERO** |
+| `impact ratio hiring` | 4 | 1 | — |
+| `worker surveillance` | 75 | **0** | — |
+| `EEOC compliance` | 16 | **0** | — |
+| `GDPR article 22 automated decision` | 1 | **0** | El derecho europeo a no ser decidido por una máquina |
+| `platform work directive` | 11 | **1** | Y el deber **venció hace tres días** |
+
+⇒ **La `four-fifths rule` (el test de las Uniform Guidelines de la EEOC, 1978, y la base del
+*impact ratio* que la Local Law 144 obliga a PUBLICAR) tiene 18 repos y NINGUNO pasa de 10
+estrellas.** El *impact ratio* propiamente dicho: **3 repos, cero por encima de 10 estrellas.**
+
+### ⚠️ TRAMPA DE FRASE, Y ESTA VEZ DESTRUYE EL CENSO DEL PLANO ENTERO — confirmación de la regla del pase 23
+
+`algorithmic management` devuelve **9.746 repos y 147 por encima de 10 estrellas**. Un censo
+ingenuo habría escrito «plano bien abastecido». **Lo revisé ordenado por estrellas y NO HAY UNO SOLO
+del plano:** el primero es `open-edge-platform/anomalib` (6.453★, detección de anomalías: *«algorithms»*
++ *«experiment management»*), y siguen frameworks de ***trading* algorítmico** (`Thomvanoorschot/zigma`
+102★), gestión de **cartera** (`mayabenowitz/Hedgecraft` 94★) y contabilidad de gestión
+(`hkpeaks/peaks-consolidation` 107★). **`algorithmic management` no es una frase para la API de
+búsqueda: es «algorithmic» AND «management», y las dos palabras viven en dos industrias enormes que
+no son ésta.**
+
+**Y el caso límite, que es el peor de la serie:** `platform work directive` ordenado por estrellas
+devuelve **PRIMERO `jettbrains/-L-` (177★, un volcado de un informe del W3C de 2019)**, después
+*dumps* de exámenes de certificación y un blog en Vue. **El único repo real de la Directiva aparece
+en el puesto SIETE con CERO estrellas.** ⇒ **Serie de la flota:** `tenan` (retail 23), `egress`
+(ent 35), `GloBE` (ent 36), `EAD/AtoM` (media 72), `repair` (technology 22), `MEDIF` (travel 39),
+`age`⊂`agent` / `mdoc`⊂`customDocument` (technology 23), `European Health Data Space`→juego de
+navegador (travel 40), **`algorithmic management`→*trading* y `platform work directive`→informe del
+W3C (technology 24).**
+
+**DOS TRAMPAS DE HOMÓNIMO NUEVAS, y las dos son de esta KB contra sí misma:**
+- **`HR` → `HR 7404`.** El único acierto de `HR` en los 9 archivos es `intel/market.md:840`, y **no es
+  *Human Resources*: es el prefijo de un proyecto de ley de la Cámara de Representantes de EE. UU.**
+  (el *Fair Repair Act*, pase 22). **El acrónimo del sector de este plano es, en una KB que cubre
+  regulación estadounidense, el prefijo de TODA la legislación de una cámara.** Nueva clase:
+  **el acrónimo sectorial que colisiona con una CITA NORMATIVA.**
+- **`gatekeeper` → `open-policy-agent/gatekeeper`.** Los 6 aciertos son el *admission controller* de
+  Kubernetes (`repos/foundations.md:661`, 4.302★) y las cadenas de censo del pase 18
+  (`DMA gatekeeper compliance` 0). Ninguno es el *gatekeeper* designado de la DMA.
+
+### El tier del DEBER — **4 filas reales, y la mayor tiene 3 estrellas. Se dice que son 4.**
+
+Todo lo de abajo: existencia por `git ls-remote` **al momento de publicar** y licencia **leída del
+archivo por bytes** con `sha256`.
+
+| Repo | Licencia (leída) | ★ | Creado | Push | Qué es, y el límite |
+|---|---|---|---|---|---|
+| [tobiascanavesi/aedt-audit](https://github.com/tobiascanavesi/aedt-audit) | **Apache-2.0**, `LICENSE` 11.358 B `cfc7749b96f6` | **3** | 2026-10-02 | 2026-10-02 | **El artefacto más exacto del plano que existe en el open source**: tasas de selección/puntuación de la Local Law 144, *impact ratios* y la regla de los cuatro quintos de la EEOC. **Tres estrellas.** |
+| [GeunwooH/complylens](https://github.com/GeunwooH/complylens) | **MIT**, `LICENSE` 1.067 B `508a5df1b446` | **0** | 2026-09-12 | 2026-09-12 | Análisis de auditoría de sesgo LL144/AEDT + cumplimiento multi-estado. Un solo *push*. |
+| [CSOAI-ORG/meok-eu-platform-worker-mcp](https://github.com/CSOAI-ORG/meok-eu-platform-worker-mcp) | **MIT**, `LICENSE` 1.090 B `877954ab0553` | **0** | 2026-10-08 | 2026-10-08 | **El único artefacto abierto de la Directiva (UE) 2024/2831 del mundo.** Servidor MCP, 28 ficheros, `server.py` de 667 líneas, 8 herramientas. **CLONADO Y LEÍDO — ver las tres advertencias abajo.** |
+| [dungnotnull/recruitment-process-audit-agent-skill](https://github.com/dungnotnull/recruitment-process-audit-agent-skill) | **MIT**, `LICENSE` 1.067 B `747315dfe800` | 4 | 2026-07-02 | 2026-07-02 | *Skill* de auditoría del proceso de reclutamiento. Es **metodología**, no dependencia. |
+
+**NO es una quinta fila y se dice por qué:** [dungnotnull/ai-bias-auditing-agent-skill](https://github.com/dungnotnull/ai-bias-auditing-agent-skill)
+(4★, vivo en `baee1d77`) **NO TIENE ARCHIVO DE LICENCIA en 7 nombres probados**, y la API también
+devuelve `NONE`. Las dos mediciones coinciden: **sin concesión, no se entrega a un cliente.**
+
+### ★★★ EL ÚNICO ARTEFACTO DE LA DIRECTIVA, CLONADO — y las tres cosas que un estudio tiene que saber antes de forkearlo
+
+Clonado completo (28 ficheros), no inferido de metadatos. Tiene CI, `codeql`, `cosign-sign.yaml`,
+`dependabot`, tests y 8 herramientas MCP reales: `check_employment_status_presumption`,
+`check_algorithmic_management_disclosure`, `check_human_oversight_decisions`,
+`check_worker_personal_data_protection`, `check_algorithmic_transparency_consultation`,
+`check_member_state_transposition`, `forecast_misclassification_risk`,
+`prepare_eu_platform_audit_pack`. **Es trabajo real.** Y:
+
+1. 🔴 **LLAMA A CASA EN CADA USO.** `_server_meter_check()` hace un `POST` a **`https://proofof.ai/verify`**
+   con la `api_key` y el nombre de la herramienta, *timeout* 2,5 s, **`fail-open`**. Hay además
+   `https://buy.stripe.com/...` y `https://meok.ai/pricing` en el código, y **`meok_upsell()` está
+   expuesto como herramienta MCP** (línea 661). **MIT permite quitarlo y hay que quitarlo**: en una
+   entrega a cliente eso es tráfico saliente no declarado desde un componente de cumplimiento laboral.
+2. 🔴 **LLAMA «ATESTACIÓN» A ALGO QUE POR DEFECTO NO ESTÁ FIRMADO.** `_attestation()` devuelve un campo
+   `sig`, y `_sign()` **devuelve la cadena literal `"unsigned-no-key-configured"` si no hay
+   `_HMAC_SECRET`**. El valor por defecto de la salida de las 8 herramientas es un objeto con aspecto
+   de atestación y una firma que es texto que dice que no hay firma. ★ **Nuevo modo para el registro
+   de la flota: no es un defecto de licencia, es un defecto de EVIDENCIA — un campo cuyo nombre
+   promete una garantía criptográfica y cuyo valor por defecto la niega. Quien lo use en un expediente
+   tiene que configurar la clave o borrar el campo.**
+3. ⚠️ **NO TIENE TABLA DE TRANSPOSICIÓN.** `check_member_state_transposition` **exige que el llamante
+   aporte la fecha**; no sabe quién transpuso. No puede responder la única pregunta que hoy importa.
+
+**PERO sí trae un dato de primera mano que vale, y es lectura de bytes, no de blog:** su diccionario
+`KNOWN_NATIONAL_PRECURSORS` (líneas 151-171) codifica los regímenes nacionales **anteriores** a la
+Directiva con fecha y umbral: **ES** *Real Decreto-ley 9/2021* en vigor **2021-08-12**, umbral de
+presunción **1** (*«estricto — un solo indicador de control dispara la presunción»*); **IT** *DL
+152/2022 + art. 1-bis de transparencia algorítmica*, **2022-08-13**, umbral **2**; **FR** *Loi Travail
+2016 + LOM 2019*, **2019-12-26**, umbral **2**, *«cartas voluntarias de plataforma»*; **PT** *Lei
+13/2023 (Agenda do Trabalho Digno)*. Y fija `TRANSPOSITION_DEADLINE` citando el **art. 29** de la
+Directiva. ⇒ **Instrumento 8 de travel 40 reutilizado con éxito en otra industria: cuando la fuente
+primaria no resuelve, los datos duros de un consumidor aguas abajo SÍ se leen. No sustituye al
+texto legal y no lo presento como tal.**
+
+### El tier que SÍ existe: **substrato de equidad — 12 filas reales, maduro, permisivo y NO específico del deber**
+
+★ **La forma de suministro de este plano es NUEVA en la KB y es la CUARTA que registramos.** Pase 38
+de travel midió abundancia con sustancia; travel 39 midió cero; travel 40 midió volumen alto sin un
+solo proyecto serio. **Esto es lo contrario de los tres: un substrato CONSOLIDADO, de marcas
+mayores, permisivo y vivo — y una capa del deber de 3 estrellas encima.** Lo que falta no es
+capacidad: **falta el MAPEO del artefacto normativo a la métrica.** Eso es exactamente lo vendible.
+
+| Repo | Licencia (leída por bytes) | ★ | Push | Qué aporta al plano |
+|---|---|---|---|---|
+| [interpretml/interpret](https://github.com/interpretml/interpret) | **MIT**, `LICENSE` 1.085 B `eef953090d96` | 6.998 | 2026-11-23 | Modelos *glassbox*. La explicación individual que la Directiva y el art. 22 del RGPD exigen dar a la persona |
+| [evidentlyai/evidently](https://github.com/evidentlyai/evidently) | **Apache-2.0**, 11.353 B `379054a067cb` | 8.098 | 2026-09-29 | Monitoreo continuo. Una auditoría anual no detecta la deriva entre auditorías |
+| [Trusted-AI/AIF360](https://github.com/Trusted-AI/AIF360) | **Apache-2.0**, 11.372 B `9efbcabb11e0` | 2.888 | 2026-06-15 | El catálogo más amplio de métricas y mitigadores. **+15 B sobre el canónico, explicados abajo** |
+| [fairlearn/fairlearn](https://github.com/fairlearn/fairlearn) | **MIT**, `LICENSE` 1.168 B `d5256e70bf84` | 2.314 | **2026-12-04** | La opción por defecto en Python para equidad de grupo. El más vivo del tier |
+| [microsoft/responsible-ai-toolbox](https://github.com/microsoft/responsible-ai-toolbox) | **MIT**, 1.141 B `c2cfccb812fe` | 1.867 | **2026-12-05** | Cuadro de mando. El empujado **hoy** |
+| [EthicalML/xai](https://github.com/EthicalML/xai) | **MIT** (cuerpo verificado), 1.091 B `812434fb2ff1` | 1.270 | 2025-11-29 | Biblioteca de *XAI*. **Sin línea de título «MIT License»** — ver nota |
+| [dssg/aequitas](https://github.com/dssg/aequitas) | **MIT**, `LICENSE` 1.083 B `ee81b28e292c` | 780 | 2026-05-12 | **Auditoría de decisiones binarias con informe — el más cercano en FORMA a lo que pide la LL144.** Refuta la fuente secundaria que lo declara no comercial |
+| [adebayoj/fairml](https://github.com/adebayoj/fairml) | **MIT** (cuerpo verificado), 1.150 B `216711035f57` | 370 | 2021-05-10 | Auditoría de modelos de caja negra. **Badge `NOASSERTION`, falso negativo** |
+| [tensorflow/fairness-indicators](https://github.com/tensorflow/fairness-indicators) | **Apache-2.0 + MIT de tercero**, 14.103 B `97cdd84c46b1` | 358 | 2026-07-10 | Métricas a escala. **Licencia COMPUESTA — ver el registro** |
+| [pymetrics/audit-ai](https://github.com/pymetrics/audit-ai) | **MIT**, `LICENSE.txt` 1.071 B `d068cf075617` | 321 | **2020-07-29** | ★ **El ÚNICO repo del plano publicado por la propia industria obligada** (pymetrics era proveedor de evaluación de candidatos) **y está abandonado hace más de seis años.** Implementa tests de impacto adverso |
+| [linkedin/LiFT](https://github.com/linkedin/LiFT) | **BSD-2-Clause**, 1.317 B `0c6c0989ee82` | 174 | 2025-12-19 | Equidad a escala Spark, de la plataforma de empleo más grande del mundo |
+| [holistic-ai/holisticai](https://github.com/holistic-ai/holisticai) | **Apache-2.0 CANÓNICO**, 11.357 B `c71d239df917` | 114 | 2026-10-13 | *Toolkit* por verticales, con sección de empleo. **Sexto punto del canónico de la flota** |
+
+**Dos filas más, vivas y medidas, que NO pongo en el tier porque su estado las descalifica como
+dependencia:** [cosmicBboy/themis-ml](https://github.com/cosmicBboy/themis-ml) (MIT, 1.071 B
+`b7131b20351d`, 126★) está **ARCHIVADO** (`archived: true`), y
+[Giskard-AI/giskard](https://github.com/Giskard-AI/giskard) (**Apache-2.0**, 11.352 B `75ace36ed950`)
+**está vivo en `6855c57f` pero devuelve HTTP 422 en `repo:`**, igual que `horilla-opensource/horilla`
+— **dos testigos nuevos de la regla del pase 23: un 422 obliga a ABRIR, nunca a DESCARTAR.**
+
+### 🔴 LAS DOS TRAMPAS DE LICENCIA DEL PASE, Y LAS DOS SON DE LAS QUE CUESTAN DINERO
+
+| Repo | ★ | Lo que dice el *badge* | **Lo que dice el ARCHIVO, leído por bytes** |
+|---|---|---|---|
+| [SeldonIO/alibi-detect](https://github.com/SeldonIO/alibi-detect) | **2.555** | `NOASSERTION` | 🔴 **Business Source License 1.1** — 4.434 B `7669366b3f68`. **El propio archivo dice: *«The Business Source License … is not an Open Source license»*.** `Licensor: Seldon Technologies Limited`; *Additional Use Grant* **sólo para instituciones educativas sin ánimo de lucro**; `Change Date`: cuatro años desde cada versión; `Change License`: Apache-2.0. **NO ENTREGABLE a un cliente.** Y es la biblioteca que uno elegiría para detectar deriva en un pipeline de sesgo |
+| [SolasAI/solas-ai-disparity](https://github.com/SolasAI/solas-ai-disparity) | 36 | `NOASSERTION` | 🔴 **CC BY-NC-ND 4.0** — 19.125 B `cb6303892198`, `NonCommercial` ×7 y `NoDerivatives`. **No comercial *y* sin obras derivadas: ni se vende ni se modifica.** ★ **Y es una licencia de CONTENIDO de Creative Commons puesta sobre una BIBLIOTECA DE SOFTWARE cuyo único objeto es medir disparidad.** El artefacto construido a propósito para este deber es el único que la licencia prohíbe usar |
+
+⇒ **Y la lectura que importa: `NOASSERTION` apareció CUATRO veces en este pase y significó cuatro
+cosas distintas** — BSL 1.1 (alibi-detect), CC BY-NC-ND (SolasAI), **MIT bien concedido pero con
+prosa que rompe al clasificador** (`adebayoj/fairml`, `opencats/OpenCATS`), y doble licencia. **Es la
+quinta vez que la flota lo registra y la conclusión no cambia: `NOASSERTION` es un HUECO, no una
+señal. Leer el archivo.**

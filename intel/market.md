@@ -1,7 +1,7 @@
 ---
 industry: technology
 region: Global
-updated: 2026-12-04
+updated: 2026-12-05
 ---
 
 # 🗺️ Mapa de mercado — Technology
@@ -875,6 +875,63 @@ agregador en una propuesta.**
 **Oferta del lado obligado: CERO.** No hay repo abierto que implemente la propagación de señal de edad
 tienda→desarrollador. **Es la mejor silla vacía del plano en esta región.**
 
+#### Añadido 2026-12-05 (pase 24) — decisión de empleo automatizada: **la región con MÁS deber vigente del plano, la única que obliga a PUBLICAR el número, y el número no tiene implementación abierta**
+
+**Es la región fuerte de este plano, y por una razón estructural: aquí el obligado no es un
+parlamento que debe legislar, es un EMPLEADOR que debe calcular y publicar.** Tres regímenes
+vigentes y acumulativos, todos **fuente secundaria con fuente nombrada** (ver el grado de fuente al
+inicio del archivo):
+
+| Jurisdicción | Instrumento | Estado | Qué obliga exactamente |
+|---|---|---|---|
+| **Nueva York (ciudad)** | **Local Law 144** (AEDT), Admin. Code §20-870 a 20-874 + reglas 5-300 | Vigente desde jul-2023 | **Auditoría de sesgo INDEPENDIENTE y ANUAL** de toda herramienta automatizada de decisión de empleo, **PUBLICACIÓN** de tasas de selección e *impact ratios* por categoría, y aviso a candidatos |
+| **Illinois** | **HB 3773** (enmienda al *Human Rights Act*) | **En vigor 2026-01-01** | Usar IA con **efecto discriminatorio** en decisiones de empleo es una violación; aviso a candidatos y empleados; **prohíbe usar el código postal como sustituto de una categoría protegida** |
+| **California** | Reglamentos **FEHA** sobre sistemas automatizados de decisión | **Vigentes desde 2025-10-01** | Extienden FEHA directamente a los *automated-decision systems*; ★ **las pruebas antisesgo cuentan COMO PRUEBA en la defensa del empleador** |
+
+**Y la CPPA** tiene sus reglas de **ADMT** en escalonamiento, con cumplimiento pleno citado para
+**2027-01-01** para quien ya use ADMT. **Colorado NO cuenta como fecha**: las fuentes se contradicen
+(ley de reemplazo SB 26-189 citada para 2027-01-01 por unas, *enforcement* suspendido pendiente del
+litigio *xAI v. Weiser* por otras). **No se cita como obligación vigente.**
+
+### ★★★ El dato que convierte esto en proyecto: **el propio Estado auditó al regulador y lo encontró inefectivo**
+
+La **auditoría del Contralor del Estado de Nueva York de diciembre de 2025** sobre cómo el **DCWP**
+hace cumplir la Local Law 144 (período jul-2023 a jun-2025) concluyó que la ejecución es
+**«inefectiva»**, por manejo de denuncias y revisiones de cumplimiento inexactas. **El número que lo
+resume: el DCWP revisó 32 empresas y detectó UN caso de incumplimiento; los auditores encontraron al
+menos 17 posibles incumplimientos en el mismo universo.** La auditoría **no reporta sanciones
+emitidas en el período**. Multas estatutarias: **hasta 500 USD** la primera violación y cada
+violación adicional del mismo día, **500 a 1.500 USD** las siguientes (una fuente de despacho cita
+en cambio «hasta 1.500 por violación por día» — **las fuentes difieren en cómo se acumulan**).
+
+> ⇒ **17 contra 1. La brecha de cumplimiento de este plano NO es una inferencia: la midió el órgano
+> de control del propio Estado, y la midió contra el regulador.** Es exactamente la misma forma que
+> el pase 23 encontró en Australia (Reuters abrió 50 cuentas, sólo Kick pidió prueba) y en Brasil
+> (CGI.br: 21 de 25 servicios no verificaban edad). **Tercera vez que la medición de un tercero
+> prueba que un deber vigente se incumple a escala.** Y una fuente indica que el DCWP **aceptó
+> implementar la mayoría de las recomendaciones en enero de 2026**, lo que apunta a ejecución más
+> estricta — **pronóstico de despachos, no declaración oficial del DCWP: no se cita como hecho.**
+
+**Suministro abierto para cumplir, censado hoy:** `four-fifths rule` **18 repos / 0 con ≥10★**;
+`adverse impact ratio` **3 / 0**; `automated employment decision` **55 / 1**; `EEOC compliance`
+**16 / 0**. **El único artefacto específico es `tobiascanavesi/aedt-audit` (Apache-2.0, 11.358 B
+`cfc7749b96f6`) con TRES estrellas**, y `GeunwooH/complylens` (MIT) con **cero**. ★ **La región que
+inventó el *impact ratio* en 1978 y lo volvió publicable en 2023 no tiene una implementación abierta
+mantenida de un cociente de dos proporciones.**
+
+**Oportunidad, en orden de concreción:**
+1. **El expediente de *impact ratio* reproducible (Receta 29).** El comprador no es el que quiere
+   cumplir: **es el que quiere saber qué va a decir el auditor independiente antes de que lo diga.**
+   Illinois y California ya hacen que el resultado sea prueba o incumplimiento, **y Nueva York lo
+   hace público.**
+2. **La defensa probatoria de California**, que es la venta más limpia del plano: **el reglamento
+   dice que las pruebas antisesgo cuentan como prueba.** Eso convierte un gasto de cumplimiento en
+   un activo de litigio, y se cotiza distinto.
+3. **El registro de trazabilidad (Receta 31)** — candidato × versión de modelo × decisión. **Es lo
+   que las tres jurisdicciones obligan a poder reconstruir y ninguna plataforma guarda.**
+4. ⚠️ **Lo que NO se vende acá: la auditoría independiente.** La LL144 exige independencia; **quien
+   construye la herramienta no firma el dictamen sobre su propia salida.** Decirlo en la propuesta.
+
 ### EMEA
 
 > **Actualización del pase 10 (2026-11-23).**
@@ -1688,6 +1745,68 @@ respuesta trazable es la parte más económica del expediente y la que ya gener�
 `agents/top.md`) más el **verificador** Apache-2.0 del propio blueprint. ⚠️ **El lado cartera del
 blueprint es EUPL-1.2, copyleft: no se bifurca para un entregable propietario.**
 
+#### Añadido 2026-12-05 (pase 24) — decisión de empleo automatizada: **el plazo venció ANTEAYER para 27 Estados, el obligado primario es un parlamento, y el suministro abierto es UN repo de cero estrellas**
+
+**La fecha, y es la más fresca que ha medido la flota:** la **Directiva (UE) 2024/2831** sobre la
+mejora de las condiciones laborales en el trabajo en plataformas obligaba a transponer **el
+2026-12-02** (art. 29). **Este pase se corre el 2026-12-05: hace tres días.** Comparar: el pase 20
+llegó 7 días antes de su deber, el 19 veintitrés días antes, el 22 cuatro meses después. **Ninguno
+tan cerca del filo.**
+
+**Qué obliga, en lo que toca a este plano** (secundario; el texto en EUR-Lex **no resolvió** desde
+este entorno): informar a quien trabaja **qué sistemas automatizados le afectan**; **revisión humana**
+de las decisiones significativas (suspensión, cambios de pago); **derecho a explicación**; y
+**límites al tratamiento de datos emocionales y biométricos** para gestión algorítmica. ⚠️ **Las
+fuentes DISCREPAN en el alcance subjetivo** — unas dicen que las reglas de gestión algorítmica
+alcanzan **a todos los trabajadores**, no sólo a los de plataforma; otras, a toda persona que
+realiza trabajo de plataforma esté o no asalariada. **Es la discrepancia más cara de la región y hay
+que resolverla contra el texto antes de cotizar alcance.**
+
+### El estado de transposición, y es un mapa de obligaciones distintas, no un vacío
+
+| Estado | Situación al cierre de este pase | Precursor nacional |
+|---|---|---|
+| **España** | **Base parcial, transposición NO completa.** Un proyecto más amplio pasó por consulta pública (una fuente la sitúa entre el 2026-07-31 y el 2026-08-14) | **«Ley Rider»** (RDL 9/2021, en vigor **2021-08-12**): presunción de laboralidad para repartidores gestionados por algoritmo **y derecho del comité de empresa a conocer los PARÁMETROS del algoritmo**. ★ **Umbral de presunción 1 — un solo indicador de control basta** |
+| **Alemania** | **Sin borrador publicado.** El *Bundesrat* aprobó el **2026-09-25** una resolución pidiendo al gobierno federal presentar proyecto. Las fuentes se contradicen: un tracker dice que el ministerio está redactando; otros dos, que no hay borrador | — |
+| **Italia** | — | **DL 152/2022 + art. 1-bis** de transparencia algorítmica, en vigor **2022-08-13**, umbral 2. **Las obligaciones de divulgación de gestión algorítmica PRECEDEN a la Directiva** |
+| **Francia** | Transposición pendiente | **Loi Travail 2016 + LOM 2019** (**2019-12-26**), umbral 2, con **cartas voluntarias de plataforma** |
+| **Portugal** | — | **Lei 13/2023 (Agenda do Trabalho Digno)** |
+
+**Estos cuatro precursores con fecha y umbral NO salen de un blog: están leídos del diccionario
+`KNOWN_NATIONAL_PRECURSORS` del código de `meok-eu-platform-worker-mcp`, clonado y leído en este
+pase** (instrumento 8 de travel 40). **No sustituyen al texto legal y no los presento como tal, pero
+son un artefacto verificable y no una afirmación de prensa.**
+
+### ★★ La asimetría de la región, y es la inversa de la de North America
+
+**Aquí hay DOS capas de deber superpuestas y hay que no confundirlas** — es el error de propuesta más
+caro de EMEA en este plano, igual que el S2/Directiva de travel 40:
+- **El art. 22 del RGPD** da desde 2018 el derecho a no ser objeto de una decisión **únicamente
+  automatizada**, y aplica a **cualquier** empleador, no sólo a plataformas. Censo:
+  `GDPR article 22 automated decision` → **1 repo, 0 con ≥10★.**
+- **La Directiva 2024/2831** añade deberes **procedimentales** (informar, revisar, explicar) y se
+  dirige al trabajo en plataformas. **El AI Act clasifica el empleo como alto riesgo en el anexo
+  III**, con obligaciones escalonadas — **no verificado contra el texto en este pase y por eso no se
+  cita con fecha.**
+
+**Y el suministro:** `platform work directive` → **11 repos, y el único real tiene CERO estrellas.**
+⇒ **Una obligación que vence para 27 Estados y recluta un repo de cero estrellas no tiene un problema
+de madurez: tiene un problema de destinatario. El obligado primario de una Directiva es un
+parlamento, y un deber de legislar no recluta código.** Confirmación limpia del término (b) de
+travel 40: **no basta que exista un obligado; tiene que ser una máquina que ingiera algo.**
+
+**Oportunidad:**
+1. **El registro de 27 jurisdicciones (Receta 30), como RETAINER y no como proyecto cerrado** —
+   porque la transposición se está moviendo **este mes** y el registro se desactualiza solo. **El
+   fork del único repo existente da el esqueleto; la tabla de transposición, que el repo NO tiene, es
+   el activo propio.**
+2. **El expediente de parámetros para el comité de empresa (España, Italia).** Es el deber más
+   antiguo y operativo de la región, **y el que ya tiene un interlocutor institucional que pregunta.**
+3. ⚠️ **Y el riesgo de calendario que hay que nombrar en toda propuesta EMEA: el plazo ya venció.**
+   Donde un Estado no transpuso, la Directiva puede invocarse frente a emanaciones del Estado y la
+   Comisión abre riesgo de infracción — **pero la obligación concreta del empleador privado depende
+   de la ley nacional que todavía no existe.** **No prometer certidumbre que la región no tiene.**
+
 ### APAC
 
 > **Actualización del pase 10 (2026-11-23) — el mapa regulatorio, por país y con fechas.**
@@ -2411,6 +2530,62 @@ estos mercados**, lo que es precisamente lo que encarece un despliegue regional.
 ⚠️ **Y el límite australiano que hay que respetar en el diseño: la prohibición de obligar al documento
 estatal descarta la vía más fácil y empuja justamente hacia la estimación facial de edad y la
 comprobación bancaria** — es decir, hacia el único tier con capa abierta permisiva.
+
+#### Añadido 2026-12-05 (pase 24) — decisión de empleo automatizada: **la región donde el deber de empleo es un COROLARIO de la ley de IA y no una ley laboral, y donde no pude cerrar el hueco de idioma**
+
+**La diferencia estructural con las otras tres regiones, y ordena todo lo demás: en APAC este plano
+no se regula desde el derecho del trabajo, se regula desde el derecho de la IA.** Eso cambia quién es
+el obligado (el **proveedor o desplegador del sistema**, no el empleador como tal) y cambia el
+artefacto (**evaluación de riesgo y documentación**, no publicación de un cociente).
+
+| Jurisdicción | Instrumento | Estado | Lo que toca a este plano |
+|---|---|---|---|
+| **Corea del Sur** | **AI Basic Act** (Ley n.º 20676, promulgada **2025-01-21**) | **En vigor 2026-01-22** | Aplicación **extraterritorial** cuando el sistema afecta a usuarios coreanos; transparencia, evaluación de riesgo, **supervisión humana** y documentación para sistemas de **alto impacto**. ⚠️ **Que el empleo caiga en «alto impacto» es PLAUSIBLE y NINGUNA de mis fuentes lo dice explícitamente. No lo afirmo** |
+| **China** | **Disposiciones sobre recomendación algorítmica** | **En vigor 2022-03-01** | **Registro obligatorio** de algoritmos, etiquetado de contenido, sanciones citadas hasta **50 M CNY**. Una fuente cita **más de 550 servicios de IA generativa registrados a mediados de 2026** |
+| **Japón** | **AI Promotion Act** | Vigente | **Ley marco SIN sanciones**: coopera y se apoya en la legislación existente. ⚠️ **Las fuentes discrepan incluso en el NOMBRE de la ley** |
+| **Hong Kong** | — | — | Aparece **nombrada** en el *Global Index on Responsible AI 2026* entre las jurisdicciones que abordan discriminación por IA en empleo |
+
+### El único dato cuantificado de la región, y es de un índice, no de un regulador
+
+El **Global Index on Responsible AI: 2026 Report** registra que **35 países** abordan la
+discriminación mediada por IA en **contratación, promoción, despido o gestión algorítmica**, y que
+**34** incluyen requisitos de transparencia para la gestión habilitada por IA. El mismo informe
+describe que los sistemas de gestión algorítmica se usan de forma creciente para **asignar tareas,
+monitorizar desempeño, fijar pago, evaluar y disciplinar o despedir**. ★ **Es el único recuento
+global del plano que encontré, y es el dato más útil de esta sección: 35 jurisdicciones con algo
+escrito, contra 4 repos de mapeo al deber en todo el open source del mundo.**
+⚠️ **El informe NO nombra a China continental, Corea ni Japón en esa lista de 35 según lo que pude
+leer; nombra a Hong Kong. No completo la lista por inferencia.**
+
+### 🔴 EL HUECO DE ESTA REGIÓN, DECLARADO Y NO DISIMULADO
+
+**NO CORRÍ NINGUNA CONSULTA EN CHINO, JAPONÉS, COREANO NI ÁRABE.** Es **exactamente** el hueco que
+healthcare 22 encontró decisivo en APAC y que travel 40 volvió a declarar abierto. **En este plano
+pesa más que en otros**, porque China tiene un **registro administrativo de algoritmos** — es decir,
+**un acto enumerable, con expedientes, del tipo que en otras regiones produjo el mejor dato del
+pase** (las 112 instituciones designadas de Corea en travel 40; los 18 procedimientos de infracción
+de EMEA en el pase 22). **Si existe el recuento de cuántos sistemas de gestión de personal están
+registrados en China, está en chino y no lo busqué.** No es ausencia de dato: **es ausencia de
+búsqueda, y la diferencia importa.**
+
+**Suministro abierto de la región:** la única fila medida que toca el plano desde APAC es indirecta
+— `aiadiguru2025/sf-mcp` (**MIT**, 1.070 B `6a9c07b53976`, **18★**, 43 herramientas MCP sobre SAP
+SuccessFactors), que es **el puente agente↔HRIS más estrellado del plano** y está construido contra
+el HRIS **propietario**. No encontré ningún artefacto abierto ligado a un régimen nacional de APAC,
+**al contrario del pase anterior de travel, donde `Taiwan-Health-MCP` acoplaba un agente a un perfil
+nacional.** **Y con el hueco de idioma abierto, no afirmo que no exista.**
+
+**Oportunidad:**
+1. **El expediente de alto impacto para Corea**, que es la única fecha dura de la región
+   (**2026-01-22**) y **extraterritorial**: alcanza a un cliente de Globant que opere desde fuera
+   sobre usuarios coreanos. **Primera hora facturable: determinar si el empleo califica como alto
+   impacto — ninguna fuente que leí lo dice.**
+2. **La Receta 31 (trazabilidad) se vende aquí como DOCUMENTACIÓN, no como publicación**, porque el
+   artefacto que piden Corea y China es expediente y registro, no un número público. **Mismo
+   registro de eventos, otro entregable.**
+3. ⚠️ **No vender «cumplimiento APAC» como un paquete.** Japón no tiene sanciones, China tiene
+   registro previo y Corea tiene evaluación de riesgo: **tres obligaciones con tres formas
+   distintas.** Agruparlas es el error que la región castiga.
 
 ### LATAM
 
@@ -3254,6 +3429,85 @@ no conforme por diseño, y la remediación es un módulo, no una opción de conf
 Se reporta que legisladores de **México, Colombia y Argentina** miran el modelo australiano, **pero no
 hay norma en vigor localizada en esos tres países.** **Oferta regional de código: CERO.**
 
+#### Añadido 2026-12-05 (pase 24) — decisión de empleo automatizada: **LATAM tiene el DERECHO DE ACCESO MÁS FUERTE DEL MUNDO sobre el algoritmo, y su propia autoridad publicó que no puede ejercerlo**
+
+**El hallazgo regional del pase, y no es retórica de región emergente: es una asimetría entre derecho
+y capacidad, declarada por el obligado.**
+
+### ★★★ Chile: el derecho de acceso que supera al europeo, y la brecha que el Ministerio publicó
+
+La **Ley 21.431** (que modifica el Código del Trabajo para el trabajo en plataformas digitales de
+servicios) establece que, **para efectos de fiscalización**, las empresas deben permitir **el acceso
+a la programación del algoritmo** y a **explicaciones completas y suficientes**, y que la persona
+trabajadora tiene derecho **a que el algoritmo no la discrimine ni la excluya** de servicios a los
+que podría optar.
+
+> ★ **Eso es MÁS que lo que da la Directiva europea.** La 2024/2831 llega al **derecho de
+> explicación** y a la revisión humana; **Chile llega al CÓDIGO.** Es, de las cuatro regiones, el
+> derecho de acceso más amplio que midió este pase — **y es la cuarta vez que esta KB encuentra a
+> LATAM por delante de su propia narrativa** (PQC en el pase 15, responsabilidad por producto en el
+> 20 con el CDC de 1990, garantía de edad en el 23).
+
+**Y la brecha, que es lo que la convierte en proyecto:** la **evaluación de implementación del
+Ministerio del Trabajo** señala que hubo **dificultades para verificar en terreno el funcionamiento
+de los algoritmos**, lo que **impidió verificar in situ** cómo operan. Un análisis académico de la
+Revista de Derecho de la U. de Concepción (abr-2026) concluye que la ley abrió un marco temprano pero
+sigue débil frente a la **opacidad algorítmica**.
+
+> ⇒ **El Estado tiene el derecho de acceso más fuerte del plano y declara, en su propia evaluación,
+> no tener cómo ejercerlo. No es una oportunidad inferida de un hueco: es un obligado que publicó su
+> brecha.** De los cuatro «asientos del obligado» que la flota viene midiendo desde el pase 39 de
+> travel, **éste es el único de este pase que está ocupado por alguien que PIDIÓ la herramienta.**
+
+⚠️ **Y una discrepancia de fechas que NO pude resolver y que hay que aclarar antes de cotizar:** la
+tercera evaluación ministerial afirma que **«la ley entra en vigor en enero de 2026»**, mientras el
+texto publicado indica vigencia diferida al **2022-09-01**. **Dos fuentes, dos fechas. No se cita
+ninguna como firme.**
+
+### El resto de la región: marcos aprobados, transparencia algorítmica PARCIAL
+
+| País | Instrumento | Lo que cubre de este plano |
+|---|---|---|
+| **México** | Reforma a la **Ley Federal del Trabajo** (dic-2024) sobre trabajo en plataformas | ★ **Incluye una «POLÍTICA DE GESTIÓN ALGORÍTMICA»: un documento que informa a los trabajadores de los criterios algorítmicos que pueden afectarlos.** ⚠️ Pero un análisis señala que la ley **no fija reglas específicas** de transparencia algorítmica, revisión humana de decisiones automatizadas, protección de datos ni desactivación de cuentas |
+| **Colombia** | **Ley 2466 de 2025** (marco vigente) + **Circular 0086 del 2026-07-29** del Ministerio del Trabajo sobre **inspección del trabajo en plataformas de reparto** | ⚠️ **La Ley 2466 EXCLUYE de su ámbito el transporte de pasajeros por aplicación.** Hay además un **proyecto de ley 430-2026 Cámara** sobre transporte por plataformas que **define un «Sistema de Gestión Algorítmica»** |
+| **Brasil** | **PLP 12** (proyecto de ley complementaria, de negociación tripartita) | **Sin ley de plataformas aprobada.** El **PL 2338/2023** de IA figura aprobado por el Senado y en trámite en Cámara (fuente de blog, 2026) |
+| **Uruguay** | Citado entre los países con marco aprobado | No profundizado en este pase |
+
+**Lectura:** **Chile, México, Uruguay y Colombia aparecen con marcos aprobados y Brasil no** —
+**exactamente al revés del pase 20**, donde Brasil era la excepción que sí tenía régimen (el CDC de
+1990), y del pase 22, donde Brasil fue un hueco de cobertura. **La región no se mueve como bloque y
+este plano lo muestra bien.**
+
+### 🔴 El suministro: la región tiene el derecho y NO tiene la pieza. Se dice así.
+
+Censo corrido sobre este plano: **ni un repo en español o portugués sobre fiscalización algorítmica
+laboral apareció en ninguna consulta.** `worker surveillance` **0** con ≥10★; `EEOC compliance`
+**0**; `GDPR article 22 automated decision` **0**. **Y las 12 filas del substrato de equidad son
+todas de North America o EMEA: Microsoft, IBM, LinkedIn, TensorFlow, la Universidad de Chicago
+(`dssg/aequitas`), `holistic-ai`.**
+
+> **Esto es la inversa de retail 24/25, donde LATAM tenía el motor MIT que a las regiones
+> cargadas de deberes les faltaba. Acá la región NO tiene la pieza, y lo digo en vez de convertir el
+> hueco en retórica.** Lo que la región **sí** tiene es lo más difícil de conseguir: **un mandato
+> legal de acceso al código y una autoridad que ya dijo que no puede ejercerlo.**
+
+**Oportunidad, y es la más concreta de las cuatro regiones porque el comprador está identificado:**
+1. **El banco de pruebas de caja negra (Receta 32), con la Dirección del Trabajo y el Ministerio del
+   Trabajo de Chile como destinatario nombrado.** No auditar el código —que es un derecho, no una
+   capacidad— sino **medir el comportamiento con perfiles sintéticos equivalentes salvo en un
+   atributo.** Entregable: **el PROTOCOLO**, adoptable y publicable; el software es anexo.
+2. **El Ministerio del Trabajo de Colombia**, que ya emitió circular de inspección: mismo protocolo,
+   otro régimen.
+3. **La «política de gestión algorítmica» mexicana como producto documental repetible** — es un
+   documento obligatorio cuyo contenido la ley **no** detalla, y eso es una plantilla vendible a
+   cada plataforma que opere en México.
+4. ⚠️ **Y la advertencia de método, en la región donde más tienta exagerar: NO LEÍ NINGÚN TEXTO
+   PRIMARIO.** El sitio del Ministerio del Trabajo chileno, el texto de la ley en **natlex de la
+   OIT** y el proyecto 430-2026 de la Cámara colombiana **devolvieron 000 los tres**. Todo lo de
+   arriba es **secundario con fuente nombrada.** **La primera hora facturable de la Receta 32 es
+   leer la Ley 21.431 y la Circular 0086 en el original; si el derecho de acceso resulta más
+   estrecho, esa corrección es el primer entregable.**
+
 ## Posicionamiento Globant
 
 | Palanca | Por qué es defendible |
@@ -3314,3 +3568,86 @@ dará por bueno. **Vender «cumplimiento garantizado» en este plano es vender a
 abierta no sostiene.** Lo que sí se vende es **la traza**: de qué medidor salió cada kWh, con qué
 factor se convirtió, y con qué versión del dataset — que es exactamente lo que un esquema de
 calificación público vuelve indispensable.
+
+### Añadido 2026-12-05 (pase 24) — posicionamiento en el plano de la decisión de empleo automatizada
+
+**La configuración de este plano es, de los 24 pases de esta KB, la MÁS favorable a un estudio, y
+conviene decir por qué con precisión y sin euforia:**
+
+| Lo que hace falta | ¿Existe abierto? | ¿Permisivo? | ¿Quién lo tiene que hacer? |
+|---|---|---|---|
+| Métricas de equidad | **Sí, maduro** (`fairlearn` 2.314★, `AIF360` 2.888★, `aequitas` 780★) | **Sí**: MIT, Apache-2.0 | Ya está hecho |
+| Explicación individual | **Sí** (`interpret` 6.998★) | **Sí**: MIT | Ya está hecho |
+| Vigilancia de deriva | **Sí** (`evidently` 8.098★, `giskard`) | **Sí**: Apache-2.0 | Ya está hecho |
+| **Mapeo del artefacto normativo a la métrica** | **4 repos, 4 estrellas en total** | Sí | **NADIE. Acá está la IP** |
+| **Trazabilidad candidato × modelo × decisión** | **Ninguna plataforma lo guarda** | — | **Integración: trabajo de estudio** |
+| **Registro de 27 transposiciones (EMEA)** | **No existe** | — | **Retainer** |
+| **Protocolo de fiscalización de caja negra (LATAM)** | **No existe** | — | **El obligado ya pidió ayuda** |
+
+> **Las piezas caras están hechas, son permisivas y están vivas. Lo que falta es exactamente lo que
+> un cliente no puede comprar en ningún catálogo: el pegamento entre un texto legal y un número.**
+> Es la inversa del pase 18 (había estándar y la distribución estaba capturada) y del pase 22 (no
+> había esquema, así que no había nada que pegar). **Acá hay substrato y hay deber, y en medio no hay
+> nada.**
+
+**Dos cosas que NO se prometen, y van por escrito en la propuesta:**
+1. 🔴 **La auditoría independiente de la Local Law 144 no la puede firmar quien construye la
+   herramienta.** El producto es *«saber qué va a decir el auditor antes de que lo diga»*, y eso se
+   cotiza distinto —y mejor— que un dictamen.
+2. 🔴 **Dos piezas quedan fuera del catálogo y hay que decir que se excluyeron a propósito:**
+   `SeldonIO/alibi-detect` (**BSL 1.1**, 2.555★) y `SolasAI/solas-ai-disparity` (**CC BY-NC-ND 4.0**).
+   **Son las dos que la arquitectura obvia elegiría.** Un competidor que las incluya está prometiendo
+   algo que no puede entregar, **y eso es un argumento de venta si se dice bien.**
+
+## Market size — addendum del pase 24 (2026-12-05): **el plano con el mejor dato de ADOPCIÓN y el peor dato de GASTO EN CUMPLIMIENTO**
+
+**Mercado de reclutamiento con IA, año base 2026, cinco estimaciones:**
+
+| Fuente | 2026 (USD) |
+|---|---|
+| Mordor Intelligence | **640,99 M** (a 920,91 M en 2031, CAGR 7,52 %) |
+| Market Research Future | **685,85 M** (a 1.377,10 M en 2035) |
+| Research Nester | **752,09 M** (CAGR >7 % a 2035) |
+| Global Growth Insights | **757,43 M** (CAGR 5,19 %) |
+| Trendx Insights (atípico) | **1.060,80 M** (a 5.959,40 M en 2034, CAGR 23,80 %) |
+
+**Dispersión 1,65x en el mismo año base** — **mucho más estrecha que la del pase 23** (4,09x en
+garantía de edad) y que la de travel 40 (8x). **El rango defendible es 640-760 M USD**; el quinto
+valor es un atípico y se nombra como tal. **Los pronósticos a 2034-2035 van de ~1,2 a ~5,9 mil
+millones: ésa es la parte menos fiable y no se cita en una propuesta.**
+
+★ **Y el dato DEFINICIONAL que hay que dar siempre junto al número, porque sin él el número engaña:
+el mercado de «IA en RR. HH.» se cita en ~6,25 mil millones USD para 2026 (CAGR 24,8 % a 2030), y
+otra fuente da 8,16 mil millones en 2025 hacia 30,77 mil millones en 2034. Es ~10x el de
+«reclutamiento con IA».** **La diferencia no es crecimiento: es qué se cuenta.** **NUNCA CITAR UNA
+CIFRA DE ESTE PLANO SIN DECIR QUÉ MIDE** — misma regla que travel 40 fijó para turismo médico.
+
+**La unidad contable, y es la mejor del pase porque es una encuesta con base declarada:**
+**51 % de las organizaciones usan IA para apoyar su reclutamiento, contra 26 % en 2024** (SHRM 2025
+Talent Trends Survey). ★ **Duplicación en un año.** Y **North America concentra el 38,6 %** del
+mercado de reclutamiento con IA. **Eso sitúa el plano: la mitad de las organizaciones ya usa la
+herramienta que tres jurisdicciones acaban de volver auditable.**
+
+🔴 **REFUSADO, Y ES LA SEXTA PLANO CONSECUTIVA DE LA FLOTA QUE REHÚSA UNA CIFRA DE CUMPLIMIENTO: no
+existe ninguna cifra, global ni regional, de GASTO en auditoría de sesgo, en cumplimiento de la
+Local Law 144 ni en transposición de la Directiva 2024/2831.** Lo medible es **el mercado de la
+herramienta regulada**, no el costo de regularla. **Son dos números distintos y se citan separados.**
+**Lo más cercano a un dato de cumplimiento que encontré no es monetario: es 17 contra 1** — los
+incumplimientos que halló el Contralor del Estado de Nueva York contra el único que halló el
+regulador sobre las mismas 32 empresas.
+
+### Gap register — pase 24
+
+| # | Hueco | Gravedad | Qué lo cerraría |
+|---|---|---|---|
+| 1 | **CERO fuentes primarias. 17.º pase consecutivo de la flota.** Cinco dominios probados, cinco en `000`: `eur-lex.europa.eu`, `www.eu.dk` (nota de Eurofound, sep-2026), `www.mintrab.gob.cl`, `natlex.ilo.org`, `www.camara.gov.co`. **`www.eu.dk` falló también por WebFetch (`ENOTFOUND`): es el dominio, no `curl`** | 🔴 **Alta** | Habilitar esos dominios en la red de la sesión. **Toda fecha, artículo y cifra regulatoria de este pase es secundaria con fuente nombrada** |
+| 2 | **No cloné `tobiascanavesi/aedt-audit`**, la fila más importante de la capa del deber. Su contenido está afirmado desde su descripción y su licencia, **no desde sus ficheros** | 🔴 **Alta** | Un clon. Es el agujero más concreto y más barato de cerrar del pase |
+| 3 | **No ejecuté ninguna biblioteca.** No afirmo que ninguna calcule bien un *impact ratio* | ⚠️ Media | La prueba de factibilidad de la Receta 29: `fairlearn` vs. `audit-ai` sobre un conjunto sintético con respuesta conocida |
+| 4 | **Ninguna consulta en chino, japonés, coreano ni árabe.** Pesa más acá porque **China tiene un registro administrativo de algoritmos**, es decir un acto enumerable | 🔴 **Alta** | Censo en chino del registro de algoritmos. Mismo hueco que healthcare 22 y travel 40 |
+| 5 | **Vigencia de la Ley 21.431 de Chile: dos fuentes, dos fechas** («enero de 2026» vs. 2022-09-01) | ⚠️ Media | El texto oficial. **No cotizar LATAM sin aclararlo** |
+| 6 | **Estado real de transposición de los 27 al 2026-12-05.** El plazo venció anteayer y mis trackers son de despachos, con España y Alemania contradichas entre fuentes | 🔴 **Alta** | La nota de Eurofound (hueco 1) y los boletines nacionales |
+| 7 | **Que el empleo sea «alto impacto» bajo el AI Basic Act coreano es plausible y ninguna fuente lo dice** | ⚠️ Media | El texto de la Ley 20676 |
+| 8 | **Que las 5 plataformas verticales no tengan campo de auditoría ni «categoría protegida»** lo establecí por censo de vocabulario, **no abriendo los 5 esquemas** | ⚠️ Media | Abrir el esquema del ATS del cliente. Media jornada |
+| 9 | **`odoo/odoo` es la única fila del tier vertical cuya licencia NO re-leí por bytes** en este pase (`NOASSERTION` en la API; LGPL-3.0 para el núcleo según su documentación) | ⚠️ Media | La sonda de bytes, módulo por módulo |
+| 10 | **La Ley 2466 de Colombia excluye el transporte de pasajeros por aplicación**, y el proyecto 430-2026 que lo cubriría no se pudo leer | ⚠️ Media | El texto del proyecto (hueco 1) |
+| 11 | **Heredado y NO tocado:** el ítem CKP (Bélgica) / FICP (Francia) de retail 26 sigue sin buscar. **No es de este plano; lo paso intacto en vez de hacerlo a medias** | Baja | Un pase de retail |

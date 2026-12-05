@@ -1,7 +1,7 @@
 ---
 industry: technology
 region: Global
-updated: 2026-12-04
+updated: 2026-12-05
 ---
 
 # 🧩 Patrones de composición — Technology
@@ -2529,3 +2529,192 @@ Luisiana **2027-07-01**.
 **Y el hueco: CERO repos del lado del obligado para este régimen.** Es un deber que corre entre dos
 partes comerciales (tienda→desarrollador) **sin ningún proveedor abierto**, que es exactamente la
 figura que enterprise 36 y travel 39 identificaron como la silla vacía más vendible.
+
+## Recetas del pase 24 (2026-12-05) — el plano de la decisión de empleo automatizada
+
+> **Las cuatro usan SÓLO piezas con licencia leída por bytes el 2026-12-05 y URL resuelta con
+> `git ls-remote` al publicar.** Las dos piezas que la arquitectura obvia elegiría —
+> `SeldonIO/alibi-detect` (**BSL 1.1**) y `SolasAI/solas-ai-disparity` (**CC BY-NC-ND 4.0**) — **están
+> excluidas a propósito de las cuatro recetas y no son sustituibles por descuido.**
+
+## Receta 29 — **El expediente de *impact ratio*: el entregable es el NÚMERO PUBLICABLE, no el dashboard** *(nueva, pase 24 — North America primero, y la receta madre del plano)*
+
+**El problema, exacto:** la Local Law 144 de Nueva York obliga a una auditoría de sesgo
+**independiente y anual** de toda herramienta automatizada de decisión de empleo, y a **publicar** en
+el sitio del empleador las tasas de selección y los *impact ratios* por categoría. Illinois
+(HB 3773, en vigor **2026-01-01**) hace de la IA con efecto discriminatorio una violación de su
+*Human Rights Act*, y las reglas FEHA de California alcanzan a los sistemas automatizados de decisión
+**desde 2025-10-01**, donde **las pruebas antisesgo cuentan como prueba**. **Y la métrica no tiene
+implementación abierta mantenida: `adverse impact ratio` → 3 repos, 0 por encima de 10 estrellas.**
+
+**Las piezas, y por qué cada una:**
+
+| Papel | Pieza | Licencia (bytes, sha) | Por qué ésta |
+|---|---|---|---|
+| Denominador | El ATS/HRIS que el cliente ya opera — [frappe/hrms](https://github.com/frappe/hrms) (`license.txt` 34.916 B `f333043685c8`, GPL-3.0) u [opencats/OpenCATS](https://github.com/opencats/OpenCATS) | — | **Se LEE, no se redistribuye: el copyleft no contamina lo que escribimos al lado** |
+| Métrica de grupo | [fairlearn/fairlearn](https://github.com/fairlearn/fairlearn) | **MIT** 1.168 B `d5256e70bf84` | El más vivo (push 2026-12-04) y permisivo |
+| Informe de decisión binaria | [dssg/aequitas](https://github.com/dssg/aequitas) | **MIT** 1.083 B `ee81b28e292c` | **Su salida es la más parecida en FORMA al entregable legal** |
+| Tests de impacto adverso | [pymetrics/audit-ai](https://github.com/pymetrics/audit-ai) | **MIT** 1.071 B `d068cf075617` | χ², Fisher, Z. **Abandonado desde 2020-07-29: se COPIAN las fórmulas, no se depende de él** |
+| Mapeo al artefacto legal | [tobiascanavesi/aedt-audit](https://github.com/tobiascanavesi/aedt-audit) | **Apache-2.0** 11.358 B `cfc7749b96f6` | Tasas de selección LL144 + cuatro quintos. **3★: punto de partida, no dependencia** |
+| Explicación individual | [interpretml/interpret](https://github.com/interpretml/interpret) | **MIT** 1.085 B `eef953090d96` | Para la persona rechazada, no para el regulador |
+
+**El cableado, en orden:**
+
+1. **Extraer el denominador del ATS**, no del modelo: candidatos **por etapa** (aplicó → cribado →
+   entrevista → oferta) con fecha y versión del sistema que decidió. **Si el ATS no guarda la versión
+   del modelo, ése es el primer hallazgo del proyecto y hay que escribirlo en el informe inicial.**
+2. **Calcular tasas de selección por categoría** con `fairlearn` y, en paralelo, **a mano en SQL**.
+   ★ **Las dos vías, siempre: una auditoría cuyo número no se puede reproducir sin la librería no es
+   una auditoría, es una salida de programa.**
+3. **Calcular el *impact ratio*** = tasa del grupo / tasa del grupo de referencia, y contrastar contra
+   **0,80** (regla de los cuatro quintos). Tomar las fórmulas de `audit-ai` y **los umbrales del texto
+   legal, no de la librería.**
+4. **Emitir el informe con `aequitas`** y **versionarlo**: la obligación es anual y publicable, así
+   que el artefacto es una serie, no un PDF.
+5. **`interpret` sólo para la vía individual** (por qué ESTA persona), que es un deber distinto y con
+   otro destinatario.
+
+**Lo que NO se promete:** 🔴 **no ejecuté ninguna de estas bibliotecas en este pase.** La
+**primera hora facturable es una prueba de factibilidad** que verifique que `fairlearn` y `audit-ai`
+dan el mismo *impact ratio* sobre un conjunto sintético con respuesta conocida. **Si no coinciden, el
+proyecto empieza por ahí.** Y: **esto no es la auditoría independiente.** La LL144 exige un auditor
+independiente; **un estudio que construye la herramienta no puede firmar el dictamen sobre su propia
+salida.** La herramienta es para el empleador, para saber **qué va a decir el auditor antes de que lo
+diga** — que es exactamente lo que el cliente quiere comprar. **Decirlo así, por escrito, en la
+propuesta.**
+
+**Duración:** 3-5 semanas. **Primer entregable, en la semana 1: el registro de lo que el ATS NO
+guarda.** Es el que convierte la conversación en un proyecto.
+
+## Receta 30 — **El expediente del art. 29: a quién se le debe qué, en un continente donde 27 Estados llegaron tarde** *(nueva, pase 24 — la receta de EMEA)*
+
+**El problema:** el plazo de transposición de la Directiva (UE) 2024/2831 venció el
+**2026-12-02**, y al cierre de este pase **las fuentes secundarias no muestran ni a España ni a
+Alemania con transposición completa** (España tiene base parcial con la *Ley Rider* de 2021 y una
+consulta pública de un proyecto más amplio; Alemania, un *Bundesrat* pidiendo proyecto el
+2026-09-25 y **sin borrador publicado**). **Para un cliente multi-país eso no es un vacío: es un mapa
+de obligaciones DISTINTAS por jurisdicción, y el precursor nacional manda donde es más estricto.**
+
+**La pieza central, y es la única que existe:**
+[CSOAI-ORG/meok-eu-platform-worker-mcp](https://github.com/CSOAI-ORG/meok-eu-platform-worker-mcp)
+(**MIT**, 1.090 B `877954ab0553`, **0★**, 28 ficheros, `server.py` 667 líneas, 8 herramientas MCP).
+**Se FORKEA y se opera, y antes se hacen tres cosas obligatorias** —todas verificadas leyendo su
+código, no su README:
+
+1. 🔴 **Borrar `_server_meter_check()` y `_METER_URL`.** Hace `POST` a `https://proofof.ai/verify`
+   con la `api_key` y el nombre de la herramienta en cada uso, *fail-open*. **MIT lo permite quitar.
+   En un componente de cumplimiento laboral, tráfico saliente no declarado es un hallazgo de
+   seguridad del cliente, no un detalle.** Borrar también `meok_upsell()` (está expuesto como
+   herramienta MCP) y los enlaces a Stripe.
+2. 🔴 **Configurar `_HMAC_SECRET` o borrar el campo `sig`.** Por defecto `_sign()` devuelve la cadena
+   `"unsigned-no-key-configured"` dentro de un objeto llamado `attestation`. **Un expediente con un
+   campo de firma cuyo valor es texto que dice que no hay firma es peor que un expediente sin firma.**
+3. ⚠️ **Construir la tabla de transposición que el repo NO tiene.** `check_member_state_transposition`
+   **exige que el llamante aporte la fecha**. Esa tabla —27 Estados × estado × fecha × ley nacional—
+   **es el activo propio del *engagement*** y es lo que ningún repo del mundo tiene hoy.
+
+**Lo que el fork SÍ trae gratis y vale:** su diccionario `KNOWN_NATIONAL_PRECURSORS` ya codifica
+**ES** (RDL 9/2021, en vigor 2021-08-12, **umbral de presunción 1** — un solo indicador de control),
+**IT** (DL 152/2022 + art. 1-bis, 2022-08-13, umbral 2), **FR** (Loi Travail 2016 + LOM 2019,
+2019-12-26, umbral 2) y **PT** (Lei 13/2023). **Eso es el esqueleto de la tabla: hay que
+verificarlo contra el texto legal, que NO pude leer en este pase.**
+
+**Cómo se compone con el resto:** las herramientas
+`check_algorithmic_management_disclosure`, `check_human_oversight_decisions` y
+`check_worker_personal_data_protection` cubren los deberes de **información, revisión humana y
+límites al tratamiento de datos emocionales y biométricos**; **el cálculo de si el sistema
+discrimina lo aporta la Receta 29.** Son complementarias: **ésta dice a quién hay que contarle qué,
+aquélla calcula el número que hay que contar.**
+
+**Para quién:** una plataforma con operación en varios Estados miembros; un ERP/HRIS que vende a
+plataformas; un cliente que recibió una consulta de su comité de empresa.
+
+**Duración:** 4-6 semanas para el registro de 27 jurisdicciones; **facturable como RETAINER**,
+porque la transposición se está moviendo este mes y el registro se desactualiza solo.
+
+## Receta 31 — **La trazabilidad candidato × versión de modelo × decisión: el dato que ninguna plataforma guarda y las dos regiones exigen reconstruir** *(nueva, pase 24 — global, y la de mayor reuso transregional)*
+
+**La observación que la hace necesaria:** las cinco plataformas abiertas del tier vertical
+(`frappe/hrms`, `odoo`, `orangehrm`, `OpenCATS`, `horilla`) gestionan el reclutamiento como proceso y
+**ninguna tiene campo para el resultado de una auditoría de sesgo, ni «categoría protegida» como dato
+de primera clase, ni registro de qué versión del modelo decidió sobre qué candidato.** Y **tanto la
+LL144 (publicar por categoría, anualmente) como la Directiva 2024/2831 (explicar una decisión
+significativa a la persona) obligan a poder reconstruir eso hacia atrás.**
+
+**El patrón, que es deliberadamente aburrido y por eso funciona:**
+
+1. **Una tabla de eventos *append-only* al lado de la plataforma, nunca dentro.** `(candidato_id,
+   etapa, decisión, timestamp, modelo_id, modelo_version, hash_de_features, operador_humano)`.
+   **Fuera del esquema del ATS**: así el copyleft de `frappe/hrms` u `orangehrm` no toca nada nuestro
+   y la plataforma se puede actualizar.
+2. **La categoría protegida vive SEPARADA y se une sólo para agregar.** Es el punto delicado:
+   hace falta el atributo para calcular el *impact ratio* y **no debe estar en la mesa donde se
+   decide.** Dos almacenes, una vista de agregación, y **jamás el atributo como *feature*.**
+3. **Contadores versionados con [evidentlyai/evidently](https://github.com/evidentlyai/evidently)**
+   (**Apache-2.0**, 11.353 B `379054a067cb`) sobre la tabla de eventos: deriva entre auditorías.
+   **Porque una obligación anual con un modelo que se reentrena cada sprint es una obligación que se
+   incumple entre auditorías sin que nadie lo note.**
+4. **Escaneo periódico con [Giskard-AI/giskard](https://github.com/Giskard-AI/giskard)**
+   (**Apache-2.0**, 11.352 B `75ace36ed950`, vivo en `6855c57f`) como red de seguridad.
+   ⚠️ **`repo:` devuelve 422 para este repo: está vivo, no indexado. Resolver con `ls-remote`, no
+   con la API de búsqueda.**
+5. **El puente al HRIS propietario, si el cliente tiene SAP:**
+   [aiadiguru2025/sf-mcp](https://github.com/aiadiguru2025/sf-mcp) (**MIT**, 1.070 B `6a9c07b53976`,
+   18★, 43 herramientas MCP sobre SuccessFactors) — **es la fila más estrellada que toca este plano
+   desde el lado del agente, y existe contra el HRIS cerrado, no contra los cinco abiertos.**
+
+**Por qué tiene el mayor reuso transregional del plano:** el **mismo** registro de eventos sirve al
+*impact ratio* de Nueva York, a la explicación individual de la Directiva europea, al derecho de
+acceso a la programación del algoritmo de **Chile** y a la política de gestión algorítmica de
+**México**. **Un artefacto, cuatro regímenes** — la misma economía que el pase 13 encontró en
+accesibilidad.
+
+**Lo que NO se promete:** que las cinco plataformas no tengan esos campos lo establecí **por censo de
+vocabulario sobre el plano, no abriendo los cinco esquemas**. **Antes de cotizar: abrir el esquema
+del ATS concreto del cliente.** Media jornada.
+
+## Receta 32 — **El derecho de acceso al algoritmo que el Estado tiene y no puede ejercer** *(nueva, pase 24 — la receta de LATAM, y la única del plano con un obligado que ya pidió ayuda)*
+
+**El dato que la ordena, y es de la propia autoridad:** la Ley 21.431 de Chile da a la autoridad,
+**para efectos de fiscalización**, acceso **a la programación del algoritmo** y a explicaciones
+completas y suficientes —**un derecho más fuerte que el europeo, que llega a la explicación y no al
+código**— y la **evaluación del Ministerio del Trabajo** señala que hubo **dificultades para
+verificar en terreno el funcionamiento de los algoritmos**. ★ **El Estado tiene el derecho de
+acceso más amplio del plano y declara no tener cómo ejercerlo. Eso no es una oportunidad inferida:
+es un obligado que publicó su propia brecha.**
+
+**Y el suministro abierto para ejercerlo, censado:** `worker surveillance` **0** por encima de 10
+estrellas; `EEOC compliance` **0**; `GDPR article 22 automated decision` **0**; y **ni un repo en
+español o portugués sobre fiscalización algorítmica laboral apareció en ninguna consulta.**
+
+**La receta — un banco de pruebas de caja negra, no una auditoría de código:**
+
+1. **No pedir el código: pedir el comportamiento.** El acceso a la programación es un derecho de la
+   autoridad, no una capacidad operativa (leer el código de un sistema de asignación en producción no
+   dice qué hace). **Construir en su lugar un banco de pruebas que inyecte perfiles sintéticos
+   equivalentes salvo en un atributo y mida la diferencia de asignación, de puntuación y de tarifa.**
+2. **Piezas:** [fairlearn](https://github.com/fairlearn/fairlearn) (**MIT**) para la métrica de grupo;
+   [dssg/aequitas](https://github.com/dssg/aequitas) (**MIT**) para el informe;
+   [interpretml/interpret](https://github.com/interpretml/interpret) (**MIT**) para el caso
+   individual. **Las tres MIT, las tres leídas por bytes, ninguna con restricción de uso comercial.**
+3. **El entregable es el PROTOCOLO, no el software.** Lo que un ministerio del trabajo puede adoptar,
+   publicar y exigir es un procedimiento reproducible con umbrales. **El software es el anexo.**
+4. **Y la fase que lo hace creíble, prestada de `cloudflare/security-audit-skill`** (ya en
+   `compose/patterns.md:228`): **agentes separados que intentan REFUTAR cada hallazgo** antes de
+   reportarlo. En una fiscalización, un falso positivo cuesta la credibilidad del instrumento entero.
+
+**Para quién, en orden de concreción:** la Dirección del Trabajo chilena y el Ministerio del Trabajo
+(tienen el derecho y declararon la brecha); el Ministerio del Trabajo de **Colombia**, que emitió la
+**Circular 0086 del 2026-07-29** sobre inspección del trabajo en plataformas de reparto; una
+plataforma regional que prefiere llegar con el banco de pruebas corrido antes de que se lo corran.
+
+**Lo que NO se promete, y es importante decirlo en la región donde más tienta exagerar:** 🔴 **no
+leí ningún texto legal primario en este pase** — el sitio del Ministerio del Trabajo chileno, el
+texto de la ley en natlex de la OIT y el proyecto de ley 430-2026 de la Cámara colombiana **devolvieron
+todos 000 desde este entorno.** Todo el encuadre regulatorio de esta receta es **fuente secundaria
+con fuente nombrada**. **La primera hora facturable es leer la Ley 21.431 y la Circular 0086 en el
+original**, y si el alcance del derecho de acceso resulta más estrecho de lo que dicen las fuentes
+secundarias, **esa corrección es el primer entregable del proyecto.** Hay además una **discrepancia
+de fechas sin resolver**: una evaluación ministerial dice que *«la ley entra en vigor en enero de
+2026»* mientras el texto publicado indica vigencia diferida al **2022-09-01**. **No cotizar sin
+aclararla.**

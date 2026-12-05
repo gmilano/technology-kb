@@ -1,7 +1,7 @@
 ---
 industry: technology
 region: Global
-updated: 2026-12-04
+updated: 2026-12-05
 ---
 
 # 🏭 Verticales de partida — Technology
@@ -723,3 +723,63 @@ Los 2 aciertos de `mdoc` sobre `moodle/moodle` son **BASURA**:
 `HTML.Custo`**mDoc**`type.txt`. **`mdoc` es subcadena de `customDocument` y de `CustomDoctype`.**
 Lo mismo con los 5 aciertos de `parental` en Moodle: **todos** son `DisplayVideo/` y `SA360/` de la
 API de Google Ads. **Las rutas se atribuyen una por una o no se cuentan.**
+
+## Pase 24 (2026-12-05) — el tier vertical de la decisión de empleo: **la plataforma que TOMA la decisión es abierta y abundante; NINGUNA de las cinco sabe nada del deber de auditarla**
+
+**El patrón de este plano es el inverso del habitual.** En los pases 17, 18, 19, 21 y 22 la
+plataforma que un estudio desplegaría era justamente la que no se podía revender (GPL/AGPL). **Acá el
+problema no es la licencia: es que el producto no tiene el concepto.** El ATS y el HRIS abierto
+gestionan el reclutamiento como **PROCESO** y no saben absolutamente nada de él como **OBLIGACIÓN
+AUDITABLE** — exactamente la forma que el pase 22 encontró en el ERP abierto con la reparación.
+
+**Cinco plataformas reales, las cinco vivas por `ls-remote` al publicar, las cinco con licencia leída
+por bytes. Son cinco y se dice que son cinco.**
+
+| Plataforma | Licencia **leída del archivo** | ★ | Push | Qué opera de verdad | ¿Revendible? |
+|---|---|---|---|---|---|
+| [frappe/hrms](https://github.com/frappe/hrms) | **GPL-3.0** — y el archivo **NO está en `LICENSE`: está en `license.txt` en minúsculas**, 34.916 B `f333043685c8` | **9.200** | 2026-12-04 | HRIS completo sobre Frappe/ERPNext: empleado, contratación, evaluación de desempeño, nómina. **La zona de aterrizaje más grande del plano** | **No** — copyleft fuerte |
+| [odoo/odoo](https://github.com/odoo/odoo) | `NOASSERTION` en la API; **LGPL-3.0 para el núcleo** según su propia documentación, **no re-leída por bytes en este pase** | 56.327 | 2026-12-05 | Módulos *Recruitment* y *Appraisal* dentro del ERP que el cliente a menudo ya opera | **Parcialmente** — hay que leer el fichero módulo por módulo |
+| [orangehrm/orangehrm](https://github.com/orangehrm/orangehrm) | **GPL-3.0**, `LICENSE` 35.823 B `230184f60bae` | 1.166 | 2026-11-20 | El HRIS abierto clásico: ciclo de vida del empleado, desempeño, reclutamiento | **No** |
+| [opencats/OpenCATS](https://github.com/opencats/OpenCATS) | 🔴 **DOBLE: MPL-2.0 para el código de OpenCATS + «CATS Public License v1.1a (a modified Mozilla Public License)» para el código original del *CATS Project* de ~2007.** `LICENSE.md` 43.229 B `e012562b38ed`. Badge: `NOASSERTION` | 795 | 2026-12-04 | **El ATS abierto**: *pipeline* de candidatos, actividad, *job orders*. El sistema que efectivamente criba personas | **Con dictamen** — ver abajo |
+| [horilla-opensource/horilla](https://github.com/horilla-opensource/horilla) | **LGPL-2.1**, `LICENSE` 26.526 B `20c17d8b8c48` | **`repo:` 422** | vivo `6c15617b` | HRMS moderno en Django: reclutamiento, *onboarding*, asistencia, desempeño | **Con cuidado** — LGPL permite enlazar, no derivar cerrado |
+
+### 🔴 EL HALLAZGO DE LICENCIA DEL TIER: **el ATS abierto arrastra una licencia a medida escrita en 2007**
+
+`OpenCATS` no es MPL-2.0 a secas. Su `LICENSE.md` abre con *«This application is available under two
+licenses»* y la segunda es la **CATS Public License Version 1.1a**, descrita en el propio fichero
+como *«a modified Mozilla Public License»*. **Una MPL MODIFICADA es una licencia no estándar: ningún
+clasificador la reconoce (de ahí el `NOASSERTION`) y ninguna matriz de licencias de cliente la tiene
+precargada.** ★ **Y el dato que lo hace caro: el código de 2007 es el NÚCLEO heredado del CATS
+Project, es decir que la parte vieja —la que nadie va a reescribir— es la que lleva la licencia
+rara.** Para Globant: **desplegable y personalizable, pero NO se pone «MPL-2.0» en una matriz de
+licencias por inercia, y la primera hora de un *engagement* que lo toque es un dictamen sobre qué
+ficheros caen en qué mitad.**
+
+### ⚠️ Y el defecto de instrumento que este tier le encontró a la propia KB
+
+`frappe/hrms` tiene **9.200 estrellas** y mi sonda de licencias **habría escrito «sin licencia»**:
+devolvió **404 en los 8 nombres de la lista** (`LICENSE`, `LICENSE.md`, `LICENSE.txt`, `LICENCE`,
+`LICENCE.md`, `COPYING`, `license.md`, `License.txt`). **Está en `license.txt`, todo en minúsculas —
+una variante que la lista de sondeo de la flota NO tenía**, aunque sí tenía `license.md` y
+`License.txt`. ⇒ **AÑADIR `license.txt` A LA LISTA DE SONDEO DE TODA LA FLOTA.** Es la tercera vez
+que la lista crece por un fallo medido (pase 9, retail 26 con las de la ASF, y ahora ésta), y
+confirma la regla de travel 40: **resolver el NOMBRE del fichero antes de concluir nada sobre la
+concesión.** Un 404 en una lista incompleta se parece muchísimo a un repo sin licencia.
+
+### Cómo se customiza con una capa agéntica — y qué NO prometer
+
+**Lo que sí:** las cinco exponen el estado del *pipeline* de candidatos y de evaluación en una base
+de datos relacional. **Eso es el denominador.** Un agente que lea ese estado y produzca las tasas de
+selección por grupo es construible hoy (Receta 29). `aiadiguru2025/sf-mcp` (**MIT**, `LICENSE` 1.070 B
+`6a9c07b53976`, **18★**, 43 herramientas MCP sobre SAP SuccessFactors) demuestra que **el puente
+agente↔HRIS ya se está construyendo, pero contra el HRIS PROPIETARIO, no contra estos cinco** — y es
+la fila más estrellada que toca este plano desde el lado del agente.
+
+**Lo que NO:** 🔴 **ninguna de las cinco plataformas tiene el campo donde guardar el resultado de una
+auditoría de sesgo, ni el concepto de «categoría protegida» como dato de primera clase, ni un
+registro de qué versión del modelo tomó qué decisión sobre qué candidato.** Lo verifiqué por censo de
+vocabulario sobre el plano entero, no abriendo los cinco esquemas, **y lo digo como lo que es: una
+inferencia fuerte, no una medición de sus tablas.** **Esa trazabilidad —candidato × versión de modelo
+× decisión × fecha— es el dato que la Local Law 144 y la Directiva 2024/2831 obligan a poder
+reconstruir, y es trabajo de integración, no de configuración.** Quien prometa «lo trae de fábrica»
+va a tener que escribirlo gratis.

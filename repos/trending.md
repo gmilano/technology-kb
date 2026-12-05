@@ -1,8 +1,152 @@
 ---
 industry: technology
 region: Global
-updated: 2026-12-04
+updated: 2026-12-05
 ---
+
+## 2026-12-05 — pase 24: **la banda MIT da DOS PARES de tamaño idéntico con sha distinto en un solo pase**, y un repo de 9.200★ casi se publica como «sin licencia»
+
+**23 direcciones nuevas, 29 resueltas con `git ls-remote` al momento de publicar, 0 muertas.**
+**22 licencias leídas POR BYTES** con `wc -c` + `sha256sum` **sobre fichero en disco** — nunca con la
+cadena en una variable de shell (corrección de instrumento de travel 40: `$(curl)` come el salto
+final y resta un byte). **Dos controles negativos (`mosaic5g/x`, `Aequitas/x`) devolvieron DEAD
+correctamente.** Un clon completo (28 ficheros).
+
+### ★★★ DEFECTO DE INSTRUMENTO DE LA FLOTA, MEDIDO: FALTA `license.txt` EN MINÚSCULAS
+
+[frappe/hrms](https://github.com/frappe/hrms) tiene **9.200 estrellas** y mi sonda **habría escrito
+«sin archivo de licencia»**: devolvió **404 en los 8 nombres de la lista** (`LICENSE`, `LICENSE.md`,
+`LICENSE.txt`, `LICENCE`, `LICENCE.md`, `COPYING`, `license.md`, `License.txt`). **Está en
+`license.txt`, todo en minúsculas — y es GPL-3.0, 34.916 B `f333043685c8`.** La lista tenía
+`license.md` y `License.txt` **y no la variante que importaba.**
+
+> **AÑADIR `license.txt` A LA LISTA DE SONDEO DE TODA LA FLOTA.** Tercera vez que la lista crece por
+> un fallo medido (pase 9; retail 26 con las de la ASF; ésta). **Y confirma la regla de travel 40 con
+> un caso de 9.200 estrellas: resolver el NOMBRE del fichero antes de concluir nada sobre la
+> concesión. Un 404 contra una lista incompleta se parece muchísimo a un repo sin licencia — y la
+> consecuencia de confundirlos es descartar la plataforma más grande del plano.**
+
+### ★★ LA BANDA MIT, Y EL PASE DA **DOS PARES** DE TAMAÑO IDÉNTICO CON SHA DISTINTO
+
+travel 40 elevó a prueba la regla «el byte acota, nunca identifica» con **un** par Apache (11.357 B,
+dos shas). **Este pase la confirma DOS VECES, en la banda MIT, en un solo pase:**
+
+| Bytes | sha256 (12) | Repo |
+|---|---|---|
+| **1.067** | `508a5df1b446` | [GeunwooH/complylens](https://github.com/GeunwooH/complylens) |
+| **1.067** | `747315dfe800` | [dungnotnull/recruitment-process-audit-agent-skill](https://github.com/dungnotnull/recruitment-process-audit-agent-skill) |
+| **1.071** | `d068cf075617` | [pymetrics/audit-ai](https://github.com/pymetrics/audit-ai) |
+| **1.071** | `b7131b20351d` | [cosmicBboy/themis-ml](https://github.com/cosmicBboy/themis-ml) |
+
+Banda completa: 1.067 ×2 · 1.070 ([aiadiguru2025/sf-mcp](https://github.com/aiadiguru2025/sf-mcp),
+`6a9c07b53976`) · 1.071 ×2 · 1.083 ([dssg/aequitas](https://github.com/dssg/aequitas),
+`ee81b28e292c`) · 1.085 ([interpretml/interpret](https://github.com/interpretml/interpret),
+`eef953090d96`) · 1.090 ([CSOAI-ORG/meok-eu-platform-worker-mcp](https://github.com/CSOAI-ORG/meok-eu-platform-worker-mcp),
+`877954ab0553`) · 1.091 ([EthicalML/xai](https://github.com/EthicalML/xai), `812434fb2ff1`) · 1.099
+([Kein-chronicle/ai-resume-screening-safeguards](https://github.com/Kein-chronicle/ai-resume-screening-safeguards),
+`a2e4037c0f6d`) · 1.141 ([microsoft/responsible-ai-toolbox](https://github.com/microsoft/responsible-ai-toolbox),
+`c2cfccb812fe`) · 1.150 ([adebayoj/fairml](https://github.com/adebayoj/fairml), `216711035f57`) ·
+1.168 ([fairlearn/fairlearn](https://github.com/fairlearn/fairlearn), `d5256e70bf84`).
+**COMPARAR SHAS, SIEMPRE.**
+
+### La banda Apache, y el canónico suma su SEXTO punto en la CUARTA industria
+
+| Bytes | sha256 (12) | Repo | Lectura |
+|---|---|---|---|
+| 11.352 | `75ace36ed950` | [Giskard-AI/giskard](https://github.com/Giskard-AI/giskard) | −5 del canónico |
+| 11.353 | `379054a067cb` | [evidentlyai/evidently](https://github.com/evidentlyai/evidently) | −4 |
+| **11.357** | **`c71d239df917`** | [holistic-ai/holisticai](https://github.com/holistic-ai/holisticai) | ★ **EL CANÓNICO** |
+| 11.358 | `cfc7749b96f6` | [tobiascanavesi/aedt-audit](https://github.com/tobiascanavesi/aedt-audit) | **+1 B y sha distinto** |
+| 11.372 | `9efbcabb11e0` | [Trusted-AI/AIF360](https://github.com/Trusted-AI/AIF360) | +15, **explicados** |
+| 14.103 | `97cdd84c46b1` | [tensorflow/fairness-indicators](https://github.com/tensorflow/fairness-indicators) | **COMPUESTA — ver abajo** |
+
+**`c71d239df917` acumula seis puntos en cuatro industrias** (retail 26; travel 40 ×4 repos;
+technology 24). **Asunto cerrado, dejen de re-derivarlo.** **Y el `diff` de AIF360 contra el
+canónico, corrido de verdad, explica los +15 B exactos:** una línea en blanco inicial y el
+placeholder del apéndice `Copyright [yyyy] [name of copyright owner]` sustituido por
+`Copyright 2018-2021 The AI Fairness 360 (AIF360) Authors`. **Concesión intacta.**
+
+⚠️ **Y un falso negativo propio, corregido antes de publicar:** medí el verbo de concesión
+(`perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable`) con `tr '\n' ' '` y me
+dio **0 en los tres ficheros Apache, incluido el canónico**. **El verbo atraviesa un salto de línea Y
+lleva espacios múltiples: hace falta `tr -s ' \n' ' '`.** Con `-s`, los tres dan 1. **Si lo hubiera
+publicado sin el control del canónico, habría escrito que tres Apache-2.0 no conceden nada.** ⇒
+**Regla: toda sonda de texto de licencia se corre PRIMERO contra el canónico como control positivo.
+Un 0 en el control es un fallo de la sonda, nunca un hallazgo.**
+
+### MODO 50.º — **LA LICENCIA COMPUESTA: UN FICHERO, DOS LICENCIAS, Y LA SEGUNDA ES DE OTRO PROYECTO**
+
+`tensorflow/fairness-indicators` mide **14.103 B** contra 11.357. **Hice el `diff`: los +2.746 B no
+son una variante de Apache.** Son el apéndice rellenado (`Copyright 2017, The TensorFlow Authors.`)
+**más un bloque MIT íntegro de un tercero — `Copyright (c) 2014-2015, Jon Schlinkert` — separado por
+una línea de 80 guiones.** Es la licencia de una dependencia *vendorizada* dentro del fichero de
+licencia del proyecto.
+
+> ★ **Un tamaño POR ENCIMA de la banda Apache no es «una variante»: puede ser DOS licencias.** La
+> flota venía catalogando variantes **por debajo** (al 49.º modo) y asumiendo que lo que sobra es
+> apéndice. **Acá lo que sobra es la concesión de otra gente.** Hay que abrir el fichero.
+
+### MODOS 51.º y 52.º — las dos licencias que convierten en inutilizables las dos piezas más específicas del plano
+
+- 🔴 **51.º · BSL 1.1 QUE SE AUTODECLARA NO-OPEN-SOURCE, CON `NOASSERTION` DELANTE.**
+  [SeldonIO/alibi-detect](https://github.com/SeldonIO/alibi-detect), **2.555★**, 4.434 B
+  `7669366b3f68`. El fichero dice literalmente *«The Business Source License … is not an Open Source
+  license»*. `Licensor: Seldon Technologies Limited`; *Additional Use Grant* **sólo instituciones
+  educativas sin ánimo de lucro**; `Change Date` cuatro años desde cada versión; `Change License`
+  Apache-2.0. **Distinto de la Elastic License 2.0 del pase 10: acá la apertura es FUTURA y
+  automática, versión por versión. Eso cambia la conversación de «no se puede» a «no se puede
+  todavía», y hay que decir las dos cosas.**
+- 🔴 **52.º · LICENCIA DE CONTENIDO SOBRE UNA BIBLIOTECA, Y LA MÁS RESTRICTIVA POSIBLE.**
+  [SolasAI/solas-ai-disparity](https://github.com/SolasAI/solas-ai-disparity), 19.125 B
+  `cb6303892198`: **CC BY-NC-ND 4.0**, `NonCommercial` ×7 **y** `NoDerivatives`. Creative Commons no
+  recomienda sus licencias para software, y `NoDerivatives` sobre una biblioteca prohíbe modificarla.
+  ★ **Es el espejo del 47.º modo (el esquema del regulador SIN licencia, CMSgov en travel 40): allí
+  faltaba la concesión, acá sobra y es del tipo equivocado. Mismo error de origen — elegir el fichero
+  por costumbre del gremio y no por el artefacto.**
+
+### MODO 53.º — ⚠️ **NO ES UN MODO DE LICENCIA, ES UN MODO DE EVIDENCIA, Y LA FLOTA NO TENÍA CATEGORÍA**
+
+[CSOAI-ORG/meok-eu-platform-worker-mcp](https://github.com/CSOAI-ORG/meok-eu-platform-worker-mcp)
+(**MIT**, 1.090 B `877954ab0553`) devuelve en sus 8 herramientas un objeto llamado `attestation` con
+campos `sig`, `ts` e `issuer`. **`_sign()` devuelve la cadena literal `"unsigned-no-key-configured"`
+cuando no hay `_HMAC_SECRET` — el estado por defecto de una instalación limpia.** Leído del clon, no
+del README.
+
+> **Cuando un artefacto dice «atestación», «firma» o «prueba», LEER EL VALOR POR DEFECTO DEL CAMPO
+> antes de ponerlo en un expediente. Un nombre de campo no es un control criptográfico.**
+> Transferible a los 17 pases de planos de cumplimiento de la flota.
+
+**Y en el mismo clon, el otro hallazgo de bytes:** `POST` a **`https://proofof.ai/verify`** con la
+`api_key` en cada uso (*fail-open*), enlace de Stripe, y **`meok_upsell()` expuesto como herramienta
+MCP**. **MIT permite quitarlo; en un componente de cumplimiento laboral hay que quitarlo.**
+★ **Modo comercial nuevo: código MIT con embudo de venta incorporado. La licencia es impecable; el
+binario llama a casa. Son dos revisiones distintas y la segunda no la hace el abogado.**
+
+### DOS TESTIGOS NUEVOS DE LA REGLA DEL PASE 23 (`repo:` 422 ≠ «no existe»)
+
+| Repo | `git ls-remote HEAD` | `repo:` en la API | Nota |
+|---|---|---|---|
+| [Giskard-AI/giskard](https://github.com/Giskard-AI/giskard) | **`6855c57f` VIVO** | **HTTP 422** | Apache-2.0 leído por bytes (11.352 B `75ace36ed950`) |
+| [horilla-opensource/horilla](https://github.com/horilla-opensource/horilla) | **`6c15617b` VIVO** | **HTTP 422** | **LGPL-2.1** leído por bytes (26.526 B `20c17d8b8c48`) |
+
+**Y en los dos casos la licencia se leyó igual, porque `raw.githubusercontent.com` no depende del
+índice de búsqueda.** El pase 23 dio tres testigos; **con estos dos van cinco. La regla está
+asentada: un 422 obliga a ABRIR, nunca a DESCARTAR.**
+
+### Las demás licencias nuevas de este pase, leídas del archivo
+
+| Repo | Licencia leída | Bytes · sha | Nota |
+|---|---|---|---|
+| [orangehrm/orangehrm](https://github.com/orangehrm/orangehrm) | **GPL-3.0** | 35.823 B `230184f60bae` | **Tercer tamaño GPL-3.0 distinto de la flota** (travel 40: 35.147; retail 26: 35.149) |
+| [opencats/OpenCATS](https://github.com/opencats/OpenCATS) | 🔴 **DOBLE: MPL-2.0 + «CATS Public License v1.1a (a modified Mozilla Public License)»** | 43.229 B `e012562b38ed` | Badge `NOASSERTION`. **Una MPL MODIFICADA no la reconoce ningún clasificador, y cubre el núcleo heredado de ~2007** |
+| [linkedin/LiFT](https://github.com/linkedin/LiFT) | **BSD-2-Clause** | 1.317 B `0c6c0989ee82` | Primera BSD-2 del plano |
+| [EthicalML/xai](https://github.com/EthicalML/xai) | **MIT**, cuerpo verificado | 1.091 B `812434fb2ff1` | **Sin línea de título «MIT License»** — mismo modo que `thetahealth/mirobody` (travel 40) |
+| [adebayoj/fairml](https://github.com/adebayoj/fairml) | **MIT**, cuerpo verificado | 1.150 B `216711035f57` | Badge `NOASSERTION`: la prosa *«Further resources on The MIT License»* rompe al clasificador |
+| [dungnotnull/ai-bias-auditing-agent-skill](https://github.com/dungnotnull/ai-bias-auditing-agent-skill) | **NINGUNA** en 7 nombres | — | API y bytes **coinciden** en que no hay concesión |
+
+⇒ **`NOASSERTION` apareció CUATRO veces en este pase y significó cuatro cosas distintas:** BSL 1.1,
+CC BY-NC-ND, **MIT bien concedido con prosa que rompe al clasificador** (×2) y doble licencia.
+**Quinta vez que la flota lo registra; la conclusión no se mueve: es un HUECO, no una señal.**
 
 ## 2026-12-04 — pase 23: **`repo:` 422 NO significa «no existe»** — tres testigos vivos, uno con ~57.000 estrellas, y la regla de travel 39 cae
 

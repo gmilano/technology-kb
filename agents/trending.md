@@ -1,8 +1,156 @@
 ---
 industry: technology
 region: Global
-updated: 2026-12-04
+updated: 2026-12-05
 ---
+
+## 2026-12-05 — pase 24: **la máquina que criba personas es abierta y abundante; el número que la ley le exige publicar es un desierto** — 3.352 contra 0
+
+**El plano:** la **decisión de empleo automatizada** y la gestión algorítmica del trabajo — quién
+queda contratado, puntuado, asignado, suspendido o despedido por un sistema, y **quién está obligado
+a auditar ese sistema y a publicar el resultado.**
+
+**VIRGEN POR CENSO DE ANCLA, HECHO ANTES DE BUSCAR**, sobre **14.389 líneas** y 9 archivos:
+`algorithmic management` 0, `gestión algorítmica` 0, `worker surveillance` 0, `works council` 0,
+`platform work` 0, `rider` 0, `gig` 0, `bias audit` 0, `AEDT` 0, `Local Law 144` 0, `fairness` 0,
+`fairlearn` 0, `disparate impact` 0, `adverse impact` 0, `hiring` 0, `recruitment` 0, `trabajador` 0,
+`employee` 0, `bias` 0, `escrow` 0, `patent` 0. **Veintiún términos en cero.**
+
+**Y LO QUE NO ERA VIRGEN SE DECLARA, PORQUE ES AUTOCRÍTICA Y NO ADORNO:** `empleo` **4**, las cuatro
+en `intel/market.md` (276, 379, 424, 2484) — dos nombran *«las reglas de Illinois sobre IA en
+empleo»* y una dice que *«la IA aplicada a empleo está clasificada como alto riesgo»* en Brasil y
+Colombia. ★ **El plano estuvo NOMBRADO como adyacencia regulatoria en tres secciones regionales
+durante 23 pases y nunca se midió su suministro. Un plano SOBREVOLADO es peor que un plano virgen:
+el lector de la KB podía creerlo cubierto.** También `sesgo` 6 (cinco son sesgo de lectura de
+licencias y de datasets de edad), `auditoría` 40 / `audit` 27 (**ninguna de sesgo**: seguridad y
+licencias), `contratación` 1 (pública).
+
+### ★★★ EL RESULTADO CENTRAL, Y SON DOS CONSULTAS EMPAREJADAS, NO UN ARGUMENTO
+
+| Qué se mide | `total_count` | `stars:>=10` |
+|---|---|---|
+| **El sistema que criba personas** (`applicant tracking system`) | **3.352** | **41** |
+| `bias audit` | 1.919 | 18 |
+| `automated employment decision` (el término exacto de la ley de NY) | 55 | **1** |
+| **`four-fifths rule`** (el test de la EEOC desde 1978) | 18 | **0** |
+| **`adverse impact ratio`** (el número que hay que PUBLICAR) | 3 | **0** |
+| `worker surveillance` | 75 | **0** |
+| `EEOC compliance` | 16 | **0** |
+| `GDPR article 22 automated decision` | 1 | **0** |
+| `platform work directive` (deber vencido **anteayer**) | 11 | **1, y no es del plano** |
+
+**El *impact ratio* es un cociente de dos proporciones contra un umbral de 0,80. Aritmética de
+secundaria, obligatoria y publicable en Nueva York desde 2023. CERO implementaciones abiertas con
+diez estrellas.**
+
+### ★★ LA CUARTA FORMA DE SUMINISTRO QUE REGISTRA LA FLOTA, Y ES LA MEJOR NOTICIA COMERCIAL DEL PASE
+
+travel 38 midió abundancia con sustancia; travel 39, cero; travel 40, volumen alto sin un proyecto
+serio. **Esto es distinto de los tres:**
+
+| Capa | Repos | ★ sumadas | Licencias | Estado |
+|---|---|---|---|---|
+| **Substrato de equidad** | 12 | **~27.000** | MIT, Apache-2.0, BSD-2 | Vivo; dos empujados el 2026-12-04 y el **2026-12-05** |
+| **Mapeo al deber** (LL144, Dir. 2024/2831) | 4 | **4** | Apache-2.0, MIT ×3 | Tres con un solo *push* |
+
+**1.887 a 1.** Y lo que cambia la propuesta: **lo que falta no es capacidad.** `fairlearn` (2.314★,
+MIT, push 2026-12-04) ya calcula paridad demográfica; `dssg/aequitas` (780★, MIT) ya emite informe de
+sesgo sobre decisiones binarias. **Falta el MAPEO del artefacto normativo a la métrica, que es
+trabajo de dominio.** ⇒ **Las piezas caras están hechas y son permisivas; el pegamento, que es lo
+que el cliente no puede comprar, es donde está la IP.** Inversa exacta del pase 18.
+
+### ★★ EL TIER DEL DEBER, DICHO SIN RELLENAR: **4 FILAS Y LA MAYOR TIENE 3 ESTRELLAS**
+
+`tobiascanavesi/aedt-audit` (**Apache-2.0**, 11.358 B `cfc7749b96f6`, **3★**, creado 2026-10-02) es
+**el artefacto más exacto del plano que existe en el open source**: tasas de selección LL144,
+*impact ratios*, cuatro quintos de la EEOC. Le siguen `GeunwooH/complylens` (MIT, **0★**),
+`CSOAI-ORG/meok-eu-platform-worker-mcp` (MIT, **0★**) y
+`dungnotnull/recruitment-process-audit-agent-skill` (MIT, 4★). **No hay una quinta fila: la candidata
+`dungnotnull/ai-bias-auditing-agent-skill` (4★, viva en `baee1d77`) NO TIENE ARCHIVO DE LICENCIA en 7
+nombres probados.** Sin concesión, no se entrega.
+
+### ★★★ EL ÚNICO ARTEFACTO DE LA DIRECTIVA EUROPEA, **CLONADO**, Y LAS TRES COSAS QUE HAY QUE SABER
+
+El plazo de transposición de la Directiva (UE) 2024/2831 venció el **2026-12-02 — tres días antes de
+este pase**, el reloj más fresco que la flota haya medido. Su único artefacto abierto en el mundo:
+`meok-eu-platform-worker-mcp`, **MIT** (1.090 B `877954ab0553`), **0★**, clonado: 28 ficheros,
+`server.py` de 667 líneas, 8 herramientas MCP reales, CI, `codeql`, `cosign`, tests. **Es trabajo
+real.** Y:
+
+1. 🔴 **LLAMA A CASA EN CADA USO.** `POST` a `https://proofof.ai/verify` con la `api_key` y el nombre
+   de la herramienta, *fail-open*; además Stripe, `meok.ai/pricing` y **`meok_upsell()` expuesto como
+   herramienta MCP**. MIT permite quitarlo y **hay que quitarlo**.
+2. 🔴 **LLAMA «ATESTACIÓN» A ALGO QUE POR DEFECTO NO ESTÁ FIRMADO.** `_sign()` devuelve la cadena
+   literal **`"unsigned-no-key-configured"`** si no hay `_HMAC_SECRET` — el estado de una instalación
+   limpia. ★ **Modo nuevo para la flota, y no es de licencia sino de EVIDENCIA: un campo cuyo nombre
+   promete una garantía criptográfica y cuyo valor por defecto la niega.**
+3. ⚠️ **NO TIENE TABLA DE TRANSPOSICIÓN**: exige que el llamante aporte la fecha. No puede responder
+   la única pregunta que hoy importa — y construir esa tabla es el activo del *engagement*.
+
+**Lo que SÍ trae, y es lectura de bytes y no de blog:** `KNOWN_NATIONAL_PRECURSORS` codifica **ES**
+(RDL 9/2021, 2021-08-12, **umbral de presunción 1**), **IT** (DL 152/2022 + art. 1-bis, 2022-08-13,
+umbral 2), **FR** (Loi Travail 2016 + LOM 2019, 2019-12-26, umbral 2) y **PT** (Lei 13/2023), y cita
+el **art. 29**. ⇒ **Instrumento 8 de travel 40 reutilizado con éxito en otra industria: cuando la
+fuente primaria no resuelve, los datos duros de un consumidor aguas abajo sí se leen.**
+
+### 🔴 LAS DOS PIEZAS CONSTRUIDAS A PROPÓSITO PARA ESTE DEBER SON LAS DOS QUE NO SE PUEDEN USAR
+
+| Repo | ★ | Badge | **Archivo, leído por bytes** |
+|---|---|---|---|
+| `SeldonIO/alibi-detect` | **2.555** | `NOASSERTION` | **BSL 1.1**, 4.434 B `7669366b3f68` — *«is not an Open Source license»*, dicho por el propio fichero. *Additional Use Grant* sólo educativo sin ánimo de lucro; `Change License` Apache-2.0 a los 4 años |
+| `SolasAI/solas-ai-disparity` | 36 | `NOASSERTION` | **CC BY-NC-ND 4.0**, 19.125 B `cb6303892198` — `NonCommercial` ×7 **y** `NoDerivatives` |
+
+El primero es el que uno elegiría para vigilar deriva en un pipeline de contratación; el segundo se
+llama *disparity* y existe para medir disparidad. **Correlación incómoda: cuanto más específicamente
+se construyó una pieza PARA este deber, menos permisiva es su licencia.** No afirmo causa con dos
+puntos; **sí afirmo que en este plano se lee la licencia ANTES de elegir la arquitectura.**
+
+### ⚠️ TRAMPA DE FRASE, Y ESTA VEZ EL FALSO POSITIVO ERA EL PLANO ENTERO
+
+`algorithmic management` → **9.746 repos, 147 con ≥10★, NINGUNO del plano.** El primero es
+`open-edge-platform/anomalib` (6.453★, detección de anomalías: *«algorithms»* + *«experiment
+management»*); siguen *trading* algorítmico (`Thomvanoorschot/zigma` 102★), gestión de cartera
+(`mayabenowitz/Hedgecraft` 94★) y contabilidad de gestión (`hkpeaks/peaks-consolidation` 107★).
+**Si hubiera confiado en el censo, este pase publicaba «plano bien abastecido» con 147 repos de
+respaldo y era falso de principio a fin.** Peor aún: `platform work directive` ordenado por estrellas
+pone **primero `jettbrains/-L-` (177★, un volcado de un informe del W3C de 2019)** y después *dumps*
+de exámenes; **el único repo real aparece séptimo con cero estrellas.**
+
+> **`total_count` + `stars:>=10` detecta el DESIERTO y no detecta el ESPEJISMO. Son dos fallos
+> distintos del mismo instrumento: hay que abrir y leer la lista ordenada por estrellas. Un plano
+> puede estar vacío y parecer lleno a la vez.**
+
+**Serie de la flota:** `tenan` (retail 23), `egress` (ent 35), `GloBE` (ent 36), `EAD/AtoM`
+(media 72), `repair` (technology 22), `MEDIF` (travel 39), `age`⊂`agent` / `mdoc`⊂`customDocument`
+(technology 23), `European Health Data Space`→juego (travel 40), **`algorithmic management`→*trading*
+y `platform work directive`→W3C (technology 24).**
+
+**DOS HOMÓNIMOS NUEVOS, los dos de esta KB contra sí misma:** **(1) `HR` → `HR 7404`** — el único
+acierto de `HR` en los 9 archivos es un **número de proyecto de ley de la Cámara de EE. UU.** (el
+*Fair Repair Act*, pase 22), no *Human Resources*. **Clase nueva: el acrónimo sectorial que colisiona
+con una CITA NORMATIVA**, y es inevitable en una KB que cubre regulación estadounidense.
+**(2) `gatekeeper` → `open-policy-agent/gatekeeper`**, el *admission controller* de Kubernetes
+(`repos/foundations.md:661`, 4.302★), nunca el *gatekeeper* designado de la DMA.
+
+### ⚠️ Control negativo y límites de este pase
+
+- **CERO FUENTES PRIMARIAS. DECIMOSÉPTIMO PASE CONSECUTIVO DE LA FLOTA SIN INSTRUMENTO PRIMARIO.**
+  Probé **cinco** y **las cinco devolvieron 000**: `eur-lex.europa.eu` (el texto de la Directiva),
+  `www.eu.dk` (la nota de Eurofound de septiembre 2026 sobre el estado de la transposición),
+  `www.mintrab.gob.cl` (la tercera evaluación de la Ley 21.431), `natlex.ilo.org` y
+  `www.camara.gov.co` (el proyecto 430-2026). **`www.eu.dk` también falló por WebFetch
+  (`ENOTFOUND`), así que no es un problema de `curl`: es el dominio.** `github.com` y
+  `raw.githubusercontent.com` resolvieron **200 en la misma sesión**. Todo el encuadre regulatorio
+  de este pase es **secundario con fuente nombrada**.
+- **NO EJECUTÉ NINGUNA BIBLIOTECA.** No afirmo que ninguna calcule bien un *impact ratio*.
+- **UN SOLO CLON.** No cloné `aedt-audit`, que es la fila más importante de la capa del deber: su
+  contenido está afirmado desde su descripción y su licencia, **no desde sus ficheros.** Es el
+  agujero más concreto que dejo.
+- **NO SE BUSCÓ EN CHINO, JAPONÉS, COREANO NI ÁRABE** (mismo hueco que healthcare 22 y travel 40).
+- **Marcado NO VERIFICADO y no citado como hecho:** el estado de transposición de España y Alemania
+  al día de hoy (trackers de despachos, y el plazo venció anteayer), la vigencia de la Ley 21.431 de
+  Chile (**dos fuentes se contradicen: «enero de 2026» vs. 2022-09-01**), la Circular 0086 de
+  Colombia, el estado de la ley de Colorado (*xAI v. Weiser*) y el límite de la Ley 2466 de 2025.
 
 ## 2026-12-04 — pase 23: **un plano, un deber, DOS artefactos normativos, resultados opuestos** — y el tier de elusión le saca 17x al de cumplimiento
 

@@ -1,7 +1,7 @@
 ---
 industry: technology
 region: Global
-updated: 2026-12-04
+updated: 2026-12-05
 ---
 
 # 🏗️ Repos fundacionales — Technology
@@ -1822,3 +1822,137 @@ atestaciones de edad ni del *cinema demo*. Probé cinco nombres plausibles por `
 (`av-verifier-backend`, `av-issuer`, `av-age-attestation-issuer`, `av-cinema-verifier`,
 `av-verifier-frontend`) y **los cinco dieron DEAD**. **No afirmo que no existan: afirmo que no pude
 resolver sus nombres, y el Tier B queda por tanto INCOMPLETO.**
+
+## Pase 24 (2026-12-05) — el substrato de la **decisión de empleo automatizada**: 17 filas, y **la banda MIT tiene DOS PARES de tamaño idéntico con sha distinto**
+
+**23 direcciones nuevas resueltas con `git ls-remote` al momento de publicar, 0 muertas** (29
+verificadas en total, contando las re-verificadas). **22 licencias leídas POR BYTES** con `wc -c` +
+`sha256sum` sobre fichero en disco — **nunca con la cadena en una variable de shell** (la corrección
+de instrumento de travel 40: el `$(...)` quita el salto final y resta un byte).
+
+### El substrato en cuatro capas, y la capa que falta es la cuarta
+
+**1 · Métrica y mitigación** (lo que calcula si un sistema discrimina)
+
+| Repo | Licencia (archivo, bytes, sha) | ★ | Push | Papel |
+|---|---|---|---|---|
+| [Trusted-AI/AIF360](https://github.com/Trusted-AI/AIF360) | **Apache-2.0**, `LICENSE` 11.372 B `9efbcabb11e0` | 2.888 | 2026-06-15 | El catálogo de referencia: ~70 métricas y mitigadores pre/in/post-proceso |
+| [fairlearn/fairlearn](https://github.com/fairlearn/fairlearn) | **MIT**, `LICENSE` 1.168 B `d5256e70bf84` | 2.314 | **2026-12-04** | Paridad de grupo y reducciones. El más mantenido |
+| [dssg/aequitas](https://github.com/dssg/aequitas) | **MIT**, `LICENSE` 1.083 B `ee81b28e292c` | 780 | 2026-05-12 | *Bias report* sobre decisiones binarias: la forma más parecida al entregable legal |
+| [tensorflow/fairness-indicators](https://github.com/tensorflow/fairness-indicators) | **Apache-2.0 + MIT embebida**, 14.103 B `97cdd84c46b1` | 358 | 2026-07-10 | Métricas segmentadas sobre TFX, a escala de producción |
+| [pymetrics/audit-ai](https://github.com/pymetrics/audit-ai) | **MIT**, `LICENSE.txt` 1.071 B `d068cf075617` | 321 | **2020-07-29** | Tests de impacto adverso (χ², Fisher, Z) — **el único del proveedor obligado, abandonado** |
+| [linkedin/LiFT](https://github.com/linkedin/LiFT) | **BSD-2-Clause**, 1.317 B `0c6c0989ee82` | 174 | 2025-12-19 | Equidad distribuida en Spark/Scala |
+| [holistic-ai/holisticai](https://github.com/holistic-ai/holisticai) | **Apache-2.0 canónico**, 11.357 B `c71d239df917` | 114 | 2026-10-13 | *Toolkit* con vertical de empleo explícita |
+
+**2 · Explicación individual** (lo que se le debe a la PERSONA, no al regulador)
+
+| Repo | Licencia | ★ | Push | Papel |
+|---|---|---|---|---|
+| [interpretml/interpret](https://github.com/interpretml/interpret) | **MIT**, 1.085 B `eef953090d96` | 6.998 | 2026-11-23 | EBM: modelo *glassbox*, no explicación post-hoc de una caja negra |
+| [microsoft/responsible-ai-toolbox](https://github.com/microsoft/responsible-ai-toolbox) | **MIT**, 1.141 B `c2cfccb812fe` | 1.867 | **2026-12-05** | Cuadro de mando que une error, equidad y contrafactual |
+| [EthicalML/xai](https://github.com/EthicalML/xai) | **MIT** (cuerpo leído), 1.091 B `812434fb2ff1` | 1.270 | 2025-11-29 | Utilidades de inspección de datos y modelo |
+| [adebayoj/fairml](https://github.com/adebayoj/fairml) | **MIT** (cuerpo leído), 1.150 B `216711035f57` | 370 | 2021-05-10 | Auditoría de dependencia de atributos en caja negra |
+
+**3 · Vigilancia continua** (porque una auditoría anual no ve la deriva entre auditorías)
+
+| Repo | Licencia | ★ | Push | Papel |
+|---|---|---|---|---|
+| [evidentlyai/evidently](https://github.com/evidentlyai/evidently) | **Apache-2.0**, 11.353 B `379054a067cb` | 8.098 | 2026-09-29 | Informes y tests de deriva de datos y de calidad de predicción |
+| [Giskard-AI/giskard](https://github.com/Giskard-AI/giskard) | **Apache-2.0**, 11.352 B `75ace36ed950` | — | vivo `6855c57f` | Escaneo automático de vulnerabilidades de modelo, sesgo incluido. **`repo:` da 422: no indexado, no inexistente** |
+
+**4 · El mapeo del artefacto normativo a la métrica — LA CAPA QUE FALTA, y aquí está entera**
+
+| Repo | Licencia | ★ | Papel |
+|---|---|---|---|
+| [tobiascanavesi/aedt-audit](https://github.com/tobiascanavesi/aedt-audit) | **Apache-2.0**, 11.358 B `cfc7749b96f6` | **3** | LL144: tasas de selección, *impact ratio*, cuatro quintos de la EEOC |
+| [GeunwooH/complylens](https://github.com/GeunwooH/complylens) | **MIT**, 1.067 B `508a5df1b446` | **0** | LL144/AEDT multi-estado |
+| [CSOAI-ORG/meok-eu-platform-worker-mcp](https://github.com/CSOAI-ORG/meok-eu-platform-worker-mcp) | **MIT**, 1.090 B `877954ab0553` | **0** | Directiva (UE) 2024/2831, 8 herramientas MCP. **Llama a `proofof.ai` y su «firma» por defecto es texto** |
+| [Kein-chronicle/ai-resume-screening-safeguards](https://github.com/Kein-chronicle/ai-resume-screening-safeguards) | **MIT**, 1.099 B `a2e4037c0f6d` | 1 | *Lint* de rúbricas contra atributos protegidos |
+
+**Las cuatro filas de la capa 4 suman 4 estrellas. Las siete de la capa 1 suman 7.548.**
+**Esa división —1.887 a 1— es el substrato de este pase, y no se arregla escribiendo otra
+biblioteca de métricas.**
+
+### ⚠️ NO SON FILAS DEL SUBSTRATO, y se nombran para que nadie las «descubra» como solución
+
+- 🔴 [SeldonIO/alibi-detect](https://github.com/SeldonIO/alibi-detect) — **BSL 1.1**, 4.434 B
+  `7669366b3f68`, 2.555★. Sería la fila natural de la capa 3. **No es open source por declaración
+  expresa de su propio archivo.** `Change License` Apache-2.0 a los cuatro años de cada versión.
+- 🔴 [SolasAI/solas-ai-disparity](https://github.com/SolasAI/solas-ai-disparity) — **CC BY-NC-ND 4.0**,
+  19.125 B `cb6303892198`. Sería la fila natural de la capa 4. **Ni comercial ni derivada.**
+
+### REGISTRO DE LICENCIAS — **cuatro modos nuevos (50.º a 53.º)**, y uno no es de licencia sino de EVIDENCIA
+
+**50.º · LA LICENCIA COMPUESTA: UN FICHERO, DOS LICENCIAS, Y LA SEGUNDA ES DE OTRO PROYECTO.**
+`tensorflow/fairness-indicators` mide **14.103 B** (`97cdd84c46b1`) contra los 11.357 canónicos.
+**Hice el `diff` y los +2.746 B no son una variante de Apache:** son el apéndice rellenado
+(`Copyright 2017, The TensorFlow Authors.`) **más un bloque MIT completo de un tercero —
+`Copyright (c) 2014-2015, Jon Schlinkert` — separado por una línea de 80 guiones.** Es la licencia
+de una dependencia *vendorizada* dentro del fichero de licencia del proyecto. ★ **Consecuencia de
+método: un tamaño por encima de la banda Apache NO es «una variante»; puede ser DOS licencias, y hay
+que abrirlo. La banda sólo acota, nunca identifica — y menos todavía por arriba.**
+
+**51.º · LA BUSINESS SOURCE LICENSE QUE SE AUTODECLARA NO-OPEN-SOURCE, CON `NOASSERTION` DELANTE.**
+`alibi-detect`. Lo distintivo frente a la Elastic License 2.0 del pase 10 (`mksglu/context-mode`):
+**la BSL trae `Change Date` y `Change License`, o sea que la apertura es FUTURA y automática.** Para
+una propuesta eso cambia la conversación: no es «no se puede», es «no se puede **todavía**, versión
+por versión». **Hay que decir las dos cosas.**
+
+**52.º · LA LICENCIA DE CONTENIDO SOBRE UNA BIBLIOTECA, Y ES LA MÁS RESTRICTIVA POSIBLE.**
+`SolasAI/solas-ai-disparity` con **CC BY-NC-ND 4.0**. Creative Commons **no recomienda** sus
+licencias para software, y `NoDerivatives` sobre una biblioteca es una contradicción operativa:
+importarla y configurarla es discutible, modificarla está prohibido. ★ **Es el espejo del 47.º modo
+(el esquema del regulador SIN licencia, CMSgov en travel 40): allí faltaba la concesión, acá hay una
+concesión sobrante y del tipo equivocado. Las dos salen del mismo error — elegir el archivo por
+costumbre del gremio y no por el artefacto.**
+
+**53.º · ⚠️ NO ES UN MODO DE LICENCIA, ES UN MODO DE EVIDENCIA, Y LA FLOTA NO TENÍA CATEGORÍA PARA ÉL.**
+`meok-eu-platform-worker-mcp` devuelve en las 8 herramientas un objeto con campos `sig`, `ts` e
+`issuer` que llama `attestation`. **`_sign()` devuelve la cadena literal `"unsigned-no-key-configured"`
+cuando no hay `_HMAC_SECRET` en el entorno — que es el estado por defecto de una instalación
+limpia.** El campo existe, tiene nombre de garantía y contenido que la niega. ⇒ **Regla nueva,
+transferible a toda la flota y especialmente a los 17 pases de planos de cumplimiento: cuando un
+artefacto dice «atestación», «firma» o «prueba», LEE EL VALOR POR DEFECTO DEL CAMPO antes de ponerlo
+en un expediente. Un nombre de campo no es un control criptográfico.**
+
+### ★★ LA BANDA MIT, Y EL PASE DA **DOS PARES** DE TAMAÑO IDÉNTICO CON SHA DISTINTO
+
+travel 40 elevó a prueba la regla «el byte acota, nunca identifica» con un par Apache
+(11.357 B, dos shas). **Este pase la confirma DOS VECES en la banda MIT, en un solo pase:**
+
+| Bytes | sha256 (12) | Repo |
+|---|---|---|
+| **1.067** | `508a5df1b446` | `GeunwooH/complylens` |
+| **1.067** | `747315dfe800` | `dungnotnull/recruitment-process-audit-agent-skill` |
+| **1.071** | `d068cf075617` | `pymetrics/audit-ai` |
+| **1.071** | `b7131b20351d` | `cosmicBboy/themis-ml` |
+
+Banda completa medida: 1.067 ×2 · 1.070 (`aiadiguru2025/sf-mcp`, `6a9c07b53976`) · 1.071 ×2 · 1.083
+(`aequitas`) · 1.085 (`interpret`) · 1.090 (`meok`) · 1.091 (`xai`) · 1.099
+(`ai-resume-screening-safeguards`) · 1.141 (`responsible-ai-toolbox`) · 1.150 (`fairml`) · 1.168
+(`fairlearn`). **El tamaño varía con el largo del titular del copyright y con el año, y dos
+titulares distintos pueden dar el mismo largo. COMPARAR SHAS, SIEMPRE.**
+
+**Banda Apache de este pase:** 11.352 (`giskard`) · 11.353 (`evidently`) · **11.357 `c71d239df917`
+(`holisticai`) = EL CANÓNICO** · 11.358 `cfc7749b96f6` (`aedt-audit`, **+1 B y sha distinto**) ·
+11.372 `9efbcabb11e0` (`AIF360`) · 14.103 (`fairness-indicators`, compuesta).
+**El canónico suma su SEXTO punto en la CUARTA industria** (retail 26, travel 40 ×4 repos, y ahora
+technology 24). **Asunto cerrado: `c71d239df917` ES el Apache-2.0 vigente. Dejen de re-derivarlo.**
+**Y el `diff` de AIF360 contra el canónico, corrido de verdad, explica los +15 B exactos: una línea
+en blanco al principio y el placeholder del apéndice `Copyright [yyyy] [name of copyright owner]`
+sustituido por `Copyright 2018-2021 The AI Fairness 360 (AIF360) Authors`.** **El verbo de concesión
+(`perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable`) está íntegro en los
+tres ficheros Apache que verifiqué** — y hay que medirlo con `tr -s ' \n' ' '`, porque **atraviesa un
+salto de línea Y lleva espacios múltiples: sin `-s` el `grep` da 0 y se escribe un falso negativo.**
+Me pasó en este pase y lo corregí antes de publicar.
+
+### Brechas de este substrato, dichas y no silenciadas
+
+- **NO EJECUTÉ NINGUNO.** Ni un `pip install`, ni un test. Todo es existencia, metadatos, bytes de
+  licencia y —en un caso— lectura del código clonado. **No afirmo que ninguna de estas bibliotecas
+  calcule bien un *impact ratio*.** La primera hora facturable de la Receta 29 es comprobarlo.
+- **UN SOLO CLON.** `meok-eu-platform-worker-mcp` (28 ficheros). No cloné `aedt-audit`, que es la fila
+  más importante de la capa 4: **su contenido está afirmado desde su descripción y su licencia, no
+  desde sus ficheros.** Es el agujero más concreto que dejo.
+- **NO BUSQUÉ EN CHINO, JAPONÉS, COREANO NI ÁRABE.** Mismo hueco que healthcare 22 y travel 40
+  declararon decisivo en APAC.
