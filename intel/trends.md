@@ -2341,3 +2341,133 @@ ordenado por estrellas pone un informe del W3C y *dumps* de exámenes por encima
 empleo está clasificada como alto riesgo»* en Brasil y Colombia) **a lo largo de 23 pases, y nunca se
 midió su suministro.** Una adyacencia regulatoria mencionada en tres secciones regionales se lee como
 cobertura. **No lo era. Un plano SOBREVOLADO es más peligroso que un plano virgen.**
+
+## Pase 25 (2026-12-05) — el plano de la **procedencia del contenido**: el estándar es permisivo, el deber está vigente y **la capa que borra la marca le saca 46x a la que la pone**
+
+## 85. ★★★ **La capa de ELUSIÓN le saca 46x a la del estándar y cuatro órdenes de magnitud a la del deber**
+
+*Nueva en el pase 25.* Tres capas, medidas el mismo día con el mismo instrumento:
+
+| Capa | Techo | Suma |
+|---|---|---|
+| **Borrar la marca** | `guillaumemeyer/watermarks-remover` **29.737★** (MIT) | **36.393★** (dos repos) |
+| **Poner la marca** (el estándar C2PA) | `contentauth/c2pa-rs` **463★** | **798★** (los 4 SDK) |
+| **Mapear el deber al artefacto** | `euaicompliance/eu-ai-act-ready` **3★** | **~4★** en 21 repos |
+
+**45,6 : 1** y **~9.900 : 1**. Un solo repo de elusión vale **37 veces** toda la organización que
+mantiene la implementación de referencia.
+
+🔴 **SEGUNDA CONFIRMACIÓN INDEPENDIENTE, Y POR ESO SE PROMUEVE A REGLA DE FLOTA.** El pase 23
+(garantía de edad) midió **17x** a favor de la elusión. Mismo signo, otro plano, razón **2,7x mayor**
+⇒ **REGLA: en todo plano cuyo deber recaiga sobre un artefacto INCRUSTADO EN EL CONTENIDO, la capa que
+lo retira estará uno o dos órdenes de magnitud sobre la que lo coloca.** El mecanismo es económico y
+no técnico, y es el mismo que el pase 17 escribió del revés: **quitar la marca beneficia a quien lo
+hace, ya y a solas; ponerla beneficia a un tercero y sólo la obliga una ley.**
+
+**FALSADOR PRE-REGISTRADO:** si en 2027 un repo de MARCADO permisivo supera los 10.000★ sin ser de un
+gigante tecnológico, la regla es incompleta y hay que buscar qué cambió —lo más probable, que una
+plataforma de distribución lo haya hecho condición de publicación.
+
+## 86. ★★★ **El contra-mercado nació NUEVE DÍAS después del deber — la fecha de vigencia recluta por los dos lados y el equivocado llega primero**
+
+*Nueva en el pase 25.* `guillaumemeyer/watermarks-remover` fue **creado el 2026-08-11**; el Art. 50
+del AI Act es aplicable desde el **2026-08-02**. Hoy tiene **29.737★**.
+
+**EXTIENDE —no repite— la regla permanente del pase 17.** Allí la regla decía: *cuando el deber tiene
+fecha de vigencia reciente, quitar `stars:>=N` y ordenar por `created_at`, o el instrumento informa un
+vacío donde hay un nacimiento*. El pase 17 vio nacer la capa de CUMPLIMIENTO (`cra-article14-triage`,
+1★, el día siguiente al art. 14). **Lo que el pase 17 no previó es que la misma fecha recluta a la
+capa de ELUSIÓN, y que ésta crece cuatro órdenes de magnitud más rápido.**
+
+**El otro extremo del mismo reloj, medido hoy:** `nazaa-arch/synthetic-content-compliance-cli` (MIT)
+creado el **2026-12-02** —el día en que venció la prórroga de marcado— y `bde-labs/dst-xmp-check` (MIT)
+creado **hoy, 2026-12-05**. Ambos **0★**. **La capa del deber está naciendo esta semana; un umbral de
+estrellas la habría declarado inexistente.**
+
+## 87. 🔴 **La banda de bytes de Apache-2.0 está MUERTA como detector — y es una retractación de una regla de esta propia red**
+
+*Nueva en el pase 25.* El pase 17 promovió las bandas de bytes a detector y fijó Apache-2.0 en
+**11.342–11.400 B**. Este pase midió **diez** longitudes: **9.723 / 10.757 / 11.286 / 11.335 / 11.339 /
+11.340 / 11.344 / 11.357 / 11.358 / 11.946 B**. **Rango real 9.723–11.946, anchura 2.223 B.**
+**Deja de discriminar: no usarla más.**
+
+**Y la conclusión es ASIMÉTRICA, que es lo que la hace útil: la banda MIT AGUANTA.** Dieciséis lecturas
+este pase, de 1.060 a 1.141 B, **todas dentro de 1.048–1.183** — décima industria consecutiva.
+⇒ **MIT tiene un texto canónico que la gente copia literal; Apache-2.0, en la práctica, no.** Un
+detector de licencia puede seguir confiando en la banda MIT y **no** en la Apache.
+
+## 88. ★★ **`NOASSERTION` significaba DOBLE PERMISIVA en la implementación de referencia del estándar — 12.ª forma del defecto, y la peor clase de falso negativo**
+
+*Nueva en el pase 25.* `contentauth/c2pa-rs` (**463★**) sale `NOASSERTION` por la API. Por bytes:
+`LICENSE-MIT` 1.083 B **y** `LICENSE-APACHE` 11.335 B = **MIT OR Apache-2.0**, el dual clásico de Rust.
+**El mejor resultado posible informado como ausencia.**
+
+🔴 **El agravante que lo convierte en regla: `c2patool` y `c2pa-python` tienen LOS MISMOS DOS FICHEROS,
+SHA A SHA, y la API los informa `Apache-2.0`.** Mismos bytes, mismo dueño, **veredictos distintos**
+⇒ **el campo `license` de la API NO ES UNA FUNCIÓN DE LOS FICHEROS. Es una etiqueta, no un dato
+derivado, y se trata como pista.** Un filtro `NOASSERTION → descartar` habría tirado la pieza de la
+que depende el plano entero. Tercer falso negativo de la serie, tras VINCE (pase 17) y Shiftowed
+(retail 11).
+
+## 89. ★★★ **El CMS destruye la marca que la ley exige: `wptexturize()` invalida el manifiesto C2PA en texto, por defecto, en los dos temas**
+
+*Nueva en el pase 25.* Medido por `provemark/wp-image-c2pa-measurements` (MIT) y reproducido aquí: el
+manifiesto C2PA en texto viaja como **selectores de variación Unicode invisibles**, y WordPress con
+ajustes por defecto lo deja **INVÁLIDO** en tema de bloques y en tema clásico, porque `wptexturize()`
+y `convert_smilies()` reescriben la puntuación. **Sólo desactivando AMBOS (`wptexturize` y
+`use_smilies`) el manifiesto queda válido**; desactivar uno no basta.
+
+**Es el hallazgo más accionable del pase y cambia dónde está el trabajo:** el deber dice *«que sea
+detectable por máquina»*, el SDK lo cumple al firmar, **y la cadena de publicación lo rompe después
+sin avisar a nadie.** ⇒ **Ningún proyecto de este plano se cierra con «integramos el SDK». Se cierra
+con una prueba de regresión de extremo a extremo, que es exactamente lo que hace `c2pa-check` (2★) y
+nadie más.**
+
+## 90. ★★ **China tiene capa del deber porque lleva 15 meses con el mandato; EMEA lleva 4 y tiene 3 estrellas — «endpoint Y tiempo», tercera confirmación**
+
+*Nueva en el pase 25.* Las medidas chinas de etiquetado y el estándar obligatorio **GB 45438-2025**
+rigen desde el **2025-09-01**: **15 meses**. El Art. 50 del AI Act es aplicable desde el **2026-08-02**:
+**4 meses**. Suministro del lado del deber: **China tiene un MCP de cumplimiento a nivel de artículo**
+(`savantcat-ai-compliance-mcp`) y **un consumidor de la etiqueta oficial de plataforma**
+(`bili-ai-filter`), que es una etiqueta que **ya existe en el producto**. ⚠️ **Y una corrección hecha
+antes de publicar: el repo que anunciaba implementar GB 45438-2025 está VACÍO (cero refs), así que
+el estándar chino obligatorio NO tiene implementación abierta con código — sólo un MCP que lo
+explica.**
+**EMEA tiene 21 repos con techo de 3★.**
+
+**Confirma por TERCERA vez el discriminador refinado del pase 17** —*hace falta endpoint Y tiempo*—
+y aquí las dos variables se separan limpiamente: **ambas regiones tienen el mandato; sólo una tiene
+los meses.** ⚠️ **Lectura competidora, registrada POR ADELANTADO para que no gane por ambigüedad:**
+puede que la diferencia no sea el tiempo sino que en China **la plataforma está obligada a verificar
+en la subida**, lo que crea un obligado con producto. **Se distinguen en 2027: si a los 15 meses del
+Art. 50 (noviembre de 2027) EMEA sigue con techo de 3★, la variable no era el tiempo.**
+
+## 91. ⚠️ **El hueco en chino que la flota llevaba declarando era PORTANTE — se cerró este pase y cambió el resultado**
+
+*Nueva en el pase 25.* El hueco nº 4 del pase 24 («ninguna consulta en chino, japonés, coreano ni
+árabe») se arrastraba desde healthcare 22 y travel 40. **Se cerró en chino y no era decorativo:**
+`AI生成内容 标识` devolvió **7 repos**, con **control negativo limpio** (CJK sin sentido ⇒ **0 resultados**,
+según la regla de travel §267), **y entre ellos el ÚNICO agente del plano que mapea un deber a nivel
+de artículo.** Ninguna de las cuatro consultas globales en inglés, ni las cuatro regionales, lo
+encontró.
+
+⇒ **REGLA: en un plano donde una jurisdicción no anglófona tiene el mandato más antiguo, la consulta
+en su idioma no es exhaustividad, es la medición principal. Sin ella, el pase habría publicado
+«la capa del deber tiene 3 estrellas en todo el mundo», y es falso.** Japonés, coreano y árabe
+**siguen sin correr** y siguen declarados.
+
+## 92. **Tres clases de obligación de entregable en un solo plano — y la NORMA es la que arrastra atribución**
+
+*Nueva en el pase 25.* Aplicando la regla del pase 17 (*en una capa de datos la licencia es de
+contenido, no de software*), este plano obliga a clasificar por **qué arrastra al entregable**:
+
+- **MIT-0** (946 B, `guidance-for-media-provenance-with-c2pa-on-aws`): **nada, ni atribución.**
+  **Primera MIT-0 de las doce industrias.**
+- **MIT / Apache-2.0**: todo el toolchain C2PA — aviso de copyright.
+- 🔴 **CC-BY-4.0** (**18.650** y **18.656 B**): `c2pa-org/specifications` (217★) y `conformance-public`
+  (54★) — **atribución obligatoria, y son LA NORMA**, es decir lo que se cita en un anexo técnico.
+
+**La inversión, y es la frase de venta: el SOFTWARE del plano es permisivo sin fricción; el DOCUMENTO
+que hay que citar para justificar la arquitectura, no.** Usar el SDK no arrastra nada; **citar la
+especificación en el entregable del cliente arrastra atribución.** Y **18.656 B es una longitud nueva
+de CC-BY-4.0**: el pase 17 fijó 18.650–18.655 y esto lo sube un byte.

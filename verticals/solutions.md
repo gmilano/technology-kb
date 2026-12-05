@@ -783,3 +783,35 @@ inferencia fuerte, no una medición de sus tablas.** **Esa trazabilidad —candi
 × decisión × fecha— es el dato que la Local Law 144 y la Directiva 2024/2831 obligan a poder
 reconstruir, y es trabajo de integración, no de configuración.** Quien prometa «lo trae de fábrica»
 va a tener que escribirlo gratis.
+
+## Pase 25 (2026-12-05) — el tier vertical de la procedencia: **WordPress es la plataforma del plano, y trae a la vez el plugin que FIRMA (0★, un día de vida) y el plugin que BORRA**
+
+**La pregunta del tier vertical de este plano no es «qué plataforma gestiona el deber» sino «qué
+plataforma PUBLICA el contenido», porque el deber se cumple o se rompe en la publicación.** Y la
+respuesta es WordPress, que mueve una fracción dominante de la web abierta.
+
+| Plataforma / extensión | Repo | Licencia (leída) | ★ | Qué hace con la procedencia |
+|---|---|---|---|---|
+| **WordPress — plugin OFICIAL de la CAI** | [contentauth/wp-plugin](https://github.com/contentauth/wp-plugin) | `LICENSE-MIT` **1.101 B**; API `NOASSERTION` | **0** | 🔴 Lee y **firma** Content Credentials (producto e identidad CAWG). **Creado 2026-05-29 y su último push es 2026-05-29: UN SOLO DÍA de actividad, cero estrellas.** El plugin oficial para el CMS mayoritario está abandonado al nacer |
+| **WordPress — verificador** | [provemark/tracefern-image-check](https://github.com/provemark/tracefern-image-check) | MIT (1.073 B) | 0 | **Verifica** las Content Credentials de imagen, audio y texto subidos |
+| **WordPress — la MEDICIÓN** | [provemark/wp-image-c2pa-measurements](https://github.com/provemark/wp-image-c2pa-measurements) | MIT (1.073 B) | 0 | ★★★ Mide **qué destruye el manifiesto**: WordPress, 8 plugins de imagen y la CDN de Jetpack. **El hallazgo del pase vive aquí** |
+| 🔴 **WordPress — el BORRADOR** | [webdesignerfactory/wdf-ai-metadata-remover](https://github.com/webdesignerfactory/wdf-ai-metadata-remover) | GPL-2.0 | 0 | **Elimina EXIF, XMP, IPTC y C2PA de toda la biblioteca de medios.** La misma plataforma ofrece cumplir y ofrece incumplir |
+| **WordPress — aviso Art. 50** | [euaicompliance/eu-ai-act-ready](https://github.com/euaicompliance/eu-ai-act-ready) | API `GPL-2.0`, **sin fichero de licencia en la rama por defecto** | 3 | Declara contenido y chatbots generados por IA. **Es el repo con más estrellas de toda la capa del deber del plano. Tres.** |
+| **Krita** (edición de imagen) | [KableMorrill/krita-provenance](https://github.com/KableMorrill/krita-provenance) | GPL-3.0 (**35.149 B**) | 0 | Registra las generaciones de *Krita AI Diffusion* y **exporta con la procedencia firmada**. ★ La única pieza del plano que marca **en el punto de creación** dentro de una app libre |
+| **Koishi** (framework de bots) | [KITAI19019/koishi-plugin-openai-provenance](https://github.com/KITAI19019/koishi-plugin-openai-provenance) | MIT | 2 | Verifica imagen generada por OpenAI con **C2PA + SynthID** dentro del bot |
+| 🀄 **Bilibili** (plataforma APAC) | [MRtpHoZ/bili-ai-filter](https://github.com/MRtpHoZ/bili-ai-filter) | MIT (1.064 B) | 0 | **Lee la etiqueta oficial «含AI生成内容» de Bilibili y oculta el vídeo IA.** ★★ Prueba de que en China **la etiqueta ya existe en el producto** y hay ecosistema que la CONSUME |
+| 🀄 **Pila Java AIGC** | [JavaerGe/lmmAI4j-web](https://github.com/JavaerGe/lmmAI4j-web) | Apache-2.0 (11.368 B) | 0 | Plataforma web de **内容标识** (marcado de contenido) para contenido sintético |
+| **Android / galería** | [deckerst/aves](https://github.com/deckerst/aves) | BSD-3-Clause (1.524 B) | **5.615** | Explorador de metadatos más estrellado del plano. ⚠️ **Rama por defecto `develop`, no `main`** |
+
+### Lo que este tier vertical NO tiene, dicho sin adornar
+
+🔴 **NINGUNA de las plataformas de publicación abiertas y grandes —Drupal, Ghost, Joomla, Strapi,
+Directus, PeerTube, Mastodon, Pixelfed— apareció con una pieza de procedencia en las búsquedas de este
+pase.** La consulta `c2pa plugin wordpress OR cms OR dam` devolvió **10 repos en total** y **nueve son
+de WordPress o de apps de escritorio**. **Es un hueco de medición además de un hueco real: no se
+buscó plataforma por plataforma**, y queda como trabajo nombrado.
+
+**Y la asimetría que hay que llevar a la primera reunión:** la plataforma que publica **no sabe nada
+del deber**, pero **sí tiene la capacidad de romperlo** (`wptexturize`), **y además distribuye en su
+propio directorio el plugin que lo borra**. **La integración no es «instalar el plugin oficial»: es
+auditar el pipeline de publicación completo, que es trabajo de estudio y no de catálogo.**

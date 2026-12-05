@@ -2718,3 +2718,166 @@ secundarias, **esa corrección es el primer entregable del proyecto.** Hay adem�
 de fechas sin resolver**: una evaluación ministerial dice que *«la ley entra en vigor en enero de
 2026»* mientras el texto publicado indica vigencia diferida al **2022-09-01**. **No cotizar sin
 aclararla.**
+
+## Receta 33 — **La marca que SOBREVIVE a la publicación: firmar es el 20 % del trabajo y la prueba de regresión es el otro 80 %** *(nueva, pase 25 — la receta base del plano, global)*
+
+**El problema que resuelve, y no es el que el cliente cree:** el Art. 50(2) del AI Act y el SB 942
+californiano no piden *firmar*: piden que el contenido **salga y siga estando** detectable por máquina.
+**Firmar es un `c2patool` en un paso de CI. Lo difícil es que el manifiesto llegue vivo al navegador**,
+porque el CMS, los plugins de optimización y la CDN lo destruyen sin avisar (Tendencia 89).
+
+**Piezas, todas verificadas en el pase 25:**
+
+| Paso | Pieza | Licencia | Por qué ésta |
+|---|---|---|---|
+| Firmar en el pipeline | [`contentauth/c2pa-rs`](https://github.com/contentauth/c2pa-rs) o [`c2pa-python`](https://github.com/contentauth/c2pa-python) | **MIT OR Apache-2.0** / Apache-2.0 | Implementación de referencia. Python si el pipeline es de datos |
+| Firmar / inspeccionar a mano | [`contentauth/c2patool`](https://github.com/contentauth/c2patool) | Apache-2.0 | CLI; sirve de oráculo en las pruebas |
+| Texto (la modalidad olvidada) | [`dualeai/c2patxt`](https://github.com/dualeai/c2patxt) | Apache-2.0 | **Única pieza del plano para texto Unicode plano** |
+| Marca de agua complementaria | [`facebookresearch/content-seal`](https://github.com/facebookresearch/content-seal) | MIT | Multimodal y robusta; **NO sustituye al manifiesto, lo respalda cuando se pierde** |
+| 🔴 **La pieza que hace la receta** | [`c2pa-design/c2pa-check`](https://github.com/c2pa-design/c2pa-check) | Apache-2.0 / MIT | **Hace FALLAR EL BUILD cuando la procedencia desaparece.** Es el único control de regresión que existe |
+| Verificación en cliente | [`CreativeMayhemLtd/provcheck`](https://github.com/CreativeMayhemLtd/provcheck) | Apache-2.0 **por archivo** | Local-first, y **contrasta manifiesto contra marca neuronal** |
+| Veredicto para un agente | [`harelrech/c2pa-mcp`](https://github.com/harelrech/c2pa-mcp) | Apache-2.0 / MIT | MCP con veredictos listos para un LLM |
+
+**El cableado, y el orden importa:**
+1. **Firmar lo antes posible**, en el mismo paso que genera el artefacto, con `c2pa-rs`/`c2pa-python`.
+2. **Publicar en un entorno de pruebas idéntico al de producción** —mismo CMS, mismos plugins, misma CDN—.
+3. **`c2pa-check` contra las URLs REALMENTE SERVIDAS** (`src` **y** `srcset`, como las pide el navegador),
+   no contra el fichero del repositorio. **Aquí es donde aparece el fallo**, y `wp-image-c2pa-measurements`
+   demuestra que aparece con ajustes por defecto.
+4. **Si el contenido es texto en WordPress: desactivar `wptexturize` Y `use_smilies`.** Los dos.
+   Uno solo no basta, y en tema de bloques hace falta además que no corran sobre la plantilla completa.
+5. **`content-seal` como segunda capa**, asumiendo por escrito que es derrotable (`WatermarkAttacker`).
+
+**Lo que NO se promete, y va en la propuesta:** 🔴 **robustez.** `XuandongZhao/WatermarkAttacker`
+(283★, NeurIPS 2024) demuestra que las marcas invisibles son **demostrablemente removibles** con IA
+generativa, y hay **36.393★** de herramienta de borrado lista para usar. **Lo que se entrega es
+cumplimiento y traza, no inviolabilidad.** Decirlo primero es la diferencia entre un proyecto y un
+litigio.
+
+## Receta 34 — **El expediente del Art. 50 para un DEPLOYER europeo: un Reglamento no se transpone, así que el registro de 27 Estados NO hace falta** *(nueva, pase 25 — la receta de EMEA)*
+
+**La frontera que ahorra el trabajo más caro, y es la inversa del pase 24:** el pase 24 (Directiva
+2024/2831) necesitaba un **registro de 27 transposiciones** porque una Directiva se transpone.
+**El AI Act es un REGLAMENTO: el Art. 50 es directamente aplicable y uniforme en los 27.** ⇒ **No se
+cotiza un registro de transposición en este plano. Se cotiza una sola lectura del artículo y la
+evidencia de haberlo cumplido.**
+
+**Las dos obligaciones son de SUJETOS DISTINTOS y se cablean distinto:**
+- **Art. 50(2) — el PROVEEDOR** marca la salida de forma legible por máquina (las cuatro modalidades).
+- **Art. 50(4) — el DEPLOYER** divulga el *deepfake*. **Y la una no apaga la otra:** un cliente que
+  usa un modelo ajeno **ya marcado** sigue debiendo su propia divulgación.
+
+**Piezas:** [`eduard-wolf/eu-ai-act-content-transparency`](https://github.com/eduard-wolf/eu-ai-act-content-transparency)
+(MIT, 0★ — árbol de decisión, catálogo de casos y **una compuerta de evidencia editorial nativa de
+git**, que es exactamente la forma del expediente), [`EdgeF-4/ai-act-kit`](https://github.com/EdgeF-4/ai-act-kit)
+(MIT, 0★, autoalojable **para deployers**), [`goww7/acttrace`](https://github.com/goww7/acttrace)
+(Apache-2.0, 1★ — clasifica por riesgo y **genera los avisos del Art. 50**) y
+[`Security4Media/c2pa-video-player`](https://github.com/Security4Media/c2pa-video-player) (Apache-2.0, 7★)
+si hay vídeo.
+
+⚠️ **El reloj que ya pasó, y hay que preguntarlo en la primera reunión:** la prórroga para marcar
+**sistemas ya en el mercado antes del 2026-08-02 venció el 2026-12-02** — **hace tres días**.
+**FUENTE ÚNICA Y NO VERIFICADA** (se atribuye al Digital Omnibus, Reg. (UE) 2026/1744, y al art. 111(4));
+`eur-lex.europa.eu` **no resuelve desde esta sesión**. **No cotizar sobre esa fecha sin el texto
+oficial, pero sí PREGUNTAR por ella: si el cliente tiene sistemas pre-agosto sin marcar, está en mora
+y no lo sabe.**
+
+## Receta 35 — **La divulgación latente de California y el acantilado del 2027-01-01** *(nueva, pase 25 — la receta de North America)*
+
+**Lo que California pide y Europa no:** una **divulgación LATENTE** incrustada en imagen, vídeo y audio
+—que identifique el contenido, **nombre el sistema y la VERSIÓN** y dé la fecha de creación o
+alteración— *en la medida en que sea técnicamente viable*. **«Versión del sistema» es un requisito de
+TRAZABILIDAD, no de marcado**, y es el mismo dato que el pase 24 encontró que ninguna plataforma
+guarda (Receta 31). ⇒ **Quien ya construyó la traza del pase 24 tiene media receta hecha; véndase junto.**
+
+**El calendario, que es el argumento de urgencia:**
+
+| Fecha | Quién entra |
+|---|---|
+| **2026-08-02** | Deberes del **proveedor** operativos (SB 942, movido por AB 853) |
+| **2027-01-01** | 🔴 **Plataformas de alojamiento** — a 27 días del cierre del año |
+| **2028-01-01** | Fabricantes de **dispositivos de captura** |
+
+**Piezas:** [`gsengai/gsengai`](https://github.com/gsengai/gsengai) (Apache-2.0, 0★) — ★ **el único repo
+del mundo medido en este pase que cubre a la vez el Art. 50 europeo y el SB 942 californiano**, y por
+eso es el punto de partida de un cliente transatlántico; más
+[`nazaa-arch/synthetic-content-compliance-cli`](https://github.com/nazaa-arch/synthetic-content-compliance-cli)
+(MIT, creado el 2026-12-02) para auditar y estampar, y
+[`bde-labs/dst-xmp-check`](https://github.com/bde-labs/dst-xmp-check) (MIT, creado **hoy**) para la
+forma del campo **IPTC Digital Source Type**, que es el vocabulario en el que se escribe «esto lo hizo
+una máquina».
+
+⚠️ **Conflicto de fuentes registrado y NO resuelto:** varias fuentes secundarias describen un **SB 1000**
+(2026) que habría **eliminado el umbral del millón de usuarios**, suprimido la divulgación visible
+opcional y renombrado la herramienta de detección. **Otras lo niegan.** ⇒ **El umbral decide si el
+cliente está dentro o fuera del ámbito. No cotizar ámbito sin el texto promulgado.**
+
+## Receta 36 — **La etiqueta doble de GB 45438-2025, y por qué un artefacto único global falla en Corea** *(nueva, pase 25 — la receta de APAC, y la de mayor riesgo legal)*
+
+**China pide DOS etiquetas sobre el mismo contenido, y es el único régimen medido que lo hace así:**
+- **Explícita** — visible para la persona.
+- **Implícita** — en los metadatos del fichero.
+- **Y la plataforma debe VERIFICAR los metadatos en la subida** y etiquetar lo que sea o pueda ser
+  generado por IA. **Eso crea un obligado con producto, que es la razón por la que aquí hay código**
+  (Tendencia 90).
+
+**Piezas, y son las únicas del plano que mapean un deber a nivel de artículo:**
+[`savantcat/savantcat-ai-compliance-mcp`](https://github.com/savantcat/savantcat-ai-compliance-mcp)
+(MIT, 0★) — **MCP de 生成式AI备案 / AI生成内容标识 / 深度合成 / 算法备案 con preguntas y listas de
+autochequeo a nivel de artículo**; [`JavaerGe/lmmAI4j-web`](https://github.com/JavaerGe/lmmAI4j-web)
+(Apache-2.0) para la pila Java; y [`MRtpHoZ/bili-ai-filter`](https://github.com/MRtpHoZ/bili-ai-filter) (MIT) como prueba de que
+la etiqueta de plataforma ya se consume.
+
+🔴 **EL PASIVO QUE UN PLAYBOOK GLOBAL CREA EN EXACTAMENTE UNA REGIÓN, y es el patrón de flota por
+TERCERA vez** (1.ª: híbridos PQC y Australia, pase 15; 2.ª: RMSV chino vs. CRA, pase 17):
+**Corea exige que la etiqueta sea «claramente reconocible» ponderando factores como la EDAD del
+usuario, y admite excepción para obra artística cuando etiquetar dañaría la experiencia estética.**
+**Un artefacto único, uniforme y siempre visible —el que Europa y California premian— es
+simultáneamente insuficiente en Corea (no pondera) y excesivo (no contempla la excepción).**
+⇒ **La etiqueta se parametriza por jurisdicción desde el primer día, o se reescribe el producto.**
+Ley coreana en vigor **2026-01-22**, tope de multa **KRW 30 M**, **prórroga declarada de al menos un
+año** y ⚠️ **una enmienda pendiente que propone diferirla tres años — NO CONFIRMADA**.
+
+⚠️ **HUECO DECLARADO Y NO DISIMULADO: Japón, Singapur, India y Taiwán NO SE MIDIERON en este plano.**
+Se buscó en inglés y en chino; **no se buscó en japonés ni en coreano**. **Es hueco de medición, no
+ausencia medida**, y pesa porque esta KB registra a Japón con doctrina exportada (pase 17) y a Corea
+con ley vinculante.
+
+## Receta 37 — **El etiquetador de ventana electoral de Brasil y el reloj de 72 h de Chile: la región legisló el CONTENIDO y no legisló el ARTEFACTO** *(nueva, pase 25 — la receta de LATAM)*
+
+🔴 **LA DISTINCIÓN QUE DECIDE LA VENTA, Y ES EL ANÁLOGO EXACTO DEL PASE 17** (*«es dato personal, no
+vulnerabilidad»*): **en Brasil el deber de etiquetar vigente es ELECTORAL, no general.** La resolución
+final del **TSE del 2026-04-22** obliga a **etiquetar todo contenido generado o alterado por síntesis**
+y **prohíbe el contenido sintético en las 72 h previas y las 24 h posteriores** a la elección.
+**El PL 2338/2023 —que sí traería un deber general de identificador verificable— sigue en la Cámara**
+⚠️ **con estado contradictorio entre fuentes** (aprobado en el Senado el 2024-12-10; en comisión
+especial a octubre de 2026 según una fuente, «parado» según otra).
+⇒ **Un cliente brasileño que cumple el TSE NO tiene cubierto NADA de un deber tipo Art. 50, y al
+revés. Son dos productos y se cotizan separados.**
+
+**Chile tiene el mecanismo más cercano a una ley de etiquetado de la región:** Boletín **17795-19**,
+aprobado **en general** por la Cámara, que obliga a las plataformas a **marcar de forma visible todo
+contenido generado con IA** mediante **sellos o marcas de agua**, con **retiro en 72 h** de lo
+denunciado, multas de **380.000 a 760.000 USD** (hasta **10.000 UTM**) y un derecho de **«integridad
+digital»** sobre imagen, cuerpo y voz **incluso después de la muerte**. ⚠️ **Fechas en conflicto entre
+fuentes (2026-07-23 vs. septiembre de 2026)** y ⚠️ **una fuente advierte que la agencia que debe
+vigilarlo podría llegar un año tarde.** **Falta la votación en particular en ambas cámaras: NO es ley.**
+
+**El cableado, y es de arquitectura porque el plazo no se cumple a mano:** 72 h de retiro **y** una
+ventana electoral de 96 h en total **no se gestionan con un proceso humano**. Se monta con
+`c2pa-python` firmando en el ingreso, `c2pa-check` como compuerta, y un índice de contenido publicado
+**consultable por ventana temporal** — porque lo que la ley pregunta no es «¿está marcado?» sino
+**«¿qué publicaste entre estas dos fechas y puedes retirarlo en 72 h?»**.
+
+🔴 **LA OFERTA ABIERTA DE LA REGIÓN EN ESTE PLANO: CERO LIMPIO, Y MEDIDO EN DOS IDIOMAS.**
+`marca de agua contenido IA` devolvió **1 repo con 0★ — y es de BORRADO** (`SyncraLabs/Ghost`);
+`rotulagem conteudo gerado IA` devolvió **0**. **De los 48 slugs sondeados en este pase —44 citados, 43 vivos y uno VACÍO—, NINGUNO tiene
+autoría latinoamericana identificable.** Contrasta de frente con el plano fiscal de travel 10 (Brasil
+con la capa OSS más fuerte del mundo) y con el de empleo del pase 24 (LATAM con el derecho de acceso
+más fuerte del mundo). **Aquí la región tiene el reloj más corto y el castigo más alto, y no tiene una
+sola pieza construida.**
+
+⚠️ **HUECOS DECLARADOS: México — NO SE ENCONTRÓ NADA** sobre etiquetado en dos búsquedas (una en
+español explícita). **Colombia** — aparece el **PL 025/2026** con clasificación por niveles de riesgo,
+**pero ninguna fuente le atribuye un artículo de etiquetado**. **Argentina, Perú y Centroamérica no
+localizados.** **Son huecos de medición y se dicen así, porque el silencio se confunde con cobertura.**

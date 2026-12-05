@@ -1076,3 +1076,86 @@ cosas distintas** — BSL 1.1 (alibi-detect), CC BY-NC-ND (SolasAI), **MIT bien 
 prosa que rompe al clasificador** (`adebayoj/fairml`, `opencats/OpenCATS`), y doble licencia. **Es la
 quinta vez que la flota lo registra y la conclusión no cambia: `NOASSERTION` es un HUECO, no una
 señal. Leer el archivo.**
+
+## Pase 25 (2026-12-05) — el plano de la **procedencia del contenido y el etiquetado de lo generado por IA**: el tier que **borra** la marca tiene 29.737★, el que la **pone** tiene 463★, y el que la **mapea al deber** tiene 3★
+
+**VIRGEN POR CENSO DE ANCLA, HECHO ANTES DE BUSCAR**, sobre 16.217 líneas y 9 archivos:
+`C2PA` **0**, `content credential` **0**, `watermark` **0**, `marca de agua` **0**, `deepfake` **0**,
+`ultrafalso` **0**, `cookie` **0**, `ePrivacy` **0**. Ocho anclas del plano en cero.
+
+**Y SE DECLARA EL HOMÓNIMO, QUE ES LO QUE CASI COSTÓ EL PASE:** `provenance` daba **9** y
+`procedencia` **19**, con **una cabecera** (`## 27. La procedencia dejó de ser higiene y pasó a tener
+artículo, fecha y reloj`). **Se leyeron las 28 apariciones una por una y las 28 son procedencia de
+BUILD —SLSA, SBOM, Sigstore, `actions/attest-build-provenance`—, es decir cadena de suministro de
+software, no procedencia de CONTENIDO.** La Tendencia 27 es del pase 9 y habla del CRA y del SBOM.
+**Mismo sustantivo, dos planos sin un solo byte en común. Si se hubiera creído al conteo, este pase
+se habría declarado "sobrevolado" y no se habría escrito.**
+
+**EL PLANO, EN UNA FRASE:** quién debe **marcar** un contenido como generado por IA, **en qué formato
+legible por máquina**, y **quién lo comprueba**. No es detección: es **declaración**.
+
+### El hallazgo que ordena el plano, y es una asimetría de casi dos órdenes de magnitud
+
+| Capa | Qué hace | Techo medido | Suma de la capa |
+|---|---|---|---|
+| **BORRAR la marca** | quita marcas visibles e invisibles y limpia metadatos | `guillaumemeyer/watermarks-remover` **29.737★** (MIT) | **36.393★** (los dos primeros) |
+| **PONER la marca** (el estándar) | firma y lee manifiestos C2PA | `contentauth/c2pa-rs` **463★** | **798★** (los cuatro SDK de `contentauth`) |
+| **MAPEAR el deber al artefacto** | traduce el Art. 50 / SB 942 a un campo concreto | `euaicompliance/eu-ai-act-ready` **3★** | **~4★** en 21 repos |
+
+**Razón 45,6 : 1 a favor de quien BORRA frente a quien PONE**, y **~9.900 : 1** frente a quien mapea el
+deber. ★★★ **Un solo repo de elusión tiene 37 veces las estrellas de toda la organización que
+mantiene la implementación de referencia del estándar.**
+
+🔴 **ES LA SEGUNDA CONFIRMACIÓN INDEPENDIENTE DEL PATRÓN DEL PASE 23 Y NO SE VENDE COMO NUEVO:** el
+pase 23 (garantía de edad) midió que **«el tier de elusión le saca 17x al de cumplimiento»**. Aquí el
+mismo patrón reaparece en otro plano y **con una razón 2,7 veces mayor**. Dos planos independientes,
+mismo signo => **se promueve de hallazgo a REGLA DE FLOTA: en todo plano cuyo deber recae sobre un
+artefacto incrustado en el contenido, la capa que lo retira estará uno o dos órdenes de magnitud por
+encima de la que lo coloca. Medir la capa de elusión ANTES de prometer cumplimiento.**
+
+### ★★★ El dato más preciso del pase: el contra-mercado nació NUEVE DÍAS después del deber
+
+`guillaumemeyer/watermarks-remover` (MIT, 29.737★) fue **creado el 2026-08-11**. El Art. 50 del AI Act
+es aplicable desde el **2026-08-02**. **Nueve días.** Y `wiltodelta/remove-ai-watermarks` (Apache-2.0,
+6.656★) fue creado el 2026-03-25, en la ventana en que la fecha de agosto ya era pública.
+
+**Esto EXTIENDE la regla permanente del pase 17 —«cuando el deber tiene fecha de vigencia reciente,
+quitar `stars:>=N` y ordenar por `created_at`, o el instrumento informa un vacío donde hay un
+nacimiento»— a un caso que el pase 17 no previó: la fecha recluta desarrolladores EN AMBOS LADOS, y
+el lado de la elusión llega primero y más fuerte.** El pase 17 vio nacer `cra-article14-triage` el día
+siguiente a la vigencia del art. 14 (1★). Aquí, a nueve días de la vigencia, nació un repo que hoy
+tiene **29.737★**. **La ley es un acelerador de ambas capas y de la equivocada más rápido.**
+
+### Tier de agentes, MCP y CLI del plano — 13 filas reales, todas resueltas y con licencia leída por bytes
+
+| Agente / herramienta | Repo | Licencia (leída) | ★ | Qué hace |
+|---|---|---|---|---|
+| **c2patool** | [contentauth/c2patool](https://github.com/contentauth/c2patool) | **Apache-2.0** (API) — y el repo trae `LICENSE-MIT` 1.083 B + `LICENSE-APACHE` 11.335 B | **178** | CLI oficial para **añadir y mostrar** manifiestos C2PA. Es la pieza desplegable del lado del EMISOR |
+| **c2pa-check** | [c2pa-design/c2pa-check](https://github.com/c2pa-design/c2pa-check) | **Apache-2.0 / MIT** (`LICENSE-APACHE` **9.723 B**, `LICENSE-MIT` 1.068 B) | 2 | ★ **Verifica C2PA y HACE FALLAR UN BUILD cuando la procedencia desaparece.** Es el único control de regresión del plano. Rama por defecto **`master`** |
+| **c2patxt** | [dualeai/c2patxt](https://github.com/dualeai/c2patxt) | Apache-2.0 (11.339 B) | 6 | Incrusta, extrae y verifica C2PA **en texto Unicode plano** — la modalidad que el Art. 50 nombra y casi nadie cubre |
+| **c2pa-video-player** | [Security4Media/c2pa-video-player](https://github.com/Security4Media/c2pa-video-player) | Apache-2.0 (11.357 B) | 7 | Reproductor React/Video.js que **valida vídeo** y muestra las Content Credentials |
+| **hikaku-extension** | [hikaku-io/hikaku-extension](https://github.com/hikaku-io/hikaku-extension) | Apache-2.0 (11.358 B) | **402** | Extensión de navegador que marca imágenes y vídeo generados por IA **ejecutando todo localmente**. El agente más estrellado del lado del LECTOR |
+| **provcheck** | [CreativeMayhemLtd/provcheck](https://github.com/CreativeMayhemLtd/provcheck) | **Apache-2.0 POR ARCHIVO** (11.286 B) — **la API dice `NOASSERTION`** | 12 | Verificador y creador C2PA local-first con **contraste contra marca de agua neuronal** |
+| **aicheck** | [MatrixA/aicheck](https://github.com/MatrixA/aicheck) | 🔴 **`LICENSE` de sólo 725 B** cuyo texto empieza «GNU AFFERO GENERAL PUBLIC LICENSE Version 3» — **es un FRAGMENTO, no la licencia**. API `NOASSERTION` | **247** | Detecta imagen, vídeo y audio generados por IA por metadatos y marcas invisibles. **No usar sin aclarar la licencia con el autor** |
+| **signunder** | [AivaStack/signunder](https://github.com/AivaStack/signunder) | Apache-2.0 (11.358 B) | 2 | Firma imágenes generadas por IA **a nombre propio**: C2PA + identidad CAWG + marca de agua |
+| **c2pa-mcp** | [harelrech/c2pa-mcp](https://github.com/harelrech/c2pa-mcp) | **Apache-2.0 / MIT** (11.344 B / 1.071 B) | 2 | **Servidor MCP** que verifica Content Credentials y devuelve **veredictos de procedencia listos para un LLM** |
+| **mtl-c2pa-mcp** | [msmenzyk/mtl-c2pa-mcp](https://github.com/msmenzyk/mtl-c2pa-mcp) | MIT (1.070 B) | 3 | **Servidor MCP** que lee manifiestos C2PA de ficheros de medios |
+| **proofof-ai-mcp** | [CSOAI-ORG/proofof-ai-mcp](https://github.com/CSOAI-ORG/proofof-ai-mcp) | MIT (1.081 B) | 1 | **MCP** que expone comprobaciones de procedencia y autenticidad de medios |
+| 🀄 **savantcat-ai-compliance-mcp** | [savantcat/savantcat-ai-compliance-mcp](https://github.com/savantcat/savantcat-ai-compliance-mcp) | MIT (1.078 B) | 0 | ★★ **MCP chino de cumplimiento a nivel de ARTÍCULO**: 生成式AI备案, **AI生成内容标识**, 深度合成, 算法备案. **Es el ÚNICO agente del plano que mapea el deber de una jurisdicción al artefacto, y está en chino** |
+| **synthetic-content-compliance-cli** | [nazaa-arch/synthetic-content-compliance-cli](https://github.com/nazaa-arch/synthetic-content-compliance-cli) | MIT (1.081 B) | 0 | CLI que audita y **estampa** metadatos de imagen, audio, vídeo y texto. ★ **Creado el 2026-12-02 — el día exacto en que venció la prórroga de marcado del AI Act** |
+
+**TRES NEGATIVAS ESCRITAS, porque valen más que una fila de relleno:**
+1. 🔴 **NINGÚN agente del plano PRESENTA nada ante una autoridad.** Los 13 marcan, leen o verifican.
+   El deber del Art. 50 y del SB 942 no es presentar un expediente: es **que el artefacto salga
+   marcado**. Es el plano inverso al del pase 17 (allí la obligación era *emitir un aviso* y la capa
+   agentic sólo *leía*). **Aquí la frontera no está entre leer y emitir, sino entre marcar y
+   SOBREVIVIR a la cadena de publicación** — y eso lo resuelve la Receta 33, no un agente.
+2. 🔴 **NINGUNO cubre las cuatro modalidades.** Imagen y vídeo están cubiertos; **texto sólo por
+   `c2patxt` (6★)** y audio prácticamente por nadie, y el Art. 50(2) nombra las cuatro.
+3. **Ningún agente de LATAM.** Ver la sección LATAM de `intel/market.md`: la búsqueda en español
+   devolvió **un** repo y es de borrado; en portugués, **cero**.
+
+**FRONTERA DECLARADA CON EL PASE 17 (el aviso) Y CON EL PASE 9 (SBOM/CRA):** aquellos dos planos
+tratan de **procedencia de software** (quién compiló, qué dependencias, a quién se notifica un CVE).
+Este trata de **procedencia de contenido** (si un píxel o un carácter salió de un modelo). Cero solape
+de vocabulario, comprobado con palabra completa: `C2PA` 0, `XMP` 0, `IPTC` 0, `CAWG` 0 antes de este pase.

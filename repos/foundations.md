@@ -1956,3 +1956,62 @@ Me pasó en este pase y lo corregí antes de publicar.
   desde sus ficheros.** Es el agujero más concreto que dejo.
 - **NO BUSQUÉ EN CHINO, JAPONÉS, COREANO NI ÁRABE.** Mismo hueco que healthcare 22 y travel 40
   declararon decisivo en APAC.
+
+## Pase 25 (2026-12-05) — el substrato de la **procedencia del contenido**: **15 filas reales**, el estándar es permisivo y la NORMA que hay que citar es **CC-BY**
+
+**El substrato de este plano existe, está vivo y es permisivo** — y es la diferencia neta con el pase
+22 (reparabilidad: 15 filas, CERO permisivas) y con el pase 23 (garantía de edad: licencia partida por
+la frontera comercial). **Aquí el problema no es la licencia del software: es que la cadena de
+publicación destruye lo que el software firma.** Ver la Receta 33.
+
+| Repo | Licencia (leída por bytes) | ★ | Último push | Qué aporta |
+|---|---|---|---|---|
+| [contentauth/c2pa-rs](https://github.com/contentauth/c2pa-rs) | **MIT OR Apache-2.0** — `LICENSE-MIT` 1.083 B `89375a50de90` + `LICENSE-APACHE` 11.335 B `86bdd5dafab7`. **API: `NOASSERTION`** | **463** | 2026-12-05 | ★★★ **Implementación de referencia en Rust del estándar C2PA.** Es la pieza de la que depende todo lo demás |
+| [contentauth/c2patool](https://github.com/contentauth/c2patool) | Apache-2.0 (API); mismos dos ficheros que c2pa-rs | 178 | 2026-12-04 | CLI para **añadir y mostrar** manifiestos. La pieza desplegable del emisor |
+| [contentauth/c2pa-python](https://github.com/contentauth/c2pa-python) | Apache-2.0 (API); mismos dos ficheros | 111 | 2026-12-03 | Binding Python de `c2pa-rs` — la vía normal para un pipeline de datos |
+| [contentauth/c2pa-js](https://github.com/contentauth/c2pa-js) | **MIT** (`LICENSE` 1.083 B, sha `5aeea31bc245`, Adobe 2025) | 46 | 2026-12-02 | SDK JavaScript. ⚠️ Conviven con el antiguo `c2pa-js-legacy` (99★, **MIT, sin push desde 2025-11-07**): **el legacy tiene MÁS estrellas que el vigente** |
+| [c2pa-org/specifications](https://github.com/c2pa-org/specifications) | 🔴 **CC-BY-4.0** (`LICENSE` **18.650 B**, sha `7e7170e3cebf`) | **217** | 2026-11-27 | **La especificación pública.** Licencia de CONTENIDO: **citarla en un entregable arrastra atribución** |
+| [c2pa-org/conformance-public](https://github.com/c2pa-org/conformance-public) | 🔴 **CC-BY-4.0** (`LICENSE` **18.656 B**, sha `9e5f1b3c610b` — **longitud NUEVA**) | 54 | 2026-12-05 | Documentación del **Programa de Conformidad**: qué producto está realmente certificado |
+| [letsseal/letsseal](https://github.com/letsseal/letsseal) | Apache-2.0 (11.340 B) | **379** | 2026-12-04 | «Estándar abierto para probar que un fichero es real y no ha sido alterado». **Creado 2026-07-16 — alternativa joven y permisiva a C2PA** |
+| [facebookresearch/content-seal](https://github.com/facebookresearch/content-seal) | **MIT** (1.086 B) | 245 | 2026-11-05 | ★ Marcado **invisible y robusto en TODAS las modalidades**, estado del arte. Creado 2025-12-18 |
+| [ShieldMnt/invisible-watermark](https://github.com/ShieldMnt/invisible-watermark) | **MIT** (1.066 B) | **1.994** | ⚠️ **2023-09-23** | La librería de marca invisible **más estrellada del plano, y lleva más de dos años sin un commit.** El estante está popular y parado |
+| [microsoft/InvisMark](https://github.com/microsoft/InvisMark) | **MIT** (1.141 B) | 67 | 2026-04-13 | Código del paper *InvisMark*: marcado invisible y robusto para procedencia de imagen generada por IA |
+| [XuandongZhao/WatermarkAttacker](https://github.com/XuandongZhao/WatermarkAttacker) | **MIT** (1.069 B) | 283 | 2025-01-24 | 🔴 **La pieza que hay que leer ANTES de prometer robustez:** *«Invisible Image Watermarks Are Provably Removable Using Generative AI»* (NeurIPS 2024) |
+| [richardwooding/c2pa](https://github.com/richardwooding/c2pa) | **MIT** (1.072 B) | 1 | 2026-11-27 | C2PA **en Go puro, sin cgo** — la única vía sin cadena de compilación nativa |
+| [provemark/content-credentials](https://github.com/provemark/content-credentials) | **MIT** (1.073 B) | 5 | 2026-12-05 | Librería **PHP** para construir, firmar, leer y verificar manifiestos. **PHP es lo que corre la web que debe cumplir** |
+| [aws-solutions-library-samples/guidance-for-media-provenance-with-c2pa-on-aws](https://github.com/aws-solutions-library-samples/guidance-for-media-provenance-with-c2pa-on-aws) | ★ **MIT-0** («MIT No Attribution», **946 B**) — **primera MIT-0 de las 12 industrias** | 18 | 2026-11-06 | Arquitectura de referencia de C2PA a escala en la nube. **Única pieza del plano que no arrastra NI atribución** |
+| [eqtylab/integrity](https://github.com/eqtylab/integrity) | Apache-2.0 (10.757 B) | 1 | 2026-12-05 | Librería Rust de integridad, firma y credenciales verificables sobre almacenamiento direccionable por contenido |
+
+**Quince filas, todas resueltas por `q=repo:OWNER/NAME` y con los bytes de licencia leídos en la rama
+por defecto.** No se rellena hasta un número redondo: éstas son las que existen y aguantan una
+auditoría.
+
+### ⚠️ El substrato que hay que DECLARAR y no usar
+
+- 🔴 **`MatrixA/aicheck` (247★)** — detección por metadatos y marcas invisibles, **pero su `LICENSE`
+  son 725 B de encabezado AGPL, no una licencia**. Es el detector más estrellado que no es de un
+  gigante, y **es inutilizable hasta que su autor aclare la licencia. Una carta, y entra.**
+- **`numbersprotocol/pyc2pa` (45★, GPL-3.0)** — implementación Python de C2PA **sin push desde
+  2022-06-22**. Copyleft fuerte **y** muerta: doble descarte.
+- **`c2pa-design/c2pa-check`**: su `LICENSE-APACHE` mide **9.723 B**, ~1,6 KB por debajo de cualquier
+  Apache-2.0 íntegra que la flota haya medido. **Marcado para re-lectura; no se afirma que esté completo.**
+
+### El dato de substrato que decide la arquitectura, y no es una licencia
+
+**La capa de MARCADO está resuelta y la de SUPERVIVENCIA DE LA MARCA no.** `provemark/wp-image-c2pa-measurements`
+(MIT, 0★) **midió** qué le hacen WordPress, ocho plugins de imagen y la CDN de Jetpack a un manifiesto
+C2PA firmado. Resultado reproducido aquí porque es el hallazgo de ingeniería del pase:
+
+> **En texto, con los ajustes por defecto de WordPress el manifiesto C2PA queda INVÁLIDO —en tema de
+> bloques y en tema clásico— porque `wptexturize()` y `convert_smilies()` reescriben la puntuación, y
+> el manifiesto viaja como selectores de variación Unicode invisibles. Sólo con `wptexturize` Y
+> `use_smilies` DESACTIVADOS AMBOS el manifiesto queda VÁLIDO.** Desactivar sólo uno no basta, y en
+> tema de bloques quitar `convert_smilies` de `the_content` tampoco, porque WordPress los ejecuta
+> **sobre la plantilla de bloques completa**.
+
+**Es decir: el CMS más usado del mundo invalida por embellecimiento tipográfico la marca que la ley
+exige que sea detectable por máquina.** ⚠️ **Límites declarados por el propio autor:** sólo ajustes por
+defecto, **tres imágenes («suficiente para mostrar qué pasa, no para dar porcentajes»)**, y los plugins
+que exigen cuenta (Imagify, ShortPixel, Optimole, TinyPNG, LiteSpeed) **no se midieron**. **Los
+resultados de imagen están en una carpeta `results/` y un artículo enlazado que NO se pudieron leer
+desde esta sesión** — queda como hueco nº 2.

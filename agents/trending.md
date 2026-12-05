@@ -4,6 +4,67 @@ region: Global
 updated: 2026-12-05
 ---
 
+## 2026-12-05 — pase 25: **el tier que BORRA la marca tiene 29.737★, el que la PONE tiene 463★ y el que la MAPEA AL DEBER tiene 3★** — y el borrador nació NUEVE DÍAS después del deber
+
+**Plano:** la **procedencia del contenido y el etiquetado de lo generado por IA** — quién debe marcar,
+en qué formato legible por máquina, y quién lo comprueba.
+
+**VIRGEN POR CENSO DE ANCLA, HECHO ANTES DE BUSCAR**, sobre **16.217 líneas** y 9 archivos: `C2PA` **0**,
+`content credential` **0**, `watermark` **0**, `marca de agua` **0**, `deepfake` **0**, `XMP` **0**,
+`IPTC` **0**, `CAWG` **0**.
+
+🔴 **EL HOMÓNIMO QUE CASI MATA EL PASE, Y SE DECLARA EN VEZ DE ESCONDERSE:** `provenance` daba **9** y
+`procedencia` **19**, con una cabecera propia (Tendencia 27). **Las 28 apariciones se leyeron una por
+una: las 28 son procedencia de BUILD** —SLSA, SBOM, Sigstore, `attest-build-provenance`— del pase 9.
+**Mismo sustantivo, dos planos disjuntos.** Creerle al conteo habría declarado este plano «sobrevolado».
+**Regla: un conteo de ancla no es una medición hasta que alguien LEE LA LÍNEA.**
+
+### Las tres capas, medidas y no estimadas
+
+- **BORRAR:** `guillaumemeyer/watermarks-remover` **29.737★** MIT · `wiltodelta/remove-ai-watermarks`
+  **6.656★** Apache-2.0 · `XuandongZhao/WatermarkAttacker` **283★** MIT (*«Invisible Image Watermarks
+  Are Provably Removable Using Generative AI»*, NeurIPS 2024) · `mertizci/noai-watermark` **235★**
+  (SynthID, StableSignature, TreeRing) · `froggeric/gemini-watermark-and-synthid-remover` **148★**.
+- **PONER:** `contentauth/c2pa-rs` **463★** · `c2patool` **178★** · `c2pa-python` **111★** · `c2pa-js` **46★** = **798★**.
+- **MAPEAR EL DEBER:** 21 repos para `AI Act article 50 transparency compliance`, **techo 3★**;
+  `AI content labeling compliance tool` = **1 repo, 0★**; `IPTC metadata digital source type` = **2 repos, 0★**.
+
+**45,6 : 1** borrar frente a poner. **~9.900 : 1** borrar frente a mapear el deber.
+★★★ **Un repo de elusión tiene 37x las estrellas de toda la organización que mantiene el estándar.**
+
+**SEGUNDA CONFIRMACIÓN INDEPENDIENTE DEL PASE 23** («el tier de elusión le saca 17x al de
+cumplimiento»), ahora con razón **2,7 veces mayor** y en otro plano => **regla de flota**, escrita en
+`agents/top.md`.
+
+### ★★★ Nueve días
+
+`watermarks-remover` fue **creado el 2026-08-11**; el Art. 50 es aplicable desde el **2026-08-02**.
+**La fecha de vigencia recluta desarrolladores EN AMBOS LADOS, y el lado equivocado llega primero.**
+Extiende —no repite— la regla permanente del pase 17, que sólo había visto nacer la capa de
+cumplimiento (`cra-article14-triage`, 1★, el día después del art. 14).
+
+**Y el otro extremo del mismo reloj:** `nazaa-arch/synthetic-content-compliance-cli` (MIT) fue creado
+el **2026-12-02**, el día en que venció la prórroga de marcado, y `bde-labs/dst-xmp-check` (MIT) **hoy,
+2026-12-05**. Ambos con **0★**. **La capa del deber está naciendo esta semana y por eso un `stars:>=10`
+la habría declarado inexistente.**
+
+### 🀄 El chino cerró un hueco que la flota llevaba declarando y era PORTANTE
+
+La consulta `AI生成内容 标识` devolvió **7 repos** con control negativo limpio (CJK sin sentido = **0**),
+y entre ellos **el único agente del plano que mapea un deber a nivel de artículo**:
+`savantcat/savantcat-ai-compliance-mcp` (MIT) y `MRtpHoZ/bili-ai-filter` (MIT, lee la etiqueta
+oficial «含AI生成内容» de Bilibili). 🔴 **Y un FALSO HALLAZGO que se corrigió antes de publicar:
+`guoy0701/health-content-flow` (creado ayer) ANUNCIA EN SU DESCRIPCIÓN implementar GB 45438-2025 con
+etiqueta explícita e implícita, y es un REPOSITORIO VACÍO —`ls-remote` no devuelve NI UNA REF—.
+La descripción es su único contenido. Ver la nota de instrumento en `repos/trending.md`.**
+**Ninguna consulta en inglés los encontró.** El hueco nº 4 del pase 24 no era decorativo.
+
+### Lo que NO era virgen se declara
+
+`consent`/`consentimiento` **15** combinadas (y son de **datos personales**, no de etiquetado),
+`runbook` 2, `on-call` 4, `feature flag` 13, `escrow` 2, `ITAR` 11 con 5 cabeceras. **Nada de eso es
+este plano**, y ninguno se reutilizó como si lo fuera.
+
 ## 2026-12-05 — pase 24: **la máquina que criba personas es abierta y abundante; el número que la ley le exige publicar es un desierto** — 3.352 contra 0
 
 **El plano:** la **decisión de empleo automatizada** y la gestión algorítmica del trabajo — quién

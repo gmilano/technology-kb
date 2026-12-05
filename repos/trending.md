@@ -4,6 +4,126 @@ region: Global
 updated: 2026-12-05
 ---
 
+## 2026-12-05 — pase 25: **la banda de bytes de Apache-2.0 ESTÁ MUERTA como detector** (9.723–11.946 B medidos en un solo pase), y `NOASSERTION` en la implementación de referencia del estándar significaba **doble permisiva**
+
+### 🔴 Retractación de una regla de la propia flota, con la evidencia encima
+
+El pase 17 promovió las **bandas de bytes de licencia** a detector y fijó Apache-2.0 en
+**11.342 / 11.348 / 11.396 / 11.400 B**. **Este pase midió DIEZ longitudes de Apache-2.0 y la banda
+revienta por los dos extremos:**
+
+| Bytes | Repo | Nota |
+|---|---|---|
+| **9.723** | `c2pa-design/c2pa-check` (`LICENSE-APACHE`) | **1.600 B por debajo del suelo conocido** |
+| **10.757** | `eqtylab/integrity` | |
+| **11.286** | `CreativeMayhemLtd/provcheck` | API `NOASSERTION`, Apache por archivo |
+| **11.335** | `contentauth/c2pa-rs`, `c2patool`, `c2pa-python` | sha idéntico `86bdd5dafab7` en los tres |
+| **11.339** | `dualeai/c2patxt` | |
+| **11.340** | `letsseal/letsseal` | |
+| **11.344** | `harelrech/c2pa-mcp` | dentro de la banda vieja |
+| **11.357** | `Security4Media/c2pa-video-player`, `gsengai/gsengai` | |
+| **11.358** | `goww7/acttrace`, `hikaku-io/hikaku-extension`, `AivaStack/signunder` | **sha idéntico `cfc7749b96f6` en tres dueños no relacionados** — y ese sha **ya estaba en esta KB** desde el pase 24 |
+| **11.946** | `wiltodelta/remove-ai-watermarks` | **546 B por encima del techo conocido** |
+
+**Rango real medido: 9.723–11.946 B, una anchura de 2.223 B. La banda de Apache-2.0 ya no discrimina
+nada y hay que dejar de usarla.** ⚠️ Y **9.723 B es suficientemente corto como para ser un texto
+Apache TRUNCADO**: queda marcado para re-lectura, no afirmado como íntegro.
+
+**LO QUE SÍ AGUANTA: la banda MIT.** Catorce lecturas este pase —1.060, 1.064, 1.066, 1.068, 1.070,
+1.071, 1.072, 1.073, 1.075, 1.078, 1.080, 1.081, 1.083, 1.089, 1.101, 1.141 B— **todas dentro de
+1.048–1.183**, que es la banda que la flota lleva confirmando desde el pase 17. **Décima industria.
+Conclusión asimétrica y por eso útil: MIT tiene un texto canónico, Apache-2.0 en la práctica no.**
+
+### ★★ `NOASSERTION` = DOBLE PERMISIVA, y es la 12.ª forma del defecto de licencia
+
+`contentauth/c2pa-rs` (**463★**, la implementación de referencia del estándar C2PA) sale
+**`NOASSERTION`** por la API. Leído por bytes en la rama por defecto: **`LICENSE-MIT` 1.083 B
+(sha `89375a50de90`) Y `LICENSE-APACHE` 11.335 B (sha `86bdd5dafab7`)** = **MIT OR Apache-2.0**, el
+patrón dual clásico de Rust. **Es el mejor resultado posible de licencia y la API lo informa como
+ausencia.**
+
+🔴 **Y EL AGRAVANTE QUE CONVIERTE ESTO EN REGLA: `c2patool` y `c2pa-python` tienen LOS DOS MISMOS
+FICHEROS, BYTE A BYTE Y SHA A SHA, y la API los informa `Apache-2.0`, no `NOASSERTION`.** Mismos
+archivos, mismo dueño, **veredictos distintos**. ⇒ **El campo `license` de la API NO ES UNA FUNCIÓN DE
+LOS FICHEROS DE LICENCIA. No es un dato derivable: es una etiqueta, y hay que tratarla como pista.**
+Un filtro `license=NOASSERTION → descartar` habría tirado la implementación de referencia del
+estándar que todo el plano usa. **Falso negativo, como VINCE en el pase 17 y Shiftowed en retail 11.**
+
+### MIT-0: licencia nueva para la flota, y es la ÚNICA sin obligación de entregable
+
+`aws-solutions-library-samples/guidance-for-media-provenance-with-c2pa-on-aws` (18★) es **MIT-0 —
+«MIT No Attribution», 946 B**. **Primera aparición en las 12 industrias.** Importa por la regla del
+pase 17 (*en una capa de datos la licencia es de CONTENIDO, no de software*): este plano tiene **tres
+clases de obligación de entregable a la vez**, y conviene decirlo así en una propuesta:
+
+| Clase | Piezas | Qué arrastra al entregable del cliente |
+|---|---|---|
+| **MIT-0** (946 B) | la guía de AWS | **nada. Ni atribución** |
+| **MIT / Apache-2.0** | todo el toolchain C2PA | aviso de copyright y licencia |
+| 🔴 **CC-BY-4.0** (**18.650** y **18.656 B**) | `c2pa-org/specifications` (217★) y `c2pa-org/conformance-public` (54★) | **ATRIBUCIÓN OBLIGATORIA — y son LA NORMA, es decir lo que uno cita en un anexo técnico** |
+
+**18.656 B es una longitud NUEVA de CC-BY-4.0: el pase 17 fijó 18.650–18.655 y esto lo sube un byte.**
+**La trampa comercial es precisa: el software del plano es permisivo sin fricción, pero el DOCUMENTO
+NORMATIVO que hay que citar para justificar la arquitectura es CC-BY. Citar la norma en el
+entregable arrastra atribución; usar el SDK no.**
+
+### Otras tres lecturas que un lector de bytes ingenuo habría errado
+
+1. 🔴 **`MatrixA/aicheck` (247★): `LICENSE` de 725 B** cuyo texto arranca «GNU AFFERO GENERAL PUBLIC
+   LICENSE Version 3». **AGPL-3.0 íntegra ocupa ~34.300 B** (la flota la midió en 34.282–34.521).
+   **725 B es un FRAGMENTO —un encabezado— no una licencia.** 13.ª forma del defecto, hermana de
+   `frappe/hrms` (retail 11) y `vulnerability-lookup` (pase 17), **pero peor: allí el texto estaba
+   completo con un encabezado markdown; aquí el texto NO ESTÁ.**
+2. **`deckerst/aves` (5.615★, BSD-3-Clause 1.524 B) tiene rama por defecto `develop`, no `main`.**
+   La regla del pase 17 vuelve a pagar: `raw.../main/LICENSE` da 404 y «sin licencia» es la lectura
+   equivocada. **La rama sale de `default_branch`, en la misma llamada y gratis.**
+3. **`euaicompliance/eu-ai-act-ready` (3★): la API dice `GPL-2.0` y NO HAY FICHERO DE LICENCIA en la
+   rama por defecto** — convención de plugin de WordPress, que la declara en la cabecera del `.php`.
+   **14.ª forma: licencia declarada en metadatos de plataforma, no en el repositorio.**
+
+### 🔴 INSTRUMENTO: **me equivoqué de verificador, esta KB ya tenía la regla escrita, y por ignorarla casi publico un repositorio VACÍO como hallazgo del pase**
+
+**Primero, lo que NO es nuevo y no se revende:** que `gh api repos/OWNER/NAME` devuelva **403** y que
+`search/repositories` sí funcione **ya está en esta KB** — es la **Tendencia 61** y la corrección que
+los pases 13/15/16 dejaron escrita, con su límite incluido (**`repo:` puede dar 422 en un repo
+público y vivo**: `opral/monorepo`, `opral/inlang`). Que **`curl -sI https://github.com/...` devuelva
+403 para todo** a través del proxy **también** está escrito, desde el **pase 13**. **Los 10 primeros
+intentos de este pase fallaron con 403 y yo lo anoté como descubrimiento. No lo era.**
+
+**Y la regla heredada que ignoré es exactamente la que importaba:**
+> **`ls-remote` es la autoridad sobre EXISTENCIA; `search` sólo sobre MÉTRICAS.**
+
+**Lo que costó ignorarla — forma NUEVA, y ésta sí es nueva:**
+`guoy0701/health-content-flow` (creado 2026-12-04) **se iba a publicar como «el único repo del mundo
+que implementa GB 45438-2025»**, el estándar chino obligatorio de etiquetado, **porque su DESCRIPCIÓN
+lo dice.** Las tres sondas dieron esto:
+
+| Instrumento | Resultado | Lectura correcta |
+|---|---|---|
+| `search/repositories` con `repo:` | **`total_count=1`**, `private=false`, **`default_branch=main`**, `pushed_at=2026-12-04` | ⚠️ **`default_branch` es el nombre CONFIGURADO, no una ref que exista** |
+| `raw.githubusercontent.com/.../main/LICENSE` | **404** | mi lector lo imprimió como **«NO-LICENSE-FILE»** |
+| **`git ls-remote -h`** | **salida VACÍA** (ni una ref) | ✅ **EL REPOSITORIO NO TIENE NI UN COMMIT** |
+
+🔴 **15.ª FORMA DEL DEFECTO, Y LA PRIMERA QUE NO ES DE LICENCIA SINO DE EXISTENCIA DEL CÓDIGO:
+un repositorio VACÍO es indistinguible, en `search/repositories`, de uno lleno — devuelve ficha
+completa con rama por defecto— y el lector de bytes informa «sin fichero de licencia», que parece un
+problema de LICENCIA y es un repositorio SIN CÓDIGO.** **La descripción era todo su contenido.**
+⇒ **REGLA PARA LAS DOCE INDUSTRIAS: «sin fichero de licencia en la rama por defecto» obliga a correr
+`ls-remote` ANTES de escribir la fila. Salida vacía = repo vacío = NO ES UNA FILA.**
+
+⇒ **VERIFICADOR DE TRES SONDAS, que es el que se usó finalmente en este pase:**
+1. **Existencia:** `git ls-remote --exit-code -h https://github.com/OWNER/NAME` — **43/43 vivos**,
+   con **control negativo deliberado** (repo inexistente ⇒ correctamente muerto).
+2. **Métricas:** `gh api -X GET search/repositories -f q='repo:OWNER/NAME'` — devuelve
+   `default_branch`, `license`, `stars`, `created_at`, `pushed_at`, `archived` en una llamada.
+3. **Bytes de licencia:** `raw.githubusercontent.com/OWNER/NAME/<default_branch>/LICENSE`, que **sí
+   responde 200**, **y cuyo 404 ya NO se interpreta como «sin licencia» sin pasar por (1)**.
+
+**Nota al brief, y vale para las doce industrias:** el brief manda **«verificar cada URL con `curl -sI`;
+un 404 no es un hallazgo»**. **En esta sesión `curl -sI` devuelve 403 para repos vivos y nunca 404**,
+así que **cumplir el brief al pie de la letra no verifica nada.** Las tres sondas de arriba son el
+sustituto, y el pase 13 ya lo había dicho a medias.
+
 ## 2026-12-05 — pase 24: **la banda MIT da DOS PARES de tamaño idéntico con sha distinto en un solo pase**, y un repo de 9.200★ casi se publica como «sin licencia»
 
 **23 direcciones nuevas, 29 resueltas con `git ls-remote` al momento de publicar, 0 muertas.**
