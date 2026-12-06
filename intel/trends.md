@@ -1,7 +1,7 @@
 ---
 industry: technology
 region: Global
-updated: 2026-12-05
+updated: 2026-12-06
 ---
 
 # 📡 Tendencias — Technology
@@ -2471,3 +2471,236 @@ contenido, no de software*), este plano obliga a clasificar por **qué arrastra 
 que hay que citar para justificar la arquitectura, no.** Usar el SDK no arrastra nada; **citar la
 especificación en el entregable del cliente arrastra atribución.** Y **18.656 B es una longitud nueva
 de CC-BY-4.0**: el pase 17 fijó 18.650–18.655 y esto lo sube un byte.
+
+## 93. ★★★ **El gradiente de cinco tiers del plano, y el que carga el deber tiene CERO estrellas**
+
+*Nueva en el pase 26.* Medido de primera mano con `search/repositories` y licencias leídas por bytes:
+
+| Tier | Qué hace | Flagship | ★ | Licencia |
+|---|---|---|---|---|
+| **Construye** | Pone el banner de consentimiento | `orestbida/cookieconsent` | **5.798★** | MIT |
+| **Esquiva** | Responde el banner por el usuario | `cavi-au/Consent-O-Matic` | **4.356★** | MIT (fichero) |
+| **Audita** | Comprueba si el banner miente | `dibollinger/CookieBlock` | **228★** | MIT |
+| **Razona** | Audita el diseño citando norma | `vmarafetti/crit` | **8★** | MIT |
+| 🔴 **Mapea al deber** | Traduce lo visto a la norma enumerada | `naman79820/patternguard` | **0★** | **SIN LICENCIA** |
+
+⇒ **5.798 : 0.** El cociente entre construir la interfaz y mapearla a la obligación es **infinito**,
+no grande. 🔴 **Y la inversión que importa comercialmente: el segundo tier del plano existe para
+DERROTAR al primero.** Un cliente que pide «cumplimiento de consentimiento» está pidiendo algo que
+4.356 estrellas de software libre están dedicadas a neutralizar.
+
+**CONFIRMA al pase 25 a grano más fino y lo CORRIGE en un punto.** El pase 25 midió 29.737★ (borrar la
+marca) / 463★ (ponerla) / 3★ (mapear al deber). Aquí el tier del deber no tiene 3★: tiene **0★**. ⇒
+**La regla se mantiene y se endurece: la capa que traduce norma a código es, en los dos planos
+medidos, el artefacto MENOS estrellado y el ÚNICO sin licencia.**
+
+## 94. ★★★ **EL HALLAZGO CENTRAL, Y FALSIFICA MI PROPIA PREDICCIÓN: lo que recluta código no es la fuerza de la sanción, es que el Estado HAYA PAGADO A ESTUDIANTES POR IMPLEMENTAR EL ENUM**
+
+*Nueva en el pase 26.* **Predije lo contrario y el grep me corrigió.** Tras ver
+`self-audit dark pattern certificate` → **0 repos**, escribí que el enum indio no había reclutado
+código. **Entonces cloné cinco repos (466 ficheros) y grepeé 28 términos regulatorios. El resultado es
+el opuesto:**
+
+| Instrumento | Región | Vigencia | Categorías | Ficheros que lo citan |
+|---|---|---|---|---|
+| **CCPA Guidelines for Prevention and Regulation of Dark Patterns, 2023** (India) | APAC | **vigente y multada** | **13** | ✅ **`CCPA` 34 · título completo 4 · `Central Consumer Protection` 1** |
+| **E-Commerce Act art. 13(6)** (Corea) | APAC | **vigente 2025-02-14, con suspensión de actividad** | **6** | 🔴 **`KFTC` 0 · `E-Commerce Act` 0** |
+| **DSA art. 25** (UE) | EMEA | vigente, **sin definición** | 0 (prohibición abierta) | `DSA` 6 · `Digital Services Act` 3 · `Article 25` 3 |
+| **Digital Fairness Act** COM(2026) 1100 | EMEA | **propuesta de hace 25 días** | **10** (lista negra) | 🔴 **`Digital Fairness` 0** |
+| **UCPD 2005/29/CE** | EMEA | vigente **hace 21 años** | 0 | 🔴 **`UCPD` 0 · `Unfair Commercial` 0** |
+| **Negative Option Rule** (FTC) | North America | 🔴 **VACADA** | 0 | `Negative Option` 4 · `ROSCA` **0** |
+
+**Y el vocabulario indio está DENTRO del código, no en el README:** `basket sneaking` 13 ficheros,
+`drip pricing` 17, `forced action` 17, `confirmshaming` 15, `false urgency` 13, `nagging` 12,
+`subscription trap` 9, `interface interference` 8.
+
+***!!! **LA CAUSA, VERIFICADA CON FUENTE NOMBRADA: el Departamento de Asuntos del Consumidor de India
+lanzó el «Dark Patterns Buster Hackathon» el 2023-10-26 con el IIT (BHU) — más de 40.000 estudiantes
+de 150 universidades inscritos, premios de hasta 10 lakh de rupias, ronda final el 2024-02-17, y los
+modelos de cada equipo se construyeron para detectar exactamente esas 13 categorías.** El Estado no
+publicó un enum: **financió su implementación.** !!!***
+
+⇒ 🔴 **NUEVO TÉRMINO PARA LA LEY DE LA FLOTA, Y ES EL NOVENO. El pase 24 dijo «lo que recluta código
+es el ESQUEMA»; el 25 dijo «lo escribe quien INGIERE». El pase 26 añade: UN ENUM RECLUTA CÓDIGO
+CUANDO EL ESTADO PAGA A DESARROLLADORES POR IMPLEMENTARLO. La dureza de la sanción NO lo predice —
+Corea castiga con SUSPENSIÓN DE ACTIVIDAD y tiene cero citas; India multa con 5 lakh y tiene 34
+ficheros. El presupuesto de evento para desarrolladores sí lo predice.**
+
+⚠️ **Y EL COROLARIO AMARGO, QUE ES LO QUE UN EQUIPO SE SALTARÁ: el suministro resultante tiene FORMA
+DE HACKATHON. 40.000 estudiantes produjeron un tier cuyo máximo es 8★, con 11 de 12 piezas SIN
+LICENCIA y la mediana abandonada a los pocos meses. Volumen de participación no es suministro
+adoptable.** El Estado consiguió el vocabulario; no consiguió el software.
+
+## 95. ★★★ **EL TECHO DEL TIER DE DETECCIÓN ES UN PROBLEMA DE DATOS, NO DE MODELO: no existe dato de entrenamiento para 5 de las 13 categorías obligatorias**
+
+*Nueva en el pase 26.* Leído de primera mano en `patternguard/report/mapping_mathur_to_ccpa.md`, un
+crucigrama que **mapea línea por línea** la taxonomía de Mathur et al. (CSCW 2019, el único corpus
+etiquetado a escala del plano) contra las 13 categorías de la CCPA india, **con el recuento de filas
+tomado del propio fichero**:
+
+- **Sin contrapartida en Mathur, es decir SIN DATO DE ENTRENAMIENTO: `bait and switch`,
+  `disguised advertisement`, `nagging`, `SaaS billing` y `rogue malware`** — **5 de las 13**.
+- **Sin hueco limpio en la CCPA:** *Social Proof* (325 filas) y *Pressured Selling* (67).
+- 🔴 **Y la concentración, que es el dato decisivo: de las 1.818 filas, 1.160 (el 64%) mapean a UNA
+  SOLA categoría, `false urgency`** (Countdown Timer 393 + Low-stock 632 + Limited-time 88 +
+  High-demand 47). `Sneak into Basket` tiene **7** filas. `Hidden Costs`, **5**. `Forced Enrollment`,
+  **6**.
+
+⇒ ★★★ **CONSECUENCIA, Y ES LA FRASE DE VENTA: todo detector que se anuncie «de las 13 categorías» es,
+medido por su corpus, UN DETECTOR DE URGENCIA FALSA CON TRECE ETIQUETAS.** Cinco de las trece
+obligaciones no tienen una sola fila etiquetada, y tres más tienen menos de diez. **El cuello de
+botella del plano es el CORPUS, no la arquitectura** — y por eso el tier tiene docenas de
+clasificadores BERT y ningún producto.
+
+✅ **El propio autor lo declara** («the mapping was made by reading the definitions; it was not
+validated by independent annotators»). 🔴 **Ese fichero honesto está en un repo de 0★ y sin licencia.
+Es el activo intelectual más valioso del plano y es legalmente inutilizable.**
+
+## 96. ★★★ **EL TIER AGÉNTICO INVIERTE LA LEY DE travel 43 — Y SU CITA ESTÁ CADUCA**
+
+*Nueva en el pase 26.* travel 43 concluyó: **«cuanto más agéntica la pieza, menos cita la ley»**. **En
+este plano es exactamente al revés, y lo verifiqué leyendo los ficheros.** De las nueve piezas de
+`agents/top.md`, **la única que cita norma por artículo es la única agéntica**: `vmarafetti/crit`
+(MIT, 8★) marca un hallazgo como *Critical* **«when EU DSA Art. 25 or FTC click-to-cancel exposure
+applies»** y calibra severidad contra la **European Accessibility Act** («enforceable since June 28,
+2025, penalties up to €3M»). El flagship de 5.798★ no cita ninguna norma; el de elusión de 4.356★,
+ninguna; los detectores citan la **taxonomía** de la CCPA pero no su artículo.
+
+⚠️ ***!!! **PERO: la regla *click-to-cancel* de la FTC FUE VACADA ÍNTEGRAMENTE por el Octavo Circuito
+el 2025-07-08, y el 16 CFR 425 se recodificó a su texto anterior con efecto 2026-02-12 (91 FR 6507).
+La pieza cita, con la misma confianza, un artículo VIGENTE (DSA 25) y una regla QUE NO EXISTE.** !!!***
+
+⇒ 🔴 **ADVERTENCIA TRANSFERIBLE, Y ES NUEVA PARA LA FLOTA: travel 43 dijo «no preguntes si funciona,
+pregunta qué cita». El pase 26 añade el segundo filtro: PREGUNTA DESDE CUÁNDO. Una cita normativa en
+un artefacto agéntico no lleva fecha de validez, y el modelo la repetirá con el mismo tono para una
+norma viva y para una derogada. CITAR NO ES ESTAR VIGENTE.** Para un entregable: toda regla citada
+por un agente necesita un campo `valid_from`/`valid_until` y un responsable de revisarlo.
+
+## 97. ★★ **`NOASSERTION` NO SIGNIFICA «SIN LICENCIA»: segunda y tercera confirmación, y esta vez desbloquea el segundo repo más estrellado del plano**
+
+*Nueva en el pase 26.* El pase 25 descubrió que un `NOASSERTION` en la implementación de referencia
+de C2PA significaba **doble permisiva**. Aquí ocurre dos veces más, **leyendo el fichero y no la
+metadata**:
+
+- `cavi-au/Consent-O-Matic` — **4.356★**. API: `NOASSERTION`. Fichero: **MIT License, 1.186 B,
+  `5a84e9561317`**, «Copyright (c) 2019,2020,2021,2022 Janus Ba…». ✅ **ES ADOPTABLE.**
+- `kiprotect/klaro` — **1.530★**. API: `NOASSERTION`. Fichero: **BSD 3-Clause, 1.658 B,
+  `77e99125636b`**. ✅ **ES ADOPTABLE.**
+
+⇒ 🔴 **Si la flota hubiera confiado en `license.spdx_id`, habría descartado 5.886 estrellas de
+software permisivo en un solo plano. LEER EL FICHERO. Tercera confirmación en dos pases
+consecutivos.** ⚠️ **Nota de causa, no verificada: ambos tienen el texto correcto con una línea de
+copyright multianual o con nombre de organización, que es justo lo que descoloca al clasificador.
+Hipótesis, no hallazgo.**
+
+## 98. ★★ **LA AUSENCIA REAL DE LICENCIA DEL PLANO: el estándar de consentimiento de facto de Europa, 954★, no tiene licencia**
+
+*Nueva en el pase 26.* `InteractiveAdvertisingBureau/GDPR-Transparency-and-Consent-Framework`
+(**954★**, push 2026-11-25, **57 ramas vivas**): **ausente en las 15 variantes de nombre sobre
+`master`**. Es el **TCF**, el marco que implementan los banners de consentimiento de media Europa.
+Su implementación de referencia sí es limpia (`iabtcf-es`, **Apache-2.0**, 11.361 B, `bdd1d336d8c3`,
+156★).
+
+⇒ **Aplicando la regla del pase 17 (en una capa de datos la licencia es de CONTENIDO): el pase 25
+encontró que la NORMA del plano era CC-BY, es decir adoptable con atribución. Aquí es PEOR: la
+especificación no tiene licencia en absoluto.** 🔴 **Para un anexo técnico de cliente: el SDK se puede
+usar (Apache-2.0); el documento normativo que justifica la arquitectura NO tiene permiso expreso.
+Cuarta forma de obligación de entregable para el catálogo, después de MIT-0, permisiva-con-aviso y
+CC-BY: SIN PERMISO.**
+
+## 99. ★★ **METROLOGÍA: la sustitución de órdenes del shell me costó exactamente 1 byte y TODOS los sha256 — y lo cacé con los controles**
+
+*Nueva en el pase 26.* Mi primera pasada de licencias dio `apache/.github` = **11.356 B /
+`43070e2d4e53`** y `rust-lang/rust` LICENSE-MIT = **1.067 B / `ed52e551bb77`**. **Los controles de
+travel 43 son 11.357 B / `c71d239df917` y 1.068 B / `b71bd43a069c`.** Un byte menos, los dos, y sha
+distinto. **Causa: `$(curl …)` elimina los saltos de línea finales.** Re-medido con `-o fichero` y
+`wc -c`: **11.357 / `c71d239df917` y 1.068 / `b71bd43a069c` — los dos controles reproducen EXACTO.**
+
+⇒ 🔴 **REGLA DE MÉTODO PARA LA FLOTA: no medir bytes de licencia a través de una sustitución de
+órdenes. Desplaza cada cuenta en 1 y cambia cada sha256, y el síntoma es indistinguible de «el texto
+canónico de Apache cambió». TODAS las cifras de los pases 26 son del fichero en disco.**
+
+**Y de paso, dos datos de metrología:** (a) **1.073 B aparece DOS VECES con sha distinto**
+(`0b2976a43d51` gpc-web-crawler, `45f752d2d77b` segmentio) — **quinta colisión de longitud MIT que
+conoce la flota**, tras las de travel 43 y retail 28. (b) ⚠️ **CONFLICTO ENTRE INDUSTRIAS, REGISTRADO
+Y NO PROMEDIADO: travel 43 declaró «el tamaño crudo de Apache es una etiqueta débil UTILIZABLE» con 2
+muestras y 1 B de dispersión. Mis 4 muestras dan 11.344 / 11.357 / 11.358 / 11.361 = **17 B**, lo que
+apoya al pase 25 de ESTA KB («la banda de bytes de Apache-2.0 está MUERTA como detector») y contradice
+a travel. No promedio: el lector debe saber que hay dos medidas incompatibles.** ✅ **Reproducción
+limpia aparte: `yamanalab/why-darkpattern` es byte y sha IDÉNTICO al control de Apache.**
+
+## 100. ★★ **CUATRO ESPECIES DE RUIDO EN UN SOLO PLANO, Y TRES SON SU PROPIO VOCABULARIO JURÍDICO**
+
+*Nueva en el pase 26.* `dark patterns` devuelve **1.642** repos y su cima está **íntegramente fuera
+del plano**. Atribuido leyendo uno por uno:
+
+- **Serie #20 — `FTC` ES «FIRST TECH CHALLENGE».** El acrónimo del **regulador estadounidense
+  principal de este plano** pertenece, en GitHub, a una liga de robótica juvenil:
+  `chrisneagu/FTC-Skystone-Dark-Angels-Romania-2020`, **329★**, sin licencia. ⇒ **Peor que el `VGBA`
+  de travel 43 (que era «V»+«GBA»): aquí no hay partición, es el mismo acrónimo para otra institución
+  y con más estrellas que cualquier pieza real del plano.**
+- **Serie #21 — `deceptive design` SIGNIFICA HONEYPOT.** Los 181 repos están encabezados por
+  `IllusiveNetworks-Labs/WebTrap` (68★, BSD-3), `honeyzure`, `LUAGA`, `Honeypot-as-a-Service`. 🔴
+  **Inversión semántica completa: en software, «diseño engañoso» significa engañar al ATACANTE, no al
+  USUARIO. El término de arte del plano designa a su contrario.**
+- **Serie #22 — `dark` + `patterns` ES LA BIBLIOTECA DE TEMA OSCURO.** `dracula/dracula-ui` (866★,
+  «a dark-first collection of UI patterns»), `microsoft/FeatureManagement-Dotnet` (1.184★, feature
+  flags), `NativeShad`. ⇒ **Confirma travel 43 desde una tercera industria y con la misma estructura:
+  AMBAS palabras del nombre del plano son vocabulario de sistemas de diseño.**
+- **Serie #23 — `interface interference` SON INHIBIDORES DE RADIOFRECUENCIA.** 44 repos, cima
+  `W0rthlessS0ul/nRF24_jammer` **1.054★**. ⇒ **Y esta es la más peligrosa, porque `Interface
+  Interference` es el NOMBRE LITERAL de una de las 13 categorías de la CCPA india: consultar la
+  categoría legal por su nombre devuelve jammers.**
+
+⇒ 🔴 **REGLA: en este plano NINGÚN término jurídico es consultable en crudo. Las consultas que
+funcionan son las compuestas con la jurisdicción (`dark patterns india` → 25, todos en plano) o con
+el nombre propio del artefacto (`Consent-O-Matic`, `CookieBlock`).**
+
+## 101. ★ **TRAMPA DE RAMA REPRODUCIDA Y CORREGIDA ANTES DE PUBLICAR**
+
+*Nueva en el pase 26.* Probé la licencia de `WordPress/wp-consent-level-api` (95★, push 2026-12-01)
+sobre `trunk` —por costumbre de WordPress— y obtuve **«ausente en las 15 variantes»**. `git ls-remote
+--heads` demuestra que **`trunk` NO EXISTE**: las ramas son `master` y
+`update-tested-up-to-value`. Sobre `master` el `LICENSE` **está**, y el `readme.txt` declara
+**GPL2**.
+
+⇒ 🔴 **travel 43 avisó de esto y la advertencia pagó en el pase siguiente. UNA AUSENCIA DE LICENCIA
+SOLO VALE CONTRA LA RAMA QUE `ls-remote` DEVUELVE. Una «ausencia» medida sobre una rama inexistente
+es un falso negativo por el motivo equivocado, y es indistinguible de un hallazgo.** ✅ **Por eso la
+única ausencia que publico (tendencia 98) se midió sobre `master` confirmado entre 57 ramas.**
+
+## 102. ★★ **EL HUECO LINGÜÍSTICO SE CERRÓ EN CUATRO IDIOMAS, Y EL RESULTADO ES EL INVERSO DEL DEL PASE 25**
+
+*Nueva en el pase 26.* El pase 25 cerró el hueco en chino y eso **cambió** su resultado. Aquí corrí
+los cuatro que seguían declarados —japonés, coreano, árabe y chino— **con controles negativos
+limpios** (dos cadenas sin sentido ⇒ **0 resultados** cada una, regla de travel §267):
+
+**`다크패턴` (coreano) 17 · `ダークパターン` (japonés) 10 · `暗黑模式 设计 欺骗` (chino) 6 ·
+`نمط مظلم` (árabe) 1 · `다크 패턴 탐지` 3 · `ダークパターン 検出` 0 · `ダークパターン 景品表示法` 0.**
+
+⇒ ***!!! **EL COREANO LIDERA EL TIER NO ANGLÓFONO Y COREA TIENE CERO CITAS DE SU PROPIA LEY
+(tendencia 94). Es la inversa exacta del pase 25, donde el idioma del mandato más antiguo contenía la
+única capa del deber. Aquí hay desarrolladores coreanos escribiendo sobre patrones oscuros y NINGUNO
+cita la norma coreana que los prohíbe desde 2025-02-14 bajo pena de suspensión de actividad.** !!!***
+⇒ **Refuerza la tendencia 94 desde el otro lado: no basta con tener la ley Y los desarrolladores.
+Hay que poner la ley DELANTE de los desarrolladores, y eso es lo que hizo el hackathon indio.**
+
+✅ **El hueco japonés, coreano, árabe y chino queda CERRADO para este plano.** ⚠️ **Queda declarado:
+no corrí portugués ni alemán en este plano.**
+
+## 103. **SIN DIMENSIONAMIENTO ESPECÍFICO — 12.ª confirmación consecutiva, y esta vez con un matiz de dirección**
+
+*Nueva en el pase 26.* **Gasto en cumplimiento de patrón oscuro: no existe como categoría.** Seis
+casas dan el mercado de *consent management* para 2026 entre **1,05 y 2,43 mil millones de USD** —una
+dispersión de **2,3x**— y ninguna segmenta patrones oscuros. ⚠️ **Dos cifras de comportamiento que
+valen más que las seis de mercado, pero cuyo editor es de BAJA autoridad y las marco como tal: 44,5%
+de los sitios usan un CMP y 53% FALLAN la comprobación de retirada del consentimiento.**
+
+⇒ **Los números sólidos del plano son REGULATORIOS, no de mercado, y son de fuente nombrada:** 997
+avisos de la CCPA india y **14,4 millones de INR** devueltos; multas a PhysicsWallah (5 lakh) y
+McAfee (1 lakh) en junio de 2026; avisos a **15** plataformas mayores; **94% de 354 plataformas en 45
+sectores usan al menos un patrón oscuro**; **40.000** estudiantes en el hackathon estatal; hasta
+**6% del volumen de negocios mundial** de multa en la propuesta de DFA; **10 lakh** de premio.
+★★ **Y tres ratios de primera mano que valen más que cualquiera de ellos: construir:mapear-al-deber =
+5.798:0; India:Corea en citas de su propio enum = 34:0 ficheros; corpus concentrado en una sola
+categoría = 64% de 1.818 filas.**

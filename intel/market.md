@@ -1,7 +1,7 @@
 ---
 industry: technology
 region: Global
-updated: 2026-12-05
+updated: 2026-12-06
 ---
 
 # 🗺️ Mapa de mercado — Technology
@@ -977,6 +977,40 @@ cero estrellas.**
 4. ⚠️ **Lo que NO se vende acá: inviolabilidad.** Hay **36.393★** de borradores de marca disponibles.
    **Prometer que la marca no se puede quitar es prometer algo falso, y está en GitHub la prueba.**
 
+
+#### Añadido 2026-12-06 (pase 26) — North America · patrón oscuro: **la región tiene el deber más antiguo y es la ÚNICA de las cuatro cuya regla enumerada fue ANULADA POR UN TRIBUNAL**
+
+**El hecho que ordena la región.** La *Negative Option Rule* de la FTC —«click-to-cancel»— **fue
+vacada en su totalidad por el Tribunal de Apelaciones del Octavo Circuito el 2025-07-08**, no por su
+fondo sino por **procedimiento**: la FTC omitió el análisis regulatorio preliminar exigido antes de
+que una regla así pueda entrar en vigor. El 16 CFR 425 se **recodificó a su redacción anterior con
+efecto 2026-02-12** (**91 FR 6507**). La FTC **reinició** el procedimiento en **marzo de 2026** con un
+aviso previo de proyecto de reglamentación; **el plazo de comentarios cerró el 2026-04-13 y desde
+entonces no se ha publicado propuesta.** *(Todo de fuentes secundarias nombradas; Federal Register no
+leído — hueco 1.)*
+
+**Qué sigue vigente, que es lo que importa para licitar:** la **Sección 5 de la FTC Act** (prácticas
+desleales o engañosas), **ROSCA**, y las **leyes estatales de cancelación**. El reglamento de
+privacidad de **California está vigente desde el 2026-01-01**, y **Colorado y Connecticut** se señalan
+como jurisdicciones con enforcement creciente. La FTC ha seguido actuando contra flujos de
+cancelación diseñados para fallar.
+
+⇒ ★★★ **LA ASIMETRÍA DE LA REGIÓN, Y ES ÚNICA EN EL MUNDO: hay obligación y no hay lista.** Las otras
+tres regiones o tienen un enum vigente (APAC: 13+6), o uno propuesto (EMEA: 10), o nada en ninguno de
+los dos sentidos (LATAM). **North America es la única con deber maduro y enumeración cero.**
+
+🔴 **CONSECUENCIA DE PRODUCTO, Y ES LA RAZÓN POR LA QUE AQUÍ NO SE VENDE UN VALIDADOR:** no se puede
+escribir un chequeador contra una lista inexistente. **El entregable de esta región es un EXPEDIENTE
+DEFENDIBLE** —pasos de alta contra pasos de baja, sellos de tiempo, respeto de la señal Global Privacy
+Control— **no una puntuación de conformidad.** Receta 40.
+
+⚠️ **Y la trampa de este mercado para un equipo que llega de Europa: el software que la región vende
+para flujos de cancelación (Chargebee, Recurly, Churnkey, Paddle) se comercializa como *retention
+flow*, es decir OPTIMIZADO PARA EVITAR LA BAJA. Integrarlo sin revisar su configuración por defecto
+es integrar el riesgo.**
+
+⚠️ **Canadá: NO MEDIDO en este plano. Es deuda de TRES pases consecutivos (24, 25, 26) y lo digo en
+vez de disimularlo.** ⚠️ **No verificado: una multa de 632.500 USD a Honda, fuente única secundaria.**
 ### EMEA
 
 > **Actualización del pase 10 (2026-11-23).**
@@ -1901,6 +1935,46 @@ es la pieza permisiva más estrellada de la región en el plano.**
    (`c2patxt`, 6★)** y el defecto del CMS de la Tendencia 89 la rompe por defecto.
 3. **El retainer de la pregunta del 2026-12-02**, que es diagnóstico y se vende en una semana.
 
+
+#### Añadido 2026-12-06 (pase 26) — EMEA · patrón oscuro: **la región prohíbe sin definir desde 2022, propuso la definición hace 25 DÍAS, y su norma de 21 años no ha reclutado una sola línea de código**
+
+**Lo vigente.** El **art. 25 del DSA** prohíbe a las plataformas en línea diseñar interfaces que
+engañen o manipulen, **y no define qué es un patrón oscuro**. El art. **25(3)** habilita a la Comisión
+a orientar sobre prácticas concretas, y nombra dos que son exactamente las que regulan India y Corea:
+**pedir repetidamente una elección ya tomada** y **hacer la terminación más difícil que la
+suscripción**. La doctrina de 2026 critica que la lectura dominante se limite a patrones «de
+naturaleza gráfica». **X tiene procedimiento abierto** por el art. 25 (las marcas de verificación de
+pago). ⚠️ **Fuente secundaria única, no usada como hecho: una resolución del tribunal de distrito de
+Ámsterdam de octubre de 2025 habría declarado el *feed* algorítmico por defecto de Meta patrón oscuro
+prohibido bajo el art. 25.**
+
+**Lo nuevo, y es de este mes.** La Comisión propuso el **Digital Fairness Act el 2026-11-11**
+(**COM(2026) 1100**): **sustituye la UCPD de 2005 por un Reglamento directamente aplicable**, prohíbe
+el diseño que distorsione materialmente el comportamiento económico, y añade una **lista negra de diez
+prácticas desleales en toda circunstancia** (**Anexo I, Parte III, puntos 53 a 62**), ampliable por la
+Comisión. Cubre además diseño adictivo (**rachas y autoplay desactivables**), **botón de cancelación
+etiquetado y recordatorios de renovación**, marketing de influencers, precios personalizados y monedas
+de juego, con competencia directa de investigación de la Comisión y multas de **hasta el 6% del
+volumen de negocios mundial anual**. ⚠️ **Es una PROPUESTA: Parlamento y Consejo pueden cambiarla
+sustancialmente. Fuente secundaria nombrada; texto oficial no leído (hueco 1).** ⚠️ **Un detalle —la
+prohibición de cajas de botín de pago para menores— viene de UN SOLO medio y lo marco así.**
+
+⇒ 🔴 **EL DATO DE PRIMERA MANO QUE DEFINE LA REGIÓN, Y ES UN CERO TRIPLE: en los 466 ficheros que
+cloné, `Digital Fairness` aparece en 0, `UCPD` en 0 y `Unfair Commercial` en 0.** La **UCPD lleva 21
+años vigente** y es la norma que de hecho gobierna los patrones oscuros en Europa hoy: **no ha
+reclutado una línea.** El art. 25 aparece en 3 ficheros, **y los tres son el mismo artefacto
+agéntico** (`crit`).
+
+★★ **LA EXPLICACIÓN, Y LA DA LA TENDENCIA 94 POR CONTRASTE CON INDIA: una prohibición sin enumeración
+no es implementable, y una enumeración sin evento para desarrolladores no se implementa.** Europa ha
+tenido lo primero durante dos décadas y acaba de proponer lo segundo. **La ventana de 25 días es la
+oportunidad: cuando la lista de diez se consolide, el que ya tenga el mapeo construido llega
+primero.** Receta 39.
+
+⚠️ **Países Bajos** se describe como el régimen más estratificado de Europa en enforcement de patrones
+oscuros — **señal mixta**, según la propia fuente. **Alemania:** el BVDW publicó posición sectorial.
+⚠️ **No medido: estado de transposición por Estado miembro —aquí no aplica igual, porque el DSA es
+Reglamento y el DFA se propone como Reglamento, así que NO habrá 27 transposiciones que registrar.**
 ### APAC
 
 > **Actualización del pase 10 (2026-11-23) — el mapa regulatorio, por país y con fechas.**
@@ -2746,6 +2820,60 @@ propio. **Trabajo nombrado: 生成AI 表示 en japonés y 생성형 AI 표시 en
 3. **La verificación en la subida** que China exige de la plataforma: `c2pa-check` + `provcheck` como
    compuerta de ingreso, que **ninguna plataforma abierta trae** (ver `verticals/solutions.md`).
 
+
+#### Añadido 2026-12-06 (pase 26) — APAC · patrón oscuro: **LA REGIÓN VA PRIMERA Y NO POR POCO — 19 categorías prohibidas vigentes contra 0 del resto del mundo, multas cobradas, autoauditoría obligatoria y UN HACKATHON ESTATAL DE 40.000 ESTUDIANTES**
+
+🔴 **Es la primera vez que esta KB mide a APAC como líder regulatorio INDISCUTIBLE de un plano, con el
+suministro para probarlo.** No es una región «emergente» aquí: es la única que tiene enum vigente,
+sanción cobrada y vocabulario dentro del código.
+
+**India — el régimen más completo del mundo en este plano.** Las **Guidelines for Prevention and
+Regulation of Dark Patterns, 2023** de la **CCPA** (Central Consumer Protection Authority) enumeran
+**13 categorías prohibidas**: *false urgency, basket sneaking, confirm shaming, forced action,
+subscription trap, interface interference, bait and switch, drip pricing, disguised advertisement,
+nagging, trick question, SaaS billing, rogue malware*. Encima:
+
+- **Consumer Protection (E-Commerce) (Amendment) Rules, 2026, notificadas el 2026-09-09:**
+  **autoauditoría anual obligatoria** y **certificado mostrado de forma destacada** declarando la
+  plataforma libre de patrones oscuros.
+- **Enforcement real:** **997 avisos** a plataformas, **14,4 millones de INR** devueltos a
+  consumidores; multas a **PhysicsWallah (5 lakh)** y **McAfee (1 lakh)** en **junio de 2026**; avisos
+  a **15** plataformas mayores (Amazon, Flipkart, Blinkit, Swiggy, MakeMyTrip, BigBasket, Tata 1mg)
+  **tras detectar uso continuado pese a sus declaraciones de autoauditoría**.
+- **Regulación sectorial encima:** el **Common Advertisement Code de SEBI** prohíbe a las entidades
+  reguladas usar los patrones de la lista de la CCPA. La **DPDP Act** llega a implementación plena en
+  **2027**.
+- 🔴 **El dato de cumplimiento, y es demoledor: 94% de 354 plataformas en 45 sectores siguen usando al
+  menos un patrón oscuro.** Hay enum, hay multa, hay certificado — **y la conformidad real es del 6%.**
+
+***!!!* **Y LA CAUSA DEL SUMINISTRO, QUE ES EL HALLAZGO EXPORTABLE DEL PASE: el Departamento de Asuntos
+del Consumidor lanzó el «Dark Patterns Buster Hackathon» el 2023-10-26 con el IIT (BHU) —más de
+40.000 estudiantes de 150 universidades, premios de hasta 10 lakh, final el 2024-02-17— y los modelos
+de cada equipo se construyeron para detectar exactamente esas 13 categorías. En 2025 el Gobierno
+exhibió herramientas salidas de ahí (app Jagriti, Jago Grahak Jago, panel Jagriti) y la CCPA emitió el
+aviso de autoauditoría.** ⇒ **Por eso `CCPA` aparece en 34 de los 466 ficheros que cloné y el
+vocabulario indio está DENTRO del código.** !!!***
+
+**Corea del Sur — el segundo enum del mundo, y el contraste que demuestra la tesis.** La **Act on
+Consumer Protection in Electronic Commerce** prohíbe **seis tipos** de patrón oscuro **desde el
+2025-02-14** (con **seis meses de gracia** para *drip pricing*): precio a cuentagotas, opciones de
+pago premarcadas, falsas jerarquías, obstrucción de la cancelación e interferencia repetida; el **art.
+13(6)** exige consentimiento antes de subir la cuota o convertir un servicio gratuito en pago. El
+decreto de ejecución prevé **suspensión de actividad** y multas administrativas, y la **KFTC** ha
+pasado a enforcement pleno. ⚠️ **CONFLICTO DE FUENTES REGISTRADO Y NO PROMEDIADO: una casa dice que la
+reforma de 2026 se promulgó el 2026-01-20 con entrada en vigor el 2027-01-21; otra, que el decreto
+revisado entró en vigor el 2026-07-21. Pueden ser instrumentos distintos. NO CITAR NINGUNA DE LAS DOS
+desde esta KB sin ver el anuncio de la KFTC.**
+
+⇒ ***!!!* **LA INVERSIÓN QUE HAY QUE LEER DOS VECES: Corea castiga MÁS DURO que India (suspensión de
+actividad contra multa de 5 lakh) y tiene CERO código — `KFTC` 0 ficheros, `E-Commerce Act` 0 — pese a
+que el COREANO ES EL IDIOMA CON MÁS REPOS DEL PLANO (17, por delante del japonés 10, el chino 6 y el
+árabe 1, con controles negativos limpios). Hay ley, hay desarrolladores, y no hay encuentro entre las
+dos. India puso la ley delante de 40.000 desarrolladores y por eso tiene el vocabulario.** !!!***
+
+⚠️ **No medido en este plano: Japón (`ダークパターン 景品表示法` → 0), China, Singapur, Australia e
+Indonesia.** El japonés y el chino **sí** se consultaron y dan 10 y 6 repos, **ninguno atribuido a una
+norma nacional.**
 ### LATAM
 
 > **Actualización del pase 10 (2026-11-23) — el estado legislativo, corregido por país.**
@@ -3734,6 +3862,49 @@ a LATAM por delante de su narrativa en la LEY y la enésima en que lo pone detr�
    sobre `c2pa-python` y `c2pa-check`, que son permisivos**, en vez de prometer un producto local que
    nadie ha escrito.
 
+
+#### Añadido 2026-12-06 (pase 26) — LATAM · patrón oscuro: **la región tiene la DOCTRINA para prohibirlo desde 1990 y no tiene la ENUMERACIÓN — y esta vez el suministro es cero sin matices**
+
+**El punto de partida, y es más fuerte de lo que parece.** Brasil no necesita una ley de patrones
+oscuros para prohibirlos: el **Código de Defensa del Consumidor** ya obliga a transparencia y no
+discriminación en relaciones de consumo, y el **art. 20 de la LGPD** da derecho a revisión de
+decisiones tomadas únicamente por tratamiento automatizado, incluidos los perfiles de consumo. **La
+ANPD es ya una agencia reguladora plena (2026)** y actúa como «superregulador» de facto: sus
+prioridades **2026-2027** incluyen **datos de menores, publicidad dirigida e IA/tecnologías
+emergentes**, y mantiene un **sandbox regulatorio piloto** sobre IA, protección de datos y
+transparencia algorítmica. ⇒ **El pase 20 ya registró que la UE CONVERGE hacia LATAM en
+responsabilidad por producto; aquí ocurre lo mismo con la doctrina de consumo: la base jurídica
+brasileña es de 1990 y alcanza al diseño engañoso sin necesidad de reforma.**
+
+**El resto de la región.** **Perú** tiene la **Ley 31814** (publicada en septiembre de 2025),
+presentada como la primera ley de IA promulgada de América Latina, con enfoque basado en riesgo,
+prácticas prohibidas, supervisión humana obligatoria para usos de alto riesgo y sandboxes. **Brasil:**
+el **PL 2338/2023** pasó el Senado en diciembre de 2024 y sigue en la Cámara de Diputados; **el pleno
+previsto para el 2026-05-27 se postergó** y hay expectativa de votación antes de fin de 2026.
+**México:** iniciativa en discusión en el Senado. **Argentina:** solo lineamientos no vinculantes de
+estrategia de IA. **Chile:** proyecto en desarrollo activo.
+
+⇒ 🔴 **EL HUECO DE ESTA REGIÓN, DECLARADO Y NO DISIMULADO, Y ES DOBLE:**
+
+1. **No se encontró NINGUNA norma latinoamericana que enumere patrones oscuros**, ni en Brasil ni en
+   el resto. Dos búsquedas específicas, una de ellas en portugués/español (`padrões escuros`,
+   `patrones oscuros`). **Lo que hay es doctrina general de consumo y de datos, aplicable pero no
+   enumerada.** ⚠️ **Y lo digo como lo que es: una AUSENCIA DE HALLAZGO en dos búsquedas, no una
+   ausencia probada de norma.**
+2. **Suministro: CERO.** Ni un repo del plano atribuible a la región. Ninguna de las ~20 consultas de
+   GitHub devolvió una pieza latinoamericana, y el tier entero de detección es indio o académico
+   japonés.
+
+★★ **LA FORMA DE LA OPORTUNIDAD, Y ES DISTINTA DE LA DE LAS OTRAS TRES REGIONES: en India se vende
+cumplimiento de un certificado; en Europa, anticipación a una lista; en North America, un expediente.
+En LATAM se vende EL MAPEO DE LA DOCTRINA A LA PRÁCTICA — traducir «transparencia del CDC» y «art. 20
+de la LGPD» a una lista verificable de prácticas de interfaz.** Y hay un atajo honesto: **las 13
+categorías de la CCPA india son el único enum vigente, público y en inglés que existe**; sirven como
+**marco de referencia técnico** —no como norma aplicable— para estructurar una auditoría brasileña.
+🔴 **Decirlo con esa precisión al cliente: marco de referencia, no base jurídica.**
+
+⚠️ **Deuda registrada: no se midió Colombia, ni Argentina, ni México en cuanto a patrón oscuro
+específico, solo en cuanto a IA general.**
 ## Posicionamiento Globant
 
 | Palanca | Por qué es defendible |
@@ -3876,6 +4047,43 @@ arquitectura —`c2pa-org/specifications`— es CC-BY-4.0 y arrastra ATRIBUCIÓN
 En cambio la guía de AWS es **MIT-0 y no arrastra ni atribución**. **Tres clases de obligación en un
 solo plano: hay que clasificar por lo que arrastra, no por si «es abierto».**
 
+
+### Añadido 2026-12-06 (pase 26) — posicionamiento en el plano del patrón oscuro: **el único plano medido en 26 pases donde el estudio puede estar PRODUCIENDO la infracción que vende auditar**
+
+**Por qué este plano es distinto de los 25 anteriores para Globant.** En los planos de procedencia,
+energía, reparabilidad o garantía de edad, el estudio construye una pieza que **observa** un sistema
+regulado. **Aquí el objeto regulado ES LA INTERFAZ, y el estudio construye interfaces.** Hay
+literatura de 2026 que mide diseños engañosos en **componentes de comercio generados por LLM**
+(arXiv 2502.13499, leído solo por título y resumen — hueco 4). ⇒ 🔴 **Un estudio que genera checkouts
+con agentes está en el lado del OBLIGADO, no en el del auditor. Esto es una ventaja comercial y un
+riesgo, en ese orden: nadie está mejor situado para poner la lista negra en el prompt del generador, y
+nadie está peor situado si no lo hace.** Receta 41, regla 3.
+
+**Las tres cosas que el estudio puede vender mañana, con la pieza concreta:**
+
+1. ⭐⭐ **La autoauditoría india con alcance honesto (Receta 38).** Es el único deber del mundo que ya
+   exige un **entregable público y fechado** — certificado anual mostrable. El suministro existe
+   (`gpc-web-crawler` MIT, `why-darkpattern` Apache-2.0) y **el diferenciador es declarar 8 de 13
+   automatizadas y 5 por revisión humana**, porque el corpus no da para más (tendencia 95). **Un
+   competidor que prometa 13/13 está firmando una declaración falsa.**
+2. ⭐ **El módulo de cancelación conforme para WooCommerce y Magento.** No existe en ninguna licencia
+   (ver `verticals/solutions.md`), la obligación está enumerada en cuatro jurisdicciones, y el objeto
+   es un flujo de UI acotado. **Es el hueco de suministro mejor definido de los pases 22-26.**
+3. ⭐ **El mapeo doctrina→práctica para LATAM**, usando las 13 categorías indias como marco técnico y
+   el CDC y el art. 20 de la LGPD como base jurídica. **Marco de referencia, no base legal** — y
+   decirlo así es parte del valor.
+
+🔴 **Y LA PIEZA DE INFRAESTRUCTURA QUE FALTA EN LAS CUATRO REGIONES, QUE ES LO QUE DE VERDAD DEBERÍA
+CONSTRUIRSE: un registro de reglas con VIGENCIA.** La tendencia 96 lo demuestra con un caso real: el
+único artefacto del plano que cita norma por artículo cita a la vez un artículo vivo (DSA 25) y una
+regla vacada (FTC click-to-cancel). **Cualquier producto de cumplimiento de interfaz necesita que cada
+regla lleve `jurisdicción`, `instrumento`, `artículo`, `valid_from`, `valid_until` y `fuente` — y que
+el agente se NIEGUE a citar una regla sin esos campos.** Ninguna de las 14 piezas del substrato lo
+tiene. **Eso es construible en semanas y es lo que convierte un detector en un producto defendible.**
+
+⚠️ **Lo que el estudio NO debe vender en este plano: una puntuación de conformidad.** Cinco de las 13
+categorías no son decidibles desde el DOM y otras cinco no tienen dato de entrenamiento. **El
+entregable honesto es evidencia + alcance declarado, y en North America directamente un expediente.**
 ## Market size — addendum del pase 24 (2026-12-05): **el plano con el mejor dato de ADOPCIÓN y el peor dato de GASTO EN CUMPLIMIENTO**
 
 **Mercado de reclutamiento con IA, año base 2026, cinco estimaciones:**
@@ -3995,3 +4203,53 @@ pierde una licitación pública.
 | 13 | **`c2pa-design/c2pa-check` tiene un `LICENSE-APACHE` de 9.723 B**, ~1,6 KB por debajo de cualquier Apache-2.0 íntegra medida. Puede estar truncado | Baja | Diff contra el texto canónico de Apache-2.0 |
 | 14 | **No se buscó plataforma por plataforma** en el tier vertical: Drupal, Ghost, Joomla, Strapi, Directus, PeerTube, Mastodon y Pixelfed **no se consultaron individualmente** | ⚠️ Media | Ocho consultas `repo:`/tema. Media jornada |
 | 15 | **Heredado y NO tocado:** el informe de la Linux Foundation / FINOS 2026 sobre IA y open source en servicios financieros sigue **sin leer, octavo pase consecutivo**. **No es de este plano; lo paso intacto en vez de hacerlo a medias** | Baja | Que alguien lo lea |
+
+## Market size — addendum del pase 26 (2026-12-06): **el plano donde el mercado adyacente está contado seis veces, el propio NO EXISTE como categoría, y los números que sirven son los de ENFORCEMENT**
+
+**Lo que se puede citar con fuente nombrada (mercado adyacente — *consent management*), y es una
+dispersión de 2,3x:** Grand View ≈ **1,2 mil millones USD** en 2026 (→2,8 en 2033); Mordor ≈ **1,07**
+(CAGR 17,05% →2,34 en 2031); Straits **1,11** (→3,76 en 2034); 360iResearch ≈ **1,13** (CAGR 24,84%);
+6Wresearch **1,32** (→2,41 en 2032); Business Research Insights ≈ **2,43** (→6,08 en 2035). Persistence
+sitúa el software en >65% del total (≈**805 millones** en 2026).
+
+⇒ **Usar la DIRECCIÓN, nunca el punto** — tercera vez que esta KB registra una dispersión así entre
+casas. **Y lo que NO existe: gasto en cumplimiento de patrón oscuro. Ninguna de las seis casas lo
+segmenta. 12.ª confirmación consecutiva de la regla de la flota.**
+
+⚠️ **Dos cifras de comportamiento, de editor de BAJA autoridad y marcadas como tales (no licitar con
+ellas): 44,5% de los sitios usan un CMP; 53% fallan la comprobación de retirada del consentimiento.**
+La segunda, si se confirmara, **es el mejor argumento de venta del plano** — porque el deber no es
+obtener el consentimiento, es poder retirarlo.
+
+**Los números SÓLIDOS son regulatorios, de enforcement o de medición, y todos de fuente nombrada:**
+**997** avisos de la CCPA india · **14,4 millones de INR** devueltos · **5 lakh** (PhysicsWallah) y
+**1 lakh** (McAfee) en junio de 2026 · **15** plataformas mayores avisadas · **94% de 354 plataformas
+en 45 sectores** con al menos un patrón oscuro · **40.000** estudiantes y **150** universidades en el
+hackathon estatal, premios de **10 lakh** · **13** categorías indias + **6** coreanas = **19 vigentes**
+· **10** en la lista negra propuesta del DFA (Anexo I, Parte III, 53-62) · **6%** del volumen de
+negocios mundial como techo de multa · **€3 M** de techo citado por `crit` para la EAA.
+
+★★ **Y los cuatro ratios de primera mano que valen más que todo lo anterior, porque los medí yo:**
+**construir : mapear-al-deber = 5.798★ : 0★** · **India : Corea en citas de su propio enum = 34 : 0
+ficheros** · **corpus concentrado en una sola de las 13 categorías = 64% de 1.818 filas** ·
+**detección sin licencia = 11 de 12 repos.**
+
+### Gap register — pase 26
+
+| # | Hueco | Gravedad | Qué lo cerraría |
+|---|---|---|---|
+| 1 | 🔴 **CERO FUENTES PRIMARIAS. 19.º pase consecutivo de la flota.** No se intentó leer `eur-lex.europa.eu`, `ec.europa.eu`, `ftc.gov`, `federalregister.gov`, `consumeraffairs.nic.in` ni `ftc.go.kr`: **el defecto de red está documentado en 19 pases y gasté el presupuesto en trabajo de primera mano sobre repos, que sí funciona.** ⇒ **TODA fecha, artículo y cifra regulatoria de este pase es SECUNDARIA CON FUENTE NOMBRADA** | 🔴 **Alta** | Habilitar esos dominios. **Afecta a: COM(2026) 1100 y su Anexo I Parte III, el 91 FR 6507, la fecha 2025-07-08 del Octavo Circuito, las Amendment Rules del 2026-09-09, las 13 categorías verbatim, el art. 13(6) coreano y todas las multas** |
+| 2 | ★★★ **Las 13 categorías de la CCPA no se leyeron en su texto oficial.** Se reconstruyeron desde el enum en código de `patternguard` y desde fuentes secundarias. **Es la lista sobre la que se apoyan las Recetas 38 y 41** | 🔴 **Alta** | El PDF de las Guidelines 2023 en `consumeraffairs.nic.in`. **Es el hueco más barato y más valioso del pase** |
+| 3 | 🔴 **El corpus de Mathur NO se descargó.** Los recuentos de filas (1.818 total, 393 countdown, 632 low-stock, 7 sneak-into-basket…) se leen del crucigrama de `patternguard`, **que los tomó del CSV**. Es segunda mano sobre un fichero que sí existe | 🔴 **Alta** | `git clone aruneshmathur/dark-patterns` y `datasets_summary.py`. **Decide la tendencia 95, que es el hallazgo más accionable del pase** |
+| 4 | **arXiv 2502.13499 («Deception at Scale», patrones engañosos en 1K componentes generados por LLM) leído SOLO por título y resumen de búsqueda** — y es la base de la regla 3 de la Receta 41 y del posicionamiento | 🔴 **Alta** | Leer el PDF. **Es el papel más relevante del pase para AI Studios** |
+| 5 | **Corea: conflicto de fuentes sobre la reforma de 2026** (promulgada 2026-01-20 / vigente 2027-01-21 **contra** decreto vigente 2026-07-21). Registrado como conflicto, **no promediado** | ⚠️ Media | El anuncio oficial de la KFTC |
+| 6 | **No ejecuté NADA.** No afirmo que ninguna de las 14 piezas del substrato funcione, ni que `why-darkpattern` clasifique con la precisión que publica | ⚠️ Media | Prueba de la Receta 39: banner con `c15t`, auditoría con `CookieBlock`, control adversario con `Consent-O-Matic` |
+| 7 | **`aruneshmathur/dark-patterns` tiene un `LICENSE` de 94.216 B**, ~2,7x el texto canónico de GPL-3.0. **Anomalía declarada, no diagnosticada** | Baja | `diff` contra el texto canónico de GPL-3.0 |
+| 8 | **Canadá no medido**, tercer pase consecutivo (24, 25, 26) | ⚠️ Media | Una búsqueda dedicada. **Es deuda de TRES pases: tomarla o retirarla formalmente** |
+| 9 | **LATAM: Colombia, Argentina y México no medidos** en patrón oscuro específico (solo en IA general). **Brasil: ausencia de hallazgo en dos búsquedas, NO ausencia probada de norma** | ⚠️ Media | Búsquedas en `gov.br`, Procon y la Cámara |
+| 10 | **Japón, China, Singapur, Australia e Indonesia no medidos** como régimen. El japonés y el chino se consultaron en GitHub (10 y 6 repos) pero **ningún repo se atribuyó a una norma nacional** | ⚠️ Media | `景品表示法 ダークパターン` y las guías de la ACCC |
+| 11 | ⚠️ **La resolución de Ámsterdam sobre el *feed* de Meta (octubre 2025) es de fuente única secundaria** y, si es cierta, es la primera aplicación judicial del art. 25 a un algoritmo | ⚠️ Media | El expediente del tribunal |
+| 12 | **No verificado: la multa de 632.500 USD a Honda.** Fuente única. **No se usa en ninguna receta** | Baja | Registro de la FTC o del fiscal estatal |
+| 13 | **El tier vertical no se recorrió plataforma por plataforma en drupal.org**, donde vive el módulo real de Drupal. GitHub solo devuelve espejos de 0★ | ⚠️ Media | Consultar `drupal.org/project` directamente |
+| 14 | **Portugués y alemán no consultados en GitHub para este plano** (sí japonés, coreano, chino y árabe, con controles negativos) | Baja | Dos consultas |
+| 15 | **HEREDADO Y NO TOCADO:** el informe de la Linux Foundation / FINOS 2026 sobre IA y open source en servicios financieros sigue **sin leer, NOVENO pase consecutivo de esta KB** (décimo contando travel). **No es de este plano; lo paso intacto en vez de hacerlo a medias.** ⚠️ **travel 43 ordenó LEERLO O RETIRARLO FORMALMENTE. No me corresponde retirar deuda de otra industria, así que la paso con la orden adjunta** | Baja | Que alguien lo lea **o lo retire con una línea** |

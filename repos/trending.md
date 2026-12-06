@@ -1,9 +1,51 @@
 ---
 industry: technology
 region: Global
-updated: 2026-12-05
+updated: 2026-12-06
 ---
 
+## 2026-12-06 — pase 26: **la especificación de consentimiento de facto de Europa tiene 954★ y NINGUNA licencia**, y la sustitución de órdenes del shell me costó 1 byte y todos los sha256
+
+**Substrato del plano del patrón oscuro: 14 filas reales, licencias leídas por bytes del fichero en
+disco con sha256, los dos controles reproducidos EXACTO.**
+
+| Repo | Licencia (bytes, sha256) | ★ | Push | Nota |
+|---|---|---|---|---|
+| [orestbida/cookieconsent](https://github.com/orestbida/cookieconsent) | **MIT** (1.072 B, `e3cf4e09e007`) | **5.798★** | 2026-12-05 | El flagship del plano |
+| [c15t/c15t](https://github.com/c15t/c15t) | **Apache-2.0** (11.358 B, `cfc7749b96f6`) | **2.063★** | 2026-12-05 | 2.063★ en 23 meses; rama `canary` |
+| [kiprotect/klaro](https://github.com/kiprotect/klaro) | **BSD-3** (1.658 B, `77e99125636b`) — API dice `NOASSERTION` | 1.530★ | 2025-03-27 | ✅ Adoptable y la metadata lo oculta |
+| [AmauriC/tarteaucitron.js](https://github.com/AmauriC/tarteaucitron.js) | **MIT** (1.074 B, `2dc7ae1b360f`) | 1.064★ | 2026-11-27 | Catálogo por proveedor |
+| [cavi-au/Consent-O-Matic](https://github.com/cavi-au/Consent-O-Matic) | **MIT** (1.186 B, `5a84e9561317`) — API dice `NOASSERTION` | **4.356★** | 2026-02-07 | Tier de **elusión** (Aarhus) |
+| [InteractiveAdvertisingBureau/GDPR-Transparency-and-Consent-Framework](https://github.com/InteractiveAdvertisingBureau/GDPR-Transparency-and-Consent-Framework) | 🔴 **SIN LICENCIA — 15 variantes, `master`, entre 57 ramas** | **954★** | 2026-11-25 | 🔴 **El TCF** |
+| [InteractiveAdvertisingBureau/iabtcf-es](https://github.com/InteractiveAdvertisingBureau/iabtcf-es) | **Apache-2.0** (11.361 B, `bdd1d336d8c3`) | 156★ | 2026-11-03 | ✅ La implementación **sí** es adoptable |
+| [dibollinger/CookieBlock](https://github.com/dibollinger/CookieBlock) | **MIT** (1.076 B, `6136e7d6d5b5`) | 228★ | 2023-12-08 | Techo del tier de auditoría; **3 años quieto** |
+| [aruneshmathur/dark-patterns](https://github.com/aruneshmathur/dark-patterns) | 🔴 **GPL-3.0** (**94.216 B**, `cb8f1fd6fb65`) | 141★ | **2019-08-06** | 🔴 El corpus de referencia: **GPL, 7 años muerto, 5/13 categorías sin filas** |
+| [yamanalab/why-darkpattern](https://github.com/yamanalab/why-darkpattern) | **Apache-2.0** (11.357 B, `c71d239df917`) | 5★ | 2024-01-10 | ✅ **Byte y sha idéntico al control de Apache** |
+| [privacy-tech-lab/gpc-web-crawler](https://github.com/privacy-tech-lab/gpc-web-crawler) | **MIT** (1.073 B, `0b2976a43d51`) | 14★ | **2026-12-05** | El más vivo del tier de medición |
+| [segmentio/consent-manager](https://github.com/segmentio/consent-manager) | **MIT** (1.073 B, `45f752d2d77b`) | 345★ | 2024-04-03 | ⚠️ **Muerto**, y sale primero en la búsqueda |
+| [appnexus/cmp](https://github.com/appnexus/cmp) | **Apache-2.0** (11.344 B, `52f628ca71fa`) | 83★ | 2022-12-09 | ⚠️ Referencia histórica de CMP |
+| [WordPress/wp-consent-level-api](https://github.com/WordPress/wp-consent-level-api) | **GPL-2.0** (`LICENSE` en **`master`**; **no existe `trunk`**) | 95★ | 2026-12-01 | ⚠️ **Trampa de rama, ver abajo** |
+
+**Metrología y trampas, medidas este pase:**
+
+- ★★ 🔴 **NO MEDIR BYTES DE LICENCIA A TRAVÉS DE `$(curl …)`.** La sustitución de órdenes **elimina el
+  salto de línea final**: mi primera pasada dio `apache/.github` 11.356 B / `43070e2d4e53` y
+  `rust-lang/rust` 1.067 B / `ed52e551bb77`, **un byte menos que los controles de travel 43 y con sha
+  distinto.** Re-medido con `-o fichero` y `wc -c`: **11.357 / `c71d239df917` y 1.068 /
+  `b71bd43a069c`, los dos EXACTOS.** ⇒ **El síntoma es indistinguible de «el texto canónico cambió».**
+- ★ **Trampa de rama reproducida y CORREGIDA antes de publicar:** probé `wp-consent-level-api` sobre
+  `trunk` por costumbre de WordPress y obtuve «ausente en 15 variantes». **`ls-remote` demuestra que
+  `trunk` no existe** (las ramas son `master` y `update-tested-up-to-value`), y sobre `master` el
+  `LICENSE` **está**. **Una ausencia solo vale contra la rama que `ls-remote` devuelve.**
+- ★★ **Quinta colisión de longitud MIT de la flota: 1.073 B dos veces con sha distinto**
+  (`0b2976a43d51`, `45f752d2d77b`).
+- ⚠️ **CONFLICTO ENTRE INDUSTRIAS, no promediado: travel 43 llamó al tamaño crudo de Apache «etiqueta
+  débil utilizable» con 2 muestras y 1 B de dispersión. Mis 4 muestras dan 17 B (11.344–11.361), lo que
+  APOYA al pase 25 de esta KB («la banda de Apache está muerta como detector») y CONTRADICE a travel.**
+- **Controles negativos inventados, los 5 correctamente muertos:** `ccpa-india/dark-patterns-13`,
+  `kftc/dark-pattern-rules`, `eu-commission/digital-fairness-act`, `ftc/negative-option-rule`,
+  `openconsent/dark-pattern-schema`. ⇒ **Los informativos son los dos primeros: ni el único enum
+  vigente del mundo ni el coreano tienen repositorio oficial.**
 ## 2026-12-05 — pase 25: **la banda de bytes de Apache-2.0 ESTÁ MUERTA como detector** (9.723–11.946 B medidos en un solo pase), y `NOASSERTION` en la implementación de referencia del estándar significaba **doble permisiva**
 
 ### 🔴 Retractación de una regla de la propia flota, con la evidencia encima

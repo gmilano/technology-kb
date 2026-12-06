@@ -1,7 +1,7 @@
 ---
 industry: technology
 region: Global
-updated: 2026-12-05
+updated: 2026-12-06
 ---
 
 # 🏭 Verticales de partida — Technology
@@ -815,3 +815,41 @@ buscó plataforma por plataforma**, y queda como trabajo nombrado.
 del deber**, pero **sí tiene la capacidad de romperlo** (`wptexturize`), **y además distribuye en su
 propio directorio el plugin que lo borra**. **La integración no es «instalar el plugin oficial»: es
 auditar el pipeline de publicación completo, que es trabajo de estudio y no de catálogo.**
+
+## Pase 26 (2026-12-06) — el tier vertical del patrón oscuro: **la plataforma que vende es abierta y abundante; el módulo que la hace cancelable NO EXISTE como categoría**
+
+**El patrón que se repite en las cinco plataformas.** Donde hay suministro abierto es en **poner el
+banner de cookies**. Donde no hay nada es en **el flujo de cancelación**, que es justamente lo que
+regulan India (`subscription trap`), Corea (art. 13(6)), la FTC (ROSCA) y la propuesta de DFA (botón
+de cancelación etiquetado y recordatorios de renovación).
+
+| Plataforma | Qué trae de serie para consentimiento | Qué trae para **cancelación / precio completo** | Licencia |
+|---|---|---|---|
+| **WordPress** (la plataforma del plano, como en el pase 25) | ✅ **Mucho**: [`wp-consent-level-api`](https://github.com/WordPress/wp-consent-level-api) (95★, **GPL-2.0**, push 2026-12-01) como API de interoperación entre plugins, y [`fabiodalez-dev/FAZ-Cookie-Manager`](https://github.com/fabiodalez-dev/FAZ-Cookie-Manager) (143★, **GPL-3.0**, push 2026-12-04) | 🔴 **Nada en el núcleo.** WooCommerce Subscriptions tiene piezas sueltas y **GPL-3.0**: [`…-cancel-subscription-confirmation`](https://github.com/woocommerce/woocommerce-subscriptions-cancel-subscription-confirmation) (36★, 2024-05-29), `…-skip-pending-cancel` (21★), `…-cancel-on-refund` (16★) | GPL-2.0 / GPL-3.0 |
+| **Magento / Adobe Commerce** | [`staempfli/magento2-module-cookie-consent`](https://github.com/staempfli/magento2-module-cookie-consent) (15★, **OSL-3.0**, 2020-09-16), `MdnAgency/magento-cookie-consent` (15★, OSL-3.0, 2025-04-28) | 🔴 **Nada** | ⚠️ **OSL-3.0, copyleft fuerte y poco común** |
+| **Drupal** | ⚠️ **El módulo contribuido vive en drupal.org, no en GitHub**: lo que GitHub devuelve son espejos de **0★ y sin licencia**. ⭐ La excepción interesante: `DanePete/drupal-global-privacy-control` (0★, push **2026-12-03**) | 🔴 Nada | n/d |
+| **Odoo** | 🔴 **Prácticamente nada**: `monemasrl/odoo_klaro` (0★, **MIT**, 2022-08-17) y `PrivadoInc/GDPR-Cookie-Consent-Odoo` (1★, **sin licencia**, 2021-02-06) | 🔴 Nada | MIT / ninguna |
+| **Medusa / Shopify** | 🔴 **Cero.** `shopify consent banner app open source` devuelve **0 resultados**; en Medusa no hay plugin de consentimiento | — | — |
+
+⇒ ★★★ **LA FORMA DE LA OPORTUNIDAD, Y ES LA MÁS CONCRETA DEL PASE: las cinco plataformas de comercio
+abierto resuelven el consentimiento y NINGUNA resuelve la cancelación.** Y la cancelación es:
+(a) una de las 13 categorías indias (`subscription trap`), (b) una de las seis coreanas
+(obstrucción de cancelación), (c) el objeto entero de la regla vacada de la FTC —que sigue
+persiguiéndose por la Sección 5 y por ROSCA—, y (d) un requisito explícito de la propuesta de DFA
+(botón de cancelación etiquetado + recordatorio de renovación).
+
+🔴 **UN MÓDULO DE CANCELACIÓN CONFORME, PARAMETRIZADO POR JURISDICCIÓN, PARA WOOCOMMERCE Y MAGENTO, NO
+EXISTE EN NINGUNA LICENCIA.** Es el hueco de suministro mejor definido que ha medido esta KB en los
+pases 22-26: la obligación está enumerada en cuatro jurisdicciones, el objeto es un flujo de UI
+acotado, y el suministro es cero.
+
+⚠️ **CONTADO ANTES DE LLAMARLO HUECO, como ordenó travel 42 (contar los proveedores):** el lado
+**propietario** sí está poblado — OneTrust, Usercentrics/Cookiebot, Didomi, Osano, Sourcepoint,
+TrustArc, CookieYes, Termly, Securiti, Ketch (CMP) y, para suscripciones, Chargebee, Recurly,
+Churnkey y Paddle (que venden *retention flows*, es decir **el flujo de cancelación como producto de
+retención**). ⇒ ★★ **Y ESO ES EL HALLAZGO INCÓMODO DEL TIER VERTICAL: el flujo de cancelación tiene
+mercado, pero se vende como HERRAMIENTA DE RETENCIÓN, es decir OPTIMIZADA PARA EL RESULTADO QUE LA
+NORMA PROHÍBE. No es un mercado ausente; es un mercado cuyo incentivo apunta al lado contrario del
+deber.** Compárese con la quinta forma de retail 28 (mercado absorbido por un lado) y la sexta de
+travel 43 (absorbido por los dos lados de una gestión presencial): **esta es la SÉPTIMA forma de la
+taxonomía de suministro de la flota — MERCADO CON INCENTIVO INVERTIDO.**

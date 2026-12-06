@@ -1,9 +1,44 @@
 ---
 industry: technology
 region: Global
-updated: 2026-12-05
+updated: 2026-12-06
 ---
 
+## 2026-12-06 — pase 26: **el tier que CONSTRUYE la interfaz tiene 5.798★, el que la ESQUIVA 4.356★ y el que la MAPEA AL DEBER tiene 0★ y ninguna licencia** — y lo que recluta código no es la multa, es un hackathon estatal de 40.000 estudiantes
+
+**Plano:** el patrón oscuro y la arquitectura de la elección. **Censo previo: 35 términos, los 35 en
+cero.** ⚠️ **Y la atribución salvó el pase: de las 16 apariciones de `DSA` en esta KB, 14 son
+`ML-DSA` (FIPS 204, pase 15) y ninguna es el art. 25.**
+
+**Lo nuevo esta semana, de primera mano:**
+
+- ★★★ **El gradiente de cinco tiers.** `orestbida/cookieconsent` **5.798★ MIT** (push 2026-12-05) para
+  poner el banner · `cavi-au/Consent-O-Matic` **4.356★** para **responderlo automáticamente** ·
+  `dibollinger/CookieBlock` **228★ MIT** para auditar si miente · `vmarafetti/crit` **8★ MIT** para
+  razonar citando norma · `naman79820/patternguard` **0★ SIN LICENCIA** para mapear a las 13
+  categorías legales. **El cociente construir:mapear es infinito, no grande.**
+- ★★★ **LA LEY NUEVA DE LA FLOTA (novena): un enum recluta código cuando el Estado PAGA por su
+  implementación.** India (13 categorías, 2023) → **`CCPA` en 34 de 466 ficheros clonados**, porque el
+  Departamento de Asuntos del Consumidor puso **40.000 estudiantes y 10 lakh** detrás de ellas en el
+  *Dark Patterns Buster Hackathon*. Corea (**6** categorías, vigentes desde 2025-02-14, **con
+  suspensión de actividad**) → **`KFTC` 0 ficheros, `E-Commerce Act` 0**. **La dureza de la sanción no
+  predice el código.**
+- ★★★ **Y el corolario amargo: el suministro tiene forma de hackathon.** 11 de 12 detectores **sin
+  licencia**, máximo 8★, mediana abandonada en meses. **Volumen de participación no es suministro
+  adoptable.**
+- ★★★ **El techo del tier es de DATOS, no de modelo:** el corpus de Mathur et al. (CSCW 2019, 1.818
+  filas) **no tiene una sola fila para 5 de las 13 categorías obligatorias**, y **el 64% de sus filas
+  mapean a UNA** (`false urgency`). ⇒ **Todo «detector de las 13» es un detector de urgencia falsa con
+  trece etiquetas.**
+- ★★★ **El tier agéntico INVIERTE a travel 43:** aquí la única pieza agéntica es **la única que cita
+  norma por artículo** (DSA art. 25, FTC, EAA con techo de €3 M). ⚠️ **Pero una de sus dos citas es a
+  la regla *click-to-cancel*, VACADA el 2025-07-08. Citar no es estar vigente: pregunta DESDE CUÁNDO.**
+- ★★ **`NOASSERTION` no es «sin licencia», 2.ª y 3.ª confirmación: `Consent-O-Matic` (4.356★) es MIT en
+  fichero y `kiprotect/klaro` (1.530★) es BSD-3.** ✅ **5.886★ de software permisivo que la metadata
+  escondía.**
+- ★★ **Hueco lingüístico CERRADO en cuatro idiomas** con controles negativos limpios: **coreano 17 >
+  japonés 10 > chino 6 > árabe 1**. ⚠️ **Y el coreano lidera el tier mientras Corea tiene cero citas de
+  su propia ley: hay ley y hay desarrolladores, y no se han encontrado.**
 ## 2026-12-05 — pase 25: **el tier que BORRA la marca tiene 29.737★, el que la PONE tiene 463★ y el que la MAPEA AL DEBER tiene 3★** — y el borrador nació NUEVE DÍAS después del deber
 
 **Plano:** la **procedencia del contenido y el etiquetado de lo generado por IA** — quién debe marcar,

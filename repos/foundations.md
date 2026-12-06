@@ -1,7 +1,7 @@
 ---
 industry: technology
 region: Global
-updated: 2026-12-05
+updated: 2026-12-06
 ---
 
 # 🏗️ Repos fundacionales — Technology
@@ -2015,3 +2015,54 @@ defecto, **tres imágenes («suficiente para mostrar qué pasa, no para dar porc
 que exigen cuenta (Imagify, ShortPixel, Optimole, TinyPNG, LiteSpeed) **no se midieron**. **Los
 resultados de imagen están en una carpeta `results/` y un artículo enlazado que NO se pudieron leer
 desde esta sesión** — queda como hueco nº 2.
+
+## Pase 26 (2026-12-06) — el substrato del **patrón oscuro**: **14 filas reales**, el tier de construcción es permisivo y abundante, y **la especificación normativa del plano no tiene licencia**
+
+**Cómo leer esta tabla.** El substrato de este plano está **invertido** respecto al de los pases 22-25:
+lo que abunda y es adoptable es **la pieza que CREA la interfaz regulada** (banners, gestores de
+consentimiento, flujos de suscripción). Lo escaso es la que la **audita**. Todas las licencias
+**leídas por bytes del fichero en disco con sha256**, controles `apache/.github` = 11.357 B /
+`c71d239df917` y `rust-lang/rust` LICENSE-MIT = 1.068 B / `b71bd43a069c`, **los dos reproducen**
+(ver tendencia 99 para el byte que casi se publica mal). `ls-remote` vivo el 2026-12-06 en las 14.
+
+### Tier que CONSTRUYE la interfaz regulada — abundante, permisivo, vivo
+
+| Repo | Licencia (bytes, sha256) | ★ | Último push | Papel |
+|---|---|---|---|---|
+| [orestbida/cookieconsent](https://github.com/orestbida/cookieconsent) | **MIT** (1.072 B, `e3cf4e09e007`) | **5.798★** | **2026-12-05** | ⭐⭐ **El flagship del plano.** Gestor de consentimiento en JS puro, sin dependencias. Nacido 2020-07-25, push de ayer |
+| [c15t/c15t](https://github.com/c15t/c15t) | **Apache-2.0** (11.358 B, `cfc7749b96f6`) | **2.063★** | **2026-12-05** | ⭐ El moderno: React/Next/Vue, rama por defecto `canary`. Nacido 2025-01-13 — **2.063★ en 23 meses** |
+| [AmauriC/tarteaucitron.js](https://github.com/AmauriC/tarteaucitron.js) | **MIT** (1.074 B, `2dc7ae1b360f`) | 1.064★ | 2026-11-27 | El francés, con catálogo de servicios por proveedor. Es el que más se parece a un CMP completo |
+| [kiprotect/klaro](https://github.com/kiprotect/klaro) | ***!!!* **BSD-3-Clause** (1.658 B, `77e99125636b`) — API dice `NOASSERTION`** | 1.530★ | 2025-03-27 | ⚠️ **Adoptable, y la metadata lo oculta** (tendencia 97). Sin tocar desde marzo de 2025 |
+| [Mastermindzh/react-cookie-consent](https://github.com/Mastermindzh/react-cookie-consent) | **MIT** | 637★ | 2026-11-30 | El de React más veterano (nacido 2018-02-01) y sigue vivo |
+| [Alex-D/Cookies-EU-banner](https://github.com/Alex-D/Cookies-EU-banner) | **MIT** | 446★ | 2026-10-29 | 1 kB. Útil cuando el requisito es peso, no funcionalidad |
+| [segmentio/consent-manager](https://github.com/segmentio/consent-manager) | **MIT** (1.073 B, `45f752d2d77b`) | 345★ | 2024-04-03 | ⚠️ **Abandonado hace dos años.** Lo incluyo porque aparece primero en `consent management` y hay que saber que está muerto |
+| [hypershiphq/react-cookie-manager](https://github.com/hypershiphq/react-cookie-manager) | **MIT** | 281★ | 2026-11-18 | Bloqueo de rastreadores incorporado, que es lo que casi ninguno hace |
+
+### Tier del ESTÁNDAR — y aquí está el problema de licencia del plano
+
+| Repo | Licencia (bytes, sha256) | ★ | Último push | Papel |
+|---|---|---|---|---|
+| [InteractiveAdvertisingBureau/GDPR-Transparency-and-Consent-Framework](https://github.com/InteractiveAdvertisingBureau/GDPR-Transparency-and-Consent-Framework) | 🔴 **SIN LICENCIA — ausente en 15 variantes sobre `master`, entre 57 ramas vivas** | **954★** | 2026-11-25 | 🔴 **El TCF: la especificación de consentimiento de facto de Europa, y no tiene permiso expreso** (tendencia 98) |
+| [InteractiveAdvertisingBureau/iabtcf-es](https://github.com/InteractiveAdvertisingBureau/iabtcf-es) | **Apache-2.0** (11.361 B, `bdd1d336d8c3`) | 156★ | 2026-11-03 | ✅ La implementación de referencia **sí** es adoptable. Codifica/decodifica la cadena TC |
+| [appnexus/cmp](https://github.com/appnexus/cmp) | **Apache-2.0** (11.344 B, `52f628ca71fa`) | 83★ | 2022-12-09 | ⚠️ Implementación de referencia de CMP, **muerta desde 2022**. Valor histórico |
+| [WordPress/wp-consent-level-api](https://github.com/WordPress/wp-consent-level-api) | **GPL-2.0** (declarada en `readme.txt`; `LICENSE` presente en **`master`**, **no existe `trunk`**) | 95★ | 2026-12-01 | ⚠️ **Trampa de rama documentada en la tendencia 101.** API para que los plugins de consentimiento interoperen |
+
+### Tier del CORPUS — una sola fila, y es el cuello de botella de todo el plano
+
+| Repo | Licencia (bytes, sha256) | ★ | Último push | Papel |
+|---|---|---|---|---|
+| [aruneshmathur/dark-patterns](https://github.com/aruneshmathur/dark-patterns) | 🔴 **GPL-3.0** (**94.216 B**, `cb8f1fd6fb65`) | 141★ | **2019-08-06** | 🔴🔴 **El corpus etiquetado de referencia del plano — «Dark Patterns at Scale», CSCW 2019, Princeton. 1.818 filas. Y es el peor activo imaginable para un entregable comercial: GPL-3.0, SIETE AÑOS sin un commit, y 5 de las 13 categorías legales no tienen NI UNA FILA (tendencia 95).** ⚠️ Su `LICENSE` de **94.216 B** es ~2,7x el texto canónico de GPL-3.0: **anomalía declarada, no diagnosticada** |
+
+**Catorce filas, las catorce con repo real, licencia verificada y `ls-remote` vivo.** No hay quince:
+🔴 **el tier de detección NO APORTA SUBSTRATO porque 11 de sus 12 piezas no tienen licencia** (están
+en `agents/top.md` con esa advertencia, no aquí). **Prefiero 14 filas usables a 26 con la mitad
+inadoptable.**
+
+> **Lectura para un ingeniero que arranca mañana:** construir el banner →
+> [`orestbida/cookieconsent`](https://github.com/orestbida/cookieconsent) (MIT) o
+> [`c15t/c15t`](https://github.com/c15t/c15t) (Apache-2.0) si el stack es React. Hablar TCF →
+> [`iabtcf-es`](https://github.com/InteractiveAdvertisingBureau/iabtcf-es) (Apache-2.0), **pero sin
+> copiar texto de la especificación al entregable**. Auditar lo construido →
+> [`CookieBlock`](https://github.com/dibollinger/CookieBlock) (MIT) y
+> [`gpc-web-crawler`](https://github.com/privacy-tech-lab/gpc-web-crawler) (MIT). **Entrenar un
+> clasificador propio: NO, hasta resolver el corpus — ver Receta 41.**

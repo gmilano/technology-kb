@@ -1,7 +1,7 @@
 ---
 industry: technology
 region: Global
-updated: 2026-12-05
+updated: 2026-12-06
 ---
 
 # 🧩 Patrones de composición — Technology
@@ -2881,3 +2881,134 @@ sola pieza construida.**
 español explícita). **Colombia** — aparece el **PL 025/2026** con clasificación por niveles de riesgo,
 **pero ninguna fuente le atribuye un artículo de etiquetado**. **Argentina, Perú y Centroamérica no
 localizados.** **Son huecos de medición y se dicen así, porque el silencio se confunde con cobertura.**
+
+## Receta 38 — **El certificado de autoauditoría indio: el único deber del mundo que ya pide un ENTREGABLE PUBLICABLE** *(nueva, pase 26 — la receta de APAC, y la de mayor valor inmediato)*
+
+**Por qué esta primero.** Las Consumer Protection (E-Commerce) (Amendment) Rules, notificadas el
+**2026-09-09**, obligan a toda entidad de comercio electrónico a hacer una **autoauditoría anual** y a
+**mostrar de forma destacada un certificado** que declare la plataforma libre de patrones oscuros
+(fuente secundaria nombrada; texto primario no leído, hueco 1). ⇒ **Es un RELOJ con un ARTEFACTO
+PÚBLICO al final, que es el objeto que esta flota ya sabe modelar** (cf. el registro de piscinas de
+NSW en travel 43, la etiqueta de GB 45438 en el pase 25).
+
+**Cableado, con piezas verificadas este pase:**
+
+1. **Inventario de superficie.** [`privacy-tech-lab/gpc-web-crawler`](https://github.com/privacy-tech-lab/gpc-web-crawler)
+   (MIT, 14★, push 2026-12-05) como esqueleto de rastreo — es el único rastreador de cumplimiento
+   vivo y permisivo del plano. Se le cambia la señal observada: en vez de Global Privacy Control,
+   las ocho categorías con dato (ver paso 3).
+2. **Clasificación del texto de interfaz.** [`yamanalab/why-darkpattern`](https://github.com/yamanalab/why-darkpattern)
+   (**Apache-2.0**, 5★) — **la única pieza del tier de detección con licencia permisiva y respaldo
+   citable** (IEEE BigData 2023). Da además explicabilidad, que es lo que un certificado necesita.
+3. ***!!!* **EL PASO QUE DECIDE LA RECETA Y QUE CASI TODO EL MUNDO SE SALTARÁ: declarar el alcance en
+   8 de 13, no en 13.** Por la tendencia 95, el corpus de Mathur no tiene **ni una fila** para
+   `bait and switch`, `disguised advertisement`, `nagging`, `SaaS billing` ni `rogue malware`. **Esas
+   cinco se auditan por REVISIÓN HUMANA GUIADA, no por clasificador.** El crucigrama
+   `report/mapping_mathur_to_ccpa.md` de [`naman79820/patternguard`](https://github.com/naman79820/patternguard)
+   dice exactamente qué mapea limpio y qué no. 🔴 **Un certificado que declare cobertura de 13/13
+   apoyado en este corpus es una declaración falsa, y la declaración es pública y firmada.**
+4. **Capa agéntica de informe.** [`vmarafetti/crit`](https://github.com/vmarafetti/crit) (MIT, 8★)
+   como patrón de salida: severidad + esfuerzo + etiqueta de audiencia + cita de la norma al pie.
+   ⚠️ **Con el campo que `crit` NO tiene: `valid_from`/`valid_until` por cada norma citada**
+   (tendencia 96).
+5. **Evidencia.** Captura por caso, como hace `patternguard` en `report/screenshots/`. El certificado
+   es público: la evidencia tiene que sobrevivir a que alguien la mire.
+
+**Entregable:** autoauditoría anual + certificado mostrable + expediente de evidencia, con el alcance
+honesto (8 automatizadas / 5 humanas) escrito en el propio certificado.
+
+## Receta 39 — **El reloj de la lista negra europea: diez prácticas, cero código, y una ventana de 25 días** *(nueva, pase 26 — la receta de EMEA)*
+
+**El hecho.** La Comisión propuso el **Digital Fairness Act el 2026-11-11** (COM(2026) 1100): sustituye
+la UCPD de 2005 por un **Reglamento directamente aplicable**, prohíbe el diseño de interfaz que
+manipule, y trae una **lista negra de diez prácticas desleales en toda circunstancia** (Anexo I,
+Parte III, puntos 53 a 62), con multas de **hasta el 6% del volumen de negocios mundial**. Es una
+**propuesta**: Parlamento y Consejo pueden cambiarla.
+
+🔴 **Y el dato de primera mano que convierte esto en proyecto: `Digital Fairness` aparece en 0 de los
+466 ficheros clonados, `UCPD` en 0 y `Unfair Commercial` en 0.** La norma que gobierna HOY en Europa
+—la UCPD, con 21 años— **no ha reclutado una línea de código**, y la que viene tampoco todavía.
+
+**Cableado:**
+
+1. **No empezar por la norma: empezar por el art. 25 del DSA, que YA está vigente.** Prohíbe las
+   interfaces que engañen, **sin definir** qué cuenta como patrón oscuro, y el art. 25(3) permite a la
+   Comisión emitir orientación sobre prácticas concretas —entre ellas **pedir repetidamente una
+   elección ya hecha** y **hacer la terminación más difícil que la suscripción**. ⇒ **Esas dos son
+   accionables hoy sin esperar al DFA, y son las mismas que regulan India y Corea.**
+2. **Construir sobre** [`c15t/c15t`](https://github.com/c15t/c15t) (**Apache-2.0**, 2.063★, push
+   2026-12-05) si el stack es React/Next, o [`orestbida/cookieconsent`](https://github.com/orestbida/cookieconsent)
+   (**MIT**, 5.798★) si es JS puro.
+3. **Hablar TCF con** [`iabtcf-es`](https://github.com/InteractiveAdvertisingBureau/iabtcf-es)
+   (**Apache-2.0**, 11.361 B). 🔴 **Y NO copiar texto de la especificación al anexo del cliente: el
+   repo del TCF no tiene licencia** (tendencia 98). Citarlo por URL y versión, no reproducirlo.
+4. **Probar la retirada del consentimiento, no solo su obtención.** Es donde, según fuente de baja
+   autoridad marcada como tal, **el 53% de los CMP falla**. Se mide con
+   [`CookieBlock`](https://github.com/dibollinger/CookieBlock) (MIT): compara el propósito
+   **declarado** de cada cookie con el **efectivamente colocado**.
+5. **Control adversario gratis:** instalar [`Consent-O-Matic`](https://github.com/cavi-au/Consent-O-Matic)
+   (**MIT en fichero**, 4.356★) contra el propio banner. ⭐ **Si una extensión académica de Aarhus
+   puede rechazar automáticamente el diálogo, el diálogo no está imponiendo una elección genuina —
+   está imponiendo FRICCIÓN. Es el mejor test negativo del plano y es gratis.**
+
+## Receta 40 — **North America: el deber sin regla, y por qué el entregable es un EXPEDIENTE y no un validador** *(nueva, pase 26 — la receta de North America)*
+
+**El hecho, y es contraintuitivo.** La *Negative Option Rule* («click-to-cancel») de la FTC **fue
+vacada íntegramente por el Octavo Circuito el 2025-07-08** por un defecto de procedimiento (la FTC
+omitió el análisis regulatorio preliminar exigido). El 16 CFR 425 se **recodificó a su texto previo
+con efecto 2026-02-12** (91 FR 6507). La FTC **reabrió** el procedimiento en marzo de 2026 con un
+aviso previo; **el plazo de comentarios cerró el 2026-04-13 y no se ha publicado propuesta desde
+entonces.**
+
+⇒ 🔴 **LA CONSECUENCIA DE ARQUITECTURA: en Estados Unidos hay DEBER (Sección 5 de la FTC Act, ROSCA, y
+leyes estatales de cancelación) y NO HAY REGLA ENUMERADA. No se puede escribir un validador contra una
+lista que no existe.** Por eso aquí el entregable cambia de tipo: **no es un chequeador, es un
+expediente defendible.**
+
+**Cableado:**
+
+1. **Capturar el flujo, no puntuarlo.** Grabación paso a paso del alta y de la baja, con sellos de
+   tiempo y número de pantallas de cada una. **La métrica que importa es comparativa: pasos para
+   suscribirse contra pasos para cancelar.** Es la formulación del art. 25(3) del DSA y sirve igual
+   como prueba ante la Sección 5.
+2. **Señal de opt-out verificable:** [`gpc-web-crawler`](https://github.com/privacy-tech-lab/gpc-web-crawler)
+   (MIT) para demostrar que **Global Privacy Control** se respeta. California exige atender la señal
+   y su reglamento de privacidad está vigente desde **2026-01-01**.
+3. **Informe con cita y fecha:** [`crit`](https://github.com/vmarafetti/crit) (MIT) ⚠️ **corrigiendo
+   su cita caduca: donde dice «FTC click-to-cancel», el expediente debe decir «FTC Act §5 y ROSCA»,
+   porque la regla está vacada** (tendencia 96).
+4. **Estado por estado**, no federal: las leyes estatales de cancelación siguen vigentes y son el
+   riesgo real mientras la regla federal no vuelva.
+
+⚠️ **NO VERIFICADO Y NO CITADO COMO HECHO: una multa de 632.500 USD a Honda por patrón oscuro aparece
+en una sola fuente secundaria. No se usa.**
+
+## Receta 41 — **El guardarraíl del plano: por qué un clasificador de patrones oscuros NO debe devolver «CONFORME»** *(nueva, pase 26 — y es la receta que evita el incidente)*
+
+**El problema, en una línea.** Las 13 categorías indias y las 10 de la lista negra europea **no son
+decidibles desde la interfaz sola.** `false urgency` requiere saber si la urgencia es **falsa** —es
+decir, el stock real—; `bait and switch` requiere saber qué se prometió; `disguised advertisement`
+requiere saber quién pagó. **Un modelo que solo ve el DOM no puede decidirlas.**
+
+**Las tres reglas, y la tercera es la que un equipo se salta:**
+
+1. **El verdicto por defecto es `INDETERMINADO`, no `CONFORME`.** Mismo razonamiento que la Receta 136
+   de travel (un agente que ve un solo sensor de cloro no puede concluir conformidad): **un detector
+   que ve un contador en cuenta atrás ha detectado un CONTADOR, no una urgencia falsa.** Solo puede
+   afirmar «urgencia falsa» si se le aporta el stock real como segunda entrada.
+2. **Nunca emitir conformidad sobre las cinco categorías sin corpus** (`bait and switch`,
+   `disguised advertisement`, `nagging`, `SaaS billing`, `rogue malware`). **Sin dato de
+   entrenamiento, el modelo no está midiendo: está adivinando con tono de medida** (tendencia 95).
+3. 🔴 ***!!!* **LA REGLA QUE SALE DE ESTE PASE Y QUE ES LA MÁS RELEVANTE PARA AI STUDIOS: el generador
+   de interfaz es parte del plano.** Hay literatura de 2026 que mide patrones engañosos en
+   **componentes de comercio electrónico generados por LLM** (*«Deception at Scale: Deceptive Designs
+   in 1K LLM-Generated Ecommerce Components»*, arXiv 2502.13499 — **leído solo por título y resumen de
+   búsqueda, declarado en el registro de huecos**). ⇒ **Si un estudio genera la tienda con un agente,
+   el agente puede estar produciendo la infracción que otro agente audita después. El control
+   pertenece al momento de la GENERACIÓN, no solo al de la auditoría: la lista negra de diez y las
+   trece categorías deben estar en el prompt del generador, no únicamente en el checklist del
+   revisor.**
+
+**Entregable del guardarraíl:** una tabla de tres columnas —categoría legal · decidible desde el DOM
+(sí/no/necesita entrada X) · origen del dato de entrenamiento— adjunta a cualquier propuesta de
+detección. **Sin esa tabla, el cliente no puede saber qué compró.**

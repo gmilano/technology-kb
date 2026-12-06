@@ -1,7 +1,7 @@
 ---
 industry: technology
 region: Global
-updated: 2026-12-05
+updated: 2026-12-06
 ---
 
 # 🎯 Agentes AI — Technology
@@ -1159,3 +1159,49 @@ tiene **29.737★**. **La ley es un acelerador de ambas capas y de la equivocada
 tratan de **procedencia de software** (quién compiló, qué dependencias, a quién se notifica un CVE).
 Este trata de **procedencia de contenido** (si un píxel o un carácter salió de un modelo). Cero solape
 de vocabulario, comprobado con palabra completa: `C2PA` 0, `XMP` 0, `IPTC` 0, `CAWG` 0 antes de este pase.
+
+## Pase 26 (2026-12-06) — el plano del **patrón oscuro y la arquitectura de la elección**: el tier que **construye** la interfaz tiene 5.798★, el que la **esquiva** 4.356★, el que la **audita** 228★ y el que la **mapea al deber** tiene **0★** — y el deber está enumerado en **19 categorías vigentes**, ninguna de ellas europea
+
+**Qué es este plano.** El deber de **no manipular la interfaz**: diálogos de consentimiento, flujos de
+cancelación, precios que se revelan a cuentagotas, opciones premarcadas y urgencia inventada. Es el
+plano donde la obligación recae sobre el **diseño**, no sobre el dato ni sobre el modelo.
+
+🔴 **FRONTERA DECLARADA, y sin ella este plano no es nuevo.** No es el **pase 17** (el aviso: la capa
+agéntica envuelve la CONSULTA), no es el **pase 19** (cartera de identidad), no es el **pase 23**
+(garantía de edad, que también es arquitectura de la elección pero cuyo objeto es la EDAD del sujeto)
+y no es el **pase 25** (procedencia del contenido). Censo previo a cualquier búsqueda: **35 términos
+del plano, los 35 en CERO** (`dark pattern`, `patrón oscuro`, `deceptive design`, `choice
+architecture`, `nudge`, `Consent-O-Matic`, `CookieBlock`, `cookie banner`, `click-to-cancel`,
+`negative option`, `drip pricing`, `confirmshaming`, `Digital Fairness Act`, `UCPD`, `basket
+sneaking`, `false urgency`, `nagging`, `forced action`, `interface interference`, `trick question`,
+`subscription trap`, `roach motel`, `consent management`, `TCF` y 11 más).
+
+⚠️ **Y LA ATRIBUCIÓN DE LOS VECINOS ES LO QUE LEGITIMA EL PASE, PORQUE UNO DE ELLOS ES UNA TRAMPA.**
+`DSA` da 16 apariciones en esta KB y **14 son `ML-DSA`** —el algoritmo de firma de FIPS 204 del pase
+15—, no la Digital Services Act. Las **2** restantes (`intel/market.md:1416` y `:1776`) son el art.
+28 y la obligación lingüística, **no el art. 25**, que es la prohibición de patrones oscuros. El
+único `cookie` de la KB (`agents/top.md:1084`) es el propio censo del pase 25 **declarándolo en
+cero**. ⇒ 🔴 **En una KB de 26 pases, un acrónimo de tres letras puede estar «cubierto» por otro
+dominio entero. Atribuir línea por línea, como ordenó travel 43.**
+
+### El tier de agentes, y hay que decir cómo es antes de la tabla
+
+**No hay un tier agéntico maduro: hay un tier de HACKATHON.** De las **12** piezas de detección que
+medí, **11 NO TIENEN LICENCIA** y la única con MIT tiene **0★**. El máximo del tier es **8★**. Esto
+no es una queja, es el hallazgo: más abajo se explica por qué existen tantas y por qué ninguna sirve.
+
+| Nombre | Repo | Licencia | ★ | Último push | Qué hace y por qué está aquí |
+|---|---|---|---|---|---|
+| **crit** | [vmarafetti/crit](https://github.com/vmarafetti/crit) | **MIT** (1.075 B, `f93965715c6e`) | 8★ | 2026-06-01 | ⭐ **Skill agéntica para Claude Code**: auditoría de diseño en seis lentes, una de ellas *dark-pattern scan* explícito (Roach Motel, Forced Continuity, Confirmshaming, Hidden Costs, Preselection, Sneak-into-Basket, Disguised Ads). **LEÍDO LÍNEA A LÍNEA: es la ÚNICA pieza del plano que cita norma por artículo** — marca Critical cuando aplica **DSA art. 25** o la exposición *click-to-cancel* de la FTC, y calibra contra la **European Accessibility Act** («enforceable since June 28, 2025, penalties up to €3M»). ⚠️ **Y una de esas dos citas es a una regla VACADA: ver tendencia 96** |
+| **PatternGuard** | [naman79820/patternguard](https://github.com/naman79820/patternguard) | 🔴 **SIN LICENCIA** (15 variantes en `main`) | **0★** | 2026-10-24 | **La pieza que hace el trabajo jurídico del plano y nadie ha estrellado.** Extensión Chrome que mapea lo detectado a **las 13 categorías de la CCPA india**. **CLONADO (118 ficheros):** su enum real en código es `basket_sneaking` (76), `false_urgency` (52), `interface_interference` (32), `trick_question` (31), `forced_action` (15), `nagging` (6), `disguised_advertisement` (4), `bait_and_switch` (4). Trae `report/mapping_mathur_to_ccpa.md`, **el crucigrama taxonomía-académica → enum-legal del que sale la tendencia 95** |
+| **DarkLens** | [hardikpatel29/DarkLens](https://github.com/hardikpatel29/DarkLens) | 🔴 **SIN LICENCIA** | 0★ | 2026-09-16 | Marco explicable de tres motores: reglas sobre DOM + clasificador NLP + detector de visión. Nacido 2026-08-01. **Arquitectura correcta, licencia inexistente** |
+| **DarkLens-MCP-Server** | [Manavarya09/DarkLens-MCP-Server](https://github.com/Manavarya09/DarkLens-MCP-Server) | 🔴 **SIN LICENCIA** | 7★ | 2026-04-06 | El único **servidor MCP** del plano. Nacido 2026-02-05, sin tocar desde abril. ⚠️ **Mismo nombre que el anterior y distinto autor: no son el mismo proyecto** |
+| **why-darkpattern** | [yamanalab/why-darkpattern](https://github.com/yamanalab/why-darkpattern) | **Apache-2.0** (11.357 B, `c71d239df917`) | 5★ | 2024-01-10 | ✅ **La única pieza del tier con licencia permisiva Y respaldo académico citable**: *«Why is the User Interface a Dark Pattern?»*, IEEE BigData 2023 (Yamana Lab, Waseda). **Su Apache-2.0 es byte y sha IDÉNTICA al control `apache/.github`** |
+| **CookieBlock** | [dibollinger/CookieBlock](https://github.com/dibollinger/CookieBlock) | **MIT** (1.076 B, `6136e7d6d5b5`) | **228★** | 2023-12-08 | **El techo de estrellas del tier de auditoría.** Clasifica cookies por **propósito declarado** con ML y hace cumplir la elección del usuario — es decir, audita si el banner **miente**. ⚠️ **Sin tocar desde 2023-12-08: tres años** |
+| **gpc-web-crawler** | [privacy-tech-lab/gpc-web-crawler](https://github.com/privacy-tech-lab/gpc-web-crawler) | **MIT** (1.073 B, `0b2976a43d51`) | 14★ | **2026-12-05** | ⭐ **El más VIVO del tier (push de ayer).** Rastreador de cumplimiento de **Global Privacy Control**: comprueba si el sitio respeta la señal de opt-out. Es el patrón de medición reutilizable: **señal enviada contra comportamiento observado** |
+| **Consent-O-Matic** | [cavi-au/Consent-O-Matic](https://github.com/cavi-au/Consent-O-Matic) | ***!!!* **MIT** (1.186 B, `5a84e9561317`) — la API dice `NOASSERTION`** | **4.356★** | 2026-02-07 | **El tier de ELUSIÓN, y es el segundo artefacto más estrellado del plano.** Extensión de la Universidad de Aarhus que **responde automáticamente** los diálogos de consentimiento. ⚠️ **No es una pieza de cumplimiento: existe porque el cumplimiento falló.** ✅ **Y es ADOPTABLE: ver tendencia 97** |
+
+**Nueve filas, las nueve con repo real, licencia leída por bytes y `ls-remote` vivo el 2026-12-06.**
+No hay una décima: **no la relleno.** Lo que falta en este plano no es volumen de detectores —hay
+docenas— sino **una sola pieza licenciada que una la detección con el deber auditado**, y la tendencia
+94 explica exactamente por qué no existe.
