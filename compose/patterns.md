@@ -3102,3 +3102,48 @@ que nunca lo miró.**
 «conforme a X» en un pliego sin revisión y sin fecha. Es la misma exigencia que el pase 26 impuso
 para las normas vacadas («preguntar DESDE CUÁNDO»), aplicada al otro extremo del ciclo de vida:
 aquí hay que preguntar HASTA CUÁNDO.**
+
+## Receta 45 — **El cumplidor del lado del corredor: ingestar la lista DROP, casar por hash y reportar estado por ítem** *(nueva, pase 28 — la receta base del plano)*
+
+**El comprador.** El corredor de datos **registrado** en California, que desde 2026 tiene que acceder a DROP con una cadencia fija, procesar cada solicitud en plazo y **reportar un estado por cada ítem**. No es un comprador de informes: es un obligado con multa **por solicitud y por día**.
+
+**Por qué esta receta existe.** La parte difícil del deber no es la integración, es que **la lista viene hasheada**: si tu normalización no es byte-exacta la del Estado, **no cruza nada y el incumplimiento es silencioso**. Esa parte está resuelta y es MIT.
+
+**Las piezas, con su licencia.**
+1. **Núcleo de normalización y hashing:** [`mlaass/drop-hash`](https://github.com/mlaass/drop-hash) (**MIT**, 0★, cero dependencias, Node ≥20). Implementa la **spec DROP v1.3.0 (2026-11-19)**: `hashSingle`, `hashNDZ`, `hashNameVIN`, `uploadFileName`.
+2. **Catálogo / linaje:** [`datahub-project/datahub`](https://github.com/datahub-project/datahub) (**Apache-2.0**, 13.054★). Responde «¿en qué almacén vive este correo, este teléfono, este MAID?». **Sin esto no hay supresión demostrable.** Alternativa Java: [`apache/atlas`](https://github.com/apache/atlas) (**Apache-2.0**).
+3. **Marco de privacidad y orquestación:** [`ethyca/fides`](https://github.com/ethyca/fides) (**Apache-2.0**, 485★, Python). Es donde vive el flujo de solicitud y el registro de lo hecho.
+4. **Verificador independiente:** [`privacy-tech-lab/gpc-web-crawler`](https://github.com/privacy-tech-lab/gpc-web-crawler) (**MIT**) con su patrón **señal enviada contra comportamiento observado**, reaprovechado para comprobar que la supresión se sostuvo.
+
+**El cableado.** `drop-hash` normaliza y hashea **tus** identificadores con las reglas del Estado → cruzas contra el fichero DROP descargado → DataHub resuelve **en qué sistemas** vive cada cruce → Fides ejecuta y **registra** la supresión por sistema → se emite el **estado por ítem** y se archiva la evidencia.
+
+🔴 **Los cuatro guardarraíles que deciden si el entregable aguanta una auditoría.**
+- **Orden de operaciones del teléfono:** quitar la extensión (`ext. 123`, `x123`, `#123`) **ANTES** de eliminar no-dígitos, y **después** quedarse con los últimos 10. Al revés se obtienen 7 dígitos y **ningún cruce**.
+- **ZIP:** ZIP+4 a cinco, **ceros iniciales caídos** (`00712345` → `71234`), todo-ceros → `0`, y **postal canadiense conserva letras** (`M1B 1A1` → `m1b1a`).
+- **Nombres:** NFKC, minúsculas, acentos fuera, **griego y cirílico transliterados** (`Щукин-Юрьев` → `shchukinyurev`) pero **hebreo y chino tal cual**. Un pipeline que «normalice todo a ASCII» **destruye** los dos últimos.
+- **Claves compuestas (NDZ, NameVIN):** hashear **cada parte**, concatenar los **Base64** y **volver a hashear**. Hashear el texto concatenado da otro valor. Y **Base64 del digest crudo, no hex**.
+
+⚠️ **El defecto conocido, que hay que manejar explícitamente:** uno de los vectores VIN publicados trae **45 caracteres** donde Base64 de SHA-256 tiene **44**. **No lo trates como fallo de tu código.** La única implementación abierta lo desactiva y sólo comprueba la normalización.
+⚠️ **No verificado por esta KB:** que los 49 vectores *pasen* (se contaron estáticamente, **no se ejecutaron**), y el texto primario de la especificación (`privacy.ca.gov` está fuera de los dominios de red permitidos a esta sesión).
+
+## Receta 46 — **El inventario regional de corredores: por qué hay que construirlo y no heredarlo** *(nueva, pase 28)*
+
+**El problema, medido y no supuesto.** Las listas abiertas son **estadounidenses**: de los **1.160** hosts únicos del repo de 4.752★, **839 son `.com`**, `.uk` **24**, `.de` **13**, `.ca` **12**, y **`.jp`/`.kr`/`.br`/`.mx`/`.cl` no figuran en la distribución**. En `Scrubbr` (149 hosts) son **100 % `.com`**. **Y encima la mejor lista es CC BY-NC-SA 4.0: no comercial.** ⇒ **Doble bloqueo para un proyecto en EMEA, APAC o LATAM: la lista no te sirve por cobertura NI por licencia.**
+
+**Qué se toma y qué no.** Se toma el **runner** —[`stephenlthorn/auto-identity-remove`](https://github.com/stephenlthorn/auto-identity-remove) (**MIT**, 912★, y el único con módulo DROP propio: `lib/drop.js`) o [`gary23w/f-ck_data_brokers`](https://github.com/gary23w/f-ck_data_brokers) (**MIT**, 4.752★)— y **no se toma la lista**. El inventario se construye desde **fuente pública estatal**: los registros obligatorios de **California, Vermont, Texas y Oregon**, que es información pública y no arrastra licencia no comercial.
+
+**Por qué es trabajo y no un script.** Los cuatro registros no comparten esquema ni identificador, así que el inventario es **una tabla de correspondencia con una clave propia**, más la decisión —explícita— de qué cuenta como «el mismo corredor» en dos estados. [`clening/databroker-monitor`](https://github.com/clening/databroker-monitor) (**MIT**, 1★) ya vigila el registro de la CPPA y sirve de punto de partida para **uno** de los cuatro.
+
+⚠️ **Y el límite honesto:** para EMEA no existe registro equivalente que enumere corredores, así que ahí el inventario **no se extrae: se investiga**. Eso es alcance de proyecto, no de herramienta.
+
+## Receta 47 — **El guardarraíl: por qué un agente NO debe afirmar «suprimido» ni «cubierto por DROP»** *(nueva, pase 28 — y es la receta que evita el incidente)*
+
+**El riesgo concreto, con su evidencia.** El tier agéntico de este plano **no cita la ley**: [`AKCodez/identity-eraser`](https://github.com/AKCodez/identity-eraser) (110★) es una ***skill* de Claude Code** y da **estatuto 0**; el runner de **4.752★** da **estatuto 0** en 71 ficheros. ⇒ **Un agente construido sobre estas piezas tiene la mecánica y no tiene la norma.**
+
+🔴 **Las cuatro afirmaciones que el agente NO puede emitir.**
+1. **«Suprimido».** Un cruce de hash dice que **un identificador coincide**, no que el registro se borró. El estado por ítem lo produce **el sistema de almacenamiento**, no el casador.
+2. **«Cubierto por DROP».** La cobertura depende de **registro, estado y fecha**, y la fecha operativa está **en conflicto entre fuentes** (2026-08-01 para procesar, primer ciclo completo exigido al 2026-10-29, envío de consumidores desde 2026-01-01). **El agente cita el conflicto o se calla.**
+3. **«Conforme».** Hay **cuatro** regímenes estatales de registro con **multas y topes distintos** y plazos propios; «conforme» sin jurisdicción es una afirmación vacía.
+4. **«Esta lista es reutilizable».** Las dos mejores son **CC BY-NC-SA 4.0**. Un agente que incorpore esa lista a un entregable comercial **crea un problema de licencia**, no de privacidad.
+
+**El patrón de implementación.** Tres estados y nunca dos: **`CRUCE` / `SIN CRUCE` / `INDETERMINADO`**. `INDETERMINADO` es obligatorio cuando falta cualquiera de los campos que la clave compuesta necesita — **si al agente le falta el ZIP de una clave NDZ no puede responder `SIN CRUCE`**, porque la ausencia de dato no es ausencia de persona. Es el mismo guardarraíl que travel-43 estableció para el cloro con dos sensores: **un veredicto que depende de N entradas y recibe N−1 es INDETERMINADO, no negativo.**

@@ -2117,3 +2117,40 @@ bytes salvo las dos excepciones declaradas en la propia tabla.** 🔴 **El resum
 importa para un estudio: permisivo y vivo = `openmls` (MIT), `matrix-rust-sdk`, `matrix-spec`,
 `beeper/bridge-manager`, `cisco/mlspp`, `ts-mls`, `runneglobal/interop`. Todo lo que OPERA el servicio
 —servidores y puentes— es AGPL-3.0 o MPL-2.0.**
+
+## Pase 28 (2026-12-06) — el substrato del **deber de supresión del corredor de datos**: **15 filas reales**, el tier de CÓDIGO es permisivo y el tier de DATOS es **NO COMERCIAL**
+
+**Lo que decide la adoptabilidad de este plano no es el código, es la LISTA.** Y la lista está licenciada de forma que Globant no puede usarla en un entregable comercial.
+
+| Repo | Licencia (bytes/sha256, **normalizador propio: crudo −1**) | ★ | Push | Papel en el substrato |
+|---|---|---|---|---|
+| [mlaass/drop-hash](https://github.com/mlaass/drop-hash) | **MIT** (1.069 B, `463e586895ea`) | **0★** | **2026-12-05** | ⭐⭐⭐ **El núcleo del deber**: normalización + SHA-256/Base64 de la **spec DROP v1.3.0 (2026-11-19)**, 49 vectores declarados, cero dependencias |
+| [yaelwrites/Big-Ass-Data-Broker-Opt-Out-List](https://github.com/yaelwrites/Big-Ass-Data-Broker-Opt-Out-List) | ⛔ **CC BY-NC-SA 4.0** (19.128 B, `8386f4aded61`) | **7.048★** | **2026-12-05** | **EL ACTIVO DEL PLANO Y NO ES ADOPTABLE.** La lista de referencia de corredores. **No comercial + ShareAlike.** Rama `master` |
+| [optery/optery-data-brokers-directory](https://github.com/optery/optery-data-brokers-directory) | ⛔ **CC BY-NC-SA 4.0** (1.113 B, `fde208f2e657`) | 68★ | 2026-04-21 | El **proveedor** publica su propio directorio — y lo cierra a lo no comercial, con crédito obligado a Optery, Inc. Rama `master` |
+| [gary23w/f-ck_data_brokers](https://github.com/gary23w/f-ck_data_brokers) | **MIT** (1.090 B, `d7ed26d8af56`) | 4.752★ | **2026-12-06** | El runner más estrellado. **1.160 hosts únicos.** Estatuto citado en 0 ficheros |
+| [stephenlthorn/auto-identity-remove](https://github.com/stephenlthorn/auto-identity-remove) | **MIT** (1.069 B, `7a5555c68771`) | 912★ | **2026-12-05** | **El único runner con módulo DROP propio** (`lib/drop.js`). 1.062 hosts, 624 ficheros |
+| [ethyca/fides](https://github.com/ethyca/fides) | **Apache-2.0** (11.356 B, `43070e2d4e53`) | 485★ | 2026-08-06 | El marco de ingeniería de privacidad. **Apache byte-Y-hash idéntico al control** |
+| [digisamroc/eraser](https://github.com/digisamroc/eraser) | ⛔ **SIN LICENCIA** (15 variantes, rama `main`) | 337★ | 2026-01-20 | Ausencia **probada**. Dormido 11 meses |
+| [AKCodez/identity-eraser](https://github.com/AKCodez/identity-eraser) | **MIT** (1.063 B, `b35339cc2a75`) | 110★ | 2026-05-24 | **Tier agéntico**: *skill* de Claude Code. Estatuto 0 |
+| [lolo1580/f-ck_data_brokers_UI](https://github.com/lolo1580/f-ck_data_brokers_UI) | **MIT** (1.090 B, `d7ed26d8af56`) | 25★ | **2026-12-05** | Envoltorio UI/Docker; licencia idéntica al original |
+| [rlnunez/OpenOptOut](https://github.com/rlnunez/OpenOptOut) | ⛔ **AGPL-3.0 sólo de aviso** (3.082 B, `b353a173f586`) | 22★ | 2026-11-30 | 65 líneas: el *boilerplate*, no la licencia |
+| [danieljustus/symaira-eraseme](https://github.com/danieljustus/symaira-eraseme) | **Apache-2.0** (11.342 B, `db7229947a11`) | 13★ | **2026-12-04** | **14 B menos que el Apache canónico** |
+| [privacy-tech-lab/gpc-web-crawler](https://github.com/privacy-tech-lab/gpc-web-crawler) | **MIT** (1.073 B según pase 26) | 14★ | **2026-12-05** | **Ya en esta KB (pase 26).** El patrón reutilizable: **señal enviada contra comportamiento observado** |
+| [jamessk22/Scrubbr](https://github.com/jamessk22/Scrubbr) | **MIT** (1.065 B, `e2be6b823830`) | 9★ | 2026-10-25 | 149 hosts, **100 % `.com`** |
+| [clening/databroker-monitor](https://github.com/clening/databroker-monitor) | **MIT** (1.068 B, `b1e32bc34aeb`) | 1★ | 2026-07-23 | Vigila el registro de la CPPA; trae `CLAUDE.md` |
+| [markramm/data-broker-registry](https://github.com/markramm/data-broker-registry) | ⚠️ **CONFLICTO DE TRES VÍAS — NO CITAR** (1.319 B, `c3d49c89bc7a`) | 1★ | **2026-12-05** | Registro versionado y validado por esquema. **La API dice NOASSERTION; el fichero `LICENSE` es MIT limpio (© "Transparency Cascade Press"); la DESCRIPCIÓN del repo dice CC BY-NC-SA 4.0.** Para Globant la diferencia es decisiva |
+
+### Metrología de licencias de este pase — y la banda MIT sigue siendo ruido
+
+***!!! **NORMALIZADOR DECLARADO: bytes crudos MENOS el salto de línea final. LOS DOS CONTROLES POSITIVOS LO PRUEBAN EN EL MISMO BUCLE** — `rust-lang/rust` LICENSE-MIT = **1.067 B** aquí contra **1.068 B** crudos de la flota; `apache/.github` = **11.356 B** contra **11.357 B**. **Desplazamiento constante de −1: súmese 1 para comparar; los sha256 NO son comparables.** !!!***
+
+- **MIT: 7 ficheros, banda 1.063 → 1.090 = 27 B de dispersión.** Confirma por tercera industria que **el tamaño crudo de un MIT no identifica nada**.
+- **Dos empates nuevos con hash distinto:** **1.069 B** → `7a5555c68771` (stephenlthorn) y `463e586895ea` (mlaass); **1.068 B** → `b1e32bc34aeb` (clening) y `cb49596f8dd2` (Brianletort).
+- **Apache es buena etiqueta pero NO es constante:** `ethyca/fides` reproduce el control **byte Y hash** (11.356 B / `43070e2d4e53`), mientras `symaira-eraseme` mide **11.342 B**, **14 B menos**.
+- ★★ **`NOASSERTION` aparece 4 veces y NI UNA significa «sin licencia».** Las cuatro son licencias reales que el clasificador de GitHub rechaza: **CC BY-NC-SA ×2**, un **MIT cuya descripción reclama CC BY-NC-SA ×1**, y un **AGPL-3.0 sólo-de-aviso ×1**. **En 3 de 4 lo que esconde es NO COMERCIAL.** Extiende la trend 112 de esta KB.
+
+### Huecos declarados, no disimulados
+
+- 🔴 **El lado del CORREDOR (el obligado) no existe más allá de `drop-hash`:** `delete act compliance broker` → **1** repo; `data broker status report deletion` → **0**.
+- 🔴 **No hay repo de ningún regulador.** `calprivacy/drop-platform` y `cppa/data-broker-registry` fueron controles negativos y están muertos: **quien OPERA la plataforma no publica código.**
+- ⚠️ **`gh api repos/{owner}/{repo}` sigue fuera de alcance de sesión** (403 de permiso, no 404), así que la *issue* #33 de `f-ck_data_brokers` (28 entradas APAC para JP/KR/SG/HK/TW/NZ) **queda como resultado de búsqueda, NO verificada de primera mano.**

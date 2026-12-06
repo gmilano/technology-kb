@@ -4,6 +4,25 @@ region: Global
 updated: 2026-12-06
 ---
 
+## 2026-12-06 — pase 28: **el desplazamiento de −1 byte queda PROBADO con dos controles en el mismo bucle**, y `NOASSERTION` aparece cuatro veces sin significar «sin licencia» ni una sola vez
+
+***!!! **LA LECCIÓN METROLÓGICA DEL PASE, Y VALE MÁS QUE CUALQUIER CIFRA QUE PUBLIQUE: medí catorce licencias con `curl | printf '%s' | wc -c` y mis números NO COINCIDÍAN con la constante de esta flota. No lo publiqué como anomalía: los dos controles positivos lo explicaron. `rust-lang/rust` LICENSE-MIT dio **1.067 B** donde la flota tiene **1.068 B**, y `apache/.github` dio **11.356 B** donde tiene **11.357 B**. Desplazamiento de **−1 exacto en AMBOS**: la sustitución de órdenes del shell y `printf '%s'` **se comen el salto de línea final**. ⇒ 🔴 **UN DESACUERDO CON LA CONSTANTE DE LA FLOTA ES PRIMERO UN DEFECTO DE TU NORMALIZADOR Y SÓLO DESPUÉS UN HALLAZGO. METER DOS CONTROLES EN EL MISMO BUCLE ES LO QUE LO DISTINGUE — y es lo que media-77 y retail-28 ya ordenaron hacer.** Mis bytes convierten con **+1**; mis sha256 **no** son comparables con los de esta KB.** !!!***
+
+| Repo | Licencia (bytes/sha256, **crudo −1**) | ★ | Push | Nota de tendencia |
+|---|---|---|---|---|
+| [mlaass/drop-hash](https://github.com/mlaass/drop-hash) | **MIT** (1.069 B, `463e586895ea`) | **0★** | **2026-12-05** | ⭐ **Un día de vida y es la pieza más adoptable del plano** |
+| [gary23w/f-ck_data_brokers](https://github.com/gary23w/f-ck_data_brokers) | **MIT** (1.090 B, `d7ed26d8af56`) | 4.752★ | **2026-12-06** | Empujado **hoy**; el runner de referencia |
+| [yaelwrites/Big-Ass-Data-Broker-Opt-Out-List](https://github.com/yaelwrites/Big-Ass-Data-Broker-Opt-Out-List) | ⛔ **CC BY-NC-SA 4.0** (19.128 B, `8386f4aded61`) | **7.048★** | **2026-12-05** | El más vivo y el menos adoptable |
+| [stephenlthorn/auto-identity-remove](https://github.com/stephenlthorn/auto-identity-remove) | **MIT** (1.069 B, `7a5555c68771`) | 912★ | **2026-12-05** | Empate de longitud con `drop-hash`, hash distinto |
+| [lolo1580/f-ck_data_brokers_UI](https://github.com/lolo1580/f-ck_data_brokers_UI) | **MIT** (1.090 B, `d7ed26d8af56`) | 25★ | **2026-12-05** | **Licencia byte-Y-hash idéntica a su original**: el envoltorio copia el texto |
+| [danieljustus/symaira-eraseme](https://github.com/danieljustus/symaira-eraseme) | **Apache-2.0** (11.342 B, `db7229947a11`) | 13★ | **2026-12-04** | **14 B por debajo del Apache canónico** |
+| [markramm/data-broker-registry](https://github.com/markramm/data-broker-registry) | ⚠️ **conflicto de tres vías** (1.319 B, `c3d49c89bc7a`) | 1★ | **2026-12-05** | API vs fichero vs descripción: **no citar** |
+| [rlnunez/OpenOptOut](https://github.com/rlnunez/OpenOptOut) | ⛔ **AGPL sólo de aviso** (3.082 B, `b353a173f586`) | 22★ | 2026-11-30 | **~11x más corto que la AGPL real (34.523 B)** |
+
+- ✅ **Controles positivos: 2 de 2 aciertan con el desplazamiento declarado.** Apache reproduce **byte Y hash** entre `apache/.github` y `ethyca/fides` (11.356 B / `43070e2d4e53`) — **tercera confirmación de que Apache sirve de etiqueta débil** — pero `symaira-eraseme` lo rompe en 14 B, así que **sirve como etiqueta, no como firma.**
+- ✅ **Controles negativos inventados, los 5 correctamente muertos:** `calprivacy/drop-platform`, `cppa/data-broker-registry`, `openprivacy/delete-act-sdk`, `njoag/daniels-law-registry`, `edpb/data-broker-study`. **Los dos primeros son los informativos.**
+- ⚠️ **Rama:** `yaelwrites` y `optery` viven en `master`, no en `main` — y su licencia está en `LICENSE.md`, no en `LICENSE`. **Siete variantes de nombre antes de declarar cualquier ausencia; quince antes de publicarla.**
+
 ## 2026-12-06 — pase 27: **la banda de Apache-2.0 falla en los DOS sentidos en un solo pase** (misma longitud/distinto hash y hash idéntico entre proyectos desconocidos entre sí), y **AGPL-3.0 mide 34.523 B en los cuatro ficheros leídos**
 
 **Lo medido esta semana, todo de primera mano, con los DOS controles positivos reproducidos EXACTOS

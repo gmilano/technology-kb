@@ -888,3 +888,21 @@ en la propia tabla.**
 art. 7.** No por falta de habilidad, sino porque la documentación llega **bajo NDA** (BEREC BoR (25)
 21) y lo que se escriba con ella no se puede publicar. **El entregable abierto llega hasta el borde
 del jardín; el último metro es un contrato bilateral, no un repo.**
+
+## Pase 28 (2026-12-06) — el tier vertical del deber de supresión: **la plataforma de privacidad existe y es Apache-2.0; el catálogo que hace falta ANTES de borrar también — y el conector DROP del lado del corredor NO EXISTE para ninguna de las dos**
+
+**La pregunta vertical de este plano no es «con qué borro», es «cómo sé DÓNDE está el identificador».** Un corredor no puede reportar un estado por ítem si no sabe en qué almacén vive cada identificador. Por eso el tier vertical aquí son **dos capas que ya existen y son permisivas**, más **una categoría ausente**.
+
+| Plataforma | Repo | Licencia | ★ | Push | Papel y cómo se le pone IA encima |
+|---|---|---|---|---|---|
+| **Fides** | [ethyca/fides](https://github.com/ethyca/fides) | **Apache-2.0** | 485★ | 2026-08-06 | ⭐ **La plataforma del plano.** *Privacy Engineering & Compliance Framework*: Python, 95 forks, descubrimiento de datos y orquestación de solicitudes de privacidad. **Es donde encaja el lado del corredor.** ⚠️ Cuatro meses sin push |
+| **DataHub** | [datahub-project/datahub](https://github.com/datahub-project/datahub) | **Apache-2.0** | 13.054★ | **2026-12-06** | ⭐ El catálogo más vivo (empujado **hoy**). **Sin linaje no hay supresión demostrable**: resuelve «¿en qué tabla vive este correo?», que es el 80 % del trabajo real del deber |
+| **Apache Atlas** | [apache/atlas](https://github.com/apache/atlas) | **Apache-2.0** | 2.166★ | **2026-12-03** | Gobierno y metadatos para pilas Hadoop/Java. La alternativa cuando el cliente ya es Java y no quiere otro runtime |
+| **CookieConsent** | [orestbida/cookieconsent](https://github.com/orestbida/cookieconsent) | **MIT** | 5.798★ | **2026-12-05** | **FRONTERA, ya en esta KB por el pase 26.** Captura el consentimiento en la superficie; **no toca el deber de supresión del corredor.** Se nombra para que nadie lo confunda con esta capa |
+| **gpc-web-crawler** | [privacy-tech-lab/gpc-web-crawler](https://github.com/privacy-tech-lab/gpc-web-crawler) | **MIT** | 14★ | **2026-12-05** | **Ya en la KB (pase 26).** El verificador: **señal enviada contra comportamiento observado.** Reutilizable tal cual para auditar si una supresión se respetó |
+
+### 🔴 La categoría que NO existe, y se dice con el nombre que tendría
+
+**No hay módulo, plugin ni conector —para Fides, para DataHub, para Atlas ni para nada— que haga el lado del corredor de DROP:** descargar la lista, **normalizar y hashear con las reglas del Estado**, casar contra los almacenes, **reportar un estado por ítem** y sostener la cadencia de acceso y el plazo de procesamiento. Lo único que existe es [`mlaass/drop-hash`](https://github.com/mlaass/drop-hash) (**MIT, 0★**), que resuelve **la parte difícil y aislada** —el hashing byte-exacto— **y deja sin hacer toda la integración.** ⇒ **Esa es la forma exacta del entregable: no hay que inventar el algoritmo, hay que conectarlo.**
+
+⚠️ **Y la advertencia de licencia que decide el proyecto:** las **listas** de corredores del ecosistema abierto son **CC BY-NC-SA 4.0** (`yaelwrites` 7.048★, `optery` 68★). **Se puede adoptar el runner MIT y NO se puede entregar la lista.** En un proyecto comercial el inventario de corredores hay que **construirlo desde los registros estatales**, que son fuente pública, en vez de heredarlo del repo más estrellado.

@@ -1044,6 +1044,18 @@ hable MLS y Matrix**. ✅ **Y toda la capa que necesita es permisiva: `openmls` 
 ⚠️ **Canadá: NO MEDIDO en este plano. Es deuda de CUATRO pases consecutivos (24, 25, 26, 27) y se
 dice en vez de disimularlo.**
 
+
+#### Añadido 2026-12-06 (pase 28) — North America · deber de supresión del corredor de datos: **la única región del mundo con una plataforma CENTRAL del Estado, y el lado del obligado está sin construir**
+
+**El deber.** California es, por lo que esta KB pudo medir, **la única jurisdicción del mundo con una plataforma centralizada de supresión**: **DROP** (*Delete Request and Opt-out Platform*), creada por la ley **DELETE** (SB 362). El consumidor presenta **una sola solicitud al Estado** y **todos los corredores registrados** deben recogerla. Eso invierte la carga respecto de cualquier otro régimen: no hay que escribir a 1.000 empresas.
+
+**Los números que sí son sólidos, y son de ejecución, no de mercado.** **200 USD por solicitud y por día** de incumplimiento, aplicables **esté o no registrado** el corredor. **Cadencia de acceso de 45 días** y **plazo de procesamiento de 45 días**. **Cuatro estados con registro obligatorio**: California, Vermont, Texas y Oregon, con topes distintos (Vermont **50 USD/día con tope de 10.000 USD/año**; Texas **al menos 100 USD/día**, tope **10.000 USD** por corredor en 12 meses; Oregon hasta **500 USD por infracción** o por día, tope **10.000 USD** por año natural). **Connecticut entraría en 2027** y **Nueva Jersey** promulgó en 2026 con su sección de registro **inoperativa hasta marzo de 2027**.
+
+**Y el otro régimen de la región, que es de naturaleza distinta y conviene no mezclar:** la **Daniel's Law** de Nueva Jersey protege domicilios y teléfonos de personal del sistema de justicia. Es **litigio**, no registro: el Tribunal Supremo del estado está revisando *Atlas Data Privacy Corp. v. We Inform, LLC* (A-8-25), con la discusión centrada en **responsabilidad objetiva contra negligencia**, y en el fuero federal **Atlas litiga como cesionaria de más de 19.000 personas protegidas**, además de pedir consolidación de **111 casos**. ⚠️ **Dato que importa a cualquier proyecto: hay objetores sosteniendo que muchos demandados NO son corredores de datos** — es decir, **la propia definición de «corredor» está en disputa judicial**.
+
+**La oportunidad, y es la más concreta del plano.** 🔴 **El lado del CONSUMIDOR está saturado y el lado del OBLIGADO está vacío.** El tier de consumo tiene **7.048★**, **4.752★** y **912★** y recibió empujes **hoy y ayer**; el lado del corredor —descargar la lista, **normalizar y hashear byte-exacto**, casar contra los almacenes, **reportar estado por ítem** y sostener las dos ventanas de 45 días— **no existe como producto abierto**, salvo el núcleo aislado de [`mlaass/drop-hash`](https://github.com/mlaass/drop-hash) (**MIT, 0★, un día de vida**). ✅ **Y toda la capa que hace falta alrededor es permisiva:** `ethyca/fides` (Apache-2.0), `datahub-project/datahub` (Apache-2.0), `apache/atlas` (Apache-2.0).
+
+⚠️ **Canadá: NO MEDIDO en este plano. Es deuda de CINCO pases consecutivos (24, 25, 26, 27, 28) y se dice en vez de disimularlo.** ⚠️ **Y no pude confirmar contra fuente primaria ninguna de las multas que circulan (42.000 / 34.400 / 56.600 USD) ni la fecha operativa exacta, porque `privacy.ca.gov` está fuera de los dominios de red permitidos a esta sesión.**
 ### EMEA
 
 > **Actualización del pase 10 (2026-11-23).**
@@ -2059,6 +2071,18 @@ y el último metro técnico es bilateral bajo NDA. Vender el expediente y el rel
 queda sin medir cuántos usuarios activaron la opción de chats de terceros. Nadie publica ese número
 y es el que decide si esto es un mercado o un cumplimiento formal.**
 
+
+#### Añadido 2026-12-06 (pase 28) — EMEA · deber de supresión del corredor de datos: **el derecho es MÁS fuerte y no hay dónde ejercerlo en bloque — el regulador ya midió el incumplimiento y publicó el número**
+
+**La asimetría de la región, y es la inversa de la de North America.** El art. 17 del RGPD da un derecho de supresión **más amplio** que cualquier ley estatal estadounidense y **no depende de registro alguno**: alcanza a cualquier responsable, corredor incluido. **Lo que EMEA no tiene es el CANAL.** No hay registro obligatorio de corredores, no hay plataforma central, y por tanto **no hay «una solicitud al Estado»**: hay que escribir a cada empresa, una por una.
+
+**Y aquí el regulador sí produjo cifras propias, que es lo que falta en casi todos los planos de esta KB.** La **acción coordinada de ejecución del EDPB sobre el derecho de supresión** rindió informe en **febrero de 2026** sobre las respuestas de **764 responsables**, de pymes a multinacionales y organismos públicos: **9 autoridades abrieron investigaciones formales** y **23 hicieron indagaciones**. Varias autoridades, la **CNIL** francesa entre ellas, declararon que los hallazgos **orientarán sus inspecciones sectoriales de 2026**. ⭐ **Y existe además un estudio de mercado del EDPB específicamente sobre corredores de datos, fechado 2026-03-04** — ⚠️ **cuyo contenido NO pude recuperar, y se declara como hueco en vez de resumirlo de oído.**
+
+**El suministro de la región, medido y pobre.** De los **1.160** hosts únicos del repo de 4.752★, EMEA aparece como **`.uk` 24** y **`.de` 13**; en el de 912★, **`.uk` 16** y **`.de` 2**; en `Scrubbr`, **cero**. ⇒ 🔴 **La lista abierta no cubre EMEA, y la que mejor la cubriría es CC BY-NC-SA 4.0 — no comercial. Doble bloqueo.**
+
+**La forma de la oportunidad.** 🔴 **En EMEA el entregable NO es un conector: es el INVENTARIO y el EXPEDIENTE.** Porque no hay registro, enumerar quién es corredor en un mercado europeo **es investigación, no extracción** — y es precisamente lo que el estudio del EDPB sugiere que el propio regulador considera un problema abierto. El activo vendible es **el inventario por jurisdicción + la prueba de envío y respuesta por responsable**, con el patrón **señal enviada contra comportamiento observado** de [`privacy-tech-lab/gpc-web-crawler`](https://github.com/privacy-tech-lab/gpc-web-crawler) (**MIT**) como verificador independiente.
+
+⚠️ **No medido:** el estado de las 27 transposiciones no aplica —el RGPD es Reglamento—, pero **sí queda sin medir cuántas solicitudes de supresión reciben realmente los corredores europeos y con qué tasa de respuesta.** Nadie publica ese número y es el que decide si esto es un mercado o un cumplimiento formal.
 ### APAC
 
 > **Actualización del pase 10 (2026-11-23) — el mapa regulatorio, por país y con fechas.**
@@ -2996,6 +3020,16 @@ devolvió regulación de **IA**, no de mensajería, para esas jurisdicciones. **
 caro de no haber medido**, porque es donde existe el precedente de una orden de interconexión entre
 plataformas. **Declarado como hueco de COBERTURA, no como ausencia de deber.**
 
+
+#### Añadido 2026-12-06 (pase 28) — APAC · deber de supresión del corredor de datos: **la región movió sus leyes marco en 2026 y NINGUNA creó el canal — y el suministro abierto es una ISSUE, no un repo**
+
+**Lo que se movió, con fecha.** **Corea del Sur:** la **PIPA reformada entró en vigor el 2026-09-11** (Act. n.º 21445, promulgada el 2026-03-10), con derechos de acceso, corrección y supresión sujetos a condiciones legales, y la información crediticia regida por su propia ley sectorial. ⚠️ **El techo sancionador está en CONFLICTO entre fuentes: una lo sube del 3 % de los ingresos vinculados a la infracción al 10 % de los ingresos globales totales, y una tabla de cumplimiento más antigua sigue diciendo 3 %. No se promedia: se registra.** **Japón:** la reforma de 2020 de la **APPI** ya dio supresión condicionada y portabilidad; el proyecto de reforma de 2026 —multas administrativas, datos de menores y uso de datos personales para entrenar IA— **fue aprobado por el Gabinete y NO está en vigor**. **China:** la **PIPL** no fija plazo: exige respuesta **«oportuna»**, lo que la hace inauditable como reloj.
+
+🔴 **EL HALLAZGO NEGATIVO DE LA REGIÓN, Y ES EL QUE IMPORTA: no existe en APAC ningún equivalente de DROP.** Hay derecho de supresión en las tres jurisdicciones grandes y **no hay plataforma central ni registro de corredores en ninguna**. ⇒ **La región tiene el derecho y no tiene el canal, igual que EMEA, pero sin el estudio de mercado del regulador que EMEA sí produjo.**
+
+**El suministro abierto, y es la medición más incómoda del pase.** En los repos clonados, APAC **no aparece en la distribución de TLD**: `.jp`, `.kr` y demás no figuran entre los dominantes de ninguno de los tres runners medidos. ⚠️ **Lo único que encontré es una *issue* del repo de 4.752★ que propone «Asia-Pacific data brokers: 28 entries for Japan, South Korea, Singapore, Hong Kong, Taiwan and New Zealand»** — es decir, **la cobertura APAC del plano existe como PETICIÓN, no como código**. ***!!! **Y se dice con su límite: NO pude verificarla de primera mano, porque `gh api repos/{owner}/{repo}` está fuera del alcance de esta sesión (error de permiso, no 404). Queda como resultado de búsqueda.** !!!***
+
+🔴 **EL HUECO DE ESTA REGIÓN, DECLARADO Y NO DISIMULADO:** **no se midió India, ni Singapur, ni Australia, ni Taiwán, ni Hong Kong, ni Nueva Zelanda** en cuanto a deber de supresión aplicado a corredores. La consulta regional devolvió **transferencias transfronterizas y gobernanza de IA**, no supresión. **India es el caso más caro de no haber medido**, porque su DPDP Act entra en implementación plena y porque —como ya registró el pase 26— **la sigla `CCPA` en esta KB es india**, de modo que el riesgo de confundir jurisdicciones en esta región es mayor que en ninguna otra. **Declarado como hueco de COBERTURA, no como ausencia de deber.**
 ### LATAM
 
 > **Actualización del pase 10 (2026-11-23) — el estado legislativo, corregido por país.**
@@ -4070,6 +4104,18 @@ autorización de ningún jardín.**
 detalle verificable—, ni Argentina, ni Colombia, ni Chile en cuanto a interoperabilidad de mensajería
 específica. Es deuda de cobertura y se dice.**
 
+
+#### Añadido 2026-12-06 (pase 28) — LATAM · deber de supresión del corredor de datos: **Brasil convirtió su autoridad en AGENCIA REGULADORA este año y el derecho existe desde 2018 — el suministro abierto es CERO sin matices**
+
+**El derecho, y es más viejo que el de California.** El **art. 18 de la LGPD** brasileña da al titular el derecho a **confirmación, acceso y eliminación de datos tratados de forma irregular**, además de anonimización y bloqueo de datos innecesarios o excesivos. **Se aplica al corredor sin necesidad de registro**, igual que el art. 17 del RGPD.
+
+**Lo que cambió en 2026, y es lo más consecuente de la región.** La **ANPD fue convertida en agencia reguladora por la Ley 15.352/2026**, con un mapa de temas prioritarios **2026-2027** que orienta la fiscalización. Sanciones de hasta el **2 % de los ingresos**, con tope de **50 millones de BRL por infracción**, y la autoridad puede **ordenar el bloqueo o la eliminación** de una base irregular. ⚠️ **Y hay señal de ejecución sobre este plano concreto: una actualización de despacho del tercer trimestre de 2026 informa que se halló a un corredor de datos tratando datos personales sin base legal válida — pero NO localicé la decisión subyacente, así que se registra como señal, no como hecho firme.** ⚠️ **Plazo: la LGPD no fija un número de días; una lectura secundaria dice que la orientación de la ANPD trata como probable incumplimiento todo retraso de más de 15 días hábiles. Es segunda mano y se dice.**
+
+🔴 **EL SUMINISTRO ES CERO Y ESTA VEZ SIN MATICES.** En los tres runners medidos, **`.br`, `.mx` y `.cl` no aparecen en la distribución de TLD**; `Scrubbr` tiene **149 hosts, los 149 `.com`**. No hay registro de corredores en ninguna jurisdicción de la región, no hay plataforma central, y **no hay una sola pieza abierta de la región sobre este plano**. ⇒ **LATAM tiene el derecho, tiene ahora una autoridad con rango de agencia, y no tiene ni la enumeración ni la herramienta.**
+
+**La forma de la oportunidad, y es la misma que la de EMEA pero con un cliente más claro.** Como no hay registro, **el inventario de corredores es investigación**; y como la ANPD acaba de ganar rango de agencia y publicó mapa de prioridades, **el comprador existe y tiene calendario**. El entregable es **el inventario por jurisdicción + el expediente de solicitud y respuesta**, con el runner MIT reutilizado y **la lista construida localmente** —nunca heredada, porque la mejor es **CC BY-NC-SA 4.0**.
+
+⚠️ **Deuda registrada y dicha: la consulta sobre Chile y Colombia NO devolvió nada específico sobre corredores de datos ni sobre supresión aplicada a ellos, y tampoco se midieron México ni Argentina en este plano.** Es deuda de **cobertura**, no ausencia de deber — y en una región donde el pase 24 midió **el derecho de acceso más fuerte del mundo sobre el algoritmo**, asumir ausencia sería el error caro.
 ## Posicionamiento Globant
 
 | Palanca | Por qué es defendible |
@@ -4287,6 +4333,18 @@ Meta. Tres dominios no resuelven en este entorno. Todo hecho regulatorio de este
 resultado de búsqueda con fuente nombrada, y se dice así en la tendencia 105 y en el registro de
 huecos.**
 
+
+### Añadido 2026-12-06 (pase 28) — posicionamiento en el plano del deber de supresión del corredor de datos: **el primer plano de 28 donde el ALGORITMO difícil ya está regalado y lo que falta es la INTEGRACIÓN — y donde el activo de datos está cerrado por licencia, no por secreto**
+
+**Por qué este plano es vendible y en qué se diferencia de los 27 anteriores.** En casi todos los planos que esta KB midió, lo que faltaba era la pieza que **mapea el deber**. Aquí **esa pieza existe, es MIT y está terminada en su parte más difícil**: [`mlaass/drop-hash`](https://github.com/mlaass/drop-hash) resuelve la normalización e *hashing* byte-exacto de la **spec DROP v1.3.0**, que es donde un proyecto fracasa en silencio. ⇒ **El estudio no tiene que investigar el algoritmo: tiene que integrarlo.** Eso baja el riesgo técnico y mueve el valor a donde Globant es fuerte — **catálogo, linaje, integración con almacenes y evidencia**.
+
+🔴 **Y la diferencia con el pase 27, que conviene decir en voz alta porque invierte su conclusión.** El pase 27 cerró con *«el último metro del entregable NO PUEDE SER ABIERTO: hay que vender el expediente en vez del conector»*, porque la documentación del deber era **gratuita Y BAJO NDA**. **Aquí es lo contrario: la especificación es PÚBLICA, está VERSIONADA (v1.3.0, 2026-11-19) y trae VECTORES DE PRUEBA OFICIALES.** ⇒ **En este plano el conector SÍ se puede publicar. Es el primero de 28 del que esto puede decirse.**
+
+**Pero el activo está cerrado por otra vía, y es la que hay que gestionar en la propuesta.** Las dos mejores **listas** de corredores —`yaelwrites` (**7.048★**) y el directorio del propio proveedor `optery` (68★)— son **CC BY-NC-SA 4.0**. ⇒ **El estudio puede adoptar el runner MIT y NO puede entregar la lista.** En toda propuesta hay que presupuestar **la construcción del inventario desde los registros estatales** (California, Vermont, Texas, Oregon son fuente pública) o, fuera de Estados Unidos, **como investigación**. 🔴 **Es la primera vez en 28 pases que el bloqueo del activo central es de LICENCIA y no de disponibilidad: el dato está ahí, a la vista, y no se puede usar.**
+
+**Dónde se posiciona el estudio, por región y sin igualar las cuatro.** En **North America** se vende **el cumplidor del lado del corredor**, porque el obligado existe, tiene multa por solicitud y por día y dos ventanas de 45 días. En **EMEA** y **LATAM** se vende **el inventario y el expediente**, porque el derecho es fuerte y **el canal no existe** — y en LATAM hay además un comprador con calendario, la **ANPD con rango de agencia desde la Ley 15.352/2026**. En **APAC** se vende **la investigación previa**, porque las leyes marco se movieron en 2026 y **ninguna creó el canal**, y porque la cobertura abierta de la región es **una *issue*, no código**.
+
+⚠️ **Y el riesgo de reputación que este plano trae y los anteriores no.** El tier de consumo del plano se llama, literalmente, `f-ck_data_brokers`, y es el repo de **4.752★ empujado hoy**. Es **MIT** y es técnicamente la mejor base del tier de consumo. **Si entra en un entregable, entra por su nombre real y con la decisión tomada explícitamente con el cliente** — no se renombra en silencio ni se oculta la procedencia. **El pase 26 ya registró que este estudio puede estar PRODUCIENDO la infracción que vende auditar; aquí el riesgo es distinto y menor, pero es de marca y se nombra.**
 ## Market size — addendum del pase 24 (2026-12-05): **el plano con el mejor dato de ADOPCIÓN y el peor dato de GASTO EN CUMPLIMIENTO**
 
 **Mercado de reclutamiento con IA, año base 2026, cinco estimaciones:**
@@ -4507,3 +4565,41 @@ trece meses después de la primera etapa, es UNO.**
 | 7 | ★ **México, Argentina, Colombia y Chile** en este plano | LATAM queda descrita por Brasil solo |
 | 8 | ★ **Licencias no verificadas por bytes:** `awslabs/mls-rs` (sin fichero en `LICENSE` ni `LICENSE-APACHE`) y `esl/MongooseIM` (`COPYING` da HTTP 200, no descargado) | Dos piezas de 265★ y 1.760★ propuestas o listadas con licencia de metadata, no leída |
 | 9 | ★ **No se ejecutó NINGUNA de las piezas.** Todo es lectura de árbol, metadata y bytes | No se afirma que ninguna funcione |
+
+## Market size — addendum del pase 28 (2026-12-06): **el plano donde los únicos números sólidos son la MULTA POR SOLICITUD y el RELOJ, y donde el activo está cerrado por LICENCIA en vez de por precio**
+
+⚠️ **SIN DIMENSIONAMIENTO ESPECÍFICO — 14.ª CONFIRMACIÓN CONSECUTIVA.** No hay cifra de gasto para «software de cumplimiento del deber de supresión del corredor de datos», y **tampoco hay categoría de informe que lo nombre** — a diferencia de travel-43, donde al menos existía un informe titulado. Lo que hay es **ejecución y reloj**:
+
+| Magnitud | Valor | Grado de fuente |
+|---|---|---|
+| Multa por solicitud no procesada | **200 USD por solicitud y por día**, registrado o no | Resultado de búsqueda, fuente secundaria |
+| Cadencia de acceso a DROP | **cada 45 días** | Resultado de búsqueda, fuente secundaria |
+| Plazo de procesamiento | **45 días** (y una fuente anuncia **30 días en 2027**) | Resultado de búsqueda, fuente secundaria |
+| Tasa anual de registro anunciada para 2027 | **9.500 USD** | Resultado de búsqueda, **una sola fuente** |
+| Auditoría independiente obligatoria | **cada 3 años, desde 2028** | Resultado de búsqueda, **una sola fuente** |
+| Estados con registro obligatorio | **4** (California, Vermont, Texas, Oregon) + Connecticut 2027, Nueva Jersey con registro inoperativo hasta marzo 2027 | Varias fuentes concordantes |
+| Topes estatales | Vermont **50 USD/día, tope 10.000/año**; Texas **≥100 USD/día, tope 10.000/12 meses**; Oregon **hasta 500 USD/infracción, tope 10.000/año** | Varias fuentes, **Vermont en conflicto** (otra dice «hasta 10.000 por infracción») |
+| Acción del EDPB sobre el art. 17 | **764 responsables**, **9 investigaciones formales**, **23 indagaciones**, informe de **febrero de 2026** | Resumen de despacho sobre informe del EDPB |
+| Estudio de mercado del EDPB sobre corredores | fechado **2026-03-04** | ⚠️ **existencia confirmada, CONTENIDO NO RECUPERADO** |
+| Daniel's Law (Nueva Jersey) | **+19.000 personas protegidas** cedidas en un caso; **111 casos** en petición de consolidación | Fuentes judiciales secundarias |
+| Sanción LGPD | **2 % de ingresos**, tope **50 M BRL por infracción** | Fuente secundaria, consistente con el estatuto |
+
+🔴 **Y las tres RATIOS de primera mano, que valen más que cualquiera de esas cifras porque las medí yo:**
+1. **Tier de consumo contra tier del obligado: 7.048★ / 4.752★ / 912★ contra 0★.**
+2. **Estrellas contra fundamento legal: 4.752★ → estatuto en 0 ficheros; 0★ → estatuto en 4 de 13.**
+3. **Cobertura geográfica de las listas abiertas: `.com` 839 contra `.uk` 24, `.de` 13 y CERO en `.jp`/`.kr`/`.br`/`.mx`/`.cl`** (1.160 hosts únicos).
+
+### Gap register — pase 28
+
+| # | Hueco | Por qué importa y qué lo cerraría |
+|---|---|---|
+| 1 | ★★★ **El texto primario de la spec DROP v1.3.0 no se leyó.** `privacy.ca.gov` está **fuera de los dominios de red permitidos a esta sesión** (`curl` → 403 del proxy; WebFetch → `ENOTFOUND`). Un intento por vía, sin reintento | **Todo lo que esta KB afirma sobre la spec —v1.3.0, su fecha, los 49 vectores y el defecto de 45 caracteres— está leído DESDE LA IMPLEMENTACIÓN.** Primera mano sobre el código, **segunda mano sobre el regulador**. Cerrarlo: habilitar `privacy.ca.gov` en la red de la sesión |
+| 2 | ★★★ **No se ejecutaron los 49 vectores.** La ejecución de código de terceros fue **denegada** en esta sesión | Conté los 49 **estáticamente** y la aritmética cierra (21+20+8). **Que PASEN sigue sin verificar** y así se escribió en los tres ficheros donde aparece |
+| 3 | ★★★ **La fecha operativa de DROP está en CONFLICTO y no se promedió** | 2026-08-01 (procesar vía DROP) · 2026-10-29 (primer ciclo completo exigido) · 2026-01-01 (envío de consumidores). **Es el parámetro que decide si un corredor está ya en incumplimiento. No citar una sola fecha desde esta KB** |
+| 4 | ★★ **El estudio de mercado del EDPB sobre corredores (2026-03-04) no se recuperó** | Es la única pieza de un **regulador** que mira este plano como mercado. Sería la base de la propuesta EMEA |
+| 5 | ★★ **La licencia de `markramm/data-broker-registry` tiene un conflicto de TRES vías** (API `NOASSERTION` / fichero `MIT` / descripción `CC BY-NC-SA 4.0`) | NC contra MIT **decide si se puede usar comercialmente**. Registrado como conflicto, **sin resolver**: no citar su licencia desde esta KB |
+| 6 | ★★ **La *issue* #33 de `f-ck_data_brokers` (28 entradas APAC) no se verificó de primera mano** | `gh api repos/{owner}/{repo}` está **fuera del alcance de esta sesión** (permiso, no 404). Es el único indicio de cobertura APAC del plano |
+| 7 | ★★ **El techo sancionador de la PIPA coreana está en conflicto** (3 % de ingresos vinculados contra 10 % de ingresos globales) | Decide el coste de un proyecto coreano. **No se promedió** |
+| 8 | ★ **Regiones y países no medidos:** Canadá (**deuda de 5 pases**), India, Singapur, Australia, Taiwán, Hong Kong, Nueva Zelanda, Chile, Colombia, México, Argentina | Hueco de **cobertura**, no ausencia de deber. Chile y Colombia **no devolvieron nada** sobre corredores: es resultado vacío, no ausencia probada |
+| 9 | ★ **Tasa de respuesta real de los corredores europeos a una solicitud del art. 17** | Nadie publica el número. **Es el que decide si EMEA es un mercado o un cumplimiento formal** |
+| 10 | ★ **La decisión brasileña subyacente** al corredor hallado sin base legal (3T 2026) no se localizó | Sería la primera prueba de ejecución del plano en LATAM |

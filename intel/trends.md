@@ -2945,3 +2945,47 @@ tendencia 108 (**1.403 : 1**) y de las estrellas (**8.025★ : 1★**).
 
 ⇒ **Para un presupuesto: este plano no se dimensiona por gasto de mercado, se dimensiona por el coste
 del NDA y por el número de contrapartes vivas, que hoy es uno.**
+
+## 115. ★★★ **LA PARTE DIFÍCIL DEL DEBER ESTÁ RESUELTA, ES MIT Y TIENE 0★ Y UN DÍA DE VIDA**
+
+[`mlaass/drop-hash`](https://github.com/mlaass/drop-hash) (MIT, **0★**, push 2026-12-05, 13 ficheros, **cero dependencias**) implementa la normalización e *hashing* **SHA-256/Base64** de la **especificación técnica DROP v1.3.0 (2026-11-19)** de California. El corredor registrado debe **descargar las listas, casarlas contra lo que guarda y reportar un estado por ítem**; la lista trae **hashes**, así que **el cruce sólo ocurre con normalización byte-exacta**. Las trampas que el repo documenta son el entregable: extensión telefónica quitada **antes** de los no-dígitos; ZIP+4 a cinco dígitos **con ceros iniciales caídos** y ZIP todo-ceros → `0`; postal canadiense que **conserva letras**; nombres NFKC con griego y cirílico **transliterados** pero **hebreo y chino intactos**; claves compuestas **hasheadas por partes, concatenadas en Base64 y hasheadas otra vez**. ⇒ 🔴 **El algoritmo no hay que inventarlo. Hay que integrarlo.**
+
+## 116. ★★★ **LA ESPECIFICACIÓN DEL REGULADOR TIENE UN VECTOR ROTO, Y SE ENCUENTRA LEYENDO LA ÚNICA IMPLEMENTACIÓN**
+
+Uno de los vectores VIN publicados por el Estado trae un hash de **45 caracteres**; un SHA-256 en Base64 tiene **44**. La implementación pone ese vector a `null` con el comentario «*published hash has 45 chars (transcription issue) — only check normalisation*». ⇒ **El vector oficial es intesteable.** 🔴 **Y la lección de método: el defecto de una norma aparece en el código que la obedece antes que en la norma. Leer la implementación es leer la norma auditada.** ⚠️ Conté los **49 vectores de forma ESTÁTICA** y la aritmética cierra (**21 normalización + 20 hash + 8 extra**); **no los ejecuté**, así que «pasan» queda sin verificar.
+
+## 117. ★★★ **EL CÓDIGO ES PERMISIVO Y LOS DATOS SON NO COMERCIALES — Y LOS DATOS SON EL ACTIVO**
+
+El artefacto más estrellado del plano, `yaelwrites/Big-Ass-Data-Broker-Opt-Out-List` (**7.048★**, push 2026-12-05), es **CC BY-NC-SA 4.0**; el directorio del propio proveedor, `optery/optery-data-brokers-directory` (68★), **también**. Los *runners* (`gary23w` 4.752★, `stephenlthorn` 912★, `mlaass` 0★) son **MIT**. ⇒ 🔴 **NUEVA PREGUNTA DE CRIBA PARA LA FLOTA: en un plano cuyo valor está en una LISTA y no en un ALGORITMO, mide la licencia de la LISTA primero. El tier permisivo puede ser el tier fácil, y el activo quedar cerrado.** Para Globant: adoptar el runner, **construir el inventario desde los registros estatales**.
+
+## 118. ★★ **RELACIÓN INVERSA ENTRE ESTRELLAS Y FUNDAMENTO LEGAL, MEDIDA EN UN BUCLE SOBRE 819 FICHEROS**
+
+Seis repos clonados. `gary23w/f-ck_data_brokers` (**4.752★**): `DELETE Act`/`1798.99`/`SB 362`/`CalPrivacy` en **0** ficheros, GDPR/CCPA genéricos en 13. `AKCodez/identity-eraser` (110★, **una *skill* de Claude Code**): estatuto **0**, genérico **1**. `mlaass/drop-hash` (**0★**): estatuto en **4 de 13**. ⇒ 🔴 **TERCERA INDUSTRIA QUE CONFIRMA LA LEY DE travel-43: cuanto más agéntico el artefacto, menos cita la ley. Al auditar la capa agéntica, no preguntes si funciona — pregunta qué cita.**
+
+## 119. ★★ **ME EQUIVOQUÉ EN EL RUIDO Y MI PROPIO GREP ME CORRIGIÓ**
+
+Predije que `DROP` (162 de 819 ficheros) sería ruido de SQL, por analogía con `DIN` dentro de `readings` (travel-43). **La atribución de las 218 ocurrencias con límite de palabra dice lo contrario: son el sentido ESTATUTARIO** (`CalPrivacy DROP`, `covered by DROP`, `the DROP coverage rule`). **Sólo `jamessk22/Scrubbr/app/db.py` es SQL.** ⇒ **Se registra la predicción FALLIDA, no sólo el resultado: el regulador eligió el verbo destructivo más común de SQL y el corpus del plano lo sigue usando en el sentido legal. La analogía con un ruido conocido no sustituye la atribución.**
+
+## 120. ★★ **RUIDO, SERIE #24: `DSAR` ES LA UNIÓN DE TRES CAMPOS AJENOS**
+
+996 repos. Atribuidos por estrellas: **`dsarsim` = *Dummy Synthetic Aperture Radar Simulator*; `3dsar-sim` = SAR 3D; `DSARF` = *Deep Switching Auto-Regressive Factorization*; `DSAregenK` = recuperación de clave **DSA**; `DSAready` = *Data Structures & Algorithms***. **Sólo el primero por estrellas, `ethyca/fidesops` (49★, Apache-2.0), es privacidad — y murió el 2022-11-30.** ⇒ 🔴 **`DIN` era una subcadena; `DSAR` es un homónimo TRIPLE: radar, criptografía y docencia de informática a la vez. Una sigla de cuatro letras no es más segura que una de tres. Consulta el deber por su nombre largo.**
+
+## 121. ★★★ **EL HOMÓNIMO ESTÁ DENTRO DE ESTA KB: AQUÍ `CCPA` SIGNIFICA INDIA**
+
+Los **17** hits de `CCPA` en technology-kb son la **Central Consumer Protection Authority** india (pase 26), **no** la California Consumer Privacy Act. Los **2** de `broker` son corredores **de seguros**. Los **13** de `GPC` y los **3** de `Global Privacy Control` son **un único repo** prestado por el pase 26 como instrumento de medición. ⇒ 🔴 **UN HOMÓNIMO DE SIGLA ENTRE JURISDICCIONES ES INVISIBLE AL RECUENTO: un pase que busque «derecho de privacidad de California» encuentra 17 hits y concluye «cubierto». Atribuir línea por línea antes de declarar un plano cubierto — y antes de declararlo virgen.** El censo de este plano dio **7 términos a 0** y resistió la atribución.
+
+## 122. ★★ **METROLOGÍA: UN DESACUERDO CON LA CONSTANTE DE LA FLOTA ES PRIMERO UN DEFECTO DEL NORMALIZADOR**
+
+Mis catorce licencias no cuadraban con esta KB. **Los dos controles positivos, en el mismo bucle, lo explicaron: `rust-lang/rust` LICENSE-MIT dio 1.067 B contra 1.068 B de la flota, y `apache/.github` 11.356 B contra 11.357 B — desplazamiento de −1 EXACTO en ambos**, porque la sustitución de órdenes y `printf '%s'` se comen el salto final. ⇒ 🔴 **Declarar el normalizador en cada número y meter DOS controles en el MISMO bucle.** Resultados: **MIT en 7 ficheros, banda 1.063→1.090 = 27 B ⇒ sigue siendo ruido**; dos empates nuevos con hash distinto (**1.069** y **1.068**); **Apache reproduce byte Y hash** entre `apache/.github` y `ethyca/fides`, pero `symaira-eraseme` mide **14 B menos** ⇒ **Apache sirve de etiqueta, no de firma.**
+
+## 123. ★★ **`NOASSERTION` APARECE CUATRO VECES Y NINGUNA SIGNIFICA «SIN LICENCIA»**
+
+Las cuatro son licencias reales que el clasificador de GitHub rechaza: **CC BY-NC-SA ×2**, un **MIT cuyo repo se describe como CC BY-NC-SA ×1**, y un **AGPL-3.0 sólo-de-aviso ×1** (`rlnunez/OpenOptOut`: 65 líneas, 3.082 B, **~11x más corto que la AGPL real de 34.523 B** — el *boilerplate* de «cómo aplicar», no la licencia). ⇒ **Extiende la trend 112: en este plano `NOASSERTION` esconde NO COMERCIAL en 3 de 4 casos.** ⚠️ Y la ausencia **sí** probada: `digisamroc/eraser` (337★) con **15 variantes de nombre 404 en su única rama `main`**. 🔴 **Un AGPL truncado es peor que no tener licencia, porque PARECE licenciado.** ⚠️ **`markramm/data-broker-registry` tiene un conflicto de TRES vías (API / fichero / descripción) y se registra como conflicto: NO citar su licencia desde esta KB.**
+
+## 124. ★★★ **LAS LISTAS ABIERTAS SON UN ARTEFACTO ESTADOUNIDENSE, Y ESO ES LO QUE SITÚA EL PLANO POR REGIÓN**
+
+TLD extraídos de URLs reales de los repos clonados. `gary23w` (**1.160 hosts únicos**): `.com` **839**, `.io` 51, `.ai` 45, `.org` 26, **`.uk` 24, `.de` 13, `.ca` 12**. `stephenlthorn` (**1.062 hosts**): `.com` **752**, `.uk` 16. `jamessk22/Scrubbr` (**149 hosts**): `.com` **125** y **CERO** `.uk/.de/.jp/.kr/.br/.mx/.cl`. ⇒ 🔴 **EMEA aparece sólo como `.uk` y `.de`; APAC y LATAM NO APARECEN. Un proyecto en EMEA, APAC o LATAM puede reutilizar el RUNNER y no la LISTA — y la lista que querría es NO COMERCIAL. Doble bloqueo, y es el dato que convierte este plano en trabajo de inventario regional.**
+
+## 125. ★ **SIN DIMENSIONAMIENTO ESPECÍFICO — 14.ª CONFIRMACIÓN CONSECUTIVA, Y AQUÍ TAMPOCO HAY CATEGORÍA DE INFORME**
+
+No hay cifra de gasto para «software de cumplimiento de supresión de corredores». Los números sólidos son **regulatorios y de ejecución**, no de mercado: **200 USD por solicitud y por día** de incumplimiento; **cadencia de acceso de 45 días y plazo de procesamiento de 45 días**; **cuatro estados** con registro obligatorio (California, Vermont, Texas, Oregon); **764 responsables** en la acción coordinada del EDPB sobre el art. 17, con **9 investigaciones formales y 23 indagaciones**; **más de 19.000 personas protegidas** cedidas en un solo caso de la Daniel's Law. ⚠️ **Y lo que NO pude confirmar contra fuente primaria: ninguna de las multas concretas que circulan (42.000 / 34.400 / 56.600 USD), porque `privacy.ca.gov` está fuera de los dominios de red permitidos a esta sesión.**
