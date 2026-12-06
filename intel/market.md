@@ -1011,6 +1011,39 @@ es integrar el riesgo.**
 
 ⚠️ **Canadá: NO MEDIDO en este plano. Es deuda de TRES pases consecutivos (24, 25, 26) y lo digo en
 vez de disimularlo.** ⚠️ **No verificado: una multa de 632.500 USD a Honda, fuente única secundaria.**
+
+#### Añadido 2026-12-06 (pase 27) — North America · interoperabilidad de mensajería: **la región NO tiene el deber y desplegó el estándar a escala planetaria, mientras EMEA tiene el deber y tiene 1★**
+
+**El deber.** 🔴 **No se encontró ninguna ley federal vigente de interoperabilidad de mensajería.** Lo
+que hay es **presión antimonopolio**: Apple ha estado bajo escrutinio del DOJ en parte por sus
+prácticas de mensajería, y de ahí salió el acuerdo de interoperar iMessage con Google Messages para
+**RCS cifrado**. ⚠️ **No se verificó ninguna propuesta legislativa concreta en vigor; el ACCESS Act
+no apareció en los resultados y no se afirma nada sobre su estado.**
+
+**El resultado, y es el hallazgo regional.** El mismo estándar criptográfico que el deber europeo
+necesita —**MLS, RFC 9420**— se desplegó aquí **por acuerdo privado**, entre las dos plataformas
+móviles, sin regla enumerada.
+
+⚠️ ***!!!* **CONFLICTO DE FUENTES REGISTRADO Y NO PROMEDIADO, y es el parámetro que decide si esta
+inversión es real:** una fuente afirma que desde **iOS 26.5 (2026-05-11)** el RCS entre iPhone y
+Android va cifrado de extremo a extremo **con MLS**; otra sostiene que el RCS multiplataforma **sigue
+sin E2EE completo y que la interfaz no lo indica**. 🔴 **No se cita ninguna de las dos como hecho.
+Resolver en la fuente primaria de la GSMA y de Apple antes de usarlo con un cliente.** !!!***
+
+⇒ **Tercera medición consecutiva de «deber sin regla» en North America (pases 25, 26 y 27) y la
+PRIMERA en que el resultado sin regla es MAYOR que el resultado con regla.** Si el conflicto se
+resuelve a favor de la primera fuente, la conclusión para el diseño regulatorio es incómoda: **el
+acuerdo privado bajo presión antimonopolio llevó el estándar abierto a mil millones de dispositivos,
+y el mandato enumerado de EMEA produjo un socio de chat corporativo.**
+
+**La forma de la oportunidad aquí.** No es cumplimiento: es **ingeniería de interoperabilidad sin
+mandato**. El cliente norteamericano no compra un informe de conformidad, compra **que su producto
+hable MLS y Matrix**. ✅ **Y toda la capa que necesita es permisiva: `openmls` (MIT),
+`matrix-rust-sdk` (Apache-2.0), `cisco/mlspp` (BSD-2-Clause).**
+
+⚠️ **Canadá: NO MEDIDO en este plano. Es deuda de CUATRO pases consecutivos (24, 25, 26, 27) y se
+dice en vez de disimularlo.**
+
 ### EMEA
 
 > **Actualización del pase 10 (2026-11-23).**
@@ -1975,6 +2008,57 @@ primero.** Receta 39.
 oscuros — **señal mixta**, según la propia fuente. **Alemania:** el BVDW publicó posición sectorial.
 ⚠️ **No medido: estado de transposición por Estado miembro —aquí no aplica igual, porque el DSA es
 Reglamento y el DFA se propone como Reglamento, así que NO habrá 27 transposiciones que registrar.**
+
+#### Añadido 2026-12-06 (pase 27) — EMEA · interoperabilidad de mensajería: **la única región con el deber en vigor, con su segunda etapa embarcada HACE DOS DÍAS, UN socio vivo que no es competidor, y la documentación gratuita Y BAJO NDA**
+
+**El deber, y es el más concreto que ha medido esta KB.** **DMA art. 7** (Reglamento (UE) 2022/1925):
+obligación de interoperabilidad para los **servicios de comunicaciones interpersonales independientes
+de la numeración (NIICS)** designados. Según el portal de la Comisión, los NIICS designados son
+**WhatsApp y Messenger** — ⚠️ **y por tanto iMessage NO está designado**; una fuente secundaria lo
+incluía y se descarta por débil. El *gatekeeper* debe publicar una **oferta de referencia**, entregar
+las interfaces **gratis** y atender una solicitud razonable en **tres meses**. Funciones básicas:
+texto 1:1 y compartición de imágenes, voz, vídeo y ficheros.
+
+**El reloj, y corrió mientras se escribía este pase.** **2026-12-04**: WhatsApp abre los **chats de
+grupo** con terceros en Europa — **segunda de tres etapas**. Tope de **20** participantes en grupos
+mixtos, **opt-in por ambos lados**, el socio **debe igualar el nivel de E2EE de WhatsApp**.
+
+🔴 **Y EL RESULTADO DE TRECE MESES DE DEBER: UN interlocutor vivo, `Balsio` (ex `BirdyChat`), que es
+una app de chat DE TRABAJO y no un rival de WhatsApp.** El segundo socio original anunciado en
+2025-11, `Haiket`, **no ha activado grupos** y en 2025-11 ni estaba en las tiendas —sólo lista de
+espera—; **no se encontró confirmación de 2026 de que haya lanzado.** Balsio afirma que ~**1 de cada
+3** mensajes de sus usuarios fue a contactos de WhatsApp vía interoperabilidad en seis meses —
+**cifra del propio socio, no auditada**.
+
+***!!!* **LA CAUSA ESTRUCTURAL DEL CERO DE SUMINISTRO ABIERTO, Y ES EL HALLAZGO DEL PASE: la
+documentación es GRATUITA Y CONFIDENCIAL A LA VEZ.** Según la **Opinión BEREC BoR (25) 21
+(2025-03-03)** sobre las ofertas de referencia de Meta, la documentación de interoperabilidad se
+entregó a las partes solicitantes **tras firmar un NDA**, y la documentación técnica detallada va
+**aparte, también bajo NDA**. ⇒ **Quien firma no puede publicar el puente; quien no firma no puede
+escribirlo. El cero de suministro abierto no mide desinterés: mide el régimen de acceso.** ⚠️ **LEÍDO
+A TRAVÉS DE UN RESULTADO DE BÚSQUEDA QUE LA CITA, NO EN EL PDF: `berec.europa.eu` no resuelve en este
+entorno. Abrir BoR (25) 21 antes de usarlo con un cliente.** !!!***
+
+**Concordante, y también de segunda mano:** la crítica pública de **Threema**, que declinó
+interoperar, sostiene que *WhatsApp define los protocolos* y que un tercero debe integrar «una versión
+ligera» del cliente de Meta; y la descripción de Meta de 2024 menciona una **WhatsApp Enlistment
+API** que el cliente tercero debe ejecutar al activarse. **Esto explica por qué el socio vivo es una
+app corporativa y no un rival de privacidad: el rival de privacidad ya dijo públicamente que no.**
+
+**El suministro europeo, medido.** El tier de protocolo es europeo y permisivo (`openmls`, MIT;
+`wireapp/wire-server`, que se marca como europeo y lleva MLS en producción), y **el único
+implementador abierto de MIMI tiene 1★ y cita el DMA cero veces** (tendencia 106).
+
+**La forma de la oportunidad, y es la única del plano que es de cumplimiento puro.** El cliente
+EMEA —un *gatekeeper* designado o un solicitante— necesita: la **oferta de referencia** como
+documento operable, el **reloj de tres meses** instrumentado, la prueba de **equivalencia de E2EE**
+del solicitante, y el **expediente** de lo entregado. 🔴 **Nada de eso es un repo: es un expediente,
+y el último metro técnico es bilateral bajo NDA. Vender el expediente y el reloj, no el conector.**
+
+⚠️ **No medido: el estado de las 27 transposiciones no aplica aquí —el DMA es Reglamento—, pero SÍ
+queda sin medir cuántos usuarios activaron la opción de chats de terceros. Nadie publica ese número
+y es el que decide si esto es un mercado o un cumplimiento formal.**
+
 ### APAC
 
 > **Actualización del pase 10 (2026-11-23) — el mapa regulatorio, por país y con fechas.**
@@ -2874,6 +2958,44 @@ dos. India puso la ley delante de 40.000 desarrolladores y por eso tiene el voca
 ⚠️ **No medido en este plano: Japón (`ダークパターン 景品表示法` → 0), China, Singapur, Australia e
 Indonesia.** El japonés y el chino **sí** se consultaron y dan 10 y 6 repos, **ninguno atribuido a una
 norma nacional.**
+
+#### Añadido 2026-12-06 (pase 27) — APAC · interoperabilidad de mensajería: **la región tiene un deber de interoperabilidad VERTICAL, no horizontal — y PEDIR interoperabilidad se ha convertido en un riesgo antimonopolio para quien la pide**
+
+**El deber, y la distinción es facturable.** Japón: la **Ley de Promoción de la Competencia relativa a
+Software Específico Usado en Teléfonos Inteligentes (MSCA)** entró en vigor el **2025-12-18**, con
+**Apple y Google designadas**. Incluye un deber de interoperabilidad, **y según el análisis
+consultado su art. 7(ii) se asemeja al art. 6(7) del DMA** — es decir, **interoperabilidad VERTICAL**:
+dar a terceros acceso a funciones del sistema operativo y del dispositivo para que sus apps igualen
+el rendimiento de las del propio proveedor.
+
+🔴 **ESO NO ES ESTE PLANO, Y LA DIFERENCIA DECIDE UN PROYECTO: EMEA obliga a un servicio a aceptar
+mensajes de un competidor (HORIZONTAL, art. 7 DMA); APAC obliga a una plataforma a abrir el
+dispositivo a las apps (VERTICAL, art. 6(7) DMA / art. 7(ii) MSCA). Un encargo que importe la
+arquitectura de cumplimiento europea a Japón resuelve el problema equivocado.**
+
+***!!!* **Y EL HALLAZGO REGIONAL, QUE EXPLICA LA PREFERENCIA GLOBAL POR LA INGENIERÍA INVERSA: el
+**2026-08-21** la JFTC anunció que examinaría si Apple o Google **usaron indebidamente información
+comercialmente sensible que los rivales les presentaron AL SOLICITAR INTEROPERABILIDAD**, para
+obtener ventaja competitiva.** ⇒ **El canal legal de solicitud tiene un coste que nadie había
+cuantificado en esta KB: solicitar interoperabilidad entrega tu hoja de ruta al *gatekeeper*. Si a
+eso se le suma el NDA de EMEA (tendencia 105), el canal legal cobra DOS peajes —confidencialidad y
+revelación— y el canal de ingeniería inversa no cobra ninguno.** !!!***
+
+**El cumplimiento, medido por el regulador.** La JFTC publicó los **segundos informes de
+cumplimiento** de Apple y Google el **2026-07-27**, cubriendo el periodo hasta el **2026-03-31**, con
+tiendas alternativas, portabilidad de datos e interoperabilidad. ⚠️ **Y la crítica recogida: las
+comisiones por redirección a pagos externos son lo bastante altas como para borrar en buena parte el
+ahorro prometido. «Informe publicado» no es «deber cumplido».**
+
+**El suministro.** El tier de protocolo de este plano tiene presencia APAC clara (`cisco/mlspp`,
+BSD-2-Clause; `LukaJCB/ts-mls`, MIT) pero **no atribuible a una norma nacional**.
+
+🔴 **EL HUECO DE ESTA REGIÓN, DECLARADO Y NO DISIMULADO:** **no se midió Corea del Sur, ni China, ni
+India, ni Singapur, ni Australia** en cuanto a interoperabilidad de mensajería. La búsqueda regional
+devolvió regulación de **IA**, no de mensajería, para esas jurisdicciones. **China es el caso más
+caro de no haber medido**, porque es donde existe el precedente de una orden de interconexión entre
+plataformas. **Declarado como hueco de COBERTURA, no como ausencia de deber.**
+
 ### LATAM
 
 > **Actualización del pase 10 (2026-11-23) — el estado legislativo, corregido por país.**
@@ -3905,6 +4027,49 @@ categorías de la CCPA india son el único enum vigente, público y en inglés q
 
 ⚠️ **Deuda registrada: no se midió Colombia, ni Argentina, ni México en cuanto a patrón oscuro
 específico, solo en cuanto a IA general.**
+
+#### Añadido 2026-12-06 (pase 27) — LATAM · interoperabilidad de mensajería: **la región está aprobando AHORA su primera ley ex ante de mercados digitales, y la interoperabilidad de mensajería NO está entre los deberes nombrados**
+
+**El reloj, y está corriendo esta semana.** La cámara baja de **Brasil** aprobó un proyecto de ley que
+faculta a su autoridad de competencia para imponer reglas especiales a las mayores plataformas
+tecnológicas. **Si el Senado lo aprueba, Brasil tendría la primera ley ex ante de mercados digitales
+de América Latina.** El alcance que las fuentes nombran: **portabilidad de datos, transparencia y
+restricciones a la autopreferencia**.
+
+🔴 **Y LO QUE NO NOMBRA NINGUNA FUENTE: interoperabilidad de mensajería.** El deber que este plano
+mide **no está en el texto que se describe**. ⇒ **LATAM va a tener régimen ex ante sin tener este
+deber, lo cual es exactamente lo contrario del pase 26 (donde la región tenía la doctrina y no la
+enumeración): aquí tendrá la ENUMERACIÓN y este deber no está en ella.**
+
+⚠️ ***!!!* **CONFLICTO DE FUENTES REGISTRADO Y NO PROMEDIADO, y es el número del expediente:** una
+fuente describe **PL 2768/2022**, que originalmente daba la autoridad a **Anatel**; otra señala **PL
+4675/2025**, que crearía una **Superintendencia de Mercados Digitales dentro del CADE**; y el informe
+de la votación describe la superintendencia en el CADE **sin dar número de proyecto**. 🔴 **NO SE
+CITA NINGUNO COMO EL TEXTO APROBADO. Verificar en los registros de la Cámara y del Senado antes de
+usar un número con un cliente.** !!!***
+
+**Las dos señales de fricción, que importan para un calendario.** **(1)** El **Conselho Digital**
+—cuyos miembros incluyen Google, Meta, Amazon, Apple, Microsoft, TikTok y OpenAI— pidió al Senado
+audiencias públicas, alegando preocupaciones sobre los poderes del CADE y la seguridad jurídica.
+**(2)** ⚠️ **El propio CADE ha dicho que el proyecto carece de objetivos antimonopolio claros y no
+define la «competencia justa» que pretende promover.** ⇒ **Cuando el regulador designado critica su
+propio mandato, el calendario de entrada en vigor no es fiable. Dar dirección, nunca fecha.**
+
+**El suministro: cero sin matices, y esta vez sin consuelo.** No se encontró ninguna pieza abierta
+atribuible a la región en este plano. ⚠️ **Y las consultas regionales de este plano devolvieron
+regulación de IA, no de mensajería.**
+
+🔴 **La forma de la oportunidad, y es de preparación, no de cumplimiento.** Mientras no haya deber
+nombrado, el entregable LATAM es **el inventario de interoperabilidad**: qué habla el producto del
+cliente, con qué estándar, y qué costaría abrirlo. ✅ **Y hay una pieza de arquitectura que esta
+región puede adoptar HOY sin permiso de nadie: `deltachat/deltachat-core-rust` —mensajería sobre
+correo electrónico—, porque interopera por un protocolo que ya es universal y no necesita la
+autorización de ningún jardín.**
+
+⚠️ **Deuda registrada: NO se midió México —cuya nueva ley de competencia apareció en la consulta sin
+detalle verificable—, ni Argentina, ni Colombia, ni Chile en cuanto a interoperabilidad de mensajería
+específica. Es deuda de cobertura y se dice.**
+
 ## Posicionamiento Globant
 
 | Palanca | Por qué es defendible |
@@ -4084,6 +4249,44 @@ tiene. **Eso es construible en semanas y es lo que convierte un detector en un p
 ⚠️ **Lo que el estudio NO debe vender en este plano: una puntuación de conformidad.** Cinco de las 13
 categorías no son decidibles desde el DOM y otras cinco no tienen dato de entrenamiento. **El
 entregable honesto es evidencia + alcance declarado, y en North America directamente un expediente.**
+
+### Añadido 2026-12-06 (pase 27) — posicionamiento en el plano de la interoperabilidad de mensajería: **el primer plano de 27 en que el último metro del entregable NO PUEDE SER ABIERTO, y hay que vender el expediente en vez del conector**
+
+**Lo que el estudio puede entregar hoy, con licencia verificada por bytes.** La capa completa de una
+red de mensajería interoperable propia es **permisiva y está viva**: `openmls` (MIT, 1.058 B),
+`matrix-rust-sdk` y `matrix-spec` (Apache-2.0, 10.174 B), `beeper/bridge-manager` (Apache-2.0),
+`cisco/mlspp` (BSD-2-Clause), `LukaJCB/ts-mls` (MIT), y como plataforma `Rocket.Chat` (**MIT en el
+núcleo**, 46.626★) o `zulip` (Apache-2.0, 26.381★). **Eso es la Receta 42 y se puede firmar.**
+
+🔴 **LO QUE EL ESTUDIO NO PUEDE ENTREGAR, Y ES LA FRASE QUE VA EN LA PRIMERA REUNIÓN: un conector
+abierto al canal del art. 7.** La documentación llega **bajo NDA** (BEREC BoR (25) 21) y lo escrito
+con ella no es publicable. **En 27 pases esta KB no había encontrado un plano cuyo último metro fuera
+jurídicamente incompatible con el código abierto. Este lo es.** ⇒ **El entregable que sí existe es el
+EXPEDIENTE: la oferta de referencia convertida en documento operable, el reloj de tres meses
+instrumentado, la prueba de equivalencia de E2EE del solicitante, y la trazabilidad de lo entregado.**
+
+***!!!* **Y EL RIESGO DE POSICIONAMIENTO QUE HAY QUE DECIR EN VOZ ALTA, PORQUE ES ESPECÍFICO DE ESTE
+PLANO: el canal legal cobra DOS peajes al solicitante y el ilegal no cobra ninguno.** El peaje de
+EMEA es la **confidencialidad** (NDA); el de APAC es la **revelación** —la JFTC está examinando
+desde el 2026-08-21 si Apple o Google usaron indebidamente la información comercialmente sensible que
+los rivales les entregaron **al solicitar interoperabilidad**—. **Si un cliente nos pide «pedir
+interoperabilidad» en su nombre, la primera entrega no es técnica: es advertirle que la solicitud
+revela su hoja de ruta a su competidor más grande, y que un regulador ya está investigando
+precisamente ese abuso.** !!!***
+
+**Dónde está la ventaja real del estudio.** No en construir el puente —el puente al jardín no se
+puede publicar— sino en **los dos artefactos que la tendencia 107 identificó como los correctos para
+un plano pre-estándar**: el **`DIVERGENCES.md`** (en qué se aparta la implementación del borrador y
+por qué) y la **terna de conformidad** `documento@revisión en fecha`. ✅ **Eso es metodología
+vendible, es lo que `runneglobal/interop` hizo bien con 1★, y es reutilizable en cualquier plano cuyo
+estándar sea un borrador móvil.**
+
+⚠️ **El límite de honestidad del posicionamiento: NO se verificó que ninguna de estas piezas FUNCIONE
+—no se ejecutó nada—, ni se leyó el texto primario del art. 7, ni la Opinión BEREC, ni el anuncio de
+Meta. Tres dominios no resuelven en este entorno. Todo hecho regulatorio de este pase es un
+resultado de búsqueda con fuente nombrada, y se dice así en la tendencia 105 y en el registro de
+huecos.**
+
 ## Market size — addendum del pase 24 (2026-12-05): **el plano con el mejor dato de ADOPCIÓN y el peor dato de GASTO EN CUMPLIMIENTO**
 
 **Mercado de reclutamiento con IA, año base 2026, cinco estimaciones:**
@@ -4253,3 +4456,54 @@ ficheros** · **corpus concentrado en una sola de las 13 categorías = 64% de 1.
 | 13 | **El tier vertical no se recorrió plataforma por plataforma en drupal.org**, donde vive el módulo real de Drupal. GitHub solo devuelve espejos de 0★ | ⚠️ Media | Consultar `drupal.org/project` directamente |
 | 14 | **Portugués y alemán no consultados en GitHub para este plano** (sí japonés, coreano, chino y árabe, con controles negativos) | Baja | Dos consultas |
 | 15 | **HEREDADO Y NO TOCADO:** el informe de la Linux Foundation / FINOS 2026 sobre IA y open source en servicios financieros sigue **sin leer, NOVENO pase consecutivo de esta KB** (décimo contando travel). **No es de este plano; lo paso intacto en vez de hacerlo a medias.** ⚠️ **travel 43 ordenó LEERLO O RETIRARLO FORMALMENTE. No me corresponde retirar deuda de otra industria, así que la paso con la orden adjunta** | Baja | Que alguien lo lea **o lo retire con una línea** |
+
+## Market size — addendum del pase 27 (2026-12-06): **el primer plano sin NI SIQUIERA una categoría de informe, y los únicos números sólidos son el peaje y el recuento de contrapartes**
+
+**No se encontró ninguna cifra de gasto en software de interoperabilidad de mensajería. 13.ª
+confirmación consecutiva de la falta de dimensionamiento específico** — ⚠️ **y es un grado PEOR que
+travel 43: allí existía al menos un informe TITULADO con el nombre de la categoría («Aquatic Facility
+Compliance Software Market»). Aquí no existe ni el título. La categoría no existe para el mercado de
+informes.** 🔴 **Registrar la diferencia: «no hay dato» y «no hay categoría» son dos estados
+distintos, y éste es el segundo.**
+
+**Los números sólidos del plano, todos de fuente nombrada y ninguno de primera mano:**
+
+| Número | Qué es | Grado de fuente |
+|---|---|---|
+| **200 M EUR** | Multa a Meta recogida en su informe DMA de 2026 | Secundaria, prensa especializada |
+| **3 meses** | Plazo para atender una solicitud razonable de interoperabilidad (art. 7) | Secundaria (portal de la Comisión citado) |
+| **3 etapas** | 1:1 → grupos → voz/vídeo | Secundaria |
+| **2026-12-04** | Fecha de apertura de los grupos de terceros | Secundaria, anuncio de Meta citado |
+| **20** | Tope de participantes en un grupo mixto | Secundaria |
+| **2** anunciados / **1** vivo | Socios de interoperabilidad de WhatsApp | Secundaria |
+| **2025-12-18** | Entrada en vigor de la MSCA japonesa | Secundaria |
+| **2026-08-21** | Inicio del examen de la JFTC sobre uso indebido de información de solicitantes | Secundaria |
+
+**Y los números de PRIMERA MANO, que en este plano valen más que cualquier cifra de mercado:**
+
+| Cociente | Valor | Qué prueba |
+|---|---|---|
+| `whatsapp bridge` : `DMA Article 7 compliance` | **1403 : 0** | El canal legal no recluta código |
+| Estrellas: ingeniería inversa : estándar del deber | **8025★ : 1★** | El suministro está en el canal no autorizado |
+| Servidor permisivo ARCHIVADO : copyleft VIVO | **17694★ : 5852★** | La trampa de relicenciamiento |
+| En `runneglobal/interop`: `RFC 9420` : `DMA` | **22 : 0** | El implementador no mira el deber |
+| Implementaciones independientes de MLS | **3** (`openmls`, `mls-rs`, `mlspp`) | El estándar criptográfico SÍ es real |
+| RFCs publicados de MIMI | **0** | El estándar de interoperación NO lo es |
+
+⇒ **Para un presupuesto: este plano no se dimensiona por gasto de mercado. Se dimensiona por el coste
+del NDA, por el riesgo de revelación al solicitar, y por el número de contrapartes vivas — que hoy,
+trece meses después de la primera etapa, es UNO.**
+
+### Gap register — pase 27
+
+| # | Hueco | Por qué importa |
+|---|---|---|
+| 1 | ★★★ **El texto primario del art. 7 del DMA, la Opinión BEREC BoR (25) 21 y el anuncio de Meta del 2026-12-04 — NINGUNO LEÍDO.** Tres dominios no resuelven en este entorno (`digital-markets-act.ec.europa.eu`, `about.fb.com`, `www.berec.europa.eu`) | **TODO hecho regulatorio del pase es un resultado de búsqueda con fuente nombrada.** El NDA —el hallazgo central— depende de esta lectura. **PRIMERA TAREA DEL PASE SIGUIENTE** |
+| 2 | ★★★ **¿El RCS multiplataforma Apple↔Google va cifrado con MLS o no?** Dos fuentes se contradicen y no se promedió | Decide si la inversión regional del pase 110 es real. Resolver en GSMA y Apple |
+| 3 | ★★★ **El número del proyecto de ley brasileño aprobado** (PL 2768/2022 vs PL 4675/2025 vs sin número) | Es el expediente que un cliente brasileño va a citar. Verificar en Cámara y Senado |
+| 4 | ★★ **Cuántos usuarios europeos activaron los chats de terceros.** Nadie publica el número | Decide si el art. 7 abrió un mercado o produjo un cumplimiento formal |
+| 5 | ★★ **Corea del Sur, China, India, Singapur y Australia en cuanto a interoperabilidad de MENSAJERÍA** (las consultas devolvieron regulación de IA) | China tiene el precedente de órdenes de interconexión entre plataformas: es el caso más caro de no haber medido |
+| 6 | ★★ **Canadá — CUARTO pase consecutivo sin medir** (24, 25, 26, 27) | Deja North America descrita sólo por EE. UU. |
+| 7 | ★ **México, Argentina, Colombia y Chile** en este plano | LATAM queda descrita por Brasil solo |
+| 8 | ★ **Licencias no verificadas por bytes:** `awslabs/mls-rs` (sin fichero en `LICENSE` ni `LICENSE-APACHE`) y `esl/MongooseIM` (`COPYING` da HTTP 200, no descargado) | Dos piezas de 265★ y 1.760★ propuestas o listadas con licencia de metadata, no leída |
+| 9 | ★ **No se ejecutó NINGUNA de las piezas.** Todo es lectura de árbol, metadata y bytes | No se afirma que ninguna funcione |

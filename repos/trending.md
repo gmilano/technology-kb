@@ -4,6 +4,48 @@ region: Global
 updated: 2026-12-06
 ---
 
+## 2026-12-06 — pase 27: **la banda de Apache-2.0 falla en los DOS sentidos en un solo pase** (misma longitud/distinto hash y hash idéntico entre proyectos desconocidos entre sí), y **AGPL-3.0 mide 34.523 B en los cuatro ficheros leídos**
+
+**Lo medido esta semana, todo de primera mano, con los DOS controles positivos reproducidos EXACTOS
+en el mismo bucle:** `rust-lang/rust` LICENSE-MIT = **1.068 B / `b71bd43a069c`** y `apache/.github`
+LICENSE = **11.357 B / `c71d239df917`** — los dos constantes publicados por travel 43.
+
+- ★★★ **APACHE-2.0: LOS DOS MODOS DE FALLO, EN UN PASE.** **(a) Misma longitud, distinto hash:**
+  `igniterealtime/Openfire` da **11.357 B / `b40930bbcf80`** — exactamente los bytes del control, otro
+  contenido. **(b) Hash idéntico entre extraños:** `runneglobal/interop` y `zulip/zulip` dan los dos
+  **11.358 B / `cfc7749b96f6`**, y no tienen nada que ver entre sí. **(c) Y un racimo de procedencia
+  de CINCO repos en `10.174 B / 0d542e0c8804`:** `matrix-org/matrix-spec`,
+  `matrix-org/matrix-rust-sdk`, `beeper/bridge-manager`, `matrix-org/synapse` y
+  `matrix-org/dendrite` — **1.183 B MÁS CORTO que el control**, es la variante sin el apéndice.
+  ⇒ 🔴 **ESTA ES LA FORMULACIÓN CORRECTA DE LO QUE SIRVE: el sha256 NO identifica un proyecto,
+  identifica un TEXTO; y un texto lo comparten desconocidos. Sirve como detector de LINAJE dentro de
+  una organización (el racimo matrix-org/beeper), nunca como prueba de procedencia.** Rango del pase:
+  **10.174 → 11.358 = 1.184 B**, dentro de la banda que el pase 25 declaró muerta.
+- ★★★ **AGPL-3.0 — CONSTANTE NUEVA PARA LA FLOTA: 34.523 B en los CUATRO ficheros medidos**, con dos
+  textos: `0d96a4ff68ad` en `mautrix/whatsapp`, `element-hq/synapse` y `element-hq/dendrite`, y
+  `8486a10c4393` en `simplex-chat/simplex-chat`. ⇒ **Longitud MUCHO más estable que MIT (0 B de
+  dispersión contra 22 B), y aun así NO es firma: dos textos distintos miden lo mismo.**
+- ★★★ **MIT: EMPATE NUEVO EN 1.072 B, Y UN QUINTO TEXTO DISTINTO EN 1.069 B.** Seis concesiones MIT
+  leídas por bytes: `openmls/openmls` **1.058 / `43e5e3c4b5cc`** · `finereli/whatsapp-mcp` **1.066 /
+  `7c4cf856c78c`** · control **1.068 / `b71bd43a069c`** · `lharries/whatsapp-mcp` **1.069 /
+  `86861f8ef4b1`** · `LukaJCB/ts-mls` **1.072 / `af49a3320ef6`** · `mjknowles/matrix-mcp-server`
+  **1.072 / `34fd399e432b`**. **Rango 1.058–1.080 = 22 B.** ⇒ **Los dos de 1.072 B tienen sha
+  DISTINTO (empate nuevo, que se suma a los de 1.068 y 1.069 de travel 43 y retail 28), y
+  `86861f8ef4b1` es el QUINTO texto MIT conocido de exactamente 1.069 bytes. Cuarta confirmación
+  consecutiva de que el tamaño MIT crudo es ruido.**
+- ★★ **LA REGLA DEL PASE 23 RECONFIRMADA DE PRIMERA MANO: `repo:` 422 NO significa «no existe».**
+  `repo:deltachat/deltachat-core-rust` devolvió **HTTP 422 Validation Failed**, y
+  `git ls-remote --heads` devolvió **603 cabezas** y su LICENSE **16.914 B / `8886770921c3`**.
+  ⇒ **`ls-remote` sigue siendo el oráculo; el 422 es un límite de alcance de la búsqueda, no un
+  hecho sobre el repo.**
+- ★★ **MPL-2.0, dos muestras y 187 B de separación:** `tulir/whatsmeow` **16.727 B /
+  `32ee9dbf6196`** y `deltachat/deltachat-core-rust` **16.914 B / `8886770921c3`**. Muestra pequeña,
+  registrada como observación y no como banda.
+- ⚠️ **Lo que NO se pudo leer, dicho y no disimulado:** `awslabs/mls-rs` no tiene fichero en
+  `LICENSE` ni en `LICENSE-APACHE` en `main` (la API dice Apache-2.0, **no verificado por bytes**);
+  `esl/MongooseIM` sólo responde en `COPYING` (HTTP 200, **no descargado**); `element-hq/dendrite`
+  no tiene `LICENSE-AGPL-3.0` pero sí `LICENSE` (34.523 B, leído).
+
 ## 2026-12-06 — pase 26: **la especificación de consentimiento de facto de Europa tiene 954★ y NINGUNA licencia**, y la sustitución de órdenes del shell me costó 1 byte y todos los sha256
 
 **Substrato del plano del patrón oscuro: 14 filas reales, licencias leídas por bytes del fichero en

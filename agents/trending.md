@@ -4,6 +4,66 @@ region: Global
 updated: 2026-12-06
 ---
 
+## 2026-12-06 — pase 27: **el deber embarcó su segunda etapa HACE DOS DÍAS y produjo UN solo interlocutor vivo, que no es un competidor** — y la documentación que haría falta para implementarlo es **gratuita Y BAJO NDA**
+
+**Plano:** la interoperabilidad obligatoria de la mensajería (DMA art. 7). **Censo previo: 31
+términos, 24 en cero.** ⚠️ **Y la atribución salvó el pase SIETE veces: `gatekeeper` 13/13 es el
+*admission controller* de OPA, `DMA` 11/11 es el art. 6(7) del pase 18, `Signal` 5/5 es el directorio
+`signal/` de netbird y el protocolo marino Signal K, y `Element` 2/2 es el *element string* de GS1.**
+
+**Lo nuevo esta semana, de primera mano:**
+
+- ★★★ **EL RELOJ CORRIÓ MIENTRAS SE ESCRIBÍA ESTE PASE.** El **2026-12-04** —anteayer— WhatsApp abrió
+  los **chats de grupo** de terceros en Europa, segunda de **tres** etapas del art. 7. **Un solo socio
+  vivo: `Balsio` (ex `BirdyChat`), tope de 20 personas, opt-in por los dos lados, y el socio debe
+  igualar el nivel de E2EE de WhatsApp.** 🔴 **Y el dato que decide el plano: Balsio es una app de
+  chat DE TRABAJO, no un rival de WhatsApp. El segundo socio original (`Haiket`, anunciado en
+  2025-11) no ha activado grupos y en 2025-11 ni estaba en las tiendas: sólo lista de espera.**
+  ⇒ **Trece meses de deber, un interlocutor, y no es competencia.**
+- ★★★ **LA LEY NUEVA DE LA FLOTA (décima), Y ES UN TÉRMINO NUEVO EN EL TAMIZ DE travel 43: GRATUITO
+  NO ES PUBLICABLE.** El art. 7 obliga al *gatekeeper* a entregar las interfaces **gratis**. Pero
+  según la **Opinión BEREC BoR (25) 21 (2025-03-03)** sobre las ofertas de referencia de Meta, la
+  documentación de interoperabilidad se entrega **tras firmar un NDA**, y la documentación técnica
+  detallada va **aparte, también bajo NDA**. ⇒ 🔴 **travel 43 añadió al tamiz «¿es gratuita la
+  norma?» porque EN 15288 se vende. Este plano añade el término siguiente: una especificación puede
+  ser GRATUITA y seguir siendo inimplementable en abierto, porque la barrera no es el PRECIO sino la
+  CONFIDENCIALIDAD. Preguntar: ¿es gratuita? ¿es direccionable? ¿y es PUBLICABLE?**
+- ★★★ **EL ÚNICO IMPLEMENTADOR DEL ESTÁNDAR DEL PLANO TIENE 1★, ESTÁ VALIDADO POR EL AUTOR DEL
+  BORRADOR, Y CITA EL DEBER CERO VECES.** `runneglobal/interop` (**Apache-2.0**, 48 ficheros,
+  **CLONADO Y LEÍDO**) implementa MIMI+MLS con `DIVERGENCES.md`, vectores de prueba y un
+  *cross-check* contra openmls. En `src/consent.rs` lleva una nota **AUTHOR-VALIDATED (Rohan Mahy,
+  autor de MIMI content-08/protocol-06, 2026-06-17)**. Y sin embargo: `draft-ietf-mimi` **12**,
+  `RFC 9420` **22**, `MLS` **236** · `DMA` **0**, `Digital Markets Act` **0**, `Article 7` **0**,
+  `gatekeeper` **0**, `WhatsApp` **0**, `reference offer` **0**. ⇒ **El tier técnico es riguroso con
+  el borrador del IETF y ciego a la única razón por la que ese borrador existe.**
+- ★★★ **Y ESE MISMO REPO TIENE UN RELOJ VENCIDO, MEDIDO:** está clavado en `content-08` (60 hits) y
+  `protocol-06` (21), último commit **2026-07-09**, mientras el grupo de trabajo va por
+  **`content-10` y `protocol-07` (noviembre 2026)** — y el cambio de -06 a -07 es de **superficie de
+  cable** (`AppSync` → `AppDataUpdate`). ⚠️ **Su README dice «conformance-tested against the current
+  drafts»: era verdad en julio y ya no lo es. No es una mentira, es una afirmación con fecha.**
+- ★★★ **EL CANAL ILEGÍTIMO LE SACA CUATRO ÓRDENES AL LEGAL Y ADEMÁS ES EL PERMISIVO.**
+  `whatsapp bridge` **1.403** repos · `tulir/whatsmeow` **8.025★ MPL-2.0** · `lharries/whatsapp-mcp`
+  **7.020★ MIT** · `mautrix/whatsapp` **1.951★ AGPL-3.0** — **todos por ingeniería inversa.** Contra
+  el canal legal: `whatsapp interoperability API bridge DMA` **0**, `third-party chats whatsapp
+  europe` **0**, `DMA Article 7 compliance` **0**, `reference offer DMA gatekeeper` **0**.
+- ★★★ **LA TRAMPA DE RELICENCIAMIENTO, DOS CONFIRMACIONES INDEPENDIENTES EN UN PASE, Y ES LA PEOR
+  TRAMPA QUE HA MEDIDO ESTE PLANO PARA UN ESTUDIO.** `matrix-org/synapse` **12.086★ Apache-2.0
+  ARCHIVADO** (push 2024-04-26) frente a `element-hq/synapse` **4.856★ AGPL-3.0 vivo**; y
+  `matrix-org/dendrite` **5.608★ Apache-2.0 ARCHIVADO** (2024-11-25) frente a `element-hq/dendrite`
+  **996★ AGPL-3.0 vivo**. 🔴 **17.694★ de servidor Matrix permisivo y MUERTO contra 5.852★ de
+  copyleft VIVO: ordenar por estrellas no sólo encuentra código muerto, encuentra código cuya
+  LICENCIA ya no es la del proyecto.**
+- ★★ **`NOASSERTION` no es «sin licencia», 4.ª y 5.ª confirmación — Y ESTA VEZ MIENTE EN LAS DOS
+  DIRECCIONES.** `RocketChat/Rocket.Chat` (**46.626★**) es **MIT (Expat)** en el núcleo con `ee/`
+  bajo licencia empresarial aparte (1.654 B, `ba8df3ebff76`, **LEÍDO**); `processone/ejabberd`
+  (**6.757★**) es **GPL-2.0 con excepción de enlazado con OpenSSL** (18.132 B, `469bb8cfa3ef`,
+  **LEÍDO**). ⇒ 🔴 **Uno escondía un permiso y el otro un copyleft. Resolver `NOASSERTION` siempre;
+  no suponer que oculta buenas noticias.**
+- ★★ **La trampa de 1 byte del pase 26, reproducida independientemente y por otra vía.** Medir con
+  `$(curl ...)` borra el salto de línea final: el control `rust-lang/rust` dio **1067 B /
+  `ed52e551bb77`**. Escribiendo a fichero dio **1.068 B / `b71bd43a069c`**, el constante de la flota.
+  ⇒ **Un byte cambia TODOS los sha256. Declarar el normalizador en cada número.**
+
 ## 2026-12-06 — pase 26: **el tier que CONSTRUYE la interfaz tiene 5.798★, el que la ESQUIVA 4.356★ y el que la MAPEA AL DEBER tiene 0★ y ninguna licencia** — y lo que recluta código no es la multa, es un hackathon estatal de 40.000 estudiantes
 
 **Plano:** el patrón oscuro y la arquitectura de la elección. **Censo previo: 35 términos, los 35 en

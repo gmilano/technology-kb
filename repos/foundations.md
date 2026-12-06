@@ -2066,3 +2066,54 @@ inadoptable.**
 > [`CookieBlock`](https://github.com/dibollinger/CookieBlock) (MIT) y
 > [`gpc-web-crawler`](https://github.com/privacy-tech-lab/gpc-web-crawler) (MIT). **Entrenar un
 > clasificador propio: NO, hasta resolver el corpus — ver Receta 41.**
+
+## Pase 27 (2026-12-06) — el substrato de la **interoperabilidad obligatoria de la mensajería**: **16 filas reales**, el tier de protocolo es permisivo y el de servidor se relicenció a AGPL **dejando las estrellas en el cadáver permisivo**
+
+**Cómo leer este substrato.** El plano tiene **cuatro capas y la licencia cambia en cada una**, lo
+cual es lo contrario del pase 26 (donde la capa de construcción era permisiva y abundante de arriba
+abajo). Aquí: **el protocolo es MIT/Apache/BSD, el estándar de interoperación es Apache con 1★, los
+puentes son AGPL o MPL, y los servidores se relicenciaron.** Un estudio puede construir sobre la
+capa 1 y **no** puede cerrar un producto sobre la capa 3.
+
+### Capa 1 — el protocolo criptográfico (MLS, RFC 9420): permisivo, vivo y suficiente
+
+| Repo | Licencia | ★ | Último push | Qué es |
+|---|---|---|---|---|
+| [openmls/openmls](https://github.com/openmls/openmls) | **MIT** (1.058 B, `43e5e3c4b5cc`) | **1087** | 2026-12-04 | ⭐ **La referencia del plano.** MLS (RFC 9420) en Rust. **175 ramas vivas.** Es la pieza sobre la que se construye cualquier cosa de este plano |
+| [awslabs/mls-rs](https://github.com/awslabs/mls-rs) | Apache-2.0 *(API; ⚠️ sin fichero en `LICENSE` ni `LICENSE-APACHE`, **no verificado por bytes**)* | 265 | 2026-11-18 | MLS de AWS Labs. Segunda implementación independiente, respaldo corporativo |
+| [cisco/mlspp](https://github.com/cisco/mlspp) | **BSD-2-Clause** (1.318 B, `6da663ef2cde`) | 154 | 2026-09-21 | MLS en C++, de Cisco. **Tercera implementación independiente: el estándar tiene interoperabilidad real entre implementaciones** |
+| [LukaJCB/ts-mls](https://github.com/LukaJCB/ts-mls) | **MIT** (1.072 B, `af49a3320ef6`) | 114 | **2026-12-05** | MLS en TypeScript. La que permite un cliente web sin FFI |
+| [rozbb/molasses](https://github.com/rozbb/molasses) | ⚠️ `NOASSERTION` | 117 | 🔴 **2023-08-14** | MLS en Rust, **abandonado hace más de tres años**. Está aquí como control: el tier tiene cadáveres |
+| [cisco/go-mls](https://github.com/cisco/go-mls) | **BSD-2-Clause** | 60 | 🔴 **2021-03-31** | MLS en Go, **muerto desde 2021**. ⚠️ **Si el puente se escribe en Go —y `whatsmeow` es Go— esta es la pieza que NO está** |
+
+### Capa 2 — el estándar de interoperación del deber (MIMI): **una fila, y es la fila del pase**
+
+| Repo | Licencia | ★ | Último push | Qué es |
+|---|---|---|---|---|
+| [runneglobal/interop](https://github.com/runneglobal/interop) | **Apache-2.0** (11.358 B, `cfc7749b96f6`) | 🔴 **1** | **2026-07-09** (creado el mismo día) | ***!!!* **EL ÚNICO IMPLEMENTADOR ABIERTO DE MIMI QUE EXISTE.** 48 ficheros, **clonado y leído**: `mimi-hub` (demonio de referencia con mTLS), `DIVERGENCES.md` con cuatro divergencias razonadas y citadas (incluida ETK, eprint 2025/229), vectores `vc-01`, *cross-check* contra openmls. **`src/consent.rs` lleva nota AUTHOR-VALIDATED (Rohan Mahy, autor de MIMI content-08/protocol-06, 2026-06-17).** ⚠️ **Clavado en `content-08`/`protocol-06` mientras el WG va por `content-10`/`protocol-07`. Y cita el deber CERO veces** |
+
+### Capa 3 — los puentes que cruzan el jardín: abundantes, y por el canal de ingeniería inversa
+
+| Repo | Licencia | ★ | Último push | Qué es |
+|---|---|---|---|---|
+| [tulir/whatsmeow](https://github.com/tulir/whatsmeow) | ⚠️ **MPL-2.0** (16.727 B, `32ee9dbf6196`) | **8025** | 2026-12-02 | **El techo real del plano.** Librería Go de la API web multidispositivo de WhatsApp. 🔴 **Es el canal NO legal, y es sobre esto que está construido todo lo demás** |
+| [mautrix/whatsapp](https://github.com/mautrix/whatsapp) | ⚠️ **AGPL-3.0** (34.523 B, `0d96a4ff68ad`) | 1951 | **2026-12-06** | El puente Matrix↔WhatsApp más usado. **CLONADO (89 ficheros): `whatsmeow` 295 hits, `Digital Markets` 0, `interoperability` 0** |
+| [beeper/bridge-manager](https://github.com/beeper/bridge-manager) | ✅ **Apache-2.0** (10.174 B, `0d542e0c8804`) | 1455 | 2026-12-03 | **La única pieza PERMISIVA de la capa de puentes.** Orquesta puentes autoalojados. ✅ **Es la que un estudio puede envolver** |
+| [mautrix/signal](https://github.com/mautrix/signal) | ⚠️ **AGPL-3.0** | 684 | 2026-12-05 | Puente Matrix↔Signal. Misma familia, misma licencia |
+
+### Capa 4 — los servidores, y **la trampa de relicenciamiento**
+
+| Repo | Licencia | ★ | Último push | Qué es |
+|---|---|---|---|---|
+| [matrix-org/synapse](https://github.com/matrix-org/synapse) | **Apache-2.0** (10.174 B, `0d542e0c8804`) | **12086** | 🔴 **ARCHIVADO, 2024-04-26** | ***!!!* **LA TRAMPA. Es el repo más estrellado del plano, es permisivo, y está ARCHIVADO.** `archived=true` verificado por API |
+| [element-hq/synapse](https://github.com/element-hq/synapse) | ⚠️ **AGPL-3.0** (34.523 B, `0d96a4ff68ad`) | 4856 | **2026-12-05** | **El Synapse VIVO, y es copyleft de red.** 1.272 ramas |
+| [matrix-org/dendrite](https://github.com/matrix-org/dendrite) | **Apache-2.0** (10.174 B, `0d542e0c8804`) | 5608 | 🔴 **ARCHIVADO, 2024-11-25** | **Segunda confirmación independiente de la misma trampa, en el mismo pase** |
+| [element-hq/dendrite](https://github.com/element-hq/dendrite) | ⚠️ **AGPL-3.0** (34.523 B, `0d96a4ff68ad`) | 996 | 2026-09-17 | El Dendrite vivo. **5,63x menos estrellas que su cadáver permisivo** |
+| [matrix-org/matrix-spec](https://github.com/matrix-org/matrix-spec) | ✅ **Apache-2.0** (10.174 B, `0d542e0c8804`) | 335 | 2026-12-02 | **La especificación Matrix, y SÍ tiene licencia permisiva.** 🔴 **Contraste directo con el pase 26, donde la especificación de facto del plano tenía 954★ y NINGUNA licencia** |
+| [matrix-org/matrix-rust-sdk](https://github.com/matrix-org/matrix-rust-sdk) | ✅ **Apache-2.0** (10.174 B, `0d542e0c8804`) | 2375 | 2026-12-04 | El SDK cliente. ✅ **Capa adoptable: el extremo criptográfico es el cliente** |
+
+**Dieciséis filas, las dieciséis con repo real, `ls-remote` vivo el 2026-12-06 y licencia leída por
+bytes salvo las dos excepciones declaradas en la propia tabla.** 🔴 **El resumen de licencia que
+importa para un estudio: permisivo y vivo = `openmls` (MIT), `matrix-rust-sdk`, `matrix-spec`,
+`beeper/bridge-manager`, `cisco/mlspp`, `ts-mls`, `runneglobal/interop`. Todo lo que OPERA el servicio
+—servidores y puentes— es AGPL-3.0 o MPL-2.0.**

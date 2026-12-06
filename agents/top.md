@@ -1205,3 +1205,58 @@ no es una queja, es el hallazgo: más abajo se explica por qué existen tantas y
 No hay una décima: **no la relleno.** Lo que falta en este plano no es volumen de detectores —hay
 docenas— sino **una sola pieza licenciada que una la detección con el deber auditado**, y la tendencia
 94 explica exactamente por qué no existe.
+
+## Pase 27 (2026-12-06) — el plano de la **interoperabilidad obligatoria de la mensajería**: el tier que **cruza el muro por ingeniería inversa** tiene 8.025★, el que **implementa el estándar del deber** tiene **1★**, y el que **mapea al deber** tiene **0** — y la documentación del deber es **gratuita Y BAJO NDA**
+
+**Qué es este plano.** El deber de **abrir el jardín cerrado**: que un servicio de mensajería
+designado acepte mensajes de un competidor que lo pida. Es el único plano medido en 27 pases donde la
+obligación no recae sobre el dato, ni sobre el modelo, ni sobre el diseño, sino sobre **la frontera de
+la red** — y donde el entregable técnico es un **puente**, no un informe.
+
+🔴 **FRONTERA DECLARADA, y sin ella este plano no es nuevo.** No es el **pase 18** (el plano de la
+salida), que es el **DMA art. 6(7)** — conmutación de nube y portabilidad: las **11** apariciones de
+`DMA` en esta KB son TODAS de ese artículo, y `intel/market.md:1556` llega a decir que el asunto
+«deja de ser una cuestión de mensajería». Este pase es el **art. 7**, que es el deber *horizontal*
+entre servicios equivalentes. Tampoco es el **pase 19** (cartera de identidad: las 2 apariciones de
+`federación` son Singpass/OIDC) ni el **pase 15** (PQC).
+
+⚠️ **CENSO PREVIO A CUALQUIER BÚSQUEDA: 31 términos, 24 de ellos en CERO** (`Matrix` 0, `XMPP` 0,
+`MIMI` 0, `WhatsApp` 0, `Telegram` 0, `Messenger` 0, `iMessage` 0, `RCS` 0, `ActivityPub` 0,
+`Fediverse` 0, `Bluesky` 0, `AT Protocol` 0, `E2EE` 0, `MLS` 0, `synapse` 0, `Matrix.org` 0,
+`messaging` 0, `Delta Chat` 0, `Beeper` 0, `libsignal` 0, `interoperabilidad de mensajería` 0,
+`federation` 0, `número de teléfono` 0, `Artículo 7` 0).
+
+🔴 **Y LA ATRIBUCIÓN DE LOS SIETE VECINOS NO CERO ES LO QUE LEGITIMA EL PASE — LOS SIETE SON DE OTRO
+DOMINIO, LEÍDOS LÍNEA A LÍNEA:** `gatekeeper` **13/13** son `open-policy-agent/gatekeeper`, el
+*admission controller* de Kubernetes (trampa que esta KB ya documentó en el pase 24) · `DMA` **11/11**
+son el art. 6(7) del pase 18 · `Signal` **5/5** son el directorio `signal/` de `netbirdio/netbird` y
+el protocolo marino **Signal K** · `Element` **2/2** son el *element string* de **GS1** (pase 8 de
+`retail-kb`), no el cliente Matrix · `end-to-end` **4/4** y `extremo a extremo` **2/2** son pipelines
+de evaluación de ML, no cifrado · `Mastodon` **2/2** son el registro de huecos del pase 25 ·
+`Art. 7` **2/2** son el art. 7(2)(c) de una ley de vulnerabilidades y el art. 7 de una norma china.
+⇒ **En una KB de 27 pases, SIETE vecinos no cero y NINGUNO en el plano. travel 43 tenía razón:
+atribuir línea por línea, o se descarta un plano virgen por sus propios homónimos.**
+
+### El tier de agentes, y hay que decir cómo es antes de la tabla
+
+**Este plano INVIERTE al pase 26 en las dos dimensiones a la vez.** Allí el tier agéntico era un
+hackathon: 11 de 12 piezas sin licencia, techo de 8★. Aquí el tier agéntico es **grande, MIT y
+vivo** — techo **7.020★** — y el hallazgo es *a qué está enchufado*: **todas las piezas agénticas del
+plano alcanzan WhatsApp por la API multidispositivo de ingeniería inversa, NINGUNA por el canal legal
+del art. 7.** Medido: en las 89 ficheros de `mautrix/whatsapp` clonados, `whatsmeow` da **295** hits y
+`Digital Markets` **0**, `interoperability` **0**, `third-party chat` **0**.
+
+| Nombre | Repo | Licencia | ★ | Último push | Qué hace y por qué está aquí |
+|---|---|---|---|---|---|
+| **whatsapp-mcp** | [lharries/whatsapp-mcp](https://github.com/lharries/whatsapp-mcp) | **MIT** (1.069 B, `86861f8ef4b1`) | **7020★** | 2025-07-13 | **El techo agéntico del plano, y está construido sobre el canal ILEGÍTIMO.** Servidor MCP que da a un agente el WhatsApp del usuario; se apoya en `whatsmeow`, la API web multidispositivo de ingeniería inversa. ⚠️ **Sin tocar desde 2025-07-13: 17 meses.** 🔴 **Su licencia MIT es un quinto texto MIT distinto de exactamente 1.069 B: ver tendencia 111** |
+| **whatsapp-mcp** (fork vivo) | [finereli/whatsapp-mcp](https://github.com/finereli/whatsapp-mcp) | **MIT** (1.066 B, `7c4cf856c78c`) | 427★ | **2026-12-05** | ⭐ **El más vivo del tier agéntico.** Servidor MCP **de sólo lectura** sobre el propio historial. **La restricción a lectura es la decisión de diseño correcta del plano** y la que hace la Receta 43 |
+| **matrix-mcp-server** | [mjknowles/matrix-mcp-server](https://github.com/mjknowles/matrix-mcp-server) | **MIT** (1.072 B, `34fd399e432b`) | 59★ | 2025-08-20 | El servidor MCP del lado **abierto**: chat y gestión de salas contra un homeserver Matrix. ✅ **Habla con el protocolo abierto, no con el jardín: es el extremo adoptable del puente** |
+| **matrix-mcp** | [mindroom-ai/matrix-mcp](https://github.com/mindroom-ai/matrix-mcp) | **MIT** (1.080 B, `0edc36aea37c`) | 7★ | **2026-12-06** | **Nacido/empujado HOY.** MCP de Matrix para agentes de codificación locales. Prueba de que el tier agéntico del lado abierto sigue naciendo |
+| **cc_matrix_channel** | [IA-PieroCV/cc_matrix_channel](https://github.com/IA-PieroCV/cc_matrix_channel) | **MIT** | 17★ | 2026-03-29 | Puente Matrix para Claude Code: servidor MCP bidireccional en Rust. **El patrón «el agente como participante de la sala», no como lector del buzón** |
+| **headjack** | [arcuru/headjack](https://github.com/arcuru/headjack) | **MIT** | 18★ | 2026-12-01 | Librería/framework de bots Matrix en Rust. Vivo. La base sobre la que se escribe un participante agéntico sin tocar el jardín |
+| **whatsapp-mcp** (GPL) | [felipeadeildo/whatsapp-mcp](https://github.com/felipeadeildo/whatsapp-mcp) | ⚠️ **GPL-3.0** | 106★ | 2026-12-04 | Mismo nombre, tercer autor, **licencia copyleft fuerte**. 🔴 **TRES repos distintos llamados `whatsapp-mcp` con TRES licencias distintas (MIT, MIT, GPL-3.0) y un cuarto en `NOASSERTION` (`verygoodplugins`, 365★): el nombre no identifica ni el proyecto ni el permiso** |
+
+**Siete filas, las siete con repo real, licencia leída por bytes donde existe fichero y `ls-remote`
+vivo el 2026-12-06.** No hay una octava que añada información: **no la rellenamos.** Lo que falta en
+este plano no es volumen agéntico —hay cientos— sino **una sola pieza, agéntica o no, que hable el
+canal del art. 7**, y la tendencia 105 explica por qué no puede existir en abierto.

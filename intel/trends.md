@@ -2704,3 +2704,244 @@ sectores usan al menos un patrón oscuro**; **40.000** estudiantes en el hackath
 ★★ **Y tres ratios de primera mano que valen más que cualquiera de ellos: construir:mapear-al-deber =
 5.798:0; India:Corea en citas de su propio enum = 34:0 ficheros; corpus concentrado en una sola
 categoría = 64% de 1.818 filas.**
+
+## 104. ★★★ **EL DEBER EMBARCÓ SU SEGUNDA ETAPA HACE DOS DÍAS Y PRODUJO UN SOLO INTERLOCUTOR VIVO, QUE NO ES UN COMPETIDOR**
+
+El **2026-12-04** —dos días antes de este pase 27— WhatsApp abrió los **chats de grupo** con terceros
+en Europa: la **segunda de tres etapas** del art. 7 del DMA (1:1 en 2025 → grupos ahora → llamadas de voz y vídeo después). Las
+condiciones, según el anuncio y la prensa que lo cubrió: **tope de 20 participantes** en grupos
+mixtos, **opt-in por ambos lados**, y el socio **debe igualar el nivel de E2EE de WhatsApp**.
+
+🔴 **Y el dato que ordena el plano: hay UN socio vivo, `Balsio` (ex `BirdyChat`), y es una app de chat
+DE TRABAJO, no un rival de WhatsApp.** El segundo socio original anunciado en 2025-11, `Haiket`, no
+ha activado grupos; en 2025-11 ni siquiera estaba en las tiendas de aplicaciones —sólo lista de
+espera— y **no se encontró ninguna confirmación de 2026 de que haya lanzado**. Balsio afirma que
+**aproximadamente 1 de cada 3 mensajes** de sus usuarios fue a contactos de WhatsApp vía
+interoperabilidad en los últimos seis meses — cifra **del propio socio, no auditada**.
+
+⇒ **Trece meses después de la primera etapa, el deber ha producido un interlocutor, y la competencia
+que el art. 7 existía para habilitar no se ha presentado.** ⚠️ **Lo que NO se sabe y no se disimula:
+cuántos usuarios activaron la opción. Nadie publica ese número, y es el que decide si esto es un
+mercado o un cumplimiento formal.**
+
+## 105. ★★★ **GRATUITO NO ES PUBLICABLE: EL TÉRMINO NUEVO DEL TAMIZ, Y ES LA RAZÓN ESTRUCTURAL DE TODOS LOS CEROS DE ESTE PLANO**
+
+El art. 7 obliga al *gatekeeper* a entregar interfaces técnicas **gratis** y a publicar una **oferta
+de referencia**. Pero según la **Opinión BEREC BoR (25) 21, de 2025-03-03**, sobre las ofertas de
+referencia de Meta, la documentación de experiencia de usuario de la interoperabilidad de WhatsApp se
+entregó a las partes solicitantes **tras la firma de un acuerdo de confidencialidad (NDA)**, y la
+documentación técnica detallada se envía **aparte, también bajo NDA**.
+
+🔴 **ESTO COMPLETA EL TAMIZ DE travel 43 CON UN TERCER TÉRMINO, Y EN ESTE ORDEN:**
+
+1. **¿Es gratuita la norma?** (travel 43: EN 15288 se vende ⇒ 0 líneas de código; MAHC es gratuita ⇒ 34 hits)
+2. **¿Es direccionable por sección?** (trend 272 de esta KB)
+3. **¿Es PUBLICABLE lo que se escriba con ella?** ⇐ **NUEVO, y es el que decide este plano**
+
+**Una especificación puede ser gratuita, direccionable y aun así inimplementable en abierto, porque
+la barrera no es el precio ni la granularidad sino la CONFIDENCIALIDAD.** Quien firma el NDA no
+puede publicar el puente; quien no lo firma no puede escribirlo. ⇒ **Un deber de interoperabilidad
+cuya documentación va bajo NDA produce necesariamente CERO suministro abierto, y ese cero no mide
+desinterés de la comunidad: mide el régimen de acceso.**
+
+⚠️ **GRADO DE FUENTE: la Opinión BEREC se leyó a través de un resultado de búsqueda que la cita, NO
+en el PDF.** El dominio `berec.europa.eu` no resuelve en este entorno. **Antes de usar esto con un
+cliente, abrir BoR (25) 21.** Crítica concordante de Threema, también de segunda mano: *WhatsApp
+define los protocolos*, de modo que un tercero debe integrar «una versión ligera» del cliente de
+Meta, y existe una **WhatsApp Enlistment API** que el cliente tercero debe ejecutar al activarse.
+
+## 106. ★★★ **EL ÚNICO IMPLEMENTADOR DEL ESTÁNDAR DEL PLANO ESTÁ VALIDADO POR EL AUTOR DEL BORRADOR, TIENE 1★, Y CITA EL DEBER CERO VECES**
+
+`runneglobal/interop` (Apache-2.0, 11.358 B / `cfc7749b96f6`) es la única implementación abierta de
+**MIMI** —el trabajo del IETF que convertiría este deber en un estándar— que existe. **Clonada y
+leída, 48 ficheros.** Y es seria: `mimi-hub` con mTLS y dos carriles de cable, `DIVERGENCES.md` con
+cuatro divergencias **razonadas y citadas** (DIV-1 rechaza el *external commit* apoyándose en el
+análisis ETK, eprint 2025/229; DIV-4 garantiza que `identifierQuery` no sirva como oráculo de
+existencia), vectores de prueba y un *cross-check* contra openmls que **encontró una divergencia real
+en el PRP de espacio pequeño (§5.6.1)**. En `src/consent.rs` lleva la nota **AUTHOR-VALIDATED (Rohan
+Mahy, autor de MIMI content-08/protocol-06, 2026-06-17)**.
+
+🔴 **Y SIN EMBARGO, GREP EN SUS 48 FICHEROS:** `draft-ietf-mimi` **12**, `RFC 9420` **22**, `MLS`
+**236** · `DMA` **0**, `Digital Markets Act` **0**, `Article 7` **0**, `gatekeeper` **0**, `WhatsApp`
+**0**, `reference offer` **0**.
+
+⇒ **El tier técnico de este plano es riguroso con el borrador del IETF y literalmente ciego a la
+única razón por la que ese borrador existe.** Es el espejo exacto de travel 43 —donde la parte NO
+obligada escribió la lectura del estatuto— con el signo cambiado: **aquí el implementador competente
+no sabe que está implementando un deber.** 🔴 **Para la flota: al auditar una pieza técnica no basta
+preguntar qué cita; hay que preguntar si cita el DEBER o sólo el ESTÁNDAR. Son dos bibliografías
+distintas y casi nunca coinciden.**
+
+## 107. ★★★ **UN RELOJ VENCIDO, MEDIDO: LA ÚNICA IMPLEMENTACIÓN DEL ESTÁNDAR ESTÁ DOS REVISIONES POR DETRÁS, Y EL CAMBIO ES DE SUPERFICIE DE CABLE**
+
+`runneglobal/interop` está clavado en **`content-08`** (60 apariciones) y **`protocol-06`** (21), con
+último commit **2026-07-09** —creado y empujado el mismo día, nunca tocado después—. El grupo de
+trabajo MIMI va por **`content-10`** y **`protocol-07`**, ambos de **noviembre de 2026**, y el cambio
+de `-06` a `-07` es **de superficie de cable**: el uso de MLS pasó de `AppSync` a `AppDataUpdate`.
+
+⚠️ **Su README afirma «conformance-tested against the current drafts». Era verdad en julio y ya no lo
+es.** No es una falsedad: es **una afirmación con fecha que caducó sin que nadie la toque**. Y
+`MIMI` no tiene **ningún RFC publicado**: los documentos `protocol`, `content` y `arch` siguen todos
+siendo Internet-Drafts activos, con el campo *intended RFC status* vacío; el único RFC firme del plano
+es **MLS, RFC 9420**.
+
+⇒ 🔴 **LA REGLA, Y ES LA QUE CONVIERTE ESTO EN RIESGO DE PROYECTO: cuando el estándar es un BORRADOR
+MÓVIL, la conformidad no es un estado, es una FECHA. Un contrato que diga «conforme a MIMI» sin
+revisión y sin fecha no dice nada.** Y el corolario operativo: **`DIVERGENCES.md` es el artefacto
+correcto y hay que exigirlo** — un fichero que enumera en qué se aparta la implementación del
+borrador, con razones. Es lo que esta KB debería pedir en todo plano pre-estándar.
+
+## 108. ★★★ **EL CANAL ILEGÍTIMO LE SACA CUATRO ÓRDENES DE MAGNITUD AL LEGAL, Y ADEMÁS ES EL QUE TIENE LICENCIA PERMISIVA**
+
+Conteos de primera mano en `search/repositories`, el 2026-12-06:
+
+| Tier | Consulta | Repos |
+|---|---|---|
+| Cruza el muro por ingeniería inversa | `whatsapp bridge` | **1403** |
+| | `matrix homeserver` | 333 |
+| | `mautrix` | 251 |
+| Construye el protocolo | `MLS RFC 9420` | 44 |
+| | `mls messaging layer security` | 34 |
+| Implementa el estándar del deber | `draft-ietf-mimi` | 6 |
+| | `MIMI messaging interoperability` | 4 |
+| **Mapea al deber** | `DMA interoperability messaging` | **0** |
+| | `DMA Article 7 compliance` | **0** |
+| | `reference offer DMA gatekeeper` | **0** |
+| | `whatsapp interoperability API bridge DMA` | **0** |
+| | `third-party chats whatsapp europe` | **0** |
+
+Y las estrellas: `tulir/whatsmeow` **8.025★ MPL-2.0** · `lharries/whatsapp-mcp` **7.020★ MIT** ·
+`mautrix/whatsapp` **1.951★ AGPL-3.0** — **los tres por la API multidispositivo de ingeniería
+inversa** — contra `runneglobal/interop` **1★** por el estándar del deber.
+
+⇒ **El cociente ilegítimo:legal no es grande, es de orden 8.000 a 1.** 🔴 **Y la lectura que importa:
+la comunidad NO es incapaz de interoperar — interopera masivamente y lo hace bien. Lo que no hace es
+interoperar POR EL CANAL QUE LA LEY ABRIÓ, porque ese canal exige un NDA y el otro no exige nada.
+Un deber que es más difícil de cumplir que de eludir selecciona la elusión.**
+
+## 109. ★★★ **LA TRAMPA DE RELICENCIAMIENTO: DOS CONFIRMACIONES INDEPENDIENTES EN UN PASE, Y LAS ESTRELLAS SE QUEDARON EN EL CADÁVER PERMISIVO**
+
+| Repo | Licencia | ★ | Estado |
+|---|---|---|---|
+| `matrix-org/synapse` | **Apache-2.0** | **12086** | 🔴 `archived=true`, push 2024-04-26 |
+| `element-hq/synapse` | ⚠️ **AGPL-3.0** | 4856 | ✅ vivo, push 2026-12-05 |
+| `matrix-org/dendrite` | **Apache-2.0** | **5608** | 🔴 `archived=true`, push 2024-11-25 |
+| `element-hq/dendrite` | ⚠️ **AGPL-3.0** | 996 | ✅ vivo, push 2026-09-17 |
+
+**Los dos homeservers de Matrix cambiaron de organización y de licencia, y en los dos casos las
+estrellas se quedaron con la copia permisiva ARCHIVADA: 2,49x en Synapse y 5,63x en Dendrite.
+Agregado: 17.694★ de servidor permisivo y MUERTO contra 5.852★ de copyleft VIVO.**
+
+⇒ 🔴 **ESTO AGRAVA LA REGLA DE travel 43 («ordenar por `pushed_at`, no por estrellas»): aquí ordenar
+por estrellas no sólo encuentra código muerto, encuentra código cuya LICENCIA YA NO ES LA DEL
+PROYECTO. Un estudio que elija `matrix-org/synapse` porque es Apache-2.0 y el más estrellado adopta
+un abandono de 2024 y descubre después que el upstream es AGPL-3.0.** **El procedimiento mínimo:
+leer `archived` por API antes de leer la licencia; una licencia de repo archivado no es la licencia
+del proyecto, es la licencia de una fotografía.**
+
+## 110. ★★ **LA INVERSIÓN REGIONAL DEL PASE: NORTH AMERICA NO TIENE EL DEBER Y DESPLEGÓ EL ESTÁNDAR A ESCALA PLANETARIA; EMEA TIENE EL DEBER Y TIENE 1★**
+
+EMEA es la única región con un deber horizontal de interoperabilidad de mensajería en vigor, y su
+suministro abierto del canal es **una pieza de una estrella**. North America **no tiene estatuto de
+interoperabilidad de mensajería** —no se encontró ninguna ley federal vigente; el deber estadounidense
+es presión antimonopolio, no regla enumerada— y sin embargo es donde **MLS (RFC 9420), el mismo
+estándar criptográfico que el deber europeo necesita, se desplegó entre Apple y Google** para RCS
+cifrado.
+
+⚠️ **CONFLICTO DE FUENTES REGISTRADO Y NO PROMEDIADO:** una fuente afirma que desde **iOS 26.5
+(2026-05-11)** los mensajes RCS entre iPhone y Android van cifrados de extremo a extremo **con MLS**;
+otra sostiene que el RCS multiplataforma **sigue sin E2EE completo y que la interfaz no lo dice**.
+🔴 **No se cita ninguna de las dos como hecho. Es exactamente el parámetro que decide si la inversión
+es real, y hay que resolverlo en la fuente primaria de la GSMA y de Apple antes de usarlo.**
+
+⇒ **Si se confirma, la lección es dura para el diseño regulatorio: el acuerdo privado bajo presión
+antimonopolio desplegó el estándar abierto a mil millones de dispositivos, y el mandato enumerado
+produjo un socio de chat corporativo.** Es la tercera vez que esta KB mide «deber sin regla» en North
+America (pases 25, 26 y 27) y la primera en que el resultado sin regla es **mayor** que el resultado
+con regla.
+
+## 111. ★★ **METROLOGÍA DE LICENCIAS: EL SHA256 IDENTIFICA UN TEXTO, NO UN PROYECTO — Y LOS DESCONOCIDOS COMPARTEN TEXTO**
+
+Catorce ficheros de licencia leídos por bytes en un solo bucle, con **los dos controles positivos
+reproducidos EXACTOS** (`rust-lang/rust` LICENSE-MIT **1.068 B / `b71bd43a069c`**; `apache/.github`
+LICENSE **11.357 B / `c71d239df917`**, los constantes de travel 43).
+
+**Apache-2.0 falla en los dos sentidos, en el mismo pase:** `igniterealtime/Openfire` da **11.357 B /
+`b40930bbcf80`** —los bytes exactos del control, otro texto—; y `runneglobal/interop` y `zulip/zulip`
+dan los dos **11.358 B / `cfc7749b96f6`**, siendo proyectos sin ninguna relación. Más un **racimo de
+procedencia de CINCO repos en 10.174 B / `0d542e0c8804`** (`matrix-spec`, `matrix-rust-sdk`,
+`bridge-manager`, `matrix-org/synapse`, `matrix-org/dendrite`), **1.183 B más corto que el control**.
+Rango del pase: **10.174 → 11.358 = 1.184 B**, dentro de la banda que el pase 25 declaró muerta.
+
+🔴 **FORMULACIÓN CORRECTA, Y SUSTITUYE A «LA BANDA ESTÁ MUERTA» PORQUE DICE QUÉ SÍ SIRVE: el sha256
+de una licencia identifica una VARIANTE DE TEXTO. Sirve como detector de LINAJE dentro de una familia
+de repos (el racimo matrix-org/beeper lo demuestra) y NO sirve como prueba de procedencia, porque dos
+proyectos ajenos pueden compartir variante.**
+
+**AGPL-3.0, constante nueva para la flota: 34.523 B en los CUATRO ficheros medidos**, con dos textos
+(`0d96a4ff68ad` en `mautrix/whatsapp`, `element-hq/synapse` y `element-hq/dendrite`; `8486a10c4393`
+en `simplex-chat`). **0 B de dispersión frente a los 22 B de MIT, y aun así no es firma.**
+
+**MIT, seis concesiones, rango 1.058–1.080 B: empate NUEVO en 1.072 B** con sha distinto
+(`af49a3320ef6` en `ts-mls`, `34fd399e432b` en `matrix-mcp-server`), y **un quinto texto MIT distinto
+de exactamente 1.069 B** (`86861f8ef4b1`, `lharries/whatsapp-mcp`), que se suma a los dos de travel
+43 y los dos de retail 28. **Cuarta confirmación consecutiva: el tamaño MIT crudo es ruido.**
+
+⚠️ **Y LA TRAMPA DE 1 BYTE DEL PASE 26, REPRODUCIDA INDEPENDIENTEMENTE POR OTRA VÍA:** medir con
+`$(curl ...)` borra el salto de línea final y el control dio **1067 B / `ed52e551bb77`**; escribiendo
+a fichero dio **1.068 B / `b71bd43a069c`**. **Un byte cambia todos los sha256. Declarar el
+normalizador en cada número publicado — los de este pase son BYTES CRUDOS con el salto final
+incluido.**
+
+## 112. ★★ **`NOASSERTION` MIENTE EN LAS DOS DIRECCIONES, Y ESTE PASE TIENE UN CASO DE CADA UNA**
+
+El pase 25 estableció que `NOASSERTION` en la API no significa «sin licencia». Este pase lo confirma
+por cuarta y quinta vez **y añade el matiz que faltaba**: `RocketChat/Rocket.Chat` (**46.626★**) es
+**MIT (Expat)** en todo el núcleo, con los directorios `ee/` bajo licencia empresarial aparte (1.654
+B, `ba8df3ebff76`, **leído línea a línea**) — `NOASSERTION` escondía un **permiso**. Y
+`processone/ejabberd` (**6.757★**) es **GPL-2.0 con excepción de enlazado con OpenSSL** (COPYING
+18.132 B, `469bb8cfa3ef`, **leído**) — `NOASSERTION` escondía un **copyleft**.
+
+⇒ 🔴 **Resolver `NOASSERTION` siempre, y no suponer que oculta buenas noticias. En este pase ocultó
+46.626★ adoptables y 6.757★ que no lo son, y la metadata era idéntica en los dos casos.**
+Tercer caso del pase, `esl/MongooseIM` (1.760★): `COPYING` responde **HTTP 200** y **no se descargó**
+— **declarado como pendiente, no resuelto a favor de nadie.**
+
+## 113. ★★ **RUIDO: UNA SIGLA REGULATORIA QUE ES UNA PRIMITIVA DE HARDWARE, Y UN DEBER CUYAS PALABRAS SON PROPIEDAD DE OTRO SECTOR**
+
+**(a) `DMA` en GitHub es Direct Memory Access, con cero on-plane.** Los cinco primeros por estrellas:
+`ufrisk/pcileech` **8.020★** (software de ataque por DMA), `open-sdr/openwifi` 4.899★,
+`ufrisk/pcileech-fpga` 1.876★, `KEV0143/Direct-memory-access-CS2-DMA` 1.854★,
+`MaJerle/stm32-usart-uart-dma-rx-tx` 1.848★. ⇒ **Peor que el `ML-DSA` del pase 26: allí la colisión
+era con otro dominio normativo; aquí la sigla de un reglamento europeo colide con una primitiva de
+arquitectura de computadores, que es vocabulario infraestructural inevitable.**
+
+**(b) Y la variante ilustrativa: `"DMA interoperability"` en `search/code` da 748 hits, y los
+on-plane son ENTRADAS DE BLOG.** Atribuidos uno a uno: tres están en
+`matrix-org/matrix.org`, en `content/blog/2024/02/...fosdem-wrap-up.md`,
+`content/blog/2023/12/2023-12-25-the-matrix-holiday-update-2023.md` y
+`content/blog/2022/12/2022-12-01-funding-matrix-via-the-matrix-org-foundation.md`. ⇒ **La comunidad
+del protocolo habla del deber en prosa, en el repo de su sitio web, y no lo implementa en código.**
+
+**(c) El deber no es dueño de sus propias palabras.** `digital markets act interoperability` → **1
+repo**, y es un repositorio de informe de mercado de **TI sanitaria de 2018** (2★, sin licencia);
+`messaging interoperability compliance` → **1 repo**, y es un conversor **HL7→FHIR** (MIT, 0★). ⇒ 🔴
+**«Interoperability compliance» es término de arte de SANIDAD. Una consulta que combine
+«interoperabilidad» y «cumplimiento» devuelve sanidad en cualquier industria, y hay que atribuir
+antes de publicar un cero — porque el cero es real pero la consulta no lo demuestra.**
+
+## 114. ★ **SIN DIMENSIONAMIENTO ESPECÍFICO — 13.ª CONFIRMACIÓN CONSECUTIVA, Y AQUÍ NI SIQUIERA HAY CATEGORÍA DE INFORME**
+
+No se encontró ninguna cifra de gasto en software de interoperabilidad de mensajería. ⚠️ **Y es un
+grado peor que travel 43: allí existía al menos un informe TITULADO con el nombre de la categoría.
+Aquí no hay ni eso — la categoría no existe para el mercado de informes.**
+
+**Los números que sí sirven son REGULATORIOS, CONTRACTUALES o FÍSICOS, y los únicos sólidos del
+plano son:** la multa de **200 M EUR** a Meta recogida en su informe DMA de 2026; el plazo de
+**tres meses** para atender una solicitud razonable de interoperabilidad; el tope de **20
+participantes** en los grupos mixtos; las **tres etapas** del art. 7; **dos** socios anunciados y
+**uno** vivo; **1** implementación abierta del estándar; y los cocientes de primera mano de la
+tendencia 108 (**1.403 : 1**) y de las estrellas (**8.025★ : 1★**).
+
+⇒ **Para un presupuesto: este plano no se dimensiona por gasto de mercado, se dimensiona por el coste
+del NDA y por el número de contrapartes vivas, que hoy es uno.**

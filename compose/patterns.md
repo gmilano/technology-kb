@@ -3012,3 +3012,93 @@ requiere saber quién pagó. **Un modelo que solo ve el DOM no puede decidirlas.
 **Entregable del guardarraíl:** una tabla de tres columnas —categoría legal · decidible desde el DOM
 (sí/no/necesita entrada X) · origen del dato de entrenamiento— adjunta a cualquier propuesta de
 detección. **Sin esa tabla, el cliente no puede saber qué compró.**
+
+## Receta 42 — **El puente que sí se puede publicar: interoperar por el lado abierto y declarar el borde** *(nueva, pase 27 — la receta base del plano)*
+
+**El problema que resuelve.** El cliente quiere «interoperabilidad de mensajería» y cree que compra
+un conector a WhatsApp. No se le puede entregar en abierto (tendencia 105: la documentación va bajo
+NDA). Lo que **sí** se le puede entregar es una red propia que interopera por estándares publicables,
+y el borde dicho con precisión.
+
+**Piezas, todas con licencia leída por bytes en el pase 27:**
+
+| Capa | Pieza | Licencia | Por qué esta |
+|---|---|---|---|
+| Servidor | [element-hq/synapse](https://github.com/element-hq/synapse) | ⚠️ **AGPL-3.0** (34.523 B) | El homeserver vivo. **Es AGPL: se despliega, no se cierra** |
+| Especificación | [matrix-org/matrix-spec](https://github.com/matrix-org/matrix-spec) | ✅ **Apache-2.0** (10.174 B) | La espec. es permisiva: se puede citar, extender y publicar |
+| Cliente/SDK | [matrix-org/matrix-rust-sdk](https://github.com/matrix-org/matrix-rust-sdk) | ✅ **Apache-2.0** (10.174 B) | **El extremo criptográfico es el cliente**: aquí va el producto cerrable |
+| Grupo cifrado | [openmls/openmls](https://github.com/openmls/openmls) | ✅ **MIT** (1.058 B) | MLS/RFC 9420, el único RFC firme del plano |
+| Orquestación de puentes | [beeper/bridge-manager](https://github.com/beeper/bridge-manager) | ✅ **Apache-2.0** (10.174 B) | **La única pieza permisiva de la capa de puentes** |
+| Participante agéntico | [mjknowles/matrix-mcp-server](https://github.com/mjknowles/matrix-mcp-server) | ✅ **MIT** (1.072 B) | MCP **dentro de la sala**, no sobre el buzón del jardín |
+
+**Cómo se cablea.**
+
+1. `element-hq/synapse` como servidor, desplegado en infraestructura del cliente. **AGPL-3.0: el
+   servicio se opera, el código modificado del servidor se publica. Decirlo en la propuesta.**
+2. El producto del cliente se construye con `matrix-rust-sdk` (Apache-2.0) — **ahí va la propiedad
+   intelectual cerrable**, y es correcto por diseño, porque en MLS el extremo criptográfico es el
+   cliente y los relés son no confiables.
+3. `openmls` para los grupos: **una sola implementación de MLS y las otras dos (`mls-rs`, `mlspp`)
+   como pruebas de interoperabilidad cruzada**, que es exactamente lo que hizo `runneglobal/interop`
+   para encontrar la divergencia del §5.6.1.
+4. `beeper/bridge-manager` para los puentes a redes **que no son el jardín designado** (las que no
+   exigen NDA).
+5. `mjknowles/matrix-mcp-server` para que el agente sea **un participante de la sala con su propia
+   identidad**, no un lector del buzón de una persona.
+
+🔴 **EL BORDE, Y VA EN LA PRIMERA PÁGINA DE LA PROPUESTA, NO EN EL ANEXO:** el conector al canal del
+art. 7 de WhatsApp **no forma parte del entregable abierto**. Requiere firmar el NDA de Meta y lo que
+se escriba con esa documentación no es publicable. **Si el cliente lo quiere, es un flujo de trabajo
+bilateral y contractual, con su propio presupuesto y su propio riesgo — no una tarea de ingeniería.**
+
+## Receta 43 — **El agente de mensajería de sólo lectura, y por qué la restricción es la arquitectura** *(nueva, pase 27)*
+
+**La observación que la origina.** De los cuatro `whatsapp-mcp` medidos, el que está vivo y bien
+licenciado (`finereli/whatsapp-mcp`, **MIT 1.066 B, 427★, push 2026-12-05**) es explícitamente **de
+sólo lectura** sobre el historial propio. El de 7.020★ (`lharries/whatsapp-mcp`, MIT) es de
+lectura/escritura y **lleva 17 meses sin un commit**.
+
+**La receta.**
+
+1. **El agente lee, el humano escribe.** Búsqueda y recuperación sobre el historial vía MCP; redactar
+   el borrador; **el envío lo ejecuta la persona en su cliente**.
+2. **Nunca por el canal de ingeniería inversa en producción cliente.** `whatsmeow` (MPL-2.0, 8.025★)
+   es excelente ingeniería y **no es un canal autorizado**: si el jardín cambia o aplica sus
+   condiciones, el entregable deja de funcionar y el riesgo es del cliente. Usarlo para prototipos
+   internos y decirlo.
+3. **Preferir el lado abierto para lo agéntico:** `mjknowles/matrix-mcp-server` o
+   `IA-PieroCV/cc_matrix_channel` (los dos MIT) contra un homeserver propio. **Ahí el agente puede
+   escribir, porque la sala es del cliente.**
+
+⚠️ **Y la trampa de nombre, medida: hay CUATRO repos llamados `whatsapp-mcp` con CUATRO regímenes
+distintos** — `lharries` MIT, `finereli` MIT, `felipeadeildo` **GPL-3.0**, `verygoodplugins`
+`NOASSERTION`. 🔴 **El nombre no identifica el proyecto ni el permiso: resolver dueño y licencia por
+bytes antes de añadir la dependencia.**
+
+## Receta 44 — **El guardarraíl del plano: por qué un agente NO debe afirmar «interoperable» ni «conforme a MIMI»** *(nueva, pase 27 — y es la receta que evita el incidente)*
+
+**El fallo que evita.** Un clasificador o un agente que responda «este sistema es interoperable» o
+«esta implementación es conforme a MIMI» está emitiendo un juicio que **no tiene estado estable**,
+porque el estándar es un **borrador móvil** (tendencia 107): MIMI no tiene **ningún RFC**, y
+`protocol-06` → `protocol-07` cambió la superficie de cable.
+
+**Los tres veredictos permitidos, y el que hay que devolver por defecto:**
+
+1. `CONFORME A <documento>@<revisión> EN <fecha>` — **nunca `CONFORME` a secas.** La conformidad de
+   este plano es una terna, no un booleano.
+2. `DIVERGE EN <lista>` — y entonces exigir el artefacto correcto: **un `DIVERGENCES.md`** que
+   enumere las divergencias con su razón, como el de `runneglobal/interop`.
+3. `INDETERMINADO` — **el veredicto por defecto**, y obligatorio cuando falte cualquiera de: la
+   revisión del borrador, la fecha de la prueba, o el resultado de una prueba cruzada contra una
+   **segunda** implementación independiente.
+
+🔴 **Y LA REGLA DURA, QUE ES LA LECCIÓN DE LA TENDENCIA 106: un agente no debe tratar «cita el
+estándar» como evidencia de «cumple el deber». Son dos bibliografías distintas.** La única
+implementación abierta del estándar de este plano cita `RFC 9420` 22 veces y el reglamento que la
+motiva **cero**. **Un agente que confunda las dos bibliografías declarará conforme a un deber algo
+que nunca lo miró.**
+
+⚠️ **Corolario de contratación, y vale para cualquier plano pre-estándar de esta KB: no aceptar
+«conforme a X» en un pliego sin revisión y sin fecha. Es la misma exigencia que el pase 26 impuso
+para las normas vacadas («preguntar DESDE CUÁNDO»), aplicada al otro extremo del ciclo de vida:
+aquí hay que preguntar HASTA CUÁNDO.**

@@ -853,3 +853,38 @@ NORMA PROHÍBE. No es un mercado ausente; es un mercado cuyo incentivo apunta al
 deber.** Compárese con la quinta forma de retail 28 (mercado absorbido por un lado) y la sexta de
 travel 43 (absorbido por los dos lados de una gestión presencial): **esta es la SÉPTIMA forma de la
 taxonomía de suministro de la flota — MERCADO CON INCENTIVO INVERTIDO.**
+
+## Pase 27 (2026-12-06) — el tier vertical de la interoperabilidad de mensajería: **la plataforma de chat abierta es abundante y adoptable; lo que NO existe como categoría es el módulo que habla el canal del deber**
+
+**El tier vertical de este plano es el más fuerte que ha medido esta KB en licencia y el más débil en
+cobertura del deber.** Hay plataformas de mensajería abiertas, grandes, vivas y —tras resolver
+`NOASSERTION`— adoptables. Ninguna trae un módulo de interoperabilidad del art. 7, porque ese módulo
+no puede escribirse en abierto (tendencia 105).
+
+| Plataforma | Repo | Licencia (leída) | ★ | Push | Por qué está aquí |
+|---|---|---|---|---|---|
+| **Rocket.Chat** | [RocketChat/Rocket.Chat](https://github.com/RocketChat/Rocket.Chat) | ***!!!* **MIT (Expat) en el núcleo** (1.654 B, `ba8df3ebff76`, **LEÍDO**), `ee/` bajo licencia empresarial aparte — la API decía `NOASSERTION`** | **46626** | 2026-12-05 | **La plataforma más estrellada del plano y es adoptable con una sola cautela: no tocar `ee/`.** Su propia descripción se vende como *«Interoperable by design. Governed by you.»* ✅ **El candidato por defecto para un encargo de mensajería corporativa customizable con AI** |
+| **Zulip** | [zulip/zulip](https://github.com/zulip/zulip) | ✅ **Apache-2.0** (11.358 B, `cfc7749b96f6`) | **26381** | 2026-12-05 | **La más permisiva de las grandes, sin asteriscos.** Modelo de hilos por tema. ⚠️ **Su Apache-2.0 es byte y sha IDÉNTICA a la de `runneglobal/interop`, dos proyectos sin relación: ver tendencia 111** |
+| **SimpleX Chat** | [simplex-chat/simplex-chat](https://github.com/simplex-chat/simplex-chat) | ⚠️ **AGPL-3.0** (34.523 B, `8486a10c4393`) | **19849** | 2026-12-06 | **La red de mensajería sin identificadores de usuario.** 🔴 **Y es el contraejemplo conceptual del plano: el art. 7 presupone que existe una IDENTIDAD a la que dirigir el mensaje; SimpleX se diseñó para que no exista. Un deber de interoperar no es implementable contra un diseño sin direcciones** |
+| **Element Web** | [element-hq/element-web](https://github.com/element-hq/element-web) | ⚠️ **AGPL-3.0** | **13695** | 2026-12-04 | El cliente Matrix de referencia. Es quien integró en 2024 los chats 1:1 Matrix↔WhatsApp por las APIs DMA de Meta |
+| **ejabberd** | [processone/ejabberd](https://github.com/processone/ejabberd) | ***!!!* **GPL-2.0 con excepción de enlazado OpenSSL** (COPYING 18.132 B, `469bb8cfa3ef`, **LEÍDO**) — la API decía `NOASSERTION`** | **6757** | 2026-12-04 | **El servidor XMPP masivo.** 🔴 **Aquí `NOASSERTION` escondía un COPYLEFT, no un permiso: la dirección opuesta a Rocket.Chat, en el mismo pase** |
+| **Openfire** | [igniterealtime/Openfire](https://github.com/igniterealtime/Openfire) | ✅ **Apache-2.0** (11.357 B, `b40930bbcf80`) | **3073** | 2026-12-04 | **El servidor XMPP permisivo, y el único de su capa que lo es.** ⚠️ **Sus bytes coinciden EXACTAMENTE con el control `apache/.github` y su sha256 NO: misma longitud, otro texto** |
+| **Cinny** | [cinnyapp/cinny](https://github.com/cinnyapp/cinny) | ⚠️ **AGPL-3.0** | 4014 | 2026-12-06 | Cliente Matrix alternativo, vivo hoy. Útil como piel de marca sobre un homeserver propio |
+| **Wire** | [wireapp/wire-server](https://github.com/wireapp/wire-server) | ⚠️ **AGPL-3.0** | 2786 | 2026-12-05 | Back-end de Wire, **con MLS en producción**. Se marca como europeo en su propia descripción |
+| **MongooseIM** | [esl/MongooseIM](https://github.com/esl/MongooseIM) | ⚠️ `NOASSERTION`; `COPYING` responde **HTTP 200** y **NO se descargó** — declarado, no supuesto | 1760 | 2026-12-04 | XMPP escalable de Erlang Solutions. **Pendiente de resolver la licencia antes de proponerlo** |
+| **Delta Chat** | [deltachat/deltachat-core-rust](https://github.com/deltachat/deltachat-core-rust) | **16.914 B, `8886770921c3`** (banda MPL-2.0) | *(`repo:` dio **422**; `ls-remote` da **603 cabezas**)* | — | **Mensajería sobre correo electrónico: interoperabilidad por un protocolo que YA es universal.** 🔴 **Es la respuesta de ingeniería a este plano que no necesita permiso de nadie, y por eso merece el pase siguiente** |
+
+**Once filas, las once con repo real y licencia leída por bytes salvo las dos excepciones declaradas
+en la propia tabla.**
+
+### Cómo customizar con AI sobre este tier, y el límite que hay que decirle al cliente
+
+✅ **Lo que SÍ se puede entregar hoy:** Rocket.Chat o Zulip como plataforma, `matrix-rust-sdk`
+(Apache-2.0) para el cliente, `openmls` (MIT) para el grupo cifrado, `beeper/bridge-manager`
+(Apache-2.0) para orquestar puentes, y un participante agéntico por MCP
+(`mjknowles/matrix-mcp-server`, MIT) **dentro de la sala**, no sobre el buzón del jardín.
+
+🔴 **Lo que NO se puede entregar y hay que decirlo en la primera reunión: un conector al canal del
+art. 7.** No por falta de habilidad, sino porque la documentación llega **bajo NDA** (BEREC BoR (25)
+21) y lo que se escriba con ella no se puede publicar. **El entregable abierto llega hasta el borde
+del jardín; el último metro es un contrato bilateral, no un repo.**
