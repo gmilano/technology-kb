@@ -1,7 +1,7 @@
 ---
 industry: technology
 region: Global
-updated: 2026-12-06
+updated: 2026-12-07
 ---
 
 # 🗺️ Mapa de mercado — Technology
@@ -1056,6 +1056,18 @@ dice en vez de disimularlo.**
 **La oportunidad, y es la más concreta del plano.** 🔴 **El lado del CONSUMIDOR está saturado y el lado del OBLIGADO está vacío.** El tier de consumo tiene **7.048★**, **4.752★** y **912★** y recibió empujes **hoy y ayer**; el lado del corredor —descargar la lista, **normalizar y hashear byte-exacto**, casar contra los almacenes, **reportar estado por ítem** y sostener las dos ventanas de 45 días— **no existe como producto abierto**, salvo el núcleo aislado de [`mlaass/drop-hash`](https://github.com/mlaass/drop-hash) (**MIT, 0★, un día de vida**). ✅ **Y toda la capa que hace falta alrededor es permisiva:** `ethyca/fides` (Apache-2.0), `datahub-project/datahub` (Apache-2.0), `apache/atlas` (Apache-2.0).
 
 ⚠️ **Canadá: NO MEDIDO en este plano. Es deuda de CINCO pases consecutivos (24, 25, 26, 27, 28) y se dice en vez de disimularlo.** ⚠️ **Y no pude confirmar contra fuente primaria ninguna de las multas que circulan (42.000 / 34.400 / 56.600 USD) ni la fecha operativa exacta, porque `privacy.ca.gov` está fuera de los dominios de red permitidos a esta sesión.**
+#### Añadido 2026-12-07 (pase 29) — North America · cadena de actores del CRA: **la región NO tiene régimen de producto, regula al OPERADOR en vez de al que EMBARCA — y la deuda de Canadá, de CINCO pases, queda SALDADA aquí**
+
+**El hecho estructural, y es una inversión limpia respecto de EMEA:** Estados Unidos **no tiene un CRA**. No hay marcado, no hay evaluación de conformidad, no hay cadena fabricante/importador/distribuidor para software. Lo que hay es política habilitadora federal (el *AI Action Plan* de julio de 2025 como documento ancla, y una orden ejecutiva posterior que crea un *AI Litigation Task Force* para **impugnar leyes estatales** incompatibles con la política federal) y **legislatura estatal como arquitecto principal**. ⇒ **Para este plano concreto, North America es un mercado SIN DEBER PROPIO.**
+
+★★★ **CANADÁ, LA DEUDA DE CINCO PASES (24, 25, 26, 27, 28), TOMADA Y CERRADA — Y EL RESULTADO ES ESTRUCTURAL, NO UN RELLENO.** El **Bill C-8** recibió **sanción real el 2026-06-15** (⚠️ una fuente dice **06-16**: conflicto registrado, **no promediado**) y es **Statutes of Canada 2026, c. 9**. Crea la **Critical Cyber Systems Protection Act (CCSPA)**, con seis servicios vitales (telecomunicaciones, oleoductos y líneas eléctricas interprovinciales, energía nuclear, transporte de jurisdicción federal, banca, y compensación y liquidación), programa de ciberseguridad que **debe cubrir la cadena de suministro y productos de terceros**, notificación en **plazos que no pueden exceder 72 h**, y sanciones administrativas de hasta **15 M CAD** (organización) y **1 M CAD** (individuo) — *cifras secundarias*.
+
+⚠️ **PERO LA CCSPA ESTÁ PROMULGADA Y NO EN VIGOR**: entra por órdenes y reglamentos, y una fuente reporta que **el Anexo 2 —la lista de clases de operadores designados— estaba EN BLANCO a junio de 2026.** ⇒ 🔴 **LA LEY EXISTE Y LA LISTA DE A QUIÉN SE APLICA ESTÁ VACÍA.**
+
+★★★ **Y LA CONCLUSIÓN QUE SALDA LA DEUDA: CANADÁ NO TIENE CONTRAPARTIDA DEL CRA, Y NO ES UN RETRASO — ES OTRO EJE.** C-8 regula **a quien OPERA** sistemas críticos; el CRA regula **a quien PONE EN EL MERCADO** un producto. **No se solapan: un estudio que entrega software a un cliente canadiense no adquiere deberes de producto, y el deber aterriza en el cliente-operador.** Es la inversa exacta de EMEA, donde el deber aterriza en quien embarca. ⛔ **ÍTEM CERRADO: la deuda de Canadá NO se renueva.**
+
+🔴 **Y EL DATO QUE HACE VENDIBLE LA REGIÓN A PESAR DE NO TENER DEBER:** el CRA **sigue al mercado, no al domicilio**. Un fabricante norteamericano que pone producto con elementos digitales en la UE **es el fabricante del CRA**, con marcado CE y expediente, aunque en su país nada se lo pida. ⇒ **El comprador de este plano en North America no es un responsable de cumplimiento local: es un responsable de EXPORTACIÓN.**
+
 ### EMEA
 
 > **Actualización del pase 10 (2026-11-23).**
@@ -2083,6 +2095,22 @@ y es el que decide si esto es un mercado o un cumplimiento formal.**
 **La forma de la oportunidad.** 🔴 **En EMEA el entregable NO es un conector: es el INVENTARIO y el EXPEDIENTE.** Porque no hay registro, enumerar quién es corredor en un mercado europeo **es investigación, no extracción** — y es precisamente lo que el estudio del EDPB sugiere que el propio regulador considera un problema abierto. El activo vendible es **el inventario por jurisdicción + la prueba de envío y respuesta por responsable**, con el patrón **señal enviada contra comportamiento observado** de [`privacy-tech-lab/gpc-web-crawler`](https://github.com/privacy-tech-lab/gpc-web-crawler) (**MIT**) como verificador independiente.
 
 ⚠️ **No medido:** el estado de las 27 transposiciones no aplica —el RGPD es Reglamento—, pero **sí queda sin medir cuántas solicitudes de supresión reciben realmente los corredores europeos y con qué tasa de respuesta.** Nadie publica ese número y es el que decide si esto es un mercado o un cumplimiento formal.
+#### Añadido 2026-12-07 (pase 29) — EMEA · cadena de actores del CRA: **la única región con el deber, la única que inventó una categoría jurídica para el open source — y la que PROHÍBE a esa categoría firmar la conformidad**
+
+**EMEA no es la región líder de este plano: es la región que lo CREÓ.** El Reglamento (UE) 2024/2847 establece la cadena **fabricante / importador / distribuidor** y **añade una cuarta categoría que no existía en el derecho de producto: el *open source software steward*** — persona jurídica, distinta del fabricante, que sostiene de forma continuada software libre destinado a actividad comercial **sin monetizarlo**.
+
+★★★ **LA ASIMETRÍA DE LA REGIÓN, Y ES LA MÁS NÍTIDA DE LAS MEDIDAS EN 29 PASES: EL RÉGIMEN SUAVE SE PAGA CON LA IMPOSIBILIDAD DE FIRMAR.** El *whitepaper* del ORC WG, citando el **considerando 19**: los stewards *«should not be permitted to affix the CE marking»*, y por tanto *«do not provide the full set of CRA documentation for their Projects»*. ⇒ **Europa resolvió el problema de no asfixiar al open source creando un actor con deberes ligeros Y SIN CAPACIDAD DE CERTIFICAR. La consecuencia es que el cumplimiento NO PUEDE DELEGARSE AGUAS ARRIBA, por diseño.**
+
+**Obligaciones del steward, leídas del borrador (art. 24):** (1) política de ciberseguridad documentada y verificable, que debe **fomentar la notificación voluntaria** del art. 15; (2) **cooperación con las autoridades de vigilancia del mercado *«at their request»***; (3) notificación del art. 14(1) **sólo en la medida en que el steward participe en el desarrollo**, y del art. 14(3) y (8) cuando el incidente afecte a **la infraestructura que el steward provee para el desarrollo**. **Sin multas administrativas.** ⚠️ **Los mantenedores voluntarios individuales quedan FUERA de ámbito, y «most Open Source projects today, especially small ones, do not have a steward».**
+
+**Suministro de la región: es el único que existe, y es UNA CASA.** `orcwg/*` (**Eclipse Foundation**, Bélgica/Alemania): `cra-hub` **179★/55 forks** (CC-BY-4.0), `cra-attestations` **37★/13f** (**MIT** — la única pieza empotrable del plano), `cra-due-diligence` 4★, `orcwg` 36★, `cra.orcwg.org` 1★; más `OpenChain-Project/CRA-Compliance` (29★, CC-BY-4.0, marco **organizacional**) y `SCHUNK-SE-Co-KG/TARATool` (10★, **GPL-3.0**, publicado por **un fabricante industrial alemán real**). ⚠️ **Y los dos documentos doctrinales son BORRADORES que prohíben citarse como otra cosa.**
+
+⚠️ **CALENDARIO — SECUNDARIO, NO VERIFICADO CONTRA EL DIARIO OFICIAL** (`eur-lex.europa.eu` y `digital-strategy.ec.europa.eu` dieron **HTTP 000** desde esta sesión): notificación del fabricante desde **2026-09-11** (ya vigente), **obligaciones de importador, distribuidor y steward desde 2027-12-11**. ⇒ **La ventana comercial es exactamente ésta: el fabricante ya está obligado y los verificadores de la cadena todavía no.**
+
+🔴 **CONFLICTO QUE NO SE PROMEDIA Y CAMBIA EL CLIENTE:** mayoría de despachos ⇒ **fabricante primero**, con importador y distribuidor limitados a **verificar** el marcado CE y los documentos del **art. 20(2)**; un comentario vinculado a **OpenSSF** ⇒ **importadores y distribuidores son el principal responsable** al poner el producto en el mercado de la UE. **Y la regla de conmutación es la que más afecta a un estudio: quien vende bajo su propia marca o MODIFICA SUSTANCIALMENTE asume los deberes del fabricante.**
+
+**Contexto de mercado de la región** (secundario): IDC proyecta **319.000 M USD** de gasto en IA en EMEA en 2026 (+19,2 % interanual); Accenture vía WEF: **56 %** de las grandes organizaciones europeas **aún no ha escalado** una inversión transformadora en IA. **BCLP registra dudas sobre si la UE mantendrá el ritmo de su agenda tecnológica tras los pasos para retrasar ciertas fases (sobre todo en IA)** ⇒ ⚠️ **el riesgo regulatorio de esta región ya no es sólo «llega una norma»: es «la norma se mueve».**
+
 ### APAC
 
 > **Actualización del pase 10 (2026-11-23) — el mapa regulatorio, por país y con fechas.**
@@ -3030,6 +3058,20 @@ plataformas. **Declarado como hueco de COBERTURA, no como ausencia de deber.**
 **El suministro abierto, y es la medición más incómoda del pase.** En los repos clonados, APAC **no aparece en la distribución de TLD**: `.jp`, `.kr` y demás no figuran entre los dominantes de ninguno de los tres runners medidos. ⚠️ **Lo único que encontré es una *issue* del repo de 4.752★ que propone «Asia-Pacific data brokers: 28 entries for Japan, South Korea, Singapore, Hong Kong, Taiwan and New Zealand»** — es decir, **la cobertura APAC del plano existe como PETICIÓN, no como código**. ***!!! **Y se dice con su límite: NO pude verificarla de primera mano, porque `gh api repos/{owner}/{repo}` está fuera del alcance de esta sesión (error de permiso, no 404). Queda como resultado de búsqueda.** !!!***
 
 🔴 **EL HUECO DE ESTA REGIÓN, DECLARADO Y NO DISIMULADO:** **no se midió India, ni Singapur, ni Australia, ni Taiwán, ni Hong Kong, ni Nueva Zelanda** en cuanto a deber de supresión aplicado a corredores. La consulta regional devolvió **transferencias transfronterizas y gobernanza de IA**, no supresión. **India es el caso más caro de no haber medido**, porque su DPDP Act entra en implementación plena y porque —como ya registró el pase 26— **la sigla `CCPA` en esta KB es india**, de modo que el riesgo de confundir jurisdicciones en esta región es mayor que en ninguna otra. **Declarado como hueco de COBERTURA, no como ausencia de deber.**
+#### Añadido 2026-12-07 (pase 29) — APAC · cadena de actores del CRA: **la región produjo el ÚNICO artefacto del plano fuera de Europa, es coreano, y es NO COMERCIAL — el suministro existe y no se puede usar**
+
+★★★ **EL HALLAZGO DE LA REGIÓN, Y ES UNA FORMA QUE ESTA KB NO HABÍA MEDIDO: NO ES UN HUECO, ES UN ACTIVO CERRADO POR LICENCIA.** [`k-ossc/cra-guide`](https://github.com/k-ossc/cra-guide) (6★, empujado **2026-11-28**) es la *«EU 사이버 복원력법(CRA) 실무 가이드 / EU Cyber Resilience Act (CRA): A Practitioner's Guide»*, publicada por la **Korea Open Source Security Community** (autor 최윤성 / Yunseong Choi). **Es el único artefacto del plano del actor producido fuera de Europa.** ⛔ **Y su licencia, leída COMPLETA (834 B, `7cbe7af8b6a2`, la API decía `NOASSERTION`), es CC BY-NC 4.0: NO COMERCIAL**, con invitación expresa a contactar al autor o a la comunidad para *«otros usos comerciales»*.
+
+⇒ 🔴 **Para Globant eso significa: existe exactamente la guía que haría falta para un engagement coreano, y NO se puede incorporar a un entregable de pago. La vía no es técnica, es un correo: la propia licencia nombra a quién pedirle permiso.** **Es la acción regional más barata y concreta de este pase.**
+
+**Por qué APAC está en este plano aunque ningún país de la región tenga un CRA:** el CRA **sigue al mercado, no al domicilio**. Los fabricantes de hardware y firmware de la región que exportan a la UE **son fabricantes del CRA**. Que el único intérprete abierto del régimen fuera de Europa sea **coreano** y no europeo es coherente con eso: **lo escribió quien EXPORTA, no quien regula.**
+
+**El contexto regulatorio propio de la región es divergente y no converge hacia el CRA** (fuentes secundarias): Latham & Watkins (alerta de septiembre de 2026) clasifica los regímenes en **marcos vinculantes basados en riesgo (Corea del Sur, Vietnam)**, **reglas específicas (China)** y una tercera categoría de **toque ligero**; **Corea del Sur introdujo en enero de 2026 el primer estatuto de IA integral y jurídicamente vinculante de la región**; China es el marco más restrictivo, con etiquetado de contenido y transparencia algorítmica en el centro; **Singapur (FEAT) y Japón** se apoyan en marcos voluntarios y principios. ⇒ **Todo eso es regulación de IA, NO de seguridad de producto: no hay en APAC una cadena de actores con marcado.**
+
+**Adopción (secundaria, y favorable):** Forrester sitúa a **Singapur, Australia, Nueva Zelanda y Corea del Sur por delante de la mayoría de países de Norteamérica y Europa** en adopción empresarial de IA. ⚠️ **Pero la soberanía del dato es fricción recurrente: las reglas de almacenamiento local chocan con sistemas que asumen flujo transfronterizo libre.**
+
+⚠️ **HUECOS DECLARADOS DE LA REGIÓN, por si alguien los confunde con cobertura:** no se midió artefacto abierto del plano del actor en **Japón, China, India, Singapur, Australia, Taiwán, Hong Kong ni Nueva Zelanda**. **Es resultado de no haber buscado por país, no ausencia probada.** El único medido es el coreano.
+
 ### LATAM
 
 > **Actualización del pase 10 (2026-11-23) — el estado legislativo, corregido por país.**
@@ -4116,6 +4158,18 @@ específica. Es deuda de cobertura y se dice.**
 **La forma de la oportunidad, y es la misma que la de EMEA pero con un cliente más claro.** Como no hay registro, **el inventario de corredores es investigación**; y como la ANPD acaba de ganar rango de agencia y publicó mapa de prioridades, **el comprador existe y tiene calendario**. El entregable es **el inventario por jurisdicción + el expediente de solicitud y respuesta**, con el runner MIT reutilizado y **la lista construida localmente** —nunca heredada, porque la mejor es **CC BY-NC-SA 4.0**.
 
 ⚠️ **Deuda registrada y dicha: la consulta sobre Chile y Colombia NO devolvió nada específico sobre corredores de datos ni sobre supresión aplicada a ellos, y tampoco se midieron México ni Argentina en este plano.** Es deuda de **cobertura**, no ausencia de deber — y en una región donde el pase 24 midió **el derecho de acceso más fuerte del mundo sobre el algoritmo**, asumir ausencia sería el error caro.
+#### Añadido 2026-12-07 (pase 29) — LATAM · cadena de actores del CRA: **CERO suministro y CERO deber propio, sin matices — y por primera vez en varios pases eso NO es una desventaja de la región**
+
+**Medición negativa, dicha como tal.** No se localizó **ningún** artefacto abierto del plano del actor originado en LATAM: ni guía, ni implementación, ni traducción, ni interpretación del régimen de fabricante/importador/distribuidor/steward. **Y tampoco existe deber propio:** ningún país de la región tiene un régimen de seguridad de producto con elementos digitales, marcado ni evaluación de conformidad para software. ⇒ **Cero y cero.** Es **hueco DECLARADO** (no se buscó por cada país de la región más allá de los términos generales del plano), no ausencia probada.
+
+★★★ **Y AQUÍ LA LECTURA SE INVIERTE RESPECTO DE LOS ÚLTIMOS PASES, PORQUE EL PLANO SIGUE AL MERCADO: LATAM NO ESTÁ ATRASADA EN ESTE PLANO, ESTÁ EN LA MISMA POSICIÓN QUE NORTH AMERICA.** El CRA obliga a quien **pone el producto en el mercado de la UE**, sea de donde sea. Un proveedor brasileño, mexicano o argentino que embarca software o firmware a Europa **es el fabricante del CRA** con exactamente los mismos deberes que un alemán. **No hay desventaja regulatoria regional: hay desventaja de PREPARACIÓN, y es la misma que la de un fabricante estadounidense.** ⇒ **Primera vez en varios pases que el hueco de LATAM no es un déficit de la región sino el estado normal del mundo fuera de la UE.**
+
+**Lo que sí tiene la región y es el activo real para este plano: el talento de integración.** El trabajo del plano no es investigación regulatoria, es **ingeniería de expediente** — inventario de componentes, procedencia, registro de decisiones y puertas de CI — montada sobre piezas Apache-2.0 maduras (Dependency-Track 4.584★, ScanCode 2.694★, ORT 2.129★, GUAC 1.586★). **Eso es exactamente lo que los estudios de la región hacen bien y a escala.**
+
+**Contexto de adopción (secundario, y consistente con pases anteriores):** el BID (encuesta de mayo de 2026) reporta que **85 % de las startups cuya actividad principal NO es IA ya usa herramientas de IA generativa**; UBS enumera como obstáculos **brechas de infraestructura, costes altos de implementación, retención de talento e incertidumbre regulatoria**; Baker McKenzie: **ningún país latinoamericano tiene hoy un régimen de IA plenamente maduro y armonizado**, con **Perú** como el más avanzado (reglamento de su ley de IA publicado en septiembre de 2025) y **México** con **más de 60 propuestas legislativas desde 2020 y ninguna aprobada**. **Chile** impulsa **Latam-GPT** (lanzamiento en febrero). AWS, Microsoft y Google expanden centros de datos en **Argentina, Brasil y México**.
+
+⚠️ **Lo que NO se midió y haría falta para una propuesta regional:** si algún regulador de la región (ANATEL en Brasil, IFT en México) tiene régimen de **seguridad de producto conectado** que pudiera converger con el CRA — **la pregunta no se formuló en este pase y queda nominada**, no respondida.
+
 ## Posicionamiento Globant
 
 | Palanca | Por qué es defendible |
@@ -4345,6 +4399,24 @@ huecos.**
 **Dónde se posiciona el estudio, por región y sin igualar las cuatro.** En **North America** se vende **el cumplidor del lado del corredor**, porque el obligado existe, tiene multa por solicitud y por día y dos ventanas de 45 días. En **EMEA** y **LATAM** se vende **el inventario y el expediente**, porque el derecho es fuerte y **el canal no existe** — y en LATAM hay además un comprador con calendario, la **ANPD con rango de agencia desde la Ley 15.352/2026**. En **APAC** se vende **la investigación previa**, porque las leyes marco se movieron en 2026 y **ninguna creó el canal**, y porque la cobertura abierta de la región es **una *issue*, no código**.
 
 ⚠️ **Y el riesgo de reputación que este plano trae y los anteriores no.** El tier de consumo del plano se llama, literalmente, `f-ck_data_brokers`, y es el repo de **4.752★ empujado hoy**. Es **MIT** y es técnicamente la mejor base del tier de consumo. **Si entra en un entregable, entra por su nombre real y con la decisión tomada explícitamente con el cliente** — no se renombra en silencio ni se oculta la procedencia. **El pase 26 ya registró que este estudio puede estar PRODUCIENDO la infracción que vende auditar; aquí el riesgo es distinto y menor, pero es de marca y se nombra.**
+### Añadido 2026-12-07 (pase 29) — posicionamiento en el plano de la cadena de actores del CRA: **el primer plano de 29 donde el entregable NO es software, es un ACTA — y donde la ley GARANTIZA que el upstream no pueda hacerlo por nosotros**
+
+**La forma del encargo, y es nueva.** En los 28 planos anteriores el entregable era siempre un artefacto ejecutable: un validador, un conector, un clasificador, un runner. **Aquí los motores ya están construidos, son maduros, están vivos y son Apache-2.0** — Dependency-Track (4.584★, 888 forks), ScanCode (2.694★), ORT (2.129★), GUAC (1.586★), todos empujados esta semana. **No hay nada que escanear que no esté escaneado.** Lo que falta es **la capa que dice QUIÉN RESPONDE POR ESTE RELEASE Y CON QUÉ PRUEBA**, y eso es un **modelo de datos más un acta fechada**, no un modelo de lenguaje.
+
+★★★ **Y LA RAZÓN POR LA QUE ESTE ENCARGO NO SE PUEDE DESINTERMEDIAR ESTÁ ESCRITA EN LA LEY, NO EN EL MERCADO.** El considerando 19 **prohíbe al steward afijar el marcado CE**. El art. 13(5) pone la diligencia debida sobre el fabricante, y el propio ORC WG documenta *«their inability to compel those projects»* a asumirla. ⇒ **El CRA es el primer régimen que esta KB mide donde la imposibilidad de delegar está GARANTIZADA POR DISEÑO. Ningún upstream, ningún proveedor y ninguna fundación pueden absorber este trabajo. Sólo lo puede hacer quien embarca, o alguien contratado por quien embarca.**
+
+**Los tres entregables, en orden de madurez comercial:**
+
+1. **Expediente de clasificación de actor** (2–3 semanas, Receta 49). **Un documento y una tabla, cero modelo.** Vendible **hoy**, porque la obligación de notificación del fabricante ya está vigente (2026-09-11, *secundario*) y la de importador/distribuidor/steward **no** (2027-12-11, *secundario*). **Es la ventana: el obligado ya lo está y sus verificadores aún no.**
+2. **Registro de actor y puesta en el mercado** sobre Dependency-Track o SW360 (Receta 48). **Poco código, IP propia, porque codifica una decisión jurídica y no una medición.**
+3. **Diligencia debida sustitutiva** para dependencias sin steward (Receta 50) — **que son la mayoría, documentado por el propio ORC WG.** Es la única parte del cumplimiento que el cliente controla por completo: **no depende de ningún acto delegado ni de la cooperación de nadie.**
+
+**La puerta de entrada más barata que ha medido esta KB:** `orcwg/cra-hub` tiene **55 forks y un issue tracker público**, y su FAQ **etiqueta sus propios huecos** con un *maturity level* por respuesta y una sección `Questions which would benefit from European Commission guidance`. **Participar ahí es gratis, es público y sitúa al estudio en la mesa donde se escribe la doctrina.** ⚠️ Y el aviso de marca: **la doctrina es CC-BY-4.0, lo que obliga a atribuir en todo material derivado que se entregue al cliente.**
+
+⛔ **LO QUE NO HAY QUE PROMETER, Y ES LA MITAD DEL VALOR DE ESTA ENTRADA:** (a) **«conformidad CRA»** — la declara el fabricante bajo su responsabilidad; (b) **«marcado CE»** sobre nada que venga de upstream — la ley lo hace imposible; (c) **«atestación del art. 25»** — el programa **no existe**: la Comisión está *facultada* a crearlo por acto delegado, será **voluntario**, y el propio plazo de la propuesta («Q2 of 2026») **venció hace ~6 meses según su propio README**; (d) cualquier cita de los *whitepapers* como derecho asentado — **son borradores que prohíben expresamente citarse de otro modo.**
+
+⚠️ **Y EL RIESGO DE POSICIONAMIENTO, DICHO SIN ADORNO: toda la doctrina de este plano la escribe UNA SOLA CASA** (5 de 8 fundamentos son `orcwg/*`, Eclipse Foundation), y **ni la Comisión Europea ni CEN/CENELEC publican guía ni normas armonizadas en GitHub** (controles negativos, los dos muertos). **Un estudio que construya su práctica sobre esa interpretación hereda su riesgo de concentración. Hay que leer el reglamento, no sólo al intérprete — y esta sesión no pudo** (`eur-lex.europa.eu` HTTP 000, 21.º pase consecutivo).
+
 ## Market size — addendum del pase 24 (2026-12-05): **el plano con el mejor dato de ADOPCIÓN y el peor dato de GASTO EN CUMPLIMIENTO**
 
 **Mercado de reclutamiento con IA, año base 2026, cinco estimaciones:**
@@ -4603,3 +4675,44 @@ trece meses después de la primera etapa, es UNO.**
 | 8 | ★ **Regiones y países no medidos:** Canadá (**deuda de 5 pases**), India, Singapur, Australia, Taiwán, Hong Kong, Nueva Zelanda, Chile, Colombia, México, Argentina | Hueco de **cobertura**, no ausencia de deber. Chile y Colombia **no devolvieron nada** sobre corredores: es resultado vacío, no ausencia probada |
 | 9 | ★ **Tasa de respuesta real de los corredores europeos a una solicitud del art. 17** | Nadie publica el número. **Es el que decide si EMEA es un mercado o un cumplimiento formal** |
 | 10 | ★ **La decisión brasileña subyacente** al corredor hallado sin base legal (3T 2026) no se localizó | Sería la primera prueba de ejecución del plano en LATAM |
+
+## Market size — addendum del pase 29 (2026-12-07): **el primer plano de 29 donde el dato que vale no es un tamaño de mercado sino una PROHIBICIÓN LEGAL — y donde los números sólidos son todos de primera mano**
+
+**No hay categoría de informe para «cumplimiento de la cadena de actores del CRA».** Es la **15.ª confirmación consecutiva** de que estos planos regulatorios no tienen dimensionamiento propio: hay informes de SBOM, de gestión de vulnerabilidades y de GRC, pero **ninguno mide el trabajo de decidir quién es el obligado.** Se dice en vez de inventarlo.
+
+**Las cifras secundarias disponibles, con su grado:**
+
+| Dato | Valor | Grado de fuente |
+|---|---|---|
+| Techo sancionador del CRA (otras obligaciones, incl. importador/distribuidor y marcado CE) | **10 M EUR o 2 % del volumen de negocio mundial** | ⚠️ Secundario, resumen de despacho. **Otra fuente del mismo plano cita 15 M / 2,5 % para el núcleo de obligaciones: CONFLICTO, no promediado** |
+| Notificación del fabricante (art. 14) en vigor desde | **2026-09-11** | ⚠️ Secundario. **No verificado contra el Diario Oficial** (`eur-lex` HTTP 000) |
+| Importador, distribuidor y steward obligados desde | **2027-12-11** | ⚠️ Secundario, y una fuente lo atribuye al art. 71(2) **sin que se pudiera confirmar en la página de la Comisión** |
+| Gasto en IA en EMEA, 2026 | **319.000 M USD**, +19,2 % interanual | ⚠️ Secundario (IDC) — **es el mercado ADYACENTE, no el del plano** |
+| Grandes organizaciones europeas sin escalar IA transformadora | **56 %** | ⚠️ Secundario (Accenture vía WEF) |
+| Sanciones CCSPA Canadá | **hasta 15 M CAD** (organización) / **1 M CAD** (individuo) | ⚠️ Secundario, **no confirmado contra el estatuto** |
+| Startups LATAM no-IA que ya usan IA generativa | **85 %** | ⚠️ Secundario (BID, mayo 2026) |
+
+🔴 **Y LOS DATOS DE PRIMERA MANO, QUE VALEN MÁS QUE TODA LA TABLA DE ARRIBA PORQUE LOS MEDÍ YO EN ESTE PASE:**
+
+1. **La asimetría de tracción del plano: la doctrina gana al código 179★ contra 39★.** El artefacto más adoptado del plano del actor es un **FAQ** (`orcwg/cra-hub`, 179★, **55 forks**); la herramienta más estrellada (`zealience`, 39★) **no tiene licencia**. **En el plano del artefacto (SBOM/VEX) era al revés.**
+2. **Monocultivo institucional: 5 de 8 fundamentos son del MISMO grupo de trabajo** (`orcwg/*`, Eclipse Foundation). El plano del artefacto era un mercado de repos independientes.
+3. **Los motores son permisivos y el registro no: 4 de 4 escáneres son Apache-2.0** (Dependency-Track 4.584★, ScanCode 2.694★, ORT 2.129★, GUAC 1.586★, **los cuatro empujados esta semana**) frente a SW360 **EPL-2.0**, FOSSology **GPL-2.0** y Cyberismo **AGPL + rider de marca**. **Inverso al pase 28, donde el runner era MIT y el activo de datos no comercial.**
+4. **`NOASSERTION` 6 veces, 5 significados, 0 veces «sin licencia»** — y **2 de los 5 eran restricciones** (SSPL, CC-BY-NC).
+5. **Densidad del plano, por consulta: `cra steward` 6 · `cra conformity assessment` 6 · `cra importer distributor` 2 · `CE marking software` 2** — contra **`cyber resilience act` 206**. ⇒ **El régimen tiene 206 repos y su cadena de actores tiene 2–6. La proporción ES el hallazgo.**
+6. **Dos términos de censo retirados por ruido: `open source steward` (65 repos, 0 del plano) y `cra manufacturer` (214, más que el concepto entero).**
+
+### Gap register — pase 29
+
+| # | Hueco | Por qué importa y qué lo cerraría |
+|---|---|---|
+| 1 | ★★★ **El Reglamento (UE) 2024/2847 NO SE LEYÓ. 21.º pase consecutivo sin fuente primaria, y esta vez fallaron TRES vías sobre el mismo plano:** `eur-lex.europa.eu` **HTTP 000**, `digital-strategy.ec.europa.eu` **HTTP 000 + `ENOTFOUND`**, y **`cra.orcwg.org` —el sitio del propio grupo de trabajo— HTTP 000** | **El considerando 19, el art. 13(5), el art. 24 y el art. 25 están leídos DESDE LOS ARTEFACTOS DE GITHUB que los citan literalmente** (vía `raw.githubusercontent.com`, que sí resuelve). **Primera mano sobre el repo, SEGUNDA MANO sobre el Diario Oficial.** Cerrarlo: habilitar `eur-lex.europa.eu` y `digital-strategy.ec.europa.eu` en la red de la sesión |
+| 2 | ★★★ **Las dos piezas doctrinales son BORRADORES y lo prohíben expresamente:** *«It is inappropriate to cite this document as anything other than a work in progress»* | **Todo lo que esta KB afirma sobre obligaciones de steward hereda ese estatuto.** No es un defecto de la medición: es el estado real del corpus. **Hay que re-leerlos cada pase: pueden ser reemplazados u obsoletados en cualquier momento** |
+| 3 | ★★★ **La frontera fabricante/steward —la única pregunta que decide la exposición— NO ESTÁ RESUELTA POR NADIE** | El ORC WG se niega **por escrito** a definirla; su FAQ tiene una sección `Questions which would benefit from European Commission guidance`. **Es el hueco que convierte el plano en encargo, y a la vez el que impide prometer un resultado.** Cerrarlo: sólo guía de la Comisión |
+| 4 | ★★★ **El techo sancionador está en CONFLICTO y no se promedió** | **10 M / 2 %** contra **15 M / 2,5 %** según la fuente y el grupo de obligaciones. **Decide el coste del incumplimiento y por tanto el presupuesto. No citar una sola cifra desde esta KB** |
+| 5 | ★★★ **Quién responde PRIMERO está en CONFLICTO y cambia el cliente** | Mayoría de despachos ⇒ **fabricante primero**; comentario vinculado a OpenSSF ⇒ **importador/distribuidor principal responsable** al poner en el mercado de la UE. **No se promedió** |
+| 6 | ★★ **«Modificación sustancial» no está definida operativamente en esta KB** | **Es el disparador que convierte a un integrador —es decir, a Globant— en fabricante.** Sin un criterio escrito, la Receta 49 depende del juicio del consultor. **Es el ítem de mayor valor para el pase 30** |
+| 7 | ★★ **No se verificó si existe ya algún acto delegado del art. 25** | Se midió que el art. 25 **faculta** a la Comisión y que la propuesta del ORC WG **venció su propio plazo de Q2 2026**. **No se comprobó el registro de actos delegados** (bloqueado por el hueco 1). Decide si «atestación» es vendible o es vapor |
+| 8 | ★★ **`aboutcode-org/scancode-toolkit`: su licencia está en `apache-2.0.LICENSE` en `develop`/`master`, no en `main`** | Resuelto en este pase (Apache-2.0 canónico exacto, 11.357 B / `c71d239df917`) **tras 24 sondas**. ⚠️ **Añádase `apache-2.0.LICENSE` a los nombres y `develop` a las ramas del protocolo de la flota** |
+| 9 | ★★ **El rider de marca de Cyberismo sobre AGPL-3.0 es pregunta DE ABOGADO y queda abierta** | 36.268 B contra los 34.523 B de la AGPL medidos por la flota; lo añadido es una **política de marca** más un descargo. **Misma forma que la cláusula de Berna de openIMIS (travel-44): una condición añadida a un texto cuyo §7 limita las condiciones añadidas** |
+| 10 | ★ **Regiones y países no medidos en este plano:** Japón, China, India, Singapur, Australia, Taiwán, Hong Kong, Nueva Zelanda; y en LATAM, si ANATEL (Brasil) o IFT (México) tienen régimen de seguridad de producto conectado | **Hueco de cobertura, no ausencia probada.** El único artefacto APAC medido es el coreano. **La pregunta de ANATEL/IFT no se formuló: queda nominada** |
+| 11 | ✅ **CERRADO — Canadá, deuda de 5 pases (24–28)** | **Tomada y saldada en este pase:** Bill C-8, sanción real **2026-06-15** (⚠️ una fuente dice 06-16), **S.C. 2026 c. 9**, crea la **CCSPA**, **promulgada y NO en vigor**, y **el Anexo 2 de operadores designados estaba EN BLANCO a junio de 2026**. **Conclusión estructural: Canadá regula al OPERADOR, no a quien EMBARCA — no es contrapartida del CRA. NO SE RENUEVA** |

@@ -1,7 +1,7 @@
 ---
 industry: technology
 region: Global
-updated: 2026-12-06
+updated: 2026-12-07
 ---
 
 # 🏗️ Repos fundacionales — Technology
@@ -2154,3 +2154,37 @@ importa para un estudio: permisivo y vivo = `openmls` (MIT), `matrix-rust-sdk`, 
 - 🔴 **El lado del CORREDOR (el obligado) no existe más allá de `drop-hash`:** `delete act compliance broker` → **1** repo; `data broker status report deletion` → **0**.
 - 🔴 **No hay repo de ningún regulador.** `calprivacy/drop-platform` y `cppa/data-broker-registry` fueron controles negativos y están muertos: **quien OPERA la plataforma no publica código.**
 - ⚠️ **`gh api repos/{owner}/{repo}` sigue fuera de alcance de sesión** (403 de permiso, no 404), así que la *issue* #33 de `f-ck_data_brokers` (28 entradas APAC para JP/KR/SG/HK/TW/NZ) **queda como resultado de búsqueda, NO verificada de primera mano.**
+
+### Pase 29 (2026-12-07) — el plano del **ACTOR**: **el fundamento de este plano es DOCTRINA, lo escribe UNA SOLA casa, y la licencia que la cubre tiene dos textos canónicos**
+
+| Repo | Licencia (bytes/sha256 **crudos; controles EXACTOS**) | ★ | Push | Papel |
+|---|---|---|---|---|
+| [orcwg/cra-hub](https://github.com/orcwg/cra-hub) | 🔴 **CC-BY-4.0** (13.277 B, `64829b053075`) — la API decía `NOASSERTION` | **179★** / 55f | 2026-11-11 | ⭐⭐⭐ **El fundamento del plano.** *«Everything you ever wanted to know about the CRA»*: `faq.md` con secciones por actor (*Maintainers*, *Stewards*, *Manufacturers*), **un `maturity level` por respuesta** y una sección explícita de **`Questions which would benefit from European Commission guidance`**. **55 forks y un issue tracker público: la puerta de entrada más barata del plano** |
+| [orcwg/orcwg](https://github.com/orcwg/orcwg) | 🔴 **CC-BY-4.0** (13.277 B, `64829b053075`) — `NOASSERTION` | 36★ / 21f | **2026-12-06** | Casa del WG (Eclipse Foundation). **Aquí vive `cyber-resilience-sig/whitepapers/stewards-and-cra.md`, 39.479 B / 546 líneas, leído de primera mano en este pase** |
+| [orcwg/cra-attestations](https://github.com/orcwg/cra-attestations) | **MIT** (1.106 B, `ba9f0769f506`) | 37★ / 13f | **2026-12-01** | ⭐⭐⭐ **La ÚNICA pieza transferible de la cadena de actores**: construye el programa de atestación del **art. 25**, con un *«Draft of a two-tier approach»*. **MIT, o sea lo único del plano que Globant puede empotrar sin condiciones** |
+| [orcwg/cra-due-diligence](https://github.com/orcwg/cra-due-diligence) | 🔴 **CC-BY-4.0** (13.277 B, `64829b053075`) — `NOASSERTION` | 4★ / 4f | **2026-12-03** | El *whitepaper* del **art. 13(5)**, *«the cornerstone of the relationship between manufacturers and the open source ecosystem»*. **Es la pregunta de Globant, y está en borrador** |
+| [orcwg/cra.orcwg.org](https://github.com/orcwg/cra.orcwg.org) | **Apache-2.0** (**11.358 B**, `cfc7749b96f6`) | 1★ / 5f | 2026-11-17 | El sitio del FAQ. ★★★ **Canónico +1 B por una línea en blanco inicial: la trampa metrológica del pase** (ver `repos/trending.md`). ⚠️ **El dominio `cra.orcwg.org` NO RESUELVE desde esta sesión; el contenido se lee por `raw.githubusercontent.com`** |
+| [OpenChain-Project/CRA-Compliance](https://github.com/OpenChain-Project/CRA-Compliance) | **CC-BY-4.0** (18.657 B, `9ba9550ad484`) | 29★ | **2026-12-01** | **El marco de cumplimiento ORGANIZACIONAL** (OpenChain / Linux Foundation): no mide el producto, **define qué tiene que tener la empresa.** Complementa a `cra-hub`, que es por actor |
+| [Platanor/hardware-compliance-handbook](https://github.com/Platanor/hardware-compliance-handbook) | **CC-BY-4.0** (18.657 B, `9ba9550ad484`) | 34★ | 2026-11-30 | Base de conocimiento *AI-ready* de regulación de hardware y dispositivos conectados. **Licencia byte-Y-hash idéntica a OpenChain sin relación entre ambos** |
+| [NISD2/eu-compliance-resources](https://github.com/NISD2/eu-compliance-resources) | **CC0-1.0** (7.048 B, `a2010f343487`) | 4★ | 2026-06-24 | Índice abierto NIS2 / GDPR / DORA / CRA. **Dominio público: lo más permisivo del plano, y por eso lo más reutilizable como semilla de un inventario propio** |
+
+✅ **8 filas reales, 8 URLs vivas por `git ls-remote`, 0 muertas, 0 filas de ejemplo.**
+
+### Metrología de licencias de este pase — **la familia CC rompe la etiqueta por TRES sitios a la vez**
+
+***!!! **NORMALIZADOR: bytes CRUDOS con el salto de línea final. LOS DOS CONTROLES POSITIVOS REPRODUCEN EXACTO EN EL MISMO BUCLE** — `rust-lang/rust` LICENSE-MIT = **1.068 B / `b71bd43a069c`**, `apache/.github` LICENSE = **11.357 B / `c71d239df917`**. **Comparable con la flota sin corrección. El pase 28 de esta KB necesita +1.** !!!***
+
+- ★★★ **UNA LICENCIA, DOS TEXTOS CANÓNICOS, Y LOS DOS ESTABLES.** **CC BY 4.0** = **13.277 B / `64829b053075`** en variante **Markdown** (reproduce byte-Y-hash en los **tres** repos doctrinales de `orcwg`) **y** **18.657 B / `9ba9550ad484`** en variante **texto plano** (reproduce byte-Y-hash entre **OpenChain y Platanor, proyectos sin relación**). **5.380 B de diferencia — 1,4x — para el MISMO permiso.** ⇒ 🔴 **Una banda de tamaños para «detectar CC BY» da dos bandas disjuntas. Ni el tamaño identifica la licencia, NI UNA LICENCIA TIENE UN TAMAÑO: Creative Commons publica dos formatos y los dos son auténticos.**
+- ★★★ **«CC» COMO ETIQUETA ES INSERVIBLE: TRES LICENCIAS CC DISTINTAS EN UN PASE, A TRES TAMAÑOS.** **CC-BY-4.0** (13.277 / 18.657, ✅ comercial con atribución) · **CC-BY-SA-4.0** (**17.144 B / `5f17e1974154`**, `CyberismoCom`, ⚠️ copyleft de documentación) · **CC-BY-NC-4.0** (**834 B / `7cbe7af8b6a2`**, `k-ossc`, ⛔ **no comercial**). ⇒ **Leer QUÉ CC, nunca «es CC». La diferencia entre BY, BY-SA y BY-NC es la diferencia entre adoptar, contagiar y no poder.**
+- 🔴 **`NOASSERTION` aparece SEIS veces en este pase y significa CINCO cosas, NINGUNA «sin licencia»:** **CC-BY-4.0** (×3 repos), **CC-BY-SA-4.0**, **CC-BY-NC-4.0**, **GPL-3.0** (`SCHUNK`) y **SSPL** (`BitVex`). **Novena a decimotercera corrección de un negativo de la API en esta KB.** ⇒ **Extiende la trend 123: el clasificador de GitHub falla sobre todo con (a) textos CC en Markdown y (b) licencias no aprobadas por la OSI. Las dos categorías son justo las que deciden la adoptabilidad.**
+- ⛔⛔ **EL PEOR CASO DEL PASE, Y ES UNA HERRAMIENTA DE CUMPLIMIENTO: `LManuXx/BitVex` es SSPL (29.269 B / `a291b9d82685`).** Genera OpenVEX para el CRA **bajo una licencia que la OSI rechazó**. **La API dijo `NOASSERTION` y lo que escondía no era un permiso: era una restricción.**
+- ⚠️ **Banda MIT de esta KB ensanchada otra vez:** `cra-attestations` **1.106 B** (leído: MIT limpio; lo alarga la línea «Open Regulatory Compliance Working Group (ORC WG)»), `crawatch.dev` **1.066 B**, `cra-scanner` **1.069 B**. **Acumulado 1.063 → 1.106 = 43 B.**
+- ⚠️ **Nombre de fichero:** los cuatro doctrinales de `orcwg` y `k-ossc` llevan la licencia en **`LICENSE.md`**. **Quien sondee sólo `LICENSE` declara cinco ausencias falsas en un solo plano.**
+
+### Huecos declarados, no disimulados
+
+- 🔴 **NINGÚN REGULADOR NI ORGANISMO DE NORMALIZACIÓN PUBLICA CÓDIGO NI GUÍA AQUÍ.** Controles negativos inventados antes de buscar, **5 de 5 muertos**: `ec-europa/cra-guidance`, `cen-cenelec/cra-standards`, `openssf/cra-steward-template`, `eclipse-orcwg/steward-policy`, `cppa/ce-marking-software`. ⇒ **Quien ESCRIBE el régimen y quien redacta las normas armonizadas no publican en GitHub. El vacío lo llena la Eclipse Foundation, y es la única casa que lo llena.**
+- 🔴 **MONOCULTIVO INSTITUCIONAL, forma nueva en 29 pases:** **5 de los 8 fundamentos son del MISMO grupo de trabajo.** El plano del artefacto (SBOM/VEX) era un mercado de repos independientes; **el plano del actor es un comité.** Ventaja: hay con quién hablar y hay issue tracker. Riesgo: **no hay segunda opinión doctrinal.**
+- 🔴 **EL PUENTE DEL ART. 25 NO TIENE BASE JURÍDICA VIGENTE.** Leído del README de `cra-attestations`: la Comisión *«is empowered to adopt delegated acts»* para establecer programas de atestación **voluntarios**. **Sin acto delegado no hay programa.** Y ⚠️ **el propio README sigue diciendo hoy «Our current goal is to create a mature proposal by Q2 of 2026»: el plazo venció hace ~6 meses y no se actualizó.**
+- ⚠️ **LOS DOS *WHITEPAPERS* SON BORRADORES Y PROHÍBEN CITARSE DE OTRO MODO:** *«It is inappropriate to cite this document as anything other than a work in progress.»* **Primera mano sobre el borrador, segunda mano sobre el regulador.**
+- ⚠️ **`gh api repos/{owner}/{repo}` sigue FUERA DE ALCANCE de sesión** (mensaje de permiso, no 404), confirmado otra vez en este pase: **estrellas, forks y `pushed_at` vienen de `search/repositories`, que sí responde.**

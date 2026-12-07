@@ -1,7 +1,7 @@
 ---
 industry: technology
 region: Global
-updated: 2026-12-06
+updated: 2026-12-07
 ---
 
 # 🎯 Agentes AI — Technology
@@ -1289,3 +1289,24 @@ Censo antes de buscar, **7 términos a 0**: `DELETE Act` 0 · `data broker` 0 ·
 ✅ **12 filas reales, 12 URLs resueltas con `ls-remote`, 5 controles negativos inventados correctamente muertos** (`calprivacy/drop-platform`, `cppa/data-broker-registry`, `openprivacy/delete-act-sdk`, `njoag/daniels-law-registry`, `edpb/data-broker-study`). ***!!! **Y los dos primeros son los informativos: NI CalPrivacy NI la CPPA —que OPERAN la plataforma DROP— publican repo alguno.** !!!***
 
 ***!!! DECLARACIÓN DE NORMALIZADOR, OBLIGATORIA PARA COMPARAR ESTOS BYTES: mis cifras son **bytes crudos MENOS el salto de línea final**, UN BYTE POR DEBAJO de la constante cruda de esta flota. **Los dos controles lo prueban: `rust-lang/rust` LICENSE-MIT = 1.067 B aquí contra 1.068 B de la flota; `apache/.github` = 11.356 B contra 11.357 B.** Convierten con **+1**; mis sha256 **NO** son comparables con los de la flota. !!!***
+
+### Pase 29 (2026-12-07) — el plano del **ACTOR** del CRA: **el tier agéntico existe, es pequeño, y la pieza que de verdad hace falta NO ES UN AGENTE**
+
+Censo antes de buscar, **9 términos a 0**: `open source steward` 0 · `steward` 0 · `importador` 0 · `distribuidor` 0 · `placing on the market` 0 · `poner en el mercado` 0 · `puesta a disposición` 0 · `marcado CE` 0 · `CE marking` 0 — **contra `CRA` 109 (con límite de palabra), `SBOM` 103, `CVE` 117, `VEX` 49.** Esta KB tenía el **artefacto** del CRA saturado y el **sujeto obligado** en cero.
+
+**DECISIÓN DE CLASIFICACIÓN, DECLARADA (y es la misma disciplina del pase 12):** los cinco repos de **`orcwg/*`** —incluido `cra-hub` con **179★ y 55 forks**, el más adoptado de todo el plano— **NO ENTRAN EN ESTE FICHERO.** Son **doctrina**: *whitepapers*, FAQ y sitio. **No deciden nada y no ejecutan nada.** Van a `repos/foundations.md` y `verticals/solutions.md`. Llamarlos agentes inflaría este fichero y **mentiría sobre la forma del plano, que es justamente el hallazgo: en el plano del ACTOR lo que tiene tracción es un DOCUMENTO, y lo que es agente tiene 4★.**
+
+| Agente / herramienta | Repo | Licencia (bytes/sha256 **crudos; controles EXACTOS**) | ★ | Último push | Qué hace y por qué figura |
+|---|---|---|---|---|---|
+| **cra-scanner** | [Complaro/cra-scanner](https://github.com/Complaro/cra-scanner) | **MIT** (1.069 B, `2457dfb176ed`) | 5★ | 2026-04-10 | CLI de evaluación de *readiness* CRA. **Nuevo en esta KB.** La pieza más adoptable del tier de herramienta, y ⚠️ **dormida 8 meses** mientras la obligación de notificación entraba en vigor |
+| **crawatch.dev** | [abinjohnson400-beep/crawatch.dev](https://github.com/abinjohnson400-beep/crawatch.dev) | **MIT** (1.066 B, `8315e8c4862c`) | 4★ | 2026-09-26 | **Rompe el build cuando una dependencia está en la lista de explotadas de CISA.** Es el **reloj de 24 h del art. 14 convertido en puerta de CI**: el único del plano que actúa en vez de informar |
+| **module-eu-cra** | [CyberismoCom/module-eu-cra](https://github.com/CyberismoCom/module-eu-cra) | ⚠️ **CC-BY-SA-4.0** (17.144 B, `5f17e1974154`) — la API decía `NOASSERTION` | 4★ | 2026-09-21 | Módulo CRA para la herramienta Cyberismo. ⚠️ **ShareAlike: es copyleft de DOCUMENTACIÓN.** Lo que se derive se publica igual — decide si el expediente del cliente puede ser cerrado |
+| **BitVex** | [LManuXx/BitVex](https://github.com/LManuXx/BitVex) | ⛔⛔ **SSPL** (*Server Side Public License*, 29.269 B, `a291b9d82685`) — `NOASSERTION` | 4★ | 2026-05-31 | CLI en Rust que genera informes **OpenVEX** para el CRA. ⛔⛔ **SSPL NO ES OPEN SOURCE** (rechazada por la OSI). **La ironía del plano: una herramienta de CUMPLIMIENTO que no se puede cumplir** |
+| **TARATool** | [SCHUNK-SE-Co-KG/TARATool](https://github.com/SCHUNK-SE-Co-KG/TARATool) | ⛔ **GPL-3.0** (35.572 B, `1f6d32c17081`) — `NOASSERTION` | 10★ | 2026-10-09 | *Threat Analysis & Risk Assessment* en navegador. ⭐ **Lo publica un FABRICANTE industrial alemán real (SCHUNK SE & Co. KG), no un proveedor de cumplimiento**: es el único artefacto del plano escrito por el sujeto obligado. ⛔ Copyleft: no se empotra en entregable cerrado |
+| **Cyber-Resilience-Act** | [zealience/Cyber-Resilience-Act](https://github.com/zealience/Cyber-Resilience-Act) | ⛔ **SIN LICENCIA** — **26 sondas** (13 nombres × 2 ramas) | **39★** | 2026-04-24 | El 2.º más estrellado del tier de herramienta/plantilla. ⛔ **Anuncia «free CRA resources and *templates* available for your compliance» y NINGUNA se puede reutilizar.** **Ausencia PROBADA, no inferida.** Peor que no existir: parece un atajo |
+
+✅ **6 filas reales, 6 URLs resueltas con `git ls-remote`, 0 muertas. Cero filas de ejemplo.** **Ya estaban en esta KB y NO se reduplican:** `kulkarnirohit123/cra-agent` (189★, Apache-2.0, el agente más estrellado del CRA), `Killerz007/cra-readiness-skill`, `adsumnetworks/Adsum-IoT-Coder` y `omonien/DX.Comply`.
+
+***!!! ★★★ **LO QUE ESTE PLANO NO TIENE Y ES EL ENTREGABLE: NO EXISTE NI UN ARTEFACTO QUE DECIDA *QUIÉN ES EL OBLIGADO*.** Las seis filas de arriba y las cuatro heredadas hacen todas lo mismo —escanear, generar SBOM/VEX, evaluar madurez— es decir, **asumen resuelta la pregunta previa.** `cra steward` → **6** repos · `cra conformity assessment` → **6** · `cra importer distributor` → **2** · `CE marking software` → **2**. **Y la frontera fabricante/steward es exactamente lo que el *whitepaper* del ORC WG se niega a definir por escrito** (*«The goal is not to provide a definition of, or guidance on, who is or is not a Steward»*). ⇒ **La clasificación de actor es trabajo de criterio, no de herramienta, y por eso es facturable: ningún repo la va a comer.** !!!***
+
+***!!! **DECLARACIÓN DE NORMALIZADOR — Y ESTE PASE SÍ ES COMPARABLE CON LA FLOTA.** Bytes **crudos, con el salto de línea final incluido**. **Los dos controles positivos reproducen EXACTO en el mismo bucle: `rust-lang/rust` LICENSE-MIT = 1.068 B / `b71bd43a069c` y `apache/.github` LICENSE = 11.357 B / `c71d239df917`.** ⇒ **Estos bytes y estos sha256 se comparan directamente con los de la flota. Los del pase 28 de esta misma KB necesitan +1 y sus sha256 no son recuperables.** !!!***

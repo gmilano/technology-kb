@@ -1,7 +1,7 @@
 ---
 industry: technology
 region: Global
-updated: 2026-12-06
+updated: 2026-12-07
 ---
 
 # 🏭 Verticales de partida — Technology
@@ -906,3 +906,31 @@ del jardín; el último metro es un contrato bilateral, no un repo.**
 **No hay módulo, plugin ni conector —para Fides, para DataHub, para Atlas ni para nada— que haga el lado del corredor de DROP:** descargar la lista, **normalizar y hashear con las reglas del Estado**, casar contra los almacenes, **reportar un estado por ítem** y sostener la cadencia de acceso y el plazo de procesamiento. Lo único que existe es [`mlaass/drop-hash`](https://github.com/mlaass/drop-hash) (**MIT, 0★**), que resuelve **la parte difícil y aislada** —el hashing byte-exacto— **y deja sin hacer toda la integración.** ⇒ **Esa es la forma exacta del entregable: no hay que inventar el algoritmo, hay que conectarlo.**
 
 ⚠️ **Y la advertencia de licencia que decide el proyecto:** las **listas** de corredores del ecosistema abierto son **CC BY-NC-SA 4.0** (`yaelwrites` 7.048★, `optery` 68★). **Se puede adoptar el runner MIT y NO se puede entregar la lista.** En un proyecto comercial el inventario de corredores hay que **construirlo desde los registros estatales**, que son fuente pública, en vez de heredarlo del repo más estrellado.
+
+## Pase 29 (2026-12-07) — el tier vertical del plano del ACTOR: **las plataformas que sostienen el expediente YA EXISTEN, son maduras y tienen entre 271★ y 4.584★ — y NINGUNA sabe quién es el obligado**
+
+**La pregunta vertical de este plano no es «con qué escaneo», es «DÓNDE VIVE EL EXPEDIENTE».** El fabricante del CRA tiene que sostener documentación técnica, diligencia debida sobre componentes de terceros (art. 13(5)) y un proceso de vulnerabilidades, **durante todo el período de soporte.** Eso no es un escáner: es un sistema que un equipo opera. **Y aquí, por una vez en este plano, el suministro es maduro, vivo y en su mayoría permisivo.**
+
+| Plataforma | Repo | Licencia (bytes/sha256 **crudos**) | ★ | Push | Papel y cómo se le pone IA encima |
+|---|---|---|---|---|---|
+| **Dependency-Track** | [DependencyTrack/dependency-track](https://github.com/DependencyTrack/dependency-track) | **Apache-2.0** (11.357 B, `b40930bbcf80`) | **4.584★** / 888f | **2026-12-04** | ⭐⭐⭐ **LA PLATAFORMA DEL PLANO.** Monitorización **continua** de componentes a partir de SBOM: es donde el art. 14 deja de ser un susto y se vuelve un panel. **Aquí encaja el agente que tría y redacta la notificación** |
+| **ScanCode Toolkit** | [aboutcode-org/scancode-toolkit](https://github.com/aboutcode-org/scancode-toolkit) | **Apache-2.0** (11.357 B, `c71d239df917` = **canónico EXACTO**) | 2.694★ / 899f | **2026-12-04** | ⭐⭐ **El que produce el hecho que el CRA exige**: qué componentes hay y bajo qué licencia. ⚠️ **La API decía `NOASSERTION`: su licencia está en `apache-2.0.LICENSE` y en `develop`/`master`, NO en `main` ni en `LICENSE`** |
+| **OSS Review Toolkit (ORT)** | [oss-review-toolkit/ort](https://github.com/oss-review-toolkit/ort) | **Apache-2.0** (**11.358 B**, `f5070e490b88`) | 2.129★ / 397f | **2026-12-05** | ⭐⭐ Orquesta analizar → escanear → evaluar política → **generar el informe**. **Es el motor de política**: la regla «este componente no entra» se escribe aquí, no en el agente |
+| **GUAC** | [guacsec/guac](https://github.com/guacsec/guac) | **Apache-2.0** (11.346 B, `ef9b46b601ea`) | 1.586★ / 232f | **2026-12-06** | Convierte SBOM/atestaciones dispersos en un **grafo consultable** de procedencia. **La capa que responde «¿de dónde vino esto?»**, que es la pregunta del art. 13(5) |
+| **Eclipse SW360** | [eclipse-sw360/sw360](https://github.com/eclipse-sw360/sw360) | ⚠️ **EPL-2.0** (15.649 B, `8b56f0bc676b`) | 271★ / **396f** | **2026-12-04** | ⭐ **El expediente como sistema de registro**: catálogo de componentes, *clearing* y documentación por release. **Misma casa que el ORC WG (Eclipse): es el vertical natural de esta doctrina.** ⚠️ EPL-2.0, no permisiva pura |
+| **FOSSology** | [fossology/fossology](https://github.com/fossology/fossology) | ⛔ **GPL-2.0** (44.620 B, `c19f1a98b321`) | 1.065★ / 717f | **2026-12-02** | Análisis de licencias con flujo de revisión humana y auditoría. ⛔ **Copyleft: se OPERA, no se empotra ni se redistribuye dentro del entregable** |
+| **Cyberismo** | [CyberismoCom/cyberismo](https://github.com/CyberismoCom/cyberismo) | ⛔⚠️ **AGPL-3.0 + RIDER DE MARCA** (36.268 B, `5d83f5f8e70a`) | 13★ | **2026-12-05** | Gestión de seguridad «as code»; su `module-eu-cra` trae el contenido CRA. ⛔ **AGPL** y ⚠️ **añade una política de marca DESPUÉS de conceder** (ver abajo) |
+
+✅ **7 filas reales, 7 vivas por `git ls-remote`, 0 filas de ejemplo. Cuatro de las siete son Apache-2.0 y las cuatro están empujadas esta semana.**
+
+### ⚠️ **EL ÍTEM DE LEGALES QUE HEREDÉ DE LA FLOTA Y PAGÓ EN SU PRIMER USO AQUÍ: «¿LA LICENCIA AÑADE ALGO DESPUÉS DE CONCEDER?»**
+
+`travel` 44 obligó a la flota a leer **hasta el final** del fichero de licencia, no sólo a identificar la familia. **Aplicado aquí, saltó al primer intento:** el `LICENSE` de **Cyberismo** mide **36.268 B** contra los **34.523 B** que esta flota midió para AGPL-3.0 — **1.745 B de más** — y lo que hay al final no es texto de la AGPL: es ***«The use of the Cyberismo trademark: https://cyberismo.com/trademark-policy/»*** más un descargo de garantía. ⇒ **ESPECIE NUEVA: RIDER DE MARCA SOBRE UN COPYLEFT DE RED.** No es la cláusula de jurisdicción suiza de openIMIS, pero es la misma forma: **una condición añadida a un texto cuyo §7 limita precisamente las condiciones añadidas.** **Pregunta de abogado, no de ingeniero, y queda abierta.** ⇒ **LA REGLA SE CONFIRMA EN UNA SEGUNDA INDUSTRIA Y SE QUEDA EN EL CHECKLIST.**
+
+### 🔴 La categoría que NO existe, y se dice con el nombre que tendría
+
+**Ninguna de las siete plataformas —ni ninguna otra que haya encontrado— MODELA EL ACTOR.** Todas asumen que ya sabes que eres el fabricante. **No hay en Dependency-Track, ni en ORT, ni en SW360, ni en GUAC:** (a) un campo que diga **si este release se pone en el mercado de la UE y por quién**; (b) la distinción **fabricante / importador / distribuidor / steward**, que cambia qué documentación hay que guardar; (c) **el registro de la decisión de modificación sustancial**, que es lo que convierte a un integrador en fabricante; ni (d) **el expediente de marcado CE**, que ninguna puede heredar porque **la ley prohíbe al upstream ponerlo** (considerando 19: los stewards *«should not be permitted to affix the CE marking»*).
+
+⇒ ★★★ **ESA ES LA FORMA EXACTA DEL ENTREGABLE, Y ES UN MODELO DE DATOS, NO UN MODELO DE LENGUAJE: un «registro de actor y puesta en el mercado» montado SOBRE Dependency-Track o SW360.** No hay que inventar el escaneo —está hecho y es Apache-2.0— **hay que añadir la capa que dice QUIÉN RESPONDE POR ESTE RELEASE Y CON QUÉ PRUEBA.** Es poco código, es IP propia, y **es lo único del plano que no se puede descargar.**
+
+⚠️ **Y LA ADVERTENCIA DE LICENCIA QUE DECIDE EL PROYECTO, INVERTIDA RESPECTO DEL PASE 28:** aquí **los MOTORES son permisivos** (Dependency-Track, ScanCode, ORT, GUAC: Apache-2.0) **y lo que arrastra condiciones es el REGISTRO y la DOCTRINA** (SW360 EPL-2.0, FOSSology GPL-2.0, Cyberismo AGPL+marca, y la doctrina del ORC WG en CC-BY-4.0, que **obliga a atribuir en cualquier material derivado que se entregue al cliente**). ⇒ **Se puede construir el producto; hay que citar la fuente del criterio.**

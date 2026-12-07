@@ -1,7 +1,7 @@
 ---
 industry: technology
 region: Global
-updated: 2026-12-06
+updated: 2026-12-07
 ---
 
 # 🧩 Patrones de composición — Technology
@@ -3147,3 +3147,66 @@ aquí hay que preguntar HASTA CUÁNDO.**
 4. **«Esta lista es reutilizable».** Las dos mejores son **CC BY-NC-SA 4.0**. Un agente que incorpore esa lista a un entregable comercial **crea un problema de licencia**, no de privacidad.
 
 **El patrón de implementación.** Tres estados y nunca dos: **`CRUCE` / `SIN CRUCE` / `INDETERMINADO`**. `INDETERMINADO` es obligatorio cuando falta cualquiera de los campos que la clave compuesta necesita — **si al agente le falta el ZIP de una clave NDZ no puede responder `SIN CRUCE`**, porque la ausencia de dato no es ausencia de persona. Es el mismo guardarraíl que travel-43 estableció para el cloro con dos sensores: **un veredicto que depende de N entradas y recibe N−1 es INDETERMINADO, no negativo.**
+
+## Receta 48 — **El registro de actor y puesta en el mercado: la capa que ninguna plataforma trae y que decide quién responde** *(nueva, pase 29 — la receta base del plano)*
+
+**El problema.** Dependency-Track, ORT, SW360 y GUAC resuelven *qué componentes hay*. **Ninguna modela *quién responde por este release*.** Y bajo el CRA eso cambia todo: el **fabricante** sostiene documentación técnica, diligencia debida (art. 13(5)) y marcado CE; el **importador/distribuidor** sólo verifica que el marcado y los documentos del art. 20(2) existan; el **steward** tiene régimen suave y **tiene PROHIBIDO poner el marcado CE**. Un integrador que modifica sustancialmente o publica bajo su marca **se convierte en fabricante**.
+
+**Las piezas, todas verificadas en el pase 29:**
+
+1. **Sustrato de componentes** — [DependencyTrack/dependency-track](https://github.com/DependencyTrack/dependency-track) (**Apache-2.0**, 11.357 B `b40930bbcf80`, 4.584★, 888 forks). Es el único del plano con monitorización **continua**, que es lo que el período de soporte exige.
+2. **Hecho de composición y licencia** — [aboutcode-org/scancode-toolkit](https://github.com/aboutcode-org/scancode-toolkit) (**Apache-2.0** canónico exacto, 2.694★) y, si hace falta política declarativa, [oss-review-toolkit/ort](https://github.com/oss-review-toolkit/ort) (**Apache-2.0**, 2.129★).
+3. **Procedencia consultable** — [guacsec/guac](https://github.com/guacsec/guac) (**Apache-2.0**, 1.586★) cuando el cliente tiene más de una cadena de build.
+4. **LA CAPA PROPIA, y es un MODELO DE DATOS, no un modelo de lenguaje** — tabla `release_actor` con: `puesto_en_mercado_UE` (bool), `rol` ∈ {fabricante, importador, distribuidor, steward, ninguno}, `marca_propia` (bool), `modificacion_sustancial` (bool + acta fechada + quién decidió), `periodo_soporte_hasta`, `expediente_CE_ref`.
+5. **Doctrina de referencia** — [orcwg/cra-hub](https://github.com/orcwg/cra-hub) (**CC-BY-4.0**, 179★/55f): su `faq.md` trae *maturity level* por respuesta. ⚠️ **CC-BY obliga a atribuir en todo material derivado que se entregue al cliente.**
+
+**Por qué funciona y dónde queda la IP.** Los cuatro motores son Apache-2.0 y están empujados esta semana: **no hay que construir escaneo.** Lo que no se puede descargar es el punto 4, porque **codifica una decisión jurídica, no una medición**. **Ahí queda la IP del estudio, y es poco código.**
+
+⛔ **Lo que esta receta NO hace y hay que decirlo en la primera reunión:** no produce un marcado CE ni lo hereda del upstream. **El considerando 19 prohíbe al steward afijarlo**, así que no existe ninguna ruta por la que la conformidad aguas arriba baje hasta el producto.
+
+---
+
+## Receta 49 — **El expediente de clasificación de actor: el entregable de 2–3 semanas que la comunidad se niega a producir** *(nueva, pase 29 — la receta de EMEA, y la de mayor valor inmediato)*
+
+**Por qué existe.** El *whitepaper* `stewards-and-cra.md` del ORC WG declara en su abstract que **no** va a definir *«who is or is not a Steward»* ni *«whether an organization is a Steward or a Manufacturer»*. El `faq.md` de `cra-hub` tiene una sección titulada `Questions which would benefit from European Commission guidance`. ⇒ **La pregunta que decide la exposición del cliente está deliberadamente fuera del alcance del corpus abierto. No es un hueco de software: es un hueco de criterio, y por eso se factura.**
+
+**Pasos concretos:**
+
+1. **Inventariar los puntos de puesta en el mercado**, no los repos: ¿qué artefactos cruzan a un tercero de la UE, bajo qué marca, con qué contrato? El sustrato sale de Dependency-Track; **la lista de artefactos que se ENTREGAN no está en ninguna herramienta.**
+2. **Clasificar cada uno** contra los cuatro roles, y **escribir el razonamiento, no la conclusión**: qué hecho sostiene «distribuidor» y no «fabricante». Los disparadores a buscar son **marca propia** y **modificación sustancial**.
+3. **Fechar y firmar** cada clasificación. Es un acta, y su valor es que existía *antes* del incidente.
+4. **Marcar lo indecidible** con el mismo mecanismo que usa el ORC WG: un *maturity level* por ítem y una lista explícita de «esto requiere guía de la Comisión». **No resolver lo irresoluble; dejarlo etiquetado.**
+5. **Cruzar con el calendario** — ⚠️ fechas **secundarias, sin verificar contra el Diario Oficial**: notificación del fabricante desde **2026-09-11**, obligaciones de importador/distribuidor y de steward desde **2027-12-11**.
+
+**Duración 2–3 semanas. Entregable: un documento y una tabla, cero modelo.** ⚠️ Y el conflicto que **no se promedia** y hay que poner en la portada: la mayoría de despachos lee **fabricante primero**; un comentario vinculado a OpenSSF sostiene que **importador/distribuidor son el principal responsable** cuando ponen el producto en el mercado de la UE. **Las dos lecturas cambian a quién se le factura.**
+
+---
+
+## Receta 50 — **El sustituto de la cooperación aguas arriba: diligencia debida sobre dependencias SIN steward (que son la mayoría)** *(nueva, pase 29)*
+
+**El hecho que la ordena, citado del *whitepaper* de diligencia debida:** existe *«the tension between the practical necessity for manufacturers to shift security left and their inability to compel those projects to take on this responsibility»*, y **«most Open Source projects today, especially small ones, do not have a steward»**. ⇒ **Para la mayoría de las dependencias no hay a quién pedirle nada, y el deber sigue siendo del fabricante.**
+
+**Cómo se construye la evidencia cuando el upstream no colabora:**
+
+1. **Postura observada, no declarada.** Métricas reproducibles por dependencia: cadencia de release, tiempo de respuesta a CVE, número de mantenedores activos, existencia de política de seguridad. **Se mide desde fuera, sin permiso de nadie.**
+2. **Puerta de CI que actúa** — [abinjohnson400-beep/crawatch.dev](https://github.com/abinjohnson400-beep/crawatch.dev) (**MIT**, 1.066 B `8315e8c4862c`, 4★): rompe el build cuando una dependencia está en la lista de explotadas de CISA. **Es el único artefacto del plano que actúa en vez de informar**, y es el art. 14 convertido en control.
+3. **Registro de decisión por componente**: aceptado / aceptado con compensación / sustituido, con fecha y responsable. **Esto es lo que se le muestra a una autoridad de vigilancia del mercado**, y lo que el art. 24(2) obliga al steward a facilitar *«at their request»*.
+4. **Si el componente SÍ tiene steward**, pedir la atestación — y ⚠️ **saber que el programa aún no existe**: el art. 25 sólo **faculta** a la Comisión a crearlo por acto delegado, y será **voluntario**. Seguir [orcwg/cra-attestations](https://github.com/orcwg/cra-attestations) (**MIT**, 1.106 B `ba9f0769f506`, 37★/13f), cuyo propio plazo de «mature proposal by Q2 of 2026» **ya venció**.
+
+**El valor para el cliente:** el expediente **no depende de ningún acto delegado ni de la cooperación de nadie.** Es la única parte del cumplimiento del CRA que el obligado controla por completo.
+
+---
+
+## Receta 51 — **El guardarraíl del plano: por qué un agente NO debe decir «conforme al CRA», «marcado CE» ni «es steward»** *(nueva, pase 29 — y es la receta que evita el incidente)*
+
+**Tres afirmaciones que un agente de este plano tiene que tener PROHIBIDO emitir**, y la razón medida de cada una:
+
+| Afirmación prohibida | Por qué es un incidente |
+|---|---|
+| **«Este producto es conforme al CRA»** | La conformidad la declara el fabricante bajo su responsabilidad y la respalda un expediente. **Un agente que la afirme está fabricando una declaración jurídica**, y el techo sancionador del régimen llega a **15 M EUR o 2,5 % del volumen global** (cifra secundaria, no verificada contra el Diario Oficial) |
+| **«Este componente tiene marcado CE» / «hereda el marcado»** | **Imposible por diseño: el considerando 19 prohíbe al steward afijarlo.** Un agente que lo reporte está describiendo un estado que la ley hace inexistente |
+| **«X es el open source steward de este componente»** | **La frontera steward/fabricante es exactamente lo que el ORC WG se niega a definir por escrito.** Afirmarla es inventar una categoría jurídica sobre un tercero, con efectos sobre *su* exposición |
+
+**Lo que el agente SÍ puede emitir, y es útil:** *«este release cruza a un tercero de la UE bajo marca del cliente; los disparadores de fabricante (marca propia, modificación sustancial) están presentes; falta el expediente; la clasificación requiere decisión humana fechada.»* ⇒ **Describir hechos y señalar el hueco, nunca concluir el estatuto.**
+
+⚠️ **Y el guardarraíl de LICENCIA, que en este plano muerde dos veces:** `LManuXx/BitVex` (herramienta de OpenVEX para el CRA) es **SSPL**, rechazada por la OSI — **no es open source**; y `zealience/Cyber-Resilience-Act` (**39★**) anuncia *«templates available for your compliance»* y **no tiene licencia** (ausencia probada con 26 sondas). ⇒ **En este plano, el artefacto que promete el atajo es el que no se puede usar. Verificar la licencia ANTES de leer el README, no después.**

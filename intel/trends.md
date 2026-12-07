@@ -1,7 +1,7 @@
 ---
 industry: technology
 region: Global
-updated: 2026-12-06
+updated: 2026-12-07
 ---
 
 # 📡 Tendencias — Technology
@@ -2989,3 +2989,75 @@ TLD extraídos de URLs reales de los repos clonados. `gary23w` (**1.160 hosts ú
 ## 125. ★ **SIN DIMENSIONAMIENTO ESPECÍFICO — 14.ª CONFIRMACIÓN CONSECUTIVA, Y AQUÍ TAMPOCO HAY CATEGORÍA DE INFORME**
 
 No hay cifra de gasto para «software de cumplimiento de supresión de corredores». Los números sólidos son **regulatorios y de ejecución**, no de mercado: **200 USD por solicitud y por día** de incumplimiento; **cadencia de acceso de 45 días y plazo de procesamiento de 45 días**; **cuatro estados** con registro obligatorio (California, Vermont, Texas, Oregon); **764 responsables** en la acción coordinada del EDPB sobre el art. 17, con **9 investigaciones formales y 23 indagaciones**; **más de 19.000 personas protegidas** cedidas en un solo caso de la Daniel's Law. ⚠️ **Y lo que NO pude confirmar contra fuente primaria: ninguna de las multas concretas que circulan (42.000 / 34.400 / 56.600 USD), porque `privacy.ca.gov` está fuera de los dominios de red permitidos a esta sesión.**
+
+## 126. ★★★ **EL MARCADO CE NO SE HEREDA: LA LEY PROHÍBE AL UPSTREAM PONERLO**
+
+Leído de primera mano en `stewards-and-cra.md` del ORC WG (39.479 B, 546 líneas), que cita el **considerando 19** del CRA: los *open source stewards* *«should not be permitted to affix the CE marking to the products with digital elements whose development they support»*. El propio documento: **«Stewards cannot affix the CE marking to the products they publish. This also means that they do not provide the full set of CRA documentation for their Projects.»**
+
+**No es una carencia del ecosistema: es una PROHIBICIÓN deliberada, y es la contrapartida del régimen suave.** ⇒ **Ninguna calidad de cumplimiento aguas arriba se transfiere aguas abajo. No se puede comprar, forkear ni "depender" hacia un marcado CE: lo origina quien pone el producto en el mercado.** Para un estudio de servicios, esto no es jurisprudencia: **es el perímetro del encargo y la razón por la que el encargo existe.**
+
+## 127. ★★★ **PORTÓN NUEVO: UN VOCABULARIO SATURADO NO ES UN PLANO SATURADO — PREGUNTA SI LO SATURADO ES EL ARTEFACTO O EL ACTOR**
+
+Esta KB llevaba nueve pases midiendo el CRA y tenía `SBOM` 103, `CVE` 117, `VEX` 49, `CRA` 109 (con límite de palabra) — **y `open source steward` 0, `importador` 0, `distribuidor` 0, `marcado CE` 0, `placing on the market` 0.**
+
+**Son dos planos distintos con el mismo nombre.** Uno pregunta *qué fichero hay que producir*; el otro, *a quién se lo exigen*. ⇒ **El segundo decide el contrato; el primero sólo decide el backlog.** **LEY PARA LA FLOTA: antes de descartar un plano por «ya medido», separar el ARTEFACTO del SUJETO OBLIGADO y censar los dos. Es la novena vez que esta flota mide un plano por su instrumento; es la primera que lo mide por su responsable.**
+
+## 128. ★★★ **UN DESPLAZAMIENTO DE NORMALIZADOR PUEDE FABRICAR UNA COINCIDENCIA, NO SÓLO CORRER UN NÚMERO**
+
+El pase 28 de esta KB declaró honestamente un normalizador **−1 B** y dijo «mis bytes convierten con +1». **Aritméticamente cierto; epistemológicamente insuficiente.** Este pase midió `orcwg/cra.orcwg.org` en **11.358 B** (Apache canónico **+1**, por **una línea en blanco inicial** — `diff` dice `0a1 >`), con hash **distinto**. **Bajo el normalizador del pase 28 ese fichero habría medido 11.357 B: EXACTAMENTE la constante canónica, y se habría publicado como «byte-idéntico al Apache canónico».**
+
+⇒ 🔴 **Un desplazamiento no es recuperable sumando 1 cuando ya se publicó una CONCLUSIÓN: puede colisionar un fichero no canónico encima de la constante y manufacturar una identidad que no existe. Toda afirmación de «idéntico al canónico» hecha bajo un normalizador desplazado es insegura.** **Los dos controles positivos de este pase reproducen EXACTO (1.068 / 11.357): estas cifras sí son comparables con la flota.**
+
+## 129. ★★★ **UNA LICENCIA PUEDE TENER DOS TEXTOS CANÓNICOS, Y LOS DOS SON AUTÉNTICOS**
+
+**CC BY 4.0** medida en el mismo bucle: **13.277 B / `64829b053075`** (variante **Markdown**) reproduce byte-Y-hash en los **tres** repos doctrinales de `orcwg`; **18.657 B / `9ba9550ad484`** (variante **texto plano**) reproduce byte-Y-hash entre **OpenChain-Project y Platanor, sin relación entre sí**. **5.380 B — 1,4x — para el mismo permiso.**
+
+⇒ La flota ya sabía que *el tamaño no identifica el texto*. **Esto añade la simétrica: UNA LICENCIA NO TIENE UN TEXTO.** Creative Commons publica dos formatos y los dos son oficiales. **Una banda de tamaños para «detectar CC BY» produce dos bandas disjuntas; sólo el sha256 identifica, y hay que admitir DOS sha256 válidos por licencia.**
+
+## 130. ★★ **«CC» COMO ETIQUETA ES INSERVIBLE: TRES LICENCIAS CC EN UN PASE Y LA DIFERENCIA ES ADOPTAR / CONTAGIAR / NO PODER**
+
+**CC-BY-4.0** (13.277 y 18.657 B — ✅ comercial con atribución) · **CC-BY-SA-4.0** (17.144 B / `5f17e1974154`, `CyberismoCom/module-eu-cra` — ⚠️ copyleft de documentación) · **CC-BY-NC-4.0** (834 B / `7cbe7af8b6a2`, `k-ossc/cra-guide` — ⛔ **no comercial**).
+
+⇒ **Nunca escribir «es CC». El sufijo es el dato.** Y el caso peligroso es `k-ossc`: **834 B leídos COMPLETOS.** Un `head` habría visto el título «이용 조건 (Licence)» y el enlace a `creativecommons.org` y habría registrado «CC» **sin el `-NC`**, que es justo lo que decide si Globant puede usarlo. **Confirma la ley de travel-44: leer el fichero completo cuando es corto.**
+
+## 131. ★★★ **`NOASSERTION` APARECE SEIS VECES Y SIGNIFICA CINCO COSAS, NINGUNA «SIN LICENCIA» — Y DOS DE ELLAS SON RESTRICCIONES**
+
+CC-BY-4.0 (×3), CC-BY-SA-4.0, CC-BY-NC-4.0, **GPL-3.0** (`SCHUNK/TARATool`) y **SSPL** (`LManuXx/BitVex`). **Correcciones 9.ª a 13.ª de un negativo de la API en esta KB**, más una 14.ª aparte: **`scancode-toolkit` (2.694★) decía `NOASSERTION` y es Apache-2.0 canónico EXACTO (11.357 B / `c71d239df917`) en un fichero llamado `apache-2.0.LICENSE`, en `develop` y `master`, no en `main`.**
+
+⇒ **El clasificador de GitHub falla sistemáticamente con (a) textos CC en Markdown, (b) licencias no aprobadas por la OSI y (c) nombres de fichero no canónicos.** **Las tres categorías son exactamente las que deciden la adoptabilidad.** **Añádase `apache-2.0.LICENSE` a la lista de nombres a sondear, y `develop` a la lista de ramas.**
+
+## 132. ⛔⛔ **LA IRONÍA MEDIBLE DEL PLANO: UNA HERRAMIENTA DE CUMPLIMIENTO QUE NO SE PUEDE CUMPLIR**
+
+`LManuXx/BitVex` genera informes **OpenVEX** para el CRA **bajo la Server Side Public License** (29.269 B / `a291b9d82685`), **rechazada por la OSI: no es open source.** Y el segundo más estrellado del tier de plantilla, **`zealience/Cyber-Resilience-Act` (39★), anuncia «free CRA resources and *templates* available for your compliance» y NO TIENE LICENCIA** — ausencia **probada** con 26 sondas (13 nombres × 2 ramas).
+
+⇒ **En el plano del cumplimiento, el artefacto que promete el atajo es el que no se puede usar. Dos veces, en el mismo pase, por dos vías distintas (licencia restrictiva y licencia ausente).**
+
+## 133. ★★ **EL SUMINISTRO DEL PLANO NO ES UN MERCADO: ES UN COMITÉ — MONOCULTIVO INSTITUCIONAL**
+
+**5 de los 8 fundamentos del plano son del MISMO grupo de trabajo**: `orcwg/*` (Open Regulatory Compliance WG, **Eclipse Foundation**), con `cra-hub` a **179★ y 55 forks**. Todo lo demás son herramientas de 4★–39★. **El plano del artefacto (SBOM/VEX) era decenas de repos independientes compitiendo; el plano del actor es una sola casa.**
+
+⇒ **Ventaja: hay con quién hablar, hay issue tracker público y la puerta de entrada es barata. Riesgo: no hay segunda opinión doctrinal, y el régimen entero se lee a través de un intérprete.** Y ⚠️ **ni la Comisión Europea ni CEN/CENELEC publican en GitHub la guía ni las normas armonizadas del régimen que escriben** (controles negativos `ec-europa/cra-guidance` y `cen-cenelec/cra-standards`, los dos muertos). **El vacío doctrinal del regulador lo llena una fundación privada.**
+
+## 134. ★★★ **EL CRA CREA UN DEBER QUE EL OBLIGADO NO PUEDE DESCARGAR AGUAS ARRIBA — Y ESO ES EL NEGOCIO**
+
+Del *whitepaper* de diligencia debida (art. 13(5), *«the cornerstone of the relationship between manufacturers and the open source ecosystem»*): existe *«the tension between the practical necessity for manufacturers to shift security left (i.e. with the open source projects) and **their inability to compel those projects** to take on this responsibility—given that compliance obligations rightfully rest with the manufacturers»*. Y el otro *whitepaper* añade el dato que lo vuelve mayoritario: **«most Open Source projects today, especially small ones, do not have a steward»**.
+
+⇒ **Para la mayoría de las dependencias no hay NI SIQUIERA un interlocutor a quien pedir la atestación.** El fabricante tiene que **sustituir la cooperación aguas arriba por evidencia propia**, y eso es trabajo de ingeniería y de criterio, repetible y facturable. **Es la primera vez en 29 pases que esta KB encuentra un deber cuya imposibilidad estructural ESTÁ DOCUMENTADA POR LA PROPIA COMUNIDAD QUE LO IMPLEMENTA.**
+
+## 135. ⚠️ **EL ÚNICO PUENTE QUE LA LEY PREVÉ NO TIENE BASE JURÍDICA VIGENTE, Y SU PROPIO PLAZO SE PASÓ HACE SEIS MESES**
+
+El art. 25 del CRA, **citado literalmente en el README de `orcwg/cra-attestations`**, dice que la Comisión *«is empowered to adopt delegated acts [...] by establishing **voluntary** security attestation programmes»*. **No crea el programa: faculta a crearlo.** Sin acto delegado no hay programa, y será **voluntario** incluso cuando exista.
+
+⚠️ **Y la prueba de deslizamiento es de primera mano, está en el fichero:** el README sigue diciendo hoy, 2026-12-07, **«Our current goal is to create a mature proposal by Q2 of 2026»**. ⇒ **Vender hoy «atestación conforme al art. 25» es vender un programa inexistente.** Lo vendible es el **expediente propio del fabricante**, que no depende de ningún acto delegado.
+
+## 136. ★★ **LA PREGUNTA QUE DECIDE LA EXPOSICIÓN ES LA QUE EL DOCUMENTO MÁS AUTORIZADO SE NIEGA A CONTESTAR, Y LO DICE POR ESCRITO**
+
+El *whitepaper* de stewards declara en su abstract: *«The goal is **not** to provide a definition of, or guidance on, who is or is not a Steward»*, y repite que no entra en *«whether an organization is a Steward or a Manufacturer»*. El `faq.md` de `cra-hub` tiene una sección titulada **`Questions which would benefit from European Commission guidance`** y un ***maturity level* por respuesta**.
+
+⇒ **El corpus etiqueta sus propios huecos: eso es gobernanza honesta y es, simultáneamente, el aviso de no apoyarse en él.** Y ⚠️ **los dos whitepapers son borradores con cláusula expresa: *«It is inappropriate to cite this document as anything other than a work in progress.»*** **Todo lo que esta KB afirma sobre obligaciones de steward es primera mano sobre el borrador y SEGUNDA MANO sobre el regulador** — `eur-lex.europa.eu`, `digital-strategy.ec.europa.eu` y hasta `cra.orcwg.org` dieron **HTTP 000** desde esta sesión (**21.º pase consecutivo sin fuente primaria**).
+
+## 137. ★ **SERIE DE RUIDO #25 Y #26: UN TÉRMINO JURÍDICO NUEVO CHOCA CON UNA MODA DE NOMBRAR PRODUCTOS, Y UN TRABAJO DE CLASE DUPLICADO INFLA UN RECUENTO**
+
+**#25 — `open source steward` → 65 repos, CERO del plano.** Atribuidos los 10 primeros: inventario multi-cloud (202★), cartera de agente (98★), agente de gestión de repos (32★), tokens de Claude Code (15★), un portfolio, *entity resolution*, un coordinador sanitario, soporte al cliente, un cliente de la API de OSI y un «StewardOps OS». **No es colisión de subcadena (`DIN`) ni homónimo triple (`DSAR`): es un TÉRMINO JURÍDICO DE NUEVA CREACIÓN que choca con la palabra que el ecosistema agéntico ya usa para «agente que cuida algo» — en el mismísimo ecosistema que la norma regula.**
+
+**#26 — `cra manufacturer` → 214, MÁS que `cyber resilience act` (206).** Sólo el #1 es del plano; el resto incluye un mando de casco **CRATONI** (`cra` como subcadena) y **SEIS repos casi idénticos del mismo trabajo de clase de Tableau** («ToyCraft Tales», 1★ cada uno). ⇒ **ESPECIE NUEVA: EL TRABAJO DE CURSO DUPLICADO.** ⛔ **SATURADOS Y RETIRADOS como términos de censo: `open source steward`, `cra manufacturer`, y `CRA` sin límite de palabra.**
