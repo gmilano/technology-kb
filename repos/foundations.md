@@ -2238,3 +2238,68 @@ Ver `repos/trending.md` para el detalle. Resumen: **las cuatro «variantes» de 
 - 🔴 **Ningún texto normativo primario leído** — 7.ª pasada consecutiva de esta flota. Sin leer: el art. 36 consolidado en EUR-Lex, el documento del Consejo **14756/26**, la petición **M/614** y **EN 18235-1:2026**.
 - ⚠️ **No sé si EN 18235-1:2026 cubre contratos inteligentes.** La fuente la menciona en el mismo párrafo que M/614 y eso **no basta**: no lo afirmo en ninguna fila.
 - ⚠️ **No medí el tier de archivo y continuidad (36(1)(c)) como población.** `INESCTEC/dataspace-audit-logger` apareció por el censo del espacio de datos, no por un censo de archivo.
+
+## Pase 31 (2026-12-08) — el substrato del **resumen público del contenido de entrenamiento** (art. 53(1)(d) AI Act + AB 2013): **18 filas reales**, y el substrato está **maduro, permisivo y a 0 de distancia del deber**
+
+> **Ordenado por ★ dentro de cada tier, porque aquí la fama SÍ mide madurez** — este substrato no nació de una emergencia (contraste declarado con el Patrón 61 de `travel`-46, donde había que ordenar por fecha de *commit*). **Pero el `archived` manda sobre el ★: ver Amundsen abajo.**
+
+### Tier 1 — El que guarda exactamente los hechos que el deber exige, sin saber que se le exige
+
+**Es el tier del catálogo y el linaje. La plantilla del art. 53 pide, sección por sección: nombre exacto del dataset, enlace, fechas de recolección, cuota por modalidad, licenciamiento, procesado. Eso es, literalmente, el contenido de un catálogo de datos.**
+
+| Repo | ★ | Licencia (leída en bytes) | Relación con el deber |
+|---|---|---|---|
+| [`huggingface/datasets`](https://github.com/huggingface/datasets) | **22.225** | **Apache-2.0** (11.358 B · `3b83ef96387f` · norm 10.056 ✓) | El hub donde ya viven los datasets y sus *cards*. **La plantilla cita expresamente los repositorios públicos como fuente a declarar en la Sección 2.1.** `"Article 53"` → **0**. |
+| [`open-metadata/OpenMetadata`](https://github.com/open-metadata/OpenMetadata) | **15.985** | **Apache-2.0** (11.356 B · `2b42edef8fa5` · norm 10.056 ✓) | Catálogo + calidad + **linaje a nivel de columna** + servidor MCP propio. **El candidato más fuerte del plano.** `"AI Act"` → **24 aciertos**; `"Article 53"` → **0**. ⇒ **Conoce el Reglamento y no el artículo.** |
+| [`datahub-project/datahub`](https://github.com/datahub-project/datahub) | **13.062** | **Apache-2.0** (11.365 B · `8c2683c14192` · norm 10.056 ✓) | Plataforma de contexto de datos y de IA, 91 conectores de ingesta. `"AI Act"` → **1**; `"Article 53"` → **0**. |
+| [`unitycatalog/unitycatalog`](https://github.com/unitycatalog/unitycatalog) | 3.602 | **Apache-2.0** (11.357 B · `86d3f3a95c32` · norm 10.056 ✓) | Catálogo abierto y multimodal de datos **y de modelos**. `"AI Act"` → **0**. |
+| [`OpenLineage/OpenLineage`](https://github.com/OpenLineage/OpenLineage) | 2.814 | **Apache-2.0** (según API; **fichero NO leído** — única fila del tier sin lectura en bytes) | **El estándar abierto de recolección de linaje.** Es el instrumento que contesta «¿de dónde salió este *shard*?», que es la pregunta del 53(1)(d) formulada aguas arriba. |
+| [`MarquezProject/marquez`](https://github.com/MarquezProject/marquez) | 2.321 | **Apache-2.0** (según API; **fichero NO leído**) | Implementación de referencia de OpenLineage: recolecta, agrega y visualiza el linaje. |
+| [`apache/atlas`](https://github.com/apache/atlas) | 2.166 | **Apache-2.0** (según API; **fichero NO leído**) | Gobierno y metadatos de la ASF. `"AI Act"` → **0**. Fuerte en entornos Hadoop. |
+| [`mlcommons/croissant`](https://github.com/mlcommons/croissant) | 929 | **Apache-2.0** (**`LICENSE.md`**, 10.174 B · `2ee41112a44f` · **norm 9.007 — variante sin apéndice, ver metrología**) | 🥇 **El formato de intercambio de metadatos de datasets de ML.** Es el candidato natural a vehículo del manifiesto: ya describe *recursos*, *campos* y procedencia. `"AI Act"` → **1**; `"Article 53"` → **0**. ⚠️ **Usa `LICENSE.md`: con sólo `LICENSE` lo habría declarado sin licencia.** |
+| [`ckan/ckan`](https://github.com/ckan/ckan) | 5.172 | 🔴 **`NOASSERTION`** (`LICENSE.txt`, 2.504 B · `b6aec52386e4`) → **AGPL-3.0-or-later** *como aviso*, **+ BSD-3-Clause** para `ckan/lib/pagination.py` | El DMS de portales de datos. 🔴 **AGPL: desplegable para un cliente, NO empotrable en un producto propietario servido como SaaS.** Es el único copyleft del tier y hay que decírselo al cliente antes de la propuesta. |
+| [`amundsen-io/amundsen`](https://github.com/amundsen-io/amundsen) | 4.780 | **Apache-2.0** (según API) | 🔴🔴 **`archived=true`. MUERTO.** Último empuje **2026-09-10**, que es **exactamente** la fecha de archivo que afirmaba un competidor comercial — **claim verificado contra el artefacto, por un canal que el competidor no controla.** ⛔ **NO RECOMENDAR. 4.780★ y archivado: las estrellas no decaen.** |
+
+**Suma del Tier 1 vivo (sin Amundsen): 57.969★** — DataHub 13.062 + OpenMetadata 15.985 + Unity Catalog 3.602 + Atlas 2.166 + `huggingface/datasets` 22.225 + Croissant 929 = **57.969**. **En los seis: `"Article 53"` = 0/6 y `"AB 2013"` = 0/6.**
+
+### Tier 2 — El que inventaría el modelo, y es el tier que SÍ tiene fama
+
+**Es el tier del AIBOM/MLBOM. Importa porque es donde el cliente ya está mirando — y porque NO resuelve el deber: un AIBOM inventaría COMPONENTES del modelo; el 53(1)(d) pide una narrativa del CONTENIDO de los datos según plantilla. No son el mismo artefacto.**
+
+| Repo | ★ | Licencia (leída en bytes) | Relación con el deber |
+|---|---|---|---|
+| [`sbom-tool/sbom-tools`](https://github.com/sbom-tool/sbom-tools) | **275** | **MIT** (1.067 B · `02f767783357` · norm 1.032 ✓) | Diff y validación de SBOM/CBOM/AI-BOM con **puertas regulatorias que nombran el EU AI Act** en su propia descripción. 🔴 **`53(1)(d)` → 0, `"training content"` → 0, `"AB 2013"` → 0.** **El mayor del tier cita la ley y no contiene el artículo que crea el documento público.** |
+| [`cisco-ai-defense/aibom`](https://github.com/cisco-ai-defense/aibom) | 119 | **Apache-2.0** (11.356 B · `2b42edef8fa5` · norm 10.056 ✓ — **hash idéntico a OpenMetadata**) | AIBOM por escaneo de código fuente. `53(1)(d)` → **0**. |
+| [`GenAI-Security-Project/aibom-generator`](https://github.com/GenAI-Security-Project/aibom-generator) | 115 | ⚠️ `NOASSERTION` (no leída) | Generador de AIBOM. `53(1)(d)` → **0**. |
+| [`Lab700xOrg/aisbom`](https://github.com/Lab700xOrg/aisbom) | 85 | **Apache-2.0** (11.344 B · `d1624fd8f06b` · norm 10.056 ✓) | 🟢 **El único del Tier 2 con aciertos del artículo en RUTA DE IMPLEMENTACIÓN** (`aisbom/comply.py`, `docs/comply.md`). Escáner estático de ficheros de modelo (pickle bombs, Keras Lambda RCE, inyección de plantilla GGUF) + CycloneDX/SPDX. |
+| [`GoogleCloudPlatform/k8s-aibom`](https://github.com/GoogleCloudPlatform/k8s-aibom) | 77 | **Apache-2.0** (11.358 B · `3b83ef96387f` · norm 10.056 ✓ — **hash idéntico a `huggingface/datasets` y a `shuddhi`**) | Identidad de IA de cada *workload* de Kubernetes como hecho derivado, con ML-BOM por *workload*. `53(1)(d)` → **0**. |
+| [`manifest-cyber/aibom`](https://github.com/manifest-cyber/aibom) | 48 | **Apache-2.0** (según API) | Wiki comunitaria de MLBOM/AIBOM. `53(1)(d)` → **0**. |
+| [`aiexponent/license-compliance-checker`](https://github.com/aiexponent/license-compliance-checker) | 1 | **Apache-2.0** (10.757 B · `38cafccee313` · **norm 9.525 — variante «apéndice ejecutado»**) | Escáner multi-ecosistema de licencias y modelos **declarado para conformidad del art. 53 GPAI**. Pequeño, pero del plano. |
+| [`airblackbox/airblackbox`](https://github.com/airblackbox/airblackbox) | 25 | **Apache-2.0** (según API) | ⚠️ **NO contar como cobertura del art. 53**: sus 3 aciertos de `53(1)(d)` están en `training/*.jsonl` (corpus), y su descripción declara **Artículos 9-12 y 14-15**. |
+
+### Metrología de licencias de este pase — **una FAMILIA ORDENADA de Apache-2.0, y la construí a ciegas antes de encontrarla en producción**
+
+🥇🥇 **TRES constantes normalizadas de Apache-2.0, y las tres CONCEDEN LO MISMO:**
+
+| Variante | norm | md5 (norm) | Qué le falta respecto de la canónica | Especímenes |
+|---|---|---|---|---|
+| **Canónica** | **10.056 B** | `b529026153b1` | — | **7 dueños independientes**, **6 tamaños brutos distintos**: 11.340 / 11.344 / 11.356 / 11.357 / 11.358 / 11.365 |
+| **Apéndice EJECUTADO** | **9.525 B** | `df285f62ad2c` | **Sólo** el encabezado `APPENDIX:` y su párrafo de instrucciones (**−531 B**). El aviso *boilerplate* se CONSERVA **y está rellenado**: `Copyright 2025 Ajay Pundhir` en lugar de `Copyright [yyyy] [name of copyright owner]` | `aiexponent/license-compliance-checker` |
+| **Apéndice ENTERO suprimido** | **9.007 B** | `15c86b4e851a` | Todo el bloque del apéndice; el fichero termina en `END OF TERMS AND CONDITIONS` (**−1.049 B**) | `mlcommons/croissant` (`LICENSE.md`) |
+
+**PRUEBA CONSTRUCTIVA, y el orden en que ocurrió importa:** probé la hipótesis «a `aiexponent` le falta el apéndice» borrando el apéndice completo de la canónica → dio **9.007 / `15c86b4e851a`**, **que NO es `aiexponent`** ⇒ hipótesis refutada. Reconstruí entonces borrando **sólo las líneas 179-189** (encabezado + instrucciones) → **9.525 / `df285f62ad2c`, idéntico a `aiexponent` byte a byte**. 🥇 **Y la variante fallida de 9.007 apareció después, intacta, en `mlcommons/croissant` — la construí a ciegas y existe en producción.** ⇒ 📌 **Las nueve secciones numeradas (1.–9.) son idénticas en las tres. Lo que varía es instrucción, no concesión. Un `MISS` de hash NO es un problema de licencia hasta que diffeas.**
+
+🟢 **MIT canónica (norm 1.032 B · `745e05f91f85`) reproducida de CUATRO dueños**, con **cuatro tamaños brutos distintos: 1.067 / 1.070 / 1.072 / 1.074.**
+
+🔴 **`NOASSERTION`, SÉPTIMA Y OCTAVA CAUSA DE ESTA KB** (la sexta la fijó el pase 30; **no reasignar**):
+- **7.ª — EL POSTSCRIPTUM QUE CONCEDE MÁS.** `gpailedger/gpai-ledger`: MIT **canónica** y después un `---` con una nota de alcance que (a) reserva los documentos capturados a sus editores y (b) **libera manifiestos, hashes y log de eventos bajo CC0**. ⇒ 📌 **Un `NOASSERTION` sobre un fichero que EMPIEZA con una licencia canónica significa que se APPENDIÓ texto. Lee el apéndice: puede CONCEDER MÁS que la cabecera.** Es el espejo de `travel`-46, donde el `NOASSERTION` escondía un BSD permisivo dentro de un fichero no comercial.
+- **8.ª — LA LICENCIA COMO AVISO, MÁS UN RECORTE AJENO.** `ckan/ckan`: AGPL-3.0-or-later enunciada **en prosa de aviso** («This program is free software… under the terms of the GNU Affero General Public License… version 3… or any later version») **sin el texto de la licencia**, más un bloque BSD-3-Clause para `ckan/lib/pagination.py` (WebHelpers, Lawrence Journal-World). 🔵 **Curiosidad de procedencia: ese BSD conserva «Neither the name of Django», dentro de WebHelpers, dentro de CKAN.** ⚠️ **Esto NO es la «licencia por referencia» del pase 30 (579 B que no concedían nada): aquí el aviso SÍ identifica licencia y versión, y la decisión comercial — copyleft fuerte de red — es inequívoca.**
+
+### Huecos declarados, no disimulados
+
+- 🔴 **Ningún texto normativo primario leído — 8.ª pasada consecutiva de la flota, y esta vez con TRES dominios probados y fallados por DNS en este entorno: `eur-lex.europa.eu`, `artificialintelligenceact.eu`, `arxiv.org`.** No leí el art. 53 consolidado, ni la **plantilla de la Oficina de IA del 2025-07-24**, ni la **nota explicativa** (cuyo **punto 29** — cadencia de seis meses — cito de fuente secundaria), ni el texto de **AB 2013** en `leginfo.legislature.ca.gov`.
+- 🟢 **PERO el canal que SÍ funciona cerró parte del hueco: `raw.githubusercontent.com` + `gh api search/code`.** Los predicados ejecutables del plano (las tres condiciones de «publicly available», el **umbral del 3 %**, el enrutado 2.1→2.2/2.3-2.6, los 12 items de AB 2013 y los 6 que solapan) **están leídos de los repos y del sitio de la auditoría, no de un agregador jurídico.** 📌 **REGLA NUEVA: cuando el dominio normativo está bloqueado, el texto del deber suele estar COMMITEADO por alguien. Busca el deber en el código antes de declararlo ilegible.**
+- ⚠️ **`OpenLineage`, `Marquez`, `apache/atlas`, `manifest-cyber/aibom`, `airblackbox` y `GenAI-Security-Project/aibom-generator`: licencia según API, fichero NO leído.** Seis filas marcadas; no heredar como medidas.
+- ⚠️ **`AIBOM` mide 204 repos y `"AI BOM"` 243; atribuí sólo los 12 primeros por estrellas.** Medición parcial, no ausencia.
+- ⚠️ **`dataset card` mide 7.475 repos y `data provenance` 2.639: NO atribuidos.** Demasiado para un pase y con homonimia garantizada.
+- 🔴 **No medí el tier de la SECCIÓN 3 de la plantilla** (reservas de minería de textos y datos del art. 4(3) de la Directiva (UE) 2019/790, y retirada de contenido ilícito) **como población propia.** Entró sólo por `corpuscard` y `shuddhi`.

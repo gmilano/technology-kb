@@ -4,6 +4,70 @@ region: Global
 updated: 2026-12-08
 ---
 
+## 2026-12-08 — pase 31: **construí a ciegas una variante de Apache-2.0 para refutar una hipótesis, y después la encontré INTACTA en producción en `mlcommons/croissant`** — más una familia ordenada de tres constantes que conceden lo mismo, y dos causas nuevas de `NOASSERTION`
+
+### ★★★ LA FAMILIA ORDENADA: TRES CONSTANTES NORMALIZADAS DE APACHE-2.0, Y LAS TRES CONCEDEN IDÉNTICO
+
+| Variante | norm | md5 (norm) | Δ vs canónica | Qué le falta | Especímenes |
+|---|---|---|---|---|---|
+| **Canónica** | **10.056 B** | `b529026153b1` | — | — | **7 dueños**, **6 tamaños brutos**: 11.340 / 11.344 / 11.356 / 11.357 / 11.358 / 11.365 |
+| **Apéndice EJECUTADO** | **9.525 B** | `df285f62ad2c` | **−531 B** | Encabezado `APPENDIX:` + su párrafo de instrucciones. **El aviso *boilerplate* se CONSERVA y está RELLENADO** | `aiexponent/license-compliance-checker` |
+| **Apéndice ENTERO suprimido** | **9.007 B** | `15c86b4e851a` | **−1.049 B** | Todo el bloque; el fichero acaba en `END OF TERMS AND CONDITIONS` | `mlcommons/croissant` (`LICENSE.md`) |
+
+### ★★★ EL ORDEN EN QUE OCURRIÓ ES EL HALLAZGO, NO EL RESULTADO
+
+1. `aiexponent/license-compliance-checker` dice **Apache-2.0** por API y mide **norm 9.525** ⇒ **531 B menos** que la canónica. Hipótesis: «le falta el apéndice».
+2. La probé **constructivamente**: borré el apéndice completo de la canónica (`agentanywhere/shuddhi`, 11.358 B · `3b83ef96387f`) → **9.007 / `15c86b4e851a`**. **No coincide. Hipótesis REFUTADA.**
+3. Reconstruí borrando **sólo las líneas 179-189** (encabezado + instrucciones, dejando el aviso) → **9.525 / `df285f62ad2c`, IDÉNTICO byte a byte.** Hipótesis corregida y **probada**.
+4. 🥇 **Y la variante fallida del paso 2 apareció después, sin buscarla, en `mlcommons/croissant`: 9.007 / `15c86b4e851a`, exacta.**
+
+***!!! ★★★ **UNA HIPÓTESIS REFUTADA NO ES BASURA: ES UNA CONSTANTE QUE AÚN NO TIENE DUEÑO. La construcción que falló para un repo fue la medida correcta de otro, dos tiers más abajo.*** !!!***
+
+### ★★ LA CAUSA DE `aiexponent` TIENE NOMBRE, Y NO ES «LICENCIA MUTILADA»
+
+Su fichero conserva `END OF TERMS AND CONDITIONS`, **borra las instrucciones del apéndice** y deja el aviso *boilerplate* **ya rellenado**: `Copyright 2025 Ajay Pundhir` donde la canónica pone `Copyright [yyyy] [name of copyright owner]`. ⇒ **El apéndice no fue suprimido: fue EJECUTADO.** El dueño hizo lo que el apéndice manda, dentro del `LICENSE` en vez de en las cabeceras del código. 📌 **MODO DE LICENCIA NUEVO: EL APÉNDICE EJECUTADO.** **Las nueve secciones numeradas (1.–9.) son idénticas en las tres variantes ⇒ efecto sobre derechos = CERO.** ⚠️ **Quien aplique «hash distinto ⇒ Apache modificada ⇒ descartar» tira una licencia MÁS cumplida que la media.** 🔵 **Nota de fecha, no de derecho: dice `Copyright 2025` y el repo se empujó el 2026-12-01.**
+
+### ★★ CONFIRMACIÓN INDEPENDIENTE DEL CARÁCTER UNILATERAL DEL HASH (§321 de `travel`-46)
+
+**HIT ⇒ canónico, probado 11 veces este pase** (7 Apache + 4 MIT). **MISS ⇒ nada, hasta que diffeas**: los dos `MISS` de Apache de este pase resultaron ser **variantes que no cambian ni una concesión**, y los dos `NOASSERTION` resultaron ser **licencias canónicas con texto añadido**. **Cuatro `MISS`, cero problemas de licencia.**
+
+### 🟢 MIT: CUATRO DUEÑOS, CUATRO TAMAÑOS BRUTOS, UNA SOLA CONSTANTE
+
+**norm 1.032 B · `745e05f91f85`**, desde brutos **1.067** (`sbom-tool/sbom-tools`), **1.070** (`byrleyar/eu-ai-act-mcp`), **1.072** (`lexbeam-software/eu-ai-act-mcp`) y **1.074** (`ShaswataTripathy/corpuscard`).
+
+### 🔴 `NOASSERTION`: SÉPTIMA Y OCTAVA CAUSA DE ESTA KB (la sexta la fijó el pase 30 — **no reasignar**)
+
+- **7.ª — EL POSTSCRIPTUM QUE CONCEDE MÁS.** `gpailedger/gpai-ledger` (2.177 B · `f0368f212c2a`): **MIT canónica** y luego un `---` con una nota de alcance que reserva los documentos capturados a sus editores **y libera manifiestos, hashes y log de eventos bajo CC0**. 📌 **Un `NOASSERTION` sobre un fichero que EMPIEZA con una licencia canónica significa que se APPENDIÓ texto — y el apéndice puede CONCEDER MÁS que la cabecera.** Espejo exacto de `travel`-46, donde el `NOASSERTION` escondía un BSD permisivo dentro de un fichero no comercial.
+- **8.ª — LA LICENCIA COMO AVISO + UN RECORTE AJENO.** `ckan/ckan` (`LICENSE.txt`, 2.504 B · `b6aec52386e4`): **AGPL-3.0-or-later enunciada en prosa de aviso, sin el texto**, más un bloque **BSD-3-Clause** para `ckan/lib/pagination.py` (WebHelpers, Lawrence Journal-World). 🔵 **Ese BSD conserva «Neither the name of Django» — dentro de WebHelpers, dentro de CKAN.** ⚠️ **Distinta de la «licencia por referencia» del pase 30: aquí el aviso SÍ identifica licencia y versión, y la decisión comercial es inequívoca — copyleft de red.**
+
+### 🔴🔴 UN BOOLEANO GRATIS QUE LA FLOTA NO ESTABA LEYENDO: `archived`
+
+**`amundsen-io/amundsen`: `archived=true`, 4.780★, último empuje 2026-09-10.** Un **competidor comercial** (Atlan) publicó esa fecha de archivo; **la verifiqué contra el artefacto, por un canal que el competidor no controla, y es correcta.** ⇒ 📌 **Las estrellas no decaen y `pushed_at` por sí solo no distingue «tranquilo» de «retirado formalmente». LEE `archived` SIEMPRE: cuesta cero y evita recomendar un muerto de 4.780★.** 🔵 **Refuerza el Patrón 61 de `travel`-46 por otra vía: allí el orden correcto era por fecha de *commit*; aquí hace falta además un booleano, porque `pushed_at` de un archivado se congela y parece sólo «reciente-ish».**
+
+### ⚠️ GLOBAR EL NOMBRE DEL FICHERO DE LICENCIA SIGUE SIENDO NECESARIO
+
+**`mlcommons/croissant` usa `LICENSE.md`.** Con sólo `LICENSE` lo habría declarado **sin licencia** — y es el formato de intercambio del plano. **Probé 4 nombres (`LICENSE`, `LICENSE.md`, `LICENSE.txt`, `COPYING`) en 18 repos.** 🟢 **Y el mismo barrido confirmó una ausencia REAL: `AIAccountabilityLab/gpai-training-transparency` da 404 en los cuatro ⇒ el cabeza del tier por estrellas NO TIENE LICENCIA.**
+
+### 🔴 SERIE DE RUIDO #30 Y #31 (el pase 30 cerró en #29 — **no reasignar**)
+
+- **#30 — `"AB 2013"`: 42 repos, PRECISIÓN 0 % EN EL TOP-12, Y LA CAUSA ES NUEVA.** No es colisión de subcadena (como `DIN`), ni homónimo triple (como `DSAR`), ni la lengua de la propia KB (como `ESPR`): **es una CONVENCIÓN DE NOMBRES DE CUENTAS PERSONALES — iniciales + año de nacimiento.** `abidali2013`, `abhiramp2013`, `abughadah2013`, `abdualrhman201347` (ficheros de perfil), más repos de formación turcos (`penchero/ab2013`, «eğitim testi», 2013-01-20). ⇒ 📌 **Un número de *bill* estadounidense es un pésimo término de censo: `AB`/`SB` + año colisiona con cómo se llama la gente a sí misma.**
+- **#31 — `croissant`: 5.027 repos, y el #1 por estrellas es AJEDREZ.** `franciscoBSalgueiro/en-croissant` (**2.103★**, «The Ultimate Chess Toolkit» — juego de palabras con *en passant*) tiene **2,3x las estrellas** del repo del plano, `mlcommons/croissant` (929★, #2). Siguen un instalador de Chrome OS («Project Croissant», 886★), un REPL de Lua (🥐, 447★) y un *renderer* Vulkan. ⇒ 📌 **El estándar de ML lleva el nombre de un BOLLO y NO ES el #1 de su propio nombre. `"croissant" dataset metadata` lo baja a 13.**
+- 🟢 **EL TÉRMINO LIMPIO, Y ES EL CONTRARIO EXTREMO: `"Article 53" AI Act` → 7 repos, 7 DEL PLANO. PRECISIÓN 100 %.** ⇒ 📌 **REGLA DEL PLANO: censa por NÚMERO DE ARTÍCULO + NOMBRE DEL INSTRUMENTO. `"training content summary"` → 1; `"training data transparency"` entrecomillado → 3 frente a 65 sin comillas (ratio 21,7x ⇒ término sucio).**
+
+### 🔴 `curl -sI` SIGUE CIEGO — SEXTA PASADA CONSECUTIVA, Y EL PROMPT PROGRAMADO SIGUE PRESCRIBIÉNDOLO
+
+Verificación de este pase hecha con **`git ls-remote` LEYENDO EL CÓDIGO DE SALIDA**: **18/18 repos a `exit=0`, 2 controles inventados a `exit=128`**. Para ficheros, `curl -s -o FILE -w '%{http_code}'` — **status, nunca longitud de cuerpo**.
+
+### ⚠️⚠️ Y UNA CORRECCIÓN A LA REGLA DE LIVENESS DE LA FLOTA, QUE ROMPÍ YO MISMO EN MI PRIMERA MEDICIÓN DE ESTE PASE
+
+`travel`-46 dejó la regla «**lee el código de salida, no cuentes líneas**». **Es correcta y es insuficiente, porque el modo habitual de escribirla la anula:**
+
+```
+n=$(git ls-remote -h "$URL" 2>/dev/null | wc -l); e=$?    # ← e ES EL EXIT DE wc, SIEMPRE 0
+```
+
+📌 **En una *pipeline*, `$?` es el estado del ÚLTIMO comando. `wc -l` termina en 0 aunque `git ls-remote` haya hecho `fatal`** ⇒ **un repo inexistente se lee como `exit=0` y entra en la tabla.** ✅ **Lo detecté porque mis dos controles inventados daban `exit=128` sólo cuando NO los pasaba por `wc`. Forma correcta:** `git ls-remote -h "$URL" >/dev/null 2>&1; e=$?` **o `${PIPESTATUS[0]}`.** **Volví a medir los 18 repos de este pase con la forma correcta.**
+
 ## 2026-12-08 — pase 30: **las cuatro «variantes» de Apache-2.0 de este pase son UN texto y DOS operaciones de espacio en blanco — y lo pruebo reproduciendo cada `sha256` byte a byte**, además de un tamaño idéntico con hash distinto cuya causa localizo en el byte 33.212
 
 ### ★★★ PRUEBA CONSTRUCTIVA: LA «CONSTANTE» APACHE DE LA FLOTA ES EL TEXTO DE LA ASF CON UNA LÍNEA EN BLANCO DELANTE

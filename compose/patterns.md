@@ -3284,3 +3284,106 @@ aquí hay que preguntar HASTA CUÁNDO.**
 - ⛔ **Usar `OpenZeppelin/contracts-wizard` u `openzeppelin-skills` como parte de un entregable cerrado creyendo que «OpenZeppelin es MIT».** **La librería es MIT; el generador y las skills son AGPL-3.0.** Mismo propietario, licencias opuestas.
 - ⛔ **Un motor de conformidad con dos valores de verdad.** Sin norma armonizada no hay oráculo; un motor binario no se equivoca, **inventa el estándar**.
 - ⛔ **Tratar `NOASSERTION` de la API como «sin licencia».** `INESCTEC/dataspace-audit-logger` sale NOASSERTION y es Apache-2.0 íntegro detrás de 31 líneas de preámbulo.
+
+## Receta 55 — **El enrutador de la Sección 2.1 y el umbral del 3 %, con TRES valores de verdad** *(nueva, pase 31 — la receta base del plano, y está EJECUTADA: 8 casos, 10/10 invariantes, `exit 0`)*
+
+**Para qué.** El art. 53(1)(d) no pide un documento libre: pide **tres secciones con campos tipados**. El error caro no es redactar mal — es **meter un dataset en la sección equivocada**, porque deja vacío justo el campo donde mira el auditor. Esta receta decide **dónde va cada dataset** y **si hay que nombrarlo exacto**, sin opinión.
+
+**Las piezas, con licencia leída en bytes:**
+
+| Pieza | Repo | Licencia | Papel |
+|---|---|---|---|
+| Catálogo + linaje de columna | [`open-metadata/OpenMetadata`](https://github.com/open-metadata/OpenMetadata) | Apache-2.0 (11.356 B · `2b42edef8fa5`) | Fuente de verdad de los hechos: nombre, enlace, fechas, licencia, cuota |
+| Esquema de intercambio | [`mlcommons/croissant`](https://github.com/mlcommons/croissant) | Apache-2.0 (`LICENSE.md`, norm **9.007**) | Serialización del manifiesto |
+| Renderizador de las dos jurisdicciones | [`ShaswataTripathy/corpuscard`](https://github.com/ShaswataTripathy/corpuscard) | MIT (1.074 B · `26b5f6450d22`) | `generate` (UE) y `render-ab2013` (12 items) |
+| Procedencia aguas arriba | [`agentanywhere/shuddhi`](https://github.com/agentanywhere/shuddhi) | Apache-2.0 (11.358 B · `3b83ef96387f`) | `BUILD-MANIFEST.json` con sha256 por *shard* |
+| Los predicados, ejecutables | `compose/pase31_art53_section21_router.py` | — (de esta KB) | Enrutado + umbral + solape, 3 valores de verdad |
+
+**Cómo se cablea:**
+
+```
+shuddhi  --BUILD-MANIFEST.json-->  OpenMetadata (linaje por shard)
+                                        |
+                       pase31_art53_section21_router.py
+                       (a) ¿publicly available?  compilado_por_tercero AND gratuito AND descargable
+                           -> no: enruta a 2.2 (licenciado) o 2.3-2.6 (propio / sólo por correspondencia)
+                       (b) ¿cuota >= 3 % de la modalidad DESPUÉS del preprocesado?
+                           -> sí: exige nombre exacto + (enlace O fechas de recolección)
+                           -> no: basta descripción general   [NO_APLICABLE, no NO_CONFORME]
+                                        |
+                                 manifiesto Croissant
+                                        |
+                        corpuscard generate        -> summary.md   (UE, art. 53(1)(d))
+                        corpuscard render-ab2013   -> ab2013.md    (12 items, `## 1.`-`## 12.`)
+```
+
+🔴 **POR QUÉ TRES VALORES Y NO DOS.** Un dataset por debajo del 3 % **no incumple**: la plantilla sólo pide descripción general. Un comprobador booleano lo marca `NO_CONFORME` y **le factura al cliente un incumplimiento que no existe**. En la ejecución: **5 `CONFORME`, 1 `NO_CONFORME`, 2 `NO_APLICABLE`** — y **4 de 8 casos no pertenecían a la Sección 2.1**.
+
+✅ **Ejecutada: `python3 -I compose/pase31_art53_section21_router.py` → 10/10 invariantes, `exit 0`.** **RE-EJECÚTALA en vez de creerme, y EXTIÉNDELA en vez de empezar de cero.**
+
+## Receta 56 — **El dictamen de los seis items que California pide y Europa no** *(nueva, pase 31 — la receta de North America, y la de mayor valor inmediato)*
+
+**El hecho que la hace rentable:** un manifiesto hecho para la UE cubre **exactamente 6 de los 12** items de AB 2013 — **el 50 %** — y los otros seis **no tienen contrapartida europea**:
+
+| # | Item de AB 2013 sin equivalente UE |
+|---|---|
+| 7 | Propósito previsto del dataset |
+| 8 | Estado de propiedad intelectual |
+| 9 | Uso de información personal |
+| 10 | *Aggregate consumer information* (CCPA) |
+| 11 | Limpieza / procesado / modificación de datos |
+| 12 | Fecha de primer uso en el desarrollo |
+
+**El entregable:** un **anexo de seis campos** sobre el manifiesto que ya existe, más el renderizado numerado por item estatutario (`corpuscard render-ab2013`), **auditable línea a línea contra el texto del *bill***.
+
+⚠️ **Y el aviso que va ANTES de la propuesta, no después:** **AB 2013 está impugnado** (`xAI LLC v. Bonta`, N.D. Cal.: *taking* y *compelled speech*; **cautelar DENEGADA el 2026-03-04**, en apelación) **y el DOJ tiene un *AI Litigation Task Force* (EO 14365, 2025-12-11; grupo constituido 2026-01-09) dedicado a impugnar leyes estatales de IA.** 🟢 **Pero NINGUNA de las dos vías lo ha suspendido ⇒ el deber es exigible HOY.** 📌 **Vende el anexo como MÓDULO DESACTIVABLE, versionado aparte del europeo: si una sentencia lo tumba, el cliente apaga seis campos en vez de rehacer el manifiesto.** Es exactamente por eso que `corpuscard` acierta al **negarse a renderizar** sin el bloque `ab2013:` en lugar de omitir items en silencio.
+
+## Receta 57 — **Los dominios rastreados: el campo que CERO de 39 proveedores rellenó, vendido al comprador correcto** *(nueva, pase 31 — y la única del plano con un cero de primera mano)*
+
+**El dato:** de **39 resúmenes publicados** y auditados, **ninguno declaró qué dominios rastrea**, y casi ninguno la versión del *snapshot* de Common Crawl. **Es el único campo del plano con un cero absoluto medido.**
+
+🔴🔴 **Y AQUÍ VA LA HONESTIDAD QUE HACE QUE ESTA RECETA SE PUEDA FIRMAR: ESE CAMPO ES UNA *SUGERENCIA* DE LA PLANTILLA, NO UN CAMPO VINCULANTE.** Mi propio comprobador clasifica «Common Crawl sin *snapshot*» como **`CONFORME`** — y eso **no es un bug, es el hallazgo**. ⇒ **No se puede vender «le ponemos en conformidad»: el cliente ya lo está.**
+
+**Lo que SÍ se vende, y a quién:**
+
+| Qué | Comprador | Por qué paga |
+|---|---|---|
+| Inventario de dominios y *snapshots* por ejecución de entrenamiento | **Legal / litigio**, no cumplimiento | Reduce exposición frente a titulares de derechos; la auditoría documenta demandas (p. ej. Reddit c. Anthropic, 2025) donde el resumen no decía nada de los dominios |
+| Pin de versión de Common Crawl + metodología de filtrado | Ingeniería de datos | Reproducibilidad del corpus; sin el *snapshot* no se puede reconstruir qué documentos entraron |
+| Registro con sello temporal de cada versión publicada | Legal | `gpailedger/gpai-ledger` archiva cada versión con SHA-256 y OpenTimestamps; **manifiestos, hashes y log son CC0** |
+
+**Cableado:** `shuddhi` (procedencia por *shard*) → `OpenLineage`/`Marquez` (qué *shards* entraron en qué ejecución) → anexo de dominios → `gpai-ledger` (sello temporal de la versión publicada).
+
+## Receta 58 — **El guardarraíl del plano: por qué un agente NO debe decir «conforme al art. 53», «la plantilla lo exige» ni «su resumen es insuficiente»** *(nueva, pase 31 — y es la receta que evita el incidente)*
+
+**Tres frases prohibidas, con el motivo medido al lado:**
+
+1. ⛔ **«Su resumen es insuficiente / incumple».** La auditoría independiente da **C en transparencia y C− a D en utilidad** a la media del mercado, **y sin embargo esos resúmenes satisfacen los campos vinculantes**. **Una nota baja no es un incumplimiento.** Un agente que afirme incumplimiento sobre un campo sugerido inventa una infracción.
+2. ⛔ **«La plantilla exige los dominios rastreados / la versión del snapshot».** **No los exige: los sugiere.** Distinguir *campo obligatorio* de *campo sugerido* es la frontera entre un dictamen y una reclamación falsa.
+3. ⛔ **«Esto le pone en conformidad con el art. 53» / «con AB 2013».** La conformidad depende de que los **hechos declarados sean ciertos**, y eso no lo puede verificar un renderizador. El propio `corpuscard` lo dice de sí mismo: *«not legal advice, and not a guarantee that your Summary is legally sufficient»*. **Copia ese descargo, no lo mejores.**
+
+✅ **Lo que un agente SÍ puede afirmar, porque es verificable:** que un campo **obligatorio** está vacío; que un dataset ≥3 % **no está nombrado exacto**; que un dataset está **enrutado a la sección equivocada**; que el resumen **lleva más de seis meses sin republicar** (cadencia de la nota explicativa); y que **falta** el bloque de los seis items de AB 2013. **Todo eso es estructura, no juicio jurídico.**
+
+⚠️ **Y el guardarraíl de identidad, medido este pase:** un agente que cite **`eu-ai-act-mcp`** sin dueño es ambiguo entre **dos repos MIT vivos y distintos** (`byrleyar/…` y `lexbeam-software/…`, HEADs `43aed8b0…` y `7d1c6ce4…`) **con cobertura distinta del artículo**. **Obliga al agente a escribir `owner/name` siempre.**
+
+## Method notes added 2026-12-08 (pase 31)
+
+- 🔴 **`git ls-remote … | wc -l` ANULA EL CÓDIGO DE SALIDA.** En una *pipeline* `$?` es el estado del último comando, y `wc` siempre termina en 0 ⇒ **un repo inexistente se lee como `exit=0`**. Usa `git ls-remote -h "$URL" >/dev/null 2>&1; e=$?` o `${PIPESTATUS[0]}`. **Corrige la formulación de `travel`-46, que era correcta pero insuficiente.** Rompí mi propia primera medición con esto y lo detecté por los controles inventados.
+- 🔴 **`curl -sI` sigue ciego: SEXTA pasada consecutiva.** Liveness por `git ls-remote` + código de salida; ficheros por `curl -s -o FILE -w '%{http_code}'` — **status, nunca longitud de cuerpo**.
+- 🟢 **Canal de lectura profunda cuando el dominio normativo está bloqueado:** `raw.githubusercontent.com/<slug>/HEAD/<path>` y `gh api search/code -f q='term repo:<owner>/<name>'` **alcanzan repos NO adjuntados**; `gh api repos/<owner>/<repo>` da **403** para ésos (reconfirmado en 9 repos). **Busca el deber en el código antes de declararlo ilegible.**
+- ⚠️ **Globa el nombre del fichero de licencia.** `mlcommons/croissant` usa `LICENSE.md`. Probé `LICENSE`, `LICENSE.md`, `LICENSE.txt`, `COPYING` en 18 repos; con sólo `LICENSE` habría declarado sin licencia al formato de intercambio del plano. **Y el mismo barrido confirmó una ausencia real:** `AIAccountabilityLab/gpai-training-transparency` da 404 en los cuatro.
+- ★ **`archived` es un booleano gratis y decisivo.** `amundsen-io/amundsen` tiene **4.780★ y `archived=true`**. Las estrellas no decaen y el `pushed_at` de un archivado se congela. **Léelo antes de recomendar una plataforma.**
+- ★ **Atribuye la RUTA de un acierto de búsqueda de código antes de contarlo como cobertura.** Un acierto en `training/`, `fixtures/` o `*.jsonl` es **corpus de entrenamiento**, no implementación (`airblackbox`). Con los modelos entrenándose sobre texto normativo, este falso positivo crecerá.
+- ★ **El hash normalizado es un test UNILATERAL (confirma §321 de `travel`-46): HIT ⇒ canónico; MISS ⇒ nada hasta que diffees.** Cuatro `MISS` este pase, **cero** problemas de licencia reales.
+- ★ **Censa por número de artículo + nombre del instrumento**, nunca por número de *bill* estadounidense: `"Article 53" AI Act` → 7 repos con **precisión 100 %**; `"AB 2013"` → 42 con **precisión 0 %** en el top-12. **Publica siempre el conteo entrecomillado Y el sin comillas** (`training data transparency`: 3 vs 65, ratio 21,7x).
+
+## Anti-patterns added 2026-12-08 (pase 31)
+
+- ⛔ **Vender un campo vacío sin comprobar si es OBLIGATORIO o SUGERIDO.** El cero más llamativo del plano (dominios rastreados: **0 de 39**) corresponde a una **sugerencia** de la plantilla. Quien lo venda como incumplimiento pierde la cuenta en la primera revisión jurídica del cliente.
+- ⛔ **Tratar un AIBOM/MLBOM como el resumen del art. 53.** Un AIBOM inventaría **componentes del modelo**; el 53(1)(d) pide una **narrativa del contenido de los datos según plantilla**. Medido: `"Article 53"` = **0/6** en los seis catálogos grandes y `53(1)(d)` = 0 en 6 de los 8 repos AIBOM censados; el mayor del tier (275★) **nombra el EU AI Act en su descripción y no contiene el artículo**.
+- ⛔ **Hacer del documento publicado la fuente de verdad.** Si el `summary.md` es el original y no un renderizado del manifiesto, el `diff` de la cadencia de seis meses es imposible y cada actualización es un reescrito a mano en dos jurisdicciones.
+- ⛔ **Omitir en silencio los items de AB 2013 que no se tienen.** Rendir 6 de 12 sin avisar produce un documento que parece completo y no lo es. **El comportamiento correcto es FALLAR**, como hace `corpuscard`.
+- ⛔ **Recomendar una plataforma por estrellas sin leer `archived`.** Amundsen: 4.780★, muerta desde 2026-09-10.
+- ⛔ **Citar un repo por `name` sin `owner`.** Dos `eu-ai-act-mcp` vivos, MIT los dos, con cobertura distinta del artículo.
+- ⛔ **Descartar una licencia porque el hash no coincide.** Las tres variantes de Apache-2.0 medidas (10.056 / 9.525 / 9.007) **conceden idéntico**: sus nueve secciones numeradas son iguales y lo que varía es el apéndice, que no concede nada.
+- ⛔ **Prometer en LATAM cumplimiento de un deber que allí no existe.** Ningún país latinoamericano tiene en vigor un deber de divulgación de datos de entrenamiento. **Lo que se vende es preparación y requisito de EXPORTACIÓN** — la ley que obliga al proveedor latinoamericano es la ajena (California, o la UE si pone el modelo en su mercado).

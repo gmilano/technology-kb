@@ -966,3 +966,33 @@ del jardín; el último metro es un contrato bilateral, no un repo.**
 ### ⚠️ El límite de este tier, declarado
 
 **Ninguna de las siete declara conformidad con el art. 36, y no tendrían por qué.** No interpretes su silencio como incumplimiento: **interpretarlo así es exactamente el error que este pase documenta.** El art. 36 tiene un ámbito estrecho (quien *vende* una aplicación que *usa* contratos inteligentes para ejecutar el acuerdo), y el ecosistema abierto europeo cae **fuera** de él.
+
+## Pase 31 (2026-12-08) — el tier vertical del art. 53(1)(d): **las plataformas que guardan el hecho son maduras, Apache-2.0 y personalizables — y el formulario que la ley exige no lo emite ninguna**
+
+**Por qué este plano tiene tier vertical de verdad.** El resumen del contenido de entrenamiento **no es un problema de modelo: es un problema de catalogación**. La plantilla pide, sección a sección, lo que un catálogo de datos ya almacena: nombre exacto del dataset, enlace, fechas de recolección, cuota por modalidad, estado de licenciamiento y descripción del procesado. ⇒ **La plataforma base no es un framework de IA: es un catálogo de metadatos.**
+
+### Plataformas desplegables y personalizables con IA encima
+
+| Plataforma | Licencia (leída en bytes) | ★ | Estado | Por qué sirve para este deber |
+|---|---|---|---|---|
+| [**OpenMetadata**](https://github.com/open-metadata/OpenMetadata) | **Apache-2.0** (11.356 B · `2b42edef8fa5`) | **15.985** | Vivo (2026-12-08) | 🥇 **La recomendación por defecto del plano.** Catálogo + calidad + **linaje a nivel de columna** + **servidor MCP propio** ⇒ un agente puede consultar el linaje sin integración nueva. Permisiva: empotrable en producto cerrado. Empresa comercial detrás (Collate) con SaaS gestionado, que es exactamente el patrón Odoo. |
+| [**DataHub**](https://github.com/datahub-project/datahub) | **Apache-2.0** (11.365 B · `8c2683c14192`) | **13.062** | Vivo (2026-12-08) | **La alternativa si el cliente ya tiene ingesta heterogénea**: 91 conectores, modelo de metadatos abierto, sin *feature gating* declarado. |
+| [**Unity Catalog**](https://github.com/unitycatalog/unitycatalog) | **Apache-2.0** (11.357 B · `86d3f3a95c32`) | 3.602 | Vivo (2026-12-08) | **El único del tier que cataloga datos Y MODELOS en el mismo plano de nombres** — útil cuando el entregable debe ligar «este modelo» con «estos datasets», que es el eje del 53(1)(d). |
+| [**Croissant** (MLCommons)](https://github.com/mlcommons/croissant) | **Apache-2.0** (`LICENSE.md`, 10.174 B · `2ee41112a44f`) | 929 | Vivo (2026-12-03) | 🥇 **El vehículo de intercambio del manifiesto.** Formato de alto nivel para datasets de ML: recursos, campos, procedencia. No es una plataforma desplegable, es el **esquema** sobre el que se serializa lo que las demás guardan. |
+| [**CKAN**](https://github.com/ckan/ckan) | 🔴 **AGPL-3.0-or-later** (`LICENSE.txt`, 2.504 B · `b6aec52386e4`; la API dice `NOASSERTION`) | 5.172 | Vivo (2026-12-08) | Portal de datos clásico y muy personalizable. ⛔ **COPYLEFT DE RED: desplegable para el cliente, NO empotrable en un SaaS propietario.** Si la propuesta incluye producto, no es esta. |
+| [**Apache Atlas**](https://github.com/apache/atlas) | Apache-2.0 (según API) | 2.166 | Vivo (2026-12-08) | Gobierno de la ASF. Encaje fuerte sólo en entornos Hadoop; fuera de ahí, OpenMetadata lo supera. |
+| [**OpenLineage** + **Marquez**](https://github.com/OpenLineage/OpenLineage) | Apache-2.0 (según API) | 2.814 + 2.321 | Vivos | **El estándar + su implementación de referencia para el LINAJE.** Es la pieza que contesta «¿qué *shards* entraron en esta ejecución de entrenamiento?», que es el 53(1)(d) formulado aguas arriba. |
+
+⛔ **NO USAR, y es la fila más útil de la tabla:** [**Amundsen**](https://github.com/amundsen-io/amundsen) — **`archived=true`, último empuje 2026-09-10, 4.780★.** 🔴 **Un competidor comercial (Atlan) publicó esa misma fecha de archivo; la verifiqué contra el artefacto y es correcta.** 📌 **Lección reutilizable: las estrellas NO decaen, y `pushed_at` por sí solo no distingue «tranquilo» de «retirado formalmente». LEE EL CAMPO `archived` SIEMPRE** — es un booleano gratis que ahorra una recomendación muerta.
+
+### Cómo customizar con IA sobre este tier, y el límite que hay que decirle al cliente
+
+1. **El catálogo es el sistema de registro, no el documento.** OpenMetadata/DataHub guardan los hechos; el entregable es el **resumen publicado en el sitio web del proveedor**. La pieza que falta entre los dos es un **renderizador de plantilla**, y en abierto existe uno solo: `corpuscard` (MIT, 0★).
+2. **El manifiesto se serializa en Croissant y el formulario se genera desde el manifiesto.** Nunca al revés: si el documento es la fuente de verdad, el *diff* de seis meses es imposible.
+3. **El linaje decide el enrutado de sección, no el humano.** Las tres condiciones de «publicly available» (compilado por tercero ∧ gratuito ∧ descargable) son una consulta al catálogo, y el **umbral del 3 % por modalidad después del preprocesado** es una agregación. Ambas están implementadas y ejecutadas en `compose/pase31_art53_section21_router.py`.
+4. ⚠️ **EL LÍMITE, Y HAY QUE DECIRLO ANTES DE LA PROPUESTA:** ninguna de estas plataformas emite el documento del art. 53 ni los 12 items de AB 2013, y **ninguna menciona el artículo** (`"Article 53"` = 0/6; `"AB 2013"` = 0/6). Lo que se vende es **el mapeo y el linaje**, no la plataforma — y el mapeo es nuestro trabajo, no un módulo que se activa.
+5. 🔴 **Y el límite comercial: CKAN es AGPL.** Si el cliente quiere el generador como producto, el substrato tiene que ser OpenMetadata, DataHub o Unity Catalog.
+
+### 🔴 La categoría que NO existe, y se dice con el nombre que tendría
+
+**«Catálogo de datos con salida de conformidad de divulgación de entrenamiento»** — un catálogo que, además de almacenar, **emita el formulario de la jurisdicción que toque**. Censo anclado: **`"Article 53" AI Act` → 7 repos en todo GitHub**, ninguno de ellos una plataforma de catálogo; **`"training content summary"` → 1**; **`"training data transparency"` (entre comillas) → 3**. Frente a los **más de 4,3 millones de repos relacionados con IA** que contaba Octoverse 2025. ⇒ **La categoría está vacía y su vecindario está lleno.**

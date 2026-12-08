@@ -4,6 +4,58 @@ region: Global
 updated: 2026-12-08
 ---
 
+## 2026-12-08 — pase 31: **el deber está en vigor, EJECUTÁNDOSE y con 39 resúmenes publicados — y el campo que la plantilla pide explícitamente, los DOMINIOS RASTREADOS, lo ha rellenado CERO proveedores de 39**
+
+**El plano:** art. 53(1)(d) del AI Act (Reg. (UE) 2024/1689) + **California AB 2013**. Plantilla obligatoria de la Oficina de IA del **2025-07-24**; exigible para modelos nuevos desde el **2025-08-02**; **poderes de ejecución de la Comisión desde el 2026-08-02**. AB 2013 **en vigor desde el 2026-01-01**, 12 items.
+
+### ★★★ EL RESULTADO CENTRAL, Y ESTÁ MEDIDO SOBRE RESÚMENES REALMENTE PUBLICADOS, NO SOBRE UN README
+
+Censo de la auditoría independiente del **AI Accountability Lab** (Irlanda) con la **Mozilla Foundation**, al **2026-08-07** (cinco días después del día de ejecución):
+
+| Magnitud | Valor |
+|---|---|
+| Resúmenes **encontrados** | **39** |
+| **Evaluados** | **38** |
+| Modelos que creen **ausentes** (sin contar los que empiezan a estar obligados en 2027) | **20** |
+| Universo en alcance (calculado) | **59** |
+| **Tasa de EXISTENCIA** del resumen (calculada) | **66,1 %** |
+| Nota media de **transparencia** | **C** |
+| Nota media de **utilidad** | **C− a D** |
+| Proveedores que declararon **qué dominios rastrean** | 🔴 **CERO** |
+| Proveedores chinos con resumen publicado | 🔴 **UNO** (MiniMax) |
+
+**Citable y con revisión por pares:** Blankvoort, Pandit & Gahntz (2026), artículo en **ACM FAccT** — **DOI 10.1145/3805689.3806755** — más *preprint* **DOI 10.5281/zenodo.18803975** para la 9.ª FAccT (Montreal). Cubierto por Euractiv («AI labs at odds with EU over half-hearted data disclosures»).
+
+### 🥇 LO QUE MI PROPIO EJECUTABLE DESCUBRIÓ Y YO NO BUSCABA: EL DEFECTO MÁS CITADO DEL PLANO **NO INCUMPLE** LA PLANTILLA
+
+`compose/pase31_art53_section21_router.py` implementa los predicados vinculantes (3 condiciones de «publicly available», umbral del **3 %** por modalidad **después del preprocesado**, enrutado 2.1→2.2/2.3-2.6) con **tres valores de verdad**. **10/10 invariantes, `exit 0`.** Y el caso «Common Crawl declarado sin *snapshot* ni dominios» sale **`CONFORME`**.
+
+***!!! No es un fallo del comprobador: es el hallazgo. El *snapshot* de Common Crawl y los dominios rastreados son **SUGERENCIAS** de la plantilla, no campos vinculantes. ⇒ **UNA NOTA «C» NO ES INCUMPLIMIENTO: ES CUMPLIMIENTO DE LA FORMA DÉBIL, Y EL FORMULARIO LO PERMITE.*** !!!*** ⇒ **Consecuencia comercial directa: no se puede vender «le ponemos en conformidad» sobre ese campo, porque el cliente YA lo está. Se vende como reducción de riesgo frente a titulares de derechos y litigio — y el comprador es LEGAL, no cumplimiento.**
+
+### ★★★ EL TIER AGÉNTICO: 9★ EN TOTAL, Y UN SOLO REPO CUBRE LAS DOS JURISDICCIONES
+
+**`ShaswataTripathy/corpuscard` (MIT, 1.074 B · `26b5f6450d22`, 0★)**: un manifiesto → el resumen narrativo de la UE **y** los 12 items de AB 2013 numerados `## 1.`–`## 12.`, más `diff` para la cadencia de seis meses y `status --fail-on-overdue` para CI. 🥇 **`render-ab2013` se NIEGA a renderizar sin el bloque `ab2013:` en vez de omitir seis items en silencio: es la decisión de diseño correcta y hay que copiarla.** Aguas arriba, **`agentanywhere/shuddhi` (Apache-2.0, 2★)** fabrica el manifiesto desde el corpus real con `BUILD-MANIFEST.json` y sha256 por *shard*. **Los dos juntos son la cadena completa, y suman 2★.**
+
+### 🥇 LA OFERTA APAC DEL PLANO EXISTE Y ES INDIA
+
+**`shuddhi` lo mantiene ShepHertz Technologies (India) y está probado a escala en 15 lenguas índicas.** ⇒ **La única pieza de oferta del plano fuera de Europa y EEUU es asiática — y es la mitad casa (la procedencia), no el formulario.** Mientras **la India no tiene deber de divulgación de datos de entrenamiento medido**: sólo la DPDP Act, sobre datos personales.
+
+### 🔴 TRAMPA DE MEDICIÓN NUEVA, Y CAÍ EN ELLA ANTES DE ATRIBUIR LA RUTA
+
+`airblackbox/airblackbox` (25★) devuelve **3 aciertos de `53(1)(d)`** por búsqueda de código, y los tres están en **`training/phase27_to_32_augmented.jsonl` y `training/generate_full_coverage.py`** ⇒ **es el corpus de entrenamiento de un modelo, no una implementación**; su descripción declara Artículos 9-12 y 14-15. 📌 **Un acierto dentro de `training/`, `fixtures/` o `*.jsonl` es un DATO, no cobertura. Atribuye la RUTA antes de contar.** Contraste limpio: los 2 aciertos de `Lab700xOrg/aisbom` están en `aisbom/comply.py` y `docs/comply.md`.
+
+### ⚠️ EL IDENTIFICADOR ES `owner/name`, Y LO PRUEBO CON DOS REPOS VIVOS DEL MISMO NOMBRE
+
+**`byrleyar/eu-ai-act-mcp` (MIT, 0★, HEAD `43aed8b0…`) y `lexbeam-software/eu-ai-act-mcp` (MIT, 4★, HEAD `7d1c6ce4…`) son repos DISTINTOS con el MISMO nombre**, y **difieren en sustancia**: `"Article 53"` → 15 y `53(1)(d)` → 3 en el segundo, frente a 5 y **0** en el primero. ⇒ 📌 **Complementa a `travel`-46 por el lado opuesto: allí UN repo respondía a DOS nombres (redirección de renombrado); aquí DOS repos responden a UN nombre. En los dos casos la conclusión es la misma — cita `owner/name`, nunca `name`.**
+
+### 🔴 EL EJEMPLAR A COPIAR NO ES NINGUNA BIG AI
+
+La auditoría nombra **un solo modelo de referencia: el resumen de la Swiss AI Initiative para Apertus**, y destaca que **HuggingFace (SmolLM)** se comprometió de buena fe. **Los defectos nombrados están todos en los grandes:** lista de datasets grandes **ausente** (Phi-4); mínima o innecesaria (**Grok 4.5, Gemini 3 family, Muse Spark, Muse Image, Gemma 4, Nova 2 lite**); datasets innecesarios declarados (**Domyn Large, SmolLM3**); modalidades implausibles (**Muse Image**: un modelo texto→imagen declarando vídeo y audio públicos); información superflua (**Minimax M3**). ⇒ **El patrón de calidad lo fija el ecosistema abierto y público, no el proveedor con más cómputo.**
+
+### ⚠️ Y UN CERO QUE **NO** PUBLICO COMO HALLAZGO, PORQUE ES RUIDO DE CONSULTA
+
+`"AB 2013"` mide **42 repos** y **los 12 primeros por estrellas son ruido al 100 %**: repos de formación turcos (`eğitim testi`) y ficheros de perfil de cuentas personales cuyo **nombre de usuario lleva iniciales + año de nacimiento** (`abidali2013`, `abhiramp2013`, `abughadah2013`). **No es colisión de subcadena ni homonimia: es una CONVENCIÓN DE NOMBRES DE CUENTAS.** Detalle y serie completa en `repos/trending.md`.
+
 ## 2026-12-08 — pase 30: **el deber escribe requisitos esenciales para una tecnología que el ecosistema del propio deber NO USA** — la especificación europea del acuerdo de datos dice «contract negotiation» 101 veces y «smart contract» CERO, y por eso la Comisión propone suprimir el artículo
 
 **El plano:** art. 36 del Data Act (Reg. (UE) 2023/2854), requisitos esenciales de los contratos inteligentes que ejecutan acuerdos de puesta a disposición de datos. **Vigente desde el 2025-09-12.**

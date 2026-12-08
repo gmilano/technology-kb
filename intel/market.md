@@ -1083,6 +1083,24 @@ dice en vez de disimularlo.**
 
 ⚠️ **Hueco declarado:** las fuentes no aportaron novedades de **2026**; lo publicado es de 2025 o anterior. **Canadá NO medido en este plano.** Y no se midió si algún estado ha legislado requisitos (en vez de habilitación) desde 2025.
 
+
+#### Añadido 2026-12-08 (pase 31) — North America · plano del resumen del contenido de entrenamiento: **el deber está EN VIGOR y a la vez IMPUGNADO POR DOS VÍAS — y la cautelar fue DENEGADA, así que es exigible hoy**
+
+**El deber.** **California AB 2013** («Generative Artificial Intelligence: Training Data Transparency»), **en vigor desde el 2026-01-01**. El desarrollador de un sistema de IA generativa puesto a disposición de residentes de California, lanzado a partir del **2022-01-01**, debe **publicar en su web** documentación de los datos de entrenamiento: **12 items estatutarios**. Lo ejecuta el **Fiscal General** de California. ⚠️ **No incorpora excepción de secreto comercial** — y eso es, literalmente, el argumento que la industria usa en Japón para oponerse a un deber equivalente.
+
+🔴🔴 **IMPUGNADO POR DOS VÍAS SIMULTÁNEAS, Y NINGUNA LO HA SUSPENDIDO:**
+
+| Vía | Qué es | Estado medido |
+|---|---|---|
+| **Privada** | `xAI LLC v. Bonta` (N.D. Cal.): AB 2013 como ***taking*** inconstitucional y ***compelled speech*** | **Medida cautelar DENEGADA el 2026-03-04**; en apelación |
+| **Federal ejecutiva** | **EO 14365** (firmada **2025-12-11**) + ***AI Litigation Task Force*** del DOJ (constituido **2026-01-09**), con el único cometido de impugnar leyes estatales de IA inconsistentes con la política federal | **La EO NO declara por sí misma preemptada ninguna ley estatal.** Fuentes de noviembre de 2026 no encuentran demanda autónoma del grupo contra California; sí intervención en el caso de xAI |
+
+***!!! **LA DENEGACIÓN DE LA CAUTELAR ES EL HECHO OPERATIVO DE LA REGIÓN: el deber es EXIGIBLE HOY. Un cliente que «espere a ver cómo acaba» incumple mientras espera.*** !!!*** 📌 **Y la consecuencia de producto: el anexo de los seis items propios de California se vende como MÓDULO DESACTIVABLE y versionado aparte del europeo. Si una sentencia lo tumba, el cliente apaga seis campos; no rehace el manifiesto.**
+
+**El resto de la región.** **EEUU no tiene ley federal de IA**, así que los estados son el regulador real — la propia EO 14365 nombra la **Colorado AI Act**, y **California SB 53** (modelos frontera) es la otra ley de transparencia del estado. **Canadá no ha promulgado un estatuto comparable al AI Act**; su estrategia nacional sigue pendiente de actualización. **Adopción, para dimensionar al comprador:** el índice de Ramp sitúa la adopción pagada de IA en empresas estadounidenses en **43,8 % (sept. 2025)** desde **5,2 % (enero 2023)**, con tecnología, finanzas y manufactura en cabeza; y una encuesta de Dentons describe gobernanza aplicada de forma **selectiva**, con pocas organizaciones con un sistema de gestión de IA **auditable**. ⇒ **El hueco de la región no es adopción: es gobernanza auditable, que es exactamente el entregable de este plano.**
+
+**Oferta abierta propia de la región, medida:** `GoogleCloudPlatform/k8s-aibom` (77★, Apache-2.0), `cisco-ai-defense/aibom` (119★, Apache-2.0), `manifest-cyber/aibom` (48★). 🔴 **Los tres son del tier de INVENTARIO y ninguno menciona el art. 53 ni AB 2013.** **`"AB 2013"` = 0 aciertos en los ocho repos AIBOM censados, incluidos el de Google y el de Cisco** — una ley de su propio estado, a cero en la oferta local.
+
 ### EMEA
 
 > **Actualización del pase 10 (2026-11-23).**
@@ -2155,6 +2173,33 @@ Medí la **Dataspace Protocol** entera (`eclipse-dataspace-protocol-base/Dataspa
 
 **La forma de la oportunidad, y es la inversa de la de los 29 planos anteriores:** para la mayoría de los clientes europeos el entregable **no es construir la pieza que falta, es el dictamen de NO aplicabilidad** (Receta 53 de `compose/patterns.md`): dos páginas, evidencia reproducible en un minuto, y fecha de revisión atada al procedimiento **2025/0360(COD)**. Para la minoría que **sí** ejecuta acuerdos con contratos inteligentes, el entregable es el **expediente del art. 36** con el comprobador de la Receta 52 — **y con su incertidumbre marcada por fila, porque no hay norma contra la que estar conforme**.
 
+
+#### Añadido 2026-12-08 (pase 31) — EMEA · plano del resumen del contenido de entrenamiento: **el único deber del plano que está EJECUTÁNDOSE de verdad, con 39 resúmenes publicados y nota media C**
+
+**El deber.** **Art. 53(1)(d) del Reglamento (UE) 2024/1689 (AI Act).** El proveedor de un modelo GPAI debe publicar un **resumen suficientemente detallado del contenido usado para entrenar el modelo**, **según la plantilla obligatoria de la Oficina de IA** (plantilla + nota explicativa, **2025-07-24**). **Exigible para modelos nuevos desde el 2025-08-02. Poderes de ejecución de la Comisión desde el 2026-08-02.** La nota explicativa fija **cadencia de republicación de al menos cada seis meses** (punto 29) o antes si hay cambio «materialmente significativo».
+
+🟢🟢 **Y EL DATO QUE SEPARA ESTE PLANO DEL PASE 30: EL AI OMNIBUS POSPUSO LOS REQUISITOS DE ALTO RIESGO Y NO TOCÓ ESTE HITO.** El deber del pase 30 (art. 36 del Data Act) lo estaba **suprimiendo su propio legislador**; **este sobrevivió al mismo ómnibus y entró en ejecución.** ⇒ **Es el primer plano de 31 en EMEA donde el riesgo regulatorio NO es que el deber desaparezca.**
+
+**Ejecución, medida:**
+
+| Hecho | Valor |
+|---|---|
+| Resúmenes publicados y localizados (auditoría independiente, **2026-08-07**) | **39** |
+| Evaluados | **38** |
+| Modelos estimados **sin** resumen (sin contar los obligados desde 2027) | **20** |
+| **Tasa de existencia** (calculada: 39/59) | **66,1 %** |
+| Nota media de **transparencia** / **utilidad** | **C** / **C− a D** |
+| Proveedores que declararon **dominios rastreados** | 🔴 **0 de 39** |
+| Primeras **solicitudes formales de información** de la Oficina de IA a proveedores GPAI con riesgo sistémico | **Emitidas** (primer uso de sus poderes de investigación) |
+
+**Fuente con revisión por pares:** Blankvoort, Pandit & Gahntz (2026) — **DOI 10.1145/3805689.3806755** (ACM FAccT) y *preprint* **DOI 10.5281/zenodo.18803975** (9.ª FAccT, Montreal); autores del **AI Accountability Lab** (Irlanda) con la **Mozilla Foundation**. Cobertura: Euractiv, «AI labs at odds with EU over half-hearted data disclosures».
+
+⚠️ **Capacidad del regulador, que es el límite real:** un análisis recomienda escalar la supervisión GPAI a **al menos 160 personas para 2030**, al considerar insuficientes la plantilla y el presupuesto proyectados. **La ejecución reparte entre la Oficina de IA (GPAI, directo) y autoridades nacionales de vigilancia de mercado**; Irlanda, por ejemplo, con **modelo distribuido**.
+
+🥇 **EL EJEMPLAR A COPIAR ES EUROPEO, PÚBLICO Y ABIERTO:** la auditoría nombra **un solo modelo de referencia — el resumen de la Swiss AI Initiative para Apertus** — y destaca el compromiso de buena fe de **HuggingFace (SmolLM)**. **Todos los defectos nombrados están en proveedores grandes.** ⇒ **Para una propuesta en EMEA no hay que inventar el estándar de calidad: hay que copiar el de un laboratorio suizo y citarlo.**
+
+**Oferta abierta de la región, medida:** `ShaswataTripathy/corpuscard` (MIT, el único que cubre las dos jurisdicciones), `gpailedger/gpai-ledger` (registro sellado, manifiestos y hashes **CC0**), `lexbeam-software/eu-ai-act-mcp` (MIT, 10 herramientas deterministas), `AIAccountabilityLab/gpai-training-transparency` (**5★ y SIN LICENCIA**), más el substrato Apache-2.0 de catálogo (OpenMetadata, DataHub, Croissant). 🔵 **El índice europeo de IA abierta (`osai-index.eu`) es el censo de partida de proveedores con los que este deber se puede ensayar sin cliente.**
+
 ### APAC
 
 > **Actualización del pase 10 (2026-11-23) — el mapa regulatorio, por país y con fechas.**
@@ -3126,6 +3171,26 @@ plataformas. **Declarado como hueco de COBERTURA, no como ausencia de deber.**
 - **Marco regional de IA**, por si el encargo lo cruza: la **AI Framework Act** coreana y la ley vietnamita (que alcanza a empresas extranjeras) son marcos vinculantes basados en riesgo; China va por reglas específicas; Japón prioriza estrategia antes que legislación.
 
 🔴 **HUECO DECLARADO Y ES GRANDE: ninguna fuente abordó las reglas de COMPARTICIÓN DE DATOS aplicadas a contratos inteligentes en estas tres jurisdicciones.** Es el equivalente exacto del art. 36 y **no se midió si existe**: es **medición no realizada, NO ausencia**. ⚠️ Y la calidad de fuente de esta región en este plano es la peor de las cuatro: **blogs comparativos y sitios de agregación**; descarté estadísticas de un sitio (`coinlaw.io`) por no fiables. **India, Corea, Australia e Indonesia no medidos en este plano.**
+
+
+#### Añadido 2026-12-08 (pase 31) — APAC · plano del resumen del contenido de entrenamiento: **la región tiene la OFERTA del plano y no tiene el DEBER — y donde sí hay deber, es de TENENCIA, no de PUBLICACIÓN**
+
+**La asimetría, que es el hallazgo regional:**
+
+| Jurisdicción | Deber sobre datos de entrenamiento | Forma del deber |
+|---|---|---|
+| **China** | Reglas **en proyecto**: el proveedor debe **poseer prueba del origen y la legalidad** de los datos de origen | 🔴 **TENENCIA, no publicación** — no genera documento público |
+| **Corea del Sur** | **AI Basic Act, en vigor enero de 2026**: obligaciones para sistemas de **alto impacto**, con gestión de riesgo y divulgación | Divulgación, pero **por categoría de riesgo**, no por modelo GPAI |
+| **Japón** | **Voluntario**, con principios centrados en la persona | ⚠️ Un grupo de industria sostiene que la divulgación detallada **expondría secretos comerciales**; y un ministerio propuso un régimen de **licencia obligatoria con regalías** sobre el entrenamiento |
+| **Singapur** | Explora **formatos estandarizados de divulgación, tipo *model card*** | 🟢 **La vía más cercana a la plantilla europea en la región** |
+| **Australia** | Descartó la **excepción de minería de textos y datos** | Afecta a la legalidad del corpus, no al formulario |
+| **India** | **Sin deber de divulgación de datos de entrenamiento medido**; sólo la **DPDP Act** (datos personales) | — |
+
+🥇🥇 **Y LA OFERTA ABIERTA DEL PLANO FUERA DE EUROPA Y EEUU ES UNA, Y ES INDIA.** [`agentanywhere/shuddhi`](https://github.com/agentanywhere/shuddhi) (**Apache-2.0**, 11.358 B · `3b83ef96387f`, 2★, empujado 2026-11-09), de **ShepHertz Technologies**: *gating* por procedencia, dedup MinHash/LSH, redacción de PII, cribado de contaminación, `BUILD-MANIFEST.json` con sha256 por *shard* — **y redacta el resumen del art. 53(1)(d)**. CPU, sin red, sin cuenta. **Probado a escala en 15 lenguas índicas.** ⇒ ***!!! **LA PIEZA DIFÍCIL DEL PLANO —LA PROCEDENCIA AGUAS ARRIBA— LA PUBLICA UN PROVEEDOR DE UN PAÍS QUE NO TIENE EL DEBER, PARA CUMPLIR UNA LEY QUE NO ES LA SUYA.*** !!!*** 🔵 **Tercera vez en esta KB que la OFERTA y el DEBER viven en regiones distintas, y la primera en que el oferente es indio.**
+
+🔴 **EL CERO REGIONAL MÁS CITABLE, Y VIENE DE LA AUDITORÍA EUROPEA:** de los 39 resúmenes publicados bajo el art. 53(1)(d), **sólo UNO es de un proveedor chino (MiniMax)** — mientras la auditoría nombra expresamente a **Moonshot (Kimi K3), DeepSeek, Alibaba, Baidu, Tencent, Xiaomi y Huawei** como lanzadores recientes de modelos comparables a los estadounidenses, **varios de pesos abiertos**. ⇒ **Si un modelo chino de pesos abiertos se pone en el mercado de la UE, el deber le alcanza y la oferta local no existe. Ésa es la oportunidad concreta de la región, y no requiere que China legisle.**
+
+⚠️ **Hueco declarado:** **no medí** si Corea, Japón o Singapur han publicado plantilla o formato propio, ni el censo de repos de divulgación en chino, coreano o japonés. **No medido, no ausencia.**
 
 ### LATAM
 
@@ -4241,6 +4306,27 @@ específica. Es deuda de cobertura y se dice.**
 
 **La oportunidad que se desprende:** la región **no compra conformidad** porque nadie la exige. Compra **admisibilidad probatoria** —que el contrato inteligente sostenga una obligación en juicio— y eso es un entregable de **trazabilidad y archivo**, es decir el **36(1)(c)** sin el art. 36. ⇒ **El mismo trabajo técnico, vendido por la puerta del litigio en vez de la del regulador.**
 
+
+#### Añadido 2026-12-08 (pase 31) — LATAM · plano del resumen del contenido de entrenamiento: **ningún país de la región tiene el deber en vigor, y lo digo como MEDICIÓN, no como silencio**
+
+**Estado medido, país por país:**
+
+| País | Estado |
+|---|---|
+| **Perú** | 🟢 **El único con ley de IA promulgada: Ley N.º 31814**, publicada en El Peruano el **2023-07-05**. Es **ley marco**: **no le encontré deber de resumen de contenido de entrenamiento** |
+| **Brasil** | **PL 2338: APROBADO POR EL SENADO, DETENIDO EN LA CÁMARA DE DIPUTADOS.** 🟢 **Esto RESUELVE la discrepancia que el pase 30 registró sin promediar.** Aparte, el TSE reguló *deepfakes* en propaganda electoral (**Resolución n.º 23.755/2026**) |
+| **Chile** | Sin ley de IA (proyecto en el Congreso). Su **Ley 21.719** de protección de datos **entró en vigor el 2026-12-01**, hace una semana |
+| **Colombia** | ~3 proyectos en trámite (p. ej. PL 43/2025); histórico de archivo alto |
+| **México** | ~2 proyectos en trámite |
+
+⇒ **La región sigue el modelo europeo en las DEFINICIONES — Brasil y Chile definen «sistema de IA» cerca del AI Act — pero el deber concreto de este plano NO EXISTE AÚN EN NINGÚN PAÍS LATINOAMERICANO.**
+
+📌📌 **Y POR ESO EL *PITCH* DE LATAM ES DISTINTO AL DE LAS OTRAS TRES REGIONES, Y HAY QUE DECIRLO ASÍ: AQUÍ NO SE VENDE CUMPLIMIENTO, SE VENDE REQUISITO DE EXPORTACIÓN.** La ley que obliga a un proveedor latinoamericano es la **ajena**: **AB 2013** si pone el sistema a disposición de residentes de California, y el **art. 53(1)(d)** si pone un modelo GPAI en el mercado de la Unión. **El deber viaja con el mercado de destino, no con la sede.** ⇒ **El entregable es el mismo manifiesto, y el argumento de venta es acceso a mercado, no evitación de multa.**
+
+⛔ **Anti-patrón explícito de la región:** prometer «conformidad con la ley de IA» a un cliente brasileño o chileno. **No hay ley que cumplir todavía.** Lo que hay es un manifiesto que habrá que tener el día que la haya, y que **hoy ya abre dos mercados**.
+
+**Adopción, para dimensionar:** el BID describe la difusión de IA en la región como **temprana pero acelerando**, con casos en finanzas, salud, educación y gobierno (cumplimiento tributario en Brasil, identidad digital en Colombia, *fintech* en México). 🔴 **Oferta abierta propia de la región en este plano: CERO repos medidos.** De los 7 del tier del deber, **ninguno es latinoamericano** (3 EMEA, 2 EEUU, 1 India, 1 sin ubicación determinada). **Cero medido, no cero supuesto.**
+
 ## Posicionamiento Globant
 
 | Palanca | Por qué es defendible |
@@ -4501,6 +4587,21 @@ huecos.**
 5. **Y la palanca geográfica que no es obvia:** la obligación recae en el **vendedor de la aplicación**, no en el titular de los datos. ⇒ **Una casa de software NO europea que entrega una aplicación con contratos inteligentes a un cliente europeo puede ser el obligado.** Eso convierte el plano en vendible desde North America y LATAM, aunque allí no haya deber local.
 
 **Lo que NO debemos afirmar nunca**, y está tabulado en la Receta 54: «conforme al art. 36» (no hay norma armonizada contra la que medir), «emito la declaración UE de conformidad» (es un acto de responsabilidad del obligado, y un agente no es un obligado), «tiene *kill switch*, por tanto cumple» (medido: un `pause()` sin guarda es una denegación de servicio con forma de cumplimiento) y, en el sentido inverso y más fácil de cometer, «su conector EDC no cumple el art. 36» (**si no hay contrato inteligente, no aplica**).
+
+### Añadido 2026-12-08 (pase 31) — posicionamiento en el plano del resumen del contenido de entrenamiento: **el primer plano de 31 donde el deber está EN EJECUCIÓN con resultados públicos — y donde el hueco más llamativo NO es vendible como cumplimiento**
+
+**Lo que hace único a este plano frente a los 30 anteriores:** hay **deber vigente en dos regiones**, **ejecución real** (poderes de la Comisión desde 2026-08-02; Fiscal General de California desde 2026-01-01), **39 artefactos públicos auditados** y **una métrica de calidad con revisión por pares**. No hay que estimar nada: el mercado ya entregó y ya fue calificado con **C / C− a D**.
+
+**La posición, en cuatro frases que se pueden decir en una reunión:**
+
+1. **La parte caliente ya está regalada y es permisiva.** **57.969★** de catálogo y linaje Apache-2.0 (OpenMetadata, DataHub, Unity Catalog, Atlas, `huggingface/datasets`, Croissant) guardan exactamente los hechos que la plantilla pide. **Lo que falta es el MAPEO, no el motor.**
+2. **El tier que conoce el deber suma 9★ y un solo repo cubre las dos jurisdicciones** (`corpuscard`, MIT, 0★). **Entrar aquí cuesta semanas, no trimestres** — y lo que se entrega es un **anexo de seis campos** sobre un manifiesto que ya existe.
+3. 🔴 **El hueco más espectacular NO es vendible como cumplimiento.** «Dominios rastreados: 0 de 39» es una **sugerencia** de la plantilla, no un campo vinculante: mi propio comprobador lo da **`CONFORME`**. **Se vende a LEGAL como reducción de riesgo frente a titulares de derechos, no a cumplimiento como subsanación.** Decirlo al revés cuesta la cuenta en la primera revisión jurídica.
+4. **El referente de calidad es citable y no es nuestro cliente típico:** el resumen de **Apertus (Swiss AI Initiative)** es el único que la auditoría califica de modelo. **Se copia y se cita; no se inventa.**
+
+**Riesgo asimétrico por región, explícito:** en **EMEA** el riesgo **no** es que el deber desaparezca (sobrevivió al AI Omnibus); en **North America** el riesgo es **judicial** (`xAI v. Bonta`, EO 14365) **pero el deber no está suspendido**; en **APAC** el riesgo es que el deber **no llegue** y el trabajo se justifique sólo por exportación; en **LATAM** no hay deber y **todo el argumento es acceso a mercado**.
+
+⚠️ **Y el límite de lo que podemos firmar, antes de la propuesta y no después:** el **`AIAccountabilityLab/gpai-training-transparency`** —la rúbrica de calidad, la pieza más valiosa del plano— **no tiene fichero de licencia** (404 en `LICENSE`, `LICENSE.md`, `LICENSE.txt`, `COPYING`) **y su propio README deja el procedimiento de puntuación como `TODO`**. ⇒ **Es ejecutable internamente y citable como fuente; NO es empaquetable como producto hasta resolverlo.** Se dice antes.
 
 ## Market size — addendum del pase 24 (2026-12-05): **el plano con el mejor dato de ADOPCIÓN y el peor dato de GASTO EN CUMPLIMIENTO**
 
@@ -4828,3 +4929,45 @@ trece meses después de la primera etapa, es UNO.**
 - ⚠️ **Discrepancia sin promediar:** fecha del voto en comisión del Parlamento («primavera de 2027» / «principios de 2027»); y si la ley brasileña de IA está aprobada o sigue en la Cámara.
 - ⚠️ **No se midió la población de artefactos de ARCHIVO Y CONTINUIDAD (36(1)(c)) como censo propio.** `INESCTEC/dataspace-audit-logger` entró por el censo del espacio de datos.
 - 📌 **Ítems heredados que se arrastran sin ejecutar:** Receta 143 de travel (banco de pruebas `.ddd`); esquema de `rucinpk/driver-hours`; valor probatorio del tacógrafo en Brasil; texto canónico a `Shashank-Sund`; aclaración a `syslab-cl/CIE-O-3.1`; preguntar a HL7 por sus `LICENSE`; licencias de PESOS en Hugging Face (11.ª pasada sin ejecutar); habilitar `hl7.org`; CKP/FICP (17.ª pasada); OFBiz/Dolibarr módulo a módulo; si `Alliance for Energy Innovation, LLC` y `Alliance for Sustainable Energy, LLC` son una entidad o dos (13.ª pasada); `medusajs/medusa` NOASSERTION vs MIT; `apache/ofbiz` citado estando obsoleto.
+
+
+## Market size — addendum del pase 31 (2026-12-08): **el primer plano de 31 que NO necesita una estimación de mercado, porque el deber ya produjo 39 artefactos públicos y una nota**
+
+⛔ **NO SIZADO, y esta vez da igual.** No existe categoría de informe para «divulgación del contenido de entrenamiento». 🟢 **Y es el primer plano de esta KB donde eso no estorba: en lugar de un TAM hay un CENSO DE CUMPLIMIENTO de primera mano, con fecha, con revisión por pares y con un cero absoluto.**
+
+**Los números sólidos del plano, todos de primera o de fuente con revisión por pares:**
+
+| Magnitud | Valor | Grado de fuente |
+|---|---|---|
+| Resúmenes del art. 53(1)(d) publicados y localizados (2026-08-07) | **39** | Auditoría independiente (AIAL + Mozilla), repo propio |
+| Evaluados | **38** | ídem |
+| Modelos estimados sin resumen (excl. obligados desde 2027) | **20** | ídem, declarado «preliminar» |
+| Universo en alcance / **tasa de existencia** | **59** / **66,1 %** | **Calculado** por `compose/pase31_art53_section21_router.py` |
+| Nota media transparencia / utilidad | **C** / **C− a D** | ídem |
+| Proveedores que declararon dominios rastreados | **0 de 39** | ídem |
+| Proveedores chinos con resumen | **1** (MiniMax) | ídem |
+| Items de AB 2013 / cubiertos por la plantilla UE | **12** / **6 (50 %)** | **Calculado**, leído del esquema de `corpuscard` |
+| Umbral de dataset «grande» | **3 %** de la modalidad **tras preprocesado** | Leído de la fuente del plano |
+| Cadencia de republicación | **≥ cada 6 meses** (nota explicativa, punto 29) | Secundaria |
+| Repos en todo GitHub con `"Article 53" AI Act` | **7** (precisión 100 %) | Medido |
+| Repos relacionados con IA en GitHub (denominador) | **> 4,3 M** | Octoverse 2025 |
+| ★ del substrato de catálogo vivo / ★ del tier que conoce el deber | **57.969** / **9** | Medido |
+
+🔴 **NO CITABLE (no heredar como hechos):** **multas «hasta 15 M € o 3 % del volumen de negocio mundial»** — leído del README de `corpuscard`, **fuente secundaria, no verificado contra el Reglamento**; **«la ejecución empezó el 2026-08-02»** frente a **«exigible desde el 2025-08-02»** — son dos hechos distintos y **los mantengo separados, sin promediar**; **plazo de 2027-08-02 para modelos ya en el mercado** — una sola fuente secundaria; **fecha de constitución del *Task Force* del DOJ: 2026-01-09 vs 2026-01-10** — conflicto registrado, **NO promediado**; **«160 personas para 2030»** — recomendación de un análisis, no un compromiso; **adopción pagada de IA 43,8 %** — índice de un proveedor (Ramp); **la fecha de archivo de Amundsen** la publicó un **competidor comercial** y la verifiqué contra el artefacto, pero el *motivo* del archivo no lo verifiqué; **la atribución institucional de la auditoría** — una fuente secundaria la llamó «Trinity College Dublin», y el repo cita **AI Accountability Lab** con **Mozilla Foundation**: **registro la discrepancia y no la promedio**.
+
+### Gap register — pase 31
+
+| Item | Estado | Detalle |
+|---|---|---|
+| Texto normativo primario | 🔴 **NO LEÍDO, 8.ª pasada consecutiva de la flota** | **Tres dominios probados y fallados por DNS en este entorno: `eur-lex.europa.eu`, `artificialintelligenceact.eu`, `arxiv.org`.** Sin leer: art. 53 consolidado, **plantilla de la Oficina de IA del 2025-07-24**, **nota explicativa** (cuyo punto 29 cito de secundaria), y el texto de AB 2013 en `leginfo.legislature.ca.gov` |
+| Escalado de entorno | 📌 **Acumulativo con los pases 29 y 30** | Habilitar `eur-lex.europa.eu`, `digital-strategy.ec.europa.eu`, `arxiv.org`, `zenodo.org`, `doi.org`, `leginfo.legislature.ca.gov`, `oag.ca.gov`, `aial.ie`, `osai-index.eu`. **El de `digital-strategy.ec.europa.eu` cierra más valor que ninguno: aloja la PLANTILLA** |
+| El resumen hallado y sin evaluar | ⚠️ **ABIERTO, y es el item más barato del plano** | **39 − 38 = 1**, y la fuente no dice cuál. Lo sacó la aritmética del ejecutable, no una búsqueda |
+| Rúbrica de calidad | 🔴 **SIN LICENCIA** | `AIAccountabilityLab/gpai-training-transparency`: 404 en los 4 nombres de fichero, y `Use the checklist: TODO` en su README. **Preguntar por *issue*** |
+| Licencias según API, fichero no leído | ⚠️ **6 filas marcadas** | `OpenLineage`, `Marquez`, `apache/atlas`, `manifest-cyber/aibom`, `airblackbox`, `GenAI-Security-Project/aibom-generator`. **No heredar como medidas** |
+| Censos no atribuidos | ⚠️ **Medición no realizada, no ausencia** | `dataset card` **7.475**; `data provenance` **2.639**; `AIBOM` **204** y `"AI BOM"` **243** (sólo atribuí el top-12); `AI Act compliance` **1.659**; `GPAI` **268** |
+| Sección 3 de la plantilla | 🔴 **No censada como población** | Reservas de minería de textos y datos (art. 4(3) de la Directiva (UE) 2019/790) y retirada de contenido ilícito. Entró sólo vía `corpuscard` y `shuddhi` |
+| APAC por dentro | ⚠️ **No medido** | Si Corea, Japón o Singapur publicaron plantilla o formato propio; censo de repos de divulgación en chino, coreano o japonés |
+| LATAM por dentro | ⚠️ **No medido** | Texto de las disposiciones de datos de entrenamiento del PL 2338 brasileño; reglamento de la Ley 31814 peruana |
+| África y el Golfo | ⚠️ **Sin alcanzar, 9.ª pasada consecutiva de la flota** | — |
+| Ítems heredados sin ejecutar | ⚠️ **Se arrastran** | Receta 143 de `travel` (banco de pruebas `.ddd`); esquema de `rucinpk/driver-hours`; valor probatorio del tacógrafo en Brasil; texto canónico a `Shashank-Sund`; aclaración a `syslab-cl/CIE-O-3.1`; preguntar a HL7 por sus `LICENSE`; licencias de PESOS en Hugging Face (**12.ª pasada sin ejecutar** — y este plano es el que por fin le da motivo); habilitar `hl7.org`; CKP/FICP (**18.ª pasada**); OFBiz/Dolibarr módulo a módulo; si `Alliance for Energy Innovation, LLC` y `Alliance for Sustainable Energy, LLC` son una o dos entidades (**14.ª pasada**); `medusajs/medusa` NOASSERTION vs MIT; `apache/ofbiz` citado estando obsoleto |
+| `curl -sI` | 🔴 **Canal muerto, 6.ª pasada consecutiva** | El prompt programado sigue prescribiéndolo. Liveness por `git ls-remote` + **código de salida**; ficheros por `curl -s -o FILE -w '%{http_code}'` |
