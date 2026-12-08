@@ -1,7 +1,7 @@
 ---
 industry: technology
 region: Global
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 🎯 Agentes AI — Technology
@@ -1290,7 +1290,7 @@ Censo antes de buscar, **7 términos a 0**: `DELETE Act` 0 · `data broker` 0 ·
 
 ***!!! DECLARACIÓN DE NORMALIZADOR, OBLIGATORIA PARA COMPARAR ESTOS BYTES: mis cifras son **bytes crudos MENOS el salto de línea final**, UN BYTE POR DEBAJO de la constante cruda de esta flota. **Los dos controles lo prueban: `rust-lang/rust` LICENSE-MIT = 1.067 B aquí contra 1.068 B de la flota; `apache/.github` = 11.356 B contra 11.357 B.** Convierten con **+1**; mis sha256 **NO** son comparables con los de la flota. !!!***
 
-### Pase 29 (2026-12-07) — el plano del **ACTOR** del CRA: **el tier agéntico existe, es pequeño, y la pieza que de verdad hace falta NO ES UN AGENTE**
+## Pase 29 (2026-12-07) — el plano del **ACTOR** del CRA: **el tier agéntico existe, es pequeño, y la pieza que de verdad hace falta NO ES UN AGENTE**
 
 Censo antes de buscar, **9 términos a 0**: `open source steward` 0 · `steward` 0 · `importador` 0 · `distribuidor` 0 · `placing on the market` 0 · `poner en el mercado` 0 · `puesta a disposición` 0 · `marcado CE` 0 · `CE marking` 0 — **contra `CRA` 109 (con límite de palabra), `SBOM` 103, `CVE` 117, `VEX` 49.** Esta KB tenía el **artefacto** del CRA saturado y el **sujeto obligado** en cero.
 
@@ -1310,3 +1310,29 @@ Censo antes de buscar, **9 términos a 0**: `open source steward` 0 · `steward`
 ***!!! ★★★ **LO QUE ESTE PLANO NO TIENE Y ES EL ENTREGABLE: NO EXISTE NI UN ARTEFACTO QUE DECIDA *QUIÉN ES EL OBLIGADO*.** Las seis filas de arriba y las cuatro heredadas hacen todas lo mismo —escanear, generar SBOM/VEX, evaluar madurez— es decir, **asumen resuelta la pregunta previa.** `cra steward` → **6** repos · `cra conformity assessment` → **6** · `cra importer distributor` → **2** · `CE marking software` → **2**. **Y la frontera fabricante/steward es exactamente lo que el *whitepaper* del ORC WG se niega a definir por escrito** (*«The goal is not to provide a definition of, or guidance on, who is or is not a Steward»*). ⇒ **La clasificación de actor es trabajo de criterio, no de herramienta, y por eso es facturable: ningún repo la va a comer.** !!!***
 
 ***!!! **DECLARACIÓN DE NORMALIZADOR — Y ESTE PASE SÍ ES COMPARABLE CON LA FLOTA.** Bytes **crudos, con el salto de línea final incluido**. **Los dos controles positivos reproducen EXACTO en el mismo bucle: `rust-lang/rust` LICENSE-MIT = 1.068 B / `b71bd43a069c` y `apache/.github` LICENSE = 11.357 B / `c71d239df917`.** ⇒ **Estos bytes y estos sha256 se comparan directamente con los de la flota. Los del pase 28 de esta misma KB necesitan +1 y sus sha256 no son recuperables.** !!!***
+
+## Pase 30 (2026-12-08) — el plano de los **requisitos esenciales del contrato inteligente** (art. 36 del Data Act): el tier que **implementa el mecanismo** tiene 27.379★, el que lo **audita** 6.422★, el que lo **mapea al deber** tiene **0 — y el deber lo está suprimiendo su propio legislador**
+
+**El plano.** Art. 36 del **Reglamento (UE) 2023/2854 (Data Act)**: requisitos esenciales de los **contratos inteligentes que ejecutan acuerdos de puesta a disposición de datos**. Aplicable desde el **2025-09-12**. Exige (a) **robustez y control de acceso**, (b) **terminación e interrupción seguras** —«que exista un mecanismo para terminar la ejecución continuada» y que el contrato «incluya funciones internas que puedan reiniciar o instruir al contrato para que detenga o interrumpa la operación»—, (c) **archivo y continuidad de los datos**, y **coherencia con el acuerdo**. El obligado es el **vendedor** de la aplicación que usa contratos inteligentes, o el **desplegador profesional** si no hay vendedor; **el desarrollo interno exclusivo queda excluido**. El entregable es una **declaración UE de conformidad**.
+
+**Frontera declarada contra el pase 18** (`Data Act` medía 12 aciertos en esta KB antes de este pase, y **los atribuí uno a uno**: todos son del **art. 29** —supresión de cargos de conmutación de nube, pase 18— o del plano de gobierno del dato del pase 14). **`smart contract` medía 0 y `contrato inteligente` 0 en TODA la KB.** El plano estaba virgen y se dice así.
+
+### El tier de agentes, y hay que decir cómo es antes de la tabla
+
+**El tier agéntico de este plano existe, es real y está íntegramente dedicado a la SEGURIDAD, no a la CONFORMIDAD.** Audita reentrancia, desbordamientos y *rug pulls*; **ninguno de los seis sabe que el art. 36 existe**. Son adoptables como substrato de un comprobador de conformidad, no como comprobador.
+
+| Agente / repo | ★ | Licencia (leída en bytes) | Qué hace, y qué NO hace |
+|---|---|---|---|
+| [`OpenZeppelin/openzeppelin-skills`](https://github.com/OpenZeppelin/openzeppelin-skills) | 228 | **AGPL-3.0** (34.523 B · `0d96a4ff68ad`) | Skills de agente para desarrollo seguro con las librerías de OpenZeppelin. ⚠️ **La librería es MIT y las SKILLS son AGPL**: el generador contagia, la pieza generada no. |
+| [`Auditware/radar`](https://github.com/Auditware/radar) | 153 | **GPL-3.0** (35.149 B · `3972dc9744f6`) | Análisis estático de contratos rust, anchor, stylus y solidity. Copyleft fuerte. |
+| [`trailofbits/slither-mcp`](https://github.com/trailofbits/slither-mcp) | 100 | **AGPL-3.0** (34.522 B · `4df3c306ddda`) | Servidor MCP que da a un agente el análisis estático de Slither. **Es la vía más corta para que un agente razone sobre un contrato**; la licencia decide si el resultado es interno o entregable. |
+| [`tradingstrategy-ai/openaudit`](https://github.com/tradingstrategy-ai/openaudit) | 22 | MIT (1.077 B · `c4ee0ce03b99`) | Auditoría de contratos basada en agentes sobre varias herramientas abiertas de la comunidad. **Permisivo: el único de los cuatro primeros que se puede empaquetar cerrado.** |
+| [`omermaksutii/RugProof`](https://github.com/omermaksutii/RugProof) | 13 | MIT (1.078 B · `4117935968dc`) | Auditor de seguridad para Claude Code: detección de vulnerabilidades, PoC de exploit y simulación en fork de mainnet. |
+| [`Pentagonal-ai/pentagonal`](https://github.com/Pentagonal-ai/pentagonal) | 1 | MIT (1.070 B · `7e8040377e9b`) | Forja de contratos con 8 agentes: generar, auditar, arreglar y compilar. |
+| [`0xendale/evm-agent-toolkit`](https://github.com/0xendale/evm-agent-toolkit) | 1 | MIT (1.064 B · `a3744d2f4ff0`) | Toolkit MCP determinista para que agentes autónomos auditen y optimicen contratos EVM. |
+
+✅ **7 filas reales, 7 URLs resueltas con `git ls-remote`, 0 muertas, 7 licencias leídas en bytes. Cero filas de ejemplo.**
+
+***!!! ☆☆☆ **LO QUE ESTE TIER NO TIENE, Y ES EL ENTREGABLE: NINGÚN AGENTE EMITE —NI SABE QUE EXISTE— UNA DECLARACIÓN UE DE CONFORMIDAD.** El censo de la capa del deber es **CERO Y SIN MATICES**, y lo es en el sentido más fuerte que mide esta KB: no es un tier pequeño, es **RUIDO PURO**. `smart contract conformity` → **0**. `declaration of conformity smart contract` → **0**. `data act smart contract` → **7, y los 7 son ruido** (un rastreador de actividad en Clarity, un gestor de historia clínica, un demo de cifrado homomórfico de Zama, un backend de créditos de carbono, un *daemon* de «vitales»). `data act article 36` → **2, y los 2 son `omar3432/11.js` y `omar3432/12.css`**, una plantilla web llamada «Levon». ⇒ **La silla del obligado está vacía y además nadie se ha sentado cerca.** !!!***
+
+⚠️ **Y LA RAZÓN POR LA QUE ESTÁ VACÍA NO ES INMADUREZ: ES QUE EL DEBER REGULA UNA TECNOLOGÍA QUE SU PROPIO ECOSISTEMA NO USA.** Medido en la §139 de `intel/trends.md` sobre la especificación normativa europea, no sobre un README.

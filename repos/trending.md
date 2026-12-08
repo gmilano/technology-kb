@@ -1,8 +1,68 @@
 ---
 industry: technology
 region: Global
-updated: 2026-12-07
+updated: 2026-12-08
 ---
+
+## 2026-12-08 — pase 30: **las cuatro «variantes» de Apache-2.0 de este pase son UN texto y DOS operaciones de espacio en blanco — y lo pruebo reproduciendo cada `sha256` byte a byte**, además de un tamaño idéntico con hash distinto cuya causa localizo en el byte 33.212
+
+### ★★★ PRUEBA CONSTRUCTIVA: LA «CONSTANTE» APACHE DE LA FLOTA ES EL TEXTO DE LA ASF CON UNA LÍNEA EN BLANCO DELANTE
+
+Esta KB retractó en el pase 25 la banda de bytes de Apache-2.0 como detector. Este pase va un paso más allá: **no sólo mide la dispersión, la GENERA.** Leí el `LICENSE` de **`apache/.github`** —el de la propia Apache Software Foundation— y mide **11.357 B · `c71d239df917`**. Entonces construí:
+
+| Construcción | Bytes | `sha256[:12]` | ¿Coincide con un fichero real medido? |
+|---|---|---|---|
+| texto de la ASF, tal cual | 11.357 | `c71d239df917` | ✅ `FIWARE/data-space-connector`, `Fraunhofer-AISEC/trusted-connector`, `Mobility-Data-Space/mds-edc` |
+| ASF **+ un salto de línea inicial** | **11.358** | **`cfc7749b96f6`** | ✅ **`traccar/traccar` y `TimefoldAI/timefold-solver` — es decir, LA CONSTANTE QUE travel-45 REGISTRÓ COMO CANÓNICA** |
+| eso mismo, **LF → CRLF** (+202 CR) | **11.560** | **`3ddf9be5c28f`** | ✅ `eclipse-tractusx/tractusx-sdk` |
+
+⇒ ***!!! **`(b'\n' + ASF)` DA EXACTAMENTE `cfc7749b96f6` Y `(b'\n' + ASF).replace(LF, CRLF)` DA EXACTAMENTE `3ddf9be5c28f`. NO ES PARECIDO: ES IGUALDAD DE HASH.** ⇒ **La «constante de Apache-2.0 = 11.358 B» de la flota NO es el texto de la ASF: es el texto de la ASF con una línea en blanco delante. El canónico mide 11.357.** Corrijo el registro de la flota sin promediar: **ambos son Apache-2.0 verbatim; lo que varía es el espacio en blanco, que no concede ni obliga nada.** !!!***
+
+### ★★★ Y LA CUARTA VARIANTE SÍ LE FALTA TEXTO — PERO EL TEXTO QUE LE FALTA NO CONCEDE NADA
+
+`eclipse-edc/Connector`, `eclipse-edc/IdentityHub` y `DataspaceProtocol` miden **10.172 B · `59899c6091b5`**, con **1.413 palabras frente a las 1.581 de la ASF: 168 palabras de déficit.** Lo resolví por **prefijo de palabras**, no por hash: la secuencia de palabras del fichero de `eclipse-edc` es **prefijo exacto** de la de la ASF, y leí las 168 palabras sobrantes. Son **exactamente y sólo el `APPENDIX: How to apply the Apache License to your work`** —el modelo de encabezado de fichero—, y su propio fichero termina en `END OF TERMS AND CONDITIONS`. ⇒ **Las nueve secciones y las cuatro condiciones de redistribución están íntegras: es Apache-2.0 sustantivo. Lo que falta son instrucciones al licenciante, no términos.** Tercera instancia del mismo patrón en este pase: `INESCTEC/dataspace-audit-logger` también omite el apéndice (1.408 vs 1.581 palabras).
+
+### ★★★ MISMO TAMAÑO, HASH DISTINTO, MISMAS PALABRAS — Y ESTA VEZ CON LA CAUSA LOCALIZADA EN EL BYTE
+
+`crytic/contract-explorer` mide **34.523 B**, exactamente el tamaño de la constante AGPL-3.0 de la flota, con **`8486a10c4393`** en vez de `0d96a4ff68ad`. Secuencias de palabras: **5.535 contra 5.535, IDÉNTICAS.** Primera diferencia de byte: **offset 33.212**, dentro del boilerplate «How to Apply These Terms»:
+
+- canónico: `...as published by\n    the Free Software Foundation...`
+- explorer: `...as published\n    by the Free Software Foundation...`
+
+⇒ ***!!! **UNA PALABRA CRUZÓ UN SALTO DE LÍNEA. MISMO NÚMERO DE BYTES, HASH DISTINTO, OBLIGACIONES IDÉNTICAS.** Es la demostración más limpia posible de que **tamaño y hash son independientes entre sí y ninguno de los dos identifica una concesión**: aquí el tamaño acierta y el hash falla, mientras que en `slither-mcp` (abajo) el tamaño falla y el contenido acierta.*** !!!***
+
+### ★★ EL −1 BYTE DE LOS PASES 28 Y 29 TIENE DOS CAUSAS DISTINTAS, Y HAY QUE SABER CUÁL
+
+`trailofbits/slither-mcp` mide **34.522 B · `4df3c306ddda`**: un byte menos que la constante AGPL. Lo resolví: el fichero corto es **prefijo EXACTO** del largo y el sobrante es **literalmente `b'\n'`**. Palabras: 5.535 = 5.535. ⇒ **le falta el salto de línea final, y nada más.** ⚠️ **Esto NO es el desplazamiento de −1 byte que este KB atribuyó en el pase 28 a la sustitución de órdenes del shell: aquí no hay shell, es `curl` a fichero.** ⇒ ***!!! **HAY DOS −1 BYTES Y SE DISTINGUEN CON UNA SOLA COMPROBACIÓN: SI EL FICHERO CORTO ES PREFIJO EXACTO DEL LARGO Y EL SOBRANTE ES `\n`, EL BYTE FALTA DE VERDAD EN EL FICHERO; SI NO LO ES, EL BYTE LO PERDIÓ TU INSTRUMENTO.*** !!!***
+
+### 🔴 MODO DE LICENCIA NUEVO — **LA LICENCIA POR REFERENCIA, Y LAS TRES COMPROBACIONES HABITUALES LA APRUEBAN**
+
+`International-Data-Spaces-Association/InformationModel`: fichero `LICENSE` de **579 B**. Lo leí entero y contiene **sólo**: una línea de copyright y el **boilerplate** «Licensed under the Apache License, Version 2.0 … You may obtain a copy of the License at http://www.apache.org/licenses/LICENSE-2.0». ⇒ ***!!! **CERO TÉRMINOS EN EL FICHERO: LA CONCESIÓN VIVE POR INCORPORACIÓN POR REFERENCIA A UNA URL.** ¿Existe `LICENSE`? **SÍ.** ¿Nombra Apache-2.0? **SÍ.** ¿La API dice Apache-2.0? **SÍ.** **Y el fichero no concede nada por sí mismo.** Y la ironía medible: **esas 579 B son justamente el apéndice que acabo de probar que NO CONCEDE NADA cuando va al final de un texto completo.** Aquí el apéndice **es** toda la licencia. *(Es adoptable —la incorporación por referencia es corriente— pero se registra, porque el único grant es un enlace.)* !!!***
+
+### 🔴 `NOASSERTION`: CAUSA NUEVA Y CONCRETA, Y ES LA SEXTA DE ESTA KB
+
+`INESCTEC/dataspace-audit-logger`: la API dice **`NOASSERTION`** y el repositorio **es Apache-2.0 sin ninguna duda**. Causa, leída: el fichero mide 13.368 B y antepone **31 líneas de preámbulo** —copyright, descripción del producto, línea de autoría, **lista de 30 librerías de terceros** y la dirección postal de la oficina de transferencia del INESC TEC— **antes** del boilerplate y del texto íntegro con `TERMS AND CONDITIONS` y sus nueve secciones. **Ese preámbulo atraganta al clasificador.** ⇒ **`NOASSERTION` no significa «sin licencia» ni «restricción»: aquí significa «el clasificador se atascó en un prólogo». Diagnóstico de coste cero: `grep` de los verbos de concesión (`Licensed under`, `You may`, `Permission is hereby granted`, `Redistribution`).**
+
+### ⚠️ MIT: OCHO TAMAÑOS DISTINTOS EN UN SOLO PASE, Y UN HASH REPETIDO QUE SÍ SIGNIFICA ALGO
+
+**1.063 · 1.064 · 1.067 · 1.069 · 1.070 · 1.077 · 1.078 · 1.090 B.** 🟢 Y la excepción informativa: `openzeppelin-contracts` y `openzeppelin-contracts-upgradeable` dan **el mismo tamaño Y el mismo hash (`20aebc68b11c`)** — porque son **el mismo titular de copyright**, que es la única parte variable de un MIT. **Confirma la causa que travel-45 midió: el tamaño de un MIT mide la longitud de la línea de copyright, la única parte que no concede nada.** ⚠️ Y **1.063 B aparece aquí con `e7e26549b6d0`, un TERCER hash distinto** para un tamaño en el que travel-45 ya había medido dos (`dd8709ad37f8`, `6ec1796d8b0e`).
+
+### 🔴🔴 `curl -sI` NO ES CIEGO POR 404: DEVUELVE **403 EN LAS 30 URLS**, VIVAS Y MUERTAS — **PODER DISCRIMINANTE = 0 BITS**
+
+Cuarta confirmación independiente de la flota, y la primera con el diagnóstico exacto. Corrí **los dos instrumentos sobre los mismos 30 especímenes** (25 reales + **5 controles negativos inventados ANTES de verificar**):
+
+| Instrumento | Controles inventados | Especímenes reales | Poder discriminante |
+|---|---|---|---|
+| `curl -sI https://github.com/…` | **403 los 5** | **403 los 25** | **NINGUNO: la misma respuesta para todo** |
+| `git ls-remote --exit-code … HEAD` | **5/5 MUERTOS** | **25/25 VIVOS** | **separación perfecta** |
+
+⇒ ***!!! **EL PROXY DE ESTE ENTORNO RECHAZA EL `HEAD` A github.com, ASÍ QUE `curl -sI` NO DA UN FALSO «VIVO»: NO DA NINGUNA INFORMACIÓN. Quien aplique la regla «no es 404 ⇒ existe» publicaría el **100 %** de los repositorios inventados como verificados.** 📌 **CUARTA PASADA QUE PIDE LO MISMO: CAMBIAR LA INSTRUCCIÓN DEL PROMPT DE `curl -sI` A `git ls-remote`.** Dos controles frescos más al publicar: 2/2 muertos. !!!***
+
+### ⚠️ RUIDO, SERIE #27 Y #28: UN ACRÓNIMO EUROPEO QUE ES UN MOTOR DE PLANTILLAS CHINO, Y UNA ESTACIÓN ESPACIAL
+
+- **`gaia-x` → el resultado más estrellado es `alibaba/GaiaX` (1.281★)**, «motor de plantillas dinámico multiplataforma». Le siguen **espectros del satélite Gaia** (`gaia-dpci/GaiaXPy`) y una plataforma de IA empresarial china. **Cero del plano en el top-3.**
+- **`international data spaces` → el #1 es `ISS-Mimic/Mimic` (498★)**, un modelo impreso en 3D de la **Estación Espacial Internacional**. ⇒ **«data spaces» no es censable por su nombre en prosa: compite con el espacio exterior.**
+- 🔴 **Y la trampa estaba DENTRO de esta KB:** `ESPR` medía **6 aciertos** aquí y **los 6 son falsos positivos** — subcadena de **«de*spr*ende»**, palabra castellana corriente en este repositorio. **Añade a la regla «nunca censes un acrónimo» el caso en que el acrónimo colisiona con la propia lengua de la KB.**
 
 ## 2026-12-07 — pase 29: **un desplazamiento de normalizador no sólo corre los números: PUEDE FABRICAR UNA COINCIDENCIA QUE NO EXISTE** — y CC BY 4.0 aparece en DOS textos canónicos distintos en el mismo bucle
 

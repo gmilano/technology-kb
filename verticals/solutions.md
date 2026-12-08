@@ -1,7 +1,7 @@
 ---
 industry: technology
 region: Global
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 🏭 Verticales de partida — Technology
@@ -934,3 +934,35 @@ del jardín; el último metro es un contrato bilateral, no un repo.**
 ⇒ ★★★ **ESA ES LA FORMA EXACTA DEL ENTREGABLE, Y ES UN MODELO DE DATOS, NO UN MODELO DE LENGUAJE: un «registro de actor y puesta en el mercado» montado SOBRE Dependency-Track o SW360.** No hay que inventar el escaneo —está hecho y es Apache-2.0— **hay que añadir la capa que dice QUIÉN RESPONDE POR ESTE RELEASE Y CON QUÉ PRUEBA.** Es poco código, es IP propia, y **es lo único del plano que no se puede descargar.**
 
 ⚠️ **Y LA ADVERTENCIA DE LICENCIA QUE DECIDE EL PROYECTO, INVERTIDA RESPECTO DEL PASE 28:** aquí **los MOTORES son permisivos** (Dependency-Track, ScanCode, ORT, GUAC: Apache-2.0) **y lo que arrastra condiciones es el REGISTRO y la DOCTRINA** (SW360 EPL-2.0, FOSSology GPL-2.0, Cyberismo AGPL+marca, y la doctrina del ORC WG en CC-BY-4.0, que **obliga a atribuir en cualquier material derivado que se entregue al cliente**). ⇒ **Se puede construir el producto; hay que citar la fuente del criterio.**
+
+## Pase 30 (2026-12-08) — el tier vertical del art. 36: **las plataformas que ejecutan acuerdos de datos en Europa son maduras, Apache-2.0 y personalizables — y NINGUNA usa contratos inteligentes, que es justo lo que el deber regula**
+
+**La inversión de este plano respecto de todos los anteriores:** en los pases 26-29 la plataforma existía y **no sabía nada del deber**. Aquí la plataforma existe, es excelente, y **el deber no se le aplica** — porque el art. 36 sólo muerde a quien ejecuta el acuerdo con un contrato inteligente, y estas plataformas lo ejecutan con **negociación de protocolo y políticas ODRL**.
+
+### Plataformas desplegables y personalizables con IA encima
+
+| Plataforma | ★ | Licencia (leída en bytes) | Qué es, y qué se le puede montar |
+|---|---|---|---|
+| [`eclipse-edc/Connector`](https://github.com/eclipse-edc/Connector) | 433 | Apache-2.0 (10.172 B · `59899c6091b5`) | **El Odoo de los espacios de datos europeos.** Plano de control y de datos, extensible por módulos Java. Es la base de Catena-X, Mobility Data Space y las distribuciones nacionales. |
+| [`FIWARE/data-space-connector`](https://github.com/FIWARE/data-space-connector) | 61 | Apache-2.0 (11.357 B · `c71d239df917`) | Distribución integrada FIWARE + Eclipse, con despliegue documentado. **La vía más corta a un espacio de datos funcionando.** |
+| [`Fraunhofer-AISEC/trusted-connector`](https://github.com/Fraunhofer-AISEC/trusted-connector) | 59 | Apache-2.0 (11.357 B · `c71d239df917`) | Conector de borde IoT de los IDS sobre Spring Boot, con aislamiento de cargas. Para el caso industrial/edge. |
+| [`eclipse-tractusx/tractusx-sdk`](https://github.com/eclipse-tractusx/tractusx-sdk) | 15 | Apache-2.0 (11.560 B · `3ddf9be5c28f`) | SDK de Catena-X: el espacio de datos de automoción, que es el que de verdad tiene volumen de acuerdos. |
+| [`fundacionctic/connector-building-blocks`](https://github.com/fundacionctic/connector-building-blocks) | 13 | ⚠️ **EUPL-1.2** (13.826 B · `469bc06528d4`) | Bloques de construcción sobre EDC. ⚠️ **Copyleft europeo: verificar antes de empaquetar cerrado.** |
+| [`Mobility-Data-Space/mds-edc`](https://github.com/Mobility-Data-Space/mds-edc) | 8 | Apache-2.0 (11.357 B · `c71d239df917`) | Distribución nacional alemana. Útil como **referencia de personalización real** de EDC. |
+| [`INESCTEC/dataspace-audit-logger`](https://github.com/INESCTEC/dataspace-audit-logger) | 1 | Apache-2.0 (13.368 B · `3dc13989abc2`) | Registra acuerdos finalizados, uso de datos y mensajes. **El módulo más cercano al archivo y continuidad del 36(1)(c) que existe en abierto.** |
+
+✅ **7 filas reales, 7 verificadas con `git ls-remote`, 7 licencias leídas en bytes. Cero filas de ejemplo.**
+
+### Cómo customizar con IA sobre este tier, y el límite que hay que decirle al cliente
+
+1. **Agente de negociación de política sobre EDC** — las políticas son **ODRL**, es decir datos estructurados: un agente puede proponer, comparar y explicar ofertas de política, y un humano firma. **No toca el art. 36 y es entregable hoy.**
+2. **Agente de clasificación del obligado** — lee el despliegue y responde la única pregunta que decide la exposición: *¿este sistema ejecuta el acuerdo con un contrato inteligente, y somos nosotros el «vendedor» o el «desplegador profesional»?* **Si la respuesta es «no hay contrato inteligente», el art. 36 no aplica y eso es un entregable de dos páginas que vale una auditoría.**
+3. **Expediente de conformidad del 36 para quien SÍ tiene contrato inteligente** — Receta 52 de `compose/patterns.md`, con el comprobador ya ejecutado.
+
+### 🔴 La categoría que NO existe, y se dice con el nombre que tendría
+
+**«Módulo de conformidad del art. 36 para un conector de espacio de datos».** No existe para ninguna de las siete plataformas, y **es coherente que no exista**: ninguna de las siete usa contratos inteligentes. ⚠️ **Y por eso el entregable de este plano NO es un módulo: es el DICTAMEN de que no hace falta.** Es el primer plano de 30 en que **el trabajo más valioso es demostrar que el deber no se aplica**.
+
+### ⚠️ El límite de este tier, declarado
+
+**Ninguna de las siete declara conformidad con el art. 36, y no tendrían por qué.** No interpretes su silencio como incumplimiento: **interpretarlo así es exactamente el error que este pase documenta.** El art. 36 tiene un ámbito estrecho (quien *vende* una aplicación que *usa* contratos inteligentes para ejecutar el acuerdo), y el ecosistema abierto europeo cae **fuera** de él.

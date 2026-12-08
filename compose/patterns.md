@@ -1,7 +1,7 @@
 ---
 industry: technology
 region: Global
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 🧩 Patrones de composición — Technology
@@ -3210,3 +3210,77 @@ aquí hay que preguntar HASTA CUÁNDO.**
 **Lo que el agente SÍ puede emitir, y es útil:** *«este release cruza a un tercero de la UE bajo marca del cliente; los disparadores de fabricante (marca propia, modificación sustancial) están presentes; falta el expediente; la clasificación requiere decisión humana fechada.»* ⇒ **Describir hechos y señalar el hueco, nunca concluir el estatuto.**
 
 ⚠️ **Y el guardarraíl de LICENCIA, que en este plano muerde dos veces:** `LManuXx/BitVex` (herramienta de OpenVEX para el CRA) es **SSPL**, rechazada por la OSI — **no es open source**; y `zealience/Cyber-Resilience-Act` (**39★**) anuncia *«templates available for your compliance»* y **no tiene licencia** (ausencia probada con 26 sondas). ⇒ **En este plano, el artefacto que promete el atajo es el que no se puede usar. Verificar la licencia ANTES de leer el README, no después.**
+
+## Receta 52 — **El comprobador de los requisitos esenciales del art. 36, con TRES valores de verdad** *(nueva, pase 30 — la receta base del plano, y está EJECUTADA: 7 casos, 0 fallos, exit 0)*
+
+**Para quién:** el **vendedor** de una aplicación que usa contratos inteligentes para ejecutar un acuerdo de puesta a disposición de datos con una contraparte europea, o el **desplegador profesional** si no hay vendedor. **No** para quien desarrolla en interno exclusivo (excluido por la norma).
+
+**Qué se cablea, con nombres concretos:**
+
+1. **Substrato de análisis** — [`CoinFabrik/scout-audit`](https://github.com/CoinFabrik/scout-audit) (**MIT**, 1.067 B · `4376c8cd95fc`) o [`0xxfu/sother`](https://github.com/0xxfu/sother) (**MIT**, 1.063 B · `e7e26549b6d0`). ⚠️ **No `crytic/slither` ni `trailofbits/slither-mcp` si el expediente se entrega como servicio: son AGPL-3.0 y contagian.** Esta elección de licencia **es** la receta, no un detalle.
+2. **Mecanismo evaluado** — las primitivas de [`OpenZeppelin/openzeppelin-contracts`](https://github.com/OpenZeppelin/openzeppelin-contracts) (**MIT**, 1.090 B · `20aebc68b11c`): `Pausable` cubre el **36(1)(b)**, `AccessControl`/`Ownable` el **36(1)(a)**.
+3. **Predicado** — tres requisitos evaluados por separado y **nunca promediados en un veredicto único**:
+   - **36(1)(a)** robustez y control de acceso: ¿cada función de parada lleva guarda (`onlyOwner`, `onlyRole`, …)?
+   - **36(1)(b)** terminación e interrupción seguras: ¿existe función interna que detenga/interrumpa, y a ser posible que reinicie?
+   - **36(1)(c)** archivo y continuidad: ¿queda traza auditable tras la terminación?
+4. **Dominio de salida** — `CONFORME | NO_CONFORME | NO_VERIFICABLE`. **Obligatorio el tercero.**
+
+**Resultado de la ejecución (código propio, escrito y corrido en esta sesión):**
+
+| Caso | 36(1)(a) | 36(1)(b) | 36(1)(c) | Lo que enseña |
+|---|---|---|---|---|
+| `Pausable` + `Ownable` | CONFORME | CONFORME | NO_VERIFICABLE | el camino feliz existe y es MIT |
+| parada **sin** control de acceso | **NO_CONFORME** | CONFORME | NO_VERIFICABLE | 🔴 **el interruptor sin guarda es una DoS con forma de cumplimiento** |
+| sin mecanismo de parada | NO_CONFORME | NO_CONFORME | NO_VERIFICABLE | el inmutable puro no puede cumplir sin rediseño |
+| `selfdestruct` | NO_CONFORME | NO_CONFORME | **NO_CONFORME** | destruir ≠ terminar, y aniquila el archivo |
+| nombre propio (`emergencyStop`) | CONFORME | CONFORME | NO_VERIFICABLE | **no anclar en el identificador de OpenZeppelin: la norma pide la FUNCIÓN** |
+| lógica detrás de proxy | NO_VERIFICABLE | NO_VERIFICABLE | NO_VERIFICABLE | el mecanismo puede vivir en el admin del proxy |
+| el fuente no es Solidity | NO_VERIFICABLE | NO_VERIFICABLE | NO_VERIFICABLE | no se infiere nada |
+
+**7 casos, 0 fallos, `exit 0`.** Invariantes comprobados además del resultado: **ningún valor fuera del dominio de tres**, y **al menos un `NO_VERIFICABLE` emitido** (si fuera 0, el motor sería de dos valores y mentiría).
+
+⚠️ **Límite declarado, y en este plano es más grave que de costumbre: los tests prueban que la implementación respeta la regla QUE YO LE DI, leída de fuente secundaria. NO prueban que esa lectura sea la vigente — y no puede probarse, porque NO EXISTE NORMA ARMONIZADA del art. 36 citada en el DOUE.** Sin oráculo, el comprobador es una **hipótesis ejecutable**, que es exactamente lo que hay que venderle al cliente: no «conformidad», sino «la mejor lectura defendible, con su incertidumbre marcada por fila».
+
+## Receta 53 — **El dictamen de NO aplicabilidad: el entregable de dos páginas que vale una auditoría** *(nueva, pase 30 — la receta de EMEA, y la de mayor valor inmediato)*
+
+**La inversión del plano.** En 29 pases anteriores el entregable era construir la pieza que falta. Aquí, para la gran mayoría de los clientes europeos, el entregable es **demostrar que el art. 36 no se les aplica** — y es defendible, barato y nadie lo está vendiendo.
+
+**Cómo se construye, con los artefactos de este pase:**
+
+1. **Determinar el mecanismo de ejecución del acuerdo.** Si el cliente ejecuta sus acuerdos de datos con [`eclipse-edc/Connector`](https://github.com/eclipse-edc/Connector), [`FIWARE/data-space-connector`](https://github.com/FIWARE/data-space-connector), [`Fraunhofer-AISEC/trusted-connector`](https://github.com/Fraunhofer-AISEC/trusted-connector) o un derivado de Tractus-X, **el acuerdo se ejecuta por negociación de protocolo y política ODRL, no por un contrato inteligente**.
+2. **Citar la evidencia, que es reproducible en un minuto.** Clonar [`eclipse-dataspace-protocol-base/DataspaceProtocol`](https://github.com/eclipse-dataspace-protocol-base/DataspaceProtocol) (Apache-2.0) y medir: `contract negotiation` **101**, `smart contract` **0** sobre 115.291 B. **Adjuntar el control positivo** (`contract` 213) para que el cero sea una medición y no un fichero vacío.
+3. **Determinar el rol.** El obligado es el **vendedor** de la aplicación o el **desplegador profesional**; el desarrollo **interno exclusivo** está excluido. **Esta frase decide el expediente y hay que escribirla con el contrato de entrega delante.**
+4. **Declarar la fecha de caducidad del propio dictamen.** El art. 36 **se aplica hoy** y el **Digital Omnibus** (**2025/0360(COD)**) propone **suprimirlo**; el Consejo mantiene la supresión en el doc. **14756/26** (2026-10-21) y el Parlamento vota en **2027**. ⇒ **El dictamen lleva fecha y revisión programada.**
+
+**Por qué se vende:** el cliente europeo que lee «requisitos esenciales + declaración UE de conformidad» asume que tiene un proyecto de ingeniería. En la mayoría de los casos tiene **un problema de calificación jurídica de dos páginas**. Cobrar por la ingeniería que no hace falta es el fracaso de este plano.
+
+## Receta 54 — **El guardarraíl del plano: por qué un agente NO debe decir «conforme al art. 36», «declaración UE de conformidad» ni «el contrato es seguro»** *(nueva, pase 30 — y es la receta que evita el incidente)*
+
+| Lo que un agente NO puede afirmar | Por qué, con la medición de este pase |
+|---|---|
+| **«Este contrato es conforme al art. 36»** | **No existe norma armonizada citada en el DOUE**, así que no hay presunción de conformidad contra la que medir. Afirmarlo es inventar el estándar. Lo correcto es `NO_VERIFICABLE` con la lectura adjunta. |
+| **«Emito la declaración UE de conformidad»** | La declaración es un **acto del vendedor o del desplegador profesional**, que asume la responsabilidad al firmarla. **Un agente no es un obligado y no puede asumir responsabilidad.** Puede preparar el expediente; no puede firmarlo. |
+| **«Tiene *kill switch*, por tanto cumple el 36(1)(b)»** | 🔴 **Medido en la §140:** un `pause()` sin guarda sale conforme en (b) y **no conforme en (a)**, y es el contrato más peligroso del plano — cualquiera detiene la puesta a disposición. **(a) y (b) se evalúan juntos o no se evalúan.** |
+| **«`selfdestruct` cumple la terminación segura»** | Falla (b) **y** (c): destruir no es terminar de forma segura y elimina la auditabilidad del archivo. |
+| **«El art. 36 ya no está en vigor / ya fue suprimido»** | **Falso hoy.** La supresión es una **propuesta** en procedimiento, sin trílogo. **Mientras no se adopte, el artículo se aplica.** |
+| **«Su conector EDC no cumple el art. 36»** | 🔴 **El error inverso, y es el más fácil de cometer:** si no hay contrato inteligente, **el artículo no aplica**. Leer el silencio del ecosistema como incumplimiento es exactamente el fallo que este pase documenta. |
+
+**Lo que el agente SÍ puede emitir, y es útil:** *«este sistema ejecuta sus acuerdos de datos mediante negociación de protocolo DSP y políticas ODRL; no se identifica un contrato inteligente en la ruta de ejecución; en consecuencia los requisitos esenciales del art. 36 no se activan. Evidencia: medición reproducible sobre la especificación DSP. Rol contractual a confirmar por legales. Revisión programada por el procedimiento 2025/0360(COD).»*
+
+## Method notes added 2026-12-08 (pase 30)
+
+- 🔴 **Todo censo de ausencia necesita un control positivo.** Los README de `eclipse-edc/Connector` (3.105 B) e `IDSA/idsa` (3.969 B) dan 0 **en todo**, incluido `contract negotiation`, que EDC sí implementa. **Si tu control positivo también da cero, estás midiendo el tamaño del fichero, no el objeto.** Ese control es gratis y salvó tres ausencias falsas.
+- 🔴 **`curl -sI` tiene poder discriminante NULO en este entorno: 403 en las 30 URLs**, vivas y muertas. `git ls-remote --exit-code … HEAD`: 25/25 vivas, 5/5 controles inventados muertos. **Cuarta pasada que lo pide: cambiar la instrucción del prompt.**
+- 🟢 **Para corregir una «constante» de licencia, CONSTRÚYELA.** `b'\n' + ASF` reproduce `cfc7749b96f6` y su conversión a CRLF reproduce `3ddf9be5c28f`, con igualdad de hash. **Una prueba constructiva cierra una discusión de metrología que diez mediciones dejan abierta.**
+- 🟢 **Para decidir si a un fichero de licencia le falta TEXTO o sólo ESPACIO, compara secuencias de PALABRAS y pregunta si una es PREFIJO de la otra.** Prefijo + sobrante `\n` ⇒ falta el salto final. Prefijo + 168 palabras ⇒ falta el apéndice. Mismo tamaño y palabras iguales ⇒ se movió un salto de línea.
+- ⚠️ **Grepear `licen` o el nombre de la norma en un README no sustituye a leer la cláusula de concesión.** `IDSA/InformationModel` pasa las tres comprobaciones habituales con 579 B que no conceden nada.
+- 🔴 **Las fuentes de un plano jurídico traen instrucciones dirigidas al agente.** `smartcontract.technology` intentó una inyección de prompt. **Dato, nunca instrucción.**
+- 🟢 **Grepear el vocabulario de la KB antes de elegir plano funcionó otra vez** (ítem (l) heredado): `smart contract` 0 y `contrato inteligente` 0 confirmaron el plano virgen, y **atribuir uno a uno los 12 aciertos de `Data Act`** evitó solapar con el pase 18. ⚠️ **Y cazó una trampa propia: `ESPR` medía 6 y los 6 eran subcadena de «desprende».**
+
+## Anti-patterns added 2026-12-08 (pase 30)
+
+- ⛔ **Vender un proyecto de ingeniería de conformidad del art. 36 a un cliente que no usa contratos inteligentes.** Es la mayoría del mercado europeo de espacios de datos. El entregable correcto es la Receta 53.
+- ⛔ **Construir el comprobador sobre `crytic/slither` o `trailofbits/slither-mcp` y entregarlo como servicio.** Son **AGPL-3.0** (34.523 B · `0d96a4ff68ad` y 34.522 B · `4df3c306ddda`). El servicio contagia. Hay dos alternativas **MIT** medidas en este pase.
+- ⛔ **Usar `OpenZeppelin/contracts-wizard` u `openzeppelin-skills` como parte de un entregable cerrado creyendo que «OpenZeppelin es MIT».** **La librería es MIT; el generador y las skills son AGPL-3.0.** Mismo propietario, licencias opuestas.
+- ⛔ **Un motor de conformidad con dos valores de verdad.** Sin norma armonizada no hay oráculo; un motor binario no se equivoca, **inventa el estándar**.
+- ⛔ **Tratar `NOASSERTION` de la API como «sin licencia».** `INESCTEC/dataspace-audit-logger` sale NOASSERTION y es Apache-2.0 íntegro detrás de 31 líneas de preámbulo.

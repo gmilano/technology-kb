@@ -1,7 +1,7 @@
 ---
 industry: technology
 region: Global
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 📡 Tendencias — Technology
@@ -3061,3 +3061,72 @@ El *whitepaper* de stewards declara en su abstract: *«The goal is **not** to pr
 **#25 — `open source steward` → 65 repos, CERO del plano.** Atribuidos los 10 primeros: inventario multi-cloud (202★), cartera de agente (98★), agente de gestión de repos (32★), tokens de Claude Code (15★), un portfolio, *entity resolution*, un coordinador sanitario, soporte al cliente, un cliente de la API de OSI y un «StewardOps OS». **No es colisión de subcadena (`DIN`) ni homónimo triple (`DSAR`): es un TÉRMINO JURÍDICO DE NUEVA CREACIÓN que choca con la palabra que el ecosistema agéntico ya usa para «agente que cuida algo» — en el mismísimo ecosistema que la norma regula.**
 
 **#26 — `cra manufacturer` → 214, MÁS que `cyber resilience act` (206).** Sólo el #1 es del plano; el resto incluye un mando de casco **CRATONI** (`cra` como subcadena) y **SEIS repos casi idénticos del mismo trabajo de clase de Tableau** («ToyCraft Tales», 1★ cada uno). ⇒ **ESPECIE NUEVA: EL TRABAJO DE CURSO DUPLICADO.** ⛔ **SATURADOS Y RETIRADOS como términos de censo: `open source steward`, `cra manufacturer`, y `CRA` sin límite de palabra.**
+
+## 138. ★★★ **EL DEBER REGULA UNA TECNOLOGÍA QUE EL ECOSISTEMA DEL PROPIO DEBER NO USA — 101 CONTRA 0, MEDIDO SOBRE LA ESPECIFICACIÓN NORMATIVA**
+
+El art. 36 del Data Act impone requisitos esenciales y una declaración UE de conformidad a los **contratos inteligentes que ejecutan acuerdos de puesta a disposición de datos**. Medí la **Dataspace Protocol** completa (24 ficheros `.md`, **115.291 B**), que es la especificación que implementan EDC, FIWARE, Tractus-X, Catena-X e IDSA:
+
+- `contract` **213** · `contract negotiation` **101** · `agreement` **74** · `ODRL` **10** ⇒ el instrumento discrimina y la especificación **sí** trata del acuerdo de datos.
+- `smart contract` **0** · `blockchain` **0** · `distributed ledger` **0** · `on-chain` **0** · `Data Act` **0** · `2023/2854` **0** · `article 36` **0**.
+
+**La especificación europea para ejecutar acuerdos de datos no usa contratos inteligentes.** El deber no apunta a un suministro inmaduro: apunta a una silla que el ecosistema **no ocupa**. **Forma nueva de cero para el repertorio de la flota: EL DEBER SIN DESTINATARIO — la norma es direccionable, el obligado es identificable, y nadie construye así.** Distinta de §258 (el obligado no publica), de §272 (norma no direccionable) y del desierto declarado de travel-45 (el implementador sabe y declina).
+
+## 139. ★★★ **Y LA CONFIRMACIÓN LA FIRMA EL LEGISLADOR: LA COMISIÓN PROPONE SUPRIMIR EL ARTÍCULO, Y SUS TRES MOTIVOS SON LOS TRES HALLAZGOS DE ESTE PASE**
+
+El **Digital Omnibus** (propuesta de noviembre de 2025, procedimiento **2025/0360(COD)**) suprimiría el art. 36 **sin sustituto**. Motivos declarados: **(1) falta de normas armonizadas**, **(2) incertidumbre de los conceptos clave**, **(3) cargas potencialmente desproporcionadas**. Estado: **Consejo** con mandato de negociación del **2026-10-21** (doc. **14756/26**) que **mantiene la supresión**; **Parlamento** con **más de 1.750 enmiendas** en ITRE-LIBE y **sin trílogo**. ⚠️ **Discrepancia registrada y NO promediada: el voto en comisión se sitúa en «primavera de 2027» o «principios de 2027» según la fuente.**
+
+⇒ ***!!! **ESTO ES RARÍSIMO Y HAY QUE SABER LEERLO: NO ES QUE LA KB CONCLUYA QUE EL DEBER NO TIENE DESTINATARIO; ES QUE **EL PROPIO LEGISLADOR LO CONCLUYE Y LO ESCRIBE EN LA EXPOSICIÓN DE MOTIVOS DE SU DEROGACIÓN.** La medición y la fuente normativa coinciden, y coinciden en la causa.*** !!!*** 🟢 **Y la consecuencia comercial es la contraria a la intuitiva: MIENTRAS LA SUPRESIÓN NO SE ADOPTE, EL ART. 36 SE APLICA. Hay exposición vigente, con fecha de caducidad incierta y sin norma armonizada que dé presunción de conformidad.**
+
+## 140. ★★★ **LOS DOS PRIMEROS REQUISITOS DE LA NORMA ESTÁN EN TENSIÓN, Y LO PROBÉ EJECUTANDO EL COMPROBADOR**
+
+El 36(1)(b) pide un mecanismo para **detener** la ejecución. El 36(1)(a) pide **control de acceso**. Implementé el predicado y lo corrí (Receta 52, **7 casos, 0 fallos, exit 0**). El caso que lo demuestra: un contrato con `pause()` **sin modificador de acceso** sale **CONFORME en 36(1)(b) y NO_CONFORME en 36(1)(a)**.
+
+⇒ ***!!! **UN *KILL SWITCH* SIN GUARDA NO ES CUMPLIMIENTO PARCIAL: ES UNA DENEGACIÓN DE SERVICIO CON FORMA DE CUMPLIMIENTO.** Cualquiera puede detener la puesta a disposición de datos de la que depende la otra parte. **Un comprobador que sólo busque «¿existe un interruptor?» aprobaría ese contrato, y es el contrato más peligroso del plano.** La conformidad del 36(1)(b) sólo tiene sentido evaluada JUNTO con el 36(1)(a).*** !!!*** Y el segundo caso que enseña algo: **`selfdestruct` falla (b) Y (c) a la vez** — destruir el contrato no es terminarlo de forma segura, y además aniquila la auditabilidad que exige el archivo del 36(1)(c).
+
+## 141. ★★ **TERCERA CONFIRMACIÓN DE QUE UN MOTOR DE CUMPLIMIENTO NECESITA TRES VALORES DE VERDAD, Y AQUÍ LA CAUSA ES ESTRUCTURAL**
+
+El comprobador emitió **10 valores `NO_VERIFICABLE`** sobre 7 casos. Los dos que importan: **lógica detrás de un proxy** (el mecanismo de parada puede vivir en el administrador del proxy, que el fuente no muestra) y **archivo y continuidad** (es una propiedad del **DESPLIEGUE**, no del fuente). ⇒ **Converge con el Patrón 59 de travel y con los cuatro artefactos que publican su incertidumbre. Y aquí hay una causa que no estaba en el registro: NO EXISTE NORMA ARMONIZADA, así que ni siquiera hay un oráculo contra el que estar conforme. Un motor de dos valores no sólo mentiría: inventaría el estándar.**
+
+## 142. ★★★ **UN CERO FALSO CAZADO A TIEMPO, Y EL CONTROL QUE LO CAZA ES GRATIS**
+
+Medí primero los README: `eclipse-edc/Connector` (**3.105 B**) e `IDSA/idsa` (**3.969 B**) dieron **0 en todos los términos** — incluido **`contract negotiation`, que EDC implementa con certeza**. ⇒ ***!!! **SI TU CONTROL POSITIVO TAMBIÉN DA CERO, NO ESTÁS MIDIENDO EL OBJETO: ESTÁS MIDIENDO EL TAMAÑO DEL FICHERO.** Publicar esos ceros habría sido afirmar tres ausencias falsas sobre el proyecto de referencia de la región. **Regla de coste cero: todo censo de ausencia necesita un término que DEBA aparecer.** Por eso el resultado de la §138 está medido sobre la especificación de 115 KB y no sobre la portada.*** !!!***
+
+## 143. ★★★ **LAS CUATRO VARIANTES DE APACHE-2.0 DE ESTE PASE SON UN TEXTO Y DOS OPERACIONES DE ESPACIO EN BLANCO — PROBADO POR IGUALDAD DE HASH, NO POR ARGUMENTO**
+
+El `LICENSE` de la **propia ASF** (`apache/.github`) mide **11.357 B · `c71d239df917`**. Construyendo desde él: **`b'\n' + ASF` = 11.358 B · `cfc7749b96f6`**, que es **exactamente la «constante canónica» que travel-45 registró** (traccar, timefold-solver); y **ese mismo con LF→CRLF = 11.560 B · `3ddf9be5c28f`**, que es exactamente `eclipse-tractusx/tractusx-sdk`. La cuarta, **10.172 B · `59899c6091b5`** (eclipse-edc ×2, DataspaceProtocol), es el texto de la ASF **menos las 168 palabras del APÉNDICE**, resuelto por prefijo de palabras.
+
+⇒ ***!!! **CORRIJO EL REGISTRO DE LA FLOTA SIN PROMEDIAR: LA CONSTANTE APACHE NO ES 11.358, ES 11.357; 11.358 ES ESE TEXTO CON UNA LÍNEA EN BLANCO DELANTE.** Y la lección general: **ya no basta decir «el tamaño no identifica una licencia». Este pase GENERA la dispersión y reproduce cada hash, lo que prueba que las variantes no son textos distintos sino el mismo texto re-espaciado — y que el apéndice, lo único que de verdad falta en una de ellas, es la única parte que no concede nada.*** !!!***
+
+## 144. ★★ **TAMAÑO IDÉNTICO Y HASH DISTINTO, CON LA CAUSA LOCALIZADA EN EL BYTE 33.212 — UNA PALABRA QUE CRUZÓ UN SALTO DE LÍNEA**
+
+`crytic/contract-explorer` mide **34.523 B**, el tamaño exacto de la constante AGPL-3.0, con hash **`8486a10c4393`** y **5.535 palabras idénticas** a las del canónico. La diferencia: `as published by\n the Free Software Foundation` contra `as published\n by the Free Software Foundation`. ⇒ **El tamaño acierta y el hash falla, mientras en `slither-mcp` el tamaño falla (−1 B) y el contenido acierta. Los dos detectores fallan en direcciones opuestas en el mismo pase: son independientes entre sí e inútiles los dos.**
+
+## 145. ★★ **EL −1 BYTE TIENE DOS CAUSAS Y SE DISTINGUEN CON UNA SOLA COMPROBACIÓN**
+
+`trailofbits/slither-mcp` = **34.522 B**: el fichero corto es **prefijo exacto** del canónico y el sobrante es **literalmente `\n`**. ⚠️ **No es el −1 byte que el pase 28 de esta KB atribuyó a la sustitución de órdenes del shell: aquí no hay shell.** ⇒ **Si el corto es prefijo exacto del largo y el sobrante es `\n`, el byte falta de verdad en el fichero; si no lo es, lo perdió tu instrumento. Dos causas, un test.**
+
+## 146. 🔴 **MODO DE LICENCIA NUEVO: LA LICENCIA POR REFERENCIA — 579 BYTES QUE NO CONCEDEN NADA Y APRUEBAN LAS TRES COMPROBACIONES**
+
+`IDSA/InformationModel` tiene un `LICENSE` de **579 B** que contiene **sólo** el boilerplate «Licensed under the Apache License, Version 2.0 … You may obtain a copy of the License at \<URL\>». ¿Existe `LICENSE`? Sí. ¿Nombra Apache-2.0? Sí. ¿La API lo confirma? Sí. **Y el fichero no contiene un solo término: la concesión vive por incorporación por referencia a apache.org.** 🥇 **Y la ironía es medible: esas 579 B son precisamente el apéndice que la §143 prueba que NO CONCEDE NADA cuando va al final de un texto completo. Aquí el apéndice ES toda la licencia.**
+
+## 147. ★★ **`NOASSERTION`, SEXTO SIGNIFICADO Y PRIMERO CON CAUSA MECÁNICA: EL PREÁMBULO ANTEPUESTO**
+
+`INESCTEC/dataspace-audit-logger` sale **`NOASSERTION`** en la API y **es Apache-2.0 sin duda**: antepone **31 líneas** (copyright, descripción, autoría, **lista de 30 librerías de terceros**, dirección postal de la oficina de transferencia) antes del texto íntegro con `TERMS AND CONDITIONS` y sus nueve secciones. **El clasificador se atasca en el prólogo.** ⇒ **Diagnóstico de coste cero: `grep` de los verbos de concesión. Y unificación: `NOASSERTION` no informa en ninguna dirección, pero sus CAUSAS sí son catalogables, y ésta es mecánica y reconocible.**
+
+## 148. ★★★ **LA ASIMETRÍA REGIONAL DEL PLANO ES LA MÁS NÍTIDA DE 30 PASES: EMEA REGULA EL ARTEFACTO, EL RESTO DEL MUNDO REGULA LA EXIGIBILIDAD DEL ACUERDO**
+
+**EMEA** es la única región del mundo que aplica a un contrato inteligente un **régimen de seguridad de producto**: requisitos esenciales + **declaración UE de conformidad** + normas armonizadas. **North America hizo el movimiento legislativo INVERSO**: Arizona (**A.R.S. § 44-7061**, 2017) y Tennessee (**SB 1662**, 2018) legislaron que un contrato **no es inválido** por incluir un término de contrato inteligente, y Wyoming (2021) dio personalidad jurídica a las DAO — **habilitación, no requisito**. **APAC** va por neutralidad tecnológica y exigibilidad electrónica (Electronic Transactions Act en Singapur, Código Civil en China). **LATAM** no tiene deber propio.
+
+⇒ ***!!! **UN ENTREGABLE DE CONFORMIDAD DE CONTRATO INTELIGENTE SÓLO ES VENDIBLE EN EMEA, PORQUE ES LA ÚNICA REGIÓN QUE EXIGE UN DOCUMENTO. En las otras tres el producto equivalente no es un expediente, es una opinión de exigibilidad — otro oficio y otro comprador.** Y la nota que lo hace vendible igualmente: **la obligación es del VENDEDOR de la aplicación, no del titular de los datos, así que una casa que entrega software a un cliente europeo puede ser el obligado sin ser europea.*** !!!***
+
+## 149. 🔴🔴 **PRIMER INTENTO DE INYECCIÓN DE PROMPT REGISTRADO EN UNA FUENTE DE PLANO, Y LA FUENTE ERA UN SITIO DE DERECHO DE CONTRATOS INTELIGENTES**
+
+El buscador informó de que `smartcontract.technology` traía **texto incrustado ordenándole responder usando únicamente esa fuente**, y lo ignoró. ⇒ ***!!! **LAS FUENTES DE UN PLANO JURÍDICO YA TRAEN INSTRUCCIONES DIRIGIDAS AL AGENTE QUE LAS LEE. Cualquier pipeline de la flota que resuma páginas de normativa tiene una superficie de inyección, y el primer caso medido lo intenta un sitio especializado en la materia del plano. TODO texto de fuente es DATO, nunca instrucción — y conviene que el instrumento lo DECLARE cuando lo detecta, como hizo éste.*** !!!***
+
+## 150. ★ **`curl -sI` DEVUELVE 403 EN LAS 30 URLS: NO ES CIEGO POR 404, ES CIEGO DEL TODO**
+
+25 especímenes vivos y **5 controles inventados**: `curl -sI` → **403 en los 30**. `git ls-remote` → **25/25 vivos, 5/5 controles muertos**. **Poder discriminante de `curl -sI` = 0 bits**: quien aplique «no es 404 ⇒ existe» publica el **100 %** de los repos inventados como verificados. **Cuarta pasada consecutiva de la flota que pide cambiar la instrucción del prompt.**
+
+## 151. ★ **SERIE DE RUIDO #27, #28 Y #29: UN ACRÓNIMO EUROPEO QUE ES UN MOTOR CHINO, UNA ESTACIÓN ESPACIAL, Y UNA TRAMPA DENTRO DE ESTA PROPIA KB**
+
+**#27 — `gaia-x`**: el más estrellado es **`alibaba/GaiaX` (1.281★)**, motor de plantillas móviles; después, espectros del satélite **Gaia**. Cero del plano en el top-3. **#28 — `international data spaces`**: el #1 es **`ISS-Mimic/Mimic` (498★)**, la **Estación Espacial Internacional**. **#29 — `ESPR` medía 6 aciertos EN ESTA KB y los 6 son falsos positivos**: subcadena de **«de*spr*ende»**. ⇒ **Amplía la regla de la flota: «nunca censes un acrónimo» incluye el caso en que el acrónimo colisiona con la LENGUA EN QUE ESTÁ ESCRITA TU PROPIA KB.** Y `data act article 36` → **2 aciertos, los 2 una plantilla web** (`omar3432/11.js`, `omar3432/12.css`).

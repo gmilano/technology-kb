@@ -1,7 +1,7 @@
 ---
 industry: technology
 region: Global
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 🗺️ Mapa de mercado — Technology
@@ -893,7 +893,7 @@ inicio del archivo):
 (ley de reemplazo SB 26-189 citada para 2027-01-01 por unas, *enforcement* suspendido pendiente del
 litigio *xAI v. Weiser* por otras). **No se cita como obligación vigente.**
 
-### ★★★ El dato que convierte esto en proyecto: **el propio Estado auditó al regulador y lo encontró inefectivo**
+##### ★★★ El dato que convierte esto en proyecto: **el propio Estado auditó al regulador y lo encontró inefectivo**
 
 La **auditoría del Contralor del Estado de Nueva York de diciembre de 2025** sobre cómo el **DCWP**
 hace cumplir la Local Law 144 (período jul-2023 a jun-2025) concluyó que la ejecución es
@@ -1067,6 +1067,21 @@ dice en vez de disimularlo.**
 ★★★ **Y LA CONCLUSIÓN QUE SALDA LA DEUDA: CANADÁ NO TIENE CONTRAPARTIDA DEL CRA, Y NO ES UN RETRASO — ES OTRO EJE.** C-8 regula **a quien OPERA** sistemas críticos; el CRA regula **a quien PONE EN EL MERCADO** un producto. **No se solapan: un estudio que entrega software a un cliente canadiense no adquiere deberes de producto, y el deber aterriza en el cliente-operador.** Es la inversa exacta de EMEA, donde el deber aterriza en quien embarca. ⛔ **ÍTEM CERRADO: la deuda de Canadá NO se renueva.**
 
 🔴 **Y EL DATO QUE HACE VENDIBLE LA REGIÓN A PESAR DE NO TENER DEBER:** el CRA **sigue al mercado, no al domicilio**. Un fabricante norteamericano que pone producto con elementos digitales en la UE **es el fabricante del CRA**, con marcado CE y expediente, aunque en su país nada se lo pida. ⇒ **El comprador de este plano en North America no es un responsable de cumplimiento local: es un responsable de EXPORTACIÓN.**
+
+#### Añadido 2026-12-08 (pase 30) — North America · requisitos esenciales del contrato inteligente: **la región hizo el movimiento legislativo INVERSO al europeo — legisló que el contrato inteligente NO ES INVÁLIDO, no que deba cumplir requisitos**
+
+**El dato que ordena la región en este plano:** North America **no tiene** requisitos esenciales, **no tiene** declaración de conformidad y **no tiene** normas armonizadas para contratos inteligentes. Lo que tiene es lo contrario: **estatutos de habilitación**.
+
+- **Arizona** — **A.R.S. § 44-7061** (enmienda de **2017** a su ley de transacciones electrónicas): un contrato **no es inválido** por el solo hecho de incluir un término de contrato inteligente. ⚠️ **Elimina una objeción —la presencia de código— y NO convierte el código en contrato.**
+- **Tennessee** — **SB 1662** (**2018**): «*No contract relating to a transaction shall be denied legal effect, validity, or enforceability solely because that contract is executed through a smart contract*».
+- **Wyoming** — el **DAO Supplement** (**2021**) da personalidad jurídica a las DAO y hace vinculante la gobernanza por contrato inteligente frente a sus miembros. ⚠️ **Se describe mejor como estatuto de ENTIDAD que como estatuto de exigibilidad general.**
+- **Base transversal** — **UETA** (Uniform Law Commission, 1999), adoptada en forma sustancialmente similar en **todos los estados salvo Nueva York**; **ESIGN** como ley federal por defecto en comercio interestatal.
+
+🔴 **Y el límite que las fuentes subrayan:** los estatutos **no resuelven el fondo**. Las defensas ordinarias —falta de acuerdo, fraude, error— **siguen disponibles**, y el que un acuerdo sea un contrato inteligente **no le da fuerza legal automática**.
+
+**La oportunidad que se desprende, y es de otro oficio que la europea:** en EMEA el entregable es un **expediente de conformidad**; aquí es una **opinión de exigibilidad y de asignación de riesgo**. ⇒ ***!!! **NO INTENTES VENDER AQUÍ EL ENTREGABLE EUROPEO: NO HAY DOCUMENTO QUE UN REGULADOR EXIJA, ASÍ QUE NO HAY COMPRADOR OBLIGADO.** Lo que sí hay es un comprador **voluntario**: el que firma software contra una contraparte europea. **Y ahí la noticia es portante: la obligación del art. 36 recae en el VENDEDOR de la aplicación, no en el titular de los datos ⇒ una casa estadounidense que entrega una aplicación con contratos inteligentes a un cliente europeo PUEDE SER EL OBLIGADO sin ser europea.*** !!!***
+
+⚠️ **Hueco declarado:** las fuentes no aportaron novedades de **2026**; lo publicado es de 2025 o anterior. **Canadá NO medido en este plano.** Y no se midió si algún estado ha legislado requisitos (en vez de habilitación) desde 2025.
 
 ### EMEA
 
@@ -1764,7 +1779,7 @@ del propio COM(2026) 500 final) ni `arxiv.org` ni `ww2.arb.ca.gov`. **Ni la Dire
 Reglamento Delegado 2024/1364 fueron leídos en forma primaria.** Las cifras de esta sección
 provienen de resúmenes de búsqueda **sobre** documentos de la Comisión y del Consejo, no de los
 documentos.
-### El control experimental está DENTRO de una sola jurisdicción, y es la evidencia más fuerte del pase
+##### El control experimental está DENTRO de una sola jurisdicción, y es la evidencia más fuerte del pase
 
 Mismo legislador, mismos productos, mismo año:
 
@@ -1788,7 +1803,7 @@ Lo que el Omnibus **no** movió, y sigue en fecha original: prohibiciones, regla
 transparencia del **Art. 50**, alfabetización en IA, sanciones, y el **marcado legible por máquina
 para sistemas generativos del 2026-12-02 — es decir, HOY**.
 
-### Y la transposición está incompleta, lo cual **agrava** el problema en vez de aliviarlo
+##### Y la transposición está incompleta, lo cual **agrava** el problema en vez de aliviarlo
 
 Según el seguimiento de práctica profesional (Faegre Drinker, actualización de **octubre de 2026**)
 y un recuento de practicantes:
@@ -1806,7 +1821,7 @@ puede invocar efecto directo contra el Estado mientras el proveedor queda en la 
 diferencia de que la 85/374 NO cubre software**. **Eso no es un período de gracia: es
 incertidumbre sobre cuál de dos regímenes se te aplica, resuelta cliente por cliente.**
 
-### La forma de la oportunidad
+##### La forma de la oportunidad
 
 Vender **el expediente de defensa**, no cumplimiento: bajo el **Art. 9** el tribunal puede ordenar
 exhibir evidencia y bajo el **Art. 10** la defectuosidad **se presume** si no se exhibe. El
@@ -1828,7 +1843,7 @@ componente del entregable.** Si no está escrito, por defecto es quien integró.
 
 **El estado real de la transposición:** sólo un puñado de Estados había notificado transposición completa al vencer el plazo, y se abrieron procedimientos de infracción contra **dieciocho** países (⚠️ el **año** del anuncio del 25 de septiembre no está explícito en las fuentes alcanzadas: **verificar antes de citar**). ⇒ **el entregable no es «cumplir la directiva», es un conmutador de 27 leyes nacionales**, y la divergencia es hoy mayor que antes del plazo.
 
-### ★ El caso que explica por qué no hay herramienta de puntuación: **la Comisión vetó el índice nacional**
+##### ★ El caso que explica por qué no hay herramienta de puntuación: **la Comisión vetó el índice nacional**
 
 Francia construyó el único índice calculado del plano y **los teléfonos quedaron fuera**:
 
@@ -1898,7 +1913,7 @@ alcanzan **a todos los trabajadores**, no sólo a los de plataforma; otras, a to
 realiza trabajo de plataforma esté o no asalariada. **Es la discrepancia más cara de la región y hay
 que resolverla contra el texto antes de cotizar alcance.**
 
-### El estado de transposición, y es un mapa de obligaciones distintas, no un vacío
+##### El estado de transposición, y es un mapa de obligaciones distintas, no un vacío
 
 | Estado | Situación al cierre de este pase | Precursor nacional |
 |---|---|---|
@@ -1913,7 +1928,7 @@ que resolverla contra el texto antes de cotizar alcance.**
 pase** (instrumento 8 de travel 40). **No sustituyen al texto legal y no los presento como tal, pero
 son un artefacto verificable y no una afirmación de prensa.**
 
-### ★★ La asimetría de la región, y es la inversa de la de North America
+##### ★★ La asimetría de la región, y es la inversa de la de North America
 
 **Aquí hay DOS capas de deber superpuestas y hay que no confundirlas** — es el error de propuesta más
 caro de EMEA en este plano, igual que el S2/Directiva de travel 40:
@@ -2110,6 +2125,35 @@ y es el que decide si esto es un mercado o un cumplimiento formal.**
 🔴 **CONFLICTO QUE NO SE PROMEDIA Y CAMBIA EL CLIENTE:** mayoría de despachos ⇒ **fabricante primero**, con importador y distribuidor limitados a **verificar** el marcado CE y los documentos del **art. 20(2)**; un comentario vinculado a **OpenSSF** ⇒ **importadores y distribuidores son el principal responsable** al poner el producto en el mercado de la UE. **Y la regla de conmutación es la que más afecta a un estudio: quien vende bajo su propia marca o MODIFICA SUSTANCIALMENTE asume los deberes del fabricante.**
 
 **Contexto de mercado de la región** (secundario): IDC proyecta **319.000 M USD** de gasto en IA en EMEA en 2026 (+19,2 % interanual); Accenture vía WEF: **56 %** de las grandes organizaciones europeas **aún no ha escalado** una inversión transformadora en IA. **BCLP registra dudas sobre si la UE mantendrá el ritmo de su agenda tecnológica tras los pasos para retrasar ciertas fases (sobre todo en IA)** ⇒ ⚠️ **el riesgo regulatorio de esta región ya no es sólo «llega una norma»: es «la norma se mueve».**
+
+#### Añadido 2026-12-08 (pase 30) — EMEA · requisitos esenciales del contrato inteligente: **la única región del mundo que aplica SEGURIDAD DE PRODUCTO a un contrato inteligente — y su propio legislador está suprimiendo el artículo por los motivos que esta KB acaba de medir**
+
+**EMEA es el plano, y es el plano completo:** el **art. 36 del Reglamento (UE) 2023/2854 (Data Act)**, aplicable desde el **2025-09-12**, impone a los contratos inteligentes que ejecutan acuerdos de puesta a disposición de datos un régimen de **requisitos esenciales + declaración UE de conformidad + presunción por normas armonizadas**. **Es la arquitectura del marcado CE aplicada a CÓDIGO.** Requisitos: **(a)** robustez y control de acceso; **(b)** terminación e interrupción seguras —mecanismo para terminar la ejecución continuada y **funciones internas que reinicien o detengan la operación**—; **(c)** archivo y continuidad de los datos; y **coherencia con el acuerdo**. Obligado: el **vendedor** de la aplicación, o el **desplegador profesional** si no hay vendedor; **excluido el desarrollo interno exclusivo**.
+
+##### El estado de la norma armonizada, que es lo que decide si hay presunción de conformidad
+
+- Petición de normalización **M/614**, **aceptada por CEN, CENELEC y ETSI en julio de 2025**, con **7 entregables**. Trabajo en **CEN/CENELEC JTC 25** y **ETSI TC DATA**.
+- **EN 18235-1:2026** publicada en **marzo de 2026**. ⚠️ **NO está confirmado que cubra contratos inteligentes y no se afirma aquí.**
+- Una guía de cumplimiento declara que **a 2026-07-25 ninguna fuente oficial identifica una norma armonizada del art. 36 citada en el DOUE, ni una especificación común adoptada**. ⚠️ **Fuente única y con meses de antigüedad.**
+- La Comisión **puede** adoptar **especificaciones comunes** en lugar de la norma (vía Bundesnetzagentur).
+- ⇒ 🔴 **Sin norma armonizada no hay presunción de conformidad: el obligado tiene que demostrar el cumplimiento por sí mismo. Eso es trabajo facturable, y es el único de este plano.**
+
+##### 🔴🔴 Y el hecho que cambia la forma del negocio: el legislador propone SUPRIMIR el artículo
+
+El **Digital Omnibus** (propuesta de la Comisión de **noviembre de 2025**, procedimiento **2025/0360(COD)**) **suprimiría el art. 36 sin sustituto**. Motivos declarados: **falta de normas armonizadas**, **incertidumbre de los conceptos clave** y **cargas de cumplimiento potencialmente desproporcionadas**.
+
+- **Consejo:** mandato de negociación del **2026-10-21**, documento **14756/26**, que **mantiene la supresión**. El Consejo declara que la negociación con el Parlamento sólo puede empezar cuando el Parlamento adopte su posición.
+- **Parlamento:** ITRE-LIBE sobre **más de 1.750 enmiendas** al informe de junio de 2026. ⚠️ **DISCREPANCIA REGISTRADA Y NO PROMEDIADA: «primavera de 2027» según una fuente, «principios de 2027» según otra.**
+- **Sin trílogo abierto.**
+- 🟢 **MIENTRAS LA SUPRESIÓN NO SE ADOPTE, EL ART. 36 SE APLICA.**
+
+##### ★★★ La medición que explica la supresión mejor que la exposición de motivos
+
+Medí la **Dataspace Protocol** entera (`eclipse-dataspace-protocol-base/DataspaceProtocol`, Apache-2.0, 24 ficheros `.md`, **115.291 B**), la especificación que implementan EDC, FIWARE, Tractus-X, Catena-X e IDSA: **`contract negotiation` 101 · `contract` 213 · `agreement` 74 · `ODRL` 10**, contra **`smart contract` 0 · `blockchain` 0 · `distributed ledger` 0 · `on-chain` 0**.
+
+⇒ ***!!! **EUROPA ESCRIBIÓ UN RÉGIMEN DE SEGURIDAD DE PRODUCTO PARA LOS CONTRATOS INTELIGENTES QUE EJECUTAN ACUERDOS DE DATOS, Y SU PROPIA ESPECIFICACIÓN NORMATIVA PARA EJECUTAR ACUERDOS DE DATOS NO USA CONTRATOS INTELIGENTES. El deber no carece de suministro: CARECE DE DESTINATARIO.** Y eso es exactamente lo que la Comisión escribe, en sus palabras, al derogarlo.*** !!!***
+
+**La forma de la oportunidad, y es la inversa de la de los 29 planos anteriores:** para la mayoría de los clientes europeos el entregable **no es construir la pieza que falta, es el dictamen de NO aplicabilidad** (Receta 53 de `compose/patterns.md`): dos páginas, evidencia reproducible en un minuto, y fecha de revisión atada al procedimiento **2025/0360(COD)**. Para la minoría que **sí** ejecuta acuerdos con contratos inteligentes, el entregable es el **expediente del art. 36** con el comprobador de la Receta 52 — **y con su incertidumbre marcada por fila, porque no hay norma contra la que estar conforme**.
 
 ### APAC
 
@@ -2849,7 +2893,7 @@ artefacto (**evaluación de riesgo y documentación**, no publicación de un coc
 | **Japón** | **AI Promotion Act** | Vigente | **Ley marco SIN sanciones**: coopera y se apoya en la legislación existente. ⚠️ **Las fuentes discrepan incluso en el NOMBRE de la ley** |
 | **Hong Kong** | — | — | Aparece **nombrada** en el *Global Index on Responsible AI 2026* entre las jurisdicciones que abordan discriminación por IA en empleo |
 
-### El único dato cuantificado de la región, y es de un índice, no de un regulador
+##### El único dato cuantificado de la región, y es de un índice, no de un regulador
 
 El **Global Index on Responsible AI: 2026 Report** registra que **35 países** abordan la
 discriminación mediada por IA en **contratación, promoción, despido o gestión algorítmica**, y que
@@ -2861,7 +2905,7 @@ escrito, contra 4 repos de mapeo al deber en todo el open source del mundo.**
 ⚠️ **El informe NO nombra a China continental, Corea ni Japón en esa lista de 35 según lo que pude
 leer; nombra a Hong Kong. No completo la lista por inferencia.**
 
-### 🔴 EL HUECO DE ESTA REGIÓN, DECLARADO Y NO DISIMULADO
+##### 🔴 EL HUECO DE ESTA REGIÓN, DECLARADO Y NO DISIMULADO
 
 **NO CORRÍ NINGUNA CONSULTA EN CHINO, JAPONÉS, COREANO NI ÁRABE.** Es **exactamente** el hueco que
 healthcare 22 encontró decisivo en APAC y que travel 40 volvió a declarar abierto. **En este plano
@@ -3071,6 +3115,17 @@ plataformas. **Declarado como hueco de COBERTURA, no como ausencia de deber.**
 **Adopción (secundaria, y favorable):** Forrester sitúa a **Singapur, Australia, Nueva Zelanda y Corea del Sur por delante de la mayoría de países de Norteamérica y Europa** en adopción empresarial de IA. ⚠️ **Pero la soberanía del dato es fricción recurrente: las reglas de almacenamiento local chocan con sistemas que asumen flujo transfronterizo libre.**
 
 ⚠️ **HUECOS DECLARADOS DE LA REGIÓN, por si alguien los confunde con cobertura:** no se midió artefacto abierto del plano del actor en **Japón, China, India, Singapur, Australia, Taiwán, Hong Kong ni Nueva Zelanda**. **Es resultado de no haber buscado por país, no ausencia probada.** El único medido es el coreano.
+
+#### Añadido 2026-12-08 (pase 30) — APAC · requisitos esenciales del contrato inteligente: **neutralidad tecnológica en las tres grandes, y en China una prohibición de cripto que bloquea de hecho el contrato inteligente en cadena pública**
+
+**Ninguna de las tres grandes jurisdicciones impone requisitos esenciales ni declaración de conformidad.** La vía es la **exigibilidad por neutralidad tecnológica**.
+
+- **Singapur** — régimen **tecnológicamente neutro**: la exigibilidad de un contrato inteligente se ancla en las reglas de registros electrónicos de la **Electronic Transactions Act**, y 🔴 **los tribunales NO se han pronunciado de forma directa sobre contratos inteligentes** (guía Chambers 2026, Drew & Napier). Los servicios de *payment token* van por la **Payment Services Act**. ⚠️ **Y el dato que importa para este plano: su régimen de protección de datos NO es equivalente al RGPD**, lo que complica los contratos inteligentes que toquen datos personales. El *sandbox* de la MAS se cita como modelo replicado en la región.
+- **China** — vía **Código Civil** (las reglas de contrato pueden gobernar un contrato inteligente cuando las partes quieren vincularse) **más** la prohibición de cripto. ⇒ ***!!! **LA CONSECUENCIA TÉCNICA, Y ES ESPECÍFICA Y DURA: LA PROHIBICIÓN LIMITA FUERTEMENTE LOS CONTRATOS INTELIGENTES EN CADENA PÚBLICA PORQUE LAS COMISIONES DE EJECUCIÓN SE PAGAN EN CRIPTO. No es una restricción jurídica sobre el contrato: es una restricción sobre el COMBUSTIBLE que lo ejecuta.*** !!!*** Un aviso del PBOC con efecto en **febrero de 2026** mantiene prohibidos el intercambio y la minería.
+- **Japón** — reforma aprobada por la Dieta en **julio de 2026** que traslada la regulación del cripto a la **FIEA**, tratándolo como producto financiero distinto de los valores; las *stablecoins* siguen bajo la Payment Services Act. ⚠️ **Una fuente afirma que Japón reconoce los contratos inteligentes como vinculantes «bajo ciertas condiciones» y NO cita estatuto: no se adopta.**
+- **Marco regional de IA**, por si el encargo lo cruza: la **AI Framework Act** coreana y la ley vietnamita (que alcanza a empresas extranjeras) son marcos vinculantes basados en riesgo; China va por reglas específicas; Japón prioriza estrategia antes que legislación.
+
+🔴 **HUECO DECLARADO Y ES GRANDE: ninguna fuente abordó las reglas de COMPARTICIÓN DE DATOS aplicadas a contratos inteligentes en estas tres jurisdicciones.** Es el equivalente exacto del art. 36 y **no se midió si existe**: es **medición no realizada, NO ausencia**. ⚠️ Y la calidad de fuente de esta región en este plano es la peor de las cuatro: **blogs comparativos y sitios de agregación**; descarté estadísticas de un sitio (`coinlaw.io`) por no fiables. **India, Corea, Australia e Indonesia no medidos en este plano.**
 
 ### LATAM
 
@@ -3866,7 +3921,7 @@ no es el de LATAM solo.
 
 ⚠️ **NO CITAR**: la afirmación de que la región es el segundo productor de residuos electrónicos tras EE.UU. aparece en un extracto **corrompido** de la propia iniciativa mexicana y no se pudo confirmar.
 
-### Suministro LATAM: **uno, y es el mejor activo técnico de su tipo en el plano**
+##### Suministro LATAM: **uno, y es el mejor activo técnico de su tipo en el plano**
 
 `danielcamposramos/sony-bravia-linux` — **GPL-2.0**, 16★, creado 2026-09-13, empujado 2026-11-30 — se describe literalmente como *right-to-repair revival* de televisores BRAVIA pre-Android. Es **el único repo del plano con licencia copyleft clásica explícita** y uno de los cinco nacidos en 2026. **GPL-2.0 ⇒ referencia y aprendizaje sí; empotrado en entregable propietario, no.**
 
@@ -3919,7 +3974,7 @@ hay norma en vigor localizada en esos tres países.** **Oferta regional de códi
 **El hallazgo regional del pase, y no es retórica de región emergente: es una asimetría entre derecho
 y capacidad, declarada por el obligado.**
 
-### ★★★ Chile: el derecho de acceso que supera al europeo, y la brecha que el Ministerio publicó
+##### ★★★ Chile: el derecho de acceso que supera al europeo, y la brecha que el Ministerio publicó
 
 La **Ley 21.431** (que modifica el Código del Trabajo para el trabajo en plataformas digitales de
 servicios) establece que, **para efectos de fiscalización**, las empresas deben permitir **el acceso
@@ -3949,7 +4004,7 @@ tercera evaluación ministerial afirma que **«la ley entra en vigor en enero de
 texto publicado indica vigencia diferida al **2022-09-01**. **Dos fuentes, dos fechas. No se cita
 ninguna como firme.**
 
-### El resto de la región: marcos aprobados, transparencia algorítmica PARCIAL
+##### El resto de la región: marcos aprobados, transparencia algorítmica PARCIAL
 
 | País | Instrumento | Lo que cubre de este plano |
 |---|---|---|
@@ -3963,7 +4018,7 @@ ninguna como firme.**
 1990), y del pase 22, donde Brasil fue un hueco de cobertura. **La región no se mueve como bloque y
 este plano lo muestra bien.**
 
-### 🔴 El suministro: la región tiene el derecho y NO tiene la pieza. Se dice así.
+##### 🔴 El suministro: la región tiene el derecho y NO tiene la pieza. Se dice así.
 
 Censo corrido sobre este plano: **ni un repo en español o portugués sobre fiscalización algorítmica
 laboral apareció en ninguna consulta.** `worker surveillance` **0** con ≥10★; `EEOC compliance`
@@ -4169,6 +4224,22 @@ específica. Es deuda de cobertura y se dice.**
 **Contexto de adopción (secundario, y consistente con pases anteriores):** el BID (encuesta de mayo de 2026) reporta que **85 % de las startups cuya actividad principal NO es IA ya usa herramientas de IA generativa**; UBS enumera como obstáculos **brechas de infraestructura, costes altos de implementación, retención de talento e incertidumbre regulatoria**; Baker McKenzie: **ningún país latinoamericano tiene hoy un régimen de IA plenamente maduro y armonizado**, con **Perú** como el más avanzado (reglamento de su ley de IA publicado en septiembre de 2025) y **México** con **más de 60 propuestas legislativas desde 2020 y ninguna aprobada**. **Chile** impulsa **Latam-GPT** (lanzamiento en febrero). AWS, Microsoft y Google expanden centros de datos en **Argentina, Brasil y México**.
 
 ⚠️ **Lo que NO se midió y haría falta para una propuesta regional:** si algún regulador de la región (ANATEL en Brasil, IFT en México) tiene régimen de **seguridad de producto conectado** que pudiera converger con el CRA — **la pregunta no se formuló en este pase y queda nominada**, no respondida.
+
+#### Añadido 2026-12-08 (pase 30) — LATAM · requisitos esenciales del contrato inteligente: **ni deber propio ni suministro — y las dos doctrinas nacionales que SÍ existen dicen, cada una por su lado, que no hace falta legislar**
+
+**La región no tiene requisitos esenciales, ni declaración de conformidad, ni norma armonizada.** Lo que tiene es doctrina, y la doctrina es convergente y explícita.
+
+- **México** — un artículo académico (SciELO México) concluye que **no es necesaria una legislación particular sobre contratos inteligentes: basta adecuar la normativa vigente**, y observa que **aún no existen instrumentos legales que regulen de forma integral y directa esa tecnología**. Protección de datos por **LFPDPPP**. Sin ley federal integral de IA a mediados de 2026, con iniciativas en el Congreso (propuesta de **febrero de 2026**).
+- **Brasil** — **sin legislación específica** de contratos inteligentes, pero con un marco que los admite por **interpretación extensiva**, citando el **Marco Civil da Internet (Lei 12.965/2014)**. 🟢 **Y el dato más útil de la región: los contratos inteligentes YA SE ACEPTAN COMO MEDIO PROBATORIO VÁLIDO, señaladamente en disputas sobre ejecución de obligaciones digitales.** ⇒ **LATAM llega al contrato inteligente por la PRUEBA, no por la conformidad: el camino procesal, no el administrativo.**
+- **IA, por si el encargo lo cruza:** el **PL 2338/2023** brasileño, marco de IA basado en riesgo, fue aprobado por el Senado en **diciembre de 2024** y sigue en la Cámara de Diputados. ⚠️ **Conflicto de fuentes registrado: un sitio afirma que la ley brasileña de IA ya fue aprobada en 2025, lo que contradice al resto. No se promedia; se declara.**
+- **Chile** — la **Ley 21.719** de protección de datos entra en vigor el **2026-12-01**: siete días antes de este pase. Relevante porque un contrato inteligente que toque datos personales chilenos pasa a tener un régimen nuevo.
+- **Uruguay** — primer país de la región en firmar el **Convenio Marco del Consejo de Europa sobre IA** (2025).
+
+🔴 **El suministro es CERO y sin matices, igual que en los pases 26, 28 y 29.** Ningún artefacto abierto latinoamericano del plano apareció en el censo.
+
+⚠️ **Calidad de fuente, declarada sin adornos: en su mayoría blogs comerciales con fechas y detalles inconsistentes.** Las dos piezas sólidas son académicas (SciELO México y una revista jurídica brasileña). **NO MEDIDOS: Colombia, Argentina, Perú.** **Y no se encontró ninguna ley ni acuerdo de compartición de datos entre Brasil y México**, que sería el análogo regional del objeto del art. 36 — habría que ir a ANPD, INAI y diarios oficiales.
+
+**La oportunidad que se desprende:** la región **no compra conformidad** porque nadie la exige. Compra **admisibilidad probatoria** —que el contrato inteligente sostenga una obligación en juicio— y eso es un entregable de **trazabilidad y archivo**, es decir el **36(1)(c)** sin el art. 36. ⇒ **El mismo trabajo técnico, vendido por la puerta del litigio en vez de la del regulador.**
 
 ## Posicionamiento Globant
 
@@ -4416,6 +4487,20 @@ huecos.**
 ⛔ **LO QUE NO HAY QUE PROMETER, Y ES LA MITAD DEL VALOR DE ESTA ENTRADA:** (a) **«conformidad CRA»** — la declara el fabricante bajo su responsabilidad; (b) **«marcado CE»** sobre nada que venga de upstream — la ley lo hace imposible; (c) **«atestación del art. 25»** — el programa **no existe**: la Comisión está *facultada* a crearlo por acto delegado, será **voluntario**, y el propio plazo de la propuesta («Q2 of 2026») **venció hace ~6 meses según su propio README**; (d) cualquier cita de los *whitepapers* como derecho asentado — **son borradores que prohíben expresamente citarse de otro modo.**
 
 ⚠️ **Y EL RIESGO DE POSICIONAMIENTO, DICHO SIN ADORNO: toda la doctrina de este plano la escribe UNA SOLA CASA** (5 de 8 fundamentos son `orcwg/*`, Eclipse Foundation), y **ni la Comisión Europea ni CEN/CENELEC publican guía ni normas armonizadas en GitHub** (controles negativos, los dos muertos). **Un estudio que construya su práctica sobre esa interpretación hereda su riesgo de concentración. Hay que leer el reglamento, no sólo al intérprete — y esta sesión no pudo** (`eur-lex.europa.eu` HTTP 000, 21.º pase consecutivo).
+
+### Añadido 2026-12-08 (pase 30) — posicionamiento en el plano de los requisitos esenciales del contrato inteligente: **el primer plano de 30 donde el entregable principal es DEMOSTRAR QUE EL DEBER NO SE APLICA — y donde el legislador está de nuestro lado del argumento**
+
+**La inversión, dicha sin rodeos.** En los 29 planos anteriores el estudio encontraba un deber con suministro insuficiente y vendía la pieza que faltaba. Aquí el estudio encuentra un deber **sin destinatario**: el art. 36 regula los contratos inteligentes que ejecutan acuerdos de datos, y la especificación europea para ejecutar acuerdos de datos **no usa contratos inteligentes** (`contract negotiation` **101** contra `smart contract` **0**, sobre 115.291 B de especificación normativa).
+
+**Lo que eso significa para una propuesta:**
+
+1. **El entregable de mayor valor inmediato es un dictamen de NO aplicabilidad de dos páginas** (Receta 53). Cliente europeo con espacio de datos sobre EDC, FIWARE o Tractus-X ⇒ el art. 36 **no se activa**, y demostrarlo cuesta una medición reproducible en un minuto. **Cobrar un proyecto de ingeniería de conformidad por este caso es el fracaso de este plano, y es el error que el mercado va a cometer.**
+2. **Para quien SÍ usa contratos inteligentes, el expediente es defendible y no hay competencia.** El censo de la capa del deber es **0 y es RUIDO PURO**: `smart contract conformity` **0**, `declaration of conformity smart contract` **0**, `data act smart contract` **7 y los 7 ruido**, `data act article 36` **2 y los 2 una plantilla web**. **Nadie está vendiendo esto.**
+3. **La pieza técnica ya está construida y es MIT.** `OpenZeppelin/openzeppelin-contracts` (**27.379★**, MIT) implementa literalmente el 36(1)(b) y el 36(1)(a). ⚠️ **Y el aviso de licencia que decide el proyecto: los VERIFICADORES del plano son casi todos copyleft** —`crytic/slither` (6.422★) y `trailofbits/slither-mcp` son **AGPL-3.0**, `Auditware/radar` es **GPL-3.0**— **mientras los dos únicos permisivos son `CoinFabrik/scout-audit` (MIT) y `0xxfu/sother` (MIT)**. Construir el comprobador sobre Slither y servirlo como SaaS **contagia**. **Esta elección es la receta, no un detalle de implementación.**
+4. **El riesgo que hay que poner en la propuesta, no esconder:** el **Digital Omnibus** propone **suprimir el art. 36** y el Consejo mantiene la supresión (doc. **14756/26**). ⇒ **Un proyecto de 18 meses construido sobre este deber puede quedarse sin deber.** El encargo correcto es **corto, documental y con revisión programada**, no una plataforma.
+5. **Y la palanca geográfica que no es obvia:** la obligación recae en el **vendedor de la aplicación**, no en el titular de los datos. ⇒ **Una casa de software NO europea que entrega una aplicación con contratos inteligentes a un cliente europeo puede ser el obligado.** Eso convierte el plano en vendible desde North America y LATAM, aunque allí no haya deber local.
+
+**Lo que NO debemos afirmar nunca**, y está tabulado en la Receta 54: «conforme al art. 36» (no hay norma armonizada contra la que medir), «emito la declaración UE de conformidad» (es un acto de responsabilidad del obligado, y un agente no es un obligado), «tiene *kill switch*, por tanto cumple» (medido: un `pause()` sin guarda es una denegación de servicio con forma de cumplimiento) y, en el sentido inverso y más fácil de cometer, «su conector EDC no cumple el art. 36» (**si no hay contrato inteligente, no aplica**).
 
 ## Market size — addendum del pase 24 (2026-12-05): **el plano con el mejor dato de ADOPCIÓN y el peor dato de GASTO EN CUMPLIMIENTO**
 
@@ -4716,3 +4801,30 @@ trece meses después de la primera etapa, es UNO.**
 | 9 | ★★ **El rider de marca de Cyberismo sobre AGPL-3.0 es pregunta DE ABOGADO y queda abierta** | 36.268 B contra los 34.523 B de la AGPL medidos por la flota; lo añadido es una **política de marca** más un descargo. **Misma forma que la cláusula de Berna de openIMIS (travel-44): una condición añadida a un texto cuyo §7 limita las condiciones añadidas** |
 | 10 | ★ **Regiones y países no medidos en este plano:** Japón, China, India, Singapur, Australia, Taiwán, Hong Kong, Nueva Zelanda; y en LATAM, si ANATEL (Brasil) o IFT (México) tienen régimen de seguridad de producto conectado | **Hueco de cobertura, no ausencia probada.** El único artefacto APAC medido es el coreano. **La pregunta de ANATEL/IFT no se formuló: queda nominada** |
 | 11 | ✅ **CERRADO — Canadá, deuda de 5 pases (24–28)** | **Tomada y saldada en este pase:** Bill C-8, sanción real **2026-06-15** (⚠️ una fuente dice 06-16), **S.C. 2026 c. 9**, crea la **CCSPA**, **promulgada y NO en vigor**, y **el Anexo 2 de operadores designados estaba EN BLANCO a junio de 2026**. **Conclusión estructural: Canadá regula al OPERADOR, no a quien EMBARCA — no es contrapartida del CRA. NO SE RENUEVA** |
+
+## Market size — addendum del pase 30 (2026-12-08): **el primer plano de 30 cuyo número más sólido es un AHORRO POR DEROGAR el deber, publicado por el propio regulador**
+
+**Lo que hay, con su etiqueta de fiabilidad pegada:**
+
+| Cifra | Valor | Fuente y fiabilidad |
+|---|---|---|
+| Ahorro estimado por las exenciones del Digital Omnibus | **~1.000 M EUR** (contratos a medida) + **500 M EUR** (contratos de PYME/SMC) en la UE | Documento de trabajo de los servicios de la Comisión. 🟢 **El número más sólido del plano, y es de PRIMERA MANO — pero mide el ahorro de DEROGAR, no el mercado de CUMPLIR.** |
+| Mercado europeo de contratos inteligentes | **1.800 M USD (2026) → 17.320 M USD (2035)** | Informe de proveedor (`morganreedinsights`). 🔴 **Metodología opaca; se cita con la etiqueta y NO se usa para dimensionar el plano.** Y mide el mercado de la TECNOLOGÍA, no del CUMPLIMIENTO. |
+| Coste de cumplimiento del Data Act para un proveedor de nube | **5.000 EUR inicial + 2.000 EUR anual** | Guía genérica de presupuesto para PYME. ⚠️ **No auditado, no específico del art. 36.** |
+| Peaje regulatorio del art. 36 | **sin cifrar** | — |
+
+⇒ ***!!! **LA FORMA DEL DATO ES NUEVA EN 30 PASES Y HAY QUE DECIRLA ASÍ: EL ÚNICO NÚMERO FIABLE DEL PLANO LO PUBLICA EL REGULADOR PARA JUSTIFICAR QUE EL DEBER SE QUITE. No existe estimación del gasto total de cumplimiento del Data Act, ni —menos aún— de un mercado de conformidad de contratos inteligentes: **no es que el mercado sea pequeño, es que NO EXISTE COMO CATEGORÍA DE INFORME.** Es la **14.ª confirmación consecutiva** de «sin dimensionamiento específico» de esta KB, y la primera en que la ausencia tiene una explicación limpia: **un mercado de conformidad no se forma mientras el deber esté en trámite de derogación.*** !!!***
+
+🟢 **Y la consecuencia de propuesta, que es la útil:** este plano **no se dimensiona, se fecha**. El argumento comercial no es «el mercado vale X», es «el artículo se aplica **hoy**, la presunción de conformidad **no existe** porque no hay norma armonizada, y la derogación **no está adoptada**». Se vende un **dictamen con fecha de revisión**, no una plataforma.
+
+### Gap register — pase 30
+
+- 🔴 **Ningún texto normativo primario leído.** **7.ª pasada consecutiva de la flota.** Sin leer: art. 36 consolidado en EUR-Lex, documento del Consejo **14756/26**, petición de normalización **M/614**, **EN 18235-1:2026**, y el propio Digital Omnibus (**2025/0360(COD)**). Dominios a habilitar: `eur-lex.europa.eu`, `data.consilium.europa.eu`, `digital-strategy.ec.europa.eu`, `standards.cencenelec.eu`, `oeil.secure.europarl.europa.eu`.
+- 🔴 **Un dominio de fuente del plano falló por DNS en este entorno: `data-act-text.com`.** No se leyó el texto del art. 36 de primera fuente; la cita de los requisitos viene de agregadores jurídicos. **Esto es el hueco más importante del pase, porque el predicado que el comprobador de la Receta 52 implementa está leído de fuente secundaria.**
+- ⚠️ **No está confirmado si EN 18235-1:2026 cubre contratos inteligentes.** La fuente la menciona junto a M/614 y eso no basta; no se afirma en ninguna fila.
+- ⚠️ **`EU data act` mide 304 repos en GitHub y NO se atribuyeron.** Medición no realizada, no ausencia.
+- 🔴 **Las reglas de compartición de datos aplicadas a contratos inteligentes en APAC NO SE MIDIERON** (análogo regional exacto del art. 36). Ninguna fuente lo abordó.
+- ⚠️ **No medidos en este plano:** Canadá, India, Corea, Australia, Indonesia, Colombia, Argentina, Perú. **África y el Golfo sin alcanzar por OCTAVA pasada consecutiva de la flota.**
+- ⚠️ **Discrepancia sin promediar:** fecha del voto en comisión del Parlamento («primavera de 2027» / «principios de 2027»); y si la ley brasileña de IA está aprobada o sigue en la Cámara.
+- ⚠️ **No se midió la población de artefactos de ARCHIVO Y CONTINUIDAD (36(1)(c)) como censo propio.** `INESCTEC/dataspace-audit-logger` entró por el censo del espacio de datos.
+- 📌 **Ítems heredados que se arrastran sin ejecutar:** Receta 143 de travel (banco de pruebas `.ddd`); esquema de `rucinpk/driver-hours`; valor probatorio del tacógrafo en Brasil; texto canónico a `Shashank-Sund`; aclaración a `syslab-cl/CIE-O-3.1`; preguntar a HL7 por sus `LICENSE`; licencias de PESOS en Hugging Face (11.ª pasada sin ejecutar); habilitar `hl7.org`; CKP/FICP (17.ª pasada); OFBiz/Dolibarr módulo a módulo; si `Alliance for Energy Innovation, LLC` y `Alliance for Sustainable Energy, LLC` son una entidad o dos (13.ª pasada); `medusajs/medusa` NOASSERTION vs MIT; `apache/ofbiz` citado estando obsoleto.

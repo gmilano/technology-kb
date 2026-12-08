@@ -1,7 +1,7 @@
 ---
 industry: technology
 region: Global
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 🏗️ Repos fundacionales — Technology
@@ -2155,7 +2155,7 @@ importa para un estudio: permisivo y vivo = `openmls` (MIT), `matrix-rust-sdk`, 
 - 🔴 **No hay repo de ningún regulador.** `calprivacy/drop-platform` y `cppa/data-broker-registry` fueron controles negativos y están muertos: **quien OPERA la plataforma no publica código.**
 - ⚠️ **`gh api repos/{owner}/{repo}` sigue fuera de alcance de sesión** (403 de permiso, no 404), así que la *issue* #33 de `f-ck_data_brokers` (28 entradas APAC para JP/KR/SG/HK/TW/NZ) **queda como resultado de búsqueda, NO verificada de primera mano.**
 
-### Pase 29 (2026-12-07) — el plano del **ACTOR**: **el fundamento de este plano es DOCTRINA, lo escribe UNA SOLA casa, y la licencia que la cubre tiene dos textos canónicos**
+## Pase 29 (2026-12-07) — el plano del **ACTOR**: **el fundamento de este plano es DOCTRINA, lo escribe UNA SOLA casa, y la licencia que la cubre tiene dos textos canónicos**
 
 | Repo | Licencia (bytes/sha256 **crudos; controles EXACTOS**) | ★ | Push | Papel |
 |---|---|---|---|---|
@@ -2188,3 +2188,53 @@ importa para un estudio: permisivo y vivo = `openmls` (MIT), `matrix-rust-sdk`, 
 - 🔴 **EL PUENTE DEL ART. 25 NO TIENE BASE JURÍDICA VIGENTE.** Leído del README de `cra-attestations`: la Comisión *«is empowered to adopt delegated acts»* para establecer programas de atestación **voluntarios**. **Sin acto delegado no hay programa.** Y ⚠️ **el propio README sigue diciendo hoy «Our current goal is to create a mature proposal by Q2 of 2026»: el plazo venció hace ~6 meses y no se actualizó.**
 - ⚠️ **LOS DOS *WHITEPAPERS* SON BORRADORES Y PROHÍBEN CITARSE DE OTRO MODO:** *«It is inappropriate to cite this document as anything other than a work in progress.»* **Primera mano sobre el borrador, segunda mano sobre el regulador.**
 - ⚠️ **`gh api repos/{owner}/{repo}` sigue FUERA DE ALCANCE de sesión** (mensaje de permiso, no 404), confirmado otra vez en este pase: **estrellas, forks y `pushed_at` vienen de `search/repositories`, que sí responde.**
+
+## Pase 30 (2026-12-08) — el substrato de los **requisitos esenciales del contrato inteligente** (art. 36 del Data Act): **16 filas reales**, y el substrato está **partido en dos mundos que no se citan**
+
+El plano tiene **dos substratos que no se hablan**: el que **implementa los mecanismos** que el art. 36 exige (y no sabe que el art. 36 existe) y el que **ejecuta los acuerdos de datos** del art. 36 (y no usa contratos inteligentes). **Ningún repositorio pertenece a los dos.** Eso es el plano.
+
+### Tier 1 — El que implementa el mecanismo exigido, sin saber que se le exige
+
+| Repo | ★ | Licencia (leída en bytes) | Relación con el art. 36 |
+|---|---|---|---|
+| [`OpenZeppelin/openzeppelin-contracts`](https://github.com/OpenZeppelin/openzeppelin-contracts) | **27.379** | **MIT** (1.090 B · `20aebc68b11c`) | **La pieza del plano.** `Pausable` (`_pause`/`_unpause`) es literalmente la «función interna que detiene o interrumpe la operación» del **36(1)(b)**; `Ownable`/`AccessControl` son el **36(1)(a)**. Empujado el 2026-12-07. |
+| [`OpenZeppelin/openzeppelin-contracts-upgradeable`](https://github.com/OpenZeppelin/openzeppelin-contracts-upgradeable) | 1.176 | **MIT** (1.090 B · `20aebc68b11c` — **hash idéntico al anterior**) | Variante actualizable: resuelve la **continuidad** del 36(1)(c) por vía de proxy. |
+| [`OpenZeppelin/contracts-wizard`](https://github.com/OpenZeppelin/contracts-wizard) | 296 | ⚠️ **AGPL-3.0** (34.523 B · `0d96a4ff68ad`) | Generador interactivo. **La librería es MIT y el GENERADOR es AGPL.** |
+| [`starknet-edu/kill-switch`](https://github.com/starknet-edu/kill-switch) | 1 | MIT (1.069 B · `5a795f363bdb`) | Implementación mínima y legible de un *kill switch*. Valor pedagógico, no de producción. |
+
+### Tier 2 — El que lo verifica, y es copyleft casi por completo
+
+| Repo | ★ | Licencia (leída en bytes) | Relación con el art. 36 |
+|---|---|---|---|
+| [`crytic/slither`](https://github.com/crytic/slither) | **6.422** | ⚠️ **AGPL-3.0** (34.523 B · `0d96a4ff68ad`) | Analizador estático de Solidity y Vyper: el instrumento natural para comprobar los requisitos esenciales. **AGPL ⇒ servirlo como SaaS de conformidad contagia.** |
+| [`pessimistic-io/slitherin`](https://github.com/pessimistic-io/slitherin) | 376 | **AGPL-3.0** (34.523 B · `0d96a4ff68ad`) | Detectores adicionales de Slither. Es donde se escribiría un detector del 36(1)(b). |
+| [`Auditware/radar`](https://github.com/Auditware/radar) | 153 | **GPL-3.0** (35.149 B · `3972dc9744f6`) | Análisis estático multi-lenguaje. |
+| [`crytic/contract-explorer`](https://github.com/crytic/contract-explorer) | 36 | **AGPL-3.0** (34.523 B · `8486a10c4393` — ⚠️ **mismo tamaño, hash distinto**: ver `repos/trending.md`) | Integración de Slither en VS Code. |
+| [`CoinFabrik/scout-audit`](https://github.com/CoinFabrik/scout-audit) | 49 | **MIT** (1.067 B · `4376c8cd95fc`) | 🟢 **El único verificador permisivo del tier.** Extensible: aquí sí se puede construir un comprobador cerrado y entregable. |
+| [`0xxfu/sother`](https://github.com/0xxfu/sother) | 28 | **MIT** (1.063 B · `e7e26549b6d0`) | Analizador estático basado en Slither, pero relicenciado permisivo. ⚠️ Último empuje 2024-04. |
+
+### Tier 3 — El substrato que SÍ ejecuta acuerdos de datos, y no usa contratos inteligentes
+
+| Repo | ★ | Licencia (leída en bytes) | Relación con el art. 36 |
+|---|---|---|---|
+| [`eclipse-edc/Connector`](https://github.com/eclipse-edc/Connector) | 433 | **Apache-2.0** (10.172 B · `59899c6091b5` — **sin el apéndice**) | El conector de referencia de los espacios de datos europeos: plano de control y de datos. **Es el obligado natural del art. 36 y no tiene contratos inteligentes.** |
+| [`eclipse-dataspace-protocol-base/DataspaceProtocol`](https://github.com/eclipse-dataspace-protocol-base/DataspaceProtocol) | 56 | **Apache-2.0** (10.172 B · `59899c6091b5`) | **La especificación normativa del plano.** Medida entera: `contract negotiation` **101**, `smart contract` **0**. |
+| [`FIWARE/data-space-connector`](https://github.com/FIWARE/data-space-connector) | 61 | **Apache-2.0** (11.357 B · `c71d239df917`) | Distribución integrada de componentes FIWARE + Eclipse. README de 53.587 B con 16 menciones de maquinaria contractual y **cero** de contratos inteligentes. |
+| [`Fraunhofer-AISEC/trusted-connector`](https://github.com/Fraunhofer-AISEC/trusted-connector) | 59 | **Apache-2.0** (11.357 B · `c71d239df917`) | Conector de borde IoT de los International Data Spaces, sobre Spring Boot. |
+| [`eclipse-tractusx/tractusx-sdk`](https://github.com/eclipse-tractusx/tractusx-sdk) | 15 | **Apache-2.0** (11.560 B · `3ddf9be5c28f` — **CRLF**, ver `repos/trending.md`) | Middleware de espacio de datos e industria de Catena-X/Tractus-X. |
+| [`fundacionctic/connector-building-blocks`](https://github.com/fundacionctic/connector-building-blocks) | 13 | ⚠️ **EUPL-1.2** (13.826 B · `469bc06528d4`) | Bloques de construcción sobre EDC. **Licencia nueva para esta KB: copyleft europeo con cláusula de compatibilidad.** |
+| [`Mobility-Data-Space/mds-edc`](https://github.com/Mobility-Data-Space/mds-edc) | 8 | **Apache-2.0** (11.357 B · `c71d239df917`) | Distribución EDC del Mobility Data Space alemán. |
+| [`INESCTEC/dataspace-audit-logger`](https://github.com/INESCTEC/dataspace-audit-logger) | 1 | **Apache-2.0** (13.368 B · `3dc13989abc2`; la API dice `NOASSERTION` y **se equivoca** — ver `repos/trending.md`) | 🟢 **La pieza más cercana al 36(1)(c) que existe:** registra **acuerdos contractuales finalizados**, uso de datos y mensajes, para que las partes consulten sus acuerdos. **Archivo y continuidad, construido — para el conector, no para el contrato inteligente.** |
+
+✅ **16 filas reales, 16 URLs resueltas con `git ls-remote` (0 muertas, y 7/7 controles negativos inventados correctamente muertos), 16 ficheros de licencia leídos EN BYTES sobre hasta 13 variantes de nombre × 3 ramas. Cero filas de ejemplo, cero relleno.**
+
+### Metrología de licencias de este pase — **el resultado más fuerte es una PRUEBA CONSTRUCTIVA, no un argumento**
+
+Ver `repos/trending.md` para el detalle. Resumen: **las cuatro «variantes» de Apache-2.0 de este pase son UN SOLO texto bajo dos operaciones de espacio en blanco, y las reproduje byte a byte.**
+
+### Huecos declarados, no disimulados
+
+- 🔴 **`EU data act` mide 304 repos en GitHub y NO los atribuí.** Es demasiado para atribuir uno a uno en un pase y contiene con certeza el homónimo «data act» como subcadena. **No medido, no ausencia.**
+- 🔴 **Ningún texto normativo primario leído** — 7.ª pasada consecutiva de esta flota. Sin leer: el art. 36 consolidado en EUR-Lex, el documento del Consejo **14756/26**, la petición **M/614** y **EN 18235-1:2026**.
+- ⚠️ **No sé si EN 18235-1:2026 cubre contratos inteligentes.** La fuente la menciona en el mismo párrafo que M/614 y eso **no basta**: no lo afirmo en ninguna fila.
+- ⚠️ **No medí el tier de archivo y continuidad (36(1)(c)) como población.** `INESCTEC/dataspace-audit-logger` apareció por el censo del espacio de datos, no por un censo de archivo.
