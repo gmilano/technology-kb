@@ -1,8 +1,105 @@
 ---
 industry: technology
 region: Global
-updated: 2026-12-08
+updated: 2026-12-09
 ---
+
+## 2026-12-09 — pase 32: **reproduje las TRES variantes de Apache-2.0 del pase 31 en dueños nuevos y de otro plano — y encontré el 67.º modo de fallo: DOS LICENCIAS DENTRO DE UN SOLO FICHERO, con la API declarando UNA sola y con total confianza**
+
+### ★★★ EL 67.º MODO DE FALLO DE LICENCIA: MULTI-LICENCIA INTRA-FICHERO
+
+Cuatro repos de este plano llevan **más de una licencia en el mismo `LICENSE`**. Lo decisivo es la
+columna del badge:
+
+| Repo | `license.spdx_id` de la API | Qué hay REALMENTE en el fichero | Mecanismo | norm / md5 |
+|---|---|---|---|---|
+| [google/differential-privacy](https://github.com/google/differential-privacy) | **`Apache-2.0`** (confiado) | Apache-2.0 **+ texto completo de BSD-3-Clause** | Segunda licencia **anexada entera** | 12.029 / `05c9106e6a9e` |
+| [tensorflow/privacy](https://github.com/tensorflow/privacy) | **`Apache-2.0`** (confiado) | Apache-2.0 **+ texto completo de MIT** | Segunda licencia **anexada entera** | 11.203 / `87a00e130c50` |
+| [OpenMined/PySyft](https://github.com/OpenMined/PySyft) | **`Apache-2.0`** (confiado) | Apache-2.0 **+ PSF para 7 ficheros enumerados** copiados de CPython | **Lista de rutas** exceptuadas | 10.637 / `3941836ea4dd` |
+| [dTsitsigkos/Amnesia](https://github.com/dTsitsigkos/Amnesia) | **`NOASSERTION`** | BSD-3-Clause **+ Apache-2.0 para 4 ficheros enumerados** | **Lista de rutas** exceptuadas | 1.819 / `b6d295179a31` |
+
+⇒ ***!!! **LA MISMA ESTRUCTURA SUBYACENTE PRODUCE DOS VALORES DE API OPUESTOS: `Apache-2.0` CON TODA CONFIANZA EN TRES CASOS Y `NOASSERTION` EN EL CUARTO. ⇒ `travel`-47 ESTABLECIÓ QUE **`NOASSERTION` NO INFORMA EN NINGUNA DIRECCIÓN**; ESTO AÑADE LA MITAD QUE FALTABA: **UN SPDX_ID CONFIADO TAMPOCO INFORMA SOBRE MULTI-LICENCIA. NOMBRA UNA LICENCIA QUE SÍ ESTÁ Y OMITE EN SILENCIO LA SEGUNDA. EL CAMPO ES DE UN SOLO VALOR Y LA REALIDAD NO.*** !!!
+
+🟢 **Y verifiqué que no cambian lo que conceden**, en vez de suponerlo: los tres ficheros «grandes»
+conservan **exactamente 9 secciones numeradas** y el apéndice íntegro ⇒ **las adiciones no añaden
+términos nuevos a la concesión Apache**. **Pero las obligaciones de ATRIBUCIÓN sí cambian**: un
+`NOTICE` que sólo reproduzca Apache-2.0 incumple la cláusula de no-respaldo de BSD-3 y el aviso MIT.
+
+🔴 **Y el caso caro es `Amnesia`, por DÓNDE cae la excepción.** Los 7 ficheros PSF de `PySyft` están
+todos bajo `packages/syft/tests/` —**tests**, que nadie vendoriza—. Los 4 de `Amnesia` son
+`/src/main/java/algorithms/flash/{LatticeBuilder,Lattice,LatticeNode,Flash}.java`: **el algoritmo de
+retícula FLASH, o sea el motor de anonimización**. 📌 **Una excepción por lista de rutas no se juzga
+por su tamaño (4 ficheros frente a 7) sino por si cae en el CAMINO CRÍTICO.**
+
+### 🥇 LAS TRES VARIANTES DE APACHE-2.0 DEL PASE 31, TODAS REPRODUCIDAS — Y EN OTRO PLANO
+
+| Variante (pase 31) | norm / md5 | Especímenes del pase 31 | **Reproducida aquí en** |
+|---|---|---|---|
+| **Canónica** | 10.056 / `b529026153b1` | 7 dueños, 6 tamaños brutos | **`meta-pytorch/opacus`** — y con un **raw NUEVO: 10.241**, más pequeño que los 6 conocidos |
+| **Apéndice EJECUTADO** | 9.525 / `df285f62ad2c` | `aiexponent/license-compliance-checker` | **`ninadphalak/LLM-Shield-Proxy`** (raw 10.727) — **segundo dueño** |
+| **Apéndice ENTERO suprimido** | 9.007 / `15c86b4e851a` | `mlcommons/croissant` | **`arx-deidentifier/arx`** (raw 10.351) **y `CassiopeiaCode/CosyRedactGateway`** (raw 9.510) ⇒ **tres dueños en total** |
+
+⇒ 🟢 **La familia del pase 31 deja de ser «medida una vez cada una» y pasa a ser una familia
+REPRODUCIDA, en un plano distinto y con dueños independientes.** Más dos variantes **aumentadas**
+nuevas (las de la tabla de arriba, +BSD-3 y +MIT) y una **con lista de rutas**.
+
+### 🥇 ANCLAS: UNA NUEVA, UNA MUY REFORZADA, Y UN Δ+2 CON CAUSA EXACTA
+
+- 🟢 **BSD-3-Clause, ANCLA NUEVA: 1.465 / `f7a8b08754c8`**, en **dos dueños independientes** y **byte a byte idéntica tras normalizar**: `EdyVision/pii-codex` (raw 1.522) y `BCHSI/philter-ucsf` (raw 1.547).
+- 🟢 **MIT canónica 1.032 / `745e05f91f85`: SIETE dueños independientes en un solo pase** — `IBM/differential-privacy-library`, `ax128/AegisGate`, `danyuchn/pii-guard`, `marcosmarf27/tecjustica-sigilo`, `monkilabs/sosie`, `drpwchen/chart-scrub` y `Licitei/leis`. Brutos de 1.064 a 1.079. **La constante más firme de esta KB.**
+- 🔵 **MIT en markdown: 1.034 / `c38985996811`** (`GEMINI-Medicine/pyDeid`). **Δ+2 exactos, y la causa es el `# ` del encabezado `# MIT License`.** Misma licencia, otro formato.
+- 🔵 **MIT-0 (MIT No Attribution): 875 / `342cc4ba68e2`** (`nickjlamb/redacta`). **Clase nueva para esta KB** y la más permisiva de la familia: elimina incluso el deber de atribución.
+- 🔵 **MIT no canónica: 1.042 / `2e256d4ed7e6`** (`data-privacy-stack/presidio`). **Δ+10**, cabecera «The MIT License (MIT)».
+- ⚠️ **BSD-3-Clause NO es una constante**, como el AGPL de `travel`-47: **1.465** (×2 dueños), **1.444** (`crp4222/PrivAiTe`, Δ−21 = le falta «All rights reserved.») y **1.819** (`Amnesia`, Δ+354 = viñetas + la excepción de 4 ficheros). **Tres valores en cuatro ficheros.**
+
+### 🔴🔴 UN REPO DE 3.617★ QUE TODO EL MUNDO LLAMA OPEN SOURCE Y NO LO ES
+
+**`sdv-dev/SDV`** —la biblioteca de datos sintéticos más conocida— lleva **`Business Source License
+1.1`** (norm 4.490 / `34e713344b0d`), leída del fichero. **La API la badgea `NOASSERTION`.** BSL 1.1
+es *source-available* con limitación de uso y fecha de cambio: **no es open source y no sirve para un
+entregable comercial**. ⇒ 📌 **Es la instancia cara de la regla de `travel`-47: el `NOASSERTION` no
+señalaba ausencia de riesgo, estaba tapando un bloqueador comercial en un repo de primera línea.**
+
+### 🔴 IDENTIDAD: TRES SLUGS «OBVIOS» ESTABAN MAL, Y LA CAUSA ES NUEVA — TRASPASO DE ORGANIZACIÓN
+
+| Slug que escribí | Canónico real | ★ | Causa |
+|---|---|---|---|
+| `microsoft/presidio` | **`data-privacy-stack/presidio`** | 12.251 | Traspaso de organización |
+| `pytorch/opacus` | **`meta-pytorch/opacus`** | 1.975 | Traspaso de organización |
+| `IQTLabs/pii-codex` | **`EdyVision/pii-codex`** | 102 | Traspaso de organización |
+
+⇒ ***!!! **Y EL INSTRUMENTO DE LIVENESS DE `travel`-47 **NO DETECTA ESTO**: `git ls-remote` DEVUELVE `exit=0` EN LA DIRECCIÓN VIEJA **Y EL MISMO SHA QUE EN LA NUEVA** (`b8b8a41f943e` para ambas direcciones de presidio). **`ls-remote` PRUEBA QUE ALGO VIVE, NO QUE SEA QUIEN CREES.*** !!!
+
+🟢 **El procedimiento de decisión, ahora con tres casos y un discriminante por caso:**
+
+| Síntoma | Diagnóstico | Cómo se separa |
+|---|---|---|
+| `fork:true` **resuelve** el slug | Es un **FORK** (el índice excluye forks por defecto) | `travel`-47: `bvisible/kamra`, shas **distintos** ⇒ dos repos reales |
+| `fork:true` da **422** y `ls-remote` da `exit=0` **con el mismo sha** que otro slug | **TRASPASO**: un repo, dos direcciones | **este pase**, 3 de 3 |
+| `fork:true` da **422** y `ls-remote` da `exit=128` | **Slug simplemente incorrecto** | control `gmilano/this-repo-does-not-exist-xyz` |
+
+### 🔴 `curl -sI` NO ES QUE SEA MALO: ES CONSTANTE. 7.ª PASADA, AHORA CON DEMOSTRACIÓN POSITIVA
+
+| Slug probado | `curl -sI` |
+|---|---|
+| `microsoft/presidio` (traspasado) | **403** |
+| `data-privacy-stack/presidio` (canónico vivo) | **403** |
+| `pytorch/opacus` (traspasado) | **403** |
+| `meta-pytorch/opacus` (canónico vivo) | **403** |
+| `gmilano/this-repo-does-not-exist-xyz` (**control inexistente**) | **403** |
+
+⇒ **5 de 5 idénticos, incluido el control que no existe. El canal no distingue un verdadero positivo
+de un verdadero negativo: su información es CERO**, no «baja». El prompt programado sigue
+prescribiéndolo. **Liveness por `git ls-remote` + código de salida; ficheros por
+`curl -s -o FILE -w '%{http_code}'`.**
+
+### 🔵 Y un punto ciego del censo entero: **el canónico puede no estar en GitHub**
+
+`PostgreSQL Anonymizer` vive en **`gitlab.com/dalibo/postgresql_anonymizer`** (`ls-remote` → `exit=0`,
+`sha=4c2eb297e780`). En GitHub sólo hay espejos; el mayor es **`neondatabase/postgresql_anonymizer`,
+25★**, cuya descripción empieza «*Neon fork of …*». 📌 **Señal barata: una descripción que empieza por
+«fork of» o «mirror of» con URL de otro host indica que el canónico está fuera de GitHub.** Había
+**cinco** en este plano.
 
 ## 2026-12-08 — pase 31: **construí a ciegas una variante de Apache-2.0 para refutar una hipótesis, y después la encontré INTACTA en producción en `mlcommons/croissant`** — más una familia ordenada de tres constantes que conceden lo mismo, y dos causas nuevas de `NOASSERTION`
 

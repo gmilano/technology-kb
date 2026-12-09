@@ -1,7 +1,7 @@
 ---
 industry: technology
 region: Global
-updated: 2026-12-08
+updated: 2026-12-09
 ---
 
 # 🏗️ Repos fundacionales — Technology
@@ -2303,3 +2303,74 @@ Ver `repos/trending.md` para el detalle. Resumen: **las cuatro «variantes» de 
 - ⚠️ **`AIBOM` mide 204 repos y `"AI BOM"` 243; atribuí sólo los 12 primeros por estrellas.** Medición parcial, no ausencia.
 - ⚠️ **`dataset card` mide 7.475 repos y `data provenance` 2.639: NO atribuidos.** Demasiado para un pase y con homonimia garantizada.
 - 🔴 **No medí el tier de la SECCIÓN 3 de la plantilla** (reservas de minería de textos y datos del art. 4(3) de la Directiva (UE) 2019/790, y retirada de contenido ilícito) **como población propia.** Entró sólo por `corpuscard` y `shuddhi`.
+
+## Pase 32 (2026-12-09) — el substrato del **límite del dato personal**: **13 filas reales**, y el hallazgo es que **el substrato normativo está COMPLETO en su capa y le faltan las DOS de encima**
+
+> **Qué es el substrato de este plano.** Dos cosas distintas: (a) los motores que transforman el dato
+> —ya tabulados en `agents/top.md`— y (b) **el corpus del que se lee la norma**, que es lo que este
+> pase mide por primera vez en esta KB. La pregunta del plano («¿sigue siendo personal?») se
+> contesta en **tres capas**: el **artículo**, el **considerando** y la **sentencia**. El espejo que
+> esta flota adoptó tiene la primera, **no tiene la segunda y no tiene la tercera** —y nada en el
+> fichero del artículo lo advierte.
+
+### El substrato normativo, medido fichero a fichero
+
+| Repo | Licencia | ★ | Último empuje | Qué contiene | Medición propia |
+|---|---|---|---|---|---|
+| [lexifina/global-law](https://github.com/lexifina/global-law) | `NOASSERTION` (badge) | 2.482 | 2026-12-07 | «El derecho del mundo en git: cualquier precepto, cualquier país, cualquier fecha» — el paraguas de **1.240 repos** | **1.240 repos** en la organización, contados por `search/repositories` |
+| [lexifina/european-union-law](https://github.com/lexifina/european-union-law) | `NOASSERTION` (badge) | 0 | 2026-12-09 | Tratados, Carta y legislación **consolidada** de la UE, un fichero por artículo, un commit por acto modificativo | **896** aciertos de `2016/679`; `gdpr/` declara **2 versiones, última en vigor 2018-05-23** |
+| [Licitei/leis](https://github.com/Licitei/leis) | **MIT canónica** (raw 1.064 / norm 1.032 / `745e05f91f85`) | 37 | 2026-12-09 | Leyes federales brasileñas en markdown, nombradas por fecha y número | **LGPD leída entera**: `federal/br-federal-lei-2018-08-14-13709.md`, **110.657 B** |
+| [lexifina/world-courts](https://github.com/lexifina/world-courts) | **CC-BY-4.0** (badge) | 0 | 2026-12-06 | «Los tribunales del mundo, cada uno en su sede, por instancia y los años en que actuó» | La **única** licencia explícitamente reutilizable del estado `lexifina` que encontré |
+| [lexifina/lean-us-law](https://github.com/lexifina/lean-us-law) | **CC0-1.0** (badge) | 280 | 2026-12-08 | Derecho federal y estatal de EEUU **en Lean 4** | Categoría nueva para esta KB: **la ley como teoría formal**, no como texto |
+| [lexifina/lean-tax-models](https://github.com/lexifina/lean-tax-models) | **CC0-1.0** (badge) | 12 | 2026-12-06 | Modelos en Lean 4 de **202 sistemas tributarios** y su núcleo común | Idem |
+| [lexifina/united-states-supreme-court-caselaw](https://github.com/lexifina/united-states-supreme-court-caselaw) | `NOASSERTION` (badge) | 1 | 2026-12-02 | Jurisprudencia de EEUU como histórico git, un commit por decisión | Uno de los **409** repos `*-caselaw` de la organización |
+| [lexifina/south-korea-law](https://github.com/lexifina/south-korea-law) | `NOASSERTION` (badge) | 0 | 2026-11-30 | Legislación de Corea del Sur | Existe **también** `south-korea-law-caselaw` ⇒ **APAC sí tiene su jurisprudencia espejada** |
+| [lexifina/japan-law](https://github.com/lexifina/japan-law) | `NOASSERTION` (badge) | 3 | 2026-11-30 | Legislación de Japón | Existe **también** `japan-law-caselaw` ⇒ idem |
+| [lexifina/brazil-law](https://github.com/lexifina/brazil-law) | `NOASSERTION` (badge) | 40 | 2026-11-27 | Derecho federal brasileño, un fichero por artículo | 🔴 **NO contiene la LGPD**: 0 menciones de `LGPD` ni `13709` en su README de 16.158 B |
+| [Klotzkette/claude-fuer-deutsches-recht](https://github.com/Klotzkette/claude-fuer-deutsches-recht) | **Apache-2.0** (badge) | 2.031 | 2026-12-08 | Paquete de *skills* de derecho alemán; autodeclarado experimento, «keine Rechtsberatung» | **50 de los 500** aciertos de `C-413/23` son de este repo. Cita **ECLI:EU:C:2025:645, Rn. 52, 68** |
+| [ThomasMoreAI/legal-skills-open](https://github.com/ThomasMoreAI/legal-skills-open) | **Apache-2.0** (badge) | 157 | 2026-10-12 | *Skills* jurídicas abiertas, 54 jurisdicciones | Heredado de `travel`-47; **5 aciertos** de `C-413/23` |
+| [maziyarpanahi/openmed](https://github.com/maziyarpanahi/openmed) | **Apache-2.0** (badge) | **6.138** | 2026-12-07 | Modelos médicos abiertos | 🥇 El **único** acierto que documenta el test: `docs/compliance/eu-pseudonymisation-terms.md` cita C-413/23 P **y** la Directiva 95/46/CE (*Breyer*, apdo. 46) |
+
+### ★★★ LA PRUEBA DE LAS TRES CAPAS, CON CONTROLES EN AMBOS SENTIDOS
+
+| Capa | Dónde vive la regla | ¿Está en el espejo? | Medición y control |
+|---|---|---|---|
+| **1. Artículo** | RGPD art. 4(1) «dato personal», art. 4(5) «pseudonimización» | 🟢 **SÍ, y lo leí** | `gdpr/art-004.md`, **8.648 B**, HTTP 200. **Y NO DECIDEN**: el 4(5) define la pseudonimización como «tratamiento **de datos personales**» ⇒ describe una técnica, no un estado |
+| **2. Considerando 26** | «medios que **razonablemente puedan ser utilizados**», «singularización» | 🔴 **NO, y el corpus no tiene considerandos en absoluto** | `"reasonably likely"` = **0** en todo artículo del RGPD, **pero 19+ en otros actos** del mismo repo (AI Act art-005, directivas bancarias) ⇒ el detector funciona. `"singling out"` = **0** en el repo y **45.184 en GitHub**; `"means reasonably likely to be used"` = **0** en el repo y **984 en GitHub**. 4 rutas de considerando probadas: **404 las cuatro** |
+| **3. Sentencia** | TJUE **C-413/23 P**, *CEPD / JUR*, 2025-09-04, **ECLI:EU:C:2025:645** | 🔴 **NO, y el tribunal que la dictó no existe en el estado** | **409** repos `*-caselaw` en `lexifina` y **0** para `cjeu`, `curia` y `ecli` en el nombre. Hay jurisprudencia de **Corea del Sur, Japón, Suiza, Colombia, Armenia, Tayikistán, Åland, Senegal** y de los tribunales de instancia de **~11 estados de EEUU** |
+
+⇒ ***!!! **EL RESULTADO, Y ES LA CONDICIÓN LÍMITE DE LO QUE `travel`-47 ENCONTRÓ. `travel`-47 HALLÓ UN ESPEJO **FOSILIZADO** —`air-passenger-rights`, «latest in force 2005-02-17»— Y CONCLUYÓ: COMPRUEBA LA FECHA FINAL DEL TRAMO. AQUÍ LA FECHA FINAL ES **2018-05-23**, QUE PARECE IGUAL DE VIEJA, **Y ES CORRECTA**: EL RGPD NO HA SIDO MODIFICADO DESDE EL *CORRIGENDUM* DE 2018. ⇒ **LA FECHA FINAL DEL TRAMO NO DISTINGUE UN ESPEJO FÓSIL DE UN ACTO NO MODIFICADO. LO QUE LOS DISTINGUE ES SI EXISTE UN ACTO MODIFICATIVO QUE AL ESPEJO LE FALTE.** PARA EL 261/2004 EXISTÍA (EL 2026/2202) Y FALTABA; PARA EL RGPD NO EXISTE NINGUNO. **MISMA FORMA, VEREDICTOS OPUESTOS.*** !!!
+
+⇒ ***!!! **Y DE AHÍ EL HALLAZGO QUE IMPORTA: ESTE ESPEJO ESTÁ **AL DÍA Y COMPLETO EN SU PROPIA CAPA**, Y SIGUE SIENDO INCAPAZ DE CONTESTAR LA PREGUNTA. `travel`-47 ENCONTRÓ UN ESPEJO QUE **ESCONDÍA** LA RESPUESTA POR ESTAR VIEJO; ESTE NO PUEDE CONTENERLA **POR CONSTRUCCIÓN**: UN CORPUS DE «UN FICHERO POR ARTÍCULO» NO TIENE DÓNDE PONER UN CONSIDERANDO NI UNA SENTENCIA. LA FRESCURA NO ARREGLA UN PROBLEMA DE ESQUEMA.*** !!!
+
+### 🟢 `G47-10` CERRADO, Y CORRIGIENDO LA AFIRMACIÓN HEREDADA
+
+`travel`-47 declaró: «**las sentencias *Sturgeon* en texto primario — ningún espejo de la flota
+guarda jurisprudencia en absoluto**». **Es incorrecto, y la causa del error es instructiva:** buscó
+**directorios de casos DENTRO del repo de legislación** y no encontró ninguno —correctamente—,
+porque en este estado **la jurisprudencia vive en REPOSITORIOS APARTE con sufijo `-caselaw`**.
+**Medición: 409 repos `*-caselaw`.** 📌 **REGLA: antes de concluir que un corpus no tiene una clase
+de documento, busca la clase como REPOSITORIO y no sólo como DIRECTORIO. La convención de nombres
+del estado es parte del esquema.** ⚠️ **Lo que sigue abierto es más preciso y más caro: el TJUE no
+está entre los 409.** Para este plano eso significa que la regla operativa **no es legible de
+ningún espejo de la flota**, y que decir «leemos la norma primaria» sería falso aquí.
+
+### 🔴 UNA TRAMPA DE CANAL NUEVA, CON CONTROL, QUE INVALIDA UNA CLASE DE CONCLUSIÓN
+
+`repo:lexifina/brazil-law` devuelve **total=0** en `search/code` para `lei`, `Brasil` **y** `art`
+—tres términos que no pueden faltar en un corpus jurídico brasileño— mientras su `README.md` se
+descarga con **HTTP 200 y 16.158 B** por `raw.githubusercontent.com`. **El repo no está indexado.**
+Compárese: `repo:lexifina/european-union-law` da **896** aciertos. ⇒ 📌 **UN `total=0` DE
+`search/code` ACOTADO CON `repo:` NO ES PRUEBA DE AUSENCIA: PUEDE SIGNIFICAR QUE EL REPO NO ESTÁ EN
+EL ÍNDICE. HAY QUE CORRER UN TÉRMINO DE CONTROL QUE **TENGA QUE** APARECER.** 🟢 Con el control
+corrido, la conclusión sobre `brazil-law` se sostiene por **otro** canal: su README no menciona
+`LGPD` ni `13709` ni una vez.
+
+### ⚠️ Lo que NO medí de este substrato
+
+- 🔴 **El texto de la sentencia C-413/23 P.** `curia.europa.eu` **NO RESUELVE DNS** en este entorno, igual que `eur-lex.europa.eu` (**9.ª pasada consecutiva de la flota**). Fecha, ECLI y números de apartado (`Rn. 52, 68`) los tengo **cruzados** desde un corpus commiteado independiente, no leídos del original.
+- 🔴 **El considerando 26 en texto primario.** No está en el espejo y no pude abrir EUR-Lex.
+- ⚠️ **Cuántos de los 409 repos `*-caselaw` están POBLADOS.** Casi todos marcan 0★; no abrí ninguno.
+- ⚠️ **El inventario de actos de `brazil-law`.** Sé que la LGPD no está; no enumeré lo que sí hay.
+- ⚠️ **Las licencias de los repos `lexifina`**: todas `NOASSERTION` de badge salvo `world-courts` (CC-BY-4.0) y los dos Lean (CC0-1.0). **No leí ningún fichero de licencia del estado `lexifina`.** `travel`-47 ya avisó de que `NOASSERTION` no informa en ninguna dirección.
+- ⚠️ **`maziyarpanahi/openmed`**: leí el fragmento que cita el asunto, no el fichero ni la licencia.

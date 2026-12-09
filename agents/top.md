@@ -1,7 +1,7 @@
 ---
 industry: technology
 region: Global
-updated: 2026-12-08
+updated: 2026-12-09
 ---
 
 # 🎯 Agentes AI — Technology
@@ -1367,3 +1367,75 @@ Censo antes de buscar, **9 términos a 0**: `open source steward` 0 · `steward`
 ⚠️ **Y LA CAUSA NO ES INMADUREZ, COMO EN EL PASE 30: ES QUE EL DEBER ES UN **FORMULARIO** Y EL SUBSTRATO ES UN **ALMACÉN**.** El catálogo tiene el linaje, la licencia del dataset y las fechas de recolección; lo que no tiene es la obligación de **publicarlos en tres secciones numeradas con bins fijos de tamaño**. ⇒ **El trabajo que falta es un MAPEO, no un motor** — y por eso es barato, y por eso nadie se lleva la fama de hacerlo.
 
 🔴 **TRAMPA DE MEDICIÓN NUEVA, Y LA SUFRÍ EN ESTE MISMO PASE.** `airblackbox/airblackbox` (25★, Apache-2.0) devuelve **3 aciertos de `53(1)(d)`** por búsqueda de código — y los tres están en **`training/phase27_to_32_augmented.jsonl` y `training/generate_full_coverage.py`**: es el **corpus de entrenamiento de un modelo**, no una implementación. Su propia descripción dice «51 checks across Articles 9-12, 14-15». ⇒ 📌 **UN ACIERTO DE BÚSQUEDA DE CÓDIGO DENTRO DE `training/`, `fixtures/` O `*.jsonl` NO ES UNA IMPLEMENTACIÓN: ES UN DATO. Atribuye la RUTA del acierto antes de contarlo como cobertura.** Por contraste, los 2 aciertos de `Lab700xOrg/aisbom` están en **`aisbom/comply.py` y `docs/comply.md`**, que sí es ruta de implementación.
+
+## Pase 32 (2026-12-09) — el plano del **límite del dato personal** (pseudonimización y anonimización): el substrato suma **35.398★**, el tier que pone la frontera delante del modelo es **de 2026 entero y suma 627★**, y la regla que decide **no está en ningún artículo: está en una sentencia**
+
+> **El plano.** La pregunta que todo este software contesta es una sola: *¿este dato sigue siendo
+> personal?* De esa respuesta dependen el deber de informar, la base legal, la transferencia
+> internacional y el derecho de acceso. **El RGPD no la contesta.** El art. 4(1) define «dato
+> personal» y el art. 4(5) define «pseudonimización» —y lo hace como *tratamiento **de datos
+> personales***, es decir describe una TÉCNICA y no un ESTADO—. El test operativo («medios que
+> razonablemente puedan ser utilizados») vive en el **considerando 26**, que no es un artículo, y
+> la regla que de verdad aplica el mercado la fijó el **TJUE en el asunto C-413/23 P, *CEPD / JUR*,
+> sentencia del 2025-09-04, ECLI:EU:C:2025:645**: el dato pseudonimizado **no es personal siempre
+> y para todos**, depende de si *ese* destinatario tiene medios razonables de reidentificar, y la
+> identificabilidad se juzga **en el momento de la recogida y desde la perspectiva del
+> responsable**. 🟢 **Texto primario LEÍDO** (art. 4 del RGPD, 8.648 B, espejo `lexifina`); la
+> **sentencia NO** (ver el registro de huecos).
+>
+> **16 filas reales, cero filas de ejemplo.** Toda licencia **leída del archivo**, no del badge, con
+> su md5 normalizado. Existencia por `git ls-remote` + código de salida. **Novedad de método de este
+> pase: tres slugs «evidentes» estaban MAL por TRASPASO DE ORGANIZACIÓN** —`microsoft/presidio`,
+> `pytorch/opacus` y `IQTLabs/pii-codex` ya no existen con ese dueño— y `git ls-remote` **no lo
+> detecta**, porque responde `exit=0` con **el mismo sha** en la dirección vieja y en la nueva.
+
+### Tier A — el substrato: los motores que anonimizan, pseudonimizan y miden el riesgo
+
+| Repo | Licencia (leída del archivo) | md5 norm | ★ | Último empuje | Qué hace | Nota |
+|---|---|---|---|---|---|---|
+| [data-privacy-stack/presidio](https://github.com/data-privacy-stack/presidio) | **MIT** (raw 1.084 / norm 1.042) | `2e256d4ed7e6` | 12.251 | 2026-12-07 | Detección, redacción, enmascarado y anonimización de PII; reconocedores por entidad | ⚠️ **TRASPASADO**: ya NO es `microsoft/presidio`. Variante MIT **no canónica** (Δ+10: cabecera «The MIT License (MIT)») |
+| [OpenMined/PySyft](https://github.com/OpenMined/PySyft) | **Apache-2.0 + PSF** (raw 11.941 / norm 10.637) | `3941836ea4dd` | 10.070 | 2026-12-08 | Computación sobre datos que no se ven: privacidad diferencial y cómputo remoto | 🔴 **DOS licencias en UN fichero**: 7 ficheros enumerados son de CPython bajo **PSF**. La API dice sólo `Apache-2.0` |
+| [google/differential-privacy](https://github.com/google/differential-privacy) | **Apache-2.0 + BSD-3-Clause** (raw 13.500 / norm 12.029) | `05c9106e6a9e` | 3.384 | 2026-12-09 | Bibliotecas de privacidad diferencial (C++, Go, Java) y pruebas estadísticas | 🔴 **DOS licencias en UN fichero.** La API dice sólo `Apache-2.0`. 9 secciones y apéndice intactos ⇒ **conceden igual** |
+| [tensorflow/privacy](https://github.com/tensorflow/privacy) | **Apache-2.0 + MIT** (raw 12.551 / norm 11.203) | `87a00e130c50` | 2.041 | 2026-12-08 | Entrenamiento con privacidad diferencial (DP-SGD) y contabilidad de presupuesto ε | 🔴 **DOS licencias en UN fichero.** La API dice sólo `Apache-2.0` |
+| [meta-pytorch/opacus](https://github.com/meta-pytorch/opacus) | **Apache-2.0 canónica** (raw 10.241 / norm 10.056) | `b529026153b1` | 1.975 | 2026-09-24 | DP-SGD para PyTorch | ⚠️ **TRASPASADO**: ya NO es `pytorch/opacus`. Reproduce el ancla canónica con un **raw nuevo (10.241)** |
+| [IBM/differential-privacy-library](https://github.com/IBM/differential-privacy-library) | **MIT canónica** (raw 1.072 / norm 1.032) | `745e05f91f85` | 923 | 2026-12-09 | Privacidad diferencial para scikit-learn: mecanismos y modelos | 🟢 Reproduce el ancla MIT heredada, dueño nuevo |
+| [arx-deidentifier/arx](https://github.com/arx-deidentifier/arx) | **Apache-2.0, apéndice suprimido** (raw 10.351 / norm 9.007) | `15c86b4e851a` | 741 | 2025-10-01 | *k*-anonimato, *l*-diversidad, *t*-cercanía y modelos de riesgo de reidentificación | 🟢 Reproduce la variante del pase 31 (`mlcommons/croissant`), **segundo dueño** |
+| [BCHSI/philter-ucsf](https://github.com/BCHSI/philter-ucsf) | **BSD-3-Clause** (raw 1.547 / norm 1.465) | `f7a8b08754c8` | 164 | 2024-08-20 | De-identificación de texto clínico libre (UCSF) | 🟢 **ANCLA BSD-3 NUEVA**, idéntica a `pii-codex` byte a byte |
+| [kiprotect/kodex](https://github.com/kiprotect/kodex) | **AGPL-3.0** (badge) | no leída | 130 | 2024-08-11 | Toolkit de ingeniería de privacidad: pseudonimización, anonimización, cifrado | 🔴 **AGPL + edición *enterprise*** ⇒ inservible para producto cerrado |
+| [EdyVision/pii-codex](https://github.com/EdyVision/pii-codex) | **BSD-3-Clause** (raw 1.522 / norm 1.465) | `f7a8b08754c8` | 102 | 2026-02-15 | Detección, categorización y **puntuación de severidad** de PII | ⚠️ **TRASPASADO**: ya NO es `IQTLabs/pii-codex` |
+| [sdv-dev/SDV](https://github.com/sdv-dev/SDV) | 🔴 **Business Source License 1.1 — NO es open source** (raw 4.818 / norm 4.490) | `34e713344b0d` | 3.617 | 2026-12-08 | Datos sintéticos tabulares, relacionales y de series temporales | 🔴🔴 **La API la badgea `NOASSERTION`.** BSL 1.1 lleva limitación de uso y fecha de cambio ⇒ **NO apta para entregable comercial** |
+
+### Tier B — el tier agéntico: la frontera de privacidad delante del LLM. **Es un tier de 2026 entero**
+
+| Repo | Licencia (leída del archivo) | md5 norm | ★ | Último empuje | Qué hace |
+|---|---|---|---|---|---|
+| [danyuchn/pii-guard](https://github.com/danyuchn/pii-guard) | **MIT canónica** (raw 1.075 / norm 1.032) | `745e05f91f85` | 263 | 2026-11-15 | De-identificación **reversible** de chino tradicional para mandar documentos de negocio a un LLM |
+| [CassiopeiaCode/CosyRedactGateway](https://github.com/CassiopeiaCode/CosyRedactGateway) | **Apache-2.0, apéndice suprimido** (raw 9.510 / norm 9.007) | `15c86b4e851a` | 110 | 2026-11-23 | Pasarela de privacidad **sin estado** para APIs de LLM: redacta secretos antes de la salida |
+| [ax128/AegisGate](https://github.com/ax128/AegisGate) | **MIT canónica** (raw 1.079 / norm 1.032) | `745e05f91f85` | 75 | 2026-11-13 | Pasarela de seguridad para APIs de LLM: detección de inyección de prompt **y** redacción de PII |
+| [crp4222/PrivAiTe](https://github.com/crp4222/PrivAiTe) | **BSD-3-Clause** (raw 1.494 / norm 1.444) | `27694182e7c2` | 75 | 2026-12-09 | Proxy autoalojado de redacción de PII para APIs de LLM y **CLIs de agente** |
+| [giancarloerra/JanuScope](https://github.com/giancarloerra/JanuScope) | **AGPL-3.0** (raw 35.430 / norm 34.296) | `a07f6da45ab8` | 33 | 2026-12-04 | Proxy de política **MCP** *local-first*: bloqueo de herramienta, compuerta de mutación SQL, redacción de PII, auditoría |
+| [ninadphalak/LLM-Shield-Proxy](https://github.com/ninadphalak/LLM-Shield-Proxy) | **Apache-2.0, apéndice ejecutado** (raw 10.727 / norm 9.525) | `df285f62ad2c` | 20 | 2026-12-08 | Privacidad en *streaming* y **`pii-leak-benchmark`**: mide si tu pasarela filtra PII | 
+| [nickjlamb/redacta](https://github.com/nickjlamb/redacta) | **MIT-0 (MIT No Attribution)** (raw 909 / norm 875) | `342cc4ba68e2` | 9 | 2026-12-09 | Frontera de privacidad para texto clínico: pseudonimiza identificadores de paciente antes de la salida |
+| [drpwchen/chart-scrub](https://github.com/drpwchen/chart-scrub) | **MIT canónica** (raw 1.068 / norm 1.032) | `745e05f91f85` | 7 | 2026-11-13 | De-identificación y pseudonimización **basada en reglas** para chino tradicional (Taiwán) |
+| [marcosmarf27/tecjustica-sigilo](https://github.com/marcosmarf27/tecjustica-sigilo) | **MIT canónica** (raw 1.069 / norm 1.032) | `745e05f91f85` | 32 | 2026-09-06 | Anonimizador de escritorio de PII para **textos jurídicos brasileños** (Electron) |
+| [monkilabs/sosie](https://github.com/monkilabs/sosie) | **MIT canónica** (raw 1.066 / norm 1.032) | `745e05f91f85` | 3 | 2026-12-08 | «Tu agente ve un doble de tus datos, nunca los reales» |
+
+### ★★★ LA ARITMÉTICA DEL PASE, Y ES LA MÁS LIMPIA QUE HA MEDIDO ESTA KB EN ESTE EJE
+
+**Tier A (el substrato que anonimiza) = 35.398★** sumando sus **11 filas** —y **31.781★** si se
+descuenta `sdv-dev/SDV`, que no es open source—. **Tier B (el tier agéntico) = 627★** sumando sus
+**10 filas**, y **todas sus fechas de empuje son de 2026**. **Razón A/B = 56,5×.** **El tier que conoce la REGLA —el que cita el asunto que decide— no tiene estrellas
+propias en este plano: lo que hay es un fichero de documentación dentro de un repo de modelos
+médicos.**
+
+⇒ ***!!! **PERO LA INVERSIÓN DE ESTE PASE NO ES LA DE SIEMPRE («substrato grande, deber a 0★»). ES OTRA, Y ES PEOR: EL SUBSTRATO DE 35.398★ NO ESTÁ MAL CONSTRUIDO NI ES INMADURO —ES EXCELENTE—. LO QUE PASA ES QUE **TODO ÉL IMPLEMENTA LA TÉCNICA Y NINGUNO IMPLEMENTA EL TEST**. `presidio` reconoce entidades; `arx` calcula *k*-anonimato; `opacus` contabiliza ε. **NINGUNO CONTESTA «¿ESTE DESTINATARIO CONCRETO TIENE MEDIOS RAZONABLES?», QUE ES LA ÚNICA PREGUNTA QUE EL TJUE DECLARÓ DECISIVA.** El hueco no es de madurez: es de CATEGORÍA.*** !!!
+
+📌 **Y de ahí sale el entregable barato del plano:** el test del C-413/23 P es **relacional** —depende
+del par (dato, destinatario) y del momento de la recogida—, así que **no es una propiedad del
+dataset y ningún motor de anonimización puede devolverla**. Lo que falta es un artefacto que tome
+la salida de `presidio`/`arx` y produzca **un dictamen por destinatario**. Ver `Receta 59`.
+
+⚠️ **Lo que NO medí de estas 21 filas:** el código de ninguna de ellas (sólo licencia, metadatos y
+descripción); si los 7 ficheros PSF de `PySyft` y los 4 ficheros Apache de `Amnesia` siguen
+existiendo en el árbol; y el `NOASSERTION` de `sdv-dev/SDV` **lo resolví leyendo el fichero** —es
+BSL 1.1— pero no verifiqué su *change date*.

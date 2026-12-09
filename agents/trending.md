@@ -1,8 +1,60 @@
 ---
 industry: technology
 region: Global
-updated: 2026-12-08
+updated: 2026-12-09
 ---
+
+## 2026-12-09 — pase 32: **la regla que decide si un dato es personal NO ESTÁ EN NINGÚN ARTÍCULO — y el espejo que esta flota adoptó está AL DÍA, COMPLETO EN SU CAPA, y no puede contenerla por construcción**
+
+**El plano:** el límite del dato personal — pseudonimización y anonimización. **La pregunta única:**
+*¿este dato sigue siendo personal?* De ella dependen el deber de informar, la base legal, la
+transferencia internacional y el acceso.
+
+### ★★★ EL RESULTADO CENTRAL, MEDIDO EN TRES CAPAS CON CONTROLES EN AMBOS SENTIDOS
+
+| Capa | Contenido | ¿En el espejo? | Control que lo prueba |
+|---|---|---|---|
+| **Artículo** | RGPD art. 4(1) y 4(5) | 🟢 **Sí, leído** (`gdpr/art-004.md`, 8.648 B) | **Y NO DECIDEN**: el 4(5) define la pseudonimización como «tratamiento **de datos personales**» ⇒ técnica, no estado |
+| **Considerando 26** | «medios que razonablemente puedan ser utilizados» | 🔴 **No — el corpus no tiene considerandos** | `"reasonably likely"` = **0** en todo artículo del RGPD **vs 19+ en otros actos del mismo repo**; `"singling out"` = **0** en el repo **vs 45.184 en GitHub**; 4 rutas de considerando → **404 las 4** |
+| **Sentencia** | **C-413/23 P**, *CEPD / JUR*, **2025-09-04**, **ECLI:EU:C:2025:645** | 🔴 **No — y el tribunal no existe en el estado** | **409** repos `*-caselaw` en `lexifina`, y **0** para `cjeu`, `curia`, `ecli` en el nombre |
+
+**Qué dijo la sentencia:** el dato pseudonimizado **no es personal siempre y para todos**; depende de
+si **ese destinatario** tiene medios razonables de reidentificar; y la identificabilidad se juzga **en
+el momento de la recogida y desde la perspectiva del responsable**, de modo que pseudonimizar
+después **no borra** el deber de informar ya nacido.
+
+⇒ ***!!! **ESTA ES LA CONDICIÓN LÍMITE DE LO QUE HALLÓ `travel`-47. ALLÍ EL ESPEJO ESTABA FOSILIZADO («latest in force 2005-02-17») Y LA LECCIÓN FUE «COMPRUEBA LA FECHA FINAL DEL TRAMO». AQUÍ LA FECHA FINAL ES **2018-05-23** Y **ES CORRECTA**: EL RGPD NO SE HA MODIFICADO DESDE EL *CORRIGENDUM*. ⇒ **LA FECHA FINAL DEL TRAMO NO DISTINGUE UN FÓSIL DE UN ACTO NO MODIFICADO; LO QUE LOS DISTINGUE ES SI EXISTE UN ACTO MODIFICATIVO QUE FALTE.** Y AUN ASÍ EL ESPEJO NO SIRVE: UN CORPUS DE «UN FICHERO POR ARTÍCULO» **NO TIENE DÓNDE PONER UN CONSIDERANDO NI UNA SENTENCIA**. LA FRESCURA NO ARREGLA UN PROBLEMA DE ESQUEMA.*** !!!
+
+### 🥇🥇 LA REGLA ESTÁ CITADÍSIMA Y CASI NUNCA EJECUTADA, Y LO MEDÍ POR RUTA
+
+`"C-413/23"` en el índice de **código** de GitHub: **500 aciertos, 249 repos distintos.** Por
+extensión: **420 de 500 (84,0 %) en prosa** —368 de ellos `.md`— y **52 (10,4 %) en rutas de
+código**. El repo que más cita es `Klotzkette/claude-fuer-deutsches-recht` con **50 aciertos**, casi
+todos el mismo fichero de referencia replicado en ~25 directorios.
+
+⇒ 📌 **La regla que decide si un dato es personal se discute en markdown y no se ejecuta en código.**
+Es el complemento exacto del «tier del deber a 0★» que esta KB lleva midiendo: aquí el deber **sí**
+tiene lectores (249 repos), lo que no tiene es **implementadores**.
+
+🟢 **Y el canal importa:** `"C-413/23"` da **0** en `search/repositories` y **500** en `search/code`.
+**Reproduce la ley de canal de `travel`-47 en un dominio nuevo**, con su propio control: `"C-402/07"`
+—la cita de *Sturgeon*— devuelve **4.048**, exactamente lo que midió aquel pase. ⚠️ **Y el nombre del
+caso sigue siendo inservible: `Breyer` mide 141.056 repos** (es un apellido común), igual que
+`Sturgeon` era un pez. **Sólo el NÚMERO, y sólo en el índice de código.**
+
+### 🔴🔴 CUATRO VECES SOSPECHÉ DE MIS PROPIOS DETECTORES Y LAS CUATRO VECES TENÍA RAZÓN EN SOSPECHAR — PERO DOS VECES EL EQUIVOCADO ERA YO
+
+1. **Un `&&`/`||` me borró un fichero bueno.** `[ "$code" = 200 ] && { ...grep... } || rm -f f` **elimina el fichero cuando el `grep` interno no encuentra nada**, porque el `||` ve el exit≠0 del último comando del bloque. Perdí un README de 16.158 B ya descargado con HTTP 200. 📌 **El guardián de cuerpos-404 heredado es correcto, pero hay que probar el código de salida con `if`, nunca encadenando.**
+2. **`diff` dijo que dos licencias MIT DIFERÍAN y las dos hashean idéntico** (1.032 / `745e05f91f85`). **Causa: la normalización colapsa `\s+`, así que absorbe el salto de línea; `diff` compara líneas.** 📌 **Para «¿es el mismo texto de licencia?» el verificador es el hash normalizado, NO `diff`.**
+3. **Hipótesis propia FALSIFICADA:** supuse que la varianza de BSD-3-Clause venía de sustituir el placeholder `<organization>`. **Falso: los 4 ficheros usan la misma fórmula sin sustituir** («Neither the name of the copyright holder»). La causa real son viñetas en vez de números **y un apartado añadido**.
+4. **Juzgué 249 repos por su NOMBRE y el nombre engañaba.** Marqué como absurdos los aciertos en `english-flashcard`, `vizitka`, `dungeonmasterxiv` y `memo`. **Descargué tres y los tres contienen la cita literal**, en `data-masking.html`, `TRIAL_AND_RETENTION_AFTER_DELETION_RESEARCH_2026-10-28.md` y un fichero checo sobre jueces. ⇒ 📌 **EL NOMBRE DEL REPO ES EL CAMPO MENOS INFORMATIVO DE UN ACIERTO DE BÚSQUEDA DE CÓDIGO. ATRIBUYE POR **RUTA**.** Extiende la regla del pase 31 (que usaba la ruta para descartar aciertos dentro de `training/`): la ruta también **rescata** aciertos que el nombre del repo haría descartar.
+
+### ⚠️ Huecos de este pase, dichos en voz alta
+
+- 🔴 **No leí la sentencia.** `curia.europa.eu` **NO RESUELVE DNS** aquí, igual que `eur-lex.europa.eu` (**9.ª pasada consecutiva de la flota**). Fecha, ECLI y apartados (`Rn. 52, 68`) están **cruzados** desde un corpus commiteado, no leídos del original.
+- 🔴 **El sentido del fallo está en disputa entre fuentes secundarias** —unas dicen que el Tribunal **anuló** la sentencia del Tribunal General, otra que **desestimó** el recurso del CEPD— **y no pude resolverlo contra el texto oficial.** Lo dejo declarado, no promediado.
+- ⚠️ **`C-474/24`** (*NADA Austria*, Gran Sala, **2026-07-14**): el corpus alemán de 2.031★ lo glosa como caso de **alcance del dato de salud**; el comunicado oficial lo describe como asunto de **publicación de sanciones antidopaje** con art. 16(2) TFUE y art. 5(1)(a) y (c) RGPD. **No pude confirmar la glosa. No citar como precedente de dato de salud.**
+- ⚠️ **No atribuí los 249 repos uno a uno**, sólo el histograma de los 500 aciertos y 4 comprobaciones literales.
 
 ## 2026-12-08 — pase 31: **el deber está en vigor, EJECUTÁNDOSE y con 39 resúmenes publicados — y el campo que la plantilla pide explícitamente, los DOMINIOS RASTREADOS, lo ha rellenado CERO proveedores de 39**
 

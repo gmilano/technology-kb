@@ -1,7 +1,7 @@
 ---
 industry: technology
 region: Global
-updated: 2026-12-08
+updated: 2026-12-09
 ---
 
 # 🧩 Patrones de composición — Technology
@@ -3387,3 +3387,126 @@ shuddhi  --BUILD-MANIFEST.json-->  OpenMetadata (linaje por shard)
 - ⛔ **Citar un repo por `name` sin `owner`.** Dos `eu-ai-act-mcp` vivos, MIT los dos, con cobertura distinta del artículo.
 - ⛔ **Descartar una licencia porque el hash no coincide.** Las tres variantes de Apache-2.0 medidas (10.056 / 9.525 / 9.007) **conceden idéntico**: sus nueve secciones numeradas son iguales y lo que varía es el apéndice, que no concede nada.
 - ⛔ **Prometer en LATAM cumplimiento de un deber que allí no existe.** Ningún país latinoamericano tiene en vigor un deber de divulgación de datos de entrenamiento. **Lo que se vende es preparación y requisito de EXPORTACIÓN** — la ley que obliga al proveedor latinoamericano es la ajena (California, o la UE si pone el modelo en su mercado).
+
+## Receta 59 — **El dictamen de identificabilidad por destinatario: el artefacto que ningún motor de anonimización puede devolver** *(nueva, pase 32 — la receta base del plano, y la que explica por qué mejorar el motor no cierra el hueco)*
+
+**El problema, en una frase.** `presidio` te dice qué entidades hay; `arx` te dice el *k* del
+dataset; `opacus` te dice el ε gastado. **Ninguno te dice si para *este* destinatario el dato es
+personal** — y eso es lo único que el TJUE declaró decisivo en **C-413/23 P** (*CEPD / JUR*,
+2025-09-04, ECLI:EU:C:2025:645). El test es **relacional**: depende del par **(dato, destinatario)**
+y del **momento de la recogida**. **No es una propiedad del dataset**, así que ningún motor puede
+devolverla por bueno que sea.
+
+**Las piezas, todas con licencia leída del archivo:**
+
+| Papel | Repo | Licencia | Por qué esta |
+|---|---|---|---|
+| Inventario de entidades | [data-privacy-stack/presidio](https://github.com/data-privacy-stack/presidio) | **MIT** (norm 1.042 / `2e256d4ed7e6`) | Reconocedores extensibles; es la capa que enumera **qué** hay |
+| Riesgo cuantitativo | [arx-deidentifier/arx](https://github.com/arx-deidentifier/arx) | **Apache-2.0** (norm 9.007 / `15c86b4e851a`) | *k*-anonimato, *l*-diversidad y **modelos de riesgo de reidentificación** ya implementados |
+| Presupuesto formal (si hay agregados) | [meta-pytorch/opacus](https://github.com/meta-pytorch/opacus) o [google/differential-privacy](https://github.com/google/differential-privacy) | **Apache-2.0** | Contabilidad de ε cuando la salida es estadística |
+| Texto del artículo | [lexifina/european-union-law](https://github.com/lexifina/european-union-law) `gdpr/art-004.md` | `NOASSERTION` ⚠️ | Un fichero por artículo, con `git blame` del acto que cambió cada párrafo |
+| Texto del artículo (LATAM) | [Licitei/leis](https://github.com/Licitei/leis) `federal/br-federal-lei-2018-08-14-13709.md` | **MIT** (norm 1.032 / `745e05f91f85`) | **LGPD completa, 110.657 B** — y aquí el test **sí** está en artículo |
+
+**El cableado, y es deliberadamente aburrido:**
+
+1. **Fija el par.** Un dictamen vale para **un** destinatario y **una** fecha. Si el cliente pide «¿es anónimo?» sin destinatario, **la pregunta está mal formulada** y eso es el primer entregable.
+2. **Enumera con `presidio`** las entidades presentes tras el tratamiento. Salida: lista de tipos, no de valores.
+3. **Cuantifica con `arx`** el riesgo de reidentificación del dataset **y guarda los parámetros** (modelo de ataque, *k* alcanzado, cuasi-identificadores considerados).
+4. **Enumera los medios del destinatario** —y esto es trabajo humano, no de biblioteca—: qué datasets auxiliares tiene, qué contrato le prohíbe cruzar, qué acceso técnico posee. **Lista también los medios DESCARTADOS y por qué.**
+5. **Fecha el dictamen y cita la capa correcta por región**: en EMEA, art. 4(1) RGPD **+ considerando 26 + C-413/23 P**; en LATAM, **art. 5 III y art. 12 caput y §1º de la LGPD**, que enumera los factores (coste, tiempo, tecnologías disponibles, medios propios).
+6. **Firma lo que NO se dictamina:** otros destinatarios, fechas posteriores, y cualquier cambio en los datasets auxiliares disponibles en el mercado.
+
+⚠️ **Lo que esta receta NO está:** no la ejecuté. Es un diseño sobre piezas verificadas, no un
+artefacto probado. **No la presentes como implementada.**
+
+## Receta 60 — **La tabla de procedencia por parámetro, aplicada a la capa en la que vive cada regla** *(nueva, pase 32 — hereda el artefacto de `travel`-47 y le añade la columna que faltaba)*
+
+`travel`-47 encontró que el artefacto a copiar de un plano normativo **no es código: es una tabla que
+mapea cada parámetro a su fuente legal**. Este plano añade la columna que allí no hacía falta: **la
+CAPA**, porque aquí tres capas distintas aportan partes distintas de una sola decisión.
+
+| Parámetro del dictamen | Fuente | **Capa** | ¿Legible de un espejo de la flota? |
+|---|---|---|---|
+| Qué es «dato personal» | RGPD art. 4(1) | **Artículo** | 🟢 **Sí** — leído, 8.648 B |
+| Qué es «pseudonimización» | RGPD art. 4(5) | **Artículo** | 🟢 **Sí** — y **no decide el estado**, sólo describe la técnica |
+| El test de identificabilidad | Considerando 26 | **Considerando** | 🔴 **No** — el corpus no tiene considerandos (4 rutas → 404) |
+| Que el test es **relativo al destinatario** | **C-413/23 P** | **Sentencia** | 🔴 **No** — 0 repos de TJUE entre **409** `*-caselaw` |
+| El momento en que se juzga (la recogida) | **C-413/23 P** | **Sentencia** | 🔴 **No** |
+| Los factores del test (coste, tiempo, tecnología, medios propios) | **LGPD art. 12 §1º** | **Artículo** | 🟢 **Sí** — en Brasil, y **sólo** en Brasil |
+
+⇒ 📌 **Dos de los seis parámetros, y son los dos que deciden, viven en una sentencia que no está en
+ningún espejo. Decir «leemos la norma primaria» sería falso en este plano.** 🟢 **Y la última fila
+es la oportunidad: el mismo parámetro que en Europa es jurisprudencial, en Brasil es legal y
+citable.**
+
+## Receta 61 — **El mapeo de `presidio` a las 18 categorías del *Safe Harbor*: la receta de North America, y es la más barata del plano** *(nueva, pase 32)*
+
+**Por qué es barata.** HIPAA **§164.514(b)(2)** da una ruta **enumerada**: quita **18 categorías de
+identificadores** y, con la condición adicional de **no tener conocimiento efectivo** de que lo
+restante identifica, el dato sale del régimen. **Una lista cerrada se codifica; un estándar hay que
+argumentarlo.** `presidio` es exactamente un motor de reconocedores por categoría, así que el trabajo
+es un **MAPEO**, no un motor — el mismo diagnóstico que el pase 31 hizo para el art. 53.
+
+**Las piezas:**
+
+- [data-privacy-stack/presidio](https://github.com/data-privacy-stack/presidio) — **MIT**. Un reconocedor por categoría; las que no tenga, se añaden.
+- [BCHSI/philter-ucsf](https://github.com/BCHSI/philter-ucsf) — **BSD-3-Clause** (norm 1.465 / `f7a8b08754c8`). De-identificación de texto clínico libre, ya probada en un hospital universitario.
+- [Clinacuity/CliniDeID](https://github.com/Clinacuity/CliniDeID) — 🔴 **GPL-3.0**. **Es el único del censo que declara implementar HIPAA.** Úsalo como **evidencia de que el mapeo se ha hecho**, y **no como dependencia**.
+- [EdyVision/pii-codex](https://github.com/EdyVision/pii-codex) — **BSD-3-Clause**. Aporta **puntuación de severidad**, que es lo que convierte una lista en una priorización.
+
+**El cableado:** (1) una tabla de 18 filas, cada una con el reconocedor de `presidio` que la cubre y
+el hueco si no lo hay; (2) un test por fila con casos positivos y negativos; (3) **un informe que
+declare explícitamente la segunda condición** —ausencia de conocimiento efectivo—, que **no es
+técnica y ningún software puede certificar**; (4) y la alternativa del **§164.514(b)(1)**, la
+*Expert Determination*, para cuando el *Safe Harbor* destruye el dato que el estudio necesita.
+
+⚠️ **No leí el texto de §164.514** en el eCFR (ver huecos). Las 18 categorías y las dos rutas vienen
+de la guía de OCR/HHS y de resúmenes secundarios concordantes, **no del reglamento verbatim**.
+
+## Receta 62 — **La pseudonimización como PUERTA de entrada al dato para IA: la receta de APAC, y es la única del plano donde el deber ABRE mercado en vez de cerrarlo** *(nueva, pase 32)*
+
+**El hecho que la hace distinta.** En Corea del Sur la **PIPA** permite tratar información
+**pseudonimizada SIN consentimiento** para estadística, investigación científica y archivo de
+interés público; la **PIPC** publicó **guías revisadas de tratamiento de información pseudonimizada
+el 2026-03-31**. En Japón la **APPI** tiene **dos categorías estatutarias separadas** —información
+*anonymously processed* e información *pseudonymously processed*, esta última todavía sujeta a la
+ley— y el Gabinete aprobó un **proyecto de reforma el 2026-04-07**.
+
+⇒ ***!!! **EN EMEA Y EN NORTH AMERICA LA PSEUDONIMIZACIÓN ES UNA DEFENSA: REDUCE RIESGO Y OBLIGACIONES. EN APAC ES UNA **LLAVE**: ES LA CONDICIÓN LEGAL QUE PERMITE USAR EL DATO PARA ENTRENAR SIN PEDIR CONSENTIMIENTO. **EL MISMO PIPELINE SE VENDE COMO CONTROL DE RIESGO EN DOS REGIONES Y COMO HABILITADOR DE PRODUCTO EN LA TERCERA.*** !!!
+
+**Las piezas, y nótese que el tier agéntico de APAC ya existe y es permisivo:**
+
+- [danyuchn/pii-guard](https://github.com/danyuchn/pii-guard) — **MIT** (norm 1.032 / `745e05f91f85`), 263★. De-identificación **reversible** de chino tradicional. **La reversibilidad es el requisito: una llave tiene que poder volver a abrirse bajo control.**
+- [drpwchen/chart-scrub](https://github.com/drpwchen/chart-scrub) — **MIT**, 7★. De-identificación **basada en reglas** para chino tradicional (Taiwán); las reglas son auditables, los modelos no.
+- [arx-deidentifier/arx](https://github.com/arx-deidentifier/arx) — **Apache-2.0**. Aporta la prueba cuantitativa que una autoridad puede revisar.
+- [lexifina/south-korea-law](https://github.com/lexifina/south-korea-law) y [lexifina/japan-law](https://github.com/lexifina/japan-law) — `NOASSERTION` ⚠️. **Y para APAC el estado SÍ espeja la jurisprudencia** (`south-korea-law-caselaw`, `japan-law-caselaw`), al contrario que para la UE.
+
+⚠️ **No leí ningún texto primario de PIPA ni de APPI**, ni abrí esos dos repos. Las fechas y el
+régimen vienen de guías secundarias concordantes. **La reforma japonesa estaba aprobada por el
+Gabinete, no promulgada, en la última fuente que vi.**
+
+## Method notes added 2026-12-09 (pase 32)
+
+- 🟢 **Pregunta primero EN QUÉ CAPA vive la regla** —artículo, considerando o sentencia— y sólo después busca el corpus. Un espejo de «un fichero por artículo» no puede contener las otras dos, **y la frescura no arregla un problema de esquema**.
+- 🟢 **La fecha final del tramo es necesaria pero NO suficiente.** `travel`-47 enseñó a comprobarla; añade: **comprueba si existe un acto modificativo que al espejo le falte.** Una fecha final de 2018 es correcta para el RGPD y era un fósil para el 261/2004.
+- 🟢 **Busca una clase de documento como REPOSITORIO, no sólo como DIRECTORIO.** Así se cierra el `G47-10`: **409** repos `*-caselaw` que `travel`-47 no vio por buscar directorios dentro del repo de legislación.
+- 🟢 **Corre un término de CONTROL que tenga que aparecer** antes de leer un `total=0` de `search/code` acotado con `repo:` como ausencia. `lexifina/brazil-law` da 0 para `lei`, `Brasil` y `art`: no está indexado.
+- 🟢 **Para identidad, el discriminante es `fork:true` y el sha compartido**, no `ls-remote`: `ls-remote` da `exit=0` y **el mismo sha** en la dirección vieja de un repo traspasado. Tres casos: fork (resuelve), traspaso (422 + sha compartido), slug malo (422 + `exit=128`).
+- 🟢 **El hash normalizado, no `diff`, es el verificador de «misma licencia»**: la normalización colapsa `\s+` y absorbe el salto de línea.
+- 🟢 **Atribuye los aciertos de búsqueda de código por RUTA.** El nombre del repo es el campo menos informativo: tres aciertos que parecían absurdos por el nombre llevaban la cita literal en `data-masking.html` y similares.
+- 🟢 **Publica el total de filas junto al histograma** (heredado de `travel`-47) **y el reparto prosa/código por extensión de ruta**: 84,0 % vs 10,4 % fue lo que convirtió «500 aciertos» en un hallazgo.
+- 🟢 **Prueba el código de salida con `if`, nunca encadenando `&& {...} ||`**: el `||` ve el exit del último comando del bloque y borra ficheros buenos.
+- 🟢 **Escanea el texto nuevo por homóglifos cirílicos y griegos** antes de publicar. Misma familia que la trampa de bytes acentuados: un homóglifo deja la palabra inencontrable para siempre.
+
+## Anti-patterns added 2026-12-09 (pase 32)
+
+- ⛔ **Decir «leemos la norma primaria» en un plano cuya regla está en una sentencia.** En este plano dos de los seis parámetros del dictamen —y son los dos que deciden— viven en el C-413/23 P, que no está en ningún espejo de la flota.
+- ⛔ **Prometer «este dato es anónimo» sin nombrar el destinatario.** Tras el C-413/23 P la pregunta sin destinatario **no tiene respuesta**; el primer entregable es decirle al cliente que la pregunta está mal formulada.
+- ⛔ **Creer que mejorar el motor cierra el hueco.** El test es relacional, no una propiedad del dataset: ni `presidio`, ni `arx`, ni `opacus` pueden devolverlo, y no por inmadurez sino por categoría.
+- ⛔ **Fiarse del `spdx_id` de la API para multi-licencia.** Tres repos con **dos licencias en un fichero** se badgean `Apache-2.0` con total confianza; un cuarto, con la misma estructura, `NOASSERTION`.
+- ⛔ **Juzgar una excepción por lista de rutas por su tamaño.** Los 7 ficheros PSF de `PySyft` están en `tests/`; los 4 ficheros Apache de `Amnesia` son `algorithms/flash/`, **el motor de anonimización**.
+- ⛔ **Construir producto sobre `sdv-dev/SDV`.** Es **Business Source License 1.1**, no open source, y la API dice `NOASSERTION`. Permisivas del mismo plano: `google/differential-privacy`, `meta-pytorch/opacus`, `IBM/differential-privacy-library`.
+- ⛔ **Ordenar un censo por estrellas de GitHub y llamarlo estado del arte.** `PostgreSQL Anonymizer` vive en GitLab; en GitHub el mayor es un fork de 25★.
+- ⛔ **Usar `curl -sI` como prueba de existencia.** 403 en 5 de 5, incluido el control inexistente: información cero.
+- ⛔ **Citar `Clinacuity/CliniDeID` como dependencia.** Es **GPL-3.0** y lleva más de tres años sin empuje: vale como evidencia de que el mapeo HIPAA se ha hecho, no como pieza.
+- ⛔ **Asumir que LATAM va detrás de Europa en esta pregunta.** La LGPD la resuelve en **artículo vinculante** (art. 12 y §1º, con los factores enumerados); el RGPD la deja en un **considerando** y una **sentencia**.

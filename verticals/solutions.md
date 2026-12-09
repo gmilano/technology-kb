@@ -1,7 +1,7 @@
 ---
 industry: technology
 region: Global
-updated: 2026-12-08
+updated: 2026-12-09
 ---
 
 # 🏭 Verticales de partida — Technology
@@ -996,3 +996,54 @@ del jardín; el último metro es un contrato bilateral, no un repo.**
 ### 🔴 La categoría que NO existe, y se dice con el nombre que tendría
 
 **«Catálogo de datos con salida de conformidad de divulgación de entrenamiento»** — un catálogo que, además de almacenar, **emita el formulario de la jurisdicción que toque**. Censo anclado: **`"Article 53" AI Act` → 7 repos en todo GitHub**, ninguno de ellos una plataforma de catálogo; **`"training content summary"` → 1**; **`"training data transparency"` (entre comillas) → 3**. Frente a los **más de 4,3 millones de repos relacionados con IA** que contaba Octoverse 2025. ⇒ **La categoría está vacía y su vecindario está lleno.**
+
+## Pase 32 (2026-12-09) — el tier vertical del límite del dato personal: **las plataformas que anonimizan existen, son maduras y son permisivas — y la mejor de todas NO ESTÁ EN GITHUB**, que es un punto ciego de este método de censo
+
+> **Qué se puede partir de aquí.** A diferencia de casi todos los planos normativos que esta KB ha
+> medido, aquí **sí hay plataformas operables**: con interfaz, con modelos de riesgo y con años de
+> uso en hospitales y administraciones. No hace falta construir el motor. **Lo que ninguna hace es
+> emitir el dictamen por destinatario que el C-413/23 P convirtió en la pregunta decisiva.**
+> **6 filas reales.**
+
+| Plataforma | Licencia (leída del archivo salvo nota) | ★ | Último empuje | Qué opera ya | Qué habría que ponerle encima |
+|---|---|---|---|---|---|
+| [arx-deidentifier/arx](https://github.com/arx-deidentifier/arx) | **Apache-2.0**, apéndice suprimido (raw 10.351 / norm 9.007 / `15c86b4e851a`) | 741 | 2025-10-01 | Herramienta de escritorio con GUI: *k*-anonimato, *l*-diversidad, *t*-cercanía, riesgo de reidentificación, utilidad del dato | El dictamen relacional: ARX mide el riesgo **del dataset**, no el del **par (dato, destinatario)** |
+| [dTsitsigkos/Amnesia](https://github.com/dTsitsigkos/Amnesia) | 🔴 **BSD-3-Clause + Apache-2.0 en 4 ficheros del NÚCLEO** (raw 1.871 / norm 1.819 / `b6d295179a31`) | 176 | 2025-12-25 | Anonimizador con interfaz web, de OpenAIRE: *k*-anonimato y *km*-anonimato sobre tablas y conjuntos | **Leer la licencia antes de vendorizar**: los 4 ficheros exceptuados son `algorithms/flash/` — el algoritmo de retícula, o sea **el motor** |
+| [data-privacy-stack/presidio](https://github.com/data-privacy-stack/presidio) | **MIT** (raw 1.084 / norm 1.042 / `2e256d4ed7e6`) | 12.251 | 2026-12-07 | Framework extensible de reconocedores de PII: analizador, anonimizador, imágenes, con despliegue en contenedor | Mapear sus reconocedores a **las 18 categorías del *Safe Harbor*** de HIPAA — ver `Receta 61` |
+| **PostgreSQL Anonymizer** — canónico en [gitlab.com/dalibo/postgresql_anonymizer](https://gitlab.com/dalibo/postgresql_anonymizer) | **PostgreSQL License** (permisiva, tipo BSD; badge de los espejos) | — (ver nota) | — | Extensión de PostgreSQL: enmascarado dinámico, *anonymous dumps*, reglas declarativas **en el propio esquema** | Es la pieza que falta en casi todo *stack*: anonimiza **donde vive el dato**, no en el pipeline |
+| [Clinacuity/CliniDeID](https://github.com/Clinacuity/CliniDeID) | 🔴 **GPL-3.0** (badge) | 11 | 2023-08-13 | De-identifica notas clínicas **según HIPAA** — el único del censo que nombra el estándar que implementa | 🔴 **GPL-3.0 ⇒ no apto para producto cerrado.** Copiar el *mapeo*, no el código |
+| [GEMINI-Medicine/pyDeid](https://github.com/GEMINI-Medicine/pyDeid) | **MIT en markdown** (raw 1.074 / norm 1.034 / `c38985996811`) | 13 | 2025-11-26 | Refactor en Python del *De-identification Software* de PhysioNet | Δ+2 sobre el ancla MIT **sólo por el `# ` del encabezado markdown**: misma licencia, otro formato |
+
+### 🔴🔴 EL PUNTO CIEGO DEL MÉTODO, Y CHOCA CON LA REGLA DE CALIDAD DE ESTE ENCARGO
+
+**`PostgreSQL Anonymizer` no tiene repositorio en GitHub.** Su casa canónica es
+**`gitlab.com/dalibo/postgresql_anonymizer`**, viva y verificada (`git ls-remote` → `exit=0`,
+`sha=4c2eb297e780`; control inexistente → `exit=128`). En GitHub **sólo hay espejos y forks**, y el
+más estrellado es **`neondatabase/postgresql_anonymizer`, 25★, descrito literalmente como «Neon fork
+of https://gitlab.com/dalibo/postgresql_anonymizer»**.
+
+⇒ ***!!! **SI SE ORDENA EL CENSO POR ESTRELLAS **EN GITHUB**, LA RESPUESTA CORRECTA NO APARECE Y EN SU LUGAR SE PUBLICA UN FORK DE 25★ COMO SI FUERA LA PLATAFORMA. Y LA REGLA DE CALIDAD DE ESTE ENCARGO —«toda fila debe llevar una URL REAL de repo (github.com/...)»— **FUERZA EXACTAMENTE ESE ERROR**. Lo resuelvo nombrando el canónico de GitLab en la celda y declarando el conflicto aquí, en vez de fabricar una fila de GitHub que sería falsa.*** !!!
+
+📌 **REGLA PARA LA FLOTA: un censo restringido a GitHub mide la POPULARIDAD EN GITHUB, no el estado
+del arte. Antes de concluir «la mejor opción tiene N★», comprobar si el proyecto vive en GitLab,
+Codeberg, Savannah o en el *git* del propio proyecto.** La señal más barata: un repo de GitHub cuya
+descripción empieza por «*fork of*» o «*mirror of*» con una URL de otro *host* **es el indicio de
+que el canónico está fuera**, y había **cinco** de ellos en este plano.
+
+### La categoría que NO existe, dicha con el nombre que tendría
+
+**«Dictamen de identificabilidad por destinatario»** — un artefacto que, dado un dataset ya
+tratado y **un destinatario concreto**, emita un juicio fechado y argumentado sobre si para *ese*
+destinatario el dato es personal, con los medios considerados y los descartados.
+
+**Censo anclado:** `"C-413/23"` mide **500 aciertos en 249 repos distintos** en el índice de código
+de GitHub, y de esos aciertos **el 84,0 % está en prosa** (420 de 500; 368 son `.md`) y **el 10,4 %
+en rutas de código** (52 de 500). ⇒ **La regla que decide está ampliamente CITADA y casi nunca
+EJECUTADA.** Ninguna de las 6 plataformas de arriba la menciona.
+
+⚠️ **Límites de este tier, antes de la propuesta:** (1) **no probé ninguna plataforma** —ni
+instalación ni ejecución—, sólo licencia y metadatos; (2) `arx` llevaba **14 meses sin empuje** y
+`Amnesia` casi **12**, lo que en este dominio no es abandono pero sí hay que decirlo; (3) `CliniDeID`
+lleva **más de tres años** sin empuje y es GPL-3.0: cítese como **evidencia de que el mapeo HIPAA se
+ha hecho**, no como dependencia; (4) **no verifiqué** que los 4 ficheros exceptuados de `Amnesia`
+sigan en el árbol.

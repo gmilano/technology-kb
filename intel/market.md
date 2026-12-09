@@ -1,7 +1,7 @@
 ---
 industry: technology
 region: Global
-updated: 2026-12-08
+updated: 2026-12-09
 ---
 
 # 🗺️ Mapa de mercado — Technology
@@ -1101,6 +1101,41 @@ dice en vez de disimularlo.**
 
 **Oferta abierta propia de la región, medida:** `GoogleCloudPlatform/k8s-aibom` (77★, Apache-2.0), `cisco-ai-defense/aibom` (119★, Apache-2.0), `manifest-cyber/aibom` (48★). 🔴 **Los tres son del tier de INVENTARIO y ninguno menciona el art. 53 ni AB 2013.** **`"AB 2013"` = 0 aciertos en los ocho repos AIBOM censados, incluidos el de Google y el de Cisco** — una ley de su propio estado, a cero en la oferta local.
 
+
+#### Añadido 2026-12-09 (pase 32) — North America · límite del dato personal: **el único régimen del plano con una LISTA CERRADA, y por eso el único donde el entregable es una CHECKLIST en vez de un argumento**
+
+**El hecho que ordena la región.** HIPAA **§164.514(b)** da **dos rutas** y deja **elegir** al
+responsable:
+
+| Ruta | Qué exige | Qué produce el software |
+|---|---|---|
+| ***Safe Harbor*** (§164.514(b)(2)) | Quitar **18 categorías** de identificadores **y** no tener **conocimiento efectivo** de que lo restante identifica | 🟢 **Una CHECKLIST ejecutable**: lista cerrada ⇒ un reconocedor por categoría |
+| ***Expert Determination*** (§164.514(b)(1)) | Que un **experto cualificado** aplique métodos estadísticos y concluya riesgo **«muy pequeño»**, documentando método y análisis | ⚠️ **Un INFORME firmado por una persona** — el software prepara la evidencia, no la conclusión |
+
+⇒ ***!!! **ESTE ES EL CONTRASTE QUE ORDENA LAS CUATRO REGIONES: EEUU TIENE A LA VEZ **UNA REGLA CODIFICABLE Y UN ESTÁNDAR ARGUMENTABLE**, Y DEJA ELEGIR. EUROPA SÓLO TIENE EL ESTÁNDAR, Y ADEMÁS NO ESTÁ EN SU ARTICULADO. ⇒ **EL SUBSTRATO OPEN SOURCE DE ESTE PLANO ESTÁ CONSTRUIDO PARA LA ESPECIFICACIÓN AMERICANA** —motores de reconocedores por categoría de identificador— **Y SUBATIENDE LA EUROPEA**, que pide un juicio relacional. No es casualidad: una lista cerrada se implementa y un estándar no.*** !!!
+
+**Oportunidad, y es la más barata del plano (`Receta 61`).** El trabajo es un **MAPEO** de los
+reconocedores de `presidio` (**MIT**, 12.251★) a las 18 categorías, con un test por categoría y el
+hueco declarado donde no haya reconocedor. **Evidencia de que el mapeo es hacible:**
+`Clinacuity/CliniDeID` **declara implementar HIPAA** — pero es **GPL-3.0** y lleva **más de tres años
+sin empuje**, así que se cita como prueba de concepto y **no como dependencia**. Piezas permisivas
+reales: `BCHSI/philter-ucsf` (**BSD-3-Clause**, 164★, de-identificación de texto clínico probada en
+hospital universitario) y `EdyVision/pii-codex` (**BSD-3-Clause**, 102★, puntuación de severidad).
+
+⚠️ **El límite que hay que decir ANTES de la propuesta:** la segunda condición del *Safe Harbor*
+—**ausencia de conocimiento efectivo**— **no es técnica y ningún software la puede certificar**.
+Quitar las 18 categorías es **necesario y no suficiente**. Un entregable que presente la checklist
+verde como «de-identificado» está mal construido.
+
+🔵 **Contexto de adopción medido por terceros:** la adopción pagada de IA en empresas de EEUU pasó de
+**5,2 % (enero 2023) a 43,8 % (septiembre 2025)** según el índice de Ramp citado por el WEF, con
+tecnología, finanzas y manufactura al frente. **A nivel federal no hay ley de IA unificada**, y los
+legislativos **estatales** son hoy el motor regulatorio, con enfoques divergentes.
+
+⚠️ **NO MEDIDO:** el texto de **§164.514 verbatim** en el eCFR (las 18 categorías y las dos rutas
+vienen de la guía de OCR/HHS y de resúmenes secundarios concordantes); el régimen de
+**«deidentified» de CCPA/CPRA**, que es **otra** definición en la misma región; y el estándar de
+de-identificación de **Canadá** (PIPEDA/Quebec Ley 25).
 ### EMEA
 
 > **Actualización del pase 10 (2026-11-23).**
@@ -2200,6 +2235,55 @@ Medí la **Dataspace Protocol** entera (`eclipse-dataspace-protocol-base/Dataspa
 
 **Oferta abierta de la región, medida:** `ShaswataTripathy/corpuscard` (MIT, el único que cubre las dos jurisdicciones), `gpailedger/gpai-ledger` (registro sellado, manifiestos y hashes **CC0**), `lexbeam-software/eu-ai-act-mcp` (MIT, 10 herramientas deterministas), `AIAccountabilityLab/gpai-training-transparency` (**5★ y SIN LICENCIA**), más el substrato Apache-2.0 de catálogo (OpenMetadata, DataHub, Croissant). 🔵 **El índice europeo de IA abierta (`osai-index.eu`) es el censo de partida de proveedores con los que este deber se puede ensayar sin cliente.**
 
+
+#### Añadido 2026-12-09 (pase 32) — EMEA · límite del dato personal: **la región donde el deber EXISTE y su regla NO ESTÁ EN EL ARTICULADO — y donde por eso el entregable es un ARGUMENTO, no una checklist**
+
+**El hecho que ordena la región, leído del texto.** El RGPD **art. 4(1)** define «dato personal» y
+**art. 4(5)** define «pseudonimización» —como «tratamiento **de datos personales**», es decir una
+TÉCNICA y no un ESTADO—. **Ninguno dice si el dato pseudonimizado sigue siendo personal.** El test
+está en el **considerando 26** («medios que razonablemente puedan ser utilizados») y la regla
+operativa la fijó el **TJUE en C-413/23 P**, *CEPD / JUR*, **2025-09-04**, **ECLI:EU:C:2025:645**:
+
+- el dato pseudonimizado **no es personal siempre y para todos**: depende de si **ese destinatario** tiene medios razonables de reidentificar;
+- la identificabilidad se juzga **en el momento de la recogida y desde la perspectiva del responsable**, de modo que **pseudonimizar después no borra** el deber de informar ya nacido;
+- las **opiniones personales** son datos personales.
+
+**El caso de fondo:** la **JUR** compartió **1.104 comentarios pseudonimizados** de accionistas con
+Deloitte, y el **CEPD** apreció infracción del deber de informar.
+
+⚠️ **Y un complemento del regulador que hay que citar junto a la sentencia:** las **Directrices
+01/2025 del CEPD sobre pseudonimización**, adoptadas en el **plenario de enero de 2025**
+(**consulta pública cerrada el 2025-03-14**), que tratan la pseudonimización como apoyo al art. 5,
+al art. 25 y al art. 32, con ejemplos trabajados en anexo.
+
+⇒ ***!!! **LA CONSECUENCIA COMERCIAL ES ESTRUCTURAL, NO DE MATIZ: EN EMEA **NO SE PUEDE VENDER UNA CHECKLIST**. EL TEST ES RELACIONAL —DEPENDE DEL PAR (DATO, DESTINATARIO) Y DE LA FECHA—, ASÍ QUE **NO ES UNA PROPIEDAD DEL DATASET** Y NINGÚN MOTOR DE ANONIMIZACIÓN PUEDE DEVOLVERLO. EL ENTREGABLE ES UN **DICTAMEN FECHADO POR DESTINATARIO**, CON LOS MEDIOS CONSIDERADOS Y LOS DESCARTADOS. ES SERVICIO CON SOPORTE DE SOFTWARE, NO PRODUCTO.*** !!!
+
+**Oportunidad.** `Receta 59` (el dictamen por destinatario) y `Receta 60` (la tabla de procedencia
+por parámetro **con la columna de CAPA**). La pieza diferencial frente a cualquier competidor es
+**decir de qué capa viene cada afirmación**: de los seis parámetros del dictamen, **dos —y son los
+dos que deciden— vienen de una sentencia que no está en ningún espejo abierto.**
+
+🔴 **Y el riesgo de método, medido:** el corpus abierto de legislación de la UE
+(`lexifina/european-union-law`) tiene el RGPD **al día** —`gdpr/` declara «2 versiones, última en
+vigor **2018-05-23**», correcto porque el reglamento no se ha modificado desde el *corrigendum*— y
+**aun así no sirve**: `"reasonably likely"` mide **0 en todo artículo del RGPD** (frente a 19+ en
+otros actos del mismo repo), `"singling out"` mide **0 en el repo frente a 45.184 en GitHub**, y las
+**4 rutas de considerando probadas dan 404**. **El corpus no tiene considerandos, y de los 409 repos
+`*-caselaw` de esa organización, 0 son del TJUE.**
+
+🔵 **Contexto de adopción:** IDC sitúa a **~dos tercios de las organizaciones EMEA en fases
+tempranas** de madurez de IA, y la OCDE recoge que **la mitad de las pymes encuestadas** señala la
+**falta de competencias** —no la regulación— como barrera principal. ⚠️ **Las fechas del régimen de
+alto riesgo del AI Act están en contradicción abierta entre fuentes** (agosto 2026 frente a «finales
+de 2027 o más tarde»): **no promediar; verificar antes de citar.**
+
+⚠️ **NO MEDIDO:** el **texto de la sentencia** (`curia.europa.eu` **no resuelve DNS** aquí, igual que
+`eur-lex.europa.eu`, **9.ª pasada consecutiva de la flota**); **el sentido del fallo está en disputa
+entre fuentes secundarias** —unas dicen que el Tribunal **anuló** la sentencia del Tribunal General,
+otra que **desestimó** el recurso— y **no pude resolverlo contra el original**; el **texto final de
+las Directrices 01/2025**; y **`C-474/24`** (*NADA Austria*, Gran Sala, 2026-07-14), que un corpus
+alemán de 2.031★ glosa como caso de alcance del **dato de salud** mientras el comunicado oficial lo
+describe como asunto de **publicación de sanciones antidopaje**: **glosa no confirmada, no citar.**
 ### APAC
 
 > **Actualización del pase 10 (2026-11-23) — el mapa regulatorio, por país y con fechas.**
@@ -3192,6 +3276,42 @@ plataformas. **Declarado como hueco de COBERTURA, no como ausencia de deber.**
 
 ⚠️ **Hueco declarado:** **no medí** si Corea, Japón o Singapur han publicado plantilla o formato propio, ni el censo de repos de divulgación en chino, coreano o japonés. **No medido, no ausencia.**
 
+
+#### Añadido 2026-12-09 (pase 32) — APAC · límite del dato personal: **la única región donde la pseudonimización es una LLAVE y no una defensa — y la única con la taxonomía en el propio estatuto**
+
+**El hecho que ordena la región.** Aquí las categorías **están definidas en la ley**, con
+obligaciones nombradas por categoría, en vez de deducirse de un considerando y una sentencia:
+
+| Jurisdicción | Categorías estatutarias | Efecto operativo |
+|---|---|---|
+| **Corea del Sur (PIPA)** | Información **pseudonimizada** como régimen propio | 🟢 **Permite tratarla SIN consentimiento** para estadística, investigación científica y archivo de interés público. **La PIPC publicó guías revisadas el 2026-03-31** |
+| **Japón (APPI)** | **Dos** categorías separadas: *anonymously processed information* y *pseudonymously processed information* | La **pseudonimizada sigue sujeta** a la APPI; la anonimizada exige **publicar las categorías** compartidas con terceros. **El Gabinete aprobó un proyecto de reforma el 2026-04-07** |
+
+⇒ ***!!! **LA INVERSIÓN DE LA REGIÓN, Y ES LA ÚNICA DEL PLANO DONDE EL DEBER ABRE MERCADO: EN EMEA Y EN NORTH AMERICA LA PSEUDONIMIZACIÓN ES UNA **DEFENSA** —REDUCE RIESGO Y OBLIGACIONES—. EN COREA ES LA **CONDICIÓN LEGAL QUE PERMITE USAR EL DATO PARA ENTRENAR SIN PEDIR CONSENTIMIENTO**. ⇒ **EL MISMO PIPELINE SE VENDE COMO CONTROL DE RIESGO EN DOS REGIONES Y COMO HABILITADOR DE PRODUCTO DE IA EN LA TERCERA. Y EL REQUISITO TÉCNICO CAMBIA CON ÉL: UNA LLAVE TIENE QUE PODER VOLVER A ABRIRSE BAJO CONTROL, ASÍ QUE LA REVERSIBILIDAD AUDITADA PASA DE SER UN RIESGO A SER UN REQUISITO.*** !!!
+
+**Oportunidad (`Receta 62`), y el tier local ya existe y es permisivo:**
+`danyuchn/pii-guard` (**MIT**, 263★) hace de-identificación **reversible** de chino tradicional
+precisamente para poder mandar documentos de negocio a un LLM; `drpwchen/chart-scrub` (**MIT**, 7★)
+hace de-identificación **basada en reglas** para chino tradicional de Taiwán —y las reglas son
+auditables ante una autoridad, los modelos no—. Encima, `arx-deidentifier/arx` (**Apache-2.0**)
+aporta la prueba cuantitativa revisable.
+
+🟢 **Y una ventaja de corpus que no tiene EMEA:** el estado `lexifina` espeja **la legislación Y la
+jurisprudencia** de ambos países (`south-korea-law` + `south-korea-law-caselaw`, `japan-law` +
+`japan-law-caselaw`), mientras **el TJUE no está entre los 409 repos `*-caselaw`**. **Para un
+encargo APAC la capa jurisprudencial es, en principio, legible; para uno EMEA no.**
+
+🔵 **Contexto de adopción:** Forrester sitúa a **Singapur, Australia, Nueva Zelanda y Corea del Sur
+por delante de la mayoría de países de Norteamérica y Europa** en adopción empresarial, y el **68 %**
+de las organizaciones de Asia-Pacífico adopta o planea **IA soberana**, por residencia del dato
+(39 %), transparencia de gobernanza (38 %) y flexibilidad multicloud (37 %). ⚠️ IDC añade que **sólo
+el 37 % de los despliegues de IA en producción de 2025 alcanzó sus objetivos de KPI**.
+
+⚠️ **NO MEDIDO:** **ningún texto primario de PIPA ni de APPI**, ni el contenido de los repos
+`south-korea-law` / `japan-law` (sólo su existencia y metadatos); si la reforma japonesa fue
+**promulgada** tras la aprobación del Gabinete; el régimen de **China (PIPL)**, **India (DPDP Act)**,
+**Singapur (PDPA)** y **Australia** en esta pregunta concreta; y el censo de repos de
+de-identificación en **coreano y japonés** —sí encontré el tier en **chino tradicional**, no el resto.
 ### LATAM
 
 > **Actualización del pase 10 (2026-11-23) — el estado legislativo, corregido por país.**
@@ -4327,6 +4447,69 @@ específica. Es deuda de cobertura y se dice.**
 
 **Adopción, para dimensionar:** el BID describe la difusión de IA en la región como **temprana pero acelerando**, con casos en finanzas, salud, educación y gobierno (cumplimiento tributario en Brasil, identidad digital en Colombia, *fintech* en México). 🔴 **Oferta abierta propia de la región en este plano: CERO repos medidos.** De los 7 del tier del deber, **ninguno es latinoamericano** (3 EMEA, 2 EEUU, 1 India, 1 sin ubicación determinada). **Cero medido, no cero supuesto.**
 
+
+#### Añadido 2026-12-09 (pase 32) — LATAM · límite del dato personal: **Brasil codificó en un ARTÍCULO VINCULANTE, con los factores ENUMERADOS, el test que Europa dejó en un considerando y tuvo que hacer operativo una sentencia**
+
+**Texto primario LEÍDO** (`Licitei/leis`, `federal/br-federal-lei-2018-08-14-13709.md`, **110.657
+B**, licencia **MIT** verificada del fichero), porque los dominios oficiales brasileños
+**`planalto.gov.br` y `camara.leg.br` no resuelven** en este entorno y apliqué la regla del pase 31:
+**busca el deber en el código antes de declararlo ilegible.**
+
+**LGPD art. 5 III, verbatim:** «dado anonimizado: dado relativo a titular que **não possa ser
+identificado, considerando a utilização de meios técnicos razoáveis e disponíveis na ocasião de seu
+tratamento**».
+
+**LGPD art. 12 caput, verbatim:** «Os dados anonimizados **não serão considerados dados pessoais**
+para os fins desta Lei, **salvo quando o processo de anonimização ao qual foram submetidos for
+revertido, utilizando exclusivamente meios próprios, ou quando, com esforços razoáveis, puder ser
+revertido**.»
+
+**LGPD art. 12 §1º — y esto es lo que no tiene Europa:** «A determinação do que seja razoável deve
+levar em consideração **fatores objetivos, tais como custo e tempo** necessários para reverter o
+processo de anonimização, **de acordo com as tecnologias disponíveis**, e a **utilização exclusiva de
+meios próprios**.» **§3º** faculta a la **ANPD** a disponer sobre padrões y técnicas y verificar su
+seguridad.
+
+| | **RGPD (UE)** | **LGPD (Brasil)** |
+|---|---|---|
+| Artículo operativo sobre si el dato anonimizado sale del régimen | 🔴 **Ninguno** | 🟢 **Art. 12 entero** |
+| Dónde vive el test de reidentificación | 🔴 **Considerando 26** + **sentencia C-413/23 P** | 🟢 **Art. 5 III + art. 12 caput** |
+| ¿Enumera los factores? | 🔴 **No** | 🟢 **Sí: coste, tiempo, tecnologías disponibles, medios propios** |
+| Define «pseudonimización» | 🟢 **Art. 4(5)**, para todo el reglamento | ⚠️ **Art. 13 §4º y sólo «para os efeitos deste artigo»** (salud pública) |
+| Mandato al regulador para publicar técnicas | 🔴 No en el articulado | 🟢 **Art. 12 §3º** |
+
+⇒ ***!!! **EN ESTA PREGUNTA CONCRETA EL ESTATUTO BRASILEÑO ES MÁS CODIFICADO, MÁS OPERATIVO Y MÁS LEGIBLE POR MÁQUINA QUE EL RGPD — Y LOS HUECOS SON EXACTAMENTE COMPLEMENTARIOS: EUROPA DEFINE LA PSEUDONIMIZACIÓN EN GENERAL Y NO TIENE ARTÍCULO DE ANONIMIZACIÓN; BRASIL TIENE ARTÍCULO DE ANONIMIZACIÓN Y DEFINE LA PSEUDONIMIZACIÓN SÓLO PARA UN ARTÍCULO. **CADA ESTATUTO CODIFICA LO QUE EL OTRO SE DEJA.** ESTO CONTRADICE LA SUPOSICIÓN POR DEFECTO DE ESTA KB («EUROPA REGULA, LATAM VA DETRÁS») Y SE COMPRUEBA LEYENDO LOS DOS TEXTOS.*** !!!
+
+**Oportunidad, y es vendible hoy.** En LATAM el entregable puede ser **una REGLA con cuatro factores
+nombrados**, citando el art. 12 §1º en cada uno —coste, tiempo, tecnología disponible, medios
+propios— en vez del argumento relacional que exige EMEA. **Es el único régimen de los cuatro donde
+el test y sus factores se pueden citar desde el articulado**, lo que abarata tanto la
+implementación como la defensa ante una autoridad. Pieza local real:
+`marcosmarf27/tecjustica-sigilo` (**MIT**, 32★), anonimizador de escritorio de PII para **textos
+jurídicos brasileños**.
+
+⚠️ **El estado regulatorio, con su fecha y su incertidumbre.** La **ANPD** tiene la anonimización y
+la pseudonimización en su agenda regulatoria con consulta preliminar entre **enero y marzo de 2024**,
+y un **borrador de guía sometido a consulta pública del 2026-06-09 al 2026-07-24**, con nota técnica
+consolidando las aportaciones. **No está confirmado que la guía esté aprobada en definitivo** ⇒ **no
+prometer conformidad con una guía que puede cambiar; prometer conformidad con el art. 12, que es
+ley.** 🔵 Y un debate académico abierto que conviene conocer antes de una propuesta: si la
+anonimización puede usarse para **excluir la LGPD sobre tratamientos ya irregulares** —cuestión que,
+según sus autores, **ni la ANPD ni la doctrina han respondido**.
+
+🔵 **Contexto de adopción:** una encuesta del **BID de mayo de 2026** sitúa en **85 %** las *startups*
+no tecnológicas de la región que ya usan IA generativa (según el resumen de JPMorgan); el **WEF**
+(enero 2026) sostiene que la región **va por detrás en CAPTURAR valor**, con los casos faro
+concentrados en finanzas; **UBS** señala infraestructura, coste de implantación, retención de talento
+e **incertidumbre regulatoria** como barreras. **Chile** se posiciona con **Latam-GPT**, modelo
+abierto entrenado con datos latinoamericanos.
+
+⚠️ **NO MEDIDO:** el texto de la LGPD **desde fuente oficial** (los dos dominios del Gobierno
+brasileño **no resuelven DNS** aquí; lo leí de un espejo **MIT** en GitHub, que es **cercano a
+primario, no primario**); **`lexifina/brazil-law` NO contiene la LGPD** —0 menciones de `LGPD` ni
+`13709` en su README de 16.158 B—; el **texto del borrador de guía de la ANPD**; y el régimen de
+anonimización de **México, Argentina, Colombia, Chile y Perú** en esta pregunta concreta, **ninguno
+alcanzado**.
 ## Posicionamiento Globant
 
 | Palanca | Por qué es defendible |
@@ -4971,3 +5154,77 @@ trece meses después de la primera etapa, es UNO.**
 | África y el Golfo | ⚠️ **Sin alcanzar, 9.ª pasada consecutiva de la flota** | — |
 | Ítems heredados sin ejecutar | ⚠️ **Se arrastran** | Receta 143 de `travel` (banco de pruebas `.ddd`); esquema de `rucinpk/driver-hours`; valor probatorio del tacógrafo en Brasil; texto canónico a `Shashank-Sund`; aclaración a `syslab-cl/CIE-O-3.1`; preguntar a HL7 por sus `LICENSE`; licencias de PESOS en Hugging Face (**12.ª pasada sin ejecutar** — y este plano es el que por fin le da motivo); habilitar `hl7.org`; CKP/FICP (**18.ª pasada**); OFBiz/Dolibarr módulo a módulo; si `Alliance for Energy Innovation, LLC` y `Alliance for Sustainable Energy, LLC` son una o dos entidades (**14.ª pasada**); `medusajs/medusa` NOASSERTION vs MIT; `apache/ofbiz` citado estando obsoleto |
 | `curl -sI` | 🔴 **Canal muerto, 6.ª pasada consecutiva** | El prompt programado sigue prescribiéndolo. Liveness por `git ls-remote` + **código de salida**; ficheros por `curl -s -o FILE -w '%{http_code}'` |
+## Market size — addendum del pase 32 (2026-12-09): **el primer plano de 32 donde el número que decide no es un tamaño de mercado sino una CAPA NORMATIVA — y donde los únicos números sólidos son todos de primera mano**
+
+⛔ **NO PUBLICO UNA ESTIMACIÓN DE MERCADO, Y ESTA VEZ LA RAZÓN ES DISTINTA.** En los pases 26-31 el
+motivo era que la categoría no existía como informe. Aquí **el mercado adyacente sí está contado
+—«privacy-enhancing technologies», «data masking», «synthetic data»— pero ninguno de esos informes
+mide lo que este plano vende**, que no es una herramienta sino **un dictamen por destinatario**. Un
+tamaño de mercado de «data masking» aplicado a este entregable sería un proxy inválido, y esta KB ya
+tiene suficientes proxies inválidos arrastrados. **Lo que sigue son mediciones propias.**
+
+### 💡 Contables primarios y de primera mano (úsense en vez de un pronóstico)
+
+| Magnitud | Valor | Cómo se midió |
+|---|---|---|
+| Repos `*-caselaw` en el estado `lexifina` | **409** | `search/repositories`, `user:lexifina caselaw in:name` |
+| Repos totales de esa organización | **1.240** | idem, `user:lexifina` |
+| Repos del TJUE en ese estado | **0** | `cjeu`, `curia`, `ecli` en el nombre: 0 los tres |
+| `"reasonably likely"` en artículos del RGPD | **0** | ...frente a **19+** en otros actos del mismo repo ⇒ control positivo |
+| `"singling out"` en el corpus de la UE | **0** | ...frente a **45.184** en todo GitHub ⇒ ausencia, no inbuscabilidad |
+| Rutas de considerando probadas / 404 | **4 / 4** | `recitals.md`, `recital-026.md`, `rec-026.md`, `preamble.md` |
+| Versiones del RGPD en el espejo | **2**, última en vigor **2018-05-23** | `gdpr/README.md`, línea legible por máquina |
+| `"C-413/23"` en `search/code` | **500** aciertos / **249** repos distintos | paginado y deduplicado |
+| ...reparto por ruta | **84,0 % prosa** (420, de los cuales 368 `.md`) / **10,4 % código** (52) | extensión de la ruta de cada acierto |
+| `"C-413/23"` en `search/repositories` | **0** | el índice de repos no tokeniza citas con barra |
+| Control `"C-402/07"` (*Sturgeon*) en `search/code` | **4.048** | reproduce exactamente la medición de `travel`-47 |
+| Contaminación del nombre del caso: `Breyer` | **141.056** repos | el nombre es inservible; sólo el número sirve |
+| Tier del substrato (11 filas) | **35.398★** — **31.781★** sin `SDV`, que no es open source | suma de `stargazers_count` |
+| Tier agéntico (10 filas), **todo de 2026** | **627★** | razón A/B = **56,5×** |
+| Repos con **dos licencias en un fichero** | **4**, y la API declara **una** en todos | lectura del fichero de licencia |
+| Slugs «obvios» incorrectos por **traspaso de organización** | **3 de 3** detectados por `fork:true` → 422 | `ls-remote` daba `exit=0` y **el mismo sha** |
+| `curl -sI` sobre 4 repos reales + 1 control inexistente | **403 en 5 de 5** | información **cero**, no «baja» |
+| LGPD leída | **110.657 B** | `Licitei/leis`, espejo **MIT** verificado del fichero |
+| RGPD art. 4 leído | **8.648 B** | `lexifina/european-union-law`, `gdpr/art-004.md` |
+
+### 🔵 Cifras de terceros que SÍ cito, con su dueño y su reserva
+
+- **Adopción pagada de IA en empresas de EEUU: 5,2 % (ene-2023) → 43,8 % (sep-2025)** — índice de Ramp vía WEF. Es de **adopción**, no de este plano.
+- **~2/3 de las organizaciones EMEA en fases tempranas de madurez de IA** — IDC. **La mitad de las pymes encuestadas señala competencias, no regulación, como barrera principal** — OCDE.
+- **68 % de las organizaciones de Asia-Pacífico adopta o planea IA soberana** (residencia 39 %, transparencia 38 %, multicloud 37 %); **sólo el 37 % de los despliegues de IA en producción de 2025 alcanzó sus KPI** — IDC. **Singapur, Australia, Nueva Zelanda y Corea del Sur por delante de la mayoría de Norteamérica y Europa** — Forrester.
+- **85 % de las *startups* no tecnológicas de LATAM ya usa IA generativa** — encuesta del **BID**, mayo 2026, vía resumen de JPMorgan. ⚠️ **Es un resumen de un extracto: verificar contra el informe del BID antes de usarlo en una propuesta.**
+- **4,3 millones de repos relacionados con IA en GitHub** — Octoverse 2025, heredado de pases anteriores; sirve de denominador, de nada más.
+
+🔴 **NO CITABLE, declarado y no promediado:** las fechas del régimen de **alto riesgo del AI Act**
+(«agosto 2026» frente a «finales de 2027 o más tarde», **en contradicción abierta**); el **sentido
+del fallo del C-413/23 P** (anulación frente a desestimación, según la fuente secundaria); la glosa
+de **`C-474/24`** como caso de dato de salud; el estado **definitivo** de la guía de anonimización de
+la **ANPD**; y la **promulgación** de la reforma de la APPI japonesa tras su aprobación por el
+Gabinete. 🔵 Y la nota de siempre, porque sigue siendo verdad: **las cifras de encuesta de este
+archivo vienen de fuentes secundarias que se contradicen entre sí**; las de repos son medición propia
+del **2026-12-09**.
+
+### Gap register — pase 32
+
+| Id | Hueco | Estado |
+|---|---|---|
+| `G32-1` | **Texto de la sentencia C-413/23 P.** `curia.europa.eu` **no resuelve DNS**; fecha, ECLI y apartados (`Rn. 52, 68`) **cruzados** desde un corpus commiteado, no leídos del original | 🔴 **No medido** |
+| `G32-2` | **Sentido del fallo del C-413/23 P**: anulación de la sentencia del Tribunal General frente a desestimación del recurso del CEPD. Fuentes secundarias en contradicción | 🔴 **No resuelto — declarado, no promediado** |
+| `G32-3` | **Considerando 26 en texto primario.** No está en el espejo y `eur-lex.europa.eu` **no resuelve DNS** (**9.ª pasada consecutiva de la flota**) | 🔴 **No medido** |
+| `G32-4` | **Directrices 01/2025 del CEPD sobre pseudonimización**, texto final. No probé `edpb.europa.eu` | ⚠️ **No medido** |
+| `G32-5` | **HIPAA §164.514 verbatim** en el eCFR: las 18 categorías y las dos rutas vienen de guía de OCR/HHS y resúmenes concordantes | ⚠️ **No medido** |
+| `G32-6` | **CCPA/CPRA «deidentified»**: otra definición en la misma región, sin medir. Y **Canadá** (PIPEDA / Quebec Ley 25) | ⚠️ **No medido** |
+| `G32-7` | **Textos primarios de PIPA (Corea) y APPI (Japón)**, y el contenido de `lexifina/south-korea-law` y `japan-law`, de los que sólo verifiqué existencia y metadatos | ⚠️ **No medido** |
+| `G32-8` | **Promulgación** de la reforma de la APPI tras la aprobación del Gabinete del 2026-04-07 | ⚠️ **No medido** |
+| `G32-9` | **China (PIPL), India (DPDP), Singapur (PDPA) y Australia** en esta pregunta; y censo de repos de de-identificación en **coreano y japonés** (sí medí el tier en **chino tradicional**) | ⚠️ **No medido** |
+| `G32-10` | **Texto del borrador de guía de anonimización de la ANPD** y si fue aprobado en definitivo | ⚠️ **No medido** |
+| `G32-11` | **Anonimización en México, Argentina, Colombia, Chile y Perú**: ninguno alcanzado | ⚠️ **No medido** |
+| `G32-12` | **LGPD desde fuente oficial**: `planalto.gov.br` y `camara.leg.br` **no resuelven DNS**; leída de un espejo **MIT** ⇒ **cercano a primario, no primario** | ⚠️ **Parcial** |
+| `G32-13` | **Cuántos de los 409 repos `*-caselaw` están POBLADOS.** Casi todos marcan 0★; no abrí ninguno | ⚠️ **No medido** |
+| `G32-14` | **Atribución individual de los 249 repos** que citan el asunto: sólo el histograma de 500 aciertos y **4** comprobaciones literales | ⚠️ **Parcial** |
+| `G32-15` | **Licencias del estado `lexifina`**: todas `NOASSERTION` de badge salvo `world-courts` (CC-BY-4.0) y los dos Lean (CC0-1.0). **Ningún fichero de licencia leído** | ⚠️ **No medido** |
+| `G32-16` | **Código de las 21 filas publicadas**: sólo licencia, metadatos y descripción. Y si los **7** ficheros PSF de `PySyft` y los **4** Apache de `Amnesia` siguen en el árbol | ⚠️ **No medido** |
+| `G32-17` | ***Change date* de la BSL 1.1 de `sdv-dev/SDV`**: leí que es BSL, no cuándo convierte | ⚠️ **No medido** |
+| `G32-18` | **`lexifina/lean-us-law` y `lean-tax-models`** (CC0-1.0, Lean 4): **la ley como teoría formal** es una categoría nueva para esta KB y no la abrí. **Nominada para el próximo pase de technology** | ⚠️ **No medido** |
+| `G32-19` | **`G47-10` CERRADO Y CORREGIDO**: sí hay jurisprudencia espejada (**409** repos), pero **no la del TJUE** | 🟢 **Cerrado** |
+| `G32-20` | **`curl -sI`**: **7.ª pasada consecutiva** inadmisible, ahora con **demostración positiva** (403 en 5/5 incluido el control inexistente). El prompt programado sigue prescribiéndolo | 🔴 **Canal muerto** |

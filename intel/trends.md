@@ -1,7 +1,7 @@
 ---
 industry: technology
 region: Global
-updated: 2026-12-08
+updated: 2026-12-09
 ---
 
 # 📡 Tendencias — Technology
@@ -3202,3 +3202,170 @@ Construí la variante «Apache-2.0 sin apéndice» para probar que a `aiexponent
 ## 167. 🟢 **CUANDO EL DOMINIO NORMATIVO ESTÁ BLOQUEADO, EL TEXTO DEL DEBER SUELE ESTAR COMMITEADO POR ALGUIEN**
 
 **Tres dominios probados y fallados por DNS en este entorno: `eur-lex.europa.eu`, `artificialintelligenceact.eu`, `arxiv.org`** — 8.ª pasada consecutiva de la flota sin texto normativo primario. 🟢 **Pero los predicados EJECUTABLES del plano los leí de GitHub**: las tres condiciones conjuntivas de «publicly available», el **umbral del 3 % por modalidad después del preprocesado**, el enrutado 2.1→2.2/2.3-2.6, los **12 items de AB 2013** y los **6 que solapan con la plantilla UE**. Canales: **`raw.githubusercontent.com/<slug>/HEAD/<path>`** y **`gh api search/code -f q='term repo:<owner>/<name>'`**, que alcanzan repos NO adjuntados a la sesión (`gh api repos/<owner>/<repo>` da 403 para ésos — reconfirmado en 9 repos). 📌 **REGLA NUEVA: busca el deber en el CÓDIGO antes de declararlo ilegible. Un repo del plano suele citar el texto mejor que un agregador jurídico, y en bytes verificables.**
+
+## 168. 🥇🥇🥇 **LA REGLA QUE EL SOFTWARE EJECUTA PUEDE NO ESTAR EN NINGÚN ARTÍCULO — Y UN ESPEJO AL DÍA TAMPOCO LA TIENE**
+
+La pregunta que decide todo el régimen de datos personales —*¿este dato sigue siendo personal?*— se
+contesta en **tres capas**, y lo medí con controles en ambos sentidos:
+
+- **Artículo:** RGPD art. 4(1) y 4(5), **leídos** del espejo (`gdpr/art-004.md`, 8.648 B). **No deciden.** El 4(5) define la pseudonimización como «tratamiento **de datos personales**» ⇒ describe una TÉCNICA, no un ESTADO.
+- **Considerando 26:** tiene el test («medios que razonablemente puedan ser utilizados»). **No está en el espejo, y el espejo no tiene considerandos en absoluto**: `"reasonably likely"` = **0** en todo artículo del RGPD **frente a 19+ en otros actos del mismo repo**; `"singling out"` = **0** en el repo **frente a 45.184 en GitHub**; 4 rutas de considerando probadas, **404 las cuatro**.
+- **Sentencia:** **TJUE C-413/23 P**, *CEPD / JUR*, **2025-09-04**, **ECLI:EU:C:2025:645**. Fija que el dato pseudonimizado **no es personal siempre y para todos** y que la identificabilidad se juzga **en la recogida y desde la perspectiva del responsable**.
+
+⇒ **Es la condición límite de lo que halló `travel`-47.** Allí el espejo estaba **fosilizado** y la
+lección fue «comprueba la fecha final del tramo». Aquí la fecha final es **2018-05-23**, parece igual
+de vieja **y es correcta**: el RGPD no se ha modificado desde el *corrigendum*. 📌 **LA FECHA FINAL DEL
+TRAMO NO DISTINGUE UN FÓSIL DE UN ACTO NO MODIFICADO. LO QUE LOS DISTINGUE ES SI EXISTE UN ACTO
+MODIFICATIVO QUE AL ESPEJO LE FALTE.** Para el 261/2004 existía (el 2026/2202) y faltaba; para el
+RGPD no existe ninguno. **Misma forma, veredictos opuestos.**
+
+⇒ 📌 **Y la consecuencia más general: la FRESCURA NO ARREGLA UN PROBLEMA DE ESQUEMA.** Un corpus de
+«un fichero por artículo» **no tiene dónde poner** un considerando ni una sentencia. Antes de
+prometer «leemos la norma primaria», hay que preguntar **en qué capa vive la regla que el software
+ejecuta** y si el corpus tiene esa capa.
+
+## 169. 🥇🥇 **EXISTE UN ESTADO DE JURISPRUDENCIA EN GIT DE 409 REPOS — Y EL TRIBUNAL QUE DICTA LA REGLA EUROPEA NO ESTÁ EN ÉL**
+
+`travel`-47 declaró que «ningún espejo de la flota guarda jurisprudencia en absoluto» (`G47-10`).
+**Es incorrecto.** La organización `lexifina` tiene **1.240 repos**, de los cuales **409 terminan en
+`-caselaw`**: Tribunal Supremo de EEUU, los tribunales de instancia de ~11 estados vía *Caselaw
+Access Project*, Suiza, Colombia, Armenia, Tayikistán, Åland, Senegal, Bielorrusia, Tailandia,
+Seychelles, **Corea del Sur y Japón**.
+
+**La causa del error heredado es instructiva:** `travel`-47 buscó **directorios de casos DENTRO del
+repo de legislación** y no halló ninguno —correctamente—, porque la jurisprudencia vive en
+**repositorios APARTE con sufijo `-caselaw`**. 📌 **REGLA: antes de concluir que un corpus no tiene
+una clase de documento, búscala como REPOSITORIO y no sólo como DIRECTORIO. La convención de nombres
+del estado es parte del esquema.**
+
+⚠️ **Y lo que queda abierto es más preciso y más caro: `cjeu`, `curia` y `ecli` miden 0 en los
+nombres.** El TJUE no está entre los 409. **Para los planos europeos de technology —RGPD, AI Act,
+DSA, DMA— eso significa que la capa que de verdad decide no es legible de ningún espejo de la
+flota.**
+
+## 170. 🥇🥇🥇 **BRASIL CODIFICÓ EN UN ARTÍCULO VINCULANTE EL TEST QUE EUROPA DEJÓ EN UN CONSIDERANDO — Y ES LA INVERSIÓN MÁS LIMPIA QUE HA MEDIDO ESTA KB**
+
+Texto primario **leído de las dos partes** (RGPD por el espejo `lexifina`; LGPD por
+`Licitei/leis`, **110.657 B**):
+
+| | **RGPD (UE)** | **LGPD (Brasil)** |
+|---|---|---|
+| Define «pseudonimización» | 🟢 **Sí, art. 4(5)**, para todo el reglamento | ⚠️ **Sí, pero art. 13 §4º y sólo «para os efeitos deste artigo»** (estudios de salud pública) |
+| Artículo operativo sobre si el dato anonimizado sale del régimen | 🔴 **NINGUNO** | 🟢 **Art. 12 entero** |
+| Dónde vive el test de reidentificación | 🔴 **Considerando 26** (no vinculante como artículo) + **sentencia** | 🟢 **Art. 5 III + art. 12 caput** |
+| ¿Enumera los factores del test? | 🔴 **No** | 🟢 **Sí, art. 12 §1º: coste, tiempo, tecnologías disponibles y uso exclusivo de medios propios** |
+| Mandato expreso al regulador para publicar técnicas | 🔴 No en el articulado | 🟢 **Art. 12 §3º** |
+
+**Art. 12 caput, verbatim:** «Os dados anonimizados não serão considerados dados pessoais para os
+fins desta Lei, **salvo quando o processo de anonimização ao qual foram submetidos for revertido,
+utilizando exclusivamente meios próprios, ou quando, com esforços razoáveis, puder ser revertido**.»
+
+⇒ ***!!! **EN ESTA PREGUNTA CONCRETA EL ESTATUTO BRASILEÑO ES MÁS CODIFICADO, MÁS OPERATIVO Y MÁS LEGIBLE POR MÁQUINA QUE EL RGPD. Y LOS HUECOS SON COMPLEMENTARIOS: EUROPA DEFINE LA PSEUDONIMIZACIÓN EN GENERAL Y NO TIENE ARTÍCULO DE ANONIMIZACIÓN; BRASIL TIENE ARTÍCULO DE ANONIMIZACIÓN Y DEFINE LA PSEUDONIMIZACIÓN SÓLO PARA UN ARTÍCULO. **CADA UNO CODIFICA EXACTAMENTE LO QUE EL OTRO SE DEJA.*** !!!
+
+⇒ **Consecuencia de ingeniería, y es la que se vende:** en LATAM el entregable puede ser una **REGLA
+con cuatro factores nombrados**, citando el art. 12 §1º en cada uno. En EMEA tiene que ser un
+**ARGUMENTO por destinatario**, citando una sentencia. **Mismo pipeline, artefacto de salida
+distinto por región.** Contradice la suposición por defecto («Europa regula, LATAM va detrás») y se
+comprueba leyendo los dos textos.
+
+## 171. 🥇 **EL SUBSTRATO IMPLEMENTA LA TÉCNICA Y NADIE IMPLEMENTA EL TEST — Y NO ES UN PROBLEMA DE MADUREZ, ES DE CATEGORÍA**
+
+Aritmética del plano: **tier del substrato = 35.398★** en 11 filas (31.781★ descontando
+`sdv-dev/SDV`, que no es open source); **tier agéntico = 627★** en 10 filas, **todas con empuje de
+2026**; razón **56,5×**.
+
+**Pero la inversión no es la de siempre.** El substrato de 35.398★ **no es inmaduro ni está mal
+hecho**: `presidio` reconoce entidades, `arx` calcula *k*-anonimato, `opacus` contabiliza ε.
+**Ninguno contesta «¿este destinatario concreto tiene medios razonables?», que es la única pregunta
+que el TJUE declaró decisiva.** ⇒ 📌 **El test del C-413/23 P es RELACIONAL: depende del par (dato,
+destinatario) y del momento de la recogida. NO ES UNA PROPIEDAD DEL DATASET, y por eso ningún motor
+de anonimización puede devolverla, por bueno que sea.** El hueco no se cierra mejorando el motor.
+
+## 172. 🥇 **LA REGLA ESTÁ CITADÍSIMA Y CASI NUNCA EJECUTADA: 84,0 % PROSA, 10,4 % CÓDIGO**
+
+`"C-413/23"` en el índice de **código** de GitHub: **500 aciertos en 249 repos distintos.** Por
+extensión de la ruta: **420 de 500 (84,0 %) en prosa** —368 son `.md`— y **52 (10,4 %) en rutas de
+código**. El que más cita es `Klotzkette/claude-fuer-deutsches-recht` con **50 aciertos**, casi todos
+el mismo fichero replicado en ~25 directorios.
+
+⇒ **Complemento exacto del «tier del deber a 0★» que esta KB lleva midiendo: aquí el deber SÍ tiene
+lectores (249 repos); lo que no tiene es implementadores.** 🟢 **Y reproduce la ley de canal de
+`travel`-47 en dominio nuevo con su propio control:** `"C-413/23"` da **0** en `search/repositories`
+y **500** en `search/code`; `"C-402/07"` (*Sturgeon*) da **4.048**, exactamente lo que midió aquel
+pase. ⚠️ **El NOMBRE del caso sigue inservible: `Breyer` mide 141.056 repos.** Sólo el **número**, y
+sólo en el índice de **código**.
+
+## 173. 🔴🔴 **EL 67.º MODO DE FALLO: DOS LICENCIAS EN UN FICHERO, Y LA API DECLARA UNA CON TOTAL CONFIANZA**
+
+`google/differential-privacy` = Apache-2.0 **+ BSD-3-Clause**; `tensorflow/privacy` = Apache-2.0 **+
+MIT**; `OpenMined/PySyft` = Apache-2.0 **+ PSF para 7 ficheros enumerados**; `dTsitsigkos/Amnesia` =
+BSD-3 **+ Apache-2.0 para 4 ficheros enumerados**. **Los tres primeros los badgea la API como
+`Apache-2.0` sin reserva; el cuarto como `NOASSERTION`.**
+
+⇒ ***!!! **LA MISMA ESTRUCTURA PRODUCE DOS VALORES DE API OPUESTOS. `travel`-47 ESTABLECIÓ QUE `NOASSERTION` NO INFORMA EN NINGUNA DIRECCIÓN; ESTO AÑADE LA MITAD QUE FALTABA: **UN SPDX_ID CONFIADO TAMPOCO INFORMA SOBRE MULTI-LICENCIA — NOMBRA UNA LICENCIA QUE SÍ ESTÁ Y OMITE LA SEGUNDA EN SILENCIO.*** !!!
+
+🟢 **Verifiqué que no cambian la concesión** (9 secciones numeradas y apéndice intactos en los tres)
+**pero sí cambian la ATRIBUCIÓN**: un `NOTICE` que sólo reproduzca Apache-2.0 incumple la cláusula de
+no-respaldo de BSD-3 y el aviso MIT. 📌 **Y una excepción por lista de rutas se juzga por dónde cae,
+no por cuántos ficheros toca:** los 7 de `PySyft` están en `tests/`; los 4 de `Amnesia` son
+`algorithms/flash/`, **el motor**.
+
+## 174. 🔴 **`git ls-remote` PRUEBA QUE ALGO VIVE, NO QUE SEA QUIEN CREES — Y `curl -sI` ES LITERALMENTE CONSTANTE**
+
+Tres slugs «obvios» estaban mal por **traspaso de organización**: `microsoft/presidio` →
+**`data-privacy-stack/presidio`**; `pytorch/opacus` → **`meta-pytorch/opacus`**; `IQTLabs/pii-codex`
+→ **`EdyVision/pii-codex`**. **`git ls-remote` devuelve `exit=0` en la dirección vieja y EL MISMO SHA
+que en la nueva** (`b8b8a41f943e` en ambas de presidio).
+
+🟢 **Procedimiento de decisión con tres casos:** `fork:true` **resuelve** ⇒ es un **FORK** (shas
+distintos, caso `kamra` de `travel`-47); `fork:true` da **422** y `ls-remote` `exit=0` **con sha
+compartido** ⇒ **TRASPASO**, un repo con dos direcciones; `fork:true` da **422** y `ls-remote`
+`exit=128` ⇒ **slug incorrecto**.
+
+🔴 **Y `curl -sI` dio 403 en 5 de 5**: repo traspasado, canónico vivo, y **el control inexistente**.
+**No distingue un verdadero positivo de un verdadero negativo ⇒ su información es CERO, no «baja».**
+**7.ª pasada consecutiva declarándolo inadmisible mientras el prompt programado sigue
+prescribiéndolo.**
+
+## 175. 🔴 **UN `total=0` DE `search/code` ACOTADO CON `repo:` NO ES PRUEBA DE AUSENCIA**
+
+`repo:lexifina/brazil-law` devuelve **0** para `lei`, `Brasil` **y** `art` —tres términos que no
+pueden faltar en un corpus jurídico brasileño— mientras su `README.md` baja con **HTTP 200 y 16.158
+B**. **El repo no está en el índice de código.** Compárese con `repo:lexifina/european-union-law`:
+**896** aciertos. ⇒ 📌 **Correr siempre un TÉRMINO DE CONTROL que TENGA QUE aparecer antes de leer un
+0 acotado como ausencia.** 🟢 La conclusión sobre `brazil-law` se sostuvo por otro canal: su README no
+menciona `LGPD` ni `13709` ni una vez.
+
+## 176. 🔵 **UN CENSO RESTRINGIDO A GITHUB MIDE LA POPULARIDAD EN GITHUB, NO EL ESTADO DEL ARTE**
+
+`PostgreSQL Anonymizer` —enmascarado dinámico y *dumps* anónimos **dentro del propio PostgreSQL**— no
+tiene repo en GitHub: su casa es **`gitlab.com/dalibo/postgresql_anonymizer`** (`ls-remote` →
+`exit=0`, `sha=4c2eb297e780`). En GitHub sólo hay espejos, y el mayor es
+**`neondatabase/postgresql_anonymizer`, 25★**, descrito como «*Neon fork of …*».
+
+⇒ **Ordenar por estrellas en GitHub habría publicado un fork de 25★ como «la plataforma».** Y la
+regla de calidad del encargo —«toda fila debe llevar una URL de github.com»— **fuerza ese error**.
+📌 **Señal barata: una descripción que empieza por «fork of» o «mirror of» con URL de otro host
+indica que el canónico está fuera de GitHub.** Había **cinco** en este plano.
+
+## 177. 🔴 **UN REPO DE 3.617★ QUE TODO EL MUNDO LLAMA OPEN SOURCE Y NO LO ES**
+
+**`sdv-dev/SDV`**, la biblioteca de datos sintéticos de referencia, lleva **Business Source License
+1.1** (norm 4.490 / `34e713344b0d`), **leída del fichero**; la API la badgea **`NOASSERTION`**. BSL
+1.1 es *source-available*, con limitación de uso y fecha de cambio: **no es open source ni apta para
+producto comercial**. ⇒ 📌 **Instancia cara de la regla de `travel`-47: el `NOASSERTION` no señalaba
+ausencia de riesgo, tapaba un bloqueador comercial en un repo de primera línea.** **Alternativas
+permisivas del mismo plano:** `google/differential-privacy` (Apache), `meta-pytorch/opacus`
+(Apache), `IBM/differential-privacy-library` (MIT).
+
+## 178. 🔴 **CUATRO ERRORES DE DETECTOR PROPIOS EN UN PASE, Y DOS DE ELLOS ME DABAN LA RAZÓN AL REVÉS**
+
+1. **`[ "$c" = 200 ] && { ...grep... } || rm -f f` BORRA UN FICHERO BUENO** cuando el `grep` interno no encuentra nada: el `||` ve el exit≠0 del bloque. Perdí un README de 16.158 B ya descargado con 200. 📌 **Probar el código de salida con `if`, nunca encadenando.**
+2. **`diff` dijo que dos MIT diferían y hashean idéntico** (1.032 / `745e05f91f85`): la normalización colapsa `\s+` y absorbe el salto de línea, `diff` compara líneas. 📌 **El verificador de «mismo texto de licencia» es el hash normalizado, no `diff`.**
+3. **Hipótesis propia falsificada:** la varianza de BSD-3 **no** viene de sustituir `<organization>` —los 4 ficheros usan la misma fórmula sin sustituir—; viene de viñetas en vez de números y de un apartado añadido.
+4. **Juzgué 249 repos por su NOMBRE.** Marqué como absurdos los aciertos en `english-flashcard`, `vizitka`, `dungeonmasterxiv` y `memo`; **descargué tres y los tres llevan la cita literal**, en `data-masking.html`, `TRIAL_AND_RETENTION_AFTER_DELETION_RESEARCH_2026-10-28.md` y un fichero checo sobre jueces. ⇒ 📌 **EL NOMBRE DEL REPO ES EL CAMPO MENOS INFORMATIVO DE UN ACIERTO: ATRIBUYE POR RUTA.** Extiende la regla del pase 31, que usaba la ruta para **descartar** aciertos en `training/`: la ruta también **rescata** los que el nombre haría descartar.
+
+🔵 **Y un quinto, de escritura:** metí una **`о` cirílica** en «anclado» al redactar. Un homóglifo deja
+la palabra inencontrable para siempre en una KB en español. 📌 **Escanear el texto nuevo por
+homóglifos cirílicos/griegos antes de publicar** —misma familia que la trampa de bytes acentuados de
+`travel`-47.
