@@ -1,7 +1,7 @@
 ---
 industry: technology
 region: Global
-updated: 2026-12-09
+updated: 2026-12-10
 ---
 
 # 🏗️ Repos fundacionales — Technology
@@ -2374,3 +2374,109 @@ corrido, la conclusión sobre `brazil-law` se sostiene por **otro** canal: su RE
 - ⚠️ **El inventario de actos de `brazil-law`.** Sé que la LGPD no está; no enumeré lo que sí hay.
 - ⚠️ **Las licencias de los repos `lexifina`**: todas `NOASSERTION` de badge salvo `world-courts` (CC-BY-4.0) y los dos Lean (CC0-1.0). **No leí ningún fichero de licencia del estado `lexifina`.** `travel`-47 ya avisó de que `NOASSERTION` no informa en ninguna dirección.
 - ⚠️ **`maziyarpanahi/openmed`**: leí el fragmento que cita el asunto, no el fichero ni la licencia.
+
+## Pase 33 (2026-12-10) — el substrato del **control de exportación de software criptográfico**: **17 filas reales**, y el hallazgo es que **la frase de cumplimiento más replicada del código abierto declara una base legal INCOMPATIBLE con la que su propio autor publica — 600 ficheros contra 1**
+
+> **El substrato de este plano no es un corpus normativo: son los PRODUCTOS que llevan la frase.**
+> El plano pregunta si una persona puede acceder a un código cifrado. Casi ningún proyecto modela
+> eso; lo que hacen **113.812★ de software** es llevar **una sola frase heredada** en su `README`.
+> Este pase mide esa frase: **de dónde viene, qué dice, qué dice su autor en otro sitio, y qué se
+> borra al copiarla.**
+
+### ★★★ LA MEDIDA CENTRAL: **600 CONTRA 1**, Y SON DOS POSICIONES JURÍDICAS INCOMPATIBLES
+
+Dos frases exactas, contadas con `search/code` sobre frase literal (no sobre token corto):
+
+| Frase exacta buscada | `total_count` | Dónde vive | Qué afirma jurídicamente |
+|---|---|---|---|
+| `"License Exception ENC Technology Software Unrestricted"` | **600** | `README` de producto: los 4 repos de **Signal**, `apache/pulsar`, `couchdb`, `nifi`, `hbase`, `drill`, `accumulo`, `sigalor/whatsapp-web-reveng`… | **El artículo ESTÁ sujeto al EAR y se exporta al amparo de una EXCEPCIÓN DE LICENCIA** |
+| `"publicly-available exemption found in EAR Section 742.15"` | **1** | **`apache/www-site`**, `content/licenses/exports/include/main.md` — el fuente del sitio de la propia ASF (**69★**) | **El artículo NO ESTÁ SUJETO AL EAR** (ruta de disponibilidad pública, §742.15(b) + §734.7(b)) |
+
+⇒ ***!!! **NO ES UNA ERRATA DE CITA: ES UNA DIFERENCIA DE CATEGORÍA. «No me aplica la norma» y «me
+aplica la norma y tengo permiso» son posiciones excluyentes sobre el MISMO artefacto, publicadas
+por la MISMA fundación, y LA QUE SE PROPAGÓ 600 VECES ES LA QUE SU PÁGINA AUTORIZADA NO
+MENCIONA.*** !!!
+
+🔴 **Y dentro de la frase propagada hay un segundo defecto, de NOMBRE contra NÚMERO.** Dice
+literalmente: «*eligible for export under the **License Exception ENC** Technology Software
+Unrestricted **(TSU)** exception (see the BIS Export Administration Regulations, **Section
+740.13**)*». Pero **ENC y TSU son dos excepciones distintas**:
+
+| Excepción | Sección | Para qué código | Trámite que exige |
+|---|---|---|---|
+| **TSU** | **§740.13(e)** | Fuente **públicamente disponible** y sin canon | **Notificación** a BIS |
+| **ENC** | **§740.17** | Fuente **NO públicamente disponible** (propietario) | **Solicitud de revisión** con copia del fuente |
+
+⇒ **el NÚMERO (740.13) apunta a la ruta de código abierto; el NOMBRE (ENC) apunta a la ruta de
+código propietario. La misma frase manda al lector a DOS OBLIGACIONES DISTINTAS.** 🔵 **La
+sustancia es defendible —para fuente abierto y gratuito la ruta §740.13(e) es la correcta—; lo que
+está mal es la ETIQUETA, y la etiqueta es lo que un auditor lee primero.**
+
+### ★★★ LA PROCEDENCIA SE BORRA AL COPIAR, Y SE PUEDE LEER EN EL DIFF
+
+| Versión | Texto literal | Qué se conserva |
+|---|---|---|
+| **ASF** (`apache/drill`) | «*The form and manner of **this Apache Software Foundation distribution** makes it eligible…*» | Dice **quién** obtuvo la clasificación |
+| **Signal** (`signalapp/Signal-Android`) | «*The form and manner of **this distribution** makes it eligible…*» | **Se borraron las palabras «Apache Software Foundation»; se conservó «BIS **has classified this software** as ECCN 5D002.C.1»** |
+
+⇒ 🥇 **SE SUPRIME LA IDENTIDAD DEL QUE REALIZÓ EL ACTO Y SE CONSERVA LA AFIRMACIÓN DE QUE EL ACTO
+EXISTE.** Y la elegibilidad **no es transmisible**: la página de la ASF dice, con sus palabras, que
+«*exporters other than the ASF may or may not be eligible for that exemption*». ⇒ ***LA EXENCIÓN ES
+DEL PAR (artefacto, exportador) Y LA FRASE LA GUARDA EN EL ARTEFACTO. LO DICE EL PROPIO
+PUBLICADOR.***
+
+🔵 **ESTO ES EL MISMO ERROR QUE EL PASE 29 DE ESTA KB MIDIÓ EN EL CRA —«el marcado CE no se
+hereda»— Y EN LA DIRECCIÓN CONTRARIA:** allí la ley **prohíbe** al upstream poner el marcado; aquí
+el upstream no lo prohíbe y **el downstream se lo copia solo**. 🟢 **Y encaja con una regla de BIS
+que sí recogí: un artículo «no se considera públicamente disponible por el mero hecho de incorporar
+o llamar a código abierto públicamente disponible». La no-herencia va en las DOS direcciones y la
+frase supone herencia en las dos.**
+
+⚠️ **LO QUE ESTO NO DICE, Y ES IMPORTANTE NO ESTIRARLO (`G33-12`).** Medí que **la frase es
+idéntica** y que **las palabras identificadoras se borraron**. **NO medí si Signal —o cualquier otro
+copiador— realizó su propia clasificación y su propia notificación.** Es perfectamente posible que
+sí. **El punto es que eso NO SE PUEDE LEER DEL FICHERO, y el fichero afirma que sí.** 🟢 **Hay una
+confirmación independiente de que el problema es real: un proyecto derivado de Apache Spark
+(`spark-connect-gateway`, SPARK-61599) RETIRÓ la nota en 2025 diciendo que «no ha pasado por el
+proceso de exportación de la ASF, no figura en su página y BIS no ha intervenido» — y aun así la
+nota citaba 5D002.C.1 y TSU.** ⇒ **la nota se hereda por PROCEDENCIA DE FORK, no por
+clasificación.**
+
+### Tier A — los productos que LLEVAN la frase (el substrato real del plano)
+
+| Repo | Licencia (badge) | ★ | Último empuje | Qué es | Nota |
+|---|---|---|---|---|---|
+| [signalapp/Signal-Android](https://github.com/signalapp/Signal-Android) | AGPL-3.0 | 29.768 | 2026-12-10 | Mensajería cifrada E2E | Lleva la frase **sin** «Apache Software Foundation» |
+| [signalapp/Signal-Desktop](https://github.com/signalapp/Signal-Desktop) | AGPL-3.0 | 16.783 | 2026-12-03 | Cliente de escritorio | Idem |
+| [apache/pulsar](https://github.com/apache/pulsar) | Apache-2.0 | 15.377 | 2026-12-10 | Mensajería distribuida | Frase ASF canónica |
+| [signalapp/Signal-iOS](https://github.com/signalapp/Signal-iOS) | AGPL-3.0 | 12.366 | 2026-12-09 | Cliente iOS | Idem Signal |
+| [signalapp/Signal-Server](https://github.com/signalapp/Signal-Server) | AGPL-3.0 | 10.819 | 2026-12-08 | Servidor | Idem Signal |
+| [apache/couchdb](https://github.com/apache/couchdb) | Apache-2.0 | 7.024 | 2026-12-09 | Base documental | Frase en `README.rst` |
+| [sigalor/whatsapp-web-reveng](https://github.com/sigalor/whatsapp-web-reveng) | MIT | 6.521 | **2024-04-22** | **Documentación de ingeniería inversa** del protocolo de WhatsApp Web | 🔴 **El especimen que cierra el argumento: NO ES UN PRODUCTO CRIPTOGRÁFICO DISTRIBUIBLE y lleva la declaración de clasificación igual.** Último empuje hace más de 2 años |
+| [apache/nifi](https://github.com/apache/nifi) | Apache-2.0 | 6.368 | 2026-12-10 | Automatización de flujos de datos | Frase ASF |
+| [apache/hbase](https://github.com/apache/hbase) | Apache-2.0 | 5.572 | 2026-12-10 | Almacén columnar | La frase vive en una **página web del proyecto** (`hbase-website/.../export-control/content.md`) |
+| [apache/drill](https://github.com/apache/drill) | Apache-2.0 | 2.024 | 2026-12-07 | Motor SQL | Frase ASF canónica, leída íntegra |
+| [apache/accumulo](https://github.com/apache/accumulo) | Apache-2.0 | 1.190 | 2026-12-09 | Almacén clave-valor | En la matriz oficial de la ASF como `1.5.x / 5D002 / ASF` |
+| [apache/www-site](https://github.com/apache/www-site) | Apache-2.0 | **69** | 2026-12-09 | **Fuente del sitio de la ASF** | 🥇 **AQUÍ, Y SÓLO AQUÍ, VIVE LA BASE LEGAL CORRECTA.** 69★ contra 113.812★ |
+
+### Tier B — el substrato adyacente: **lo que sí sabe inventariar artefactos, y no sabe nada de destinos**
+
+| Repo | Licencia (badge) | ★ | Último empuje | Qué hace | Por qué está aquí |
+|---|---|---|---|---|---|
+| [anchore/syft](https://github.com/anchore/syft) | Apache-2.0 | 10.041 | 2026-12-04 | Genera SBOM desde imágenes y código | **Sabe QUÉ hay dentro del artefacto** — la mitad del par |
+| [cdxgen/cdxgen](https://github.com/cdxgen/cdxgen) | Apache-2.0 | 1.154 | 2026-12-10 | Genera SBOM CycloneDX multi-lenguaje | ⚠️ **OJO AL SLUG: es `cdxgen/cdxgen`, NO `CycloneDX/cdxgen`** (ver el pase en `repos/trending.md`) |
+| [fossology/fossology](https://github.com/fossology/fossology) | GPL-2.0 | 1.065 | 2026-12-10 | Escaneo y cumplimiento de licencias | El sistema maduro de «cumplimiento» del mundo abierto, **y es de licencias, no de exportación** |
+| [spdx/tools-java](https://github.com/spdx/tools-java) | Apache-2.0 | 101 | 2026-12-05 | Herramientas SPDX | Esquema de procedencia de componentes |
+| [IronCoreLabs/ironcore-alloy](https://github.com/IronCoreLabs/ironcore-alloy) | AGPL-3.0 | 32 | 2026-12-10 | SDK de cifrado para datos de aplicación e IA | Producto criptográfico con nota de exportación propia (no la de la ASF) |
+
+🔴🔴 **EL HUECO ESTRUCTURAL DEL SUBSTRATO, MEDIDO:** el tier B sabe **con precisión forense qué
+componentes contiene un artefacto** (SBOM: 10.041★ + 1.154★ + 101★) y **no tiene un solo campo para
+el destino, la ciudadanía del receptor ni el ECCN.** El tier A **afirma un ECCN** y no sabe qué
+contiene. ⇒ ***NADIE UNE LAS DOS MITADES. UN SBOM MÁS UN ECCN MÁS UN DESTINO ES EXACTAMENTE LA
+FUNCIÓN DEL PLANO, Y LAS TRES PIEZAS EXISTEN SEPARADAS Y PERMISIVAS.*** 🟢 **Es la receta más
+barata que deja este pase (ver `compose/patterns.md`, Receta 63).**
+
+⚠️ **Licencias del tier A y B: BADGE, no fichero.** `gh api repos/{owner}/{repo}` sigue dando **403**
+para repos de terceros en este entorno, así que estas 17 filas llevan el `spdx_id` que devuelve
+`search/repositories`. **Los ficheros de licencia que SÍ leí byte a byte están en `agents/top.md`**
+(6 MIT + 2 Apache-2.0). **No mezclo las dos calidades de evidencia en la misma columna.**

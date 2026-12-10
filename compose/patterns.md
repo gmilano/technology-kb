@@ -1,7 +1,7 @@
 ---
 industry: technology
 region: Global
-updated: 2026-12-09
+updated: 2026-12-10
 ---
 
 # 🧩 Patrones de composición — Technology
@@ -3510,3 +3510,248 @@ Gabinete, no promulgada, en la última fuente que vi.**
 - ⛔ **Usar `curl -sI` como prueba de existencia.** 403 en 5 de 5, incluido el control inexistente: información cero.
 - ⛔ **Citar `Clinacuity/CliniDeID` como dependencia.** Es **GPL-3.0** y lleva más de tres años sin empuje: vale como evidencia de que el mapeo HIPAA se ha hecho, no como pieza.
 - ⛔ **Asumir que LATAM va detrás de Europa en esta pregunta.** La LGPD la resuelve en **artículo vinculante** (art. 12 y §1º, con los factores enumerados); el RGPD la deja en un **considerando** y una **sentencia**.
+
+## Pase 33 (2026-12-10) — recetas del plano del control de exportación de software criptográfico y la exportación supuesta (P063-P068)
+
+**Todas usan repos verificados en este pase** (`total_count=1` exigido en JSON parseado) y **dicen su
+licencia leída del fichero cuando la leí**. 🔴 **Ninguna receta promete conformidad legal: el texto
+primario no es alcanzable desde este entorno (`G33-1`).** Lo que prometen es **expediente, medida y
+trazabilidad** — que es lo que se puede entregar con substrato abierto.
+
+## Receta 63 — **El motor del PAR: SBOM × ECCN × destino × forma, y las tres piezas ya existen permisivas** *(nueva, pase 33 — las cuatro regiones)*
+
+**El problema que resuelve.** Nadie une las dos mitades: el tier de SBOM sabe **qué** contiene un
+artefacto con precisión forense y **no tiene campo de destino**; el tier de la nota de exportación
+**afirma un ECCN** y no sabe qué contiene. **`ECCN` en `odoo/odoo` = 0 y en `frappe/erpnext` = 0**
+(con control positivo de 6.480 en el mismo repo).
+
+**Cómo se cablea:**
+
+1. **Inventario del artefacto** — [`anchore/syft`](https://github.com/anchore/syft) (**Apache-2.0**,
+   10.041★) o [`cdxgen/cdxgen`](https://github.com/cdxgen/cdxgen) (**Apache-2.0**, 1.154★) ⇒ SBOM
+   CycloneDX/SPDX. **Filtra los componentes criptográficos**: ahí está el candidato a 5D002.
+2. **Tabla de clasificación** — [`yooleee/dual-use-navigator`](https://github.com/yooleee/dual-use-navigator)
+   (**MIT**, raw 1.063 / core 1.020, `b854c0b41057`) ⇒ **3.384 entradas** de **tres** jurisdicciones
+   (CCL de EE.UU. 637 · Anexo I de la UE 2.652 · DSGL 2024 australiana 95) **con selección de origen
+   Y destino** y superposición de pertenencia a Wassenaar / Australia Group / NSG / MTCR.
+3. **El registro que hay que crear, y es el núcleo de la receta** — una tabla con **cuatro** claves,
+   no una:
+
+   ```
+   decision = f(
+     artefacto_eccn,        # del paso 2
+     forma,                 # 'source' | 'object'  <-- EAR §734.13 cubre fuente, NO objeto
+     receptor_denominador,  # 'citizenship' (EE.UU.) | 'vinculo' (Japón) | 'sede_matriz' (UE)
+     destino_o_vinculo      # el valor del denominador que aplique
+   )
+   ```
+
+4. **Medida antes de vender** — [`IAPS-AI/commoditybench`](https://github.com/IAPS-AI/commoditybench)
+   (**MIT**, raw 1.100 / core 1.020) para **cuantificar la tasa de acierto** del paso 2 si se
+   automatiza con LLM.
+
+🔴 **EL ERROR QUE ESTA RECETA EVITA, Y ES EL DEFECTO CENTRAL DEL PLANO: un campo `export_controlled`
+en la ficha del producto, o un campo `nationality` en la ficha del empleado.** Ninguno de los dos
+puede expresar la función, porque **el parámetro es del par**. 🟢 **Prueba de que no es teoría: de
+cuatro artefactos del plano, tres guardan el parámetro en un solo lado y sólo
+`dual-use-navigator` modela origen × destino.**
+
+## Receta 64 — **La auditoría de la nota de exportación: trabajo acotado, barato y con hallazgo garantizado** *(nueva, pase 33 — Global)*
+
+**Por qué funciona.** La frase `License Exception ENC Technology Software Unrestricted` está en
+**600 ficheros** y **113.812★** de producto, y declara una base legal **incompatible** con la que su
+propio autor publica (**§742.15(b)**, presente en **1** fichero). **Cualquier catálogo
+suficientemente grande tiene aciertos.**
+
+**Procedimiento, cuatro pasos y un día de trabajo:**
+
+1. **Buscar** la frase literal en los repos del cliente (y `5D002`, `ECCN`, `Export Control` como red
+   secundaria). ⚠️ **Buscar la FRASE, no el token: `5D002` cuenta avisos copiados, no
+   implementaciones.**
+2. **Por cada acierto, tres preguntas:** ¿obtuvo **esta entidad** la clasificación, o se heredó del
+   *upstream*? ¿La ruta correcta es **§742.15(b)/§734.7(b)** («no sujeto al EAR») o
+   **§740.13(e)** TSU («sujeto, con notificación»)? ¿**Se envió** la notificación?
+3. **Detectar el borrado de procedencia**, que es el indicio mecánico: si el texto dice «*the form and
+   manner of **this distribution***» en lugar de «*this **Apache Software Foundation**
+   distribution***», **la frase viajó sin su autor**.
+4. **Decidir entre tres salidas:** corregir la cita, **retirar la nota** —hay precedente:
+   `spark-connect-gateway` la retiró en 2025 (SPARK-61599) por no haber pasado el proceso—, o
+   **hacer el trámite de verdad** y dejar expediente.
+
+🟢 **Entregable:** una tabla `repo · fichero · frase hallada · base invocada · base correcta ·
+¿notificación? · acción`. 🔴 **Y una advertencia que va EN el entregable (`G33-12`): hallar la frase
+NO prueba que la entidad incumpla. Prueba que el fichero afirma algo que el fichero no puede
+respaldar.** 📌 **Vender el hallazgo, no la acusación.**
+
+## Receta 65 — **El ICP de EU007 y el dictamen de FASE: la receta de EMEA, y es la única acotada por ciclo de vida** *(nueva, pase 33 — EMEA)*
+
+**El instrumento.** **EU007** autoriza la transferencia **intragrupo** de software y tecnología del
+Anexo I a filial íntegramente participada o a hermana. **Tres condiciones deciden, y ninguna está en
+el artefacto:**
+
+| Condición | Dónde se comprueba | Por qué se incumple sin querer |
+|---|---|---|
+| **Matriz en Estado miembro o país EU001** (Australia, Canadá, Japón, RU, EE.UU.) | Estructura societaria | **Un grupo con matriz fuera de esa lista NO es elegible**, por muy europea que sea la filial |
+| 🔴 **Sólo DESARROLLO comercial de producto; producción NO permitida** | Cómo se usa el código | **Un piloto que pasa a producción pierde la cobertura sin que nadie toque el código** |
+| **ICP** (Programa Interno de Cumplimiento) implantado | Documentación | Es **condición de elegibilidad**, no una buena práctica |
+
+**Cómo se entrega:** (1) **mapa de filiales** con la sede de la matriz resuelta contra la lista EU001;
+(2) **inventario de transferencias intragrupo** clasificadas en *desarrollo* frente a *producción* —
+**ésta es la parte que nadie ha mirado y la que produce el hallazgo**; (3) **ICP** redactado, usando
+como esqueleto la *skill* `ecp-manual` de
+[`CaseMark/skills`](https://github.com/CaseMark/skills) (**Apache-2.0**, verificada **200**) y
+**conservando su atribución**; (4) **dictamen EU008** sobre el producto: ¿sólo normas publicadas o
+comerciales? ¿puede el usuario alterar la funcionalidad criptográfica? ¿se declara en aduana?
+**Las tres se verifican leyendo código y configuración.**
+
+⚠️ **No fechar la actualización del Anexo I:** la Delegated Regulation (EU) 2026/2288 tiene **fecha en
+conflicto** (`G33-3`). **Citar el consolidado del 2026-09-21 y decir que la actualización está en
+verificación.**
+
+## Receta 66 — **El cuestionario de 特定類型: la receta de APAC, y la única del plano que necesita un GRAFO en vez de un campo** *(nueva, pase 33 — APAC)*
+
+**Por qué es distinta de todas las demás.** Desde el **2022-05-01** la FEFTA japonesa **no** decide
+por residencia **ni por nacionalidad**: decide por **vínculo**. Un **nacional japonés** puede quedar
+dentro del control si está bajo influencia significativa de no-residentes.
+
+**El instrumento de referencia** es [`pecopeko/bouekigate`](https://github.com/pecopeko/bouekigate)
+(JavaScript, 0★, empuje 2026-11-22), que implementa FEFTA art. 25, 輸出令別表第1 (lista 1-15 +
+*catch-all* 16), **みなし輸出特定類型①②③**, cotejo con la lista de usuarios extranjeros de METI y el
+*De Minimis* del EAR (25 % / 0 %), **en navegador y con 0 llamadas de red**. 🔴🔴 **NO TIENE LICENCIA
+— confirmado: `README.md` 200 y `LICENSE`/`LICENSE.md`/`LICENSE.txt`/`COPYING`/`package.json` 404 los
+cinco.** ⇒ ***ÚSALO COMO REFERENCIA DE DISEÑO, NO COMO DEPENDENCIA. Y el primer paso de esta receta
+es ABRIR UNA ISSUE PIDIENDO UNA LICENCIA PERMISIVA: repo de tres semanas, 0★, coste cero.***
+
+**Lo que se construye mientras tanto:** un cuestionario de alta de personal con **tres ejes de
+vínculo** —(i) ¿contrato laboral con una entidad extranjera? (ii) ¿dependencia económica de un
+gobierno extranjero? (iii) ¿relaciones familiares o económicas continuadas relevantes?— **cuyo
+resultado es una ARISTA, no un atributo**. 🟢 **Y el *De Minimis* se calcula con un dato que el
+cliente ya tiene en su ERP: el desglose de origen del coste.**
+
+## Receta 67 — **Vender la clasificación DOS VECES: la receta de LATAM, y es la más barata de las seis** *(nueva, pase 33 — LATAM)*
+
+**El hecho que la habilita.** En **julio de 2026** México modificó su acuerdo de diciembre de 2020
+**comprometiéndose a adoptar y mantener los controles vigentes en EE.UU.** ⇒ **la lista aplicable en
+México es la CCL estadounidense con envoltorio mexicano.**
+
+⇒ ***!!! **UNA CLASIFICACIÓN ECCN HECHA PARA LA OPERACIÓN ESTADOUNIDENSE SIRVE PARA LA MEXICANA.
+NINGÚN OTRO DEBER DE ESTA KB TIENE ESA PROPIEDAD: EN PRIVACIDAD, ACCESIBILIDAD, CRA O AI ACT HAY QUE
+REHACER EL ANÁLISIS POR JURISDICCIÓN.*** !!!
+
+**Cómo se cablea:** correr la **Receta 63** una vez para el cliente estadounidense ⇒ reutilizar la
+tabla `componente → ECCN` para la entidad mexicana ⇒ **añadir una sola columna**: la fecha de la
+versión de la CCL contra la que se resolvió, **porque el valor mexicano es un puntero y un puntero
+hay que volver a resolver**.
+
+🟢 **Y el segundo movimiento, con coste en horas:** `controle exportação dual use` = **0**,
+`control exportaciones doble uso` = **0**, `SECEX Siscomex export control` = **0** (con controles
+positivos de idioma de **296** y **1.454**). ⇒ **una tabla de correspondencia CCL↔NCM o un
+cuestionario de *deemed export* en español y portugués es EL PRIMERO QUE EXISTE.**
+
+🔴 **El límite, y va en la propuesta:** para **Brasil** y **Argentina** el régimen aplicable al
+software criptográfico **no está establecido** (`G33-8`). **No prometer cobertura regional completa, y
+no inferirla de Wassenaar, que no es vinculante.**
+
+## Receta 68 — **Medir antes de vender: el *gate* de clasificación con `commoditybench`** *(nueva, pase 33 — las cuatro regiones)*
+
+**Qué evita.** Vender clasificación ECCN automatizada sin saber si el modelo la acierta.
+
+**Cómo se usa** [`IAPS-AI/commoditybench`](https://github.com/IAPS-AI/commoditybench) (**MIT**, 40
+tests, `v1.0`): **34 preguntas verificadas por humanos** sobre categorías **1/2/3/5/7/9 + EAR99**, con
+puntuación **graduada** (exacto 1,0 · cabeza ECCN 0,7 · grupo 0,4 · categoría 0,2 · nada 0,0) y
+condiciones **con herramienta** y **sin herramienta**, más **taxonomía de errores**.
+
+🥇 **El detalle de diseño que hay que copiar en cualquier clasificador propio: `EAR99` es una CLASE DE
+EQUIVALENCIA APARTE, y confundir «no está en la CCL» con un número de control real puntúa 0 EN AMBAS
+DIRECCIONES.** ⇒ **la decisión binaria «¿está controlado?» es un tipo de error distinto de «¿cuál es
+el control?», y promediarlos esconde el único error que importa.**
+
+**Contribución más barata identificada:** el propio repo declara **vacías las categorías 0/4/6/8**.
+**Aportar preguntas verificadas de la categoría 5 parte 2 (seguridad de la información) es trabajo de
+horas, es MIT, y deja huella pública en el instrumento de medida del plano.** 🔴 **Y la deuda que
+dejo: NO lo ejecuté (`G33-6`).**
+
+## Method notes added 2026-12-10 (pase 33)
+
+1. 🥇🥇🥇 **EXIGE LA CLAVE `total_count` EN JSON PARSEADO, Y ME CAZÓ A MÍ EN EL PRIMER INTENTO.**
+   Adopté el discriminador de `travel` 49 y **cazó dos slugs míos escritos de memoria**:
+   `CycloneDX/cdxgen` y `owasp-dep-scan/cdxgen` ⇒ **ERROR_422, no existen**; el real es
+   **`cdxgen/cdxgen`**. ⇒ 📌 **EL SLUG PELIGROSO NO ES EL INVENTADO —nadie lo escribe por error— ES
+   EL MIGRADO. Y `CycloneDX/cdxgen-action` SIGUE VIVO bajo la organización vieja, lo que CORROBORA EN
+   FALSO el dueño equivocado. Cuando un slug falle, busca el NOMBRE SIN DUEÑO antes de concluir que
+   el proyecto no existe.**
+2. 🥇🥇 **LEE LA FRASE, NO EL TOKEN.** `"5D002"` = 290.304 y `"ECCN"` = 506.880, y **los diez primeros
+   de ambas son el mismo `README` de Apache**. La frase exacta son **600**. ⇒ **un token que vive
+   dentro de *boilerplate* legal cuenta AVISOS, no implementaciones.** 📌 **Simétrica de la tendencia
+   175 de esta KB: un `total` enorme no prueba la presencia de lo que crees, igual que un 0 acotado no
+   prueba ausencia.**
+3. 🥇🥇 **CONTROLES EN LOS DOS EXTREMOS, Y EN EL IDIOMA TAMBIÉN.** Antes de publicar un cero de LATAM
+   corrí **controles positivos de idioma**: `nota fiscal eletrônica` = **296**, `facturación
+   electrónica` = **1.454**. ⇒ **sin ellos, «0 artefactos en portugués» y «GitHub no indexa
+   portugués» son indistinguibles.** 📌 **Un cero regional sin control de idioma no es publicable.**
+4. 🥇 **EL LITERAL DECIMAL ES UN SEÑUELO ESTRUCTURAL.** `"740.17"` = 143.616 con aciertos en ficheros
+   de **cobertura de tests**, **conjuntos de datos estadísticos** y **numeración de derecho cantonal
+   suizo**. ⇒ **`740.17`, `742.15`, `734.13` no son identificadores: son números.**
+5. 🥇 **ACOTO UNA REGLA HEREDADA.** `travel` 49 dijo que el identificador compuesto de dos tokens fue
+   limpio. **Límite: sólo si ninguna de las dos palabras es vocabulario de software.**
+   `"deemed export"` está contaminado porque **`export` es palabra clave de casi todos los sistemas de
+   módulos** (`cxleb/HealmTests`: «the **exports** of healm **deemed** stable»).
+6. 🔵 **`head -3` NO ES LEER UN FICHERO DE LICENCIA.** Vi el badge `NOASSERTION` de `odoo/odoo` y las
+   tres primeras líneas de su `LICENSE` («*please see the COPYRIGHT file*») y **formulé un modo de
+   fallo nuevo que resultó FALSO**: los 20.480 bytes declaran LGPLv3 **e incluyen el texto**.
+   **Registrado como hipótesis refutada.** 📌 **Una hipótesis de metrología se mide sobre el fichero
+   completo o no se publica.**
+7. 🔵 **PUBLICA LA REGLA JUNTO AL HASH.** Reproduje la **propiedad** del invariante MIT (núcleo
+   constante, envoltorio variable: **core 1.020 / `b854c0b41057`** en **6** dueños, raw
+   **1.063–1.100**) pero **NO el número v14 de la flota** (859 / `eaf9b7a559ea`), porque **mi
+   normalización es otra**. ⇒ **un hash sin su regla de normalización no es verificable por la pasada
+   siguiente.**
+8. 🔵 **`curl -sI https://github.com/<slug>` NO SE USÓ, y lo digo en lugar de fingir el paso.** El
+   `brief` lo prescribe; esta KB midió en el pase 32 que da **403 en 5 de 5** sin distinguir
+   verdadero positivo de verdadero negativo. **Octava pasada consecutiva de la flota declarándolo
+   inadmisible. La vivacidad se estableció con `total_count` + `pushed_at`, y las rutas con códigos
+   HTTP de `raw.githubusercontent.com`.**
+9. ⚠️ **Las herramientas `gitnexus_*` que exige el `CLAUDE.md` de `globant-kb` NO EXISTEN en esta
+   sesión** (no hay servidor MCP de GitNexus), así que **no pude correr `gitnexus_impact` ni
+   `gitnexus_detect_changes`. Lo digo en lugar de fingirlo.**
+
+## Anti-patterns added 2026-12-10 (pase 33)
+
+1. 🔴🔴 **COPIAR UNA AFIRMACIÓN DE ACTO ADMINISTRATIVO.** «*BIS **has classified this software** as
+   ECCN 5D002.C.1*» es la afirmación de que **una agencia hizo algo respecto a ESTE artefacto**. Un
+   `cp` la traslada y **no traslada el acto**. 🔴 **El indicio mecánico es el borrado de autor:
+   «*this Apache Software Foundation distribution*» → «*this distribution*».** 📌 **Si copias una
+   nota de cumplimiento, copia también quién la obtuvo — o quítala.**
+2. 🔴🔴 **NOMBRAR UNA EXCEPCIÓN Y CITAR OTRA.** La nota más replicada del código abierto dice
+   «*License Exception **ENC** … **(TSU)** … **Section 740.13***». **ENC es §740.17 (propietario,
+   solicitud de revisión) y TSU es §740.13(e) (abierto, notificación).** **El lector que sigue el
+   nombre y el que sigue el número acaban en obligaciones distintas.** 📌 **En una cita normativa, el
+   NOMBRE y el NÚMERO tienen que concordar, y el número manda.**
+3. 🔴🔴 **CONFUNDIR «NO ME APLICA» CON «ME APLICA Y TENGO PERMISO».** **§742.15(b)/§734.7(b) ⇒ NO
+   SUJETO al EAR**; **§740.13/§740.17 ⇒ SUJETO, bajo excepción**. **No son dos redacciones: son
+   categorías excluyentes**, y un expediente que invoca las dos no tiene posición jurídica.
+4. 🔴🔴 **SUSTITUIR LA FUENTE OPERATIVA POR LA DISPONIBLE.**
+   `apifyforge/export-control-screening-mcp` (**MIT**) deriva la clasificación dual-use de la **base
+   de patentes de la USPTO** y emite `DENIED — composite score 78/100`. **Una patente no es una
+   clasificación: el ECCN se determina contra el texto de la CCL.** 📌 **Un veredicto con dos
+   decimales sobre un proxy sin valor jurídico es peor que no tener veredicto, porque se puede
+   pegar en un correo.**
+5. 🔴 **GUARDAR EN LA PERSONA O EN EL PRODUCTO UN PARÁMETRO DEL PAR.** `nationality` satisface a
+   EE.UU. y **falla en Japón** (donde el parámetro es el **vínculo** y la nacionalidad es
+   **irrelevante**) y **falla en la UE** (donde lo que decide es la **sede de la matriz**).
+   📌 **Cuatro familias de denominador, ningún campo único.**
+6. 🔴 **OLVIDAR LA FORMA DEL ARTEFACTO.** §734.13 cubre **fuente** y **no** código objeto ⇒ **el
+   mismo algoritmo, la misma persona, el mismo día: exportación supuesta en `.c` y no en `.so`.** Un
+   modelo con `artifact` y sin `form` **no puede expresar la regla**.
+7. 🔴 **CONFIAR EN QUE LA FASE NO CAMBIA.** **EU007 no permite el uso en producción.** Un piloto
+   intragrupo que pasa a producción **pierde la cobertura sin que nadie toque una línea de código**.
+   📌 **Modela la FASE del ciclo de vida, no sólo el par.**
+8. 🔴 **DEPENDER DE UN REPO SIN LICENCIA PORQUE ES EL MEJOR.** `pecopeko/bouekigate` es **la pieza
+   más correcta del plano** y **no tiene licencia** (testigo 200 + 5 testigos 404). **Sin licencia no
+   hay derecho de uso, y la calidad técnica no lo suple.** 🟢 **Lo correcto es pedirla, no
+   «inspirarse».**
+9. 🔴 **INFERIR PERTENENCIA A UN RÉGIMEN MULTILATERAL.** El **Arreglo de Wassenaar no es vinculante**
+   y cada Estado lo implementa a discreción. **La pertenencia y el contenido de lista son hechos
+   registrales por país.** 🔵 **Misma clase de error que `travel` 49 documentó con los convenios de
+   conducción y `retail` 33 con los azúcares añadidos: quien venda la inferencia vende algo que no
+   puede funcionar.**

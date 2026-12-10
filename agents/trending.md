@@ -1,8 +1,73 @@
 ---
 industry: technology
 region: Global
-updated: 2026-12-09
+updated: 2026-12-10
 ---
+
+## 2026-12-10 — pase 33: **el parámetro del plano es del PAR, y los dos regímenes mayores eligen PARES DISTINTOS — un solo campo `nationality` satisface a EE.UU. y FALLA en Japón**
+
+**El plano:** control de exportación de software criptográfico y **exportación supuesta** (*deemed
+export*). **La pregunta única:** *¿puede **esta persona**, en **este país**, acceder a **este
+código**?* De ella dependen la composición del equipo, la sede del centro de entrega y si un
+`git clone` necesita papel antes de ejecutarse.
+
+### ★★★ LA OBLIGACIÓN, Y POR QUÉ NINGÚN CAMPO EN LA FICHA DEL EMPLEADO LA CONTESTA
+
+| Régimen | De quién es el parámetro | Texto que lo fija (todo `secondary`, ver `G33-1`) | Consecuencia para un esquema de datos |
+|---|---|---|---|
+| **EE.UU. — EAR** | **Del SUJETO, por ciudadanía** | **15 CFR §734.13(b)**: ceder tecnología o **fuente** a una persona extranjera **dentro de EE.UU.** es exportación, y se considera hecha **al país de su ciudadanía o residencia permanente MÁS RECIENTE** — **no** al de nacimiento, **no** al de ubicación física | Hace falta `citizenship`. **`location` es el campo equivocado y la norma lo dice expresamente** |
+| **EE.UU. — matiz** | — | La nacionalidad **no prohíbe por sí misma** el acceso; lo que se presume es riesgo de desviación con contactos sustantivos del **Country Group D:5** | No es una lista negra: es un análisis |
+| **EE.UU. — forma** | **Del OBJETO, por forma** | §734.13 cubre **tecnología y código FUENTE**, **no código objeto** | **Compilar cambia la respuesta.** El mismo algoritmo en binario no es exportación supuesta |
+| **Japón — FEFTA, desde 2022-05-01** | **Del SUJETO, por VÍNCULO** | Residir ya **no** zanja la cuestión: entran los residentes bajo «influencia significativa» de no-residentes (**特定類型**), definidos por **contrato laboral con entidad extranjera**, **dependencia económica de un gobierno extranjero** y relaciones familiares. **Y es independiente de la nacionalidad: un nacional japonés puede estar dentro** | Hace falta un **grafo de vínculos**, no un campo |
+| **UE — 2021/821** | **Del GRUPO** | **EU007** (transferencia intragrupo de software y tecnología) exige que la **matriz** esté establecida en un Estado miembro o en país EU001 (Australia, Canadá, Japón, RU, EE.UU.) | El campo que decide **no está ni en la persona ni en el artefacto: está en la SEDE DE LA MATRIZ** |
+
+⇒ ***!!! **TRES REGÍMENES, TRES DENOMINADORES: CIUDADANÍA, VÍNCULO Y SEDE DE LA MATRIZ. NO EXISTE
+UN ESQUEMA DE UN CAMPO QUE SIRVA A LOS TRES, Y EL QUE TODO EL MUNDO IMPLEMENTA —`nationality`—
+SATISFACE SÓLO AL PRIMERO.*** !!!
+
+🔴 **Y ES DIRECCIONAL, COMO EL PERMISO DE CONDUCIR DE `travel` 49.** El mismo ingeniero con el mismo
+código produce preguntas **distintas** según quién mire: EE.UU. pregunta *«¿qué pasaporte tiene?»*;
+Japón pregunta *«¿quién le paga y a quién responde?»*. **Contestar bien una no dice nada de la
+otra.** 📌 **Para Globant —entrega global, matriz fuera de la UE, ingenieros en cuatro regiones—
+esto no es doctrina: es diseño de *staffing* y de topología de repositorios.**
+
+### ★★★ LA ASIMETRÍA REGIONAL, MEDIDA — Y **LATAM ES CERO CON CONTROL POSITIVO**
+
+| Región | Qué encontré | Medida |
+|---|---|---|
+| **APAC** | 🥇 **El único artefacto del mundo que implementa la exportación supuesta como TEST JURÍDICO es japonés** (`pecopeko/bouekigate`): FEFTA art. 25, 輸出令別表第1, **みなし輸出特定類型①②③**, lista de usuarios extranjeros de METI + *De Minimis* del EAR | 🔴 **y NO TIENE LICENCIA** (5 testigos a 404 con README a 200) ⇒ inusable |
+| **North America** | El régimen más citado y el que fija el denominador de ciudadanía; el tier de herramientas es 0-3★ | `ECCN` en los dos ERP mayores = **0** |
+| **EMEA** | **EU007/EU008** son autorizaciones generales **pensadas para este caso** y casi nadie las nombra en código | `DanceNitra/dual-use-checker` se declara verificador del 2021/821 y su `README` es **una línea** |
+| **LATAM** | 🔴 **CERO ARTEFACTOS.** `controle exportação dual use` = **0**, `control exportaciones doble uso` = **0**, `SECEX Siscomex export control` = **0** | 🟢 **CONTROL POSITIVO DE IDIOMA: `nota fiscal eletrônica` = 296 y `facturación electrónica` = 1.454** ⇒ **el portugués y el español están ricamente indexados: los tres ceros son AUSENCIAS REALES** |
+
+🥇 **EL HALLAZGO REGIONAL DE LATAM NO ES EL CERO: ES QUE MÉXICO ADOPTÓ LA LISTA AJENA.** En **julio
+de 2026** México modificó su acuerdo de diciembre de 2020 sobre bienes, software y tecnologías de
+doble uso **comprometiéndose a adoptar y mantener los controles vigentes en EE.UU.**, y creó un
+Comité de Control de Exportaciones de Bienes de Uso Dual. ⇒ ***PARA UN CENTRO DE ENTREGA EN MÉXICO
+EL PARÁMETRO QUE APLICA NO ES DERECHO MEXICANO: ES LA CCL ESTADOUNIDENSE CON ENVOLTORIO MEXICANO.
+ESO ES ACCIONABLE HOY Y ES LO MÁS BARATO QUE DEJA ESTE PASE EN LA REGIÓN.*** 🔴 **Brasil y
+Argentina: NADA en 2026, buscado y no encontrado (`G33-8`).**
+
+### ★★ EL CENSO DE PRODUCTO: **4★ dedicados contra 215★ sirviendo el mismo deber como *skill***
+
+**Trece repos dedicados** al control de exportación suman **4★** (máximo individual: 3★). **Dos**
+librerías de *skills* jurídicas que incluyen el mismo deber suman **215★** —
+`ThomasMoreAI/legal-skills-open` **157★** y `CaseMark/skills` **58★**, esta última **empujada
+hoy**. ⇒ ***EL MERCADO NO ESTÁ CONSTRUYENDO HERRAMIENTAS: ESTÁ ESCRIBIENDO SKILLS. PARA GLOBANT ESO
+ES UNA INSTRUCCIÓN DE COMPOSICIÓN, NO DE CONSTRUCCIÓN.***
+
+🥇🥇 **Y el ecosistema de *skills* trae un convenio que esta KB llevaba 32 pases construyendo a
+mano:** `CaseMark` instruye «*Mark uncertain regulatory citations with `[VERIFY]`*» **y lo aplica a
+su propia cifra de sanción** (`$1.184.165/violación §127.1 [VERIFY current amount]`). ⇒ **es la
+columna `source_quality` de nuestras tablas, pero DENTRO del artefacto generado y en línea.**
+📌 **ADÓPTALO EN LAS DOCE KBs: marca en línea el dato que caduca (importes, umbrales, fechas), no
+sólo en una columna de tabla aparte.**
+
+🟢 **Y el único artefacto que acierta el denominador del par —`yooleee/dual-use-navigator`, MIT, con
+selección de origen Y destino en mapa y 3.384 entradas de tres jurisdicciones— salió de un
+*hackathon* de dos días** (Apart Research AIxBio, abril de 2026, pista de bioseguridad). 📌 **ESTO
+CONFIRMA AL PASE 26 DE ESTA MISMA KB, que midió que lo que recluta código es un hackathon y no la
+multa. Segundo plano, misma causa, industria distinta.**
 
 ## 2026-12-09 — pase 32: **la regla que decide si un dato es personal NO ESTÁ EN NINGÚN ARTÍCULO — y el espejo que esta flota adoptó está AL DÍA, COMPLETO EN SU CAPA, y no puede contenerla por construcción**
 

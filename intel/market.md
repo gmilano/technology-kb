@@ -1,7 +1,7 @@
 ---
 industry: technology
 region: Global
-updated: 2026-12-09
+updated: 2026-12-10
 ---
 
 # 🗺️ Mapa de mercado — Technology
@@ -1136,6 +1136,60 @@ legislativos **estatales** son hoy el motor regulatorio, con enfoques divergente
 vienen de la guía de OCR/HHS y de resúmenes secundarios concordantes); el régimen de
 **«deidentified» de CCPA/CPRA**, que es **otra** definición en la misma región; y el estándar de
 de-identificación de **Canadá** (PIPEDA/Quebec Ley 25).
+
+#### Añadido 2026-12-10 (pase 33) — North America · control de exportación de software criptográfico: **la región que FIJA el denominador de ciudadanía, y la única donde publicar al mundo es más barato que entregar a un colega**
+
+**El régimen.** **15 CFR §734.13(b)**: ceder tecnología o **código fuente** a una persona extranjera
+**dentro de EE.UU.** es una exportación, y se considera hecha **al país de su ciudadanía o
+residencia permanente MÁS RECIENTE** — **no** al de nacimiento y **no** al de ubicación física. La
+nacionalidad **no prohíbe por sí misma** el acceso; lo que se presume es riesgo de desviación con
+contactos sustantivos del **Country Group D:5**. **El §734.13 cubre fuente y NO código objeto.**
+
+##### ★★★ LA ASIMETRÍA QUE DECIDE LA ARQUITECTURA: **EL CANAL PÚBLICO ES EL BARATO**
+
+| Acción sobre el MISMO fuente cifrado | Régimen | Trámite |
+|---|---|---|
+| **Publicarlo al mundo** (repo abierto, sin canon) | **§742.15(b) + §734.7(b)**: queda **NO SUJETO AL EAR** | **Un correo de notificación a BIS** |
+| **Dárselo a UNA persona extranjera concreta** | **§734.13(b)**: exportación supuesta al país de su ciudadanía | **Puede exigir LICENCIA** |
+
+⇒ ***!!! **PUBLICAR URBI ET ORBI ES CASI GRATIS; ENTREGAR A UN COLEGA IDENTIFICADO PUEDE NECESITAR
+PAPEL. ES LA INVERSA DE LA INTUICIÓN DE CUALQUIER RESPONSABLE DE SEGURIDAD, Y ES LA CLAVE DE POR QUÉ
+EL CÓDIGO ABIERTO CRIPTOGRÁFICO EXISTE EN EE.UU.*** !!! 🔴 **Pero la ruta pública tiene dos
+condiciones que el *boilerplate* omite: sin canon, y la notificación hecha. Y BIS añade que un
+artículo NO es públicamente disponible por el mero hecho de incorporar o llamar a código abierto.**
+
+⚠️ **Las dos excepciones que la frase replicada confunde** (ver `agents/trending.md` y
+`repos/foundations.md`): **TSU §740.13(e)** es para fuente **públicamente disponible y gratuito** y
+exige **notificación**; **ENC §740.17** es para fuente **propietario** y exige **solicitud de
+revisión con copia del fuente**. **La nota más copiada del código abierto nombra ENC y cita 740.13.**
+
+🔵 **Contexto regulatorio de IA de la región, por si entra en la misma conversación:** la regulación
+federal no es uniforme y **las legislaturas estatales son el arquitecto principal**; el *America's AI
+Action Plan* (julio de 2025) es la pieza federal de referencia. Un sondeo de Dentons a responsables
+norteamericanos encuentra que **pocas organizaciones han implantado un sistema de gestión de IA
+integrado y auditable**, con huecos en uso de datos de terceros, asignación de responsabilidad y
+titularidad de la propiedad intelectual. **Procedencia: consultoría y bufete, `secondary`.**
+
+##### Oportunidades — control de exportación de software criptográfico · North America
+
+1. 🟢 **El expediente de clasificación como entregable, con el *benchmark* delante.**
+   `IAPS-AI/commoditybench` (**MIT**) mide exactitud de LLM asignando ECCN con puntuación graduada y
+   **34 preguntas verificadas por humanos**. ⇒ **se puede DEMOSTRAR la tasa de acierto antes de
+   vender la automatización, y se puede CONTRIBUIR preguntas** (las categorías **0/4/6/8 están
+   vacías**, declarado por el propio repo). **Es la entrada más barata y más defendible del plano.**
+2. 🟢 **Auditoría de la nota de exportación en el catálogo del cliente.** Trabajo acotado, barato y
+   con hallazgo garantizado: buscar la frase `License Exception ENC Technology Software Unrestricted`
+   en los repos del cliente y confrontar cada acierto con **(i)** ¿obtuvo ESTA entidad la
+   clasificación?, **(ii)** ¿la ruta correcta es §742.15(b) o §740.13(e)?, **(iii)** ¿se envió la
+   notificación? 🔴 **Hay un precedente de retirada: `spark-connect-gateway` (SPARK-61599) la quitó
+   en 2025 por no haber pasado el proceso.**
+3. 🟢 **La capa que nadie une, y las tres piezas son permisivas.** `anchore/syft` (**Apache-2.0**,
+   10.041★) sabe **qué** contiene el artefacto; `cdxgen/cdxgen` (**Apache-2.0**) igual; falta
+   **ECCN + destino + forma (fuente/objeto)**. **`ECCN` en `odoo/odoo` y en `frappe/erpnext` = 0, con
+   control positivo de 6.480 en el mismo repo.**
+4. ⚠️ **Lo que NO hay que vender:** veredictos derivados de proxies. `apifyforge/export-control-screening-mcp`
+   deriva la clasificación dual-use de la **base de patentes de la USPTO** y emite `DENIED` con
+   puntuación compuesta. **Una patente no es una clasificación.**
 ### EMEA
 
 > **Actualización del pase 10 (2026-11-23).**
@@ -2284,6 +2338,60 @@ otra que **desestimó** el recurso— y **no pude resolverlo contra el original*
 las Directrices 01/2025**; y **`C-474/24`** (*NADA Austria*, Gran Sala, 2026-07-14), que un corpus
 alemán de 2.031★ glosa como caso de alcance del **dato de salud** mientras el comunicado oficial lo
 describe como asunto de **publicación de sanciones antidopaje**: **glosa no confirmada, no citar.**
+
+#### Añadido 2026-12-10 (pase 33) — EMEA · control de exportación de software criptográfico: **la única región con una autorización pensada para el caso de Globant, y está acotada por FASE DEL CICLO DE VIDA**
+
+**El régimen.** **Reglamento (UE) 2021/821**, recast en vigor desde septiembre de 2021, con **texto
+consolidado en EUR-Lex fechado el 2026-09-21**. El recast creó **dos autorizaciones generales de la
+Unión** nuevas, y las dos son exactamente las del plano:
+
+| Autorización | Anexo | Qué cubre | Condiciones que importan |
+|---|---|---|---|
+| **EU007** — transferencia **intragrupo** de software y tecnología | II (sección G según varias fuentes) | Casi todo el Anexo I, a filial íntegramente participada o a hermana | 🔴 **Sólo para DESARROLLO comercial de producto: el uso en PRODUCCIÓN no está permitido.** Exige **ICP** (Programa Interno de Cumplimiento). **La MATRIZ debe estar en un Estado miembro o en país EU001** (Australia, Canadá, Japón, RU, EE.UU.). Excluye *intrusion software*, interceptación y vigilancia |
+| **EU008** — **cifrado** | II (sección H según varias fuentes) | Artículos de **Categoría 5 Parte 1** no destinados a información clasificada ni a seguridad nacional | Sólo normas criptográficas **publicadas o comerciales**, **no** diseñadas específicamente para uso gubernamental, y **funcionalidad criptográfica que el usuario no pueda alterar con facilidad**. **Debe declararse en la declaración aduanera.** Todos los destinos salvo los de la parte 2 |
+
+⇒ ***!!! **EU007 ES EL INSTRUMENTO MÁS DIRECTAMENTE APLICABLE A UNA EMPRESA DE ENTREGA GLOBAL QUE
+APARECIÓ EN ESTE PASE, Y SU LÍMITE ES EXACTAMENTE EL MOMENTO EN QUE UN PILOTO PASA A PRODUCCIÓN. LA
+MISMA TRANSFERENCIA, ENTRE LAS MISMAS DOS ENTIDADES, ES LEGAL EN DESARROLLO E ILEGAL EN
+PRODUCCIÓN.*** !!! 🔴 **Y su parámetro de elegibilidad NO está en la persona ni en el artefacto:
+está en la SEDE DE LA MATRIZ DEL GRUPO. Es un tercer denominador, distinto del estadounidense y del
+japonés.**
+
+⚠️⚠️ **CONFLICTO DE FUENTES QUE NO PROMEDIÉ (`G33-3`).** La actualización 2026 del Anexo I se
+atribuye a **Delegated Regulation (EU) 2026/2288**, pero **la fecha baila**: el sitio de comercio de
+la Comisión la da como **adoptada el 2026-09-14** y otra fuente como **publicada el 2026-11-19**; un
+rastreador tercero cita además **2025/2003**, que es **otro instrumento**. **No es citable a cliente
+hasta leerlo en EUR-Lex, que no resuelve DNS desde aquí.** ⚠️ **Tampoco verifiqué si las exclusiones
+de destino de EU008 incluyen China y Hong Kong: las fuentes discrepan (`G33-4`).** ⚠️ **Y la
+afirmación de que EU007 cubre exportaciones a Argentina, Brasil, Chile, India e Indonesia
+CONTRADICE la lista EU001 que las propias fuentes dan; NO LA USO (`G33-5`).**
+
+🔵 **Calendario propio:** la Comisión debe evaluar el Reglamento **entre el 2026-09-10 y el
+2028-09-10**, de modo que el marco puede moverse dentro del horizonte de un contrato plurianual.
+
+🔵 **Contexto de mercado de IA de la región, `secondary`:** IDC sitúa el gasto en IA de EMEA en
+**319.000 M USD en 2026**, **+19,2 %** interanual, y a la vez mide que **el 59 % de las
+organizaciones de EMEA descontinuó un proyecto de IA**; la restricción, según su lectura, ya no es
+viabilidad técnica sino **gobernanza, confianza y resiliencia**. Accenture (vía WEF) sostiene que el
+**56 % de las grandes organizaciones europeas** aún no ha escalado una inversión transformadora.
+
+##### Oportunidades — control de exportación de software criptográfico · EMEA
+
+1. 🟢 **El ICP como entregable, porque EU007 lo EXIGE.** No es un documento de buenas prácticas: es
+   **condición de elegibilidad** de la autorización que una multinacional necesita para mover
+   software entre sus propias filiales. **Entregable: ICP + mapa de filiales + prueba de que la
+   matriz cumple el requisito de sede.**
+2. 🟢 **El dictamen de FASE, que es el hallazgo vendible de esta región.** Revisar qué
+   transferencias intragrupo del cliente son «desarrollo de producto» y cuáles ya son
+   **producción** — porque las segundas **no** están cubiertas por EU007 y casi nadie lo ha mirado.
+3. 🟢 **El dictamen de EU008 sobre el propio producto**, que es una lista de comprobación corta y
+   objetiva: ¿usa sólo normas publicadas o comerciales? ¿puede el usuario alterar la funcionalidad
+   criptográfica? ¿se está declarando en aduana? **Las tres son verificables leyendo código y
+   configuración.**
+4. 🔴 **Hueco de substrato medido:** `DanceNitra/dual-use-checker` se declara verificador del
+   2021/821 y su `README` es **una línea**. ⇒ **no hay implementación abierta del Anexo I europeo
+   más allá de la tabla de referencia de `yooleee/dual-use-navigator` (2.652 entradas UE, de las que
+   sólo 73 de 93 códigos de Cat 1 llevan texto de `items_controlled`).**
 ### APAC
 
 > **Actualización del pase 10 (2026-11-23) — el mapa regulatorio, por país y con fechas.**
@@ -3312,6 +3420,76 @@ el 37 % de los despliegues de IA en producción de 2025 alcanzó sus objetivos d
 **promulgada** tras la aprobación del Gabinete; el régimen de **China (PIPL)**, **India (DPDP Act)**,
 **Singapur (PDPA)** y **Australia** en esta pregunta concreta; y el censo de repos de
 de-identificación en **coreano y japonés** —sí encontré el tier en **chino tradicional**, no el resto.
+
+#### Añadido 2026-12-10 (pase 33) — APAC · control de exportación de software criptográfico: **la única región cuyo legislador ABANDONÓ el campo del sujeto, y el único artefacto del mundo que implementa el deber — sin licencia**
+
+**El régimen japonés, y es el hallazgo normativo del pase.** Hasta el **2022-05-01**, la residencia
+zanjaba la cuestión bajo la **FEFTA**: un extranjero empleado en una oficina en Japón era
+**residente**, y la transferencia interna de tecnología quedaba **fuera** del control de exportación
+supuesta. **Desde esa fecha** entran los residentes bajo «influencia significativa» de no-residentes
+—las **特定類型** (*categorías específicas*)—, definidas por **contrato laboral con una entidad
+extranjera**, **dependencia económica de un gobierno extranjero** y **relaciones familiares o
+económicas continuadas**. 🔴 **Y es expresamente INDEPENDIENTE DE LA NACIONALIDAD: la entrega de
+tecnología controlada a un residente fuertemente influido por no-residentes requiere licencia
+AUNQUE LA PERSONA SEA JAPONESA.** Sanción: prisión de **hasta 7 años** más multa para personas
+físicas. **Procedencia: resúmenes de bufete y guías institucionales, `secondary` (`G33-1`).**
+
+⇒ ***!!! **UN LEGISLADOR MIRÓ UN ATRIBUTO DEL SUJETO (RESIDENCIA), VIO QUE NO MEDÍA EL RIESGO, Y LO
+SUSTITUYÓ POR UNA RELACIÓN. ES LA CONFIRMACIÓN NORMATIVA —NO DOCTRINAL— DE QUE EL PARÁMETRO DE ESTE
+PLANO ES DEL PAR. NINGUNA OTRA REGIÓN HA HECHO ESE MOVIMIENTO.*** !!!
+
+##### ★★★ EL ÚNICO ARTEFACTO DEL PLANO QUE IMPLEMENTA EL DEBER, Y GLOBANT NO PUEDE USARLO
+
+`pecopeko/bouekigate` (貿易門), JavaScript, **0★**, creado 2026-11-19, empujado **2026-11-22**:
+
+- **FEFTA art. 25** + **輸出令別表第1** (reglas de lista 1-15 y ***catch-all*** del punto 16)
+- **みなし輸出特定類型①②③** — **los tres tipos específicos de exportación supuesta, nombrados uno a uno**
+- Cotejo contra la **lista de usuarios extranjeros de METI**
+- **EAR de EE.UU.**: *De Minimis* de **Part 734** al **25 %**, y **0 %** a países de preocupación
+- Genera un 該非判定書 (dictamen de aplicabilidad) y un みなし輸出特定類型確認書, **en el navegador y con 0 llamadas de red**
+
+🔴🔴 **Y NO TIENE LICENCIA, CONFIRMADO CON TESTIGO DE ALCANZABILIDAD:** `README.md` devuelve **200**
+en `main` —la rama y la ruta funcionan— y `LICENSE`, `LICENSE.md`, `LICENSE.txt`, `COPYING` y
+`package.json` devuelven **404 los cinco**. ⇒ ***LA PIEZA MÁS CORRECTA DEL PLANO ENTERO ES LA ÚNICA
+QUE NO SE PUEDE USAR. SIN LICENCIA NO HAY DERECHO DE USO, Y ESO NO SE ARREGLA CON INGENIERÍA: SE
+ARREGLA PIDIÉNDOSELO AL AUTOR.*** 🟢 **Y es la acción más barata que deja este pase: abrir una
+*issue* pidiendo una licencia permisiva a un repo de 3 semanas de vida y 0★.**
+
+🔵 **China.** `mingxi888888-cyber/dify-mcp-export-control-CN` se declara motor MCP de consulta del
+control de doble uso chino (中国两用物项出口管制查询引擎), existe (`total_count=1`, empuje
+2026-09-23) y **su `README.md` da 404: contenido NO MEDIDO (`G33-9`)**. **No afirmo nada sobre su
+calidad.** Y el régimen chino de control de exportación **no quedó establecido en este pase.**
+
+🔵 **Dato de infraestructura ya registrado en esta KB y que sigue vigente aquí:** la regla interina
+final de **BIS del 2026-11-16** que exige licencia para exportar chips de IA avanzados a Brasil,
+Indonesia, Malasia, Singapur y Tailandia, con **revisión caso por caso** y exención de licencia para
+empresas con casa matriz en EE.UU. que cumplan obligaciones de reporte (ver el pase 9). **Es la
+misma familia de problema: el parámetro es el PAR (origen del artículo × destino × sede de la
+matriz).**
+
+🔵 **Contexto de adopción, `secondary`:** KPMG sitúa a la mayoría de las empresas de Asia-Pacífico
+todavía en fases iniciales, con **~26 % escalando a toda la empresa**; IDC describe el paso de
+experimentación a **industrialización**; Forrester espera que la **soberanía** condicione la elección
+de infraestructura de IA en la mitad de las firmas; Confluent mide que el **49 %** señala
+infraestructura de datos en tiempo real insuficiente. Latham & Watkins agrupa la regulación de IA de
+la región en **tres enfoques** (marcos vinculantes basados en riesgo —Corea del Sur, Vietnam—, reglas
+específicas —China— y enfoques ligeros), y señala que **la ley vietnamita tiene alcance
+extraterritorial**.
+
+##### Oportunidades — control de exportación de software criptográfico · APAC
+
+1. 🟢 **El dictamen de 特定類型 para plantillas mixtas, y es un servicio que sólo existe aquí.** Si
+   un cliente tiene equipo en Japón, la pregunta no es «¿qué pasaporte tienen?» sino **«¿quién les
+   paga, con qué entidad extranjera tienen contrato, y de qué gobierno dependen económicamente?»**.
+   **Eso es un cuestionario y un grafo, no un campo**, y es exactamente lo que `bouekigate` modela.
+2. 🟢 **Liberar `bouekigate` (pedir licencia) y envolverlo.** Corre en navegador, sin red, y produce
+   dos documentos formales japoneses. **Con licencia permisiva es un acelerador inmediato para
+   cualquier compromiso en Japón; sin ella, es sólo una referencia de diseño.**
+3. 🟢 **El *De Minimis* como cálculo vendible.** `bouekigate` ya implementa el 25 % / 0 %: **es un
+   cálculo sobre el desglose de origen del coste del producto**, un dato que vive en el ERP del
+   cliente. **Es la intersección más concreta de este plano con un sistema que el cliente ya tiene.**
+4. ⚠️ **Hueco declarado:** ni el régimen chino ni el coreano ni el indio (SCOMET) quedaron medidos en
+   este pase. **No prometer cobertura APAC completa a partir de Japón.**
 ### LATAM
 
 > **Actualización del pase 10 (2026-11-23) — el estado legislativo, corregido por país.**
@@ -4510,6 +4688,66 @@ primario, no primario**); **`lexifina/brazil-law` NO contiene la LGPD** —0 men
 `13709` en su README de 16.158 B—; el **texto del borrador de guía de la ANPD**; y el régimen de
 anonimización de **México, Argentina, Colombia, Chile y Perú** en esta pregunta concreta, **ninguno
 alcanzado**.
+
+#### Añadido 2026-12-10 (pase 33) — LATAM · control de exportación de software criptográfico: **CERO artefactos, medido con control positivo de idioma — y el hallazgo es que México ADOPTÓ LA LISTA AJENA POR REFERENCIA**
+
+##### ★★★ EL CERO, Y POR QUÉ ES UN DATO Y NO UN SILENCIO
+
+| Consulta a nivel de repositorio | `total_count` |
+|---|---|
+| `controle exportação dual use` | **0** |
+| `control exportaciones doble uso` | **0** |
+| `SECEX Siscomex export control` | **0** |
+| 🟢 **CONTROL POSITIVO** `nota fiscal eletrônica` | **296** |
+| 🟢 **CONTROL POSITIVO** `facturación electrónica` | **1.454** |
+
+⇒ ***!!! **LOS TRES CEROS SON AUSENCIAS REALES, NO UN ARTEFACTO DE INDEXACIÓN: EL PORTUGUÉS Y EL
+ESPAÑOL ESTÁN RICAMENTE INDEXADOS EN GITHUB. NO EXISTE NI UN ARTEFACTO REGIONAL DE CONTROL DE
+EXPORTACIÓN DE DOBLE USO EN NINGUNO DE LOS DOS IDIOMAS.*** !!! 📌 **Esto es exactamente lo que el
+brief pide escribir en lugar de callar: una brecha informada. Y es la cuarta región del pase, no un
+apéndice.**
+
+##### ★★★ EL HALLAZGO REGIONAL: **EL PARÁMETRO APLICABLE EN MÉXICO NO ES DERECHO MEXICANO**
+
+En **julio de 2026** México **modificó su acuerdo de diciembre de 2020** sobre bienes, software y
+tecnologías de doble uso, **comprometiéndose a adoptar y mantener controles adicionales vigentes en
+EE.UU.**, y consta la creación de un **Comité de Control de Exportaciones de Bienes de Uso Dual**.
+**Procedencia: un registro de medidas comerciales y un documento de la Secretaría de Economía
+(`snice.gob.mx`) fechado el 2026-07-20; `secondary`, no leído en fuente oficial (DNS no resuelve).**
+
+⇒ ***!!! **PARA UN CENTRO DE ENTREGA EN MÉXICO, LA LISTA QUE APLICA ES LA **CCL ESTADOUNIDENSE** CON
+ENVOLTORIO MEXICANO. UN RÉGIMEN QUE INCORPORA POR REFERENCIA LA LISTA DE OTRO PAÍS NO SE PUEDE
+MODELAR COMO JURISDICCIÓN INDEPENDIENTE: SU VALOR ES UN PUNTERO, Y HAY QUE RESOLVERLO CONTRA LA
+FUENTE EXTRANJERA Y CON **SU** FECHA.*** !!! 🟢 **Y eso convierte un problema en una ventaja
+comercial: el trabajo de clasificación ECCN que se haga para un cliente estadounidense es
+REUTILIZABLE para la operación mexicana, lo que no ocurre con ningún otro deber de esta KB.**
+
+🔴 **Brasil y Argentina: NADA en 2026.** Buscado explícitamente y no encontrado (`G33-8`). Lo único
+recogido es de fondo y no es citable como régimen: que la importación de cifrado en Brasil pasa por
+**Siscomex**, y que el **Arreglo de Wassenaar no es vinculante** y se implementa a discreción de cada
+país — lo que explica estructuralmente por qué la región puede no tener lista propia. **No inferir
+pertenencia ni contenido de lista a partir de Wassenaar: es un hecho registral de cada Estado**
+(misma clase de error que `travel` 49 documentó con los convenios de conducción).
+
+##### Oportunidades — control de exportación de software criptográfico · LATAM
+
+1. 🟢 **La más barata y la más defendible: vender el trabajo de EE.UU. DOS VECES.** Por la alineación
+   de julio de 2026, una clasificación ECCN hecha para la operación estadounidense **sirve para la
+   mexicana**. **Ningún otro deber de esta KB tiene esa propiedad** — en privacidad, accesibilidad o
+   CRA hay que rehacer el análisis por jurisdicción.
+2. 🟢 **Ser el primero, con coste medido en horas.** Los tres ceros de arriba significan que
+   **cualquier** artefacto regional —una tabla de correspondencia CCL↔NCM, un cuestionario de
+   *deemed export* en español y portugués— **es el primero que existe**. 🔵 Y hay precedente de que
+   la contribución regional a un corpus ajeno es la aportación más rentable (`travel` 49 lo midió con
+   `deadends.dev`).
+3. 🟢 **El ángulo de centro de entrega, que es el negocio real de la región.** La pregunta del plano
+   para LATAM no es exportar producto: es **si un ingeniero en São Paulo, Buenos Aires o Guadalajara
+   puede recibir fuente cifrado de un cliente estadounidense o europeo**. Bajo el EAR eso depende de
+   **su ciudadanía**, no de dónde se siente; bajo EU007 depende de **dónde esté la matriz**. **Es un
+   dictamen de dos páginas que decide cómo se arma un equipo, y hoy nadie en la región lo ofrece
+   sobre substrato abierto.**
+4. ⚠️ **Lo que no se puede prometer:** que exista régimen brasileño o argentino aplicable al software
+   criptográfico. **No está establecido** (`G33-8`), y afirmarlo sería vender una inferencia.
 ## Posicionamiento Globant
 
 | Palanca | Por qué es defendible |
@@ -5228,3 +5466,122 @@ del **2026-12-09**.
 | `G32-18` | **`lexifina/lean-us-law` y `lean-tax-models`** (CC0-1.0, Lean 4): **la ley como teoría formal** es una categoría nueva para esta KB y no la abrí. **Nominada para el próximo pase de technology** | ⚠️ **No medido** |
 | `G32-19` | **`G47-10` CERRADO Y CORREGIDO**: sí hay jurisprudencia espejada (**409** repos), pero **no la del TJUE** | 🟢 **Cerrado** |
 | `G32-20` | **`curl -sI`**: **7.ª pasada consecutiva** inadmisible, ahora con **demostración positiva** (403 en 5/5 incluido el control inexistente). El prompt programado sigue prescribiéndolo | 🔴 **Canal muerto** |
+
+## Tabla de parámetros por jurisdicción — pase 33 (2026-12-10): **el control de exportación de software criptográfico y la exportación supuesta**
+
+**Cómo leerla.** La columna **Familia** es lo que este pase aporta: **de quién es el parámetro que
+decide**. Es el eje que hace que un esquema de datos sirva o no sirva. La columna **`source_quality`**
+dice con qué puedo respaldar cada fila: 🔴 **ninguna fila es `primary`**, porque ningún host oficial
+resuelve DNS desde este entorno (`G33-1`).
+
+| # | Jurisdicción | Instrumento (`secondary` salvo nota) | **Familia de denominador** | El parámetro que decide | Trámite de la vía abierta | `source_quality` |
+|---|---|---|---|---|---|---|
+| 1 | **EE.UU.** | EAR **15 CFR §734.13(b)** | **A — CIUDADANÍA del receptor** | País de **ciudadanía o residencia permanente más reciente**; **no** la ubicación física | — | `secondary` (resumen de texto de BIS/eCFR) |
+| 2 | **EE.UU.** | EAR **§742.15(b) + §734.7(b)** | **A′ — CANAL de publicación** | Fuente **públicamente disponible y sin canon** ⇒ **NO sujeto al EAR** | **Correo de notificación a BIS** | `secondary` |
+| 3 | **EE.UU.** | EAR **§740.13(e)** — **TSU** | **A′ — CANAL** | Fuente públicamente disponible y gratuito | **Notificación** | `secondary` |
+| 4 | **EE.UU.** | EAR **§740.17** — **ENC** | **Objeto + usuario final** | Fuente **NO** públicamente disponible (propietario) | **Solicitud de revisión con copia del fuente** | `secondary` |
+| 5 | **EE.UU.** | EAR **§734.13** (forma) | **Objeto, por FORMA** | Cubre **fuente**, **no** código objeto ⇒ **compilar cambia la respuesta** | — | `secondary` |
+| 6 | **EE.UU.** | **ECCN 5D002** (y `5D992` para *mass market*) | Objeto | Software de seguridad de la información con criptografía asimétrica | — | `secondary` + 🟢 **la matriz oficial de la ASF leída en `www.apache.org`** (primaria **respecto a la ASF**, no a la ley) |
+| 7 | **Japón** | **FEFTA art. 25** + 輸出令別表第1 | **B — VÍNCULO** | **特定類型①②③**: contrato laboral con entidad extranjera, dependencia económica de un gobierno extranjero, relaciones familiares/económicas continuadas. **Independiente de la nacionalidad** | — | `secondary` + 🔵 **`third-party-code`**: literales de `pecopeko/bouekigate`, repo **SIN LICENCIA** |
+| 8 | **Japón** | *Catch-all* del punto 16 + lista de usuarios extranjeros de METI | Objeto × usuario final | Destino en lista de usuarios extranjeros | — | `third-party-code` |
+| 9 | **Japón/EE.UU.** | *De Minimis* del **EAR Part 734** | **PAR (contenido × destino)** | **25 %** de contenido de origen estadounidense; **0 %** a países de preocupación | — | `third-party-code` (constantes leídas de `bouekigate`) |
+| 10 | **UE** | **Reglamento (UE) 2021/821**, consolidado **2026-09-21** | Objeto (Anexo I) | Listado del Anexo I, categoría 5 parte 1 para cifrado | — | `secondary` |
+| 11 | **UE** | **EU007** (autorización general, intragrupo) | **C — SEDE DE LA MATRIZ del grupo** | Matriz en Estado miembro o país **EU001**; 🔴 **sólo DESARROLLO de producto, NO producción**; exige **ICP** | Autorización general + ICP | `secondary` |
+| 12 | **UE** | **EU008** (autorización general, cifrado) | Objeto, por propiedades técnicas | Normas **publicadas o comerciales**, **no** de uso gubernamental, funcionalidad **no alterable con facilidad** por el usuario | Declaración en aduana | `secondary` |
+| 13 | **UE** | Delegated Regulation **(EU) 2026/2288** | Objeto (actualización de lista) | ⚠️ **FECHA EN CONFLICTO: adoptada 2026-09-14 frente a publicada 2026-11-19; un rastreador cita además 2025/2003, otro instrumento** | — | 🔴 **`disputed` — NO CITABLE (`G33-3`)** |
+| 14 | **Australia** | **DSGL 2024** | Objeto | Códigos armonizados vía *Australia Group Common Control List* | — | `third-party-code` (95 entradas de Cat 1 en `yooleee/dual-use-navigator`) |
+| 15 | **México** | Acuerdo de dic-2020 **modificado en julio de 2026** | **D — REFERENCIA A LISTA AJENA** | Compromiso de **adoptar y mantener los controles vigentes en EE.UU.** ⇒ **el valor es un puntero a la CCL** | — | `secondary` |
+| 16 | **Brasil** | 🔴 **No establecido** | — | Sólo de fondo: importación de cifrado vía **Siscomex** | — | 🔴 **`unmeasured` (`G33-8`)** |
+| 17 | **Argentina** | 🔴 **No establecido** | — | — | — | 🔴 **`unmeasured` (`G33-8`)** |
+| 18 | **China** | 🔴 **No establecido en este pase** | — | Existe un motor MCP que lo consulta, **con `README` a 404** | — | 🔴 **`unmeasured` (`G33-9`)** |
+| 19 | **Multilateral** | **Arreglo de Wassenaar** | Marco, no norma | **No vinculante**; se implementa a discreción de cada Estado | — | `secondary`. 🔴 **No inferir pertenencia ni contenido de lista a partir de él** |
+
+🥇 **LO QUE LA COLUMNA «FAMILIA» DEMUESTRA DE UN VISTAZO: CUATRO FAMILIAS DE DENOMINADOR (A
+ciudadanía · B vínculo · C sede de la matriz · D referencia a lista ajena) MÁS DOS EJES DE OBJETO
+(forma y canal). NO HAY UN SOLO CAMPO QUE LAS EXPRESE, Y LAS TRES PRIMERAS CORRESPONDEN A LAS TRES
+REGIONES CON MÁS NEGOCIO.** 📌 **Octavo plano consecutivo de la flota que converge en esta forma de
+tabla; sexta industria.**
+
+## Market size — addendum del pase 33 (2026-12-10): **el plano donde el número que decide no es un tamaño de mercado sino un COCIENTE DE PROPAGACIÓN, y los únicos datos duros son todos de primera mano**
+
+🔴 **NI UNA CIFRA DE MERCADO DEL SEGMENTO.** No encontré tamaño de mercado, licitación ni precio para
+«software de control de exportación» en **ninguna** de las cuatro regiones. ⚠️ **SEXTA pasada
+consecutiva de la flota con esta misma ausencia** (`travel` 49 lo declaró la quinta). **Es un patrón
+del método, no de la industria: el censo de GitHub y la búsqueda web no alcanzan datos de gasto en
+cumplimiento.**
+
+🟢 **Los números que SÍ son sólidos, porque los medí hoy con controles en los dos extremos:**
+
+| Medida | Valor | Cómo se midió |
+|---|---|---|
+| **Cociente de propagación de la frase equivocada** | **600 : 1** | Dos frases literales en `search/code` |
+| ★ de producto que llevan la frase | **113.812★** | Suma de 11 repos verificados uno a uno |
+| ★ del repo que lleva la base legal correcta | **69★** | `apache/www-site` |
+| Tier dedicado al deber | **4★** entre **13** repos | `search/repositories`, leídos uno a uno |
+| Mismo deber como *skill* | **215★** entre **2** repos | `ThomasMoreAI` 157★ + `CaseMark` 58★ |
+| `ECCN` en los dos ERP mayores | **0** y **0** | Con control positivo **6.480** (`invoice`) en el mismo repo |
+| Artefactos LATAM del plano | **0**, **0**, **0** | Con controles positivos **296** y **1.454** de idioma |
+| Entradas de la única tabla transjurisdiccional | **3.384** (EE.UU. 637 · UE 2.652 · AU 95) | `README` de `yooleee/dual-use-navigator` |
+| Preguntas del único *benchmark* del deber | **34** verificadas por humanos | `README` de `IAPS-AI/commoditybench` |
+| Invariante MIT (regla propia) | **core 1.020 / `b854c0b41057`** en **6** dueños, raw **1.063–1.100** | `LICENSE` leído byte a byte |
+| Controles del instrumento | **5 de 5** correctos | 2 positivos de repo, 1 inventado a `ERROR_422`, 1 negativo y 1 positivo de código |
+
+🔵 **Cifras de contexto de IA, todas `secondary` y de analista o proveedor —útiles para enmarcar, no
+para cotizar:** North America **254.860 M USD en 2026** proyectados a **1,36 B USD en 2031** (27,0 %
+CAGR, MarketsandMarkets); EMEA **319.000 M USD en 2026**, **+19,2 %** (IDC), con **59 %** de
+organizaciones que descontinuaron un proyecto de IA (IDC) y **56 %** de grandes organizaciones
+europeas sin escalar una inversión transformadora (Accenture vía WEF); APAC **~26 %** escalando a
+toda la empresa (KPMG) y **49 %** señalando infraestructura de datos en tiempo real insuficiente
+(Confluent). ⚠️ **Ninguna de estas cifras es del plano: son del gasto en IA en general.**
+
+## Regional-insert pointer — pase 33
+
+**Medido DESPUÉS de mis cuatro inserciones**, para que el pase 34 no tenga que recontar:
+
+| Región | Cabecera canónica (línea) | Fin de región | **El pase 34 inserta DESPUÉS de la línea** |
+|---|---|---|---|
+| **North America** | 206 | 1192 | **1192** |
+| **EMEA** | 1193 | 2394 | **2394** |
+| **APAC** | 2395 | 3492 | **3492** |
+| **LATAM** | 3493 | 4750 | **4750** |
+| `## Posicionamiento Globant` | 4751 | — | — |
+
+⚠️ **Las fronteras son las cabeceras PLANAS `^### (North America|EMEA|APAC|LATAM)\s*$`, y ese patrón
+TAMBIÉN empata bloques de pases posteriores: LAS CANÓNICAS SON LAS CUATRO PRIMERAS COINCIDENCIAS.**
+📌 **Verificado tras insertar: exactamente UN `## Opportunities by region` (línea 204), las cuatro
+cabeceras de región en orden, y mis cuatro bloques DENTRO de su propia región** (NA 1140 ∈ 206-1192 ·
+EMEA 2342 ∈ 1193-2394 · APAC 3424 ∈ 2395-3492 · LATAM 4692 ∈ 3493-4750). **Inserté de abajo arriba y
+afirmé la cabecera esperada en los cuatro puntos: 4 de 4 aserciones pasaron.** 🔵 **Llamo a mi
+puntero `## Regional-insert pointer — pase 33` para que no pueda confundirse con un segundo.**
+
+## Citability & gaps — addendum del pase 33 (2026-12-10): **12 brechas, `G33-1..G33-12`, contiguas**
+
+🔴 **NO CITABLE A CLIENTE, EXPLÍCITAMENTE.**
+
+| ID | Brecha | Gravedad |
+|---|---|---|
+| `G33-1` | 🔴🔴 **NINGUNA FUENTE PRIMARIA LEÍDA. 9 de 9 hosts oficiales dan NO-DNS** (`www.ecfr.gov`, `www.bis.gov`, `media.bis.gov`, `www.bis.doc.gov`, `eur-lex.europa.eu`, `policy.trade.ec.europa.eu`, `www.federalregister.gov`, `www.law.cornell.edu`, `www.wassenaar.org`), verificado con `getent hosts`; `WebFetch` falla igual (`ENOTFOUND`). **Sólo resuelven `api.github.com`, `raw.githubusercontent.com` y `www.apache.org`** ⇒ **ninguna de las 19 filas de la tabla es `primary`** | **Máxima** |
+| `G33-2` | **El texto vigente de §734.13, §740.13(e), §740.17 y §742.15(b) NO fue leído.** Todo el análisis TSU/ENC descansa en resúmenes secundarios más la página de la propia ASF. **La conclusión «el nombre y el número apuntan a rutas distintas» es sólida en su lógica y secundaria en su fuente** | **Alta** |
+| `G33-3` | ⚠️ **Delegated Regulation (EU) 2026/2288: fecha EN CONFLICTO** (adoptada 2026-09-14 / publicada 2026-11-19) y un rastreador cita **2025/2003**, otro instrumento. **NO promediado, NO citable** | **Alta** |
+| `G33-4` | Las **exclusiones de destino de EU008** (si incluyen China y Hong Kong) **no verificadas**: las fuentes discrepan | Media |
+| `G33-5` | 🔴 La afirmación de que **EU007 cubre Argentina, Brasil, Chile, India e Indonesia** **contradice** la lista EU001 que dan las propias fuentes. **DESCARTADA, no usada** | Media |
+| `G33-6` | **NINGÚN VERIFICADOR EJECUTADO.** Todo sale de leer fuente y metadatos. **`IAPS-AI/commoditybench` es MIT y correría en minutos, y no lo corrí** — tercera pasada de la flota que deja esta misma deuda | **Alta** |
+| `G33-7` | Los `total_count` de token corto (`5D002` 290.304 · `ECCN` 506.880 · `740.17` 143.616) son **aproximados** a esa magnitud. **Ninguna conclusión descansa en ellos** | Baja (declarada) |
+| `G33-8` | 🔴 **Brasil y Argentina: régimen de doble uso para software NO ESTABLECIDO.** Buscado y no encontrado | **Alta** |
+| `G33-9` | **China: régimen no establecido** y el `README` del motor MCP chino da **404** ⇒ contenido no medido | Media |
+| `G33-10` | La cifra de sanción ITAR (**$1.184.165/violación, §127.1**) viene de la *skill* de un tercero **que ella misma la marca `[VERIFY]`**. No confirmada por mí | Media |
+| `G33-11` | 🔴 **NI UNA CIFRA DE MERCADO, LICITACIÓN NI PRECIO del segmento en ninguna región. SEXTA pasada consecutiva de la flota con esta ausencia** | **Alta** |
+| `G33-12` | 🔴🔴 **NO MEDÍ si Signal —ni ningún otro copiador— realizó su PROPIA clasificación y notificación.** Medí que **la frase es idéntica** y que **las palabras «Apache Software Foundation» se borraron**. **Es perfectamente posible que sí la hicieran. El punto defendible es que ESO NO SE PUEDE LEER DEL FICHERO y el fichero afirma que existe.** No convertir esto en una acusación a un proyecto concreto | **Máxima — límite de la afirmación** |
+
+🔵 **LO QUE SÍ SE PUEDE DECIR SIN RESERVA, porque lo medí hoy:** las dos frases literales a **600** y
+**1**; los **113.812★** sumados repo a repo frente a **69★**; el borrado literal de «Apache Software
+Foundation» entre la versión de Apache y la de Signal, leído en los dos `README`; que la página de la
+ASF invoca **§742.15(b)** y **no menciona** TSU, 740.13 ni ENC; que la ASF dice que «*exporters other
+than the ASF may or may not be eligible*»; los ceros acotados por `repo:` con control positivo
+(**0**/**0** frente a **6.480**); los tres ceros de LATAM con controles de idioma de **296** y
+**1.454**; el invariante MIT **core 1.020** en 6 dueños con raw 1.063–1.100; las dos Apache-2.0 con
+**9 secciones intactas** y **495** caracteres de diferencia por el apéndice; la ausencia de licencia
+de `bouekigate` con **testigo 200 y 5 testigos 404**; los cuatro señuelos leídos resultado por
+resultado; los **5 de 5** controles del instrumento; y que **`CycloneDX/cdxgen` y
+`owasp-dep-scan/cdxgen` NO EXISTEN** mientras **`cdxgen/cdxgen` sí** y **`CycloneDX/cdxgen-action`
+también**, que es lo que hace peligroso al slug migrado.

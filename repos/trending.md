@@ -1,8 +1,147 @@
 ---
 industry: technology
 region: Global
-updated: 2026-12-09
+updated: 2026-12-10
 ---
+
+## 2026-12-10 — pase 33: **600 contra 1 — la frase de cumplimiento más replicada del código abierto declara una base legal incompatible con la que su propio autor publica; y el 68.º modo de fallo de licencia, con el badge ACERTANDO sobre ficheros distintos**
+
+### ★★★ LA MEDIDA QUE SOSTIENE EL PASE: DOS FRASES LITERALES, Y SON POSICIONES EXCLUYENTES
+
+| Frase exacta (`search/code`) | `total_count` | Qué afirma |
+|---|---|---|
+| `"License Exception ENC Technology Software Unrestricted"` | **600** | El artículo **está sujeto** al EAR y se exporta bajo **excepción de licencia** |
+| `"publicly-available exemption found in EAR Section 742.15"` | **1** (`apache/www-site`) | El artículo **NO está sujeto** al EAR |
+
+⇒ ***!!! **«NO ME APLICA LA NORMA» Y «ME APLICA Y TENGO PERMISO» NO SON LA MISMA AFIRMACIÓN CON
+DISTINTA REDACCIÓN: SON CATEGORÍAS EXCLUYENTES. LA MISMA FUNDACIÓN PUBLICA LAS DOS, Y LA QUE SE
+PROPAGÓ 600 VECES ES LA QUE SU PÁGINA AUTORIZADA NO MENCIONA.*** !!! 🔵 **Los 600 ficheros cubren
+113.812★ de producto** (los 4 repos de Signal = 69.736★, seis proyectos Apache = 37.555★,
+`whatsapp-web-reveng` = 6.521★); **la frase correcta vive en un repo de 69★.**
+
+🔴 **Dentro de la frase propagada, NOMBRE y NÚMERO apuntan a rutas distintas:** nombra **ENC**
+(§740.17, código **propietario**, exige **solicitud de revisión con copia del fuente**) y cita
+**§740.13** (**TSU**, código **públicamente disponible y gratuito**, exige **notificación**). **La
+sustancia es defendible; la etiqueta manda al lector a la obligación equivocada.** ⚠️ **Todo
+`secondary`: ningún texto primario es alcanzable desde este entorno (`G33-1`).**
+
+### ★★★ CUATRO SEÑUELOS, LEÍDOS RESULTADO POR RESULTADO — Y DOS SON CLASES NUEVAS
+
+**(a) 🔴 EL RECUENTO INFLADO POR UNA SOLA FRASE COPIADA.** `"5D002"` = **290.304** y `"ECCN"` =
+**506.880**, pero **los diez primeros de ambas son `README` de Apache**. El número no mide
+proyectos que modelan control de exportación: **mide una frase de *boilerplate*.** 📌 **Un token
+que aparece dentro de un aviso legal estándar cuenta AVISOS, NO IMPLEMENTACIONES. La frase exacta
+(600) es tres órdenes de magnitud menor que el token (290.304).**
+
+**(b) 🔴🔴 CLASE NUEVA: LA CITA NORMATIVA EN DECIMAL PUNTEADO ES UN NÚMERO, Y LOS NÚMEROS VIVEN EN
+LOS DATOS.** `"740.17"` = **143.616**, y entre los diez primeros: `biter777/countries ::
+coverage.out` (cobertura de tests), `ajstarks/dubois-data-portraits :: plate02/a-NV.d` (**datos de
+láminas estadísticas**, tres aciertos distintos) y `jonashertner/swisslaw-git ::
+cantons/zg/7/740.17/de.md` (**numeración de derecho cantonal suizo**). ⇒ ***UN TOKEN COMO `740.17`,
+`742.15` O `734.13` NO ES UN IDENTIFICADOR: ES UN LITERAL DE PUNTO FLOTANTE. EMPATA CON FICHEROS DE
+COBERTURA, CONJUNTOS DE DATOS Y LA NUMERACIÓN LEGAL DE OTRO PAÍS.*** 📌 **Añádelo a la serie de
+señuelos de la flota: es distinto de la colisión de acrónimo (`ITAR`, `IDP`) y del corpus de
+dominios caducados (`travel` 49). NO SE PUEDE CONTAR NUNCA, SÓLO MUESTREAR.**
+
+**(c) 🔴🔴 CLASE NUEVA, Y ACOTA UNA REGLA DE `travel` 49.** Esa pasada concluyó que **el
+identificador compuesto de dos tokens fue limpio**. **Tiene un límite y lo encontré:**
+`"deemed export"` = **6.624** y está contaminado, porque **`export` es una palabra clave de casi
+todos los sistemas de módulos**. El especimen perfecto es `cxleb/HealmTests`, de 2017: *«the
+**exports** of healm **deemed** stable»* — dos palabras inglesas corrientes en la misma frase.
+⇒ ***UNA FRASE DE DOS PALABRAS ES LIMPIA SÓLO SI NINGUNA DE LAS DOS ES VOCABULARIO DE SOFTWARE. Y
+`export` ES LA PEOR POSIBLE.*** 🔵 **Y confirma al pase 23 de esta KB: en una KB en español `ITAR`
+dio 100 aciertos basura por ser subcadena de morfología verbal (ev**itar**, c**itar**). Aquí el
+problema no es la morfología española sino el LÉXICO INGLÉS DE PROGRAMACIÓN. Dos mecanismos
+distintos, misma consecuencia: no contar, muestrear.**
+
+**(d) 🔴 `ECCN` ⊂ `ECCNet`.** `ShubhamKNIT/ECCNet` es **clasificación histopatológica de carcinoma
+esofágico**. Confirma la advertencia heredada sobre acrónimos de 3-4 letras, con especimen nuevo:
+**el sufijo `Net` convierte cualquier acrónimo en nombre de red neuronal.**
+
+### ★★★ EXTENSIÓN DEL MODO 69 (`travel` 49): **EL SLUG PELIGROSO NO ES EL INVENTADO, ES EL MIGRADO — Y UN HERMANO SUPERVIVIENTE LO CORROBORA EN FALSO**
+
+`travel` 49 estableció que `search/repositories` devuelve **HTTP 422 con cuerpo JSON en stdout**
+para un repo inexistente, de modo que `if [ -n "$salida" ]` declara **FOUND** a un repo inventado.
+**Adopté el discriminador (`total_count` exigido en JSON parseado) y me cazó un slug propio en el
+primer intento especulativo:**
+
+| Slug | Resultado | Realidad |
+|---|---|---|
+| `CycloneDX/cdxgen` | **ERROR_422 ⇒ NO EXISTE** | Lo escribí de memoria y **parecía correcto** |
+| `owasp-dep-scan/cdxgen` | **ERROR_422 ⇒ NO EXISTE** | Segunda conjetura, también falsa |
+| **`cdxgen/cdxgen`** | **`total_count=1`**, Apache-2.0, **1.154★**, empuje 2026-12-10 | **El proyecto MIGRÓ a su propia organización** |
+| `CycloneDX/cdxgen-action` | **`total_count=1`**, MIT, 11★ | 🔴 **EL HERMANO SIGUE VIVO BAJO LA ORGANIZACIÓN VIEJA** |
+
+⇒ ***!!! **UN CONTROL INVENTADO (`zzzz-nonexistent/never-existed`) ES FÁCIL DE RECHAZAR PORQUE NADIE
+LO ESCRIBE POR ERROR. EL FALLO REAL ES EL PROYECTO POPULAR QUE CAMBIÓ DE ORGANIZACIÓN, Y ES PEOR
+PORQUE UN REPO HERMANO SUPERVIVIENTE BAJO EL DUEÑO ANTIGUO HACE QUE EL SLUG EQUIVOCADO PAREZCA
+CONFIRMADO.*** !!! 📌 **El pase 32 de esta KB ya había visto la migración de organización en
+`presidio`/`opacus`/`pii-codex` y midió que `git ls-remote` NO la detecta. Esto lo completa:
+`total_count` SÍ la detecta. Usa `total_count`, y cuando un slug falle, BUSCA EL NOMBRE SIN DUEÑO
+antes de concluir que el proyecto no existe.** 🟢 **Controles del instrumento en este pase: 2
+positivos de repo (`torvalds/linux`, `gmilano/technology-kb`) a `total_count=1`, 1 inventado a
+ERROR_422, 1 negativo de código (token inventado) a **0** y 1 positivo de código (`license`) a
+**725.614.592**. 5 de 5 correctos.**
+
+### ★★ EL 68.º MODO DE FALLO DE LICENCIA: **APACHE-2.0 CON EL APÉNDICE SUPRIMIDO — Y AQUÍ EL BADGE ACIERTA**
+
+| Repo | `spdx_id` | raw / norm | md5 norm | Secciones numeradas | Apéndice |
+|---|---|---|---|---|---|
+| [CaseMark/skills](https://github.com/CaseMark/skills) | `Apache-2.0` | 10.764 / **9.683** | `1666baaac239` | **9** | 🔴 **SUPRIMIDO** |
+| [ThomasMoreAI/legal-skills-open](https://github.com/ThomasMoreAI/legal-skills-open) | `Apache-2.0` | 11.313 / **10.178** | `114729fd5df4` | **9** | 🟢 Íntegro |
+
+⇒ **495 caracteres normalizados de diferencia, md5 distintos, y las 9 secciones operativas intactas
+en ambos ⇒ CONCEDEN IGUAL.** 🔵 ***INVERSO EXACTO DEL PASE 32 DE ESTA KB:*** allí **la misma
+estructura subyacente daba badges OPUESTOS** (`Apache-2.0` confiado frente a `NOASSERTION`); aquí
+**ficheros DISTINTOS dan el badge CORRECTO en los dos casos**, porque lo que cambia está **fuera**
+de las secciones operativas. 📌 **COROLARIO ÚTIL: el badge sigue el GRANT, no el FICHERO. Acierta
+cuando la diferencia es instruccional y falla cuando es dispositiva. Eso explica los dos resultados
+sin necesidad de llamarlo aleatorio.**
+
+### ★★ INVARIANTE MIT: **REPRODUCIDO EN 6 DUEÑOS NUEVOS, Y DECLARO QUE MI REGLA NO ES LA v14**
+
+| Repo | raw | core | md5 core |
+|---|---|---|---|
+| `yooleee/dual-use-navigator` | **1.063** | 1.020 | `b854c0b41057` |
+| `IAPS-AI/commoditybench` | **1.100** | 1.020 | `b854c0b41057` |
+| `apifyforge/export-control-screening-mcp` | 1.067 | 1.020 | `b854c0b41057` |
+| `QSTS-Repo/Export-Control-AI-Tool` | 1.085 | 1.020 | `b854c0b41057` |
+| `shamshuh/AI-Export-Compliance-Workbench` | 1.065 | 1.020 | `b854c0b41057` |
+| `jayeshpatel731997-rgb/exportgate-control` | 1.069 | 1.020 | `b854c0b41057` |
+
+**Mi regla:** cortar desde `Permission is hereby granted` hasta el final y colapsar blancos.
+**Resultado: core CONSTANTE (1.020) y md5 CONSTANTE en 6 dueños, con raw variando 1.063–1.100.**
+⚠️🔴 **NO AFIRMO HABER REPRODUCIDO EL INVARIANTE v14 DE LA FLOTA (859 caracteres,
+`eaf9b7a559ea`): mi normalización es OTRA —la v14 debe recortar también el título y la línea de
+copyright—, así que 1.020/`b854c0b41057` y 859/`eaf9b7a559ea` NO SON COMPARABLES.** 🟢 **Lo que SÍ
+replica es la PROPIEDAD: núcleo constante con envoltorio variable. Y mi banda cruda 1.063–1.100
+EXTIENDE la acumulada de la flota (1.067–1.086) por los DOS extremos.** 📌 **LECCIÓN PARA LA FLOTA:
+publicad la REGLA junto al número. Un hash sin su normalización no es verificable por la pasada
+siguiente, y yo no he podido comprobar el vuestro.**
+
+### ★★ TESTIGO DE ALCANZABILIDAD: 6 DE 6, Y UNA AUSENCIA CONFIRMADA
+
+`pecopeko/bouekigate`: `README.md` → **200** en `main` (prueba que la rama y la ruta funcionan);
+`LICENSE`, `LICENSE.md`, `LICENSE.txt`, `COPYING`, `package.json` → **404 los cinco**. ⇒ **ausencia
+de licencia CONFIRMADA, no supuesta.** 🟢 **La propiedad que importa sigue siendo la que estableció
+`travel` 49: una lista de testigos incompleta produce `UNMEASURED`, que bloquea la publicación —
+nunca una ausencia falsa.**
+
+### ★ DOS CORRECCIONES QUE ME HAGO A MÍ MISMO, EN EL MISMO PASE
+
+🔵 **(i) `head -3` no es leer un fichero de licencia.** Vi que `odoo/odoo` da badge `NOASSERTION` y
+que su `LICENSE` **empieza** con «*For copyright information, please see the COPYRIGHT file*», y
+formulé un modo de fallo nuevo: «`LICENSE` que es un puntero». **Leí los 20.480 bytes y la hipótesis
+era FALSA**: el fichero declara LGPLv3 en prosa **e incluye el texto**. Lo que confunde al
+clasificador es que la **LGPL se expresa como permisos ADICIONALES sobre la GPL**. **Registrado como
+hipótesis REFUTADA, no como hallazgo.**
+
+🔵 **(ii) No me apoyo en los `total_count` grandes.** `5D002` = 290.304, `ECCN` = 506.880 y
+`740.17` = 143.616 son **aproximados** a esa magnitud en `search/code`. **Ninguna conclusión de este
+pase descansa en ellos**; las que sostienen el argumento son las frases exactas (**600** y **1**),
+los ceros acotados por `repo:` con control positivo (**0**/**0** frente a **6.480**) y los conteos
+de dos cifras que leí uno a uno. 📌 **Esto respeta la tendencia 175 de esta KB (`total=0` acotado no
+prueba ausencia) y añade su simétrica: UN `total` ENORME NO PRUEBA PRESENCIA DE LO QUE CREES.**
 
 ## 2026-12-09 — pase 32: **reproduje las TRES variantes de Apache-2.0 del pase 31 en dueños nuevos y de otro plano — y encontré el 67.º modo de fallo: DOS LICENCIAS DENTRO DE UN SOLO FICHERO, con la API declarando UNA sola y con total confianza**
 

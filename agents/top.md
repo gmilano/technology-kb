@@ -1,7 +1,7 @@
 ---
 industry: technology
 region: Global
-updated: 2026-12-09
+updated: 2026-12-10
 ---
 
 # 🎯 Agentes AI — Technology
@@ -1439,3 +1439,98 @@ la salida de `presidio`/`arx` y produzca **un dictamen por destinatario**. Ver `
 descripción); si los 7 ficheros PSF de `PySyft` y los 4 ficheros Apache de `Amnesia` siguen
 existiendo en el árbol; y el `NOASSERTION` de `sdv-dev/SDV` **lo resolví leyendo el fichero** —es
 BSL 1.1— pero no verifiqué su *change date*.
+
+## Pase 33 (2026-12-10) — el plano del **control de exportación de software criptográfico y la exportación supuesta** (*deemed export*): el tier dedicado suma **4★**, el mismo deber servido como *skill* dentro de una librería jurídica general suma **215★**, y la frase de cumplimiento más copiada del código abierto **cita la excepción equivocada en 600 ficheros contra 1**
+
+> **El plano.** La pregunta que todo este software contesta es una sola: *¿puede **esta persona**,
+> en **este país**, acceder a **este código**?* De la respuesta dependen la composición del equipo,
+> la sede del centro de entrega, el repositorio donde vive el fuente y si hace falta una licencia
+> de exportación antes de dar un `git clone`.
+>
+> **Y la respuesta NO es un atributo del código ni un atributo de la persona: es del PAR.** Validez
+> = f(clasificación del artefacto, jurisdicción de origen, vínculo de la persona, destino, uso
+> final, excepción disponible). 🥇 **Este pase mide que los artefactos abiertos eligen CUATRO
+> denominadores distintos para esa misma función, y que sólo uno de los cuatro puede contestar la
+> pregunta del plano.**
+>
+> 🔴 **Texto primario LEÍDO: NINGUNO.** `www.ecfr.gov`, `www.bis.gov`, `media.bis.gov`,
+> `www.bis.doc.gov`, `eur-lex.europa.eu`, `policy.trade.ec.europa.eu`, `www.federalregister.gov`,
+> `www.law.cornell.edu` y `www.wassenaar.org` dan **NO-DNS** desde este entorno, verificado con
+> `getent hosts`; `WebFetch` falla igual (`ENOTFOUND`). **Sólo resuelven `api.github.com`,
+> `raw.githubusercontent.com` y `www.apache.org`.** ⇒ **toda cita legal de este pase es
+> `secondary`** (resúmenes de bufete y de BIS recogidos por búsqueda web), **salvo la página de
+> exportaciones de la propia ASF, que es primaria RESPECTO A LA POSICIÓN DE LA ASF** —no respecto
+> a la ley. Ver el registro de huecos `G33-1` y `G33-2`.
+>
+> **15 filas reales, cero filas de ejemplo.** Licencia **leída del archivo** con su md5 normalizado
+> cuando el fichero existe; **ausencia de licencia CONFIRMADA con testigo de alcanzabilidad**
+> (README 200 en la misma rama + 5 testigos de licencia a 404), nunca declarada por un 404 suelto.
+> Existencia por **`total_count` exigido en JSON parseado**, nunca por «la salida no está vacía».
+
+### ★★★ EL RESULTADO CENTRAL: **CUATRO DENOMINADORES PARA UNA FUNCIÓN DEL PAR, Y LOS DOS REGÍMENES MAYORES ELIGEN DISTINTO**
+
+| Dónde se guarda el parámetro | Quién lo hace así | Qué pregunta PUEDE contestar | Qué pregunta NO puede contestar |
+|---|---|---|---|
+| **En el ARTEFACTO** (una frase en el `README`) | La nota de la ASF, copiada en 600 ficheros y **113.812★** de producto | «¿qué ECCN me asignaron?» | **Ninguna del plano**: la elegibilidad depende de QUIÉN exporta, y la ASF **lo dice en su propia página** |
+| **En el SUJETO, por ciudadanía** | **EE.UU., 15 CFR §734.13(b)**: la cesión a una persona extranjera se considera exportación **al país de su ciudadanía o residencia permanente más reciente** | «¿qué pasaporte tiene?» | El caso japonés: un **nacional japonés** puede estar dentro del control |
+| **En el SUJETO, por VÍNCULO** | **Japón, FEFTA desde el 2022-05-01**: 特定類型 (*categorías específicas*) definidas por contrato laboral con entidad extranjera, dependencia económica de un gobierno extranjero y relaciones familiares | «¿quién le paga y a quién responde?» | Nada del plano japonés — **es el denominador correcto allí** |
+| **En el PAR (origen × destino)** | `yooleee/dual-use-navigator`: mapa con **selección de país de origen Y de destino** + superposición de pertenencia a regímenes | **La pregunta del plano** | Es referencia, no veredicto: no modela la persona |
+
+⇒ ***!!! **UN SOLO CAMPO `nationality` SATISFACE A EE.UU. Y FALLA EN JAPÓN; UN GRAFO DE VÍNCULOS
+SATISFACE A JAPÓN Y ES MÁS DE LO QUE EE.UU. NECESITA. NO HAY ESQUEMA DE UN CAMPO QUE SIRVA A LOS
+DOS.*** !!! 🔴 **Y es DIRECCIONAL, como el permiso de conducir de `travel` 49: el mismo ingeniero
+con el mismo código produce DOS preguntas distintas según el régimen que lo mire.** 📌 **Para una
+empresa de entrega global —el caso de Globant— esto no es doctrina: decide si un `git clone` desde
+un centro de entrega necesita papel antes de ejecutarse.**
+
+### Tier A — el deber servido como *skill* de agente: **el tier VIVO, y el que hace bien la procedencia**
+
+| Repo | Licencia (leída del archivo) | md5 norm | ★ | Último empuje | Qué hace | Nota |
+|---|---|---|---|---|---|---|
+| [ThomasMoreAI/legal-skills-open](https://github.com/ThomasMoreAI/legal-skills-open) | **Apache-2.0** (raw 11.313 / norm 10.178), 9 secciones + apéndice | `114729fd5df4` | 157 | 2026-10-12 | Librería abierta de *skills* jurídicas; incluye `us/sanctions/skills/itar-tcp/SKILL.md` | 🥇 **REDISTRIBUYE la skill de CaseMark CON PROCEDENCIA EN FRONTMATTER LEGIBLE POR MÁQUINA**: `author: CaseMark`, `author_url`, `license: Apache-2.0`, `version: 0.1.0`, `jurisdiction: us`, `practice: sanctions` |
+| [CaseMark/skills](https://github.com/CaseMark/skills) | **Apache-2.0** (raw 10.764 / norm 9.683), 9 secciones, **APÉNDICE SUPRIMIDO** | `1666baaac239` | 58 | **2026-12-10** | Autor original de `skills/legal/itar-tcp/SKILL.md` y `skills/legal/ecp-manual/SKILL.md` (ambos **200** verificado) | 🥇 **Trae un convenio de incertidumbre PROPIO**: «*Mark uncertain regulatory citations with `[VERIFY]`*», y **lo aplica a su propia cifra de sanción** (`$1.184.165/violación §127.1 [VERIFY current amount]`) |
+
+🥇🥇 **EL CONTRASTE QUE ORDENA ESTE PASE ENTERO, Y ES MEDIDO, NO OPINADO.** Los dos ecosistemas
+copian un texto de cumplimiento. **El de los `README` borra la identidad de quien obtuvo la
+clasificación y conserva la afirmación de que existe.** El de las *skills* **conserva `author`,
+`author_url`, `license` y `version` en frontmatter parseable.** ⇒ ***EL ECOSISTEMA MÁS NUEVO Y MENOS
+FORMAL ES EL QUE TIENE CONVENIO DE PROCEDENCIA; EL CANÓNICO NO LO TIENE.***
+
+🔵 **Metrología que sale gratis y NO repite a los pases 31-32:** las dos Apache-2.0 **conservan las
+9 secciones numeradas** (⇒ **conceden igual**) y difieren en **495 caracteres normalizados** porque
+`CaseMark` **suprimió el apéndice** «*How to apply the Apache License*». **La API dice `Apache-2.0`
+en los dos casos y ACIERTA en los dos.** ⇒ **inverso exacto del pase 32**: allí la misma estructura
+daba badges opuestos; aquí **ficheros distintos dan el badge correcto**, porque lo que cambia está
+FUERA de las secciones operativas.
+
+### Tier B — el tier DEDICADO al deber: **existe, es de 2026, y suma 4★ entre trece repos**
+
+| Repo | Licencia (leída del archivo) | md5 norm | ★ | Último empuje | Qué hace | Nota |
+|---|---|---|---|---|---|---|
+| [yooleee/dual-use-navigator](https://github.com/yooleee/dual-use-navigator) | **MIT** (raw 1.063 / core 1.020) | `b854c0b41057` | 1 | 2026-06-30 | Referencia **transjurisdiccional**: CCL de EE.UU. (15 CFR 774), Anexo I del 2021/821 y **DSGL 2024** australiana, lado a lado | 🥇 **EL ÚNICO QUE MODELA EL PAR**: selección de **origen Y destino** en mapa, superposición de pertenencia a Australia Group / Wassenaar / NSG / MTCR, y EUGEA aplicables por código. **3.384 entradas** (EE.UU. 637 · UE 2.652 · AU 95, sólo Cat 1) |
+| [IAPS-AI/commoditybench](https://github.com/IAPS-AI/commoditybench) | **MIT** (raw 1.100 / core 1.020) | `b854c0b41057` | 0 | 2026-07-01 | *Benchmark* de exactitud de LLM asignando ECCN bajo la CCL; **34 preguntas verificadas por humanos**, 40 tests, `v1.0` | 🥇 **EL INSTRUMENTO DE MEDIDA DEL PLANO.** Puntuación **graduada** (exacto 1,0 / cabeza ECCN 0,7 / grupo 0,4 / categoría 0,2) y **`EAR99` como clase de equivalencia propia: confundir «no está en la CCL» con un número real puntúa 0 EN AMBAS DIRECCIONES** |
+| [pecopeko/bouekigate](https://github.com/pecopeko/bouekigate) | 🔴 **SIN LICENCIA — CONFIRMADO** (README **200**; `LICENSE`, `LICENSE.md`, `LICENSE.txt`, `COPYING`, `package.json` **404 los cinco**) | — | 0 | 2026-11-22 | **El ÚNICO artefacto que implementa la exportación supuesta como TEST JURÍDICO**: FEFTA art. 25, 輸出令別表第1 (reglas 1-15 + *catch-all* 16), **みなし輸出特定類型①②③**, lista de usuarios extranjeros de METI, y *De Minimis* del EAR (25 % / 0 % a países de preocupación) | 🔴🔴 **LA PIEZA MÁS CORRECTA DEL PLANO ES LA ÚNICA QUE GLOBANT NO PUEDE USAR.** Sin licencia ⇒ sin derecho de uso. Corre en navegador con **0 llamadas de red** |
+| [apifyforge/export-control-screening-mcp](https://github.com/apifyforge/export-control-screening-mcp) | **MIT** (raw 1.067 / core 1.020) | `b854c0b41057` | 0 | 2026-03-21 | Servidor **MCP** de cribado: OFAC SDN, OpenSanctions, UN COMTRADE, USPTO, Federal Register, Congress, REST Countries ⇒ veredicto `APPROVED`/`LICENSE_REQUIRED`/`ENHANCED_REVIEW`/`DENIED` | 🔴 **DEFECTO LEÍDO DE SU PROPIA TABLA: deriva la clasificación dual-use de la BASE DE PATENTES DE LA USPTO.** Una patente **no es** una clasificación: el ECCN se determina contra el texto de la CCL. Sustituye la fuente operativa por la disponible **y emite un veredicto con dos decimales de confianza** |
+| [QSTS-Repo/Export-Control-AI-Tool](https://github.com/QSTS-Repo/Export-Control-AI-Tool) | **MIT** (raw 1.085 / core 1.020) | `b854c0b41057` | 0 | 2026-09-15 | Apoyo con IA para decidir si una actividad **de investigación** cae bajo control de exportación | Dominio académico, no industrial |
+| [shamshuh/AI-Export-Compliance-Workbench](https://github.com/shamshuh/AI-Export-Compliance-Workbench) | **MIT** (raw 1.065 / core 1.020) | `b854c0b41057` | 0 | 2026-07-01 | Asistente de clasificación ECCN y cumplimiento de exportación | Un día de vida (creado y empujado el 2026-07-01) |
+| [jayeshpatel731997-rgb/exportgate-control](https://github.com/jayeshpatel731997-rgb/exportgate-control) | **MIT** (raw 1.069 / core 1.020) | `b854c0b41057` | 0 | 2026-08-04 | Prototipo de operaciones de control de exportación / cumplimiento comercial (ECCN) | TypeScript; prototipo declarado |
+| [gajendrasharma-ai/ECCN-Trade-Compliance-RAG-Classification-System-](https://github.com/gajendrasharma-ai/ECCN-Trade-Compliance-RAG-Classification-System-) | ⚠️ **Sin fichero de licencia** (badge vacío) | — | 3 | 2026-02-03 | Clasificación ECCN por RAG con FAISS + *embeddings* BGE + Gemini | El más «estrellado» del tier dedicado, y son 3★ |
+| [TheWilsonGlobal/lex-trade-agent](https://github.com/TheWilsonGlobal/lex-trade-agent) | ⚠️ **Sin fichero de licencia** | — | 0 | 2026-10-13 | Agente autónomo de cumplimiento comercial y control de exportación | Se declara agente; no verifiqué su bucle |
+| [mingxi888888-cyber/dify-mcp-export-control-CN](https://github.com/mingxi888888-cyber/dify-mcp-export-control-CN) | ⚠️ **Sin fichero de licencia** | — | 0 | 2026-09-23 | Motor MCP de consulta del control de exportación de doble uso **de China** (中国两用物项出口管制查询引擎) | 🔴 **CONTENIDO NO MEDIDO**: `README.md` da **404** en `main`. Existencia sí (`total_count=1`) |
+| [DanceNitra/dual-use-checker](https://github.com/DanceNitra/dual-use-checker) | ⚠️ **Sin fichero de licencia** | — | 0 | 2026-06-16 | Se describe como verificador de clasificación del **Reglamento (UE) 2021/821** | 🔴 **El nombre promete y el contenido falta**: el `README` es una línea (`# Dual-Use Comply`) |
+| [Une-education/standards-mcp](https://github.com/Une-education/standards-mcp) | ⚠️ **Sin fichero de licencia** | — | 0 | 2026-10-16 | Pasarela MCP determinista para normas de comercio internacional | PHP |
+| [shawnscialabba/10CFR810-Export-Control-Framework](https://github.com/shawnscialabba/10CFR810-Export-Control-Framework) | ⚠️ **Sin fichero de licencia** | — | 0 | 2025-11-28 | Marco documental para **10 CFR 810** (tecnología nuclear), régimen distinto del EAR | Vecino de plano, no del plano |
+
+🔵 **LA FORMA DEL TIER, DICHA SIN ADORNO:** **trece repos dedicados suman 4★**; los **dos** que
+sirven el mismo deber como *skill* dentro de una librería jurídica general suman **215★** y uno de
+ellos se empujó **hoy**. ⇒ ***EL MERCADO NO ESTÁ CONSTRUYENDO HERRAMIENTAS DE CONTROL DE
+EXPORTACIÓN: ESTÁ ESCRIBIENDO SKILLS. PARA GLOBANT ESO ES UNA INSTRUCCIÓN DE COMPOSICIÓN, NO DE
+CONSTRUCCIÓN.*** 🟢 **Y el único que acierta el denominador —`dual-use-navigator`— salió de un
+*hackathon* de 2 días (Apart Research AIxBio, abril de 2026, pista de bioseguridad), no de la
+industria del cumplimiento.** 📌 **Esto CONFIRMA al pase 26 de esta misma KB, que ya midió que lo
+que recluta código es un hackathon y no la multa. Segunda industria, segundo plano, misma causa.**
+
+⚠️ **Lo que NO medí de estas 15 filas:** el código de ninguna (sólo licencia, metadatos, `README` y,
+en `bouekigate` y las dos *skills*, el texto declarado); si `bouekigate` implementa de verdad los
+tres 特定類型 o sólo los nombra; el contenido del motor chino (404); y **no ejecuté ni un solo
+verificador** — ni `commoditybench`, que es MIT y correría en minutos (ver `G33-6`).

@@ -1,7 +1,7 @@
 ---
 industry: technology
 region: Global
-updated: 2026-12-09
+updated: 2026-12-10
 ---
 
 # 🏭 Verticales de partida — Technology
@@ -1047,3 +1047,61 @@ instalación ni ejecución—, sólo licencia y metadatos; (2) `arx` llevaba **1
 lleva **más de tres años** sin empuje y es GPL-3.0: cítese como **evidencia de que el mapeo HIPAA se
 ha hecho**, no como dependencia; (4) **no verifiqué** que los 4 ficheros exceptuados de `Amnesia`
 sigan en el árbol.
+
+## Pase 33 (2026-12-10) — el tier vertical del control de exportación: **las plataformas que guardan el envío, el socio y el destino existen, son enormes y son COPYLEFT — y tienen CERO menciones de ECCN, medido con control positivo en el mismo repo**
+
+> **El plano.** *¿Puede esta persona, en este país, acceder a este código?* El dato que hace falta
+> para contestarlo —qué se envía, a quién, a qué país— vive en un ERP. **La determinación no vive
+> en ninguno.**
+
+### ★★★ LA MEDIDA, CON CONTROL POSITIVO EN EL MISMO REPOSITORIO
+
+| Consulta acotada por `repo:` | `total_count` | Qué prueba |
+|---|---|---|
+| `repo:odoo/odoo ECCN` | **0** | El ERP más grande del mundo abierto no nombra la clasificación |
+| `repo:frappe/erpnext ECCN` | **0** | Tampoco el segundo |
+| `repo:odoo/odoo invoice` | **6.480** | 🟢 **CONTROL POSITIVO: el corpus SÍ está indexado** ⇒ los dos ceros son **ausencias reales**, no un artefacto de indexación |
+
+⇒ ***!!! **CUARTA VEZ QUE ESTA KB MIDE LA MISMA FORMA Y QUINTA DE LA FLOTA: EL VERTICAL TIENE EL
+DATO Y NO TIENE EL DEBER.** Pases 29 (actor del CRA), 31 (resumen de entrenamiento), 32 (límite del
+dato personal) y ahora 33; más `retail` 33 (sellos) y `travel` 49 (habilitación del conductor).*** !!!
+📌 **Ya no es un hallazgo por plano: es una PROPIEDAD del software vertical abierto. Guarda hechos,
+no veredictos. Escríbelo como premisa de propuesta, no como descubrimiento.**
+
+### Las plataformas reales, con su licencia y su límite
+
+| Plataforma | Licencia | ★ | Último empuje | Qué guarda que sirve al plano | Qué NO hace |
+|---|---|---|---|---|---|
+| [odoo/odoo](https://github.com/odoo/odoo) | ⚠️ **badge `NOASSERTION`; el fichero dice LGPLv3** (ver nota) | 56.418 | 2026-12-10 | Socio, dirección de entrega, país de destino, líneas de producto, albarán, factura | **Ninguna clasificación de control de exportación.** `ECCN` = 0 |
+| [frappe/erpnext](https://github.com/frappe/erpnext) | **GPL-3.0** (`license.txt` leído: «GNU GENERAL PUBLIC LICENSE, Version 3, 29 June 2007») | 42.031 | 2026-12-10 | Igual: cliente, envío, destino, artículo | Idem. `ECCN` = 0 |
+| [fossology/fossology](https://github.com/fossology/fossology) | **GPL-2.0** | 1.065 | 2026-12-10 | El expediente maduro de **cumplimiento de LICENCIAS**, con flujo de revisión humana | **Es cumplimiento de licencias, no de exportación.** No modela destino ni persona |
+| [anchore/syft](https://github.com/anchore/syft) | **Apache-2.0** | 10.041 | 2026-12-04 | **SBOM**: qué componentes criptográficos hay dentro, con precisión forense | No tiene campo de destino, de ciudadanía ni de ECCN |
+| [cdxgen/cdxgen](https://github.com/cdxgen/cdxgen) | **Apache-2.0** | 1.154 | 2026-12-10 | SBOM CycloneDX multi-lenguaje | Idem |
+
+🔴🔴 **EL PROBLEMA DE LICENCIA QUE DECIDE LA ARQUITECTURA, Y HAY QUE DECIRLO ANTES DE PROPONER:**
+las dos plataformas que tienen el dato del plano son **LGPLv3 y GPL-3.0**; las dos que tienen el
+inventario del artefacto son **Apache-2.0**. ⇒ ***EL LADO «QUÉ SE ENVÍA Y A QUIÉN» ES COPYLEFT Y EL
+LADO «QUÉ CONTIENE» ES PERMISIVO. UNA SOLUCIÓN QUE LOS FUSIONE EN UN PRODUCTO HEREDA EL COPYLEFT;
+UNA QUE LOS DEJE COMO SERVICIOS SEPARADOS NO.*** 🟢 **La arquitectura correcta aquí no la elige el
+ingeniero: la elige la licencia. Corre el ERP como sistema, no como biblioteca.**
+
+⚠️ **NOTA DE METROLOGÍA, Y CORRIJO UNA HIPÓTESIS MÍA DE HACE DIEZ MINUTOS.** Al ver que
+`odoo/odoo` da badge **`NOASSERTION`** y que su `LICENSE` **empieza** con «*For copyright
+information, please see the COPYRIGHT file*», formulé que el fichero era **un puntero sin texto de
+licencia** —habría sido un modo de fallo nuevo—. **Leí los 20.480 bytes y mi hipótesis era FALSA:**
+el fichero declara en prosa «*Odoo is published under the GNU LESSER GENERAL PUBLIC LICENSE, Version
+3 (LGPLv3), as included below*» **e incluye el texto**. Lo que confunde al clasificador es que la
+**LGPL se expresa como un conjunto de permisos ADICIONALES sobre la GPL**, de modo que el fichero no
+resuelve a un único SPDX. 📌 **LA LECCIÓN DE MÉTODO, QUE VALE MÁS QUE EL DATO: LEÍ 3 LÍNEAS Y
+CONSTRUÍ UNA TESIS; 20.480 BYTES LA REFUTARON. `head -3` NO ES LEER UN FICHERO DE LICENCIA.** 🔵 Y
+confirma a `travel` 49: **`NOASSERTION` no informa en ninguna dirección** — aquí el badge calla y el
+fichero es explícito.
+
+### Lo que NO existe, buscado y declarado
+
+🔴 **No hay plataforma vertical abierta de *global trade management*.** `global trade management
+open source` a nivel de repositorio = **4**, y **los cuatro son ruido** (volcados de términos de
+servicio y un trabajo sobre DeFi); `trade compliance ERP module` = **0**. ⇒ **el equivalente de
+Odoo para control de exportación NO EXISTE en abierto.** 🟢 **Y eso es una oportunidad, no una
+pared: el dato ya está en Odoo/ERPNext y el inventario ya está en `syft`; lo que falta es la capa de
+determinación, que es precisamente lo que `commoditybench` permite MEDIR antes de venderla.**

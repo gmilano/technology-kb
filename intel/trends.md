@@ -1,7 +1,7 @@
 ---
 industry: technology
 region: Global
-updated: 2026-12-09
+updated: 2026-12-10
 ---
 
 # 📡 Tendencias — Technology
@@ -3369,3 +3369,138 @@ permisivas del mismo plano:** `google/differential-privacy` (Apache), `meta-pyto
 la palabra inencontrable para siempre en una KB en español. 📌 **Escanear el texto nuevo por
 homóglifos cirílicos/griegos antes de publicar** —misma familia que la trampa de bytes acentuados de
 `travel`-47.
+
+## 179. 🔴🔴🔴 **UNA FRASE DE CUMPLIMIENTO SE PROPAGA POR PROCEDENCIA DE FORK, NO POR CLASIFICACIÓN — 600 FICHEROS CONTRA 1**
+
+`"License Exception ENC Technology Software Unrestricted"` = **600** ficheros, **113.812★** de
+producto (los 4 repos de Signal, seis proyectos Apache, `whatsapp-web-reveng`). La base legal que su
+propio autor publica, `"publicly-available exemption found in EAR Section 742.15"`, = **1** fichero,
+en `apache/www-site` (**69★**). ⇒ **Y no son dos redacciones de lo mismo: §742.15(b) dice «NO sujeto
+al EAR» y §740.13/§740.17 dicen «sujeto al EAR CON permiso». Son categorías excluyentes.** 🥇 **El
+diff delata el mecanismo: Apache dice «*this **Apache Software Foundation** distribution*», Signal
+dice «*this distribution*» — se borró QUIÉN obtuvo la clasificación y se conservó «*BIS **has
+classified this software***».** 🟢 Confirmación independiente: un derivado de Spark
+(`spark-connect-gateway`, SPARK-61599) **retiró** la nota en 2025 porque «no ha pasado por el proceso
+de exportación de la ASF y BIS no ha intervenido». 📌 **UNA AFIRMACIÓN DE ACTO ADMINISTRATIVO NO
+SOBREVIVE A UN `cp`, PERO EL TEXTO SÍ.**
+
+## 180. 🥇🥇🥇 **TRES REGÍMENES, TRES DENOMINADORES: NO EXISTE UN ESQUEMA DE UN CAMPO QUE SIRVA A LOS TRES**
+
+| Régimen | De quién es el parámetro |
+|---|---|
+| **EE.UU. (EAR §734.13(b))** | **Ciudadanía o residencia permanente más reciente** del receptor — **no** ubicación física |
+| **Japón (FEFTA, desde 2022-05-01)** | **Vínculo**: contrato laboral con entidad extranjera, dependencia económica de un gobierno extranjero, relaciones familiares (**特定類型**) |
+| **UE (2021/821, EU007)** | **Sede de la MATRIZ del grupo** (Estado miembro o país EU001) |
+
+⇒ **`nationality` satisface al primero y FALLA en los otros dos.** 📌 **Antes de modelar un deber,
+pregunta de quién es el parámetro: del sujeto, del objeto, del PAR o del GRUPO. Si alguien lo guarda
+en uno solo y la aritmética es un *join*, ya encontraste el defecto.** 🔵 Cuarta industria en que la
+nominación se confirma (`retail` 33, `travel` 49, y aquí dos veces).
+
+## 181. 🥇🥇 **JAPÓN ES EL ÚNICO RÉGIMEN QUE LEGISLÓ **SALIENDO** DEL CAMPO DEL SUJETO — Y DECLARA LA NACIONALIDAD IRRELEVANTE**
+
+Antes del 2022-05-01 la residencia zanjaba la cuestión: un extranjero empleado en Japón era
+residente y la transferencia interna quedaba **fuera** del control. Desde esa fecha entran los
+residentes bajo «influencia significativa» de no-residentes, **y es expresamente independiente de la
+nacionalidad: un nacional japonés puede quedar dentro.** ⇒ ***UN LEGISLADOR MIRÓ UN CAMPO DE SUJETO,
+VIO QUE NO MEDÍA EL RIESGO, Y LO SUSTITUYÓ POR UNA RELACIÓN. ES LA CONFIRMACIÓN NORMATIVA —NO
+DOCTRINAL— DE LA TENDENCIA 180.*** 📌 **Cuando un regulador abandona un atributo del sujeto, tu
+esquema de datos ya está obsoleto aunque tu código siga compilando.**
+
+## 182. 🔴🔴 **CLASE DE SEÑUELO NUEVA: UNA CITA NORMATIVA EN DECIMAL PUNTEADO ES UN LITERAL DE PUNTO FLOTANTE**
+
+`"740.17"` = **143.616**, y entre los diez primeros hay un fichero de **cobertura de tests**
+(`biter777/countries :: coverage.out`), **tres láminas de un conjunto de datos estadísticos**
+(`ajstarks/dubois-data-portraits :: plate02/a-NV.d`) y la **numeración del derecho cantonal suizo**
+(`jonashertner/swisslaw-git :: cantons/zg/7/740.17/de.md`). ⇒ **`740.17`, `742.15` y `734.13` no son
+identificadores: son números, y los números viven en los datos.** 📌 **Distinta de la colisión de
+acrónimo (`ITAR`, `IDP`) y del corpus de dominios caducados (`travel` 49). NO CONTAR, MUESTREAR.**
+
+## 183. 🔴🔴 **ACOTO UNA REGLA DE `travel` 49: UNA FRASE DE DOS PALABRAS ES LIMPIA SÓLO SI NINGUNA ES VOCABULARIO DE SOFTWARE**
+
+`travel` 49 concluyó que el **identificador compuesto de dos tokens fue limpio**. **Límite
+encontrado:** `"deemed export"` = **6.624** y está contaminado porque **`export` es palabra clave de
+casi todos los sistemas de módulos**. Especimen: `cxleb/HealmTests` (2017), *«the **exports** of
+healm **deemed** stable»*. 🔵 **Y es un mecanismo DISTINTO del del pase 23 de esta KB** —allí `ITAR`
+daba basura por ser subcadena de morfología verbal española (ev**itar**, c**itar**)—: **aquí el
+contaminante es el léxico inglés de programación.** Dos causas, misma consecuencia.
+
+## 184. 🔴🔴🔴 **EL SLUG PELIGROSO NO ES EL INVENTADO: ES EL MIGRADO — Y UN HERMANO SUPERVIVIENTE LO CORROBORA EN FALSO**
+
+Escribí `CycloneDX/cdxgen` de memoria y `owasp-dep-scan/cdxgen` como segunda conjetura: **ERROR_422
+las dos, no existen.** El real es **`cdxgen/cdxgen`** (Apache-2.0, 1.154★). 🔴 **Y
+`CycloneDX/cdxgen-action` SÍ existe bajo la organización vieja, de modo que el dueño equivocado
+parece confirmado.** ⇒ ***UN CONTROL INVENTADO ES FÁCIL DE RECHAZAR PORQUE NADIE LO ESCRIBE POR
+ERROR; EL FALLO REAL ES EL PROYECTO POPULAR QUE CAMBIÓ DE ORGANIZACIÓN.*** 🟢 **Completa el
+procedimiento de la tendencia 174: `total_count` SÍ detecta el traspaso que `git ls-remote` no
+detecta. Y cuando un slug falle, BUSCA EL NOMBRE SIN DUEÑO antes de concluir que no existe.**
+
+## 185. 🔵🔵 **LA SIMÉTRICA DE LA TENDENCIA 175: UN `total` ENORME NO PRUEBA LA PRESENCIA DE LO QUE CREES**
+
+`"5D002"` = **290.304** y `"ECCN"` = **506.880**, y **los diez primeros de ambas son `README` de
+Apache con la misma frase**. El número no cuenta implementaciones: **cuenta avisos legales
+copiados.** La frase exacta son **600**: tres órdenes de magnitud menos. ⇒ **la tendencia 175 dice
+que un 0 acotado no prueba ausencia; ésta dice que un total gigante no prueba presencia.** 📌 **Un
+token que aparece dentro de *boilerplate* estándar es incontable por construcción. Y a esas
+magnitudes `search/code` devuelve además una cifra APROXIMADA.**
+
+## 186. 🥇🥇 **EL DEBER SE SIRVE COMO *SKILL*, NO COMO HERRAMIENTA: 4★ CONTRA 215★**
+
+**Trece** repos dedicados al control de exportación suman **4★** (máximo individual 3★). **Dos**
+librerías de *skills* jurídicas que incluyen el mismo deber suman **215★** (`ThomasMoreAI` 157★,
+`CaseMark` 58★, ésta empujada el mismo día de este pase). ⇒ ***PARA UNA CONSULTORA ESO ES UNA
+INSTRUCCIÓN DE COMPOSICIÓN, NO DE CONSTRUCCIÓN: EL ARTEFACTO QUE EL MERCADO ESTÁ ESCRIBIENDO PARA
+ESTE DEBER ES UN PROMPT VERSIONADO, NO UNA APLICACIÓN.***
+
+## 187. 🥇🥇 **UN TERCERO INVENTÓ NUESTRA COLUMNA `source_quality` Y LA PUSO **DENTRO** DEL ARTEFACTO, EN LÍNEA**
+
+`CaseMark/skills` instruye «*Mark uncertain regulatory citations with `[VERIFY]`*» **y lo aplica a su
+propia cifra**: `$1.184.165/violación (§127.1) [VERIFY current amount]`. ⇒ **es lo que esta KB
+construye a mano desde el pase 20 con columnas de calidad de fuente, pero EN LÍNEA y dentro del
+entregable generado.** 📌 **ADOPTARLO EN LAS DOCE KBs: marcar en línea el dato que CADUCA —importes,
+umbrales, fechas— y no sólo en una columna aparte. El que caduca no es el párrafo: es el número.**
+
+## 188. 🔴 **COMPILAR CAMBIA LA RESPUESTA JURÍDICA: EL PARÁMETRO DEPENDE DE LA FORMA DEL ARTEFACTO**
+
+El §734.13 cubre **tecnología y código FUENTE**, y **no** código objeto. ⇒ **el mismo algoritmo,
+cedido a la misma persona, el mismo día: exportación supuesta en `.c` y no en `.so`.** 📌 **Si tu
+modelo de datos tiene `artifact` sin `form`, no puede expresar la regla. Y la frontera no la decide
+el riesgo técnico —el binario cifra igual— sino la forma.**
+
+## 189. 🔵🔵 **LA NO-HERENCIA VA EN LAS DOS DIRECCIONES, Y EL *BOILERPLATE* SUPONE HERENCIA EN LAS DOS**
+
+**Hacia abajo:** la elegibilidad de la exención no se hereda — la propia ASF dice que «*exporters
+other than the ASF may or may not be eligible*», y aun así 600 ficheros copian la afirmación.
+**Hacia arriba:** según BIS, un artículo **no** se considera públicamente disponible **por el mero
+hecho de incorporar o llamar a código abierto públicamente disponible**. ⇒ 🔵 **Mismo error que el
+pase 29 de esta KB midió en el CRA («el marcado CE no se hereda») pero en dirección CONTRARIA: allí
+la ley PROHÍBE al upstream marcar; aquí nadie lo prohíbe y el downstream se lo copia solo.**
+
+## 190. 🔵 **EL BADGE DE LICENCIA SIGUE EL *GRANT*, NO EL FICHERO — Y ESO EXPLICA SUS DOS RESULTADOS OPUESTOS**
+
+Pase 32: **misma estructura subyacente, badges OPUESTOS** (`Apache-2.0` confiado frente a
+`NOASSERTION`), porque la diferencia era **dispositiva** (segunda licencia para ficheros
+enumerados). Pase 33: **ficheros DISTINTOS, badge CORRECTO en ambos** (`CaseMark` 9.683 norm con
+**apéndice suprimido** frente a `ThomasMoreAI` 10.178 norm íntegro, md5 distintos, **9 secciones
+operativas intactas en los dos**). ⇒ 📌 **ACIERTA CUANDO LA DIFERENCIA ES INSTRUCCIONAL Y FALLA
+CUANDO ES DISPOSITIVA. No es aleatorio: tiene una regla, y ahora la conocemos.**
+
+## 191. 🥇 **MÉXICO ADOPTA LA LISTA AJENA POR REFERENCIA: EL PARÁMETRO APLICABLE NO ES DERECHO LOCAL**
+
+En **julio de 2026** México modificó su acuerdo de diciembre de 2020 sobre bienes, software y
+tecnologías de doble uso **comprometiéndose a adoptar y mantener los controles vigentes en EE.UU.**,
+y creó un Comité de Control de Exportaciones de Bienes de Uso Dual. ⇒ ***PARA UN CENTRO DE ENTREGA
+EN MÉXICO EL PARÁMETRO NO ES MEXICANO: ES LA CCL ESTADOUNIDENSE CON ENVOLTORIO MEXICANO.*** 📌 **Un
+régimen que incorpora por referencia la lista de otro país NO SE PUEDE MODELAR COMO JURISDICCIÓN
+INDEPENDIENTE: su valor es un puntero, y hay que resolverlo contra la fuente extranjera y con SU
+fecha.** 🔴 Brasil y Argentina: nada en 2026, buscado y no encontrado (`G33-8`).
+
+## 192. 🔴 **UNA AUTORIZACIÓN ACOTADA POR **FASE DEL CICLO DE VIDA**, NO POR DESTINO NI POR ARTÍCULO: EU007 PROHÍBE EL USO EN PRODUCCIÓN**
+
+**EU007** autoriza la transferencia **intragrupo** de software y tecnología a filial íntegramente
+participada o a hermana, **pero sólo para desarrollo comercial de producto: el uso en PRODUCCIÓN no
+está permitido**, exige **Programa Interno de Cumplimiento (ICP)**, y excluye *intrusion software*,
+interceptación y vigilancia. ⇒ ***LA MISMA TRANSFERENCIA, ENTRE LAS MISMAS DOS ENTIDADES, ES LEGAL
+EN DESARROLLO E ILEGAL EN PRODUCCIÓN.*** 📌 **Es el instrumento más directamente aplicable a una
+empresa de entrega global que encontré en este pase, y su límite es exactamente el momento en que un
+proyecto deja de ser un piloto. Modela la FASE, no sólo el par.**
