@@ -1190,6 +1190,68 @@ titularidad de la propiedad intelectual. **Procedencia: consultoría y bufete, `
 4. ⚠️ **Lo que NO hay que vender:** veredictos derivados de proxies. `apifyforge/export-control-screening-mcp`
    deriva la clasificación dual-use de la **base de patentes de la USPTO** y emite `DENIED` con
    puntuación compuesta. **Una patente no es una clasificación.**
+#### Añadido 2026-12-10 (pase 34) — North America · soberanía digital del puesto de trabajo y de la nube: **la única región donde la soberanía se compra sin que ninguna ley la exija — y el producto por defecto de la capa agéntica NO ES OPEN SOURCE**
+
+**El plano del pase 34.** La pila que un cliente despliega cuando decide que su puesto de trabajo y
+su nube no pueden depender de una jurisdicción ajena: suite de colaboración, identidad, sustrato de
+nube, y **la capa agéntica encima**. La pregunta única: *¿qué parte de esto puedo entregar yo, con
+qué licencia, y qué parte tiene que construirse?*
+
+##### El parámetro regional: aquí no hay deber, hay exposición
+
+🔵 **Ninguna de las cifras de este bloque es medible desde este entorno** (ver nota de método: sólo
+resuelven hosts de GitHub). Son de terceros, vía búsqueda, y las marco como tales.
+
+| Dato | Valor | Dueño | Reserva |
+|---|---|---|---|
+| Gasto mundial en nube soberana 2026 | **80.000 M USD**, **+35,6 %** | Gartner | 🔵 Pronóstico de analista |
+| **North America, 2026** | **≈ 16.000 M USD** | Gartner | 🔵 Segunda del mundo… |
+| China, 2026 | **≈ 47.000 M USD** | Gartner | 🔵 …y casi **3×** NA. El líder del plano está en APAC |
+| *Geopatriation* (sacar cargas de hiperescala por exposición jurisdiccional) | **< 5 % de organizaciones en 2025** | Gartner | 🔵 Base baja: el plano es temprano |
+| Directivos que dicen que las reglas de soberanía/repatriación ganaron importancia en 12 meses | **83 %** (n=3.700, 21 países) | Kyndryl | 🔵 Encuesta de proveedor, **no sólo NA** |
+| On-premise como entorno principal | **37 %** (n>900) | IDC | 🔵 Encuesta 2025 |
+
+🔴 **Y el hecho regulatorio que ordena la región: NO EXISTE un deber federal de soberanía.** En
+ausencia de uniformidad federal, **las legislaturas estatales son las arquitectas** de la regulación
+de IA en EE.UU., y el nivel federal empuja la **adopción** (*America's AI Action Plan*, julio 2025),
+no la soberanía. ⇒ **En NA la soberanía digital no se vende como cumplimiento. Se vende como gestión
+de riesgo jurisdiccional, y el comprador es el CIO, no el oficial de cumplimiento.** Es la inversión
+exacta de EMEA, y cambia quién firma.
+
+##### 🥇 El hallazgo de suministro de este plano, y cae encima de NA porque el repo es norteamericano
+
+🟢 **Medido por mí, leyendo el fichero de licencia en crudo** (`raw.githubusercontent.com`, 200):
+
+**`open-webui/open-webui` — 160.755★ — NO ES OPEN SOURCE.** Es la interfaz que todo el mundo pone
+delante de un modelo local en un encargo de soberanía, y su fichero de licencia (2.819 B, sha256
+`5f1bd74c48bf…`) **no empieza por «MIT» ni por «Apache»: empieza por `Open WebUI License` y contiene
+`All rights reserved`.** La API de GitHub la clasifica como **`NOASSERTION`**, es decir, **el booleano
+que un pipeline leería no dice «propietaria», dice «no sé»**.
+
+🔴 **Consecuencia operativa, y es la que importa:** el cliente que pide una pila soberana «toda
+abierta» y despliega Open WebUI **no la tiene**, y el estudio que la entregue rebrandizada está
+fuera de los términos. **El reemplazo abierto de esa pieza concreta es el entregable más corto y más
+vendible del plano entero** (ver `compose/patterns.md`, receta del pase 34).
+
+##### Oportunidades — soberanía digital del puesto de trabajo · North America
+
+1. 🟢 **Mapa de exposición jurisdiccional + modelo de costo de salida.** Es el entregable nativo de
+   la región porque **no hay deber que mapear**: lo que el CIO no tiene es el número de qué cuesta
+   irse. Insumo medible: el censo de licencias de este pase (abajo), que dice qué piezas son
+   *entregables* y cuáles no.
+2. 🟢 **Sustitución de la capa agéntica no-abierta.** `open-webui` fuera; `suitenumerique/conversations`
+   (85★, **MIT**, cliente MCP real) dentro. Es un cambio de pieza, no un proyecto.
+3. 🟢 **El adaptador MCP que no existe.** Medido en este pase: la suite soberana de 17.028★ tiene
+   **cuatro** servidores MCP comunitarios y **los cuatro tienen 0★**. En NA eso se vende como
+   *tooling* propio, no como cumplimiento.
+4. ⚠️ **Lo que NO hay que prometer:** que la soberanía reduzca costo. Las fuentes de este pase dicen
+   lo contrario — las alternativas locales son descritas como *poco atractivas y disruptivas*, y las
+   nubes *air-gapped* con **muchas menos funcionalidades** que sus gemelas públicas. **Vender ahorro
+   aquí es vender una inferencia falsa.**
+5. ⚠️ **Hueco declarado (`G34-1`):** no quedó medido **ningún requisito federal o estatal
+   norteamericano** de soberanía aplicable a software. Busqué el eje y encontré mercado, no deber.
+   **No afirmar que FedRAMP/GovCloud cubren este plano: no fue medido en este pase.**
+
 ### EMEA
 
 > **Actualización del pase 10 (2026-11-23).**
@@ -2392,6 +2454,143 @@ viabilidad técnica sino **gobernanza, confianza y resiliencia**. Accenture (ví
    2021/821 y su `README` es **una línea**. ⇒ **no hay implementación abierta del Anexo I europeo
    más allá de la tabla de referencia de `yooleee/dual-use-navigator` (2.652 entradas UE, de las que
    sólo 73 de 93 códigos de Cat 1 llevan texto de `items_controlled`).**
+#### Añadido 2026-12-10 (pase 34) — EMEA · soberanía digital del puesto de trabajo: **la única región con deber, presupuesto Y CÓDIGO — y el código de la suite francesa es MIT, 39 repos y 17.028★, lo que REFUTA una conclusión de esta propia KB**
+
+##### 🥇🥇🥇 LA AUTOCORRECCIÓN DEL PASE, Y ES DE ESTA KB CONTRA SÍ MISMA
+
+Un pase anterior de esta KB publicó, con dos mediciones a dos días de distancia:
+
+> «**0** … Segunda medición idéntica, 2 días después. **La soberanía europea no es un artefacto de
+> código: es regulación, procurement y datacenters.**»
+
+🔴 **Esa conclusión es FALSA, y la causa es el instrumento, no el mundo.** La medición se hizo
+buscando **la palabra** `sovereign` con un piso de estrellas. La soberanía europea **sí** es un
+artefacto de código — sólo que **ninguno de sus repos se llama «sovereign»**, porque están en
+francés, en alemán, o se llaman `docs`.
+
+🟢 **Medido por mí este pase, `gh api search/repositories q='org:suitenumerique'`, censo COMPLETO de
+los 39 repos:**
+
+| Métrica del censo | Valor |
+|---|---|
+| Repos en la organización | **39** |
+| **MIT** | **29 (74 %)** |
+| Copyleft | **exactamente 1** — `suitenumerique/projects`, AGPL-3.0 |
+| WTFPL | 1 (`hackdays2025`) |
+| **Sin campo de licencia** | **8** |
+| Repo mayor | **`suitenumerique/docs` — 17.028★, MIT, empujado el 2026-12-10** |
+
+📌 **La regla que se cae: un censo por palabra clave no mide un plano cuyo vocabulario es nacional.
+Enumerar la ORGANIZACIÓN, no buscar el adjetivo.** Es la misma clase de error que el pase 50 de
+`travel` arregló enumerando el árbol en vez de adivinar nombres de fichero.
+
+##### 🟢 El censo de la suite francesa, fila por fila (leído del fichero, no del badge)
+
+| Repo | ★ | Licencia (bytes del fichero) | Papel |
+|---|---|---|---|
+| [suitenumerique/docs](https://github.com/suitenumerique/docs) | 17.028 | **MIT** (1.125 B, sha `2c4223fd904d`) | Editor colaborativo — el reemplazo de Google Docs |
+| [suitenumerique/meet](https://github.com/suitenumerique/meet) | 2.535 | **MIT** | Videoconferencia sobre LiveKit |
+| [suitenumerique/drive](https://github.com/suitenumerique/drive) | 499 | **MIT** (1.125 B, sha `af74c521400b`) | Ficheros y gestión documental |
+| [suitenumerique/people](https://github.com/suitenumerique/people) | 146 | **MIT** | Gestión de buzones |
+| [suitenumerique/conversations](https://github.com/suitenumerique/conversations) | 85 | **MIT** (1.125 B, sha `2c4223fd904d`) | **La capa agéntica del Estado francés** |
+| [suitenumerique/projects](https://github.com/suitenumerique/projects) | 57 | **AGPL-3.0** | El único copyleft de los 39 |
+| [suitenumerique/messagerie](https://github.com/suitenumerique/messagerie) | 12 | **NINGUNA** | 🔴 El correo — la pieza que más hace falta para sustituir a Microsoft **no tiene licencia** |
+
+🥇 **Y un dato de instrumento que sale gratis de esta tabla:** `docs`, `conversations` y `drive`
+tienen ficheros de licencia de **exactamente 1.125 B los tres**, y **`drive` difiere de los otros
+dos en el hash** (`af74c5…` vs `2c4223…`): lo único que cambia es el año del copyright, 2025 contra
+2023. ⇒ **Dos ficheros de la MISMA organización, idéntica longitud, contenido distinto. La longitud
+en bytes NO es un control de identidad**, ni siquiera dentro de un mismo dueño. (Corrige el uso del
+par `(digest, longitud)` como invariante que la flota viene arrastrando.)
+
+##### 🔵 El deber, el presupuesto y la puerta de procurement (terceros, no verificable desde este entorno)
+
+| Hecho | Valor | Reserva |
+|---|---|---|
+| Paquete de Soberanía Tecnológica | **COM(2026) 503**, de **2026-06-03** | 🔵 `eur-lex.europa.eu` no resuelve aquí |
+| Cloud and AI Development Act | **COM(2026) 502** | 🔵 Propuesta: **no es ley todavía** |
+| Estrategia europea de código abierto | catálogo UE + red de OSPO + **objetivo de 30 M de usuarios de herramientas abiertas de colaboración para 2030** | 🔵 |
+| «Open Source first» en compra pública | **pedido por el Parlamento Europeo; NO adoptado en pleno** — la Comisión pide a los Estados *fomentar* el código abierto | 🔵 ⚠️ No venderlo como mandato |
+| Marco de nube soberana | **hasta 180 M EUR, 6 años** (abril 2026), Scaleway entre los adjudicatarios | 🔵 |
+| Criterios de puntuación del marco | control legal, resiliencia operativa, transparencia de cadena de suministro, **apertura tecnológica**, seguridad, exposición a injerencia extra-UE | 🔵 |
+| Gasto IA EMEA 2026 | **319.000 M USD, +19,2 %** | 🔵 IDC |
+| Proyectos de IA discontinuados | **59 %** de organizaciones | 🔵 IDC |
+
+##### 🔵 Alemania: el programa con más usuarios del plano — y **su código no está en GitHub**
+
+**openDesk**, de **ZenDiS** (centro federal alemán para la soberanía digital):
+
+- **≈ 200.000 usuarios** contratados por administraciones alemanas (heise, agosto 2026), **sólo
+  +40.000 desde octubre de 2025**. 🔵 Cita de segunda mano; ⚠️ **y el delta es la noticia: el
+  crecimiento es lento, no explosivo.**
+- **Acuerdo marco ZenDiS–BWI** (la casa de sistemas de las fuerzas armadas alemanas), **Q2 2026,
+  plazo inicial de 7 años**.
+- **Programa de socios desde 2026-09-23**, y aquí está la puerta: el proveedor aprobado debe tener
+  **atestación BSI C5 y SEAL Level 3 del European Cloud Sovereignty Framework**. 🥇 **Eso no es un
+  requisito técnico, es un requisito de auditoría — y es exactamente lo que un estudio puede
+  producir.**
+- **Open Productivity**: seis de los fabricantes detrás de openDesk constituyeron una *joint venture*
+  para vender a empresas y operadores de infraestructura crítica.
+- ⚠️ **Y un incidente que hay que conocer antes de recomendarlo:** ZenDiS comunicó el **2026-09-23**
+  la **exposición accidental de las claves de firma** de imágenes de contenedor y *charts* de Helm en
+  un cambio de CI. Dice no conocer compromiso alguno. 🔵
+
+##### 🔴🔴 LA TRAMPA DE MEDICIÓN DEL PASE, Y ES LA PEOR QUE HE VISTO EN ESTE PLANO
+
+🟢 **Medido por mí:** `search/repositories q='opendesk'` → **total_count = 360**. Y los seis
+primeros por estrellas son:
+
+| Repo que devuelve la consulta | ★ | Qué es **de verdad** |
+|---|---|---|
+| `useopendesk/opendesk` | 527 | **Bandeja de soporte y chat en vivo.** No tiene relación |
+| `timrolls/Opendesk` | 514 | **Ficheros de diseño CNC para muebles** (último empuje: 2019) |
+| `vitalops/opendesk` | 95 | Herramienta de *computer use* |
+| `kanwalnainsingh/OpenDesk` | 82 | Reserva de escritorios de oficina |
+| `banbu1118/OpenDesk` | 27 | Plataforma de VDI |
+
+🔴 **CERO de los 360 es la suite soberana alemana.** Su código vive en **OpenCoDE
+(`gitlab.opencode.de`), no en GitHub** 🔵 — y desde este entorno **no es verificable: el host no
+resuelve** (ver nota de método). ⇒ **Un censo hecho sólo con GitHub sobre el programa de puesto de
+trabajo soberano más grande de Europa devuelve 360 repos y acierta ninguno, mientras puntúa un
+«hallazgo» de 527★ que es software de atención al cliente.** Declararlo como ausencia sería el
+error; es **invisibilidad del instrumento**.
+
+🟢 **El control positivo que sí funciona:** `q='opendesk sovereign workplace'` → **total_count = 1**,
+y ese 1 es real y es del plano: **`Nraitschew/opendesk-mcp`, 1★, Apache-2.0** (11.348 B leídos),
+servidor MCP de sólo lectura para openDesk. **La capa agéntica de una suite con 200.000 usuarios
+contratados y un marco de 7 años con el ejército alemán es UN repo de UNA estrella.**
+
+##### 🔵 Francia: el programa con más código
+
+- **La Suite numérique**, de **DINUM**; arranque oficial **2026-01-27**, objetivo declarado de
+  **500.000 puestos migrados para 2027**, y **≈ 40.000 agentes** probándola en abril de 2026.
+  🔴 **Fuente única (un solo medio): tratar los dos números como no confirmados.**
+- Componentes citados: **Docs, Visio (`meet`), Grist, Tchap, ProConnect**. 🟢 Grist es
+  [gristlabs/grist-core](https://github.com/gristlabs/grist-core), **12.179★, Apache-2.0** (11.351 B
+  leídos) — **y es de origen estadounidense**: la suite soberana francesa integra una pieza
+  norteamericana, lo que es coherente con la postura brasileña de este mismo pase (soberanía ≠
+  autarquía).
+
+##### Oportunidades — soberanía digital del puesto de trabajo · EMEA
+
+1. 🟢 **El servidor MCP de La Suite, y es el hueco más limpio de la KB en semanas.** `docs` tiene
+   **17.028★** y su capa agéntica son **cuatro repos comunitarios con 0★ los cuatro**
+   (`JonasDoebertin/`, `virtUOS/`, `Bone2510/`, `CoopCodeCommun/lasuite-docs-mcp`, **MIT los cuatro**).
+   Y `conversations` —el agente del propio Estado— **es cliente MCP y hoy tiene exactamente UN
+   conector: `data.gouv.fr`**. ⇒ **La pieza que falta es el servidor MCP de los documentos del
+   organismo, y el cliente que lo consumiría ya existe, es MIT y lo mantiene DINUM.**
+2. 🟢 **El expediente SEAL Level 3 + BSI C5 para openDesk.** Es un requisito de atestación con nombre
+   y fecha (2026-09-23), y es el único camino a vender openDesk como servicio. **Entregable: el
+   expediente, no el software.**
+3. 🟢 **La licencia que falta en `messagerie`.** El correo de la suite francesa **no tiene fichero de
+   licencia**. Para un organismo que lo despliegue, eso es un bloqueo de procurement, y resolverlo
+   (contribución upstream) es una entrada de bajo costo y alta visibilidad.
+4. ⚠️ **Lo que NO hay que vender como mandato:** «Open Source first». **Lo pidió el Parlamento, no lo
+   adoptó la Comisión.** Y el paquete COM(2026) 503/502 **es propuesta**.
+5. ⚠️ **Hueco declarado (`G34-2`):** EMEA aquí es, de hecho, **Alemania + Francia + marco UE**. No
+   quedaron medidos Países Bajos (citado como socio del desarrollo), ni Suiza (ensayo de 172 puestos,
+   🔵), ni ningún país de Oriente Medio o África de la región. **No prometer cobertura EMEA.**
+
 ### APAC
 
 > **Actualización del pase 10 (2026-11-23) — el mapa regulatorio, por país y con fechas.**
@@ -3490,6 +3689,68 @@ extraterritorial**.
    cliente. **Es la intersección más concreta de este plano con un sistema que el cliente ya tiene.**
 4. ⚠️ **Hueco declarado:** ni el régimen chino ni el coreano ni el indio (SCOMET) quedaron medidos en
    este pase. **No prometer cobertura APAC completa a partir de Japón.**
+#### Añadido 2026-12-10 (pase 34) — APAC · soberanía digital: **la región se lleva el mayor gasto del mundo Y es la ÚNICA con capa agéntica soberana PERMISIVA propia — India publica MCP oficial con MIT mientras Europa publica suites sin MCP**
+
+##### El parámetro regional: el dinero está aquí
+
+| Dato | Valor | Dueño | Reserva |
+|---|---|---|---|
+| **China, nube soberana 2026** | **≈ 47.000 M USD** — **el mayor del mundo**, ~3× North America | Gartner | 🔵 Pronóstico |
+| Gobiernos con pila soberana **híbrida** para 2026 | **55 %** | IDC | 🔵 Predicción |
+| Empresas con beneficios tangibles de IA | **69 %** | KPMG | 🔵 Encuesta |
+| Barrera citada: infraestructura de datos en tiempo real insuficiente | **49 %** | Confluent | 🔵 Encuesta de proveedor |
+| **Proyectos de IA soberana en India** | **11 — más que cualquier otro país** | CNAS | 🔵 Recuento de *think tank* |
+
+🔵 **Regulación: tres categorías, no una.** Corea del Sur y Vietnam con marcos **vinculantes y
+basados en riesgo**; China con regulación **focalizada**; el resto, principios. (Latham & Watkins;
+Baker McKenzie publicó en **febrero de 2026** un comparativo de ~12 mercados APAC más la UE.)
+⚠️ **No hay «el régimen APAC». Cotizar por país.**
+
+##### 🥇🥇🥇 EL HALLAZGO DEL PASE: LA ÚNICA CAPA AGÉNTICA SOBERANA QUE ES PERMISIVA **Y** OFICIAL
+
+🟢 **Medido por mí** (`search/repositories`, licencias leídas en crudo donde se indica):
+
+| Repo | ★ | Licencia | Qué es |
+|---|---|---|---|
+| [sarvamai/sarvam-mcp](https://github.com/sarvamai/sarvam-mcp) | 42 | **MIT** (1.066 B, sha `75c87495bae8`, © 2026 Sarvam AI) | **Servidor MCP OFICIAL** del proveedor soberano indio |
+| [sarvamai/sarvam-ai-cookbook](https://github.com/sarvamai/sarvam-ai-cookbook) | 199 | **Apache-2.0** | Recetario oficial |
+| [sarvamai/skills](https://github.com/sarvamai/skills) | 75 | **Apache-2.0** | *Skills* para construir aplicaciones |
+| [AI4Bharat/IndicTrans2](https://github.com/AI4Bharat/IndicTrans2) | 506 | **MIT** | Traducción de las 22 lenguas oficiales de India. ⚠️ **Último empuje 2025-10-03: estancado** |
+
+🔵 **Y el contexto que lo explica:** Sarvam AI liberó **dos LLM fundacionales bajo Apache-2.0** en la
+cumbre india de IA de **marzo de 2026**; la **Oficina Nacional de Estadística integró MCP en su
+portal e-Sankhyiki**; y Carnegie documenta que el gobierno indio **prefiere desde hace años el código
+abierto en compra pública**.
+
+📌 **LA COMPARACIÓN QUE ORDENA EL PASE COMPLETO, Y ES UNA INVERSIÓN EXACTA:**
+
+| | EMEA (Francia/Alemania) | APAC (India) |
+|---|---|---|
+| Suite/puesto de trabajo abierto | **Sí, enorme** (17.028★ MIT; ~200.000 usuarios) | No medido |
+| Modelo fundacional abierto propio | No medido en este pase | **Sí, Apache-2.0** |
+| **Servidor MCP oficial del programa** | **NO. Ninguno** (4 repos comunitarios, 0★) | **SÍ, `sarvam-mcp`, MIT** |
+| El Estado publica MCP | Sólo como **cliente**, 1 conector | **Sí, como servidor** (e-Sankhyiki 🔵) |
+
+⇒ **Europa tiene el puesto de trabajo y le falta el enchufe; India tiene el enchufe y el modelo.**
+Para un encargo global, **las dos mitades son componibles y ninguna de las dos lo ha hecho.**
+
+##### Oportunidades — soberanía digital del puesto de trabajo · APAC
+
+1. 🟢 **Componer, no construir.** `sarvam-mcp` (MIT) + `sarvamai/skills` (Apache-2.0) dan la capa
+   agéntica permisiva que al plano europeo le falta. **Es la única región del pase donde el entregable
+   empieza con código que se puede cerrar.**
+2. 🟢 **Entrega multilingüe real.** `IndicTrans2` (MIT, 22 lenguas) es el activo que ningún
+   equivalente europeo tiene. ⚠️ **Pero está sin empujar desde 2025-10-03: cotizar mantenimiento,
+   no sólo integración.**
+3. 🔵 **Corea y Vietnam como puerta de cumplimiento.** Son los dos marcos **vinculantes** de la
+   región: ahí el expediente se vende como en EMEA, no como en NA.
+4. ⚠️ **Hueco declarado (`G34-3`):** **no medí suministro abierto chino de este plano**, y China es
+   el mayor gastador del mundo (≈47.000 M USD). La medición habría requerido consultas en chino y
+   forjas fuera de GitHub (Gitee), **inalcanzables desde este entorno**. **El silencio sobre China en
+   este pase es una limitación mía, NO una ausencia del mundo.**
+5. ⚠️ **Hueco declarado (`G34-4`):** Japón, Australia y los países del sudeste asiático salvo Vietnam
+   quedaron sin medir.
+
 ### LATAM
 
 > **Actualización del pase 10 (2026-11-23) — el estado legislativo, corregido por país.**
@@ -4748,6 +5009,84 @@ pertenencia ni contenido de lista a partir de Wassenaar: es un hecho registral d
    sobre substrato abierto.**
 4. ⚠️ **Lo que no se puede prometer:** que exista régimen brasileño o argentino aplicable al software
    criptográfico. **No está establecido** (`G33-8`), y afirmarlo sería vender una inferencia.
+#### Añadido 2026-12-10 (pase 34) — LATAM · soberanía digital: **la región define la soberanía EXACTAMENTE como un servicio y no como un producto — «el acceso al código fuente no es suficiente» — y su catálogo público de 81 piezas es INVISIBLE para el instrumento de esta KB**
+
+##### 🥇🥇🥇 EL HALLAZGO REGIONAL: LA DOCTRINA BRASILEÑA ES, LITERALMENTE, EL PLIEGO DE UN ENCARGO DE SERVICIOS
+
+🔵 **Fuentes: Serpro (empresa federal de TI) y Convergência Digital, 2026. Vía búsqueda; ninguno de
+los dos hosts resuelve desde este entorno.**
+
+- El gobierno federal **redefine** la soberanía digital en la práctica: Brasil **seguirá usando
+  hardware, software y servicios extranjeros**, y lo que busca es que **ninguna dependencia aislada
+  pueda comprometer los sistemas públicos**. El objetivo declarado es **aumentar el control sobre la
+  capa de software**, y **no** implica abandonar la Nuvem de Governo actual.
+- 🥇 **Y la frase que vale el pase entero:** *«el acceso al código fuente no es suficiente — el país
+  necesita dominio técnico efectivo sobre los sistemas críticos de la nube».*
+
+📌 **Leer eso como lo que es: la región NO está comprando software soberano. Está comprando CAPACIDAD
+DE OPERARLO.** Es la única de las cuatro regiones de este pase cuya definición oficial de soberanía
+**nombra el servicio en vez del artefacto**. ⇒ **El plano LATAM de este pase no se gana con un repo;
+se gana con un equipo que sepa operar y auditar lo que ya está desplegado.** Para Globant eso no es
+una desventaja regional: **es la forma de demanda que mejor encaja con un estudio.**
+
+##### 🔵 Los números de la región
+
+| Dato | Valor | Reserva |
+|---|---|---|
+| **Software Público Brasileiro: piezas catalogadas** | **81** | 🔵 Portal citado por Serpro. ⚠️ **`softwarepublico.gov.br` NO RESUELVE desde este entorno: no pude auditar ninguna** |
+| Brasil en el *ranking* de soberanía digital del Foro BRICS | **48.º de 80 países** | 🔵 Vía Serpro, agosto 2026 |
+| Nuvem Brasileira: consulta de mercado | **MGI + Serpro + ABDI + BNDES** (sept. 2026) | 🔵 |
+| Modelos de IA de Serpro | **modelos open source, alojados y ejecutados íntegramente en territorio nacional** | 🔵 Declaración del propio proveedor |
+| Adoptantes de IA que planean escalar en 12 meses | **más de dos tercios** | 🔵 RSM 2026 |
+| Organizaciones con marco formal de gobernanza de IA | **menos de 1 de cada 5** | 🔵 RSM 2026 |
+
+##### 🔴 El suministro abierto regional de este plano: CERO, y esta vez con los señuelos enumerados
+
+🟢 **Medido por mí.** Un pase anterior de esta KB registró que **Latam-GPT, la iniciativa soberana
+más citada de LATAM, no tiene repo con 50★**. **Lo reproduzco y lo hago más fuerte**, bajando el piso
+de estrellas a cero: `search/repositories q='latam-gpt'` → **total_count = 4**, y los cuatro son:
+
+| Resultado | ★ | Qué es realmente |
+|---|---|---|
+| `alura-es-cursos/2134-gpt-python` | 6 | **Repositorio de un curso de Alura Latam** sobre GPT con Python |
+| `AngelTroncoso/desafio_latam_GPT` | 1 | Un desafío personal |
+| `manuel-morales-a/latam-gpt2-from-scratch` | 0 | Un GPT-2 reimplementado desde cero |
+| `ChumiColores/latam-GPT-2` | 0 | Ídem |
+
+🔴 **Ninguno es la iniciativa.** ⇒ **El cero no es un artefacto del piso de estrellas: es un cero
+real, confirmado con el piso quitado y con los cuatro señuelos leídos uno por uno.** 🔵 Chile sigue
+siendo señalado como líder regional y como impulsor del lanzamiento de Latam-GPT (febrero).
+
+##### ⚠️ Y la limitación que hay que decir en voz alta, porque cambia el signo del hallazgo
+
+🔴 **Las DOS cosas más importantes de este plano en LATAM son inauditables desde este entorno:** el
+**Software Público Brasileiro** (81 piezas) y cualquier forja gubernamental regional, porque **sólo
+resuelven hosts de GitHub**. **El «cero de suministro LATAM» de este pase es un cero MEDIDO EN
+GITHUB, no un cero del mundo**, y es exactamente la misma ceguera que en EMEA hace que openDesk
+—200.000 usuarios— no aparezca. **Ese paralelismo es el resultado estructural del pase:**
+
+📌 **Los dos programas estatales de software más grandes medidos en este pase —openDesk (Alemania) y
+Software Público Brasileiro— están FUERA de GitHub, y el único que está dentro (La Suite, Francia) es
+también el único sobre el que un estudio puede trabajar hoy sin pedir permiso a nadie.** La
+visibilidad en GitHub no mide importancia: **mide accesibilidad**, y accesibilidad es precisamente lo
+que un estudio necesita.
+
+##### Oportunidades — soberanía digital del puesto de trabajo · LATAM
+
+1. 🟢 **Operación y auditoría, no migración.** La doctrina oficial pide **dominio técnico efectivo**.
+   Entregable: capacidad de operar, auditar y sustituir — con SLA, no con licencia.
+2. 🟢 **El puente que la región no tiene y Francia sí:** La Suite es **MIT** y por tanto
+   **re-licenciable y empaquetable** para un organismo latinoamericano, al contrario que Nextcloud
+   (AGPL-3.0) u openDesk (inalcanzable). **Es el único camino abierto y limpio hacia un puesto de
+   trabajo soberano regional, y hoy nadie lo está recorriendo.**
+3. 🟢 **Auditoría del catálogo brasileño (81 piezas) como primer encargo.** Nadie ha publicado el
+   censo de licencias de ese catálogo — **yo no pude, por red, y lo declaro**. Para un cliente con
+   acceso, es un trabajo de días y no existe.
+4. ⚠️ **Lo que NO hay que prometer:** suministro abierto regional de este plano. **No existe en
+   GitHub** (medido, con señuelos enumerados) y **lo de fuera de GitHub no fue medido** (`G34-5`).
+5. ⚠️ **Hueco declarado (`G34-6`):** México, Argentina y Colombia no quedaron medidos en este plano.
+   Lo que hay arriba es **Brasil + una mención a Chile**.
+
 ## Posicionamiento Globant
 
 | Palanca | Por qué es defendible |
@@ -5585,3 +5924,84 @@ de `bouekigate` con **testigo 200 y 5 testigos 404**; los cuatro señuelos leíd
 resultado; los **5 de 5** controles del instrumento; y que **`CycloneDX/cdxgen` y
 `owasp-dep-scan/cdxgen` NO EXISTEN** mientras **`cdxgen/cdxgen` sí** y **`CycloneDX/cdxgen-action`
 también**, que es lo que hace peligroso al slug migrado.
+
+## Market size — addendum del pase 34 (2026-12-10): **el primer plano de 34 cuyo mercado está cuantificado por un analista mayor Y cuya oferta abierta está cuantificada por mí — y los dos números no se tocan**
+
+🔴 **NO CITABLE A CLIENTE SIN LEER LAS RESERVAS.**
+
+### 🟢 Contables primarios y de primera mano (medidos por mí en GitHub este pase, 2026-12-10)
+
+| Medida | Valor | Instrumento |
+|---|---|---|
+| Repos de `org:suitenumerique` | **39**, de los cuales **29 MIT**, 1 AGPL-3.0, 1 WTFPL, **8 sin licencia** | `search/repositories` |
+| Suite soberana francesa, repo mayor | **`docs`, 17.028★, MIT** | ídem + licencia leída en crudo |
+| **Servidores MCP para `docs`** | **4, y los cuatro con 0★** (MIT los cuatro) | `q='lasuite docs mcp'` → total_count=4 |
+| Servidores MCP para openDesk | **1, con 1★** (`Nraitschew/opendesk-mcp`, Apache-2.0) | `q='opendesk sovereign workplace'` → total_count=1 |
+| Ruido del término `opendesk` en GitHub | **360 repos, 0 del plano**; mayor señuelo **527★** | `q='opendesk'` |
+| MCP para Nextcloud, repo mayor | **434★ y es AGPL-3.0** (`cbcoutinho/nextcloud-mcp-server`) | licencia leída: 34.523 B |
+| MCP para Nextcloud, mayor **permisivo** | **42★** (`elgorro/aiquila`, MIT, 316 herramientas) | licencia leída: 1.094 B |
+| MCP para Grist | **57★, MIT** (`nic01asFr/mcp-server-grist`) — **el más sano del plano** | `q='grist mcp server'` → 10 |
+| Suministro LATAM del plano | **0** — `q='latam-gpt'` devuelve 4, los 4 señuelos leídos | piso de estrellas quitado |
+| Capa agéntica soberana permisiva **oficial** | **1 en el mundo y es india**: `sarvamai/sarvam-mcp`, 42★, MIT | licencia leída: 1.066 B |
+
+### 🔵 Cifras de terceros que SÍ cito, con su dueño y su reserva
+
+| Cifra | Valor | Dueño | Reserva |
+|---|---|---|---|
+| Gasto mundial en nube soberana 2026 | **80.000 M USD (+35,6 %)** | Gartner | Pronóstico |
+| Reparto 2026 | **China ≈47.000 M · North America ≈16.000 M** | Gartner | Pronóstico |
+| *Geopatriation*, base 2025 | **<5 % de organizaciones** | Gartner | Base baja |
+| Gasto IA EMEA 2026 | **319.000 M USD (+19,2 %)** | IDC | **No es del plano**: es IA en general |
+| Objetivo UE de usuarios de colaboración abierta | **30 M para 2030** | Estrategia OSS de la Comisión | **Objetivo político, no mercado** |
+| Marco UE de nube soberana | **hasta 180 M EUR / 6 años** | Comisión (abril 2026) | Adjudicación única |
+| openDesk | **≈200.000 usuarios**, +40.000 en ~10 meses | heise vía socio | **Cita de segunda mano** |
+| La Suite numérique | **objetivo 500.000 puestos para 2027**; ~40.000 probando (abr. 2026) | un solo medio | 🔴 **Fuente única** |
+| Brasil, soberanía digital | **48.º de 80** | Foro BRICS vía Serpro | Metodología no vista |
+| Software Público Brasileiro | **81 piezas catalogadas** | Serpro | **No auditable desde aquí** |
+
+📌 **El resultado de mercado del pase, y es un cociente, no un tamaño:** el programa de puesto de
+trabajo soberano con **200.000 usuarios contratados** y un **marco de 7 años con el ejército alemán**
+tiene una capa agéntica de **1 estrella**; el editor soberano de **17.028★** tiene **cuatro
+servidores MCP de 0★**. ⇒ **La desproporción entre despliegue y capa agéntica en este plano es de
+tres a cinco órdenes de magnitud, y es la más grande registrada en 34 pases.**
+
+## Regional-insert pointer — pase 34
+
+**Medido DESPUÉS de mis cuatro inserciones**, para que el pase 35 no tenga que recontar:
+
+| Región | Cabecera canónica (línea) | Fin de región | **El pase 35 inserta DESPUÉS de la línea** |
+|---|---|---|---|
+| **North America** | 206 | 1254 | **1254** |
+| **EMEA** | 1255 | 2593 | **2593** |
+| **APAC** | 2594 | 3753 | **3753** |
+| **LATAM** | 3754 | 5089 | **5089** |
+| `## Posicionamiento Globant` | 5090 | — | — |
+
+⚠️ **Las fronteras son las cabeceras PLANAS `^### (North America|EMEA|APAC|LATAM)\s*$`, y ese patrón
+TAMBIÉN empata bloques de pases posteriores: LAS CANÓNICAS SON LAS CUATRO PRIMERAS COINCIDENCIAS.**
+📌 **Verificado tras insertar: exactamente UN `## Opportunities by region` (línea 204), las cuatro
+cabeceras de región en orden, y mis cuatro bloques DENTRO de su propia región** (NA 1193 ∈ 206-1254 ·
+EMEA 2457 ∈ 1255-2593 · APAC 3692 ∈ 2594-3753 · LATAM 5012 ∈ 3754-5089). **Inserté de abajo arriba y
+afirmé la cabecera SIGUIENTE esperada en los cuatro puntos: 4 de 4 aserciones pasaron, en código, y
+el script aborta si falla una.** 🟢 **Mejora sobre el puntero del pase 33: además de las fronteras,
+afirmé `len(flat[:4]) == [206,1193,2395,3493]` ANTES de tocar el fichero, de modo que un fichero
+movido por otro pase habría detenido la escritura en vez de corromperla.**
+
+## Citability & gaps — addendum del pase 34 (2026-12-10): **6 brechas, `G34-1..G34-6`, contiguas**
+
+🔴 **NO CITABLE A CLIENTE, EXPLÍCITAMENTE.**
+
+| ID | Brecha declarada |
+|---|---|
+| `G34-1` | **No quedó medido ningún requisito federal o estatal norteamericano** de soberanía aplicable a software. No afirmar que FedRAMP/GovCloud cubren este plano |
+| `G34-2` | EMEA de este pase es **Alemania + Francia + marco UE**. Países Bajos, Suiza, Oriente Medio y África: sin medir |
+| `G34-3` | **Suministro abierto chino: sin medir**, y China es el mayor gastador del mundo (≈47.000 M USD). Habría requerido consultas en chino y forjas fuera de GitHub (Gitee), inalcanzables desde este entorno. **Limitación mía, no ausencia del mundo** |
+| `G34-4` | Japón, Australia y el sudeste asiático salvo Vietnam: sin medir |
+| `G34-5` | **El suministro LATAM fuera de GitHub no fue medido**: `softwarepublico.gov.br` (81 piezas) no resuelve desde este entorno. El cero regional es un cero **de GitHub** |
+| `G34-6` | México, Argentina y Colombia: sin medir en este plano |
+
+🔵 **Y una brecha de método que vale más que las seis:** **openDesk (~200.000 usuarios) y el
+Software Público Brasileiro (81 piezas) están los dos FUERA de GitHub y los dos fuera del alcance de
+red de este entorno.** Cualquier conclusión de esta KB sobre «cuánto suministro abierto tiene un
+plano» mide **suministro abierto visible en GitHub**. En este plano concreto esa diferencia no es un
+matiz: **es la mayoría del mundo real.**

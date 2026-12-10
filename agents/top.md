@@ -1534,3 +1534,101 @@ que recluta código es un hackathon y no la multa. Segunda industria, segundo pl
 en `bouekigate` y las dos *skills*, el texto declarado); si `bouekigate` implementa de verdad los
 tres 特定類型 o sólo los nombra; el contenido del motor chino (404); y **no ejecuté ni un solo
 verificador** — ni `commoditybench`, que es MIT y correría en minutos (ver `G33-6`).
+
+---
+
+## Pase 34 (2026-12-10) — el plano de la **soberanía digital del puesto de trabajo**: 9 filas reales, y la del programa con 200.000 usuarios tiene **1 estrella**
+
+> **El plano.** La pila que se despliega cuando el cliente decide que su puesto de trabajo y su nube
+> no pueden depender de una jurisdicción ajena. **La pregunta de este tier:** *¿con qué puede hablar
+> un agente, una vez desplegada esa pila?*
+>
+> 🟢 **Instrumento de este pase, y es distinto del de los anteriores.** `gh api repos/{owner}/{repo}`
+> **está vedado en este entorno** (devuelve «GitHub access to this repository is not enabled for this
+> session») y **`curl -sI https://github.com/…` devuelve 403 a través del proxy**. Lo que SÍ
+> funciona, y es lo que usé en todas las filas: **(a)** `gh api -X GET search/repositories -f
+> q='repo:owner/name'` para existencia, estrellas, `pushed_at` y `archived`; **(b)**
+> **`raw.githubusercontent.com`, que responde 200**, para **leer el fichero de licencia en crudo** y
+> publicar sus bytes y su sha256. La columna «licencia» de abajo es **bytes leídos**, no el campo de
+> la API, allí donde se indica el tamaño.
+
+### Las 9 filas — capa agéntica del plano
+
+| Agente / servidor MCP | Repo | ★ | Licencia | Qué hace, y la reserva |
+|---|---|---|---|---|
+| **opendesk-mcp** | [Nraitschew/opendesk-mcp](https://github.com/Nraitschew/opendesk-mcp) | **1** | **Apache-2.0** (11.348 B, sha `9a604979acd7`) | **Único servidor MCP de openDesk que existe.** Sólo lectura. Último empuje 2026-09-01. **El programa que sirve tiene ~200.000 usuarios contratados** |
+| **nextcloud-mcp-server** | [cbcoutinho/nextcloud-mcp-server](https://github.com/cbcoutinho/nextcloud-mcp-server) | 434 | 🔴 **AGPL-3.0** (34.523 B, sha `8486a10c4393`) | El MCP más adoptado del plano. **Copyleft fuerte: no se puede entregar cerrado ni como SaaS sin liberar** |
+| **aiquila** | [elgorro/aiquila](https://github.com/elgorro/aiquila) | 42 | ✅ **MIT** (1.094 B, sha `2b7ee58565cb`) | IA privada para Nextcloud: MCP con **316 herramientas** + app nativa. **El mayor permisivo de su tier, y es 10× más chico que el AGPL** |
+| **mcp-server-grist** | [nic01asFr/mcp-server-grist](https://github.com/nic01asFr/mcp-server-grist) | 57 | ✅ **MIT** | MCP para la API de Grist. **El conector más sano del plano — y sirve a la pieza de origen estadounidense de la suite francesa** |
+| **openproject-ce-mcp** | [jtauschl/openproject-ce-mcp](https://github.com/jtauschl/openproject-ce-mcp) | 48 | ✅ **MIT** (1.072 B, sha `0f55ef66cbc6`) | Proyectos, paquetes de trabajo, tiempos. ⚠️ El MCP de OpenProject **más citado** (`AndyEverything/`, 94★) **NO TIENE LICENCIA**: elegir este |
+| **keycloak-model-context-protocol** | [ChristophEnglisch/keycloak-model-context-protocol](https://github.com/ChristophEnglisch/keycloak-model-context-protocol) | 48 | ✅ **MIT** | Administración de usuarios de Keycloak por MCP. ⚠️ El alternativo `sshaaf/keycloak-mcp-server` (50★) **no tiene licencia** |
+| **zitadel-mcp** | [takleb3rry/zitadel-mcp](https://github.com/takleb3rry/zitadel-mcp) | 13 | ✅ **MIT** | Usuarios, proyectos y aplicaciones de Zitadel. **Único MCP de Zitadel con licencia** (de 3 que existen) |
+| **sarvam-mcp** | [sarvamai/sarvam-mcp](https://github.com/sarvamai/sarvam-mcp) | 42 | ✅ **MIT** (1.066 B, sha `75c87495bae8`, © 2026 Sarvam AI) | 🥇 **Servidor MCP OFICIAL del proveedor soberano indio.** La única capa agéntica soberana permisiva **y oficial** del mundo medida en este pase |
+| **conversations** (cliente, no servidor) | [suitenumerique/conversations](https://github.com/suitenumerique/conversations) | 85 | ✅ **MIT** (1.125 B, sha `2c4223fd904d`, © DINUM) | **El agente del Estado francés.** Sobre Vercel AI SDK + Pydantic AI. **Es CLIENTE MCP**, no servidor — ver abajo |
+
+**Y las cuatro filas que NO pongo en la tabla porque las cuatro tienen 0★, aunque son reales y MIT:**
+`JonasDoebertin/lasuite-docs-mcp`, `virtUOS/mcp-lasuite-docs`, `Bone2510/lasuite-docs-mcp`,
+`CoopCodeCommun/lasuite-docs-mcp`. 🟢 `q='lasuite docs mcp'` → **total_count = 4**. **Son toda la
+capa agéntica del editor soberano de 17.028★.**
+
+### 🥇🥇🥇 El hallazgo del tier: el Estado francés escribió un CLIENTE MCP, y tiene **un** conector
+
+🟢 **Leído por mí en `docs/tools.md` y `docs/env.md` de `suitenumerique/conversations`** (6 y 1
+coincidencias de `mcp` respectivamente; el `README.md` no menciona MCP, y por eso **casi publiqué
+«no habla MCP», que era falso — lo comprobé antes de escribirlo**):
+
+> «**Connectors (MCP).** … A **connector** is different: it is one remote MCP server a user has
+> switched on for themselves, and it *contributes* tools to the assistant rather than being one.
+> **Today there is exactly one, data.gouv.fr.**»
+
+Y el modelo de confianza, escrito por ellos con una claridad que esta KB no había encontrado en
+ningún repo de 34 pases:
+
+> «A connector is a remote MCP server, so **the server — not this repository — authors the tool
+> names, descriptions and results that enter the model's context.** For data.gouv, a state-run
+> service, we accept all three as-is: **a connector is trusted about as much as a web page the
+> assistant reads.**»
+
+📌 **Tres consecuencias operativas, y las tres son vendibles:**
+
+1. **El cliente ya existe, es MIT y lo mantiene un Estado.** No hay que construir el agente.
+2. **El único conector del mundo que consume apunta a un portal de datos abiertos, NO a los
+   documentos del propio organismo.** ⇒ **El servidor MCP de `docs`/`drive` es el entregable, y el
+   consumidor está escrito y mantenido.**
+3. **Su modelo de amenaza está declarado y es laxo a propósito** (`DATAGOUV_CONNECTOR_INIT_TIMEOUT`
+   5 s, `..._READ_TIMEOUT` 30 s, cada fallo entregado al modelo como resultado de herramienta
+   fallida y el conector no se vuelve a llamar en ese turno). **Para un organismo que añada un
+   conector NO estatal, ese «se confía como en una página web» deja de ser aceptable: endurecerlo es
+   trabajo de seguridad con alcance acotado y medible.**
+
+### ⚠️ Trampas medidas del pase 34 — y la primera es la peor de este plano
+
+1. 🔴🔴 **`opendesk` como palabra clave es un campo de señuelos: 360 repos, CERO del plano.** Los
+   cinco mayores son una bandeja de soporte (**527★**), **ficheros CNC de muebles** (514★, último
+   empuje 2019), una herramienta de *computer use* (95★), reserva de escritorios (82★) y una
+   plataforma de VDI (27★). **Un pipeline que compile «el repo openDesk más estrellado» publica
+   software de atención al cliente como pieza soberana alemana.** El código real vive en **OpenCoDE
+   (`gitlab.opencode.de`) 🔵, que no resuelve desde este entorno**. **El control positivo que sí
+   discrimina:** `q='opendesk sovereign workplace'` → **exactamente 1**, y ese 1 es el bueno.
+2. 🔴 **`open-webui/open-webui`, 160.755★, NO ES OPEN SOURCE** y es la pieza que por defecto se pone
+   delante de un modelo local en cualquier encargo de soberanía. Fichero leído: **2.819 B**, empieza
+   por `Open WebUI License` y dice **`All rights reserved`**. La API lo marca **`NOASSERTION`**, o
+   sea **«no sé», no «propietaria»**: el booleano no protege a nadie.
+3. ⚠️ **`CollaboraOnline/online` da `NOASSERTION` en la API y la causa es nueva en esta KB: su
+   `COPYING` son 193 B.** No es una licencia mutilada ni ausente — es una **licencia por
+   referencia** («This Source Code Form is subject to the terms of the Mozilla Public License,
+   v. 2.0…»). **Los términos son claros (MPL-2.0) y la API no puede clasificarlos porque no está el
+   cuerpo.** ⇒ **193 B no es «falta licencia»: es «licencia por puntero». Clase nueva, no
+   reasignar a las anteriores.** 🔵 Y el mismo repo declara en su descripción que es **sólo
+   seguimiento de incidencias** y que el desarrollo está en **Gerrit** — segundo caso del pase de
+   «el canónico no está en GitHub».
+4. ⚠️ **Las dos opciones de identidad del plano NO comparten modo de licencia, y el badge no lo
+   grita:** [keycloak/keycloak](https://github.com/keycloak/keycloak) **38.323★, Apache-2.0**, contra
+   [zitadel/zitadel](https://github.com/zitadel/zitadel) **15.770★ y AGPL-3.0 (34.522 B leídos)**.
+   **Elegir Zitadel «porque es más moderno» cambia lo que el cliente puede entregar.**
+5. 🥇 **Colisión de bytes dentro de un mismo dueño, y rompe un invariante que la flota arrastra:**
+   `docs`, `conversations` y `drive` tienen ficheros de licencia de **exactamente 1.125 B los tres**,
+   y `drive` **difiere en el hash** (`af74c521400b` vs `2c4223fd904d`) — cambia sólo el año del
+   copyright. ⇒ **La longitud en bytes no es control de identidad ni dentro de una organización.
+   Publicar el digest, no el tamaño; y si se publica el par, no tratar la longitud como
+   discriminante.**

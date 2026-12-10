@@ -4,6 +4,103 @@ region: Global
 updated: 2026-12-10
 ---
 
+## 2026-12-10 — pase 34: **el programa de puesto de trabajo soberano con 200.000 usuarios y un marco de 7 años con el ejército alemán tiene UN servidor MCP, de UNA estrella — y el editor soberano de 17.028★ tiene CUATRO, de CERO estrellas los cuatro**
+
+**El plano:** la soberanía digital del puesto de trabajo y de la nube. **La pregunta única:** *una vez
+desplegada la pila soberana, ¿con qué puede hablar un agente?*
+
+### ★★★ EL RESULTADO CENTRAL, Y ES UN COCIENTE DE TRES A CINCO ÓRDENES DE MAGNITUD
+
+🟢 Medido por mí hoy (`search/repositories`; licencias **leídas en crudo** de `raw.githubusercontent.com`):
+
+| Pieza desplegada | Tamaño del despliegue | Su capa agéntica | Licencia de la capa |
+|---|---|---|---|
+| **openDesk** (ZenDiS, Alemania) | **≈200.000 usuarios** contratados 🔵 · marco **BWI de 7 años** 🔵 | **1 repo, 1★** (`Nraitschew/opendesk-mcp`) | Apache-2.0 ✅ |
+| **La Suite `docs`** (DINUM, Francia) | **17.028★**, empujado hoy | **4 repos, 0★ los cuatro** | MIT los cuatro ✅ |
+| **Nextcloud** | **37.786★** | **434★** | 🔴 **AGPL-3.0** |
+| **Grist** (en La Suite, origen EE.UU.) | 12.179★ | **57★ — el más sano del plano** | MIT ✅ |
+| **Sarvam** (India) | — | **42★, OFICIAL del proveedor** | MIT ✅ |
+
+📌 **La desproporción entre despliegue y capa agéntica de este plano es la mayor registrada en 34
+pases.** Y no es un plano naciente: openDesk lleva años y tiene un contrato militar.
+
+### 🥇🥇🥇 LA AUTOCORRECCIÓN: ESTA KB PUBLICÓ DOS VECES UN CERO QUE ERA DEL INSTRUMENTO, NO DEL MUNDO
+
+Un pase anterior escribió, con **dos mediciones idénticas a dos días de distancia**:
+
+> «**0** … La soberanía europea no es un artefacto de código: es regulación, procurement y datacenters.»
+
+🔴 **Falso.** La medición buscaba **la palabra** `sovereign` con piso de estrellas. 🟢 Enumerando la
+**organización** en vez del adjetivo: **`org:suitenumerique` = 39 repos, 29 MIT, el mayor con
+17.028★ y empujado hoy.** La soberanía europea **sí** es un artefacto de código; sus repos se llaman
+`docs`, `meet`, `drive`, `messagerie` — **ninguno se llama «sovereign», porque el plano habla
+francés y alemán.**
+
+📌 **REGLA PARA LA FLOTA: un censo por palabra clave no mide un plano cuyo vocabulario es nacional.
+Enumerar el DUEÑO (`org:`), no buscar el adjetivo.** Misma familia que el arreglo del pase 50 de
+`travel` (enumerar el árbol en vez de adivinar nombres de fichero): **el instrumento barato devuelve
+un cero creíble y falso.**
+
+### 🔴🔴 LA TRAMPA DE KEYWORD PEOR DE ESTE PLANO: `opendesk` DEVUELVE 360 REPOS Y ACIERTA NINGUNO
+
+| Lo que devuelve `q='opendesk'` (360 resultados) | ★ | Qué es de verdad |
+|---|---|---|
+| `useopendesk/opendesk` | **527** | Bandeja de soporte y chat en vivo |
+| `timrolls/Opendesk` | **514** | **Ficheros de diseño CNC de muebles** (último empuje 2019) |
+| `vitalops/opendesk` | 95 | Herramienta de *computer use* |
+| `kanwalnainsingh/OpenDesk` | 82 | Reserva de escritorios de oficina |
+| `banbu1118/OpenDesk` | 27 | Plataforma de VDI |
+
+🔴 **Un pipeline que compile «el repo openDesk más estrellado» publica software de atención al
+cliente como la pieza soberana alemana.** El código real está en **OpenCoDE (`gitlab.opencode.de`)
+🔵, que no resuelve desde este entorno.** 🟢 **El control que sí discrimina:**
+`q='opendesk sovereign workplace'` → **total_count = 1**, y ese 1 es el bueno (1★).
+
+### 🥇🥇 EL ESTADO FRANCÉS ESCRIBIÓ UN CLIENTE MCP, Y TIENE EXACTAMENTE UN CONECTOR — QUE NO APUNTA A SUS PROPIOS DOCUMENTOS
+
+🟢 Leído en `docs/tools.md` de `suitenumerique/conversations` (MIT, 85★):
+
+> «**Connectors (MCP).** … it is one remote MCP server a user has switched on for themselves…
+> **Today there is exactly one, data.gouv.fr.**»
+>
+> «**the server — not this repository — authors the tool names, descriptions and results that enter
+> the model's context** … **a connector is trusted about as much as a web page the assistant reads.**»
+
+⇒ **El consumidor existe, es MIT y lo mantiene un Estado; lo que falta es el servidor MCP de los
+documentos del organismo.** Es el hueco más limpio de la KB en varios pases.
+
+🔵 **Y el contraste regional que lo enmarca: India va al revés.** `sarvamai/sarvam-mcp` (42★, **MIT**,
+© 2026 Sarvam AI) es un **servidor MCP oficial** del proveedor soberano; la Oficina Nacional de
+Estadística integró MCP en su portal e-Sankhyiki 🔵; Sarvam liberó **dos LLM fundacionales
+Apache-2.0** en marzo de 2026 🔵. **Europa tiene el puesto de trabajo y le falta el enchufe; India
+tiene el enchufe y el modelo. Nadie ha compuesto las dos mitades.**
+
+### 🔴 LA PIEZA QUE TODO EL MUNDO PONE EN UNA PILA «SOBERANA» Y NO ES OPEN SOURCE
+
+**`open-webui/open-webui`, 160.755★.** Fichero leído: **2.819 B**, sha256 `5f1bd74c48bf…`, empieza por
+**`Open WebUI License`** y contiene **`All rights reserved`**. La API de GitHub dice **`NOASSERTION`**
+— es decir **«no sé»**, no «propietaria». ⇒ **El cliente que pide «toda la pila abierta» y despliega
+Open WebUI no la tiene, y el estudio que la entregue rebrandizada está fuera de los términos.**
+**Reemplazo medido y disponible: `suitenumerique/conversations` (MIT).**
+
+### ⚠️ UNA CORRECCIÓN QUE ME HAGO A MÍ MISMO ANTES DE PUBLICARLA
+
+Iba a publicar que el agente del Estado francés **«no habla MCP»**: su `README.md` tiene **0**
+coincidencias de `mcp`. 🟢 **Comprobé los otros documentos antes de escribirlo y tenía 6 en
+`docs/tools.md` y 1 en `docs/env.md`.** ⇒ **La ausencia en el README no es ausencia en el repo.
+Buscar en `docs/`, no sólo en la portada** — es el mismo error de instrumento que el cero de
+`sovereign`, dos veces en el mismo pase.
+
+### ⚠️ Huecos de este pase, dichos en voz alta
+
+- **China no quedó medida** y es el mayor gastador del mundo del plano (≈47.000 M USD en 2026 🔵,
+  Gartner). Habría requerido consultas en chino y Gitee, **fuera del alcance de red de este entorno**
+  (`G34-3`). **Mi silencio sobre China es una limitación mía, no una ausencia del mundo.**
+- **El Software Público Brasileiro (81 piezas 🔵) y openDesk están los dos fuera de GitHub y fuera de
+  mi alcance de red.** Todo «cero de suministro» de este pase es **cero de GitHub** (`G34-5`).
+- Países Bajos, Suiza, Japón, Australia, México, Argentina y Colombia: **sin medir** (`G34-2`,
+  `G34-4`, `G34-6`).
+
 ## 2026-12-10 — pase 33: **el parámetro del plano es del PAR, y los dos regímenes mayores eligen PARES DISTINTOS — un solo campo `nationality` satisface a EE.UU. y FALLA en Japón**
 
 **El plano:** control de exportación de software criptográfico y **exportación supuesta** (*deemed

@@ -2480,3 +2480,106 @@ barata que deja este pase (ver `compose/patterns.md`, Receta 63).**
 para repos de terceros en este entorno, así que estas 17 filas llevan el `spdx_id` que devuelve
 `search/repositories`. **Los ficheros de licencia que SÍ leí byte a byte están en `agents/top.md`**
 (6 MIT + 2 Apache-2.0). **No mezclo las dos calidades de evidencia en la misma columna.**
+
+---
+
+## Pase 34 (2026-12-10) — el sustrato del plano de la **soberanía digital**: 24 filas reales, y una ley de licencia que se mide en una sola pasada
+
+> **Qué es este tier.** Lo que se despliega *debajo* de la capa agéntica cuando el puesto de trabajo
+> y la nube no pueden depender de una jurisdicción ajena. Todas las filas: **existencia, estrellas,
+> `pushed_at` y `archived` por `search/repositories`**; licencia **leída del fichero en crudo** donde
+> se indica el tamaño en bytes.
+
+### Capa A — El puesto de trabajo construido por un Estado (**permisivo**)
+
+| Repo | ★ | Licencia | Papel |
+|---|---|---|---|
+| [suitenumerique/docs](https://github.com/suitenumerique/docs) | 17.028 | **MIT** (1.125 B) | Editor colaborativo. El repo mayor del plano |
+| [suitenumerique/meet](https://github.com/suitenumerique/meet) | 2.535 | **MIT** | Videoconferencia sobre LiveKit (Django + React) |
+| [suitenumerique/drive](https://github.com/suitenumerique/drive) | 499 | **MIT** (1.125 B) | Ficheros y gestión documental |
+| [suitenumerique/people](https://github.com/suitenumerique/people) | 146 | **MIT** | Autogestión de buzones |
+| [suitenumerique/conversations](https://github.com/suitenumerique/conversations) | 85 | **MIT** (1.125 B) | Asistente IA del Estado francés. ⚠️ «*very early stage*» por su propio README |
+| [suitenumerique/django-lasuite](https://github.com/suitenumerique/django-lasuite) | 68 | **MIT** | La librería común de los proyectos Django de La Suite |
+| [suitenumerique/projects](https://github.com/suitenumerique/projects) | 57 | 🔴 **AGPL-3.0** | **El único copyleft de los 39 repos de la organización** |
+| [suitenumerique/messagerie](https://github.com/suitenumerique/messagerie) | 12 | 🔴 **NINGUNA** | **El correo. Sin fichero de licencia** — bloqueo de procurement |
+
+### Capa B — El puesto de trabajo construido por comunidades y empresas (**copyleft, 8 de 8**)
+
+| Repo | ★ | Licencia | Papel |
+|---|---|---|---|
+| [nextcloud/server](https://github.com/nextcloud/server) | 37.786 | 🔴 **AGPL-3.0** | La plataforma de archivos y colaboración de referencia en Europa |
+| [element-hq/element-web](https://github.com/element-hq/element-web) | 13.702 | 🔴 **AGPL-3.0** | Cliente Matrix. Base de **Tchap** (mensajería del Estado francés) |
+| [element-hq/synapse](https://github.com/element-hq/synapse) | 4.869 | 🔴 **AGPL-3.0** | Servidor Matrix de referencia |
+| [opf/openproject](https://github.com/opf/openproject) | 18.167 | 🔴 **GPL-3.0** | Gestión de proyectos. ⚠️ **El slug NO es `openproject/openproject`**: esa consulta devuelve 422 |
+| [cryptpad/cryptpad](https://github.com/cryptpad/cryptpad) | 8.133 | 🔴 **AGPL-3.0** | Suite de oficina cifrada de extremo a extremo |
+| [ONLYOFFICE/DocumentServer](https://github.com/ONLYOFFICE/DocumentServer) | 7.212 | 🔴 **AGPL-3.0** | Editores de documentos. Último empuje **2026-11-13** |
+| [LibreOffice/core](https://github.com/LibreOffice/core) | 4.767 | 🔴 **GPL-3.0** | ⚠️ **Espejo de sólo lectura**: el desarrollo está en Gerrit |
+| [CollaboraOnline/online](https://github.com/CollaboraOnline/online) | 3.416 | **MPL-2.0** — ⚠️ la API dice `NOASSERTION`, su `COPYING` son **193 B** (licencia *por referencia*) | ⚠️ **Sólo incidencias**: el desarrollo está en Gerrit |
+| [xwiki/xwiki-platform](https://github.com/xwiki/xwiki-platform) | 1.349 | **LGPL-2.1** (copyleft débil) | Wiki de empresa |
+
+### Capa C — Identidad (**y aquí las dos opciones NO comparten modo de licencia**)
+
+| Repo | ★ | Licencia | Papel |
+|---|---|---|---|
+| [keycloak/keycloak](https://github.com/keycloak/keycloak) | 38.323 | ✅ **Apache-2.0** | IAM. **La opción entregable** |
+| [zitadel/zitadel](https://github.com/zitadel/zitadel) | 15.770 | 🔴 **AGPL-3.0** (34.522 B leídos) | IAM. **Elegirlo por «moderno» cambia lo que el cliente puede entregar** |
+
+### Capa D — Sustrato de nube y espacio de datos (**permisivo**)
+
+| Repo | ★ | Licencia | Papel |
+|---|---|---|---|
+| [gardener/gardener](https://github.com/gardener/gardener) | 3.494 | ✅ **Apache-2.0** | Kubernetes homogéneo a escala sobre cualquier infraestructura (origen SAP) |
+| [eclipse-edc/Connector](https://github.com/eclipse-edc/Connector) | 435 | ✅ **Apache-2.0** | Conector de espacio de datos (linaje Gaia-X/IDS): plano de control y de datos |
+| [osism/testbed](https://github.com/osism/testbed) | 61 | ✅ **Apache-2.0** | Instalación completa de OSISM, **la línea base del Sovereign Cloud Stack** |
+| [SovereignCloudStack/standards](https://github.com/SovereignCloudStack/standards) | 49 | **CC-BY-SA-4.0** | ⚠️ Los estándares SCS en forma legible por máquina. **Licencia de DOCUMENTO, no de software** |
+| [jitsi/jitsi-meet](https://github.com/jitsi/jitsi-meet) | 30.394 | ✅ **Apache-2.0** | Videoconferencia autoalojable |
+| [gristlabs/grist-core](https://github.com/gristlabs/grist-core) | 12.179 | ✅ **Apache-2.0** (11.351 B) | Hoja de cálculo relacional. **Integrada en La Suite — y de origen estadounidense** |
+
+### Capa E — Inferencia local, que es lo que hace «soberana» a la capa agéntica
+
+| Repo | ★ | Licencia | Papel |
+|---|---|---|---|
+| [ollama/ollama](https://github.com/ollama/ollama) | 189.863 | ✅ **MIT** | Ejecución local de modelos |
+| [vllm-project/vllm](https://github.com/vllm-project/vllm) | 98.620 | ✅ **Apache-2.0** | Servidor de inferencia de alto rendimiento |
+| ~~open-webui/open-webui~~ | 160.755 | 🔴🔴 **NO ES OPEN SOURCE** | **`Open WebUI License`, 2.819 B, `All rights reserved`.** La API dice `NOASSERTION`. **No entregable. Ver `agents/top.md`, trampa 2 del pase 34** |
+
+### 🥇🥇🥇 La ley de licencia de este plano, medida en una sola pasada y enunciada ANTES de generalizarla
+
+🟢 **El conteo, tal como salió:**
+
+| Tier | Permisivo (MIT/Apache/BSD) | Copyleft (AGPL/GPL/LGPL/MPL) | Sin licencia |
+|---|---|---|---|
+| **A — puesto de trabajo hecho por un Estado** (los 39 de `org:suitenumerique`) | **29** | **2** (1 AGPL + 1 WTFPL‡) | **8** |
+| **B — puesto de trabajo hecho por comunidad/empresa** | **0** | **9 de 9** | 0 |
+| **C — identidad** | 1 (Keycloak) | 1 (Zitadel) | 0 |
+| **D — sustrato de nube** | **5** | 0 (+1 licencia de documento) | 0 |
+| **E — inferencia local** | 2 | 0 | **1 propietaria disfrazada** |
+
+‡ WTFPL es permisiva de hecho; la cuento aparte por no ser OSI-canónica en procurement.
+
+📌 **LA LEY, enunciada con su alcance:** **en la capa que el USUARIO TOCA, el software soberano es
+copyleft (9 de 9 cuando lo hace una comunidad o una empresa); en la capa de ABAJO, es permisivo (5 de
+5). Y la única excepción de la capa de arriba es el software escrito por un Estado, que es MIT
+(29 de 39).**
+
+🟢 **Consecuencia directa y comprobable, que es lo que un estudio necesita saber antes de cotizar:**
+**no se puede entregar un puesto de trabajo soberano cerrado partiendo de Nextcloud, ONLYOFFICE,
+CryptPad, Element, OpenProject o LibreOffice.** Se puede partiendo de **La Suite (MIT)**. ⇒ **El
+único camino abierto a un producto de puesto de trabajo soberano con licencia permisiva pasa hoy por
+el código del Estado francés.**
+
+🔴 **Y la disciplina que esta flota aprendió a la fuerza (pase 50 de `travel`): ENUNCIÉ esta ley
+DESPUÉS de contar, sobre UN plano, y NO la declaro transferible.** El pase que mida otro plano debe
+**contar primero y comparar después**; si hereda esta ley como establecida, repetirá el error que
+`retail` propagó y `travel` tuvo que refutar con 4 predicciones falladas de 5.
+
+### ⚠️ Dos correcciones de identidad medidas en este pase
+
+1. **`openproject/openproject` NO EXISTE.** `search/repositories q='repo:openproject/openproject'`
+   devuelve **HTTP 422** («*the listed users and repositories cannot be searched…*»), que es el
+   mismo código que un repo inexistente. **El slug canónico es [`opf/openproject`](https://github.com/opf/openproject)**
+   (18.167★). ⚠️ **Nótese que 422 NO distingue «no existe» de «no tengo permiso»: hay que probar el
+   slug alternativo antes de publicar una ausencia.**
+2. **`SovereignCloudStack/issues` está vivo pero vacío de utilidad:** 2★, **sin licencia**, último
+   empuje **2024-09-10**. La línea base ejecutable del SCS es **`osism/testbed`** (Apache-2.0,
+   empujado hoy). **No apuntar un encargo al repo de incidencias.**

@@ -1105,3 +1105,67 @@ servicio y un trabajo sobre DeFi); `trade compliance ERP module` = **0**. ⇒ **
 Odoo para control de exportación NO EXISTE en abierto.** 🟢 **Y eso es una oportunidad, no una
 pared: el dato ya está en Odoo/ERPNext y el inventario ya está en `syft`; lo que falta es la capa de
 determinación, que es precisamente lo que `commoditybench` permite MEDIR antes de venderla.**
+
+---
+
+## Pase 34 (2026-12-10) — el tier vertical de la **soberanía digital del puesto de trabajo**: por primera vez en 34 pases, **la plataforma que un estudio PUEDE revender es la que escribió un Estado**
+
+> **El patrón de este tier se invierte respecto de los 33 pases anteriores.** La regla que esta KB
+> viene midiendo es «la plataforma que un estudio desplegaría es la que no puede revender» (pases 17,
+> 18, 19…). **Aquí no:** la plataforma más grande del plano hecha por una comunidad es **AGPL-3.0**,
+> y la hecha por un **Estado** es **MIT**. ⇒ **el camino permisivo existe, y es el estatal.**
+
+### Desplegables y personalizables con IA encima — **verificados hoy y entregables**
+
+| Plataforma | Repo | ★ | Licencia | Qué opera ya un equipo, y qué se le puede montar encima |
+|---|---|---|---|---|
+| **La Suite numérique** (Francia, DINUM) | [suitenumerique/docs](https://github.com/suitenumerique/docs) + [meet](https://github.com/suitenumerique/meet) + [drive](https://github.com/suitenumerique/drive) + [people](https://github.com/suitenumerique/people) | 17.028 / 2.535 / 499 / 146 | ✅ **MIT** | Documentos, videoconferencia, ficheros y buzones. **Re-licenciable y empaquetable.** 🔵 Objetivo declarado: **500.000 puestos para 2027** (fuente única) |
+| **Grist** | [gristlabs/grist-core](https://github.com/gristlabs/grist-core) | 12.179 | ✅ **Apache-2.0** | La hoja de cálculo relacional de La Suite. **Y tiene el mejor MCP del plano (57★, MIT)** |
+| **Keycloak** | [keycloak/keycloak](https://github.com/keycloak/keycloak) | 38.323 | ✅ **Apache-2.0** | El IAM que el cliente probablemente ya tiene. **Zona de aterrizaje de identidad** |
+| **Jitsi Meet** | [jitsi/jitsi-meet](https://github.com/jitsi/jitsi-meet) | 30.394 | ✅ **Apache-2.0** | Videoconferencia autoalojada |
+| **OSISM / Sovereign Cloud Stack** | [osism/testbed](https://github.com/osism/testbed) | 61 | ✅ **Apache-2.0** | **La línea base ejecutable del SCS.** El sustrato de nube soberana sobre OpenStack |
+| **Gardener** | [gardener/gardener](https://github.com/gardener/gardener) | 3.494 | ✅ **Apache-2.0** | Kubernetes homogéneo sobre cualquier infraestructura. Origen SAP — **europeo y permisivo** |
+| **Eclipse EDC** | [eclipse-edc/Connector](https://github.com/eclipse-edc/Connector) | 435 | ✅ **Apache-2.0** | Conector de espacio de datos (linaje Gaia-X/IDS). **La pieza de intercambio entre organismos** |
+
+### ⚠️ Las que un estudio desplegaría y **NO puede revender cerradas** — y ninguna lo dice en su etiqueta de GitHub
+
+| Plataforma | ★ | Licencia real (leída) | Qué bloquea exactamente |
+|---|---|---|---|
+| **Nextcloud** | 37.786 | 🔴 **AGPL-3.0** | **La plataforma de referencia del plano en Europa.** Ofrecerla como servicio modificado obliga a liberar las modificaciones |
+| **ONLYOFFICE Docs** | 7.212 | 🔴 **AGPL-3.0** | Los editores que la mayoría acopla a Nextcloud |
+| **CryptPad** | 8.133 | 🔴 **AGPL-3.0** | Suite cifrada extremo a extremo |
+| **Element / Synapse** | 13.702 / 4.869 | 🔴 **AGPL-3.0** | Mensajería Matrix. **Es la base de Tchap, la mensajería del Estado francés** |
+| **OpenProject** | 18.167 | 🔴 **GPL-3.0** | Gestión de proyectos. ⚠️ **y el slug `openproject/openproject` no existe: es `opf/openproject`** |
+| **Zitadel** | 15.770 | 🔴 **AGPL-3.0** | IAM. **Elegirlo en vez de Keycloak cambia lo que el cliente puede entregar** |
+| **Collabora Online** | 3.416 | **MPL-2.0** por referencia (`COPYING` = 193 B; la API dice `NOASSERTION`) | Menos restrictiva que AGPL, **pero el repo de GitHub es sólo incidencias: el desarrollo está en Gerrit** |
+| ~~**Open WebUI**~~ | 160.755 | 🔴🔴 **NO ES OPEN SOURCE** (`All rights reserved`) | **No desplegar como pieza «abierta» de una pila soberana.** Es el error por defecto del plano |
+
+### 🔵 Y la plataforma con más usuarios del plano, que **no es auditable desde aquí**
+
+**openDesk** (ZenDiS, Alemania): **≈200.000 usuarios** contratados por administraciones 🔵, acuerdo
+marco con **BWI** (fuerzas armadas alemanas) de **7 años** desde el Q2 de 2026 🔵. Empaqueta piezas
+de este mismo tier (Nextcloud, Collabora/ONLYOFFICE, Element, OpenProject…), por lo que **hereda su
+copyleft**. Su código vive en **OpenCoDE**, que **no resuelve desde este entorno**: no pude leer ni
+una licencia suya. ⚠️ **Dos cosas que hay que saber antes de recomendarlo:**
+
+1. **La puerta de entrada es de auditoría, no técnica:** el programa de socios (desde **2026-09-23**)
+   exige **atestación BSI C5 y SEAL Level 3 del European Cloud Sovereignty Framework** 🔵. 🥇 **Eso
+   es exactamente lo que un estudio puede producir, y no es software.**
+2. 🔴 **ZenDiS comunicó el 2026-09-23 la exposición accidental de las claves de firma** de sus
+   imágenes de contenedor y *charts* de Helm en un cambio de CI (dice no conocer compromiso) 🔵.
+   **Para un cliente regulado, la verificación de cadena de suministro de openDesk es un punto de
+   diligencia debida explícito, no una casilla.**
+
+### Cómo customizar con AI sobre esto, sin vender la pieza que no se puede vender
+
+1. 🟢 **Montar la capa agéntica sobre el tier MIT, no sobre el AGPL.** `conversations` (MIT) como
+   cliente, **servidor MCP propio** sobre `docs`/`drive` (hoy sólo existen 4 repos de 0★). El
+   resultado es entregable y cerrado si el cliente lo quiere así.
+2. 🟢 **Si el cliente ya tiene Nextcloud (lo más probable en EMEA pública):** el conector existe y
+   es **AGPL-3.0** (434★). ⇒ **cotizar integración y operación, NO un producto.** El permisivo de ese
+   tier (`elgorro/aiquila`, MIT, 42★, 316 herramientas) es la alternativa si hace falta cerrar.
+3. 🟢 **La identidad decide el resto:** Keycloak (Apache-2.0) + su MCP con licencia
+   (`ChristophEnglisch/…`, 48★, MIT) — **no el de 50★ que no tiene licencia.**
+4. ⚠️ **Lo que fija esto para un encargo:** en este plano **la elección de plataforma ES la elección
+   de modelo de negocio.** Nextcloud/Element/OpenProject ⇒ servicios y operación. La Suite ⇒ producto.
+   **Decidirlo en la primera semana, no en la entrega.**

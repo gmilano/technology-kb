@@ -3504,3 +3504,80 @@ interceptación y vigilancia. ⇒ ***LA MISMA TRANSFERENCIA, ENTRE LAS MISMAS DO
 EN DESARROLLO E ILEGAL EN PRODUCCIÓN.*** 📌 **Es el instrumento más directamente aplicable a una
 empresa de entrega global que encontré en este pase, y su límite es exactamente el momento en que un
 proyecto deja de ser un piloto. Modela la FASE, no sólo el par.**
+
+---
+
+## Pase 34 (2026-12-10) — **la soberanía digital pasó de discurso a línea de presupuesto, y el cuello de botella del plano ya no es el software: es el ENCHUFE AGÉNTICO**
+
+### El movimiento de fondo, con las cifras y sus dueños
+
+🔵 **Ninguna cifra de esta sección es verificable desde este entorno** (sólo resuelve GitHub). Son de
+terceros, vía búsqueda.
+
+| Señal | Valor | Dueño |
+|---|---|---|
+| Gasto mundial en nube soberana 2026 | **80.000 M USD, +35,6 %** | Gartner |
+| Reparto 2026 | **China ≈47.000 M · North America ≈16.000 M** | Gartner |
+| *Geopatriation* (sacar cargas de hiperescala por exposición jurisdiccional) | **<5 % de organizaciones en 2025**, mucho mayor hacia 2030 | Gartner |
+| Gobiernos con pila soberana **híbrida** para 2026 | **55 %** | IDC |
+| Directivos que dicen que la soberanía ganó importancia en 12 meses | **83 %** (n=3.700, 21 países) | Kyndryl |
+| Objetivo UE de usuarios de herramientas abiertas de colaboración | **30 M para 2030** | Estrategia OSS de la Comisión |
+| Paquete de Soberanía Tecnológica UE | **COM(2026) 503**, 2026-06-03 (+ Cloud and AI Development Act, COM(2026) 502) | Comisión Europea — ⚠️ **propuesta, no ley** |
+
+📌 **Y el giro de 2026 que conviene nombrar bien:** *sovereign AI* y *geopatriation* entraron en las
+listas de tendencias de los analistas mayores. **Pero el plano no se mueve por convicción
+tecnológica: se mueve por exposición jurisdiccional.** En EMEA eso es un deber en curso de
+aprobación; en NA es gestión de riesgo del CIO; en APAC es política industrial; en LATAM es, según
+su propio regulador, **capacidad de operación**.
+
+### 🥇🥇🥇 La tendencia que esta KB puede afirmar de primera mano, y las otras no publican
+
+🟢 **Medido hoy:** el despliegue soberano va **tres a cinco órdenes de magnitud por delante de su
+capa agéntica**.
+
+| Lo desplegado | Su capa agéntica |
+|---|---|
+| openDesk, **≈200.000 usuarios**, marco militar de 7 años | **1 repo, 1★** |
+| La Suite `docs`, **17.028★** | **4 repos, 0★ los cuatro** |
+| Nextcloud, **37.786★** | 434★ **pero AGPL-3.0** |
+
+⇒ **La tendencia real de 2026 no es «el sector público adopta código abierto» (eso ya pasó): es que
+el sector público adoptó código abierto Y NADIE LE HA PUESTO AGENTES.** Es el hueco de producto más
+limpio que esta KB ha medido en varios pases, y tiene nombre: **el servidor MCP del documento del
+organismo.**
+
+### La tendencia regional que invierte la intuición
+
+🔵 **Europa tiene el puesto de trabajo y le falta el enchufe; India tiene el enchufe y el modelo.**
+
+- **EMEA**: suites estatales enormes y permisivas (29 de 39 repos MIT) · **cero servidores MCP
+  oficiales** · el agente estatal francés es **cliente** MCP con **un** conector (`data.gouv.fr`).
+- **APAC**: **servidor MCP oficial** del proveedor soberano indio (`sarvamai/sarvam-mcp`, MIT) · **dos
+  LLM fundacionales Apache-2.0** (marzo 2026) 🔵 · **MCP integrado en el portal estadístico
+  nacional** 🔵 · **11 proyectos de IA soberana, más que cualquier país** 🔵 (CNAS).
+- **NA**: el mercado más maduro **sin deber legal** · y su pieza agéntica por defecto
+  (`open-webui`, 160.755★) **no es open source**.
+- **LATAM**: la única definición oficial que nombra el **servicio** y no el artefacto — *«el acceso
+  al código fuente no es suficiente: hace falta dominio técnico efectivo sobre los sistemas críticos
+  de la nube»* 🔵 (Serpro/Convergência Digital, 2026).
+
+### ⚠️ Dos tendencias que NO hay que repetirle a un cliente
+
+1. 🔴 **«La soberanía ahorra dinero».** Las fuentes de este pase dicen lo contrario: las alternativas
+   locales son descritas como **poco atractivas y disruptivas**, y las nubes *air-gapped* con
+   **muchas menos funcionalidades** que sus gemelas públicas. **Vender ahorro aquí es vender una
+   inferencia falsa.**
+2. 🔴 **«Open Source first es la política europea».** **Lo pidió el Parlamento Europeo; la Comisión
+   NO lo adoptó en pleno** — pide a los Estados *fomentar* el código abierto. Y **COM(2026) 503/502
+   son propuestas.** 🔵
+
+### 🔴 Nota de método del pase 34 — y es una limitación de la KB, no un hallazgo del mundo
+
+**Sólo resuelven hosts de GitHub desde este entorno.** No resuelven `gitlab.opencode.de`,
+`opendesk.eu`, `lasuite.numerique.gouv.fr`, `softwarepublico.gov.br` ni `en.wikipedia.org`. ⇒ **los
+dos programas estatales de software más grandes medidos en este pase —openDesk (Alemania, ~200.000
+usuarios) y el Software Público Brasileiro (81 piezas)— están los dos FUERA de GitHub y por tanto
+fuera de toda medición de esta KB.** Cualquier frase de este archivo sobre «cuánto suministro abierto
+tiene un plano» significa **«suministro abierto visible en GitHub»**. En este plano concreto esa
+diferencia **es la mayoría del mundo real**, y la visibilidad en GitHub no mide importancia:
+**mide accesibilidad** — que es, de todos modos, lo que un estudio necesita.

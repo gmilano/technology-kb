@@ -3755,3 +3755,111 @@ dejo: NO lo ejecuté (`G33-6`).**
    registrales por país.** 🔵 **Misma clase de error que `travel` 49 documentó con los convenios de
    conducción y `retail` 33 con los azúcares añadidos: quien venda la inferencia vende algo que no
    puede funcionar.**
+
+---
+
+## Receta del pase 34 — **Puesto de trabajo soberano con agentes, entregable y cerrable**
+
+**Problema.** Un organismo público europeo (o un cliente regulado) ya decidió que su puesto de
+trabajo no puede depender de una jurisdicción ajena. Tiene la suite desplegada y funcionando. Lo que
+no tiene es **que un agente pueda hacer nada con ella** — y la pieza que su equipo iba a instalar
+para conseguirlo, `open-webui`, **no es open source** y le prohíbe entregar lo que construya.
+
+**La decisión que hay que tomar en la primera semana, porque determina el modelo de negocio:**
+
+| Si la suite desplegada es… | Licencia | Entonces el encargo es… |
+|---|---|---|
+| **La Suite numérique** (`docs`, `drive`, `meet`) | **MIT** | ✅ **PRODUCTO.** Se puede empaquetar, re-licenciar y cerrar |
+| **Nextcloud / Element / OpenProject / ONLYOFFICE** | **AGPL-3.0 / GPL-3.0** | ⚠️ **SERVICIOS.** Integración y operación. **No prometer producto** |
+| **openDesk** (ZenDiS) | hereda el copyleft de sus piezas | ⚠️ **EXPEDIENTE.** El entregable es **BSI C5 + SEAL Level 3**, no software |
+
+### Piezas — todas verificadas el 2026-12-10 (licencia leída del fichero, no del badge)
+
+| Rol | Repo | ★ | Licencia |
+|-----|------|---|----------|
+| Documentos y colaboración | [suitenumerique/docs](https://github.com/suitenumerique/docs) | 17.028 | **MIT** (1.125 B, sha `2c4223fd904d`) |
+| Ficheros | [suitenumerique/drive](https://github.com/suitenumerique/drive) | 499 | **MIT** (1.125 B, sha `af74c521400b`) |
+| Videoconferencia | [suitenumerique/meet](https://github.com/suitenumerique/meet) | 2.535 | **MIT** |
+| Hoja de cálculo | [gristlabs/grist-core](https://github.com/gristlabs/grist-core) | 12.179 | **Apache-2.0** (11.351 B) |
+| **Cliente del agente** | [suitenumerique/conversations](https://github.com/suitenumerique/conversations) | 85 | **MIT** (1.125 B) |
+| MCP de la hoja de cálculo | [nic01asFr/mcp-server-grist](https://github.com/nic01asFr/mcp-server-grist) | 57 | **MIT** |
+| Identidad | [keycloak/keycloak](https://github.com/keycloak/keycloak) | 38.323 | **Apache-2.0** |
+| MCP de identidad | [ChristophEnglisch/keycloak-model-context-protocol](https://github.com/ChristophEnglisch/keycloak-model-context-protocol) | 48 | **MIT** |
+| Inferencia local | [ollama/ollama](https://github.com/ollama/ollama) | 189.863 | **MIT** |
+| Inferencia de alto rendimiento | [vllm-project/vllm](https://github.com/vllm-project/vllm) | 98.620 | **Apache-2.0** |
+| Sustrato de nube | [osism/testbed](https://github.com/osism/testbed) | 61 | **Apache-2.0** |
+| Kubernetes gestionado | [gardener/gardener](https://github.com/gardener/gardener) | 3.494 | **Apache-2.0** |
+| Intercambio entre organismos | [eclipse-edc/Connector](https://github.com/eclipse-edc/Connector) | 435 | **Apache-2.0** |
+
+🔴 **Pieza PROHIBIDA en esta receta:** `open-webui/open-webui` (160.755★). Su licencia son **2.819 B**
+que empiezan por `Open WebUI License` y contienen **`All rights reserved`**; la API de GitHub la marca
+`NOASSERTION`, que es **«no sé», no «propietaria»**. **Su reemplazo es `conversations`, y es MIT.**
+
+### Cómo se conecta — y **lo que hay que escribir, porque no existe**
+
+```
+┌──────────────────────────────────────────────────────────────────────┐
+│  conversations (MIT, DINUM)            ← CLIENTE MCP, ya existe      │
+│    · Vercel AI SDK + Pydantic AI                                     │
+│    · hoy tiene UN conector: data.gouv.fr                             │
+└───────────────┬──────────────────────────────────────────────────────┘
+                │ MCP (stdio / HTTP remoto)
+    ┌───────────┴────────────┬──────────────────┬─────────────────────┐
+    ▼                        ▼                  ▼                     ▼
+┌──────────────────┐  ┌──────────────┐  ┌───────────────┐  ┌──────────────────┐
+│ ★ docs-mcp       │  │ mcp-server-  │  │ keycloak-mcp  │  │ opendesk-mcp     │
+│ ENTREGABLE       │  │ grist (57★)  │  │ (48★, MIT)    │  │ (1★, Apache-2.0) │
+│ NO EXISTE aún    │  │ MIT          │  │               │  │ sólo lectura     │
+└────────┬─────────┘  └──────┬───────┘  └──────┬────────┘  └────────┬─────────┘
+         ▼                   ▼                 ▼                    ▼
+   suitenumerique/      grist-core        keycloak            openDesk 🔵
+   docs + drive (MIT)   (Apache-2.0)      (Apache-2.0)        (OpenCoDE)
+         │
+         ▼  inferencia que nunca sale del centro de datos del cliente
+   ollama (MIT)  /  vllm (Apache-2.0)   sobre   gardener + osism/testbed
+```
+
+**Paso a paso.**
+
+1. **`docs-mcp`, el entregable.** Es la pieza que no existe: `docs` tiene **17.028★** y toda su capa
+   agéntica son **4 repos comunitarios con 0★** (`JonasDoebertin/`, `virtUOS/`, `Bone2510/`,
+   `CoopCodeCommun/lasuite-docs-mcp`, **MIT los cuatro** — partir de uno de ellos, no de cero).
+   Herramientas mínimas con tipos: `search_documents`, `read_document`, `list_recent`,
+   `create_document`, `append_section`. **El consumidor ya está escrito, es MIT y lo mantiene un
+   Estado: eso es lo que hace esta receta barata.**
+2. **Conectarlo como *connector*, no como herramienta interna.** `conversations` distingue las dos
+   cosas en `docs/tools.md`: las herramientas se compilan en el repo, **un conector es un servidor
+   MCP remoto que el usuario enciende para sí**. Conectar `docs-mcp` por ahí evita bifurcar el
+   cliente, y por tanto evita heredar su mantenimiento.
+3. **🔴 Endurecer el modelo de confianza, y esto es trabajo de seguridad con alcance acotado.** El
+   repo lo dice con todas las letras: *«the server — not this repository — authors the tool names,
+   descriptions and results that enter the model's context … a connector is trusted about as much as
+   a web page the assistant reads.»* Para `data.gouv.fr` (servicio estatal) lo aceptan tal cual.
+   **Para un conector no estatal, no es aceptable:** hace falta lista blanca de servidores, revisión
+   de las descripciones de herramientas (son texto que entra al contexto del modelo: **superficie de
+   inyección de prompt**) y acotar los resultados. **Reutilizar sus presupuestos de tiempo
+   (`DATAGOUV_CONNECTOR_INIT_TIMEOUT` 5 s, `..._READ_TIMEOUT` 30 s, fallo entregado como resultado
+   fallido y conector no reintentado en el turno): son una base razonada, no una opinión.**
+4. **Identidad primero, no al final.** Keycloak (Apache-2.0) + su MCP **con licencia** (48★, MIT) —
+   **no** `sshaaf/keycloak-mcp-server` (50★, **sin licencia**), que es el que la popularidad pone
+   delante. ProConnect/OIDC es el eje por el que el agente actúa **de parte de** un agente público, y
+   sin eso no hay auditoría de quién pidió qué.
+5. **Inferencia dentro de la jaula.** `ollama` (MIT) para puestos y pilotos, `vllm` (Apache-2.0) para
+   servir de verdad, sobre `gardener` + `osism/testbed`. **Es lo que convierte «IA soberana» en una
+   afirmación verificable en vez de una etiqueta comercial.**
+
+### La regla que más se viola en este plano
+
+🔴 **Se empieza por la interfaz, porque es lo visible — y la interfaz por defecto del plano
+(`open-webui`) hace que todo lo demás sea no entregable.** El orden correcto es: **licencia de la
+suite → modelo de negocio → identidad → servidor MCP → interfaz.** Si se elige la interfaz primero,
+las otras cuatro decisiones quedan tomadas por accidente, y una de ellas (la licencia) **no se puede
+deshacer después de facturar**.
+
+### Variante APAC — **componer en vez de construir**
+
+Si el encargo es indio (o multirregional), la mitad que falta en Europa **ya existe y es permisiva**:
+`sarvamai/sarvam-mcp` (42★, **MIT**, servidor MCP **oficial** del proveedor soberano),
+`sarvamai/skills` (75★, Apache-2.0) y `AI4Bharat/IndicTrans2` (506★, MIT, 22 lenguas oficiales
+— ⚠️ **sin empujar desde 2025-10-03: cotizar mantenimiento**). 📌 **Nadie ha compuesto el puesto de
+trabajo europeo con el enchufe y el modelo indios, y las dos mitades son MIT/Apache.**
