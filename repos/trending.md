@@ -4,6 +4,152 @@ region: Global
 updated: 2026-12-11
 ---
 
+## 2026-12-11 — pase 36: **los modos #72, #73 y #74 de fallo de licencia; `curl` NO distingue bloqueado de inexistente (el control falla igual que lo real); y una conclusión dramática que MI PROPIA SONDA REFUTÓ antes de publicarla**
+
+### ★★★ METROLOGÍA, TODA RE-MEDIDA, CON LOS DOS CONTROLES EN EL MISMO BUCLE
+
+***!!! **NORMALIZADOR: bytes CRUDOS con el salto de línea final; sha256 de los bytes crudos.
+CONTROLES POSITIVOS REPRODUCIDOS BYTE-EXACTOS: `rust-lang/rust` LICENSE-MIT = **1.068 B /
+`b71bd43a069c`** ✅ y `apache/.github` LICENSE = **11.357 B / `c71d239df917`** ✅.
+**Comparable con la flota SIN corrección.** !!!***
+
+🟢 **Corroboración cruzada de KB:** el AGPL-3.0 canónico de `branover/hexgraph` mide **34.523 B**,
+**exactamente el mismo tamaño** que `travel` pasada 51 midió en `galuszkak/ndc-clearance`, otro
+dueño y otra industria. ⚠️ **Los DIGESTS no coinciden y no deben coincidir** (`travel` suprime todo
+el espacio en blanco; esta KB usa bytes crudos). 📌 **Entre normalizadores distintos el TAMAÑO es
+comparable y el digest no. Cítese el tamaño cuando se cruce de KB.**
+
+### 🥇🥇🥇 `T36-1`, EL MÁS IMPORTANTE: **`curl` NO ES UN ORÁCULO DE EXISTENCIA AQUÍ — Y EL CONTROL NO AVISA**
+
+Medí los cuatro orígenes primarios del plano y un **control inventado** en el mismo bucle:
+
+| Host | `curl -sI` | ¿Discrimina? |
+|---|---|---|
+| `eur-lex.europa.eu` | **000 / 403** `connect_rejected` | — |
+| `www.fcc.gov` | **000 / 403** `connect_rejected` | — |
+| `www.imda.gov.sg` | **000 / 403** `connect_rejected` | — |
+| `www.ipa.go.jp` | **000 / 403** `connect_rejected` | — |
+| **`NEGCTL36-does-not-exist-xyzzy.invalid`** (inventado) | **000 / 403** `connect_rejected` | 🔴 **NO** |
+
+🔴🔴 **El control inventado devuelve EXACTAMENTE lo mismo que los cuatro hosts reales.** ⇒ **En este
+entorno `curl` no puede distinguir «bloqueado por política» de «no existe», y por tanto NO PRUEBA
+que una fuente primaria exista.** Las pasadas anteriores diagnosticaron bien la causa (política de
+red, no DNS); **lo que añado es que el control no salva el método: hay que cambiar de instrumento.**
+✅ **El único oráculo de existencia que funciona es `git ls-remote --exit-code <url> HEAD` SIN
+TUBERÍA:** 39 slugs distintos → **rc=0 los 39**; **dos** controles inventados → **rc=128** los dos. **Ése sí discrimina.**
+
+### 🥇🥇 `T36-2`: **QUINTA ACEPCIÓN DEL SILENCIO DEL ÍNDICE — VIVO PERO NO INDEXADO**
+
+`search/repositories` con `q=repo:intel/cve-bin-tool` devuelve **422** («the resources do not exist
+or you do not have permission»). **Pero `git ls-remote` da rc=0 y `raw.githubusercontent.com` me
+sirvió su licencia: `LICENSE.md`, 34.916 B / `33bc26d4498c`, GPL-3.0 en markdown.** ⇒ **El repo
+está VIVO y el índice lo niega.** Y `craigz28/firmwalker` da **el mismo 422** y **rc=128**: muerto
+de verdad. 🔴 **Mismo síntoma, dos realidades opuestas. NO SE DEDUCE MUERTE DE UN 422.**
+📌 Continúa la serie `T34-1`/`T35-2` de esta KB y la lección `T51-5` de `travel` (canonicalizar
+antes de deducir del silencio), **con una acepción nueva**.
+🔧 **`T36-3` (de alcance):** `repos/{owner}/{repo}` está **bloqueado** por el ámbito de la sesión;
+toda metadata tiene que salir de `search/repositories`. ⇒ **Para `intel/cve-bin-tool` NO PUBLICO
+ESTRELLAS: no puedo medirlas. Declararlo es más barato que inventarlo** (`G36-8`).
+
+### 🥇🥇🥇 `T36-4`: **EL ACRÓNIMO DE ESQUEMA CON GUION ESTÁ ENVENENADO — 138 RESULTADOS, 8 DE 8 FALSOS**
+
+`q='JC-STAR'` → **138**. Muestreé los 8 primeros: `rupert-madden-abbott/jcommander-spring-boot-starter`,
+`easy-4-java/jcaptcha-spring-boot-starter`, `apache/casbin-jcasbin-spring-security-starter`,
+`mapleafgo/shiro-jcasbin-spring-boot-starter`… **8/8 FALSOS.** La causa es la tokenización del
+guion: **`jc*` + `star*` casa con `-starter`, que es LA convención de nombre más común de Spring
+Boot.** ⇒ **CUENTA VERDADERA DEL ESQUEMA JAPONÉS EN GITHUB: ≈ 0.**
+⚠️ **Y `q='cybersecurity labelling'` → 170, de los que en 8 muestreados **1 es verdadero**
+(`ying-css/infineon-kits-cls`, 1★, **sin licencia**): GitHub hace AND de dos palabras comunes.
+📌 **REGLA: para un esquema con guion, mide el término desambiguado (`EN 18031` → 13, mayoría
+verdaderos) y NUNCA el acrónimo.**
+
+### 🥇🥇 `T36-5`: **HOMÓNIMO REGIONAL — «CYBER TRUST MARK» ES DE DOS PAÍSES Y DE DOS COSAS**
+
+Los **4** resultados de `Cyber Trust Mark` son del ***Cyber Trust mark* de CSA Singapur**
+(certificación **empresarial**: 22 dominios, 214 cláusulas, 5 niveles), **no** del ***Cyber Trust
+Mark* de la FCC** (etiqueta de **producto** de consumo), cuyo censo es **0**. ⇒ **Un censo ingenuo
+atribuye 4 artefactos de APAC a Norteamérica y concluye lo contrario de la verdad.**
+
+### 🥇🥇🥇 `MODO #72`, NUEVO: **EL CUERPO DE LA LICENCIA ES MIT CANÓNICO Y UN APÉNDICE EXCLUYE EL DATO DE LA CONCESIÓN**
+
+`dextee/sg-cyber-trust-readiness` = **1.368 B / `315dee18b807`**, **Δ+300 B** sobre el MIT de
+control. **Localizado con `SequenceMatcher`:** el cuerpo MIT está **intacto** (sólo línea de título,
+titular y reflujo), y al final hay **302 B añadidos** que dicen, literalmente, que los *datasets* de
+`data/` son identificadores de cláusula extraídos de publicaciones de **CSA Singapur**, «(c) Cyber
+Security Agency of Singapore 2025», y que **«the MIT license above applies to the extraction
+scripts and tooling»**. 🔴🔴 **La concesión MIT cubre el CÓDIGO y NO cubre el DATO — que es
+justamente el activo que un estudio querría (las 214 cláusulas estructuradas).**
+⛔ **Un badge, el campo `license` de la API, un escáner SPDX y hasta un sha256 del CUERPO dirían
+«MIT, limpio», porque el cuerpo ES limpio. Sólo se ve leyendo los bytes DESPUÉS del cuerpo.**
+
+### 🥇🥇 `MODO #73`, NUEVO: **LA LICENCIA POR PUNTERO — `NOASSERTION` QUE SIGNIFICA «CORRECTO», NO «PELIGROSO»**
+
+Cuatro casos medidos, todos con la API diciendo `NOASSERTION`/`NONE` y **todos correctamente
+licenciados**:
+
+| Repo | Fichero | Bytes / sha256[:12] | Licencia REAL |
+|---|---|---|---|
+| `openwrt/openwrt` (29.596★) | `COPYING` | **284 B** · `d7bcdf97912e` | **GPL-2.0-only** (línea SPDX) |
+| `shaofeihuang/cybertrustmark-oscal` | `LICENSE` | **753 B** · `bc3ea0f07ec5` | **Apache-2.0** (forma breve) |
+| `openembedded/openembedded-core` | `LICENSE` | **834 B** · `9b2d9745455e` | **MIT + GPL-2.0-only** (mixta) |
+| `openembedded/bitbake` | `LICENSE` | **1.224 B** · `2b515caef822` | **GPL-2.0** |
+
+🟢 **Y resolví las mixtas por bytes:** los dos repos de OpenEmbedded traen `LICENSE.MIT` =
+**1.286 B / `7557cb18e41b`** y `LICENSE.GPL-2.0-only` = **15.394 B / `5d51b52a4039`**,
+**digests IDÉNTICOS entre ambos repos** ⇒ comparten los textos. 📌 **Para Globant: los *recipes* y
+metadatos son terreno MIT; `bitbake` es GPL-2.0 pero es HERRAMIENTA DE BUILD, no se enlaza en el
+producto ⇒ no contagia al firmware.** ⚠️ **Un umbral del tipo «<2 KB ⇒ no es licencia» da falso en
+los cuatro.** Es el `#70` («términos por referencia») **llevado al caso en que la referencia SÍ
+identifica la licencia de forma suficiente.**
+
+### 🥇🥇🥇 `MODO #74`, NUEVO: **RAMA PRINCIPAL VACIADA — `pushed_at` RECIENTE QUE ES EL COMMIT DE DEFUNCIÓN**
+
+`yoctoproject/poky`: índice dice **484★, `push: 2026-12-03`, licencia `NONE`, `archived: false`,
+`fork: false`, 249.802 KB**. `ls-remote` rc=0. **Todo verdadero y todo engañoso.** Su `README` dice:
+**«The poky repository master branch is no longer being updated»** y remite a clones separados de
+`bitbake`, `openembedded-core`, `meta-yocto` y `yocto-docs`, o a `bitbake-setup`. 🔴🔴 **La rama
+principal fue VACIADA a propósito: por eso 404 en las 52 combinaciones de licencia Y en
+`oe-init-build-env`, `Makefile` y `README.md`.** ⇒ **Un `pushed_at` fresco puede ser el commit que
+DEPRECA el repo. La heurística «¿está mantenido?» se invierte.**
+✅ **Substrato correcto a citar en su lugar:** `openembedded/openembedded-core` (473★) +
+`openembedded/bitbake` (539★) + `openembedded/meta-openembedded` (508★, **MIT**), los tres con
+`push: 2026-12-10/11` y `ls-remote` rc=0.
+
+### 🔴🔴 `T36-6`: **CASI PUBLIQUÉ UNA CONCLUSIÓN DRAMÁTICA Y FALSA. LA REFUTÓ MI PROPIA SONDA.**
+
+Al ver 404 en `README.md`, `Makefile` y las 52 licencias de un repo vivo de 249 MB, **iba a publicar
+que «`raw.githubusercontent.com` puede devolver 404 en TODOS los ficheros de un repo vivo, de modo
+que “52 combos agotados” NO prueba ausencia de licencia»** — una corrección grave al método
+publicado de esta KB y de `travel`. **Antes de escribirla, probé 5 nombres de canario: `master/README`
+devuelve 200.** ⇒ **`raw` funciona perfectamente para `poky`; lo que falla es que `poky` usa
+`README`, no `README.md`.** 📌 **La lección verdadera, más pequeña y más útil: `README.md` NO es un
+canario seguro de liveness de `raw`; hay que probar VARIOS nombres antes de declarar `raw` roto.**
+🟢 **Sonda aplicada a mis 4 veredictos de ausencia — los 4 sirven algo por `raw`, así que las 4
+ausencias de licencia son VÁLIDAS:** `zealience/IoT-Cybersecurity-Compliance`,
+`lk-yje/etsi-agent-framework`, `M64GitHub/WireClaw`, `ying-css/infineon-kits-cls`.
+⚠️ **Lo digo porque es el error más caro que no cometí este pase, y porque la regla «agota 52
+combinaciones» sólo es sólida CON esta sonda delante.**
+
+### 🟢 `T36-7`: **TRES DELTAS LOCALIZADOS, DOS INERTES Y UNO MATERIAL — Y POR ESO EL MATERIAL ES CREÍBLE**
+
+| Repo | Δ | Localización | Veredicto |
+|---|---|---|---|
+| `bkuan001/halo-record` | **+31 B** | `'\n   Copyright 2026 Brian Kuan\n'` en el apéndice Apache | ✅ **INERTE** (es lo que la plantilla manda rellenar) |
+| `beancookie/xiaoclaw` | **+72 B** | título + 2 líneas de titular (Shenzhen Xinzhi) + reflujo | ✅ **INERTE** |
+| `dextee/sg-cyber-trust-readiness` | **+300 B** | 302 B que **excluyen `data/` de la concesión** | 🔴 **MATERIAL (modo #72)** |
+
+📌 **Una regla «digest distinto ⇒ sospechoso» habría marcado los tres igual y no habría distinguido
+el único que importa. LOCALIZAR NO ES OPCIONAL.**
+
+### 🔴 `T36-8`: **EL MAYOR DE SU CATEGORÍA NO ES OPEN SOURCE, Y LA API DICE `NOASSERTION`**
+
+`thingsboard/thingsboard` — **22.776★**, la plataforma IoT más estrellada de todo mi censo — tiene
+`LICENSE` de **6.844 B / `9baf8f3e02ba`** que empieza: *«License text copyright (c) 2020 MariaDB
+Corporation Ab… "Business Source License" is a trademark of MariaDB Corporation Ab.»* ⇒ **BUSL. NO
+ES OPEN SOURCE.** ⚠️ Y `mendersoftware/mender` (1.267★) trae **10.351 B / `d7e8fd4ad053`**:
+Apache-2.0 **«unless indicated otherwise»** — concesión **condicionada**, con las excepciones fuera
+del fichero. **Ninguno de los dos se puede prometer en una propuesta sin leer los bytes.**
+
 ## 2026-12-11 — pase 35: **el modo #71 de fallo de licencia (el fichero existe, es OSI y es DE OTRO), el #70 confirmado en W3C e IETF, y un bucle de liveness SIN CONTROL que publicó 14 MUERTES FALSAS**
 
 ### ★★★ METROLOGÍA, TODA RE-MEDIDA POR MÍ, CON LOS DOS CONTROLES EN EL MISMO BUCLE

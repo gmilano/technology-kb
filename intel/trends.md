@@ -3693,3 +3693,136 @@ señala** — y **`total_count = 0`** en herramientas para **probar** que la res
 desnudo empatando `tdmrep.json`) · **P5 FALSADA EN LA LETRA**: existe `LICENSE.md`, pero son 434 B
 de tres enlaces sin texto de licencia. 📌 **Tres aciertos limpios, un acierto con el instrumento
 roto y un fallo. Lo digo así y no «cuatro de cinco».**
+
+## Pase 36 (2026-12-11) — el plano de la **evidencia de conformidad del dispositivo conectado**: cuatro regiones, **cuatro rutas distintas para la misma firma**, y el orden de severidad es **el inverso** del que supone la industria
+
+## 201. 🥇🥇🥇 **EL ORDEN DE SEVERIDAD ES LATAM > EMEA > APAC > NORTEAMÉRICA, Y ES EL REVERSO DEL ESPERADO**
+
+Medido régimen por régimen, con la **ruta** (quién firma) como criterio y no con el discurso:
+
+| Región | Régimen | ¿Obligatorio? | ¿Autodeclaración? | Tercero obligatorio | Severidad |
+|---|---|---|---|---|---|
+| **LATAM** (Brasil) | Anatel Acto 77/2021 + **Acto 16417/2024** | ✅ **sí** | ❌ **no** | ✅ **organismo designado, laboratorio EN BRASIL** | **4 — la mayor del mundo** |
+| **EMEA** (UE) | Acto Delegado (UE) 2022/30 + EN 18031 | ✅ sí | ✅ sí (Anexo II) | ⚠️ sólo si se activa una **restricción** | 3 |
+| **EMEA** (RU) | PSTI Act | ✅ sí | ✅ sí | ❌ no | 3 |
+| **APAC** (SG) | CLS | ⚠️ **sólo routers** (nivel 1) | ✅ sí | ⚠️ niveles 3-4 | 2 |
+| **APAC** (JP) | JC-STAR | ❌ voluntario | ✅ STAR-1/2 | ⚠️ STAR-3/4 (IPA) | 2 |
+| **North America** (EE. UU.) | FCC Cyber Trust Mark | ❌ voluntario | ❌ **ni eso: no es operativo** | — | **1** |
+| **LATAM** (MX) | — | ❌ sin régimen medido | — | — | 0 |
+
+🥇 **Brasil es la única jurisdicción del mundo donde este deber es a la vez OBLIGATORIO,
+CERTIFICADO POR TERCERO y AUDITADO** (el Acto 16417, de 11-2024, impone auditoría de
+ciberseguridad **desde 2025-11-26**, por organismos designados por Anatel). **Y Estados Unidos, que
+la industria cita como referencia, tiene un programa voluntario que TODAVÍA NO FUNCIONA.**
+📌 **Es la quinta vez que esta KB mide LATAM por delante de su propia narrativa** (pases 15, 19,
+20, 23). **Ya no es una sorpresa: es un patrón, y conviene dejar de presentarlo como hallazgo
+nuevo y empezar a presentarlo como expectativa por defecto.**
+
+## 202. 🥇🥇 **EL REQUISITO BRASILEÑO DE LABORATORIO LOCAL CONVIERTE EL DEBER EN SERVICIO, NO EN SOFTWARE**
+
+Anatel exige **representante legal local** y **ensayo en laboratorio acreditado en Brasil**. ⇒ **Es
+la única región donde el deber genera trabajo FÍSICAMENTE local e inexportable.** 📌 **Para
+Globant LATAM eso no es una barrera: es el foso.** Un competidor remoto no puede prestarlo, y el
+entregable (expediente + auditoría) es exactamente lo que un estudio sabe industrializar.
+
+## 203. 🥇🥇 **LA «RESTRICCIÓN» EUROPEA ES EL ÚNICO INTERRUPTOR DE COSTE DEL PLANO, Y ES DISEÑABLE**
+
+EN 18031-1/-2/-3 se citaron en el DOUE por la **Decisión de Ejecución (UE) 2025/138** (⚠️ las
+fuentes dan **28** y **30 de enero de 2025**: `G36-4`). La presunción de conformidad del **Anexo II
+(autodeclaración)** sólo se sostiene si la norma se aplica **íntegra y sin activar restricción**.
+Las restricciones citadas afectan a la **imposición de contraseña** (cláusulas 6.2.5.1 y 6.2.5.2),
+al **control de acceso parental** en EN 18031-2 y a las **categorías de actualización de seguridad**
+en EN 18031-3 (6.3.2.4). 🥇 **Y la de contraseña se puede EVITAR por diseño** aplicando esas dos
+cláusulas. ⇒ **Una decisión de ingeniería de días mueve al cliente de «autodeclaro» a «pago un
+organismo notificado». Ése es el entregable europeo más barato y de mayor palanca.**
+⚠️ **`G36-4`: las fuentes DISCREPAN sobre si la aplicación parcial manda al organismo notificado el
+producto COMPLETO o sólo el requisito que falla. La diferencia es de coste y no la pude cerrar.**
+
+## 204. 🔴🔴 **EL PROGRAMA ESTADOUNIDENSE NO EXISTE TODAVÍA, Y HAY UNA FECHA A 12 DÍAS**
+
+UL Solutions **se retiró** como administrador líder en 12-2025; la FCC nombró a **ioXt Alliance**
+el **2026-04-13**; al **2026-08-11** los administradores aprobados condicionalmente **seguían sin
+poder autorizar el uso de la etiqueta**; aviso público **2026-10-27**, *Federal Register*
+**2026-11-23**, **comentarios hasta 2026-12-23** y réplicas **2027-01-07**; se propone renovación
+cada **3 años** frente a los **5** pedidos por la industria, con etiqueta + **código QR**.
+**Ningún producto la lleva.** 📌 **En Norteamérica no se vende «cumplimiento» —no hay qué cumplir—:
+se vende PREPARACIÓN y, si el cliente fabrica, **una comparecencia en el expediente abierto**.
+⚠️ **Decir «cumplimiento del Cyber Trust Mark» en una propuesta estadounidense es FALSO y se cae en
+la primera pregunta.**
+
+## 205. 🥇🥇 **APAC ES LA ÚNICA REGIÓN DEL MUNDO CON RECONOCIMIENTO MUTUO, Y ESO CAMBIA EL PRECIO POR MERCADO**
+
+**El reconocimiento mutuo entre el CLS de Singapur y el JC-STAR japonés rige desde el
+2026-06-01.** ⇒ **Un artefacto sirve a dos mercados.** Compárese: en la UE un expediente sirve a
+**todo** el mercado único (marcado CE); en APAC **uno sirve a dos** países; en Norteamérica
+**ninguno sirve para nada todavía**; en Brasil el expediente **no es exportable** (laboratorio
+local). 📌 **El coste por mercado atendido es, de menor a mayor: EMEA ≪ APAC < LATAM, y
+Norteamérica no está en la escala.** Esto —y no el rigor— es lo que debe ordenar en qué orden
+aborda un fabricante sus certificaciones.
+
+## 206. 🔵 **APAC TIENE ADEMÁS DOS CAPAS VOLUNTARIAS GRANDES, Y UNA ES INDIA**
+
+Singapur: CLS con **4 niveles**, lanzado en **10-2020** (el primero de APAC), obligatorio en
+**nivel 1 para routers residenciales** y **subiendo a nivel 2 para finales de 2027**; **870
+productos etiquetados** a mediados de 02-2026. Japón: **JC-STAR** abrió solicitudes el
+**2025-03-25**, con **STAR-1/2 autodeclarados** y **STAR-3/4 certificados por IPA** con informe de
+tercero; **más de 1.500 modelos** con STAR-1 en 07-2026. India: **TEC 31318:2025** (*Code of
+Practice*, **voluntario**, 21 provisiones, **sigue a ETSI EN 303 645**) y, por separado,
+**ComSec/MTCTE obligatorio para routers IP y CPE Wi-Fi**, con ITSAR de **4 niveles**.
+⚠️ **`G36-5`: la fecha de publicación de los requisitos STAR-3 tiene TRES valores en conflicto
+(6-02, 12-06 y 13-07 de 2026).** ⚠️ **`G36-2`: China NO MEDIDA.**
+
+## 207. 🔴 **EL RESTO DE LATAM ES UN CERO MEDIDO, NO UN SILENCIO**
+
+Busqué explícitamente México, Argentina y Chile: **ninguno tiene régimen de certificación de
+ciberseguridad de dispositivo**. México no tiene ley de ciberseguridad (la Ley General seguía
+**pendiente en el Congreso** a finales de 10-2026), no tiene legislación específica de IoT y sólo
+cuenta con la **NMX-I-1362-NYCE-2021, voluntaria**; el IFT fue disuelto y sustituido por la **CRT**.
+Chile tiene la **Ley 21.663** en vigor, pero su certificación obligatoria alcanza a **«operadores de
+importancia vital»**, no a productos, y **SUBTEL pasó a autodeclaración** para la mayoría de los
+SRD en 02-2026. Argentina: la reforma **RAMATEL de ENACOM** no surte pleno efecto hasta el
+**2026-09-01**, y es de radio, no de ciberseguridad. 📌 **Brasil NO representa a LATAM en este
+plano: es la excepción de la región, y venderlo como estándar regional es un error de hecho.**
+
+## 208. 🔴🔴 **EL TAMAÑO DE MERCADO DEL PLANO NO EXISTE, Y EL ADYACENTE SE DISPERSA 5 VECES**
+
+**Ninguna** de las seis casas consultadas desglosa el gasto en **ensayo y certificación de
+conformidad**. Y el mercado adyacente («IoT security»), **mismo año base 2026**, se publica así:
+**Mordor 11,66 MM USD · TBRC 14,86 · Coherent 35,25 · Grand View 53,3 · Fortune 58,35** ⇒
+**dispersión de 5,0× en el mismo año**, porque cada casa define el alcance distinto. El único
+segmento acotado que encontré, *IoT certificate lifecycle management*, da **1,67 MM USD (2026)** y
+**no es este plano**. 📌 **CÍTESE EL RANGO CON SU ALCANCE, O NADA.** (`G36-6`)
+
+## Citability & gaps — addendum del pase 36 (2026-12-11): **12 brechas, `G36-1..G36-12`, contiguas**
+
+| # | Brecha | Consecuencia |
+|---|---|---|
+| **`G36-1`** | 🔴🔴 **Ninguna fuente primaria alcanzable en las 4 regiones**: `eur-lex.europa.eu`, `www.fcc.gov`, `www.imda.gov.sg` y `www.ipa.go.jp` dan **403 `connect_rejected`** por `curl` y **ENOTFOUND** por WebFetch. **Decimotercera pasada consecutiva de la flota.** | **TODA** fecha, artículo, cláusula y umbral de este pase es **SECUNDARIO** |
+| **`G36-2`** | **China no medida** (normas GB de IoT) | APAC se sostiene sobre SG + JP + IN |
+| **`G36-3`** | 🔴 El presunto **Reglamento Delegado (UE) 2026/339** que **derogaría** el acto RED no se pudo confirmar, y las fuentes discrepan sobre si el régimen RED sigue vigente hasta el **2027-12-11** (aplicación plena del CRA) | **LA PREGUNTA EMEA DE MÁS VALOR PARA EL PASE 37.** No cotizar Europa sin leer el DOUE |
+| **`G36-4`** | Fecha de cita de EN 18031 en conflicto (**28** vs **30** de 01-2025); y **no se cerró** si la aplicación parcial manda al organismo notificado el producto completo o sólo el requisito que falla | Afecta directamente al **coste** del entregable europeo |
+| **`G36-5`** | Fecha de publicación de STAR-3 con **tres** valores en conflicto | No fijar hitos japoneses |
+| **`G36-6`** | **Sin gasto publicado en ensayo/certificación** por ninguna de 6 casas; el mercado adyacente se dispersa **5,0×** | **Sin TAM del plano** |
+| **`G36-7`** | Conflicto de año en el acto marco de Anatel (**2436/2021** vs **2436/2023**); texto vigente del Acto 77 no leído | No citar Brasil al artículo |
+| **`G36-8`** | ★ de `intel/cve-bin-tool` **no medibles** (el índice niega el repo; `ls-remote` lo prueba vivo) | **No publico estrellas** en esa fila |
+| **`G36-9`** | **África subsahariana y Oriente Medio no alcanzados**, decimotercera pasada consecutiva | — |
+| **`G36-10`** | Resultado de la revisión de Singapur sobre **cámaras IP** (01-2026) desconocido | El ámbito obligatorio de SG puede crecer |
+| **`G36-11`** | Nombre real del fichero de licencia de `poky` **no resuelto** (52 nombres + 7 rutas extra, todos 404) | Publico **«sin licencia en los nombres convencionales»**, NO «sin licencia» |
+| **`G36-12`** | **No ejecuté código contra ninguna herramienta de firmware** (sin arnés de runtime); Home Assistant y EdgeX **no medidos** | Sin verificación de ejecución del tier de análisis |
+
+### Grados de fuente — pase 36
+
+- 🟢 **PRIMARIO (medición propia, reproducible), con las cuentas exactas:** **37 ficheros de
+  licencia leídos por BYTES** con sha256 (barrido de 4 ramas × 13 nombres, más 7 rutas extra para
+  `poky` y 4 para OpenEmbedded) y **5 ausencias declaradas** —`IoT-Cybersecurity-Compliance`,
+  `etsi-agent-framework`, `WireClaw`, `infineon-kits-cls`, `poky`— **cada una tras la sonda de
+  liveness de `raw`** (`T36-6`); existencia por **`git ls-remote --exit-code` sin tubería**
+  (**39/39 vivos**, con **DOS** controles inventados a **rc=128**); **22 consultas** a
+  `search/repositories` (**20 reales + 2 controles inventados, los dos a 0**); **3 deltas de
+  licencia localizados con `SequenceMatcher`** (2 inertes, 1 material); y **25 aserciones
+  ejecutadas + 6 controles negativos** en `compose/pase36_conformity_gate_test.py`.
+  **Los dos controles positivos de esta KB reproducidos BYTE-EXACTOS**
+  (`rust-lang/rust` 1.068 B · `b71bd43a069c`; `apache/.github` 11.357 B · `c71d239df917`).
+- 🔵 **SECUNDARIO (blogs de cumplimiento, despachos, prensa técnica):** **todo** el contenido
+  normativo — fechas, artículos, cláusulas, niveles, recuentos de productos etiquetados y cifras de
+  mercado. **Ver `G36-1`: no hay una sola fuente primaria en este pase.**

@@ -1687,3 +1687,54 @@ en `verticals/solutions.md`, y su licencia es el hallazgo `T35-3`.
 📌 **Lo que esto significa para el estudio:** el cliente que deba acreditar el art. 53(1)(c) **no
 tiene de dónde partir**. No es que la herramienta sea inmadura: **no existe**. Es el hueco más
 limpio que esta KB ha medido en 35 pases, y es un hueco de **auditoría**, no de bloqueo.
+
+## Pase 36 (2026-12-11) — el plano de la **evidencia de conformidad del dispositivo conectado**: **8 filas reales, el mayor (218★) SIN LICENCIA, el único de seguridad de firmware es AGPL, y la etiqueta de Norteamérica tiene CERO artefactos**
+
+> **El plano.** Cuatro regímenes obligan hoy a *acreditar* que el software de un dispositivo
+> conectado es seguro: el **Acto Delegado (UE) 2022/30** sobre los art. 3(3)(d)(e)(f) de la RED
+> (obligatorio desde **2025-08-01**, norma armonizada **EN 18031-1/-2/-3**), la **PSTI Act**
+> británica (**2024-04-29**, *statement of compliance* con retención de **10 años**), el
+> **Cyber Trust Mark** de la FCC (**voluntario y TODAVÍA NO OPERATIVO**) y, en LATAM, el **Acto
+> 77/2021 de Anatel** más el **Acto 16417/2024** que impone **auditoría de ciberseguridad
+> obligatoria desde 2025-11-26**. **La pregunta de este tier:** *¿hay agentes que produzcan la
+> evidencia, o sólo agentes que escriban el firmware?*
+>
+> 🟢 **Instrumento.** `gh api repos/{owner}/{repo}` sigue vedado (`T36-3`); metadata por
+> `search/repositories`, licencias por **bytes crudos** desde `raw.githubusercontent.com` con los
+> **dos controles positivos de esta KB reproducidos byte-exactos**, y existencia por
+> **`git ls-remote --exit-code` SIN TUBERÍA** — **39/39 vivos, 2 controles inventados a rc=128**.
+> ⚠️ **`curl` NO sirve de oráculo de existencia en este entorno: el control inventado devuelve 403
+> igual que los cuatro orígenes primarios reales (`T36-1`).**
+
+### Las 8 filas, ordenadas por estrellas — y la lectura está en la última columna
+
+| Agente | Repo | ★ | Licencia (bytes · sha256[:12]) | Qué hace, y la reserva |
+|---|---|---|---|---|
+| **WireClaw** | [M64GitHub/WireClaw](https://github.com/M64GitHub/WireClaw) | **218** | ⛔ **SIN FICHERO DE LICENCIA** (52 combos agotados **con sonda de liveness de `raw` delante**) | Agente de IA en ESP32 con memoria persistente y motor de reglas offline. 🔴 **El mayor del plano y el único inservible. Sin licencia no entra en una propuesta** |
+| **halo-record** | [bkuan001/halo-record](https://github.com/bkuan001/halo-record) | 86 | ✅ **Apache-2.0** (11.388 B · `764be6587321`) | Rastros de auditoría a prueba de manipulación para agentes: *Runtime Records* encadenados por hash, sin dependencias. 🥇 **La pieza más cercana a «evidencia» de toda la lista, y es permisiva.** Δ+31 B **localizado e INERTE** (línea de copyright del apéndice Apache) |
+| **STM32 AutoDebug Universal Kit** | [TaoCosmo-Dev/STM32_AutoDebug_Universal_Kit](https://github.com/TaoCosmo-Dev/STM32_AutoDebug_Universal_Kit) | 84 | ✅ **MIT** (1.095 B · `83fc3917a739`) | Ciclo cerrado compilar→flashear→verificar en placa para un agente de código, con el fallo localizado a la línea fuente. Útil como **evidencia de prueba**, no de conformidad |
+| **embedded-review** | [ylongw/embedded-review](https://github.com/ylongw/embedded-review) | 57 | ✅ **MIT** (1.070 B · `e0512e5fdf9c`) | *Skill* de revisión de código embebido para agentes: seguridad de memoria, corrección de interrupciones. **Lo más parecido a un control previo al expediente técnico** |
+| **xiaoclaw** | [beancookie/xiaoclaw](https://github.com/beancookie/xiaoclaw) | 52 | ✅ **MIT** (1.140 B · `0a5a839033bf`) | Agente local sobre ESP32-S3 con despertar por voz offline. Δ+72 B **localizado e INERTE** (título + 2 líneas de titular, Shenzhen Xinzhi) |
+| **aix-skills** | [easyzoom/aix-skills](https://github.com/easyzoom/aix-skills) | 43 | ✅ **MIT** (1.063 B · `bd3f6b7d18af`) | *Agent Skills* reutilizables para sistemas embebidos, depuración de MCU y flujos de firmware |
+| **Mklink AI Probe** | [su5176/Mklink-AI-Probe](https://github.com/su5176/Mklink-AI-Probe) | 38 | ✅ **MIT** (1.066 B · `3fadc76e084b`) | CLI de depuración embebida todo-en-uno para Cortex-M |
+| **hexgraph** | [branover/hexgraph](https://github.com/branover/hexgraph) | 22 | ⚠️ **AGPL-3.0** (34.523 B · `0d96a4ff68ad`) | 🥇 **El ÚNICO agente de SEGURIDAD de firmware del censo**: descompila y razona sobre binarios y firmware para investigación de vulnerabilidades, autoalojado. 🔴 **AGPL: no entregable dentro del producto del cliente; sólo como servicio operado por nosotros** |
+
+⚠️ **La fila que NO pongo porque ya está en esta KB:** `adsumnetworks/Adsum-IoT-Coder` (28★,
+Apache-2.0, agente de codificación para firmware ESP32/Nordic) — **4 menciones previas, comprobado
+antes de escribir.** Y la que no pongo porque es de plano vecino: `apisec-inc/mcp-audit` (168★,
+✅ MIT 1.063 B · `0188cdf17d4d`), que audita configuraciones MCP, no dispositivos.
+
+### 🔴 La asimetría que ordena el pase: **siete de ocho sirven a quien ESCRIBE el firmware, ninguno a quien lo FIRMA**
+
+De las 8 filas, **6 son de productividad del desarrollador de firmware** (compilar, flashear,
+depurar, revisar), **1 es de rastro de auditoría genérico** (`halo-record`) y **1 es de seguridad
+de binarios** (`hexgraph`, AGPL). **CERO producen el artefacto que los cuatro regímenes piden**:
+una declaración de conformidad, un *statement of compliance*, una etiqueta o un informe de
+auditoría.
+
+📌 **Y la causa es de incentivos, no de dificultad:** el que puede correr el analizador es el
+ingeniero, y el que responde por la firma es el representante legal del fabricante — **y el
+ingeniero no tiene delante el formulario.** Es la misma estructura que `travel` pasada 51 midió en
+el *gate* de buceo, **pero el cociente aquí es de DOS órdenes de magnitud (1.351 : 13), no de
+tres o cuatro** — porque en Europa el deber es **obligatorio y su alternativa tiene precio**, así
+que alguien terminó escribiendo la plantilla. **Ver `P36-1` en `compose/predicciones_pase36.md`.**

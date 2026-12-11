@@ -2657,3 +2657,83 @@ nombre del dominio; aquí el señuelo es **una licencia auténtica que pertenece
 🔵 **Y el resultado material importa: la licencia real es COPYLEFT (GPL-2.0-or-later)**, de modo que
 las tres sondas se reparten entre «no sé», «MIT/BSD de otro» y «GPL». **La única que un estudio
 puede usar es la tercera.**
+
+## Substrato del plano de la **evidencia de conformidad del dispositivo conectado** (36.ª pase, 2026-12-11)
+
+> **La capa difícil ya está construida y es GRANDE — pero su licencia está partida justo donde
+> duele.** 6 filas de **análisis** (lo que lee el firmware) y 4 de **evidencia** (lo que produce el
+> papel). El cociente entre censos es **1.351 : 13 ≈ 104×**. Todas las licencias **leídas por
+> bytes**, con los dos controles positivos de esta KB reproducidos byte-exactos en el mismo bucle,
+> y existencia por `git ls-remote --exit-code` **sin tubería** (39/39 vivos, 2 controles a rc=128).
+
+### 🔬 Tier de ANÁLISIS — lo que puede LEER el firmware (6 filas reales)
+
+| Repo | ★ | Licencia (bytes · sha256[:12]) | Qué aporta al plano | Reserva |
+|---|---|---|---|---|
+| [ReFirmLabs/binwalk](https://github.com/ReFirmLabs/binwalk) | **14.786** | ✅ **MIT** (1.065 B · `479efc8ae548`) | El extractor/analizador de firmware de referencia. Reescrito en Rust | ✅ **La pieza grande del plano es PERMISIVA.** Último push 2026-08-11 |
+| [qilingframework/qiling](https://github.com/qilingframework/qiling) | **6.214** | ⚠️ **GPL-2.0** (17.992 B · `6f04ae8364d0`) | Emulación de binarios: ejecuta firmware sin el dispositivo | 🔴 Copyleft fuerte; úsese como herramienta, no enlazado |
+| [e-m-b-a/emba](https://github.com/e-m-b-a/emba) | **3.801** | ⚠️ **GPL-3.0** (35.144 B · `8778fd73149f`) | El analizador de firmware más completo para SBOM + CVE + *hardening* | 🔴 GPL-3.0. Push **2026-12-11** (vivísimo) |
+| [onekey-sec/unblob](https://github.com/onekey-sec/unblob) | **2.677** | ✅ **MIT** (1.068 B · `67303bbde385`) | Extractor de formatos con precisión por *chunk*; mejor que binwalk en formatos raros | ✅ Permisivo. Push 2026-12-11 |
+| [fkie-cad/FACT_core](https://github.com/fkie-cad/FACT_core) | **1.481** | ⚠️ **GPL-3.0** (35.141 B · `589ed823e9a8`) | Plataforma de análisis con interfaz y base de datos (del Fraunhofer FKIE) | 🔴 GPL-3.0 |
+| [intel/cve-bin-tool](https://github.com/intel/cve-bin-tool) | **no medible** | ⚠️ **GPL-3.0** (`LICENSE.md` 34.916 B · `33bc26d4498c`) | Encuentra componentes vulnerables en binarios; genera SBOM | 🔴🔴 **El índice de GitHub NIEGA este repo (422) y `ls-remote` dice rc=0: está VIVO.** Leí su licencia por bytes. **NO publico estrellas porque no puedo medirlas** (`G36-8`, `T36-2`) |
+
+📌 **El resultado de licencia, y es el inverso del de `travel` pasada 51:** allí la capa difícil era
+permisiva y la UI contagiosa. **Aquí los dos EXTREMOS son MIT** (`binwalk` 14.786★, `unblob` 2.677★)
+**y todo el medio es GPL** (`qiling`, `emba`, `FACT_core`, `cve-bin-tool`). ⇒ **Se puede construir
+un producto cerrado sobre extracción, y NO se puede sobre el análisis con juicio.** El estudio que
+quiera entregar análisis cerrado tiene que **reimplementar la capa de juicio**, no integrarla.
+
+### 📜 Tier de EVIDENCIA — lo que puede PRODUCIR el papel (4 filas reales, y son diminutas)
+
+| Repo | ★ | Licencia (bytes · sha256[:12]) | Qué aporta | Reserva |
+|---|---|---|---|---|
+| [zealience/IoT-Cybersecurity-Compliance](https://github.com/zealience/IoT-Cybersecurity-Compliance) | **145** | ⛔ **SIN FICHERO DE LICENCIA** (52 combos, **con sonda de liveness de `raw` delante** — `T36-6`) | Plantillas de **documentación técnica y plan de prueba** de EN 18031 | 🔴 **El mayor del tier y no se puede reutilizar.** Es exactamente el artefacto que el cliente necesita |
+| [zealience/en18031-vulnerability-documentation](https://github.com/zealience/en18031-vulnerability-documentation) | 18 | ✅ **MIT** (1.093 B · `84955c1592f1`, © 2025 Zealience GmbH) | Script Python que demuestra conformidad con **GEC-1** de EN 18031 | ✅ **La única pieza de evidencia PERMISIVA y específica del deber europeo.** Punto de partida real |
+| [BSI-Bund/ConformXpert](https://github.com/BSI-Bund/ConformXpert) | 4 | ⚠️ **EUPL-1.2** (13.827 B · `6fc9e709ccbf`) | Evaluación de conformidad de IoT de consumo contra **ETSI EN 303 645** | 🥇 **El ÚNICO artefacto publicado por un ESTADO en todo el plano** (oficina federal alemana). 🔴 **EUPL-1.2 es copyleft, no permisiva** |
+| [inovasense/en18031-checklist](https://github.com/inovasense/en18031-checklist) | 1 | ✅ **CC0-1.0** (7.048 B · `a2010f343487`) | Lista de comprobación de hardware y documentación previa a certificación | ✅ **Dominio público**: reutilizable sin condición. Diminuto pero limpio |
+
+⚠️ **Las dos filas que NO pongo como evidencia utilizable, y por qué importan:**
+`lk-yje/etsi-agent-framework` (25★) **no tiene fichero de licencia** (52 combos, sonda delante), y
+**`dextee/sg-cyber-trust-readiness` es la trampa del pase**: su MIT es canónico en el cuerpo y un
+apéndice de **302 B excluye `data/` de la concesión** — las 214 cláusulas estructuradas, que son el
+activo, **no están licenciadas** (**modo #72**, ver `repos/trending.md`).
+
+### 🔧 El substrato de BUILD, corregido — y es una corrección de hecho, no de matiz
+
+⛔ **NO citar `yoctoproject/poky`.** El índice dice 484★, `push: 2026-12-03`, `archived: false`,
+249.802 KB — **y su rama principal está VACIADA**: el `README` dice literalmente *«The poky
+repository master branch is no longer being updated»*. **Ese `pushed_at` fresco es el commit de
+defunción** (**modo #74**).
+
+✅ **El substrato correcto, medido hoy:**
+
+| Repo | ★ | Licencia (bytes · sha256[:12]) | Nota |
+|---|---|---|---|
+| [openembedded/bitbake](https://github.com/openembedded/bitbake) | 539 | **GPL-2.0** (puntero 1.224 B · `2b515caef822`) | Motor de build. **GPL pero es HERRAMIENTA: no se enlaza en el producto ⇒ no contagia al firmware** |
+| [openembedded/openembedded-core](https://github.com/openembedded/openembedded-core) | 473 | **MIT + GPL-2.0-only** (puntero 834 B · `9b2d9745455e`) | Metadatos y *recipes*. `LICENSE.MIT` = **1.286 B · `7557cb18e41b`**; `LICENSE.GPL-2.0-only` = **15.394 B · `5d51b52a4039`** |
+| [openembedded/meta-openembedded](https://github.com/openembedded/meta-openembedded) | 508 | ✅ **MIT** | Capas adicionales |
+
+🟢 **Los dos repos de OpenEmbedded traen los MISMOS digests de `LICENSE.MIT` y
+`LICENSE.GPL-2.0-only`** ⇒ comparten los textos, medido, no supuesto. 📌 **Para el estudio: lo que
+Globant escribe (recipes, capas, metadatos) cae en terreno MIT; lo GPL es la maquinaria de build.**
+
+### 🔵 Censo, con sus falsos positivos declarados
+
+| Consulta | `total_count` | Verdaderos (muestreo) |
+|---|---|---|
+| `firmware analysis` | **1.351** | mayoría |
+| `firmware security` | **1.223** | mayoría |
+| `binwalk` | **320** | mayoría |
+| `firmware emulation` | **293** | mayoría |
+| `IoT security scanner` | **126** | mayoría |
+| `EN 18031` | **13** | **mayoría verdaderos** (el término desambiguado funciona) |
+| `IoT security baseline` | **11** | parcial |
+| `EN 303 645` | **10** | mayoría |
+| `declaration of conformity` | 26 | no del plano en su mayoría |
+| `Cyber Trust Mark` | **4** | 🔴 **0 de Norteamérica — los 4 son de Singapur** (`T36-5`) |
+| `PSTI compliance` | **2** | — |
+| `statement of compliance IoT` | **0** | — |
+| **`FCC cyber trust mark IoT label`** | **0** | — |
+| `JC-STAR` | 138 | 🔴 **0 de 8 muestreados** (`-starter` de Spring Boot, `T36-4`) |
+| `cybersecurity labelling` | 170 | 🔴 **1 de 8 muestreados** |
+| **controles inventados** ×2 | **0** | ✅ |

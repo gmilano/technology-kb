@@ -3981,3 +3981,214 @@ registro append-only), más:
 - ⛔ **Tratar `llms.txt` como un formato de reserva.** Va **en dirección contraria**: invita.
 - ⛔ **Fiarse del badge de GitHub en este plano.** De 14 filas, el badge dijo `NULL` en una cuya
   licencia real es **GPL-2.0-or-later** y `NOASSERTION` en dos que no tienen texto de licencia.
+
+## Pase 36 (2026-12-11) — recetas del plano de la evidencia de conformidad del dispositivo conectado (P073-P076)
+
+> **Las cuatro recetas salen de un solo hecho medido:** el censo de **análisis** de firmware es
+> **1.351** y el de **evidencia** es **13** (≈104×), y los cuatro regímenes regionales piden
+> **evidencia**. Las piezas de análisis existen y son grandes; **lo que falta es el papel**.
+> ⚠️ **Todas las fechas y cláusulas normativas son SECUNDARIAS** (`G36-1`).
+
+## Receta 73 — **El motor de ruta de conformidad: qué firma el cliente en cada mercado, y es la única receta del plano que ya está EJECUTADA** *(nueva, pase 36 — las cuatro regiones)*
+
+**El problema.** Un fabricante con un solo producto se enfrenta a **cuatro rutas distintas** para la
+misma firma, y la pregunta que de verdad decide el presupuesto no es «¿cumplo?» sino **«¿puedo
+autodeclarar o tengo que pagar un tercero?»**. Nadie entrega eso hoy.
+
+**Las piezas.**
+1. **La tabla de parámetros por jurisdicción**, versionada **por autoridad** y nunca como constante
+   (7 mercados: UE, RU, EE. UU., SG, JP, BR, MX).
+2. **El motor de decisión**: `route(market, internet_connected, is_router, restriction_triggered)`
+   → `{duty, route, artifact, body, why}`.
+3. **El escalón de severidad** `strictness(market)` → 0-4, que es lo que ordena en qué orden
+   certifica el cliente.
+
+**Cómo se conecta.** El motor se alimenta de tres respuestas del equipo de producto (¿conectado a
+internet? ¿es router? ¿activa alguna restricción de EN 18031?) y devuelve, por mercado, **la ruta y
+el artefacto debido**. No necesita datos del dispositivo: necesita **tres booleanos**.
+
+🥇🥇 **EJECUTADA, NO PROPUESTA.** Los dos ficheros van en este repo:
+**`compose/pase36_conformity_gate.py`** (el motor) y
+**`compose/pase36_conformity_gate_test.py`** (el arnés).
+`cd compose && python3 -I pase36_conformity_gate_test.py` → **PASS=25, FAIL=0**, sobre **7
+jurisdicciones, 3 perfiles de producto y 4 casos frontera**, **más 6 CONTROLES NEGATIVOS que fallan
+cada uno con su propio diagnóstico correcto**:
+
+| Control negativo | Diagnóstico obtenido |
+|---|---|
+| mercado inexistente | `KeyError: unknown market 'ZZ'` |
+| **deriva de región `"Latam"`** | `ValueError: region 'Latam' outside closed vocabulary` |
+| **deriva de región `"Brazil"`** | `ValueError: region 'Brazil' outside closed vocabulary` |
+| clave de mercado nula | `KeyError: unknown market None` |
+| **afirmar que EE. UU. es más estricto que Brasil** | `AssertionError: US is not stricter than BR` |
+| **afirmar que EE. UU. tiene artefacto que entregar** | `AssertionError: US has no artifact to ship` |
+
+📌 **Las dos derivas de región son exactamente el defecto que la tarea de la flota advierte**
+(`"Latam"`, `"Brazil"` y `"Europe"` como cubos propios que rompen el filtro), y **el vocabulario
+cerrado de cinco valores está asertado en el código**, no confiado a la disciplina del redactor.
+⚠️ **UN TEST QUE NUNCA FALLA NO ES UN TEST: inyecté las mutaciones y cada una falla por su motivo.**
+
+**Qué NO prometer.** ⛔ Que el motor diga si el producto **cumple**: dice **qué ruta y qué artefacto
+corresponden**. El juicio técnico sigue siendo del laboratorio. ⛔ Que los parámetros sean
+primarios: **son secundarios** (`G36-1`), y la tabla lleva la fecha y la autoridad de cada uno.
+
+## Receta 74 — **La auditoría de restricciones de EN 18031: días de trabajo, resultado binario, y el mayor ahorro del plano** *(nueva, pase 36 — EMEA)*
+
+**El problema.** La presunción de conformidad por el **Anexo II (autodeclaración)** sólo se sostiene
+si EN 18031 se aplica **íntegra y sin activar restricción**. Si se activa, el cliente va a
+**organismo notificado** y el coste y el calendario cambian de orden de magnitud. **Casi nadie sabe
+en qué lado está.**
+
+**Las piezas.**
+1. **`inovasense/en18031-checklist`** — [repo](https://github.com/inovasense/en18031-checklist),
+   **CC0-1.0** (7.048 B · `a2010f343487`): dominio público, reutilizable sin condición. Es el
+   esqueleto de la lista previa a certificación.
+2. **`zealience/en18031-vulnerability-documentation`** —
+   [repo](https://github.com/zealience/en18031-vulnerability-documentation), ✅ **MIT** (1.093 B ·
+   `84955c1592f1`): script Python que produce la evidencia de **GEC-1**. **La única pieza permisiva
+   y específica del deber europeo.**
+3. **`BSI-Bund/ConformXpert`** — [repo](https://github.com/BSI-Bund/ConformXpert), ⚠️ **EUPL-1.2**
+   (13.827 B · `6fc9e709ccbf`): evaluación contra **ETSI EN 303 645**, publicada por la oficina
+   federal alemana. **Úsese como referencia de criterio; NO empaquetar en cerrado sin analizar la
+   EUPL.**
+4. **`ReFirmLabs/binwalk`** ✅ MIT (1.065 B · `479efc8ae548`) + **`onekey-sec/unblob`** ✅ MIT
+   (1.068 B · `67303bbde385`) para extraer el firmware y localizar las contraseñas por defecto y
+   los mecanismos de actualización que las cláusulas exigen.
+
+**Cómo se conecta.** `unblob`/`binwalk` extraen → la lista CC0 enumera las cláusulas → **el foco va
+a las TRES restricciones que deciden la ruta**: imposición de contraseña (**6.2.5.1** y **6.2.5.2**),
+control de acceso parental (EN 18031-2) y categorías de actualización de seguridad (**6.3.2.4** de
+EN 18031-3) → el script MIT produce la documentación de GEC-1.
+
+🥇 **El hallazgo que la hace rentable: la restricción de contraseña se puede EVITAR POR DISEÑO**
+aplicando esas dos cláusulas y eliminando la vía opcional «sin contraseña». ⇒ **Un cambio de
+ingeniería de días mueve al cliente de «pago organismo notificado» a «autodeclaro».** Ése es el
+entregable, y se puede cotizar por el ahorro.
+
+**Qué NO prometer.** ⛔ Que la aplicación parcial manda al organismo notificado **sólo el requisito
+que falla**: **las fuentes DISCREPAN** y la otra lectura manda el producto completo (`G36-4`).
+**Decir cuál aplica sin leer la guía oficial es exponerse.** ⛔ Un calendario plurianual europeo:
+el presunto **Reglamento Delegado (UE) 2026/339** derogaría el acto y el CRA aplicaría plenamente
+desde el **2027-12-11**, **sin confirmar** (`G36-3`).
+
+## Receta 75 — **El expediente de doble mercado de APAC, y es la única receta del mundo que se amortiza dos veces** *(nueva, pase 36 — APAC)*
+
+**El problema.** Un fabricante que vende en Singapur y Japón cree que paga dos conformidades.
+**Desde el 2026-06-01 hay reconocimiento mutuo entre el CLS y el JC-STAR**, así que **no**.
+
+**Las piezas.**
+1. **El escalón de niveles como hoja de ruta de producto**: CLS **1→2** (obligatorio para routers
+   residenciales a **finales de 2027**) y JC-STAR **1→3**. Los dos son compromisos **fechados**, que
+   es lo que un comité de producto sabe aprobar.
+2. **`openwrt/openwrt`** — [repo](https://github.com/openwrt/openwrt), ⚠️ **GPL-2.0-only**
+   (`COPYING` **284 B** · `d7bcdf97912e`, **línea SPDX**, la API dice `NOASSERTION`): es la base de
+   facto del router, **que es exactamente el único producto OBLIGADO en Singapur**.
+3. **`rauc/rauc`** — [repo](https://github.com/rauc/rauc), ⚠️ **LGPL-2.1** (26.419 B ·
+   `20e50fe7aae3`): el mecanismo de actualización segura que los cuatro regímenes exigen, **y el
+   único enlazable desde producto cerrado**.
+4. **`eclipse-leshan/leshan`** ✅ **BSD-3-Clause** para gestión de dispositivo LwM2M estandarizada.
+
+**Cómo se conecta.** Un solo expediente técnico cubre **CLS nivel N** y **JC-STAR STAR-N**: se
+construye contra el superior de los dos y se presenta dos veces. La capa de actualización (RAUC) y
+la de gestión (Leshan) son **las mismas** para ambos, y son las que el evaluador mira primero.
+
+📌 **Cómo venderlo con cifras de fuente nombrada:** **870** productos con etiqueta CLS (mediados de
+02-2026) y **más de 1.500** modelos con STAR-1 (07-2026) son **los dos únicos recuentos de adopción
+publicados del plano entero**. Dicen que el camino está transitado, que es justo lo que un comité
+necesita oír.
+
+**Qué NO prometer.** ⛔ **Que JC-STAR sea obligatorio.** No lo es. ⛔ Fijar hitos sobre la fecha de
+los requisitos **STAR-3**: tiene **tres valores en conflicto** (`G36-5`). ⛔ Dar por hecho que
+Singapur extenderá la obligación a **cámaras IP**: estaba **en revisión** en 01-2026 y **no hay
+decisión conocida** (`G36-10`).
+
+## Receta 76 — **El expediente brasileño con laboratorio local: la receta más grande del plano, y la única inexportable** *(nueva, pase 36 — LATAM)*
+
+**El problema.** Brasil es **la jurisdicción más estricta del mundo** en este plano —**obligatorio,
+certificado por tercero Y auditado** desde el **2025-11-26** (Acto 16417)— y **exige representante
+legal local y ensayo en laboratorio acreditado EN BRASIL**. Para un fabricante extranjero eso es un
+muro; para un estudio con presencia en la región es **un foso**.
+
+**Las piezas.**
+1. **El expediente de homologación** del **Acto 77/2021** (actualización de firmware, gestión
+   remota, instalación y operación, acceso a la configuración) **más la auditoría del Acto 16417**,
+   por organismo designado (**DCB**) reconocido por Anatel.
+2. **`e-m-b-a/emba`** — [repo](https://github.com/e-m-b-a/emba), ⚠️ **GPL-3.0** (35.144 B ·
+   `8778fd73149f`): el analizador más completo para SBOM + CVE + *hardening*. **Es herramienta de
+   auditoría operada por nosotros, no software entregado ⇒ la GPL no contamina el entregable.**
+3. **`intel/cve-bin-tool`** — [repo](https://github.com/intel/cve-bin-tool), ⚠️ **GPL-3.0**
+   (`LICENSE.md` 34.916 B · `33bc26d4498c`) para componentes vulnerables en binarios. ⚠️ **El índice
+   de GitHub NIEGA este repo (422) y `ls-remote` lo prueba vivo** (`T36-2`): **clónese por URL, no
+   se busque.**
+4. **`bkuan001/halo-record`** — [repo](https://github.com/bkuan001/halo-record), ✅ **Apache-2.0**
+   (11.388 B · `764be6587321`): rastros encadenados por hash. **Es la pieza que convierte «lo
+   probamos» en «aquí está la prueba de que lo probamos», y es la única permisiva del plano que
+   hace eso.**
+
+**Cómo se conecta.** `emba` + `cve-bin-tool` producen el hallazgo técnico → `halo-record` sella el
+rastro de que se produjo, cuándo y sobre qué imagen → el expediente va al DCB con el ensayo
+ejecutado en el laboratorio local. **El sello de rastro es lo que distingue un informe de una
+auditoría.**
+
+📌 **El argumento comercial, y es de estructura, no de precio:** el requisito de laboratorio local y
+representante legal **impide que un competidor remoto preste el servicio**. Y el fabricante
+mexicano, chileno o argentino que exporta a Brasil o a Europa **responde ante esos regímenes aunque
+su propio país no le exija nada** — que es exactamente el caso, medido: **México, Chile y Argentina
+NO tienen régimen de ciberseguridad de producto.**
+
+**Qué NO prometer.** ⛔ **Vender «cumplimiento LATAM» a partir del régimen brasileño.** Brasil es la
+**excepción** de la región, no su estándar. ⛔ Citar Anatel **al artículo**: hay conflicto de año en
+el acto marco (**2436/2021** vs **2436/2023**) y **no leí el texto vigente del Acto 77** (`G36-7`).
+⛔ Prometer cumplimiento de producto en **México** (Ley General **pendiente** a finales de 10-2026,
+sólo la **NMX-I-1362-NYCE-2021 voluntaria**), **Chile** (la Ley 21.663 alcanza **operadores**, no
+productos, y SUBTEL **relajó** a autodeclaración en 02-2026) o **Argentina** (RAMATEL es **radio**,
+no ciberseguridad).
+
+## Method notes added 2026-12-11 (pase 36)
+
+- 🥇 **El oráculo de existencia es `git ls-remote --exit-code <url> HEAD`, SIN TUBERÍA, y nada
+  más.** `curl` devuelve **403 para un host bloqueado Y para uno inventado** (control probado), y
+  `search/repositories` devuelve **422 para un repo muerto Y para uno vivo pero no indexado**
+  (`intel/cve-bin-tool`, rc=0). **Medido: 39/39 vivos, 2 controles a rc=128.**
+- 🥇 **Antes de declarar «sin licencia», probar que `raw` sirve ALGO de ese repo — con VARIOS
+  nombres de canario.** `README.md` **no** es seguro: `poky` sirve `README` (200) y no `README.md`
+  (404). **Casi publiqué por eso una corrección falsa al método de la flota** (`T36-6`).
+- 🥇 **Para un esquema con acrónimo CON GUION, medir el término desambiguado y nunca el acrónimo.**
+  `JC-STAR` → 138 resultados, **8/8 falsos** (`-starter` de Spring Boot). `EN 18031` → 13,
+  **mayoría verdaderos**.
+- 🥇 **Localizar todo delta de licencia con `SequenceMatcher`, siempre.** De 3 deltas, **2 inertes**
+  (apéndice Apache +31 B; titulares MIT +72 B) y **1 material** (+302 B que **excluyen el dataset de
+  la concesión**, modo #72). Una regla «digest distinto ⇒ sospechoso» los marca igual.
+- 🔵 **Entre KB distintas el TAMAÑO de la licencia es comparable y el digest NO.** El AGPL-3.0 de
+  `hexgraph` mide **34.523 B**, el mismo tamaño que midió `travel` pasada 51 en otro dueño; los
+  digests difieren porque los normalizadores difieren.
+- 🔵 **`pushed_at` reciente NO es señal de mantenimiento.** `yoctoproject/poky` empujó el
+  **2026-12-03** y ese commit **vació la rama principal** (modo #74).
+
+## Anti-patterns added 2026-12-11 (pase 36)
+
+- ⛔ **Vender «cumplimiento del Cyber Trust Mark» en Estados Unidos.** El programa **no es
+  operativo**: los administradores **no estaban autorizados a aprobar el uso de la etiqueta** al
+  2026-08-11 y **ningún producto la lleva**. Es falso y se cae en la primera pregunta.
+- ⛔ **Contar artefactos del *Cyber Trust Mark* como oferta norteamericana.** Los **4** que existen
+  son del ***Cyber Trust mark* de CSA Singapur**, que es una certificación **empresarial** de 22
+  dominios y 214 cláusulas. El censo federal es **0** (`T36-5`).
+- ⛔ **Usar `thingsboard/thingsboard` (22.776★) como base open source.** Es **BUSL** (6.844 B ·
+  `9baf8f3e02ba`, texto de MariaDB). **No es open source**, y la API dice `NOASSERTION`.
+- ⛔ **Partir de `yoctoproject/poky`.** Rama principal **vaciada**; usar
+  `openembedded/openembedded-core` + `openembedded/bitbake` + `openembedded/meta-openembedded`.
+- ⛔ **Empaquetar el *dataset* de `dextee/sg-cyber-trust-readiness` en un producto.** Su MIT cubre
+  **los scripts**; las 214 cláusulas son **«(c) Cyber Security Agency of Singapore 2025»** y
+  **quedan fuera de la concesión** (modo #72).
+- ⛔ **Entregar `branover/hexgraph` dentro del producto del cliente.** Es **AGPL-3.0**: sólo como
+  servicio operado por nosotros.
+- ⛔ **Partir de `M64GitHub/WireClaw` (218★) o `zealience/IoT-Cybersecurity-Compliance` (145★).** Son
+  los mayores de sus tiers y **ninguno tiene fichero de licencia** (52 combos, con sonda de `raw`
+  delante).
+- ⛔ **Prometer un gestor OTA permisivo de pila completa.** No existe: RAUC **LGPL-2.1**, SWUpdate
+  **GPL-2.0**, hawkBit **EPL-2.0**, Mender **Apache «unless indicated otherwise»**, ThingsBoard
+  **BUSL**. El único camino cerrado es **RAUC enlazado + servidor propio**.
+- ⛔ **Dar un tamaño de mercado del plano.** No existe como categoría; el adyacente se dispersa
+  **5,0×** en el mismo año base (11,66 a 58,35 MM USD). **Rango con alcance, o nada.**
+- ⛔ **Presentar Brasil como el estándar de LATAM.** Es la **excepción**: México, Chile y Argentina
+  **no tienen régimen de producto**, medido explícitamente.

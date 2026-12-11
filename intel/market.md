@@ -1281,6 +1281,43 @@ entrenamiento.
 (sigue abierto el `G34-1` del pase anterior); ninguna sentencia leída de primera mano; Canadá y
 México **no medidos en este plano**. **Silencio ≠ cobertura.**
 
+#### Añadido 2026-12-11 (pase 36) — North America · evidencia de conformidad del dispositivo conectado: **la única región cuyo régimen TODAVÍA NO EXISTE — cero productos etiquetados, cero artefactos abiertos, y una fecha de expediente a 12 días**
+
+🔴🔴 **El hecho que ordena la región: el *Cyber Trust Mark* de la FCC es voluntario Y no es
+operativo.** Secuencia medida en fuentes secundarias (`G36-1`): **UL Solutions se retiró** como
+administrador líder en **12-2025**; la FCC nombró a **ioXt Alliance** el **2026-04-13**; al
+**2026-08-11** los administradores aprobados condicionalmente **seguían sin estar autorizados a
+aprobar el uso de la etiqueta**; aviso público **2026-10-27**; *Federal Register* **2026-11-23**;
+**comentarios hasta 2026-12-23**, réplicas **2027-01-07**. Se propone **renovación cada 3 años**
+frente a los **5** que pedía la industria, con etiqueta más **código QR**. **Ningún producto la
+lleva todavía.**
+
+🟢 **Y el censo abierto lo confirma, no lo supone:** `q='FCC cyber trust mark IoT label'` →
+**`total_count` = 0**. ⚠️ **Con la trampa que hay que conocer antes de contar: los 4 resultados de
+`q='Cyber Trust Mark'` son del *Cyber Trust mark* de CSA SINGAPUR** —una certificación
+**empresarial** de 22 dominios y 214 cláusulas—, **no de la etiqueta de producto de la FCC**. **Un
+censo ingenuo atribuye 4 artefactos de APAC a esta región y concluye lo contrario de la verdad**
+(`T36-5`).
+
+### Qué se vende aquí, y qué NO
+
+- ✅ **PREPARACIÓN, no cumplimiento.** No hay deber que acreditar. El entregable es el expediente
+  técnico listo para el día en que el programa arranque, más la **postura probatoria** (qué se
+  probó, cuándo, contra qué nivel) para responsabilidad civil y seguro.
+- ✅ **Una comparecencia en el expediente abierto.** El plazo de comentarios cierra el
+  **2026-12-23** y las réplicas el **2027-01-07**: un fabricante con posición sobre el ciclo de
+  renovación (3 vs 5 años) **tiene una ventana real y nominal para influir**, y redactarla es
+  trabajo acotado y de alto valor simbólico.
+- ✅ **El puente a los regímenes que SÍ obligan.** El cliente estadounidense que exporta **es
+  fabricante del RED DA europeo y del régimen de Anatel**. Ahí sí hay deber, y la evidencia se
+  construye una vez.
+- ⛔ **NO vender «cumplimiento del Cyber Trust Mark».** Es **falso** y se cae en la primera
+  pregunta: no existe la autorización que permitiría cumplirlo.
+
+⛔ **NO MEDIDO en esta región:** ningún requisito **estatal** aplicable a seguridad de dispositivo
+(California SB-327 y Oregón no medidos en este plano); **Canadá y México no medidos**;
+`fcc.gov` **inalcanzable** (`G36-1`). **Silencio ≠ cobertura.**
+
 ### EMEA
 
 > **Actualización del pase 10 (2026-11-23).**
@@ -2653,6 +2690,64 @@ art. 4(3) (`G35-1`, `G35-2`, `G35-3`); la sentencia alemana de 12-2025 sobre leg
 máquina aparece en **un solo blog secundario** y **no la uso** (`G35-4`); Reino Unido, Suiza,
 **África y Oriente Medio**: sin medir salvo un único hallazgo de repositorio (`G35-8`).
 
+#### Añadido 2026-12-11 (pase 36) — EMEA · evidencia de conformidad del dispositivo conectado: **la única región con deber obligatorio Y ruta de autodeclaración — y el interruptor que decide el coste es una DECISIÓN DE DISEÑO de días**
+
+🥇 **El hecho que ordena la región.** El **Acto Delegado (UE) 2022/30** activó los art. 3(3)(d),
+(e) y (f) de la RED y es **obligatorio desde el 2025-08-01**: (d) protección de la red para equipo
+radioeléctrico conectado a internet, (e) privacidad —que alcanza además a equipo de **puericultura,
+juguetes y wearables** que trate datos personales, de tráfico o de localización— y (f) protección
+frente al fraude para equipo que permita transferir dinero o moneda virtual. La norma armonizada
+**EN 18031-1/-2/-3** se citó en el DOUE por la **Decisión de Ejecución (UE) 2025/138**
+(⚠️ fuentes en conflicto: **28** y **30** de enero de 2025 — `G36-4`).
+
+🥇🥇 **EL INTERRUPTOR DE COSTE, Y ES EL ENTREGABLE MÁS RENTABLE DEL PLANO.** La presunción de
+conformidad por el **Anexo II (autodeclaración)** sólo se sostiene si la norma se aplica **íntegra
+y sin activar ninguna restricción**. Las restricciones citadas afectan a la **imposición de
+contraseña** (cláusulas **6.2.5.1** y **6.2.5.2**), al **control de acceso parental** en EN 18031-2
+y a las **categorías de implementación de actualización de seguridad** en EN 18031-3 (**6.3.2.4**).
+**La de contraseña se puede EVITAR por diseño** aplicando esas dos cláusulas y eliminando la vía
+opcional «sin contraseña». ⇒ **Una decisión de ingeniería de días mueve al cliente de
+«autodeclaro» a «pago un organismo notificado».**
+⚠️ **`G36-4`: las fuentes DISCREPAN sobre si la aplicación parcial manda al organismo notificado el
+producto COMPLETO o sólo el requisito que falla. Es exactamente la diferencia de coste, y no la
+pude cerrar.**
+
+🔵 **El Reino Unido es el otro deber de la región, y su incumplimiento está MEDIDO.** La **PSTI
+Act** rige desde el **2024-04-29**: fabricantes, importadores y distribuidores deben acompañar
+cada producto de un ***statement of compliance*** que identifique producto y fabricante, declare la
+ruta de conformidad y fije el **período de soporte**, y **conservarlo 10 años** o el período de
+soporte, el mayor. Enforcement en la **OPSS**, con notificaciones de cumplimiento, de retirada y
+sanciones de hasta **10 M£ o el 4 % de la facturación mundial** (y hasta **20.000 £/día** por
+infracción continuada). 🔴 **Y la realidad: la OPSS evaluó 82 productos conectados en su primer
+año y el 75 % de los que estaban en ámbito incumplía en algún grado; NINGUNO de sus informes hasta
+03-2026 recoge una acción PSTI.** Un estudio independiente encontró que **sólo 14 de 117**
+fabricantes con web británica publican un *statement of compliance* (comprobado **2026-10-23**).
+📌 **Deber vigente + incumplimiento masivo + regulador que todavía avisa en vez de multar = la
+ventana para vender remediación ANTES de la primera sanción, y esa ventana se está cerrando.**
+
+🥇 **El único artefacto abierto publicado por un Estado en todo el plano es de esta región:**
+**`BSI-Bund/ConformXpert`** (oficina federal alemana), evaluación de conformidad de IoT de consumo
+contra **ETSI EN 303 645**. ⚠️ **Y es EUPL-1.2 (13.827 B · `6fc9e709ccbf`): copyleft, no
+permisiva** — reutilizable, pero no empaquetable en cerrado sin analizar la obligación.
+
+### Qué se vende aquí
+
+- ✅ **La auditoría de restricciones de EN 18031**: días de trabajo, resultado binario y de alto
+  impacto económico (autodeclaración vs organismo notificado).
+- ✅ **El expediente técnico + declaración UE de conformidad**, industrializado. El substrato
+  permisivo existe: `zealience/en18031-vulnerability-documentation` (MIT) para GEC-1 e
+  `inovasense/en18031-checklist` (CC0-1.0).
+- ✅ **Remediación PSTI británica** con el dato del 75 % en la mano.
+- ⚠️ **Y la reserva temporal que hay que decir al cliente:** fuentes secundarias afirman que el
+  **Reglamento Delegado (UE) 2026/339 derogaría** el acto que hizo obligatorios esos tres puntos, y
+  que el **CRA aplica plenamente desde el 2027-12-11**. **NO LO PUDE CONFIRMAR y las fuentes
+  discrepan** (`G36-3`). **No cotizar un programa plurianual europeo sin leer el DOUE.**
+
+⛔ **NO MEDIDO en esta región:** la serie horizontal **EN 40000** (una fuente la da como **no
+citada aún** en 09-2026, sin confirmar); ningún texto del DOUE leído de primera mano
+(`eur-lex.europa.eu` **inalcanzable**, `G36-1`); África subsahariana y Oriente Medio **no
+alcanzados** (`G36-9`).
+
 ### APAC
 
 > **Actualización del pase 10 (2026-11-23) — el mapa regulatorio, por país y con fechas.**
@@ -3844,6 +3939,54 @@ asiático; Corea del Sur tiene **estatuto integral de IA basado en riesgo desde 
 únicamente**, `G35-5`); China **no medida** (habría requerido consultas en chino y forjas fuera de
 GitHub, inalcanzables desde este entorno — **limitación mía, no ausencia del mundo**); India,
 Australia e Indonesia: sin medir en este plano.
+
+#### Añadido 2026-12-11 (pase 36) — APAC · evidencia de conformidad del dispositivo conectado: **la única región del mundo con RECONOCIMIENTO MUTUO — un artefacto sirve a dos mercados, y eso ordena el precio**
+
+🥇🥇 **El hecho que ordena la región, y no lo tiene nadie más: el reconocimiento mutuo entre el
+**CLS** de Singapur y el **JC-STAR** japonés rige desde el **2026-06-01**.** ⇒ **Un expediente
+sirve a dos jurisdicciones.** 📌 **Puesto en escala con el resto del mundo, el coste por mercado
+atendido es: EMEA ≪ APAC < LATAM, y Norteamérica no está en la escala porque su programa no
+funciona.** **Eso —y no el rigor relativo— es lo que debe ordenar en qué orden certifica un
+fabricante.**
+
+🔵 **Singapur — CLS.** Cuatro niveles (1 a 4 asteriscos), lanzado en **10-2020**, **el primer
+esquema de etiquetado de IoT de consumo de Asia-Pacífico**. **Obligatorio sólo para routers
+residenciales, en nivel 1** (contraseña única por dispositivo, gestión de vulnerabilidades,
+software al día), y **CSA e IMDA anunciaron subirlo a nivel 2 para finales de 2027** (comunicaciones
+seguras, almacenamiento seguro de datos sensibles, autenticación robusta). **870 productos
+etiquetados** a mediados de **02-2026**. ⚠️ En **01-2026** el gobierno declaró estar **revisando**
+si exigir evaluación a más dispositivos, p. ej. **cámaras IP**; **no encontré decisión final**
+(`G36-10`).
+
+🔵 **Japón — JC-STAR.** Solicitudes abiertas desde el **2025-03-25**, operado por **IPA** bajo
+METI. **STAR-1 y STAR-2 son autodeclaración; STAR-3 y STAR-4 los certifica IPA** a partir del
+informe de un organismo tercero. **Más de 1.500 modelos** con conformidad STAR-1 en **07-2026**.
+⚠️ **`G36-5`: la fecha de publicación de los requisitos STAR-3 para equipo de red y cámaras de red
+tiene TRES valores en conflicto (6-02, 12-06 y 13-07 de 2026). No fijar hitos japoneses sobre esto.**
+
+🔵 **India — el régimen partido en dos, y conviene no confundirlos.** El **TEC 31318:2025**
+(*Code of Practice for Securing Consumer IoT*, Release 2.0) es **VOLUNTARIO**: 21 provisiones que
+**siguen a ETSI EN 303 645**, incluida la contraseña por defecto única y no reseteable a un valor
+universal. Por separado, y **obligatorio**, el esquema **ComSec** dentro de **MTCTE** alcanza
+**routers IP y CPE Wi-Fi**, con ensayo del **NCCS** contra los **ITSAR** en **4 niveles** (el 4
+exige resistencia a ataque con pruebas de penetración). ⚠️ Una fuente da nuevas normas TEC para
+**pasarelas IoT** (`S.O. 4360(E)`, **2026-08-03**, vigor **2026-08-06**); **no confirmado**.
+
+### Qué se vende aquí
+
+- ✅ **El expediente de doble mercado.** Es el único lugar del mundo donde un solo trabajo de
+  conformidad se amortiza en dos jurisdicciones: dimensionarlo y venderlo así es exacto, no
+  optimista.
+- ✅ **La escalera de niveles como hoja de ruta de producto.** CLS 1→2 (obligatorio para routers a
+  finales de 2027) y JC-STAR 1→3 son **compromisos de ingeniería fechados**, que es lo que un
+  comité de producto sabe aprobar.
+- ✅ **El tramo obligatorio indio** (routers IP y CPE Wi-Fi vía ComSec/MTCTE), que se confunde
+  constantemente con el código voluntario y **es el que tiene fecha y sanción**.
+- ⛔ **NO presentar JC-STAR como obligatorio.** No lo es, y decirlo pierde credibilidad en la sala.
+
+⛔ **NO MEDIDO en esta región:** **China** (normas GB de IoT) — **`G36-2`**, lo que deja APAC
+sostenida sobre Singapur, Japón e India; **Corea, Australia y Taiwán no medidos en este plano**;
+`imda.gov.sg` e `ipa.go.jp` **inalcanzables** (`G36-1`).
 
 ### LATAM
 
@@ -5221,6 +5364,57 @@ México, Argentina, Colombia y Chile: **sin medir en este plano**; **suministro 
 plano: no encontré ni un repo con dueño latinoamericano** — y lo registro como **cero de GitHub**,
 no como cero del mundo.
 
+#### Añadido 2026-12-11 (pase 36) — LATAM · evidencia de conformidad del dispositivo conectado: **Brasil es la jurisdicción MÁS ESTRICTA DEL MUNDO en este plano, y el resto de la región es un CERO MEDIDO**
+
+🥇🥇🥇 **El hecho que ordena la región, y es el hallazgo del pase: Brasil es la única jurisdicción
+del mundo donde este deber es a la vez OBLIGATORIO, CERTIFICADO POR TERCERO y AUDITADO.** El
+**Acto 77/2021 de Anatel** fija requisitos de ciberseguridad para equipo terminal con conexión a
+internet y para infraestructura de red —actualización de software/firmware, gestión remota,
+instalación y operación, acceso a la configuración—, es **obligatorio** y su ruta es la
+**homologación**, con certificado de organismo designado y aprobación de Anatel **antes de la
+venta**. Y el **Acto n.º 16417 (11-2024)** añade **auditoría de ciberseguridad obligatoria**, en
+vigor desde el **2025-11-26**, realizada por **organismos de certificación designados (DCB)**
+reconocidos por Anatel. ⚠️ **ETSI EN 303 645 puede usarse para cumplir, pero no es obligatorio.**
+
+🥇🥇 **Y el requisito que convierte el deber en SERVICIO en vez de software: el fabricante
+extranjero debe designar REPRESENTANTE LEGAL LOCAL y ensayar en LABORATORIO ACREDITADO EN BRASIL.**
+⇒ **Es la única región donde el deber genera trabajo físicamente local e inexportable.** 📌 **Para
+Globant LATAM eso no es una barrera de entrada: es el foso.** Un competidor remoto no puede
+prestarlo, y el entregable —expediente + auditoría— es precisamente lo que un estudio
+industrializa.
+
+📌 **Severidad comparada, medida y asertada en código** (`compose/patterns.md`, Receta 73):
+**Brasil 4 > UE/RU 3 > Singapur/Japón 2 > Estados Unidos 1 > México 0.** **Es el reverso del orden
+que supone la industria.** Y es la **quinta vez** que esta KB mide LATAM por delante de su propia
+narrativa (pases 15, 19, 20, 23): **conviene dejar de tratarlo como sorpresa y empezar a tratarlo
+como expectativa por defecto.**
+
+🔴🔴 **El resto de la región es un CERO MEDIDO, no un silencio. Busqué los tres explícitamente:**
+
+| País | Qué hay | Qué NO hay |
+|---|---|---|
+| **México** | **NMX-I-1362-NYCE-2021**, **voluntaria** (procedimiento de cifrado para transmisión en IoT). El IFT fue **disuelto y sustituido por la CRT**, con dos normas técnicas de RF ahora obligatorias (las homologaciones previas **no** requieren recertificación) | ⛔ **Sin ley de ciberseguridad** — la Ley General seguía **pendiente en el Congreso** a finales de **10-2026** — y **sin legislación específica de IoT** |
+| **Chile** | **Ley 21.663** (marco de ciberseguridad) **en vigor**, aplicable desde 2025 a prestadores de servicios esenciales; certificación obligatoria **sólo para «operadores de importancia vital»**, por organismos autorizados por la **ANCI** | ⛔ **No es un régimen de PRODUCTO.** Y **SUBTEL pasó a autodeclaración** para la mayoría de los SRD (**02-2026**): el control de radio se **relajó**, no se endureció |
+| **Argentina** | Reforma **RAMATEL de ENACOM**, con pleno efecto previsto el **2026-09-01**, organismos terceros y validez indefinida | ⛔ Es **certificación de radio**, **no de ciberseguridad de dispositivo** |
+
+⚠️ **Consecuencia comercial, y es un error de hecho frecuente: BRASIL NO REPRESENTA A LATAM en este
+plano.** Es la **excepción** de la región. Vender «cumplimiento LATAM» a partir del régimen
+brasileño es incorrecto en México, Chile y Argentina, donde **no hay deber de producto que cumplir**.
+
+### Qué se vende aquí
+
+- ✅ **El expediente de homologación + la auditoría del Acto 16417**, con el laboratorio local como
+  parte del alcance. Es el entregable más grande del plano en cualquier región.
+- ✅ **La puerta de entrada al mercado brasileño para el fabricante extranjero** (representante
+  legal + ensayo local): un servicio recurrente, no un proyecto.
+- ✅ **En México, Chile y Argentina: el régimen EUROPEO o BRASILEÑO como el deber que de verdad
+  aplica**, porque el fabricante que exporta responde ante ellos aunque su país no le exija nada.
+- ⛔ **NO vender cumplimiento de producto en México, Chile o Argentina.** No existe.
+
+⛔ **NO MEDIDO en esta región:** texto vigente del Acto 77 **no leído** y conflicto de año en el
+acto marco de Anatel (**2436/2021** vs **2436/2023**) — **`G36-7`**; Colombia, Perú y el Caribe
+**no medidos**; ninguna fuente primaria alcanzable (`G36-1`).
+
 ## Posicionamiento Globant
 
 | Palanca | Por qué es defendible |
@@ -6220,3 +6414,99 @@ en GitHub para el lado que EMITE la señal**. **Del lado que debe OBEDECERLA no 
 en código abierto, por construcción: los modelos de propósito general grandes no publican su
 rastreador.** **Esa asimetría no es una laguna de mi búsqueda — es una propiedad del plano, y
 conviene decírsela al cliente antes de que la descubra solo.**
+
+## Market size — addendum del pase 36 (2026-12-11): **el plano no existe como categoría de informe, y el mercado adyacente se dispersa 5,0× EN EL MISMO AÑO BASE — por eso no doy un tamaño**
+
+### 🔵 Lo que SÍ hay, con su dueño y su reserva
+
+**Ninguna** de las seis casas que consulté desglosa el gasto en **ensayo y certificación de
+conformidad de ciberseguridad de dispositivo**, que es el objeto de este plano. Lo que publican es
+el adyacente «IoT security», y **para el mismo año base 2026**:
+
+| Casa | 2026 (USD) | Horizonte publicado |
+|---|---|---|
+| **Mordor Intelligence** | **11,66 MM** | 47,33 MM en 2031 |
+| **The Business Research Company** | **14,86 MM** | 45,11 MM en 2030 (CAGR 32,0 %) |
+| **Coherent Market Insights** | **35,25 MM** | 112,96 MM en 2033 |
+| **Grand View Research** | **53,3 MM** | 141,8 MM en 2030 (CAGR 26,8 %) |
+| **Fortune Business Insights** | **58,35 MM** | 425,70 MM en 2034 (CAGR 28,2 %) |
+
+🔴🔴 **Dispersión de 5,0× entre la menor y la mayor, en el MISMO año base**, porque cada casa define
+«IoT security» con un alcance distinto (dispositivo, red, plataforma, servicios). 📌 **CÍTESE EL
+RANGO CON SU ALCANCE, O NADA.** Es la misma patología que `travel` pasada 51 midió en el turismo de
+buceo (>20×) y que esta KB midió en garantía de edad (4,09×): **ya es una regularidad de la flota,
+no una anomalía de un sector.**
+
+⚠️ **El único segmento acotado que encontré, *IoT certificate lifecycle management*, da 1,67 MM USD
+(2026) y NO ES ESTE PLANO** (gestiona certificados criptográficos de dispositivo, no conformidad
+regulatoria). **No usarlo como proxy.**
+
+### 💡 Contables primarios y de primera mano (úsense en vez de un pronóstico)
+
+Cuando no hay TAM, los números que sí sirven son recuentos y relojes, y estos son **de primera mano
+o de fuente nombrada**:
+
+- 🟢 **Censo abierto, medido por mí hoy:** `firmware analysis` **1.351** repos · `EN 18031` **13** ·
+  `FCC cyber trust mark IoT label` **0**. **Cociente análisis:evidencia ≈ 104×.**
+- 🔵 **Adopción de etiqueta, APAC:** **870** productos con etiqueta CLS (Singapur, mediados de
+  02-2026) y **más de 1.500** modelos con JC-STAR STAR-1 (Japón, 07-2026). **Son los dos únicos
+  recuentos de adopción publicados de todo el plano.**
+- 🔵 **Incumplimiento, Reino Unido:** **82** productos evaluados por la OPSS en su primer año,
+  **75 %** de los en ámbito deficientes, **0** acciones PSTI en sus informes hasta 03-2026, y
+  **14 de 117** fabricantes publicando *statement of compliance* (comprobado 2026-10-23).
+- 🔵 **Sanción máxima, Reino Unido:** **10 M£ o 4 %** de facturación mundial, más **20.000 £/día**
+  por infracción continuada.
+- 🔵 **Reloj abierto, Estados Unidos:** comentarios **2026-12-23**, réplicas **2027-01-07**.
+
+📌 **Para una propuesta: el número que mueve a un comité no es el TAM del sector, es el 75 % de
+incumplimiento británico junto al techo de 10 M£.** Los dos son de fuente nombrada y ninguno
+requiere un pronóstico.
+
+## Regional-insert pointer — pase 36
+
+**Medido DESPUÉS de mis cuatro inserciones**, para que el pase 37 no tenga que recontar:
+
+| Región | Cabecera canónica (línea) | Fin de región | **El pase 37 inserta DESPUÉS de la línea** |
+|---|---|---|---|
+| **North America** | 206 | 1320 | **1320** |
+| **EMEA** | 1321 | 2750 | **2750** |
+| **APAC** | 2751 | 3990 | **3990** |
+| **LATAM** | 3991 | 5417 | **5417** |
+| `## Posicionamiento Globant` | 5418 | — | — |
+
+⚠️ **Las fronteras son las cabeceras PLANAS `^### (North America|EMEA|APAC|LATAM)\s*$`. En este
+fichero hay EXACTAMENTE 4**, porque los bloques por pase anidan debajo como `####`. **MANTENERLO ASÍ.**
+
+📌 **Verificado tras insertar, en código, con aserciones que abortan:** exactamente **UN**
+`## Opportunities by region` (línea **204**) · las cuatro cabeceras en orden
+(**206 < 1321 < 2751 < 3991 < 5418**) · **mis cuatro bloques DENTRO de su propia región**, cada uno
+confirmado **caminando HACIA ARRIBA** hasta su cabecera: **NA 1284 → North America · EMEA 2693 →
+EMEA · APAC 3943 → APAC · LATAM 5367 → LATAM, 4 de 4** · y **el título de cada bloque nombra su
+propia región** (aserción heredada del pase 35, mantenida). Inserté **de abajo arriba** afirmando
+el **TEXTO** de la cabecera siguiente, nunca su número.
+
+⚠️ **Sigue vigente la advertencia del pase 35: `read().split('\n')` devuelve un elemento MÁS que
+`wc -l`.** Por eso toda ancla de este pase se afirmó contra el **TEXTO** de la cabecera. 🔵 **El
+puntero del pase 35 quedó obsoleto en mi primera inserción; éste lo reemplaza.**
+
+## Citability & gaps — addendum del pase 36 (2026-12-11): **12 brechas, `G36-1..G36-12`, contiguas**
+
+📌 **La tabla completa de las 12 brechas vive en `intel/trends.md`, al final del pase 36, junto con
+los grados de fuente.** No la duplico aquí a propósito: doce filas en dos ficheros se desincronizan
+al primer cambio. Lo que sí fijo aquí son **las tres que condicionan una cotización**:
+
+- 🔴🔴 **`G36-1` — NINGUNA fuente primaria alcanzable en las cuatro regiones.** `eur-lex.europa.eu`,
+  `www.fcc.gov`, `www.imda.gov.sg` e `www.ipa.go.jp` dan **403 `connect_rejected`** por `curl` y
+  **ENOTFOUND** por WebFetch. **Decimotercera pasada consecutiva de la flota.** ⇒ **TODA fecha,
+  artículo, cláusula, nivel y umbral de este pase es SECUNDARIO.** ⚠️ **Y este pase añade por qué el
+  control no salva el método: el host inventado devuelve EXACTAMENTE el mismo 403 que los cuatro
+  reales** (`T36-1`), así que `curl` **no prueba** que una fuente primaria exista.
+- 🔴 **`G36-3` — el presunto Reglamento Delegado (UE) 2026/339** que derogaría el acto RED **no se
+  pudo confirmar**, y las fuentes discrepan sobre si el régimen RED sigue vigente hasta el
+  **2027-12-11** (aplicación plena del CRA). **ES LA PREGUNTA EMEA DE MÁS VALOR PARA EL PASE 37.**
+- 🔴 **`G36-6` — no hay gasto publicado en ensayo/certificación** por ninguna de las 6 casas, y el
+  adyacente se dispersa **5,0×**. ⇒ **Sin TAM del plano.**
+
+🔵 **Y las dos que acotan el alcance geográfico de lo que se puede prometer:** **`G36-2`** China no
+medida (APAC se sostiene sobre SG + JP + IN) y **`G36-9`** África subsahariana y Oriente Medio no
+alcanzados, **decimotercera pasada consecutiva**.

@@ -4,6 +4,77 @@ region: Global
 updated: 2026-12-11
 ---
 
+## 2026-12-11 — pase 36: **el agente mayor del plano (218★) NO TIENE LICENCIA, el único agente de seguridad de firmware es AGPL, y la etiqueta de Norteamérica tiene CERO artefactos porque el programa todavía no existe**
+
+**El plano:** la **evidencia de conformidad** del software de dispositivo conectado — quién puede
+*firmar* que el firmware cumple, y con qué papel.
+**La pregunta única:** *¿puede un cliente PRODUCIR la evidencia, y existe código abierto para ello?*
+
+### ★★★ EL RESULTADO CENTRAL: EL AGENTE EXISTE, PERO NO SE PUEDE USAR
+
+🟢 Medido por mí hoy (`search/repositories`; licencias **leídas en crudo**, con los **dos controles
+positivos de esta KB reproducidos BYTE-EXACTOS en el mismo bucle**):
+
+| Pieza | ★ | Licencia (bytes / sha256[:12]) | ¿Usable por el estudio? |
+|---|---|---|---|
+| `M64GitHub/WireClaw` (agente ESP32) | **218** | **SIN FICHERO DE LICENCIA** (52 combos) | ⛔ **NO** |
+| `bkuan001/halo-record` (rastro de auditoría) | 86 | ✅ Apache-2.0 (11.388 B · `764be6587321`) | ✅ sí |
+| `TaoCosmo-Dev/STM32_AutoDebug_Universal_Kit` | 84 | ✅ MIT (1.095 B · `83fc3917a739`) | ✅ sí |
+| `ylongw/embedded-review` | 57 | ✅ MIT (1.070 B · `e0512e5fdf9c`) | ✅ sí |
+| `beancookie/xiaoclaw` | 52 | ✅ MIT (1.140 B · `0a5a839033bf`) | ✅ sí |
+| `easyzoom/aix-skills` | 43 | ✅ MIT (1.063 B · `bd3f6b7d18af`) | ✅ sí |
+| `su5176/Mklink-AI-Probe` | 38 | ✅ MIT (1.066 B · `3fadc76e084b`) | ✅ sí |
+| `branover/hexgraph` (**único** agente de seguridad de firmware) | 22 | ⚠️ **AGPL-3.0** (34.523 B · `0d96a4ff68ad`) | ⚠️ sólo como servicio propio |
+
+📌 **La lectura:** de los ocho, **el mayor es el inservible** y **el único que ataca el problema del
+plano —razonar sobre un binario para encontrar la vulnerabilidad— es AGPL-3.0**, es decir
+inutilizable dentro de un producto de cliente y utilizable sólo como servicio operado por nosotros.
+**Los seis MIT del medio son de productividad del desarrollador de firmware, no de conformidad.**
+⚠️ **NO añado `adsumnetworks/Adsum-IoT-Coder`: ya está en esta KB (4 menciones). Lo comprobé antes.**
+
+### 🥇🥇🥇 CERO ABIERTO PARA LA ETIQUETA DE NORTEAMÉRICA, Y NO ES UN CERO DE BÚSQUEDA
+
+🟢 `q='FCC cyber trust mark IoT label'` → **`total_count` = 0**.
+🔴🔴 **Y la trampa que lo acompaña vale más que el cero: `q='Cyber Trust Mark'` → 4 resultados, y
+los CUATRO son de SINGAPUR, no de Estados Unidos.** `shaofeihuang/cybertrustmark-oscal` (5★) dice
+«CSA Cyber Trust (2025) Mark» —CSA es la *Cyber Security Agency* de Singapur— y
+`dextee/sg-cyber-trust-readiness` lleva el prefijo `sg-` y describe «22 dominios, 214 cláusulas,
+5 niveles». **El *Cyber Trust mark* de Singapur es una certificación EMPRESARIAL; el *Cyber Trust
+Mark* de la FCC es una etiqueta de PRODUCTO de consumo. Mismo nombre, cosas distintas, regiones
+distintas.** ⇒ **Un censo ingenuo atribuye 4 artefactos de APAC a Norteamérica.** Es la misma clase
+de señuelo que el epónimo personal de `travel` pasada 51, pero **geográfica**.
+
+### 🥇🥇 LA RAZÓN DEL CERO ESTADOUNIDENSE ES QUE EL PROGRAMA NO ES OPERATIVO
+
+Fuentes secundarias (`G36-1`: no alcancé `fcc.gov`): UL Solutions **se retiró** como administrador
+líder en 12-2025; la FCC nombró a **ioXt Alliance** el **2026-04-13**; al **2026-08-11** los
+administradores aprobados condicionalmente **seguían sin estar autorizados a aprobar el uso de la
+etiqueta**; aviso público **2026-10-27**, *Federal Register* **2026-11-23**, comentarios hasta
+**2026-12-23** y réplicas **2027-01-07**; se propone renovar cada **3 años** frente a los 5 que
+pedía la industria. **NINGÚN producto la lleva todavía.** 📌 **No hay nada que acreditar: en
+Norteamérica el entregable de este plano es PREPARACIÓN, no conformidad.**
+
+### 📍 LO QUE SÍ EXISTE PARA ACREDITAR, Y ES DIMINUTO
+
+`EN 18031` → **13 repos, y a diferencia de los dos anteriores la MAYORÍA son verdaderos**:
+`zealience/IoT-Cybersecurity-Compliance` (**145★**, plantillas de documentación técnica y plan de
+prueba, **SIN LICENCIA** — el mayor del plano y no se puede reutilizar),
+`zealience/en18031-vulnerability-documentation` (18★, ✅ **MIT** 1.093 B · `84955c1592f1`, script de
+evidencia para GEC-1) e `inovasense/en18031-checklist` (1★, ✅ **CC0-1.0** 7.048 B · `a2010f343487`).
+`EN 303 645` → **10**, y ahí está **el único artefacto publicado por un Estado del plano**:
+**`BSI-Bund/ConformXpert`** (4★, **EUPL-1.2** 13.827 B · `6fc9e709ccbf`), de la oficina federal
+alemana. ⚠️ **EUPL-1.2 es copyleft: NO es la licencia permisiva que el estudio preferiría.**
+
+### 🔵 PREDICCIÓN SELLADA, Y CORRIGE UNA REGLA PUBLICADA POR LA FLOTA
+
+`travel` pasada 51 predijo **3-4 órdenes de magnitud** entre el lado de la aritmética y el de la
+consecuencia. **Aquí medí 1.351 : 13 ≈ 104:1 — DOS órdenes.** Y la causa es nombrable: **el deber
+europeo es obligatorio y su alternativa TIENE PRECIO** (el organismo notificado cobra), así que
+alguien tuvo por fin motivo para escribir la plantilla. **Un deber obligatorio con alternativa de
+pago convierte un 0 en un ~13.** Sellado en `compose/predicciones_pase36.md` (sha256
+`10a977c17e4cd4f434097266ac191a24fb7b363af541ea7cfa7c67f11a551118`, 2.934 B) como **P36-1**, junto
+con P36-2..P36-5. ⚠️ **Y lo digo claro: este pase NO selló predicciones ANTES de medir.**
+
 ## 2026-12-11 — pase 35: **el deber dice «legible por máquina» y no dice el formato; hay CINCO formatos, el que la ley señala tiene 18★ y 23★, y el 11,7 % de la lista canónica es INEXPRESABLE en la norma que la ley cita**
 
 **El plano:** la reserva de derechos legible por máquina para minería de textos y datos.

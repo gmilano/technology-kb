@@ -1205,3 +1205,55 @@ anfitriona y no por el dominio.** No se puede derivar de la materia; hay que med
 ⛔ **NO MEDIDO en este tier:** Drupal, Joomla, Ghost, Shopify y los CDN (Cloudflare, Akamai, Fastly)
 **no son de código abierto en la parte que importa** o no los medí. Las fuentes secundarias dicen
 que Cloudflare y Akamai respaldan RSL; **no lo verifiqué y no lo publico como hecho** (`G35-7`).
+
+## Plataformas del dispositivo conectado: el **mecanismo de actualización** es el requisito común a los cuatro regímenes (2026-12-11, pase 36)
+
+> **Por qué este tier y no otro.** Los cuatro regímenes del plano —RED DA/EN 18031 (UE), PSTI (RU),
+> CLS/JC-STAR (APAC), Anatel (BR)— coinciden en **un** requisito técnico duro: **el dispositivo
+> tiene que poder actualizarse de forma segura, y el fabricante tiene que declarar durante cuánto
+> tiempo lo hará.** Esa es la pieza que un equipo **opera**, no una librería que se importa.
+> **13 filas reales, todas con licencia leída por bytes.**
+
+### 🚚 Gestión de actualización de dispositivo (OTA) — la capa que el deber exige
+
+| Plataforma | Repo | ★ | Licencia (bytes · sha256[:12]) | Lectura para el estudio |
+|---|---|---|---|---|
+| **SWUpdate** | [sbabic/swupdate](https://github.com/sbabic/swupdate) | **1.923** | ⚠️ **GPL-2.0** (18.007 B · `dcc100d4161c`) | El más adoptado en Linux embebido. 🔴 Copyleft fuerte |
+| **RAUC** | [rauc/rauc](https://github.com/rauc/rauc) | **1.296** | ⚠️ **LGPL-2.1** (26.419 B · `20e50fe7aae3`) | 🥇 **La pieza clave del tier: LGPL se ENLAZA desde producto cerrado.** Es la que permite entregar sin liberar |
+| **Mender** | [mendersoftware/mender](https://github.com/mendersoftware/mender) | **1.267** | 🔴 **Apache-2.0 «unless indicated otherwise»** (10.351 B · `d7e8fd4ad053`) | ⚠️ **Concesión CONDICIONADA**, con las excepciones fuera del fichero. La API decía `NOASSERTION`. **No prometer sin leer** |
+| **Eclipse hawkBit** | [eclipse-hawkbit/hawkbit](https://github.com/eclipse-hawkbit/hawkbit) | 620 | ⚠️ **EPL-2.0** (14.198 B · `0becf16567be`) | Servidor de distribución de actualizaciones. Copyleft débil |
+| **Golioth firmware SDK** | [golioth/golioth-firmware-sdk](https://github.com/golioth/golioth-firmware-sdk) | 120 | ✅ **Apache-2.0** | Permisivo, pero el SDK de un servicio gestionado |
+
+🔴🔴 **EL HALLAZGO ARQUITECTÓNICO DEL TIER: no existe opción permisiva de PILA COMPLETA.** El único
+camino para entregar cerrado es **RAUC (LGPL, enlazable) + servidor propio**; `hawkBit` es EPL,
+`SWUpdate` es GPL y `Mender` trae una concesión con reserva. ⇒ **El requisito que los cuatro
+regímenes exigen por igual es justamente el que no tiene substrato permisivo completo.**
+📌 **Sellado como `P36-4`:** no aparecerá un gestor OTA MIT/Apache/BSD puro de pila completa
+(cliente + servidor + firma) con ≥1.000★.
+
+### 🧱 Sistemas operativos y SDK de dispositivo — aquí sí es permisivo, y sin matices
+
+| Plataforma | Repo | ★ | Licencia (bytes · sha256[:12]) | Nota |
+|---|---|---|---|---|
+| **OpenWrt** | [openwrt/openwrt](https://github.com/openwrt/openwrt) | **29.596** | ⚠️ **GPL-2.0-only** (`COPYING` **284 B** · `d7bcdf97912e`, **línea SPDX**) | 🔴 **La API dice `NOASSERTION` y la licencia es un PUNTERO, no un texto** (**modo #73**). Base de facto del router — que es **exactamente** el producto obligado en Singapur |
+| **ESP-IDF** | [espressif/esp-idf](https://github.com/espressif/esp-idf) | **19.732** | ✅ **Apache-2.0** (11.358 B · `cfc7749b96f6`) | El SDK del chip más usado en IoT de consumo |
+| **Zephyr RTOS** | [zephyrproject-rtos/zephyr](https://github.com/zephyrproject-rtos/zephyr) | **17.317** | ✅ **Apache-2.0** (11.358 B · `c6596eb7be85`) | RTOS de la Linux Foundation |
+| **Eclipse Leshan** | [eclipse-leshan/leshan](https://github.com/eclipse-leshan/leshan) | 695 | ✅ **BSD-3-Clause** | LwM2M: gestión de dispositivo estandarizada |
+
+🟢 **Zephyr y ESP-IDF miden los DOS exactamente 11.358 B**, un byte sobre el control canónico
+(11.357 B) ⇒ **misma variante canónica de Apache-2.0 en dos proyectos independientes.** Medido.
+
+### ⛔ La trampa mayor del pase: **la plataforma IoT más estrellada del censo NO es open source**
+
+| Plataforma | Repo | ★ | Lo que parece | Lo que es realmente |
+|---|---|---|---|---|
+| **ThingsBoard** | [thingsboard/thingsboard](https://github.com/thingsboard/thingsboard) | **22.776** | La plataforma IoT de referencia; la API dice `NOASSERTION` | 🔴🔴 **BUSL (Business Source License).** `LICENSE` = **6.844 B · `9baf8f3e02ba`**, empieza *«License text copyright (c) 2020 MariaDB Corporation Ab»*. **NO ES OPEN SOURCE** |
+| **Yocto / poky** | [yoctoproject/poky](https://github.com/yoctoproject/poky) | 484 | Repo vivo, `push: 2026-12-03`, 249.802 KB | 🔴🔴 **Rama principal VACIADA**; el `README` remite a clones separados. **Ese push es el commit de defunción** (**modo #74**) |
+
+📌 **Las dos trampas comparten mecanismo y es el mismo que esta KB persigue desde el pase 10: el
+campo `license` de la API y el `pushed_at` son METADATOS, no hechos.** Con 22.776★ y 484★ y
+`NOASSERTION`/`false` respectivamente, **ninguna sonda automática las habría separado de una
+plataforma sana.** Hubo que leer los bytes y el `README`.
+
+⛔ **NO MEDIDO en este tier:** Memfault, Balena, Particle y Azure/AWS IoT **no son de código
+abierto en la parte que importa**, y **no medí** Home Assistant ni EdgeX Foundry (`G36-12`).
