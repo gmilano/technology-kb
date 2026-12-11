@@ -1,7 +1,7 @@
 ---
 industry: technology
 region: Global
-updated: 2026-12-10
+updated: 2026-12-11
 ---
 
 # 🗺️ Mapa de mercado — Technology
@@ -1251,6 +1251,35 @@ vendible del plano entero** (ver `compose/patterns.md`, receta del pase 34).
 5. ⚠️ **Hueco declarado (`G34-1`):** no quedó medido **ningún requisito federal o estatal
    norteamericano** de soberanía aplicable a software. Busqué el eje y encontré mercado, no deber.
    **No afirmar que FedRAMP/GovCloud cubren este plano: no fue medido en este pase.**
+
+#### Añadido 2026-12-11 (pase 35) — la reserva legible por máquina en North America: **no hay deber que cumplir, así que lo que se vende es PRUEBA, no conformidad**
+
+**El hecho que ordena la región:** **no existe un derecho de reserva estatutario**. No hay
+equivalente del art. 4(3) europeo. Lo que hay es **litigio de *fair use*** y un **mosaico estatal**,
+con una postura federal orientada a la innovación (*America's AI Action Plan*, 07-2025) y, según el
+análisis sectorial, **legislaturas estatales como arquitecto principal** de la regulación de IA.
+
+🔴 **Consecuencia comercial directa, y es contraintuitiva:** **el discurso de «cumplimiento» pierde
+la sala aquí.** Un cliente estadounidense no tiene a quién acreditarle una reserva. **Lo que sí
+tiene es un riesgo probatorio** el día que haya descubrimiento de prueba en un pleito de
+entrenamiento.
+
+##### Oportunidades — reserva legible por máquina · North America
+
+1. **Postura probatoria, no conformidad** (Receta 72): `anubis` (**24.759★, MIT**) delante del
+   sitio + **registro append-only** de `(URL, formato, término, fecha, sha256 del fichero servido)`.
+   **Permite afirmar qué decía el sitio el día del rastreo.** Es el servicio recurrente más barato
+   de los cuatro regionales.
+2. **Correlación de logs por `User-Agent` e IP**: *quién pasó por encima de la señal*. Es el
+   artefacto que un abogado puede usar; no existe producto abierto que lo haga (censo: **0**).
+3. **El filtro del 11,7 %** (`compose/pase35_robots_rfc9309_conformance.py`): decirle al cliente
+   que **25 de los 214 agentes de la lista canónica que copió no son expresables** en RFC 9309 —
+   entre ellos **`ChatGPT Agent`** y **`Grok Bot`** — es un hallazgo accionable en la primera
+   reunión, y hoy no lo entrega nadie.
+
+⛔ **NO MEDIDO en esta región:** ningún requisito federal o estatal concreto aplicable a este plano
+(sigue abierto el `G34-1` del pase anterior); ninguna sentencia leída de primera mano; Canadá y
+México **no medidos en este plano**. **Silencio ≠ cobertura.**
 
 ### EMEA
 
@@ -2591,6 +2620,39 @@ contratados y un marco de 7 años con el ejército alemán es UN repo de UNA est
    quedaron medidos Países Bajos (citado como socio del desarrollo), ni Suiza (ensayo de 172 puestos,
    🔵), ni ningún país de Oriente Medio o África de la región. **No prometer cobertura EMEA.**
 
+#### Añadido 2026-12-11 (pase 35) — la reserva legible por máquina en EMEA: **la única región con un deber real, y el formato que lo satisface NO está decidido**
+
+**El hecho que ordena la región:** el **art. 53(1)(c) del AI Act** obliga al proveedor de IA de
+propósito general a **identificar y respetar** la reserva del **art. 4(3) de la Directiva (UE)
+2019/790**, aplicable a modelos nuevos **desde 2025-08-02**. **El Reglamento no nombra formato.**
+El **Código de Buenas Prácticas** de la GPAI, **Medida 1.3**, nombra `robots.txt` «consistent with
+**RFC 9309**».
+
+⚠️ **Y aquí está la incertidumbre que más dinero mueve, publicada como incertidumbre:** las fuentes
+**se contradicen** sobre si la Medida 1.3 reconoce **sólo** `robots.txt` o si se extiende a *«other
+appropriate machine-readable protocols»* (lectura de Freshfields), lo que decidiría si **TDMRep** y
+**aipref** cuentan. 🔴 **No leí el texto oficial** (`G35-2`). **De esa frase depende si cuatro de
+los cinco formatos sirven.** 🔵 Además, la Comisión **abrió consulta el 2025-12-01** para un
+protocolo europeo armonizado de opt-out; **no consta adoptado**.
+
+##### Oportunidades — reserva legible por máquina · EMEA
+
+1. **Emisor multi-formato** (Receta 69): es **la única región donde el entregable es conformidad**,
+   y por eso la que tolera mayor precio. Emitir en los cinco formatos cuesta casi lo mismo que en
+   uno y **cubre la ambigüedad de la Medida 1.3**.
+2. **Auditoría de reserva como servicio recurrente**: el censo da **`total_count = 0`** en
+   herramientas de acreditación. **No hay competencia de producto abierto.**
+3. ⚠️ **Advertir del copyleft del tier de emisión**: las dos piezas de CMS que declaran la reserva
+   son **GPL-2.0-or-later** y **GPL-3.0**. **La pasarela (`anubis`) es MIT y es la única
+   revendible cerrada.** Un estudio que no mire esto entrega GPL sin saberlo.
+4. **Seguir `aipref` sin depender de él**: borradores a 12-2026, hito incumplido (**2026-08-31**).
+   Emitir `Content-Usage` es barato; **comprometer una arquitectura a él, no**.
+
+⛔ **NO MEDIDO en esta región:** el texto oficial de la Medida 1.3, el del art. 53(1)(c) y el del
+art. 4(3) (`G35-1`, `G35-2`, `G35-3`); la sentencia alemana de 12-2025 sobre legibilidad por
+máquina aparece en **un solo blog secundario** y **no la uso** (`G35-4`); Reino Unido, Suiza,
+**África y Oriente Medio**: sin medir salvo un único hallazgo de repositorio (`G35-8`).
+
 ### APAC
 
 > **Actualización del pase 10 (2026-11-23) — el mapa regulatorio, por país y con fechas.**
@@ -3750,6 +3812,38 @@ Para un encargo global, **las dos mitades son componibles y ninguna de las dos l
    este pase es una limitación mía, NO una ausencia del mundo.**
 5. ⚠️ **Hueco declarado (`G34-4`):** Japón, Australia y los países del sudeste asiático salvo Vietnam
    quedaron sin medir.
+
+#### Añadido 2026-12-11 (pase 35) — la reserva legible por máquina en APAC: **el mismo artefacto de ingeniería es JURÍDICAMENTE INERTE en Japón, y eso cambia qué se vende**
+
+**El hecho que ordena la región, y es el hallazgo regional del pase:** **el art. 30-4 de la Ley de
+Derecho de Autor japonesa permite el entrenamiento SIN mecanismo de opt-out alguno y sin deber de
+divulgación de datos de entrenamiento.** **Singapur, equivalente**, por su excepción de análisis
+computacional de datos. ⇒ **La reserva legible por máquina no tiene destinatario legal allí.**
+
+📌 **Dicho de otro modo: la receta europea no tiene comprador en Japón.** Lo que el derecho japonés
+sí aprieta está **en la SALIDA**: similitud con la obra, tratamiento diferenciado del **RAG**, y la
+cláusula de **«perjuicio injustificado»** del propio art. 30-4 — **que, según las fuentes, aún no
+ha sido probada contra una empresa de IA en una sentencia**.
+
+🔵 **El resto de la región se mueve rápido en IA pero no en este plano:** Vietnam promulgó la
+**Ley 134/2025/QH15** (vigente **2026-03-01**), descrita como la primera ley de IA del sudeste
+asiático; Corea del Sur tiene **estatuto integral de IA basado en riesgo desde 01-2026**.
+⛔ **Ninguno de los dos aborda la reserva de derechos para minería de textos**, hasta donde medí.
+
+##### Oportunidades — reserva legible por máquina · APAC
+
+1. **Control de SALIDA en vez de control de entrada** (Receta 70): detección de similitud contra el
+   corpus del cliente + **trazas de RAG**. **Es el eje que su derecho sí vigila.**
+2. **La pasarela y el registro se reutilizan tal cual** (`anubis`, MIT, + registro append-only).
+   **Es el único componente común a las cuatro regiones: constrúyase una vez y amortícese cuatro.**
+3. 🥇 **El argumento de venta es una NEGACIÓN, y conviene decirla primero:** *«no le vendo
+   conformidad de opt-out porque su derecho no la exige»*. **Descalifica a quien llegue con la
+   receta europea reempaquetada**, que es lo que hará la mayoría.
+
+⛔ **NO MEDIDO en esta región:** el texto del art. 30-4 (**fuentes secundarias concordantes
+únicamente**, `G35-5`); China **no medida** (habría requerido consultas en chino y forjas fuera de
+GitHub, inalcanzables desde este entorno — **limitación mía, no ausencia del mundo**); India,
+Australia e Indonesia: sin medir en este plano.
 
 ### LATAM
 
@@ -5087,6 +5181,46 @@ que un estudio necesita.
 5. ⚠️ **Hueco declarado (`G34-6`):** México, Argentina y Colombia no quedaron medidos en este plano.
    Lo que hay arriba es **Brasil + una mención a Chile**.
 
+#### Añadido 2026-12-11 (pase 35) — la reserva legible por máquina en LATAM: **Brasil reconoce opt-out Y REMUNERACIÓN, y NO FIJA FORMATO — el hueco más grande y menos ocupado del plano**
+
+**El hecho que ordena la región:** el **PL 2338/2023** brasileño, **aprobado en el Senado en
+12-2024** y **todavía en la Cámara de Diputados** (último registro hallado: **11-2026**, pendiente
+de dictamen, con **37 proyectos anexados**), contiene:
+
+- **Art. 63** — excepción de minería **estrecha**: sólo instituciones científicas, de investigación,
+  educativas, museos, archivos y bibliotecas, con acceso lícito y **sin fin comercial**.
+  🔴 **Los proveedores comerciales de IA NO están cubiertos.**
+- **Art. 65** — **derecho de oposición (opt-out) y REMUNERACIÓN**, canalizable por **gestión
+  colectiva** (Ley 9.610/1998) o negociación directa.
+
+🥇🥇 **Y el dato que crea la oportunidad: el texto del Senado NO ESTABLECE FORMATO TÉCNICO**, a
+diferencia de la exigencia europea de legibilidad por máquina. ⇒ **Quien tenga el emisor desplegado
+cuando la Cámara vote será el formato que la reglamentación acabe describiendo.**
+
+🔵 Contexto regional: **Uruguay fue el primer país latinoamericano en firmar el convenio de IA del
+Consejo de Europa** (2025); ningún país de la región tiene **régimen de IA plenamente armonizado**;
+y **LATAM representó el 1,12 % del gasto mundial en IA en 2025** (Thomson Reuters) — **cifra de
+tercero, no verificada por mí**.
+
+##### Oportunidades — reserva legible por máquina · LATAM
+
+1. **Emitir RSL, no `robots.txt` a secas** (Receta 71): RSL es **el único de los cinco formatos que
+   expresa PRECIO** (*pay-per-crawl*, *pay-per-inference*), y **la remuneración del art. 65 necesita
+   un término económico**, no sólo una prohibición. **El encaje es exacto y nadie lo está haciendo.**
+2. **Conectar con la gestión colectiva existente** (Ley 9.610/1998): **la infraestructura jurídica
+   ya existe; lo que falta es el emisor técnico.** Es una venta a entidades de gestión, no sólo a
+   publicadores.
+3. **Publicar el perfil como especificación abierta** para ocupar el vacío de formato antes del voto.
+
+⚠️ **Riesgo que publico junto a la oportunidad:** es un **PROYECTO, no ley**; la Cámara puede
+cambiar el texto del Senado y hay 37 proyectos anexados. **Es una apuesta con fecha, no un
+cumplimiento** (`G35-6`).
+
+⛔ **NO MEDIDO en esta región:** el texto de los arts. 63 y 65 **no fue leído de primera mano**;
+México, Argentina, Colombia y Chile: **sin medir en este plano**; **suministro abierto LATAM de este
+plano: no encontré ni un repo con dueño latinoamericano** — y lo registro como **cero de GitHub**,
+no como cero del mundo.
+
 ## Posicionamiento Globant
 
 | Palanca | Por qué es defendible |
@@ -6005,3 +6139,84 @@ Software Público Brasileiro (81 piezas) están los dos FUERA de GitHub y los do
 red de este entorno.** Cualquier conclusión de esta KB sobre «cuánto suministro abierto tiene un
 plano» mide **suministro abierto visible en GitHub**. En este plano concreto esa diferencia no es un
 matiz: **es la mayoría del mundo real.**
+
+## Market size — addendum del pase 35 (2026-12-11): **el plano NO EXISTE como categoría de informe, y los únicos números que publico son de tercero o autodeclarados — por eso no doy un tamaño**
+
+🔴 **DECLINO publicar un tamaño de mercado para este plano, y digo por qué.** Busqué y **no existe
+una categoría de analista** para «cumplimiento de reserva de derechos para minería de textos». Lo
+que hay son tres cosas distintas que **no se deben sumar ni presentar como el mercado del plano**:
+
+| Dato | Fuente | Grado |
+|---|---|---|
+| North America IA: **254,86 B USD → 1,36 T USD**, CAGR **27 %** 2026-2031 | MarketsandMarkets | 🔴 **Vendedor, e INCOHERENTE CONSIGO MISMO**: otra página del mismo proveedor da una base 2026 de **≈602,12 B USD**. **Dos cifras del mismo vendedor que no se tocan ⇒ no usable** |
+| **LATAM = 1,12 %** del gasto mundial en IA (2025) | Thomson Reuters | 🟠 Tercero, cifra única, no verificada por mí |
+| **«más de 1.500» publicadores** apoyando RSL (06-2026) | promotores de RSL | 🔴 **Autodeclarada por la parte interesada** |
+| **27 %** de firmas de servicios financieros EMEA ya usan IA para cumplimiento/vigilancia | encuesta citada en prensa sectorial | 🟠 Encuesta, metodología no vista |
+
+📌 **Lo que sí es un número duro de este pase, y es de primera mano: la OFERTA.**
+**24.759★** en la capa que bloquea · **10.512★** en la que declara · **41★** en los dos formatos que
+el regulador señala · **`total_count = 0`** en la que acredita. 🟢 **Medido por mí, con la consulta
+escrita y reproducible.** **Es un número de suministro, no de demanda, y lo etiqueto como tal.**
+
+🔵 **Y la lectura comercial que sí aguanta sin cifra de mercado:** el deber es **del proveedor del
+modelo** (art. 53(1)(c)), pero **el artefacto lo emite el dueño del contenido**. ⇒ **Hay dos
+compradores distintos para la misma ingeniería**, y el segundo (publicadores, medios, editoriales,
+cualquier cliente con corpus propio) **no está en ningún informe de «mercado de IA»**.
+
+## Regional-insert pointer — pase 35
+
+**Medido DESPUÉS de mis cuatro inserciones**, para que el pase 36 no tenga que recontar:
+
+| Región | Cabecera canónica (línea) | Fin de región | **El pase 36 inserta DESPUÉS de la línea** |
+|---|---|---|---|
+| **North America** | 206 | 1283 | **1283** |
+| **EMEA** | 1284 | 2655 | **2655** |
+| **APAC** | 2656 | 3847 | **3847** |
+| **LATAM** | 3848 | 5223 | **5223** |
+| `## Posicionamiento Globant` | 5224 | — | — |
+
+⚠️ **Las fronteras son las cabeceras PLANAS `^### (North America|EMEA|APAC|LATAM)\s*$`, y ese patrón
+TAMBIÉN empataría bloques de pases posteriores: LAS CANÓNICAS SON LAS CUATRO PRIMERAS
+COINCIDENCIAS.** En este fichero hay **exactamente 4**, porque los bloques por pase anidan **debajo**
+como `####`/`#####`. **MANTENERLO ASÍ.**
+
+📌 **Verificado tras insertar, en código, con el script abortando si falla una aserción:**
+exactamente **UN** `## Opportunities by region` (línea 204) · las cuatro cabeceras en orden ·
+**mis cuatro bloques DENTRO de su propia región** (NA 1255 ∈ 206-1283 · EMEA 2623 ∈ 1284-2655 ·
+APAC 3816 ∈ 2656-3847 · LATAM 5184 ∈ 3848-5223) · **censo 1/1/1/1** · y **el título de cada bloque
+nombra su propia región** (aserción nueva de este pase: evita el fallo en que el bloque cae en la
+región correcta con el texto de otra). Inserté **de abajo arriba** afirmando el **TEXTO de la
+cabecera siguiente** en los cuatro puntos: **4 de 4.**
+
+⚠️ **TODOS ESTOS NÚMEROS SON CUENTAS `wc -l`.** `read().split('\n')` devuelve **un elemento MÁS**
+que `wc -l` en fichero terminado en salto de línea: inocuo al final del fichero, **pero en un ancla
+regional pone el bloque en la región equivocada**. **Por eso afirmé contra el TEXTO de la cabecera,
+nunca contra el número.** 🔵 **El puntero del pase 34 quedó obsoleto en el instante de mi primera
+inserción (publicaba NA 1254 / EMEA 2593 / APAC 3753 / LATAM 5089): re-derívanse SIEMPRE.**
+
+## Citability & gaps — addendum del pase 35 (2026-12-11): **12 brechas, `G35-1..G35-12`, contiguas**
+
+🔴 **NO CITABLE A CLIENTE, EXPLÍCITAMENTE.**
+
+| ID | Brecha declarada |
+|---|---|
+| `G35-1` | 🔴 **NINGÚN TEXTO NORMATIVO PRIMARIO LEÍDO — DUODÉCIMO PASE CONSECUTIVO.** Intenté `rfc-editor.org` para el **RFC 9309** y el entorno responde que **el host está fuera de los dominios permitidos de la sesión**. **Es la POLÍTICA DE RED del entorno, no una caída ni intermitencia: reintentar no hace nada y ampliar la lista de hosts no hace nada.** Lo que lo cierra es **UNA autorización de dominios**. **La ABNF del `product-token` la cito de conocimiento del modelo, NO leída.** Y por eso **no probé más hosts**: `travel` `G50-1` ya midió que es inútil |
+| `G35-2` | 🔴 **EL TEXTO DE LA MEDIDA 1.3 DEL CÓDIGO DE BUENAS PRÁCTICAS NO FUE LEÍDO, y las fuentes secundarias SE CONTRADICEN**: una dice que `robots.txt`/RFC 9309 es el **único** protocolo nombrado; Freshfields dice que se extiende a *«other appropriate machine-readable protocols»*. **ES EL DESCONOCIDO DE MAYOR VALOR COMERCIAL DEL PASE: de esa frase depende si TDMRep, aipref y RSL cuentan o no cuentan** |
+| `G35-3` | Texto del **art. 53(1)(c) del AI Act** y del **art. 4(3) de la Directiva 2019/790**: no leídos de primera mano |
+| `G35-4` | Una sentencia alemana de **12-2025** sobre legibilidad por máquina aparece en **un solo blog secundario**. **NO LA USO** y no la cuento como hecho |
+| `G35-5` | **Japón art. 30-4: sólo fuentes secundarias** (boletín de firma 11-2026, guía Chambers 2026), concordantes entre sí. El texto legal no fue leído |
+| `G35-6` | **Brasil PL 2338/2023: arts. 63 y 65 no leídos de primera mano**, y es un **PROYECTO en la Cámara**, no ley. No presentarlo como vigente |
+| `G35-7` | **No existe categoría de mercado para este plano.** Declino dar tamaño. Las cifras de `MarketsandMarkets` son **incoherentes entre páginas del propio vendedor**; el respaldo de Cloudflare/Akamai a RSL es **secundario y no verificado** |
+| `G35-8` | 🟠 **ÁFRICA Y ORIENTE MEDIO: PRIMER HALLAZGO EN DOCE PASES, PERO SIN ANALIZAR.** Encontré **`Bayanat-Labs/arabic-web-rights-census`** (Apache-2.0, **11.358 B / `cfc7749b96f6`**, 0★) — un censo de derechos de la web en árabe, exactamente del plano. **Leí su licencia y NO su contenido.** **UNMEASURED, no ausente** — y es una mejora estricta sobre la ausencia total de `travel` `G50-9` |
+| `G35-9` | **China no medida**: habría requerido consultas en chino y forjas fuera de GitHub (Gitee), inalcanzables desde este entorno. **Limitación mía, no ausencia del mundo** |
+| `G35-10` | **`TecharoHQ/iocaine` quedó MUERTO-O-PRIVADO** y el control inventado dio lo mismo ⇒ **no afirmo que no exista** |
+| `G35-11` | 🔴 **INTERPRETACIÓN NO VERIFICADA:** que un `product-token` mal formado sea **jurídicamente inoperante** es una inferencia mía. **La MEDIDA (25 tokens con caracteres fuera de `[A-Za-z_-]`) no depende de ella; la CONSECUENCIA JURÍDICA sí** |
+| `G35-12` | ⛔ **NO MEDÍ CONDUCTA, SÓLO OFERTA DE SOFTWARE.** No sé si algún proveedor de GPAI respeta de hecho `robots.txt`, TDMRep, aipref, RSL o `llms.txt`. **Todo este pase mide el SUMINISTRO, no el cumplimiento real** |
+
+🔵 **Y la brecha de método que vale más que las doce:** **este pase midió un deber cuyo
+destinatario (el proveedor del modelo) NO es quien despliega el artefacto (el dueño del
+contenido).** Toda conclusión de tipo «el plano tiene/no tiene suministro» mide **suministro visible
+en GitHub para el lado que EMITE la señal**. **Del lado que debe OBEDECERLA no hay nada observable
+en código abierto, por construcción: los modelos de propósito general grandes no publican su
+rastreador.** **Esa asimetría no es una laguna de mi búsqueda — es una propiedad del plano, y
+conviene decírsela al cliente antes de que la descubra solo.**

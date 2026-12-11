@@ -1,8 +1,63 @@
 ---
 industry: technology
 region: Global
-updated: 2026-12-10
+updated: 2026-12-11
 ---
+
+## 2026-12-11 — pase 35: **el deber dice «legible por máquina» y no dice el formato; hay CINCO formatos, el que la ley señala tiene 18★ y 23★, y el 11,7 % de la lista canónica es INEXPRESABLE en la norma que la ley cita**
+
+**El plano:** la reserva de derechos legible por máquina para minería de textos y datos.
+**La pregunta única:** *¿puede un cliente EXPRESAR la reserva, y puede PROBAR que se respetó?*
+
+### ★★★ EL RESULTADO CENTRAL: EL MÚSCULO ESTÁ EN BLOQUEAR, NO EN ACREDITAR
+
+🟢 Medido por mí hoy (`search/repositories`; licencias **leídas en crudo** con **dos controles
+positivos reproducidos en el mismo bucle**):
+
+| Capa | Pieza mayor | ★ | Licencia |
+|---|---|---|---|
+| **Hacer cumplir** (bloquear) | `TecharoHQ/anubis` | **24.759** | ✅ MIT |
+| **Declarar** (expresar la reserva) | `ai.robots.txt`+`robotstxt`+`llms-txt` | **10.512** | ✅ MIT / Apache ×2 |
+| **El formato que la ley señala** | TDMRep + IETF aipref | **41** | ⚠️ **sin texto de licencia** |
+| **Probar el cumplimiento** | — | **0** | `total_count = 0` |
+
+📌 **24.759 contra 41 ≈ 604×; y contra la capa de acreditación el cociente NO EXISTE porque el
+denominador es cero.** El plano sabe cerrar la puerta y **no sabe certificar que estaba cerrada**,
+que es literalmente lo que pide el art. 53(1)(c).
+
+### ★★★ LA OBLIGACIÓN, Y EL HUECO QUE DEJA ABIERTO A PROPÓSITO
+
+El art. 53(1)(c) del AI Act obliga al proveedor de IA de propósito general a **identificar y
+respetar** la reserva del art. 4(3) de la Directiva (UE) 2019/790. **El Reglamento no nombra ningún
+formato.** El **Código de Buenas Prácticas** de la GPAI (Medida 1.3) sí nombra `robots.txt`
+«consistent with **RFC 9309**». ⚠️ **Y aquí las fuentes se CONTRADICEN y lo publico como
+contradicción, no como hecho:** una lectura sostiene que `robots.txt`/RFC 9309 es **el único**
+protocolo nombrado y que TDMRep y aipref quedan **no reconocidos**; un resumen de Freshfields
+sostiene que la redacción se extiende a *«other appropriate machine-readable protocols»*, incluidos
+los que adopten en el futuro los organismos de normalización. 🔴 **NO LEÍ EL TEXTO OFICIAL**
+(`G35-2`) **y de esa diferencia depende si cuatro de los cinco formatos cuentan o no cuentan.**
+
+### ★★★ LA ASIMETRÍA REGIONAL, Y ES LA FRASE MÁS VENDIBLE DEL PASE: **EL MISMO ARTEFACTO DE INGENIERÍA ES JURÍDICAMENTE INERTE EN JAPÓN**
+
+| Región | ¿Existe el deber de respetar una reserva? | Qué se le vende |
+|---|---|---|
+| **EMEA** | **SÍ**, art. 53(1)(c), aplicable a modelos nuevos desde **2025-08-02**, + Medida 1.3 | **Emitir y auditar** la reserva; es la única región donde el entregable es *conformidad* |
+| **APAC** | 🔴 **NO en Japón:** el **art. 30-4** permite el entrenamiento **sin opt-out alguno** y sin deber de divulgación. Singapur, igual, por su excepción de análisis computacional | ⛔ **No vender «cumplimiento de opt-out»: no hay deber que cumplir.** Vender control de **SALIDA** (similitud, RAG), que es donde Japón sí aprieta |
+| **North America** | **NO** hay opt-out legal. Hay **litigio** de *fair use* y un mosaico estatal | Postura de **riesgo contractual y probatorio**, no de cumplimiento |
+| **LATAM** | **PL 2338/2023** (Brasil) reconoce opt-out **y remuneración** (arts. 63 y 65) — **pero NO FIJA FORMATO TÉCNICO**, a diferencia de la UE. Aprobado en Senado 12-2024, **sigue en Cámara** | **Quien construya el emisor DEFINE el estándar de hecho.** Es la oportunidad más grande y la menos ocupada |
+
+📌 **Cuatro argumentos comerciales distintos para la MISMA ingeniería.** Y el de Japón es un
+**argumento de NO vender**: un estudio que facture «conformidad de opt-out» a un cliente japonés
+está vendiendo algo que su derecho no exige. **Esa frase sola justifica el pase.**
+
+### 🔴 EL CENSO DE PRODUCTO: LA CAPA DE ACREDITACIÓN NO ES INMADURA, ES INEXISTENTE
+
+🟢 `q='tdm opt-out compliance checker'` → **`total_count` = 0**. `q='ai training opt-out agent'` →
+**5**, cuatro a **0★** y el quinto fuera del plano. `q='ai crawler block llms.txt'` → **10, los diez
+a 0★**. **Son ceros medidos, con la consulta escrita, no huecos de búsqueda.**
+
+⛔ **NO MEDIDO:** si algún proveedor de GPAI respeta de hecho alguno de los cinco formatos
+(`G35-12`). **Medí la OFERTA de software, no la CONDUCTA de los rastreadores.**
 
 ## 2026-12-10 — pase 34: **el programa de puesto de trabajo soberano con 200.000 usuarios y un marco de 7 años con el ejército alemán tiene UN servidor MCP, de UNA estrella — y el editor soberano de 17.028★ tiene CUATRO, de CERO estrellas los cuatro**
 

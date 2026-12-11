@@ -1,7 +1,7 @@
 ---
 industry: technology
 region: Global
-updated: 2026-12-10
+updated: 2026-12-11
 ---
 
 # 🎯 Agentes AI — Technology
@@ -1632,3 +1632,58 @@ ningún repo de 34 pases:
    copyright. ⇒ **La longitud en bytes no es control de identidad ni dentro de una organización.
    Publicar el digest, no el tamaño; y si se publica el par, no tratar la longitud como
    discriminante.**
+
+## Pase 35 (2026-12-11) — el plano de la **reserva de derechos legible por máquina** (TDM): **hay 24.759★ para BLOQUEAR al rastreador, 41★ en los formatos que la ley señala, y CERO para PROBAR el cumplimiento**
+
+> **El plano.** El art. 53(1)(c) del AI Act obliga al proveedor de IA de propósito general a
+> identificar y respetar la **reserva de derechos** expresada conforme al art. 4(3) de la Directiva
+> (UE) 2019/790. **El Reglamento no nombra ningún formato.** El Código de Buenas Prácticas de la
+> GPAI (Medida 1.3) sí: `robots.txt` «consistent with **RFC 9309**». **La pregunta de este tier:**
+> *¿existe software que EXPRESE esa reserva, y software que PRUEBE que se respetó?*
+>
+> 🟢 **Instrumento, heredado del pase 34 y ampliado.** `gh api repos/{owner}/{repo}` sigue vedado;
+> `search/repositories` y `raw.githubusercontent.com` sí responden. **Añado dos piezas nuevas:**
+> **(a)** `git ls-remote` **resuelve la ambigüedad del 422** (ver `T35-5`); **(b)** enumeración de
+> árbol con `--filter=blob:none` para **probar** ausencias, no inferirlas de nombres adivinados.
+> La columna «licencia» son **bytes leídos en crudo**, con **dos controles positivos reproducidos
+> en el mismo bucle** (ver `repos/trending.md`).
+
+### El cociente que ordena el pase — medido por mí hoy
+
+| Capa | Pieza mayor | ★ | Licencia |
+|---|---|---|---|
+| **HACER CUMPLIR** (bloquear al rastreador) | [TecharoHQ/anubis](https://github.com/TecharoHQ/anubis) | **24.759** | ✅ **MIT** (1.067 B, sha `c6972ceff523`, © 2025 Xe Iaso) |
+| **DECLARAR** (expresar la reserva) | `ai.robots.txt` + `robotstxt` + `llms-txt` | **10.512** (4.302+3.481+2.729) | ✅ MIT / Apache-2.0 / Apache-2.0 |
+| **EL FORMATO QUE LA LEY SEÑALA** (normalización) | TDMRep (18★) + IETF aipref (23★) | **41** | ⚠️ **ninguna de las dos tiene el TEXTO de su licencia en el repo** |
+| **PROBAR EL CUMPLIMIENTO** | — | **0** | `q='tdm opt-out compliance checker'` → **`total_count` = 0** |
+
+📌 **24.759 contra 41 es un cociente de ≈604×, y contra la capa de cumplimiento el cociente no
+existe porque el denominador es CERO.** El plano tiene músculo para **cerrar la puerta** y no tiene
+nada para **acreditar que la puerta estaba cerrada**, que es exactamente lo que el deber pide.
+
+### Las 9 filas reales — capa que declara, hace cumplir o estandariza
+
+| Pieza | Repo | ★ | Licencia (bytes crudos / sha256) | Qué hace, y la reserva |
+|---|---|---|---|---|
+| **anubis** | [TecharoHQ/anubis](https://github.com/TecharoHQ/anubis) | **24.759** | ✅ **MIT** (1.067 B, `c6972ceff523`) | ⭐⭐⭐ Portero de rastreadores de IA por prueba de trabajo. **El gigante del plano y es permisivo.** Empujado 2026-12-10 |
+| **ai.robots.txt** | [ai-robots-txt/ai.robots.txt](https://github.com/ai-robots-txt/ai.robots.txt) | **4.302** | ✅ **MIT** (1.070 B, `b6f06966cdec`) | ⭐⭐⭐ La **lista canónica**: 214 agentes, 1 sola línea `Disallow`. Trae configs nginx/haproxy/lighttpd/Caddy. ⚠️ **25 de sus 214 tokens son inexpresables en RFC 9309** (`T35-1`) |
+| **robotstxt** | [google/robotstxt](https://github.com/google/robotstxt) | **3.481** | ✅ **Apache-2.0** (11.361 B, `c79a7fea0e3c`) | La **implementación de referencia del RFC 9309**, el estándar que la Medida 1.3 cita. Δ+4 B vs canónico, **localizado a `http`→`https`: inerte** |
+| **llms-txt** | [AnswerDotAI/llms-txt](https://github.com/AnswerDotAI/llms-txt) | **2.729** | ✅ **Apache-2.0** (11.357 B, `c71d239df917`) | **Dirección CONTRARIA: invita a la IA**, no reserva. Útil como contraparte. ⚠️ **su `README.md` es un ENLACE SIMBÓLICO** (`T35-2`) |
+| **robots-parser** | [samclarke/robots-parser](https://github.com/samclarke/robots-parser) | 170 | ✅ **MIT** (1.077 B, `d81ffd6a2534`, en `LICENSE.md`) | Analizador Node del protocolo. ⚠️ **`LICENSE` da 404; el nombre real es `LICENSE.md`** — resuelto por árbol |
+| **reppy** | [seomoz/reppy](https://github.com/seomoz/reppy) | 196 | ✅ **MIT** (1.049 B, `8c84117e685c`, © 2011 SEOmoz) | Analizador Python con caché. 🔴 **Último empuje 2024-01-12: dos años sin tocar** |
+| **protego** | [scrapy/protego](https://github.com/scrapy/protego) | 100 | ✅ **BSD-3-Clause** (1.519 B, `07f276b2c407`) | Analizador puro-Python del ecosistema Scrapy, empujado 2026-12-01. **El más sano de su tier** |
+| **tdm-reservation-protocol** | [w3c-cg/tdm-reservation-protocol](https://github.com/w3c-cg/tdm-reservation-protocol) | **18** | ⚠️ **SIN TEXTO DE LICENCIA** (434 B, `813eb74bf8c3`: **tres enlaces a tres licencias distintas**) | **TDMRep, el formato del W3C.** Candidato explícito del art. 4(3) y **lo ignora la Medida 1.3** según una lectura de las fuentes (`G35-2`) |
+| **aipref drafts** | [ietf-wg-aipref/drafts](https://github.com/ietf-wg-aipref/drafts) | **23** | ⚠️ **SIN TEXTO DE LICENCIA** (119 B, `a3784b7fe419`: remite a `CONTRIBUTING.md`) | `draft-ietf-aipref-vocab` + `draft-ietf-aipref-attach` (**`Content-Usage`**). Empujado 2026-12-08: **vivo**. Toda la org son **4 repos** |
+
+⚠️ **Y la fila que NO pongo porque no es un agente: `jeffpaul/rsl-wp`** (36★, RSL para WordPress) va
+en `verticals/solutions.md`, y su licencia es el hallazgo `T35-3`.
+
+### 🔴 La capa de cumplimiento es un CERO MEDIDO, no un hueco de búsqueda
+
+🟢 `q='tdm opt-out compliance checker'` → **`total_count` = 0**. Probé además
+`q='ai training opt-out agent'` → **5**, de los que **4 son 0★** y uno (`Cashcoin123/Cashcoin123`,
+8★) **no es del plano**. `q='ai crawler block llms.txt'` → **10, los diez a 0★**.
+
+📌 **Lo que esto significa para el estudio:** el cliente que deba acreditar el art. 53(1)(c) **no
+tiene de dónde partir**. No es que la herramienta sea inmadura: **no existe**. Es el hueco más
+limpio que esta KB ha medido en 35 pases, y es un hueco de **auditoría**, no de bloqueo.

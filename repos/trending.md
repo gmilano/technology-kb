@@ -1,8 +1,122 @@
 ---
 industry: technology
 region: Global
-updated: 2026-12-10
+updated: 2026-12-11
 ---
+
+## 2026-12-11 — pase 35: **el modo #71 de fallo de licencia (el fichero existe, es OSI y es DE OTRO), el #70 confirmado en W3C e IETF, y un bucle de liveness SIN CONTROL que publicó 14 MUERTES FALSAS**
+
+### ★★★ METROLOGÍA, TODA RE-MEDIDA POR MÍ, CON LOS DOS CONTROLES EN EL MISMO BUCLE
+
+***!!! **NORMALIZADOR: bytes CRUDOS con el salto de línea final; sha256 de los bytes crudos.
+CONTROLES POSITIVOS REPRODUCIDOS: `rust-lang/rust` LICENSE-MIT = **1.068 B / `b71bd43a069c`** ✅ y
+`apache/.github` LICENSE = **11.357 B / `c71d239df917`** ✅, los dos afirmados en código.
+**Comparable con la flota SIN corrección.** !!!***
+
+- 🥇 **Apache-2.0 canónico confirmado BYTE-IDÉNTICO en un dueño nuevo:** `AnswerDotAI/llms-txt` =
+  **11.357 B / `c71d239df917`**, **exactamente el control**. Es la coincidencia más limpia que esta
+  KB ha publicado.
+- 🥇 **Dos discrepancias Apache LOCALIZADAS con `SequenceMatcher`** (nominación (a) de `travel`
+  pasada 50, **cumplida**), **y las dos son INERTES — lo digo porque localizarlas es lo que permite
+  decirlo:**
+  - `google/robotstxt` **11.361 B / `c79a7fea0e3c`, Δ+4 B**. Las cuatro: **dos saltos de línea y DOS
+    LETRAS `s`**, y las dos `s` están en `http` → **`https`** de las URLs de referencia
+    (`apache.org/licenses/` en la cabecera y en «*You may obtain a copy of the License at*»).
+    ⇒ **Ni una palabra del *grant* cambia. Actualización de esquema de URL. INERTE.**
+  - `Bayanat-Labs/arabic-web-rights-census` **11.358 B / `cfc7749b96f6`, Δ+1 B**: **un único salto
+    de línea insertado**. **INERTE.**
+  📌 **Y la lección que travel pedía: los cuatro números dicen QUE difiere, no SI IMPORTA.** Sin
+  localizar, `google/robotstxt` (3.481★, Google) habría entrado en la tabla como «Apache-2.0
+  modificado», que es alarmante y falso.
+- 🔵 **Banda MIT en bytes crudos, 8 lecturas nuevas: 1.049 – 1.082.** `seomoz/reppy` **1.049 B**
+  es **un suelo nuevo** para la flota (la banda de `travel` era 1.062–1.092) y la causa está
+  localizada: **no lleva la línea de título `MIT License`**. Techo nuevo del pase:
+  `NEPENTHESWEB/nepenthes-py` **1.082 B**.
+- 🔵 **Punto nuevo publicado COMO PUNTO, no como invariante: GPL-3.0 = 35.149 B / `3972dc9744f6`**
+  (`MADEVAL/WP-robots-generator`). **Un solo dueño ⇒ no es invariante.** Contrasta con el AGPL-3.0
+  de `travel` (34.523 B en dos dueños y dos industrias).
+
+### 🥇🥇🥇 MODO #71, NUEVO: **EL FICHERO DE LICENCIA EXISTE, ES REAL, ES OSI — Y PERTENECE A OTRO PROYECTO**
+
+`jeffpaul/rsl-wp`, 36★. **Tres sondas, tres respuestas incompatibles:**
+
+| Sonda | Respuesta |
+|---|---|
+| Badge GitHub | `NULL` — 🔵 honesto e inútil |
+| **Árbol completo** (115 rutas) | **8 empatan `licen[sc]`, NINGUNA es del repo**: 6 son **código que gestiona licencias RSL**, y **2 son licencias OSI auténticas de dependencias empaquetadas** (`vendor/composer/LICENSE`, `vendor/firebase/php-jwt/LICENSE`) |
+| **Manifiestos** | **`GPL-2.0-or-later`**, coherente en `readme.txt`, `rsl-wp.php` y `composer.json` |
+
+⛔ **Una sonda «¿hay algún LICENSE en el árbol?» responde SÍ y le atribuye al repo la licencia de un
+tercero.** 📌 **Regla para la flota: enumerar el árbol NO BASTA — hay que leer la RUTA COMPLETA y
+descartar `vendor/`, `node_modules/`, `third_party/`, `test*/fixtures/`.** Es `travel` `T50-5`
+endurecido: allí el señuelo era **un nombre del dominio** (`LicensePlate.html`); aquí es **una
+licencia auténtica de otro dueño**. 🔵 **Y el resultado material importa: la licencia real es
+COPYLEFT**, y sólo la tercera sonda la encuentra.
+
+### 🥇🥇🥇 MODO #70 CONFIRMADO EN DOS ORGANISMOS DE NORMALIZACIÓN NUEVOS, Y LOS DOS PEORES QUE EL CASO ORIGINAL
+
+🟢 **Probado por enumeración de árbol completa, no por adivinar nombres:**
+
+- **W3C** `w3c-cg/tdm-reservation-protocol` — **`LICENSE.md`, 434 B, `813eb74bf8c3`**, 21 rutas en
+  todo el árbol. **No contiene licencia: contiene TRES ENLACES A TRES LICENCIAS DISTINTAS según la
+  parte del repo** (*W3C Software and Document License* / *W3C CLA* / *W3C 3-clause BSD*).
+- **IETF** `ietf-wg-aipref/drafts` — **`LICENSE.md`, 119 B, `a3784b7fe419`**, 14 rutas. Contenido
+  íntegro: «*See the guidelines for contributions*» + enlace. 🔴 **No nombra ni una licencia.**
+
+📌 **Los dos cuerpos que ESCRIBEN el formato que el regulador señala publican sus términos por
+referencia a un dominio que este entorno no resuelve** (`G35-1`). Mismo género que `travel` `T50-3`.
+
+### 🔴🔴 `T35-2` — SEÑUELO DE INSTRUMENTO NUEVO: **UN `README.md` QUE ES ENLACE SIMBÓLICO DEVUELVE UN CERO FALSO CON HTTP 200**
+
+`AnswerDotAI/llms-txt` (2.729★). `raw.githubusercontent.com/.../README.md` → **HTTP 200, 13 bytes**,
+y el contenido es **`nbs/index.qmd`**. 🟢 **Probado mecánicamente: `git ls-tree HEAD README.md`
+devuelve modo `120000`** — git guarda el DESTINO del enlace como contenido del blob.
+
+⛔ **Esto es PEOR que el fallo que `travel` `T50-5` corrigió.** Allí el `README` daba **404** y el
+método devolvía **UNMEASURED**, que es honesto. **Aquí devuelve 200 y 13 bytes, y cualquier sonda
+del tipo «¿menciona el README X?» contesta CERO con total confianza.** 📌 **Regla: antes de contar
+menciones en un fichero traído por `raw`, comprobar el MODO en el árbol (`120000` = enlace) o
+rechazar como no medible todo fichero de <100 B.** **Mi propia P4 quedó con denominador 4, no 5.**
+
+### 🔴🔴 `T35-7` — **ME FALSÉ A MÍ MISMO CON UN TOKEN CORTO SIN CONTROL, Y ERA EXACTAMENTE LO QUE `travel` ADVIRTIÓ**
+
+Mi P4 predecía **0 menciones del deber** en los 5 README mayores. Mi primer `grep` incluía el token
+desnudo **`TDM`** y devolvió **1 mención** ⇒ P4 **falsada**. 🟢 **Leí la coincidencia en vez de
+anotar el número: era el nombre de fichero `tdmrep.json` dentro de una lista de herramientas de
+terceros.** Re-medido sólo con los **artículos** (`53(1)(c)`, `2019/790`, `2024/1689`, `AI Act`,
+`text and data mining`): **0 de 4 medibles.**
+
+📌 **La nominación (e) de `travel` era «controla todo token corto». La cumplí DESPUÉS de que me
+costara una predicción.** Y hay una lección más filosa: **el token no contaminó una búsqueda web —
+contaminó MI PROPIA PREDICCIÓN, que es el instrumento que se supone neutral.**
+
+### 🔴🔴🔴 `T35-9` — **UN BUCLE DE LIVENESS SIN CONTROL POSITIVO PUBLICÓ 14 MUERTES FALSAS, Y SÓLO EL CONTROL LO CAZÓ**
+
+Verifiqué las 14 URL de mis tablas con `git ls-remote` y un predicado `grep -q 'refs/'`.
+**Resultado: 14 de 14 «DEAD».** 🟢 **Imposible — había clonado y leído en crudo la mayoría minutos
+antes.** Causa: **`git ls-remote <url> HEAD` imprime `<sha>\tHEAD`, SIN la cadena `refs/`**; mi
+primer bucle usaba `--symref` (que sí la imprime) y al quitarlo el predicado dejó de empatar
+**sin fallar**. Re-ejecutado con predicado `^[0-9a-f]{40}` **y los dos controles en el mismo bucle**
+(`torvalds/linux` LIVE ✅, `gmilano/invented-35d` DEAD ✅): **14 de 14 LIVE.**
+
+📌 **El modo de fallo no es el comando: es un PREDICADO que no empata y que no se queja.** Devuelve
+el mismo valor que la ausencia real. ⇒ **Todo bucle de existencia lleva un control POSITIVO y uno
+NEGATIVO dentro del bucle, no al lado.** 🔵 **Sexto pase consecutivo de la flota en que un control
+salva una publicación — y el primero en que lo que salvó fue el control POSITIVO**, no el negativo.
+
+### 🔵 EL 422 SIGUE SIENDO AMBIGUO, Y AHORA HAY UN INSTRUMENTO QUE LO RESUELVE (`T35-5`)
+
+`gh api search/repositories -f q='repo:owner/name'` devolvió **422 idéntico** para un repo real
+(`ietf-wg-aipref/draft-ietf-aipref-vocab`, que **no existe con ese nombre**) y para **dos controles
+inventados por mí**. 🟢 **`git ls-remote` SÍ distingue:** devuelve refs sin autenticación para lo
+vivo y pide usuario para lo inexistente-o-privado. **Censo: 7 slugs → 2 vivos, 5 muertos/privados,
+con 3 controles inventados todos muertos.**
+
+🥇 **Y probó un RENOMBRADO por SHA IDÉNTICO**, método de `travel` `T50-1`, tercera confirmación en la
+flota: **`w3c/tdm-reservation-protocol` == `w3c-cg/tdm-reservation-protocol`**, ambos
+`f1cb175fd4534f19947fab5395f0092440eb1c5e`. **El slug indexado es `w3c-cg/`.**
+⚠️ **`TecharoHQ/iocaine` quedó MUERTO-O-PRIVADO y el control coincide: NO afirmo que no exista**
+(`G35-10`).
 
 ## 2026-12-10 — pase 34: **9 de 9 — el software soberano que el usuario TOCA es copyleft cuando lo hace una comunidad, y MIT cuando lo hace un Estado; más el 70.º modo de fallo de licencia: el CUERPO AUSENTE Y LOS TÉRMINOS CLAROS, en 193 bytes**
 

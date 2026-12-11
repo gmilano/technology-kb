@@ -1,7 +1,7 @@
 ---
 industry: technology
 region: Global
-updated: 2026-12-10
+updated: 2026-12-11
 ---
 
 # 🏭 Verticales de partida — Technology
@@ -1169,3 +1169,39 @@ una licencia suya. ⚠️ **Dos cosas que hay que saber antes de recomendarlo:**
 4. ⚠️ **Lo que fija esto para un encargo:** en este plano **la elección de plataforma ES la elección
    de modelo de negocio.** Nextcloud/Element/OpenProject ⇒ servicios y operación. La Suite ⇒ producto.
    **Decidirlo en la primera semana, no en la entrega.**
+
+## Pase 35 (2026-12-11) — el tier vertical de la reserva legible por máquina: **la plataforma donde el deber se cumple de verdad es el CMS y el SERVIDOR WEB, no una herramienta de IA — y la pieza de WordPress que lo hace es COPYLEFT**
+
+> **Por qué este tier es distinto del de los 34 pases anteriores.** En este plano **no hay una
+> plataforma vertical que personalizar**: la reserva de derechos se emite desde donde se sirve el
+> contenido. El sustrato real son **CMS, servidores web y CDN**. Eso cambia la recomendación: el
+> estudio no integra un producto, **modifica la capa de publicación del cliente**.
+
+| Plataforma | Repo / pieza | Licencia | ★ | Papel, y la reserva |
+|---|---|---|---|---|
+| **WordPress** (RSL) | [jeffpaul/rsl-wp](https://github.com/jeffpaul/rsl-wp) | 🔴 **GPL-2.0-or-later** (**sólo en 3 manifiestos**, `T35-3`) | 36 | ⭐⭐⭐ **Emite términos RSL** desde WordPress: licencias por crawl/inferencia, servidor de licencias, JWT. **Copyleft: no se entrega cerrado** |
+| **WordPress** (`robots.txt`) | [MADEVAL/WP-robots-generator](https://github.com/MADEVAL/WP-robots-generator) | 🔴 **GPL-3.0** (35.149 B) | 40 | Generador de `robots.txt`. **Copyleft fuerte.** Es el camino más corto al formato que la Medida 1.3 nombra |
+| **nginx · haproxy · lighttpd · Caddy** | configs dentro de [ai.robots.txt](https://github.com/ai-robots-txt/ai.robots.txt) | ✅ **MIT** | 4.302 | ⭐⭐⭐ **El repo canónico TRAE la config de los cuatro servidores** (`nginx-block-ai-bots.conf`, `haproxy-block-ai-bots.txt`, `lighttpd-*.conf`, `Caddyfile`). **Permisivo y desplegable hoy** |
+| **Pasarela delante de todo** | [TecharoHQ/anubis](https://github.com/TecharoHQ/anubis) | ✅ **MIT** (1.067 B) | **24.759** | ⭐⭐⭐ Portero por prueba de trabajo. **La única pieza del tier que un estudio puede revender cerrada** |
+| **Editor de términos RSL** | [onurkanbakirci/rsl-editor](https://github.com/onurkanbakirci/rsl-editor) | ✅ **MIT** (1.071 B) | 22 | Compone el XML/robots de RSL. Permisivo, pequeño, **el punto de partida limpio** |
+
+### 🔴 El hallazgo del tier: **la capa que PUEDE revenderse cerrada es la que BLOQUEA; la que DECLARA es copyleft**
+
+🟢 **Contado por mí, por capa:**
+
+| Capa del tier | Permisivo | Copyleft |
+|---|---|---|
+| **Bloquear / pasarela** (anubis, Pyison, nepenthes-py) | **3 de 3** (MIT) | 0 |
+| **Declarar desde el CMS** (rsl-wp, WP-robots-generator) | **0** | **2 de 2** (GPL-2.0-or-later, GPL-3.0) |
+| **Componer el término** (rsl-editor) | 1 (MIT) | 0 |
+
+📌 **Y esto INVIERTE el hallazgo del pase 34.** Allí lo copyleft era «el software que el usuario
+toca» y lo permisivo «lo que escribe un Estado». **Aquí el eje no es quién lo escribe: es qué hace
+la pieza.** Bloquear es permisivo; **declarar dentro de un CMS es copyleft, y lo es por una razón
+estructural que no tiene nada que ver con este plano — WordPress exige GPL a sus extensiones.**
+🔵 **Lección de método: la licencia de un vertical puede estar determinada por la plataforma
+anfitriona y no por el dominio.** No se puede derivar de la materia; hay que medirla.
+
+⛔ **NO MEDIDO en este tier:** Drupal, Joomla, Ghost, Shopify y los CDN (Cloudflare, Akamai, Fastly)
+**no son de código abierto en la parte que importa** o no los medí. Las fuentes secundarias dicen
+que Cloudflare y Akamai respaldan RSL; **no lo verifiqué y no lo publico como hecho** (`G35-7`).

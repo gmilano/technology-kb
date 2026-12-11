@@ -1,7 +1,7 @@
 ---
 industry: technology
 region: Global
-updated: 2026-12-10
+updated: 2026-12-11
 ---
 
 # 🏗️ Repos fundacionales — Technology
@@ -2583,3 +2583,77 @@ DESPUÉS de contar, sobre UN plano, y NO la declaro transferible.** El pase que 
 2. **`SovereignCloudStack/issues` está vivo pero vacío de utilidad:** 2★, **sin licencia**, último
    empuje **2024-09-10**. La línea base ejecutable del SCS es **`osism/testbed`** (Apache-2.0,
    empujado hoy). **No apuntar un encargo al repo de incidencias.**
+
+## Pase 35 (2026-12-11) — el sustrato de la **reserva legible por máquina**: **13 filas reales**, y el hallazgo es que **los DOS organismos que escriben el formato publican su licencia POR REFERENCIA, sin el texto**
+
+***!!! **NORMALIZADOR: bytes CRUDOS con el salto de línea final; sha256 de los bytes crudos. LOS DOS
+CONTROLES POSITIVOS REPRODUCEN EXACTO EN EL MISMO BUCLE** — `rust-lang/rust` LICENSE-MIT =
+**1.068 B / `b71bd43a069c`** y `apache/.github` LICENSE = **11.357 B / `c71d239df917`**, los dos
+afirmados en código. **Comparable con la flota y con el pase 29+ de esta KB SIN corrección.** !!!***
+
+### Las 13 filas
+
+| Repo | Licencia (bytes / sha256) | ★ | Push | Papel en el sustrato |
+|---|---|---|---|---|
+| [TecharoHQ/anubis](https://github.com/TecharoHQ/anubis) | ✅ **MIT** (1.067 B, `c6972ceff523`) | **24.759** | 2026-12-10 | ⭐⭐⭐ **El que hace cumplir.** Prueba de trabajo contra rastreadores. Permisivo |
+| [ai-robots-txt/ai.robots.txt](https://github.com/ai-robots-txt/ai.robots.txt) | ✅ **MIT** (1.070 B, `b6f06966cdec`) | **4.302** | 2026-12-10 | ⭐⭐⭐ **La lista canónica.** 214 agentes · 1 `Disallow` · configs para 4 servidores |
+| [google/robotstxt](https://github.com/google/robotstxt) | ✅ **Apache-2.0** (11.361 B, `c79a7fea0e3c`) | **3.481** | 2026-04-01 | ⭐⭐⭐ **Referencia del RFC 9309**, la norma que cita la Medida 1.3 |
+| [AnswerDotAI/llms-txt](https://github.com/AnswerDotAI/llms-txt) | ✅ **Apache-2.0** (11.357 B, `c71d239df917`) | **2.729** | 2026-12-03 | **Byte-idéntico al control canónico.** Formato de INVITACIÓN, no de reserva |
+| [seomoz/reppy](https://github.com/seomoz/reppy) | ✅ **MIT** (1.049 B, `8c84117e685c`) | 196 | 🔴 2024-01-12 | Analizador Python con caché. **Dos años sin empujar** |
+| [samclarke/robots-parser](https://github.com/samclarke/robots-parser) | ✅ **MIT** (1.077 B, `d81ffd6a2534`) | 170 | 2026-12-10 | Analizador Node, vivo. Licencia en `LICENSE.md`, **no** en `LICENSE` |
+| [JonasLong/Pyison](https://github.com/JonasLong/Pyison) | ✅ **MIT** (1.066 B, `942e9be6e315`) | 129 | 2026-10-28 | Trampa de alquitrán (*tarpit*) para rastreadores de IA |
+| [scrapy/protego](https://github.com/scrapy/protego) | ✅ **BSD-3-Clause** (1.519 B, `07f276b2c407`) | 100 | 2026-12-01 | Analizador puro-Python del ecosistema Scrapy |
+| [NEPENTHESWEB/nepenthes-py](https://github.com/NEPENTHESWEB/nepenthes-py) | ✅ **MIT** (1.082 B, `4f083eb997f2`) | 71 | 2026-03-03 | Trampa de alquitrán, variante Python |
+| [MADEVAL/WP-robots-generator](https://github.com/MADEVAL/WP-robots-generator) | 🔴 **GPL-3.0** (**35.149 B**, `3972dc9744f6`) | 40 | 2026-12-03 | Generador de `robots.txt` para WordPress. **Copyleft fuerte** |
+| [ietf-wg-aipref/drafts](https://github.com/ietf-wg-aipref/drafts) | ⚠️ **SIN TEXTO** (119 B, `a3784b7fe419`) | **23** | 2026-12-08 | `aipref-vocab` + `aipref-attach` (**`Content-Usage`**). La org tiene **4 repos** |
+| [onurkanbakirci/rsl-editor](https://github.com/onurkanbakirci/rsl-editor) | ✅ **MIT** (1.071 B, `faf82c7bf44e`) | 22 | 2026-02-16 | Editor de licencias **RSL**. Licencia en `LICENSE.md` |
+| [w3c-cg/tdm-reservation-protocol](https://github.com/w3c-cg/tdm-reservation-protocol) | ⚠️ **SIN TEXTO** (434 B, `813eb74bf8c3`) | **18** | 2026-09-03 | **TDMRep**, el formato del W3C. 21 rutas en todo el árbol |
+
+### 🥇🥇🥇 `T35-4` — **El modo #70 de fallo de licencia, CONFIRMADO EN DOS ORGANISMOS DE NORMALIZACIÓN NUEVOS E INDEPENDIENTES**
+
+El pase 34 registró el modo **#70** («el cuerpo ausente y los términos claros, en 193 bytes»). **Lo
+confirmo hoy en los dos cuerpos que escriben los formatos de este plano, y los dos son peores que
+el caso original:**
+
+- **W3C — `LICENSE.md`, 434 B, `813eb74bf8c3`.** 🟢 **Enumeración de árbol completa: 21 rutas, una
+  sola empata `licen[sc]`.** El fichero **no contiene licencia**: contiene **tres enlaces a tres
+  licencias DISTINTAS según la parte del repo** — *W3C Software and Document License* para los
+  «Reports», la *W3C CLA* para las contribuciones a especificaciones, y la *W3C 3-clause BSD* para
+  las suites de pruebas. ⚠️ **Tres regímenes en un repo de 21 ficheros, y ninguno de los tres
+  textos está dentro.**
+- **IETF — `LICENSE.md`, 119 B, `a3784b7fe419`.** 🟢 Árbol completo: 14 rutas, una empata. El
+  contenido íntegro es: *«# License / See the guidelines for contributions»* + un enlace a
+  `CONTRIBUTING.md`. 🔴 **No nombra ni una licencia.** Es **más débil que el W3C**, que al menos
+  las nombra.
+
+📌 **Consecuencia para el estudio, y es la de mayor valor comercial del pase:** **el formato que el
+regulador señala no se puede redistribuir con certeza desde el repo.** Quien empaquete TDMRep o los
+borradores de aipref dentro de un producto **tiene que ir a buscar los términos a w3.org o a la
+IETF Trust**, y esos dominios **no resuelven desde este entorno** (`G35-1`). **Es el mismo género de
+hecho que `travel` `T50-3` (los XSD de IATA sin licencia) y que el `G50-2` de aquel pase: no es una
+brecha que la IA pueda rellenar — es un hecho contractual del organismo emisor.**
+
+### 🥇🥇 `T35-3` — **Modo #71, NUEVO: el fichero de licencia existe, es real, es OSI… y es DE OTRO**
+
+**`jeffpaul/rsl-wp`** (36★, el conector de RSL para WordPress). **Tres sondas, tres respuestas
+distintas, y sólo una es la correcta:**
+
+| Sonda | Respuesta | ¿Sirve? |
+|---|---|---|
+| Badge de GitHub | `NULL` — no dice nada | 🔵 Honesto, inútil |
+| **Árbol completo** (115 rutas, `--filter=blob:none`) | **8 rutas empatan `licen[sc]` y NINGUNA es la licencia del repo** | 🔴 **Engaña** |
+| **Manifiestos** (`readme.txt`, `rsl-wp.php`, `composer.json`) | **`GPL-2.0-or-later`, declarado 3 veces y coherente** | 🟢 **La única que acierta** |
+
+🔴 **El detalle que convierte esto en un modo nuevo:** de esas 8 rutas, **6 son código que GESTIONA
+licencias RSL** (`includes/class-rsl-license.php`, `admin/templates/admin-add-license.php`,
+`tests/fixtures/licenses.json`…) **y 2 son licencias OSI REALES DE DEPENDENCIAS EMPAQUETADAS**:
+`vendor/composer/LICENSE` y `vendor/firebase/php-jwt/LICENSE`. ⛔ **Una sonda del tipo “¿existe
+algún LICENSE en el árbol?” responde SÍ y atribuye al repo la licencia de un tercero.**
+
+📌 **La regla que se deriva, y vale para toda la flota:** **no basta con enumerar el árbol — hay que
+LEER LA RUTA COMPLETA y descartar `vendor/`, `node_modules/`, `third_party/` y `test*/fixtures/`.**
+Es la lección de `travel` `T50-5` (`LicensePlate.html`) **endurecida**: allí el señuelo era un
+nombre del dominio; aquí el señuelo es **una licencia auténtica que pertenece a otro proyecto**.
+🔵 **Y el resultado material importa: la licencia real es COPYLEFT (GPL-2.0-or-later)**, de modo que
+las tres sondas se reparten entre «no sé», «MIT/BSD de otro» y «GPL». **La única que un estudio
+puede usar es la tercera.**

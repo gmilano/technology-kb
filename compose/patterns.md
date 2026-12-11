@@ -1,7 +1,7 @@
 ---
 industry: technology
 region: Global
-updated: 2026-12-10
+updated: 2026-12-11
 ---
 
 # 🧩 Patrones de composición — Technology
@@ -3863,3 +3863,121 @@ Si el encargo es indio (o multirregional), la mitad que falta en Europa **ya exi
 `sarvamai/skills` (75★, Apache-2.0) y `AI4Bharat/IndicTrans2` (506★, MIT, 22 lenguas oficiales
 — ⚠️ **sin empujar desde 2025-10-03: cotizar mantenimiento**). 📌 **Nadie ha compuesto el puesto de
 trabajo europeo con el enchufe y el modelo indios, y las dos mitades son MIT/Apache.**
+
+## Receta 69 — **El emisor de reserva multi-formato, y la única pieza del plano que se puede entregar cerrada** *(nueva, pase 35 — EMEA primero)*
+
+**Problema.** El cliente debe poder acreditar que expresó una reserva del art. 4(3) «legible por
+máquina», y **la ley no dice en qué formato**, así que hay que emitir en varios a la vez.
+
+**Piezas, todas verificadas vivas y leídas en crudo este pase:**
+
+1. **Pasarela** — [`TecharoHQ/anubis`](https://github.com/TecharoHQ/anubis) (**24.759★, MIT**,
+   1.067 B `c6972ceff523`). Es **la única pieza permisiva y grande del plano** ⇒ **la única que el
+   estudio puede revender cerrada.** Va delante de todo.
+2. **Lista de agentes** — [`ai-robots-txt/ai.robots.txt`](https://github.com/ai-robots-txt/ai.robots.txt)
+   (**4.302★, MIT**). Usar su `robots.json` como **fuente de datos**, no su `robots.txt` como
+   fichero final (ver el filtro del paso 4).
+3. **Validación contra la norma citada** — [`google/robotstxt`](https://github.com/google/robotstxt)
+   (**3.481★, Apache-2.0**), implementación de referencia del **RFC 9309**, que es lo que nombra la
+   Medida 1.3. **Es el árbitro, no el analizador de Python.**
+4. 🔴 **EL FILTRO QUE NADIE MÁS PONE, y es el entregable diferencial:** correr
+   `compose/pase35_robots_rfc9309_conformance.py` **sobre la lista del cliente** y **separar los
+   tokens inexpresables** (hoy **25 de 214**). Para cada uno: **bloquearlo por `User-Agent` en la
+   pasadera del paso 1** (anubis/nginx), porque `robots.txt` **no puede** expresarlo. ⇒ **La reserva
+   se emite donde es válida y se hace cumplir donde es efectiva.**
+5. **Formatos adicionales en paralelo** — `Content-Usage` de **aipref** (vocabulario *train-ai* /
+   *search*) y **RSL** con [`onurkanbakirci/rsl-editor`](https://github.com/onurkanbakirci/rsl-editor)
+   (**MIT**, 1.071 B). ⚠️ **aipref sigue en borrador: emitirlo es gratis, DEPENDER de él no.**
+6. **Prueba** — volcar `(URL, formato, término, fecha, sha256 del fichero servido)` a un registro
+   append-only. **Esto es el producto**: es la capa que el censo midió en **cero**.
+
+⛔ **Lo que NO hace esta receta:** no afirma conformidad con el art. 53(1)(c) — ese deber es **del
+proveedor del modelo**, no del sitio. El entregable es *«expresé la reserva, así, y aquí está la
+prueba»*.
+
+## Receta 70 — **El mismo motor, vendido al revés en APAC: control de SALIDA, no de entrada** *(nueva, pase 35 — APAC)*
+
+**Por qué cambia.** **Japón (art. 30-4) no tiene opt-out**, y Singapur tampoco. La receta 69 **no
+tiene comprador** allí: no hay deber que acreditar.
+
+**Qué se reutiliza y qué se tira.** Se tira el emisor (pasos 2-5). **Se conserva la pasarela
+(`anubis`, MIT) y el registro (paso 6)**, y se le añade el eje que Japón sí aprieta:
+
+1. **Detección de similitud en la SALIDA** contra el corpus del cliente (la cláusula de «perjuicio
+   injustificado» del propio art. 30-4 y los límites de RAG).
+2. **Trazas de RAG**: qué documento del cliente entró en qué respuesta. Japón trata el RAG distinto
+   del entrenamiento.
+3. **El registro del paso 6 de la receta 69, sin cambios.** Es el único componente común a las
+   cuatro regiones ⇒ **constrúyase una vez.**
+
+📌 **El argumento de venta es una NEGACIÓN, y conviene decirla en la primera reunión:** *«no le
+vendo conformidad de opt-out porque su derecho no la exige»*. **Gana la sala y descalifica a quien
+llegue con la receta europea.**
+
+## Receta 71 — **Definir el estándar de hecho en LATAM antes de que lo defina la ley** *(nueva, pase 35 — LATAM)*
+
+**La ventana.** El **PL 2338/2023** reconoce **opt-out y remuneración** (arts. 63 y 65) **y no fija
+formato técnico**. Es un proyecto, no ley.
+
+1. Montar la receta 69 **emitiendo RSL**, que es el único de los cinco formatos que **expresa
+   precio** (*pay-per-crawl*, *pay-per-inference*) — y la remuneración del art. 65 **necesita un
+   término económico**, no sólo una prohibición.
+2. Conectar el término al **circuito de gestión colectiva** que el art. 65 ya prevé vía Ley
+   9.610/1998. **La infraestructura jurídica existe; lo que no existe es el emisor técnico.**
+3. Publicar el perfil como especificación abierta. **Quien tenga emisor desplegado cuando la Cámara
+   vote será el formato que la reglamentación describa.**
+
+⚠️ **Riesgo honesto:** la Cámara puede cambiar el texto del Senado, y hay **37 proyectos
+anexados**. **Es una apuesta con fecha, no un cumplimiento.**
+
+## Receta 72 — **La postura probatoria de North America: lo mismo, sin la palabra «cumplimiento»** *(nueva, pase 35 — North America)*
+
+**No hay opt-out legal** ⇒ el entregable no es conformidad, es **prueba para el día del
+descubrimiento**. Se construye con **sólo el paso 1 y el paso 6** de la receta 69 (`anubis` + el
+registro append-only), más:
+
+1. **Fijación temporal** del `robots.txt` servido (sha256 + fecha), para poder afirmar *qué decía el
+   sitio el día que lo rastrearon*.
+2. **Correlación con logs de acceso** por `User-Agent` e IP: **quién pasó por encima de la señal.**
+
+📌 **Es la receta más barata de las cuatro y la que más se parece a un servicio recurrente.**
+
+## Method notes added 2026-12-11 (pase 35)
+
+- 🥇🥇 **Todo bucle de existencia lleva un control POSITIVO y uno NEGATIVO DENTRO del bucle.** Mi
+  verificación de 14 URL publicó **14 muertes falsas** porque el predicado (`grep -q 'refs/'`) no
+  empataba la salida real de `git ls-remote <url> HEAD` (`<sha>\tHEAD`, sin `refs/`). **Un predicado
+  que no empata no se queja: devuelve lo mismo que la ausencia.** El control positivo lo cazó.
+- 🥇🥇 **Antes de contar menciones en un fichero traído por `raw.githubusercontent`, comprobar el
+  MODO en el árbol.** Modo `120000` = enlace simbólico ⇒ `raw` devuelve **el destino** (13 B) con
+  **HTTP 200**. **Rechazar como no medible todo fichero de <100 B.**
+- 🥇 **Enumerar el árbol NO BASTA: hay que leer la RUTA COMPLETA** y descartar `vendor/`,
+  `node_modules/`, `third_party/`, `test*/fixtures/`. Una licencia OSI auténtica **de una dependencia
+  empaquetada** hace pasar por licenciado un repo que no lo está.
+- 🥇 **Localizar toda discrepancia de digest con `SequenceMatcher` ANTES de publicarla, y decir si
+  IMPORTA.** Dos discrepancias Apache de este pase eran **un salto de línea** y **`http`→`https`**:
+  publicarlas sin localizar habría marcado a Google como «Apache modificado».
+- 🥇 **`git ls-remote` resuelve la ambigüedad del 422 de `search/repositories`.** Vivo ⇒ refs sin
+  autenticación; inexistente-o-privado ⇒ pide usuario. **Y el SHA idéntico prueba renombrados.**
+- 🔴 **Controlar los tokens cortos también en las PREDICCIONES propias, no sólo en las búsquedas.**
+  Un `TDM` desnudo en mi `grep` empató `tdmrep.json` y falsó mi P4 por un motivo que no era el
+  mundo, sino mi regex.
+- 🟢 **Declarar el normalizador y probarlo con dos controles positivos en el mismo bucle**
+  (`rust-lang/rust` 1.068 B/`b71bd43a069c`, `apache/.github` 11.357 B/`c71d239df917`). Reproducidos.
+
+## Anti-patterns added 2026-12-11 (pase 35)
+
+- ⛔ **Copiar `ai.robots.txt` tal cual y decirle al cliente que reservó frente a 214 rastreadores.**
+  **25 de esos 214 no son expresables en RFC 9309**, y entre ellos están `ChatGPT Agent` y
+  `Grok Bot`. **Hay que bloquearlos en la pasarela, no en `robots.txt`.**
+- ⛔ **Validar un `robots.txt` con `urllib.robotparser` y creer que eso mide conformidad.** Su regla
+  es de **subcadena** y discrepa de la norma en **25 de 214 casos**, siempre hacia el lado que hace
+  *parecer* que la reserva funciona.
+- ⛔ **Empaquetar TDMRep o los borradores de aipref en un producto sin leer sus términos reales.**
+  Los dos publican la licencia **por referencia** (434 B y 119 B) y el texto vive fuera del repo.
+- ⛔ **Vender «cumplimiento de opt-out» en Japón.** No hay deber. Es la venta equivocada y se nota.
+- ⛔ **Presentar el PL 2338 brasileño como derecho vigente.** Está **en la Cámara**, con 37
+  proyectos anexados.
+- ⛔ **Tratar `llms.txt` como un formato de reserva.** Va **en dirección contraria**: invita.
+- ⛔ **Fiarse del badge de GitHub en este plano.** De 14 filas, el badge dijo `NULL` en una cuya
+  licencia real es **GPL-2.0-or-later** y `NOASSERTION` en dos que no tienen texto de licencia.

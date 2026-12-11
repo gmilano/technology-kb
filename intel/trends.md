@@ -1,7 +1,7 @@
 ---
 industry: technology
 region: Global
-updated: 2026-12-10
+updated: 2026-12-11
 ---
 
 # 📡 Tendencias — Technology
@@ -3581,3 +3581,115 @@ fuera de toda medición de esta KB.** Cualquier frase de este archivo sobre «cu
 tiene un plano» significa **«suministro abierto visible en GitHub»**. En este plano concreto esa
 diferencia **es la mayoría del mundo real**, y la visibilidad en GitHub no mide importancia:
 **mide accesibilidad** — que es, de todos modos, lo que un estudio necesita.
+
+## 193. 🥇🥇🥇 **EL DEBER DICE «LEGIBLE POR MÁQUINA» Y NO DICE EL FORMATO; EL MERCADO RESPONDIÓ CON CINCO**
+
+El art. 53(1)(c) del AI Act remite al art. 4(3) de la Directiva (UE) 2019/790 y **no nombra ningún
+formato**. Resultado medido hoy: **cinco formatos con implementación pública**, mutuamente
+incompatibles — `robots.txt`/**RFC 9309** (`google/robotstxt`, Apache-2.0, **3.481★**), **TDMRep**
+del W3C (**18★**), **IETF aipref** `Content-Usage` (**23★**), **RSL** (`rsl-wp` 36★ +
+`rsl-editor` 22★) y **`llms.txt`** (**2.729★**, que va en dirección contraria: invita en vez de
+reservar). 📌 **La ley creó una obligación de resultado sin estándar, y el estándar lo está
+decidiendo la cuota de adopción, no el legislador.**
+
+## 194. 🔴🔴🔴 **EL 11,7 % DE LA LISTA CANÓNICA DE RASTREADORES DE IA ES INEXPRESABLE EN LA NORMA QUE LA LEY CITA — EJECUTADO Y REPRODUCIBLE**
+
+🟢 **Código propio, sin credenciales, re-ejecutable desde su ruta en el repo**
+(`compose/pase35_robots_rfc9309_conformance.py`, con instantánea fijada). Sobre
+`ai-robots-txt/ai.robots.txt` (**4.302★, MIT**): **214 `User-agent`, 1 sola línea `Disallow`**, y
+**25 de los 214 tokens (11,7 %) no son `product-token` bien formados** según la ABNF del RFC 9309,
+que admite sólo `-`, `_`, `A-Z`, `a-z`: **14 llevan ESPACIO, 9 llevan DÍGITO, 3 son dominios**
+(`bigsur.ai`, `panscient.com`, `quillbot.com`).
+
+🔴 **Entre los 25 están `ChatGPT Agent`, `Grok Bot`, `AI2Bot` (Allen Institute), `Crawl4AI`,
+`img2dataset` y `CartAI Agentic Commerce`** — es decir, **algunos de los más relevantes
+comercialmente**. **El dueño del sitio que copia la lista canónica cree haber reservado derechos
+frente a 214 rastreadores; en la norma que el Código de Buenas Prácticas cita, 25 de esas reservas
+no tienen con qué empatar.** ⚠️ **Caveat que publico en vez de esconder:** la ABNF la cito **de
+conocimiento del modelo, NO leída del RFC** (`G35-1`), y **que un token mal formado sea
+jurídicamente inoperante es una INTERPRETACIÓN que no verifiqué** (`G35-11`). **Lo que no depende de
+nada de eso es la medida: 25 tokens llevan caracteres fuera de `[A-Za-z_-]`, y un espacio no puede
+formar parte de un único token.**
+
+## 195. 🥇🥇 **EL ANALIZADOR DE LA BIBLIOTECA ESTÁNDAR DE PYTHON DISCREPA DE LA NORMA EN LOS 25 CASOS, Y DISCREPA HACIA EL LADO PERMISIVO PARA EL SITIO**
+
+🟢 Misma ejecución: **25 desacuerdos de 214, TODOS en la misma dirección** —
+`urllib.robotparser` **los considera bloqueados** (su regla es de **subcadena**:
+`agent in useragent`), **el RFC no puede empatarlos**. 📌 **La consecuencia es contraintuitiva y es
+la que hay que contarle al cliente: CONFORMARSE a la norma citada vuelve la reserva MÁS DÉBIL, no
+más fuerte.** Un rastreador que implemente el RFC con rigor queda **fuera** de 25 reservas que un
+analizador laxo sí respeta. **El sitio está protegido por la NO-conformidad de quien lo rastrea.**
+
+## 196. 🥇🥇 **LA ASIMETRÍA REGIONAL INVIERTE EL ARGUMENTO DE VENTA: EN JAPÓN LA RESERVA ES JURÍDICAMENTE INERTE**
+
+**Japón, art. 30-4 de su Ley de Derecho de Autor: el entrenamiento está permitido SIN mecanismo de
+opt-out y sin deber de divulgación** (fuentes secundarias concordantes: boletín de firma 11-2026 y
+la guía Chambers 2026; `G35-5`). **Singapur, igual**, por su excepción de análisis computacional.
+⛔ **Un estudio que facture «conformidad de opt-out» a un cliente japonés vende algo que su derecho
+no exige.** Lo que Japón sí aprieta es la **SALIDA** (similitud con la obra, RAG, y la cláusula de
+«perjuicio injustificado», **no probada todavía contra una empresa de IA en sentencia**).
+📌 **Mismo artefacto de ingeniería, cuatro valores jurídicos distintos. La región no es un campo de
+metadatos: cambia el producto.**
+
+## 197. 🥇 **BRASIL RECONOCE OPT-OUT Y REMUNERACIÓN, Y NO FIJA FORMATO — EL HUECO MÁS GRANDE Y MENOS OCUPADO DEL PLANO**
+
+**PL 2338/2023**: aprobado en el **Senado en 12-2024**, **sigue en la Cámara de Diputados** (último
+registro hallado: **11-2026**, aún esperando dictamen; **37 proyectos anexados**). **Art. 63**:
+excepción **estrecha** de minería sólo para instituciones científicas, de investigación, educativas,
+museos, archivos y bibliotecas, con acceso lícito y **sin fin comercial** — **los proveedores
+comerciales NO están cubiertos**. **Art. 65**: **derecho de oposición (opt-out) y REMUNERACIÓN**,
+por gestión colectiva (Ley 9.610/1998) o negociación directa. 🥇 **Y el dato que decide:
+el texto del Senado NO ESTABLECE FORMATO TÉCNICO**, a diferencia de la exigencia europea de
+legibilidad por máquina. ⇒ **Quien construya el emisor define el estándar de hecho.** 🔴 **Es un
+PROYECTO, no ley: no venderlo como vigente** (`G35-6`).
+
+## 198. 🔵 **NORTEAMÉRICA NO TIENE OPT-OUT LEGAL, Y ESO CAMBIA QUÉ SE VENDE**
+
+No hay derecho de reserva estatutario; hay **litigio de *fair use*** y un mosaico estatal, con la
+postura federal orientada a la innovación (*America's AI Action Plan*, 07-2025). 📌 **Vender
+«cumplimiento» aquí pierde la sala; lo que se vende es POSTURA PROBATORIA**: registro de qué se
+rastreó, cuándo, bajo qué señal, y con qué términos — **para el día del descubrimiento de prueba**.
+⚠️ **El `G34-1` del pase anterior sigue abierto: no medí ningún requisito federal o estatal
+concreto aplicable a este plano.**
+
+## 199. 🔵 **EL ESTÁNDAR QUE UNIFICARÍA LOS CINCO NO SE PUEDE DESPLEGAR TODAVÍA**
+
+**IETF aipref** (`draft-ietf-aipref-vocab` + `draft-ietf-aipref-attach`): vocabulario de dos
+categorías (**entrenamiento** y **búsqueda**) con valores *allowed* / *disallowed* / *unknown*, y
+una regla **`Content-Usage`** en `robots.txt` más una cabecera HTTP homónima. **Hito del grupo:
+2026-08-31; a 12-2026 siguen siendo borradores.** 🟢 El repo está **vivo** (empujado 2026-12-08).
+🔵 Además, **la Comisión abrió consulta el 2025-12-01** para un protocolo europeo armonizado de
+opt-out; **no consta adoptado** (fuente secundaria, `G35-2`).
+
+## 200. 🔵 **RSL TIENE RESPALDO DE PUBLICADORES Y NINGÚN COMPROMISO MEDIDO DE LOS LABORATORIOS**
+
+**RSL 1.0** (09-2025) añade términos de licencia a `robots.txt`: *free*, *attribution*,
+*subscription*, **pay-per-crawl**, **pay-per-inference**. Primeros apoyos citados: Reddit, Yahoo,
+Medium, Quora; un análisis de 06-2026 habla de **«más de 1.500» publicadores**, **cifra
+autodeclarada por los promotores** 🔴. ⛔ **No encontré ni un compromiso de un proveedor de GPAI de
+respetar RSL, y no medí conducta de rastreadores** (`G35-12`). 📌 **Un formato con oferta y sin
+demanda: el lado que firma no es el lado que paga.**
+
+## Pase 35 (2026-12-11) — **la reserva de derechos legible por máquina: el deber existe, el formato no está decidido, y la capa que ACREDITA el cumplimiento es un cero medido**
+
+**Lo que cambió este pase, en una frase:** el plano tiene **24.759★ para bloquear** al rastreador
+(`anubis`, MIT), **10.512★ para declarar** la reserva, **41★ en los dos formatos que el regulador
+señala** — y **`total_count = 0`** en herramientas para **probar** que la reserva se respetó.
+**El hueco no es de madurez: es de existencia, y es de AUDITORÍA.**
+
+**Las cinco medidas que sostienen el pase, todas de primera mano:**
+
+1. **25 de 214** tokens de la lista canónica **inexpresables** en RFC 9309 (**11,7 %**), ejecutado.
+2. **25 desacuerdos** entre la biblioteca estándar de Python y la norma, **todos en la misma
+   dirección**, ejecutado.
+3. **Modo #71** de fallo de licencia: **la licencia del árbol pertenece a otro proyecto**.
+4. **Modo #70 confirmado** en **W3C** (434 B) e **IETF** (119 B): **términos por referencia**.
+5. **`README.md` como enlace simbólico** ⇒ **cero falso con HTTP 200**, probado con `ls-tree`.
+
+**Predicciones selladas antes de medir** (`compose/predicciones_pase35.md`, sha256
+`9abfa195a7b492dcdba32aff28b11fee46a7ea17f008e67f4414ebb8a7da8c1e`, 1.948 B, **00:35:52 UTC**):
+**P1 HELD** · **P2 HELD** (cinco formatos, ≥3) · **P3 HELD y muy por encima del umbral** (25, no 1)
+· **P4 sustancia HELD (0 de 4 medibles) pero FALSADA POR MI PROPIO INSTRUMENTO** (token `TDM`
+desnudo empatando `tdmrep.json`) · **P5 FALSADA EN LA LETRA**: existe `LICENSE.md`, pero son 434 B
+de tres enlaces sin texto de licencia. 📌 **Tres aciertos limpios, un acierto con el instrumento
+roto y un fallo. Lo digo así y no «cuatro de cinco».**
