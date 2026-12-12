@@ -1,7 +1,7 @@
 ---
 industry: technology
 region: Global
-updated: 2026-12-11
+updated: 2026-12-12
 ---
 
 # 🏭 Verticales de partida — Technology
@@ -1257,3 +1257,43 @@ plataforma sana.** Hubo que leer los bytes y el `README`.
 
 ⛔ **NO MEDIDO en este tier:** Memfault, Balena, Particle y Azure/AWS IoT **no son de código
 abierto en la parte que importa**, y **no medí** Home Assistant ni EdgeX Foundry (`G36-12`).
+
+## Plataformas de la identidad del componente: el **formato NO lo fija la ley en ninguna de las cuatro regiones — lo fija una agencia nacional o un consorcio privado** (2026-12-12, pase 37)
+
+🎯 **El hecho que define el plano, y es el que vende:** **ningún régimen de las cuatro regiones
+obliga a un formato de identificador en el texto normativo.** El CRA deja el SBOM en el Anexo I
+Parte II **sin nombrar formato** y la Comisión **no ha dictado el acto de ejecución** que podría
+fijarlo (situación a finales de octubre de 2026, fuente secundaria). ⇒ **Quien fija el formato de
+hecho es (a) una agencia nacional, (b) un consorcio privado, o (c) el cliente de aguas arriba en su
+contrato.** **Eso convierte la elección de formato en una decisión de ARQUITECTURA, no de
+cumplimiento** — y es exactamente donde un estudio cobra.
+
+### Las plataformas reales que se pueden customizar con IA encima
+
+| Plataforma | Repo | Licencia | ★ | Papel de sistema personalizable |
+|---|---|---|---|---|
+| **Dependency-Track** | `github.com/DependencyTrack/dependency-track` | **Apache-2.0** | 4.612 | 🥇 **El «Odoo» de este plano.** Servidor de inventario continuo de componentes, con API, política y notificación. Se customiza: políticas propias + la capa agéntica que NO trae |
+| **OSV.dev** | `github.com/google/osv.dev` | **Apache-2.0** | 3.140 | La base de avisos **indexada por purl**. Desplegable propia; es la pieza que hace que el emparejado sea una igualdad de cadenas |
+| **ORT** (OSS Review Toolkit) | `github.com/oss-review-toolkit/ort` | **Apache-2.0** | 2.129 | Cumplimiento de licencia + generación de SBOM en pipeline. El que conecta este plano con el de licencias |
+| **VulnerableCode** | `github.com/aboutcode-org/vulnerablecode` | **Apache-2.0** | 723 | Agregador de avisos por purl, autoalojable |
+| **OpenSCA** | `github.com/XmirrorSecurity/OpenSCA-cli` | **Apache-2.0** | 1.136 | SCA de origen chino; **el único top-1 del término `SWID`** |
+| **SBOMHub** | `github.com/youichi-uda/sbomhub` | 🔴 **AGPL-3.0** | 12 | Panel con **NVD + JVN** y guía **METI**: la única plataforma con un régimen nacional dentro |
+
+⚠️ **La trampa de licencia de este tier, dicha antes de que alguien la pise:** `sbomhub` es
+**AGPL-3.0**. Un panel AGPL servido por red **obliga a entregar la fuente del servicio completo**.
+Para un entregable cerrado de cliente, **es la pieza que NO se puede usar tal cual** — y es la única
+que trae el régimen japonés hecho. **Hay que reimplementar la correlación JVN sobre
+Dependency-Track (Apache-2.0), no forkear `sbomhub`.**
+
+⚠️ **Y la segunda trampa, que es de DATOS y no de código:** **`aboutcode-org/purldb` es
+`Apache-2.0 AND CC-BY-SA-4.0`.** El código es Apache; **lo que la consulta DEVUELVE es
+share-alike**. ⇒ **Consumir en runtime: sí. Embeber el volcado en un entregable propietario: no.**
+📌 **Tercer plano consecutivo de la flota con esta forma exacta** (`retail` → GS1,
+`travel` → WASG, aquí → purldb): **el dato es más restrictivo que el código que lo sirve, y el
+filtro «MIT/Apache/BSD» no lo ve porque mira el repo, no el campo de datos.**
+
+🔵 **Lo que hay que escribir, y es poco:** las seis plataformas resuelven **inventariar** y
+**escanear**. Ninguna resuelve **reconciliar identidad entre un SBOM y un aviso cuando el
+componente no trae purl** — que es el caso mayoritario fuera de los gestores de paquetes.
+Motor mínimo ejecutable en `compose/pase37_purl_identity.py`; receta de despliegue en
+`Receta 77`.

@@ -1,8 +1,43 @@
 ---
 industry: technology
 region: Global
-updated: 2026-12-11
+updated: 2026-12-12
 ---
+
+## 2026-12-12 — pase 37: **tres veredictos de licencia para el MISMO MIT de los MISMOS autores, y el agente que ataca el defecto central del plano tiene 0★ y ninguna licencia**
+
+🥇🥇 **El hallazgo de la semana no es un agente, es un INSTRUMENTO.** `package-url` publica su
+licencia MIT en cuatro repos y la API de GitHub devuelve **tres respuestas distintas**:
+**`NOASSERTION`** en `purl-spec` (las 21 de 22 líneas van prefijadas con `# `), **`null`** en
+`packageurl-python` (el fichero se llama **`mit.LICENSE`**, no `LICENSE`), y **`MIT`** en
+`packageurl-java`. Tras extender el normalizador de `travel` —quitar el prefijo de comentario de
+**CADA línea**, no solo del título— **los tres convergen a 1.020 B / `fe2a9817987f`, que es
+EXACTAMENTE la constante MIT que la flota ya había publicado.** ⇒ **El detector de la API es un
+detector de nombre de fichero y de formato.** Ejecutado: `compose/pase37_purl_identity.py`,
+**PASS=43, FAIL=0, 6 controles negativos**. Sellado en `compose/predicciones_pase37.md`
+(sha256 `d35ae00ddcd1`, 7.149 B, **cerrado antes de la primera búsqueda**).
+
+⚠️ **Y el repo que la API bendice es el legalmente MÁS DÉBIL:** `packageurl-java` es el único de los
+tres **sin ninguna línea de atribución**. Los otros dos atribuyen a **`Copyright (c) the purl
+authors`** — un **COLECTIVO y sin año**, forma nueva en la flota.
+
+🔵 **Nuevos esta semana, verificados uno a uno** (`git ls-remote` LIVE 25/26; control inventado
+correctamente DEAD):
+• **`ebube-onuorah/vuln-agent`** — 0★, **sin licencia**. Es el **único repositorio del mundo** que
+  devuelve el término `CPE matching false positive` (`total_count`=1). Ataca el defecto central del
+  plano y es inutilizable comercialmente.
+• **`microsoft/hve-core`** (MIT, 1.677★) — agente de VEX **como PROPUESTA** (issues #1220/#1221),
+  no como código. La propia issue dice que **el VEX no se autogenera: exige triaje humano**.
+• **`masahiroid/sbom-vulnerability-scanner`** (Apache-2.0, 4★, push 2026-12-09) — emite **OpenVEX**
+  y expone herramientas al modelo.
+• **`youichi-uda/sbomhub`** (**AGPL-3.0**, 12★) — el único con un régimen nacional dentro (METI,
+  NVD+JVN), y el único recíproco del plano.
+
+📌 **Movimiento de estándar con fecha ESTE MES:** **ECMA-427 2.ª edición (purl) está aprobada por
+TC54 y pendiente de la Asamblea General de Ecma de DICIEMBRE DE 2026** — y purl va además por vía
+rápida a ISO como **DIS 27056**. **El identificador del plano se está estandarizando dos veces en
+paralelo, ahora mismo.** ⚠️ Fuente secundaria: `tc54.org` y `ecma-international.org` están fuera de
+los dominios permitidos de la sesión.
 
 ## 2026-12-11 — pase 36: **el agente mayor del plano (218★) NO TIENE LICENCIA, el único agente de seguridad de firmware es AGPL, y la etiqueta de Norteamérica tiene CERO artefactos porque el programa todavía no existe**
 

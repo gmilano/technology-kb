@@ -1,7 +1,7 @@
 ---
 industry: technology
 region: Global
-updated: 2026-12-11
+updated: 2026-12-12
 ---
 
 # 🗺️ Mapa de mercado — Technology
@@ -1318,6 +1318,53 @@ censo ingenuo atribuye 4 artefactos de APAC a esta región y concluye lo contrar
 (California SB-327 y Oregón no medidos en este plano); **Canadá y México no medidos**;
 `fcc.gov` **inalcanzable** (`G36-1`). **Silencio ≠ cobertura.**
 
+
+#### Añadido 2026-12-12 (pase 37) — North America · identidad del componente de software: **la región que ESCRIBE el identificador del mundo, lo financia con fondo federal, y no obliga a nadie por ley**
+
+🎯 **La asimetría de la región, y es la venta:** Norteamérica produce el vocabulario que las otras
+tres citan —**CVE y CPE son de financiación federal**— y a la vez **no impone ningún deber general
+por estatuto**. El cumplimiento llega por **CONTRATACIÓN PÚBLICA**, no por ley. ⇒ **Aquí no se vende
+«cumplimiento»: se vende poder RESPONDER a una cláusula de contrato.**
+
+**El instrumento vigente, y es GUÍA DE AGENCIA, no norma:** **«2026 Minimum Elements for a Software
+Bill of Materials»**, publicado por **CISA con NSA y FBI** el **2026-07-29**, que **sustituye los
+mínimos de la NTIA de 2021**. Va **co-sellado por diecisiete agencias socias**, entre ellas
+**CERT-In (India), ACN (Italia) y METI y la NCO (Japón)** ⇒ 🥇 **el documento de Norteamérica ES
+TAMBIÉN el instrumento de facto de APAC y de parte de EMEA: la región no exporta una ley, exporta
+una guía firmada por los demás.** Añade campos de **hash del componente, licencia y firma del autor
+del SBOM**, y **aplica a todo el software, incluidos open source, software de IA y SaaS**.
+🔴 **El número de campos NO se puede citar: las secundarias dicen 7→17, 23 elementos, o 10 nuevos +
+8 revisados + 5 menores + 1 eliminado (`G37-5`), y el PDF es inalcanzable (`G37-6`).**
+
+**La capa de IA, y su letra pequeña:** **«Software Bill of Materials for AI – Minimum Elements»**,
+de **CISA con socios del G7** (**mayo de 2026**), describe sus elementos suplementarios como
+**«neither exhaustive nor mandatory»**, y los mínimos generales **no añaden elementos propios para
+sistemas de IA**. ⇒ **Quien prometa hoy un «AIBOM obligatorio» en Norteamérica está vendiendo humo.**
+
+**Lo que cambió en sentido contrario, y conviene saberlo antes de una reunión:** sobre el linaje de
+la **EO 14028**, la **EO 14306** **eliminó el deber de presentar artefactos de validación** y las
+auditorías de muestra de CISA sobre las atestaciones. Y la **orden ejecutiva del 2026-06-02**,
+*«Promoting Advanced Artificial Intelligence Innovation and Security»*, monta un **marco
+VOLUNTARIO** de acceso pre-publicación para evaluación de seguridad, con un **clearinghouse de
+ciberseguridad de IA** (Tesoro, NSA, CISA) previsto para el **2026-07-02**; **nada en ella autoriza
+licencias ni autorización previa obligatorias**. ⇒ **La dirección del viaje aquí es MENOS
+obligación documental, no más.**
+
+🔴 **Y el defecto técnico que hace de esta región la más interesante del plano:** el identificador
+que su propio ecosistema hereda **está roto**. El **NVD ralentizó drásticamente la producción de
+nombres CPE desde el 2024-02-12**, y **un registro CVE sin CPE es prácticamente invisible a una
+búsqueda por API o por línea de comandos**; el atraso de registros sin CPE se estimó en **más de
+30.000 (marzo de 2025)**. La respuesta del ecosistema **no es legal, es de formato**: el
+**CVE Record Format 5.2.0 añadió una propiedad `packageURL`**, desplegada el **2025-10-29**.
+⚠️ **Pero purl solo identifica hoy software de gestores de paquetes** ⇒ **el hueco no se cierra
+solo.**
+
+🔵 **Oportunidad, concreta y defendible:** **el libro de diferencias entre lo que el contrato
+atestigua y lo que el SBOM puede probar.** Se construye con `Receta 77` (reconciliador) y se entrega
+como **la lista de componentes que ningún escáner puede cubrir, con el motivo de cada uno**. **No
+requiere que exista ninguna ley nueva, y es exactamente lo que una atestación de proveedor no
+contiene hoy.** ⚠️ **No prometer que los mínimos de CISA nombren purl o CPE: no pude leer el PDF
+(`G37-6`).**
 ### EMEA
 
 > **Actualización del pase 10 (2026-11-23).**
@@ -2748,6 +2795,50 @@ citada aún** en 09-2026, sin confirmar); ningún texto del DOUE leído de prime
 (`eur-lex.europa.eu` **inalcanzable**, `G36-1`); África subsahariana y Oriente Medio **no
 alcanzados** (`G36-9`).
 
+
+#### Añadido 2026-12-12 (pase 37) — EMEA · identidad del componente de software: **la única región con un DEBER ESTATUTARIO y una FECHA — y el deber no dice en qué formato cumplirlo**
+
+🎯 **La contradicción que define la región, y es la mejor noticia comercial del pase:** el
+**Reglamento (UE) 2024/2847 (CRA)** sí obliga a un SBOM —está en el **Anexo I, Parte II**— y **NO
+NOMBRA NINGÚN FORMATO**. La Comisión **podría fijarlo por acto de ejecución y a finales de octubre de
+2026 NO lo había hecho** (secundaria). ⇒ **Hay un deber legal cuyo cumplimiento técnico está
+indeterminado.** **Esa indeterminación es el encargo**: alguien tiene que decidir el formato, y esa
+decisión es de arquitectura (`Receta 79`).
+
+**El calendario, con dos fuentes que coinciden:** las obligaciones de **notificación del artículo 14
+se aplican desde el 2026-09-11** — **ya están vigentes** — y la **aplicación plena, incluido el
+deber de SBOM, desde el 2027-12-11**. ⚠️ **Y la consecuencia operativa que une las dos fechas: la
+ventana de notificación de 24 horas EXIGE poder identificar el componente explotado AHORA, con un
+deber de SBOM que todavía no es exigible.** ⇒ **El cliente tiene hoy la obligación de responder y
+no tiene todavía la obligación de tener el inventario con el que responder. Ese desfase de quince
+meses es la venta.**
+
+✅ **`G36-3` CERRADA — la pregunta que el pase 36 marcó como «la de más valor para el pase 37».** El
+**Reglamento Delegado (UE) 2026/339** existe, y **dos secundarias independientes ahora CONVERGEN**
+(el pase 36 las encontró discrepando): **adoptado el 2026-02-16**, **publicado en el DOUE el
+2026-04-29**, **deroga el Reglamento Delegado 2022/30 con efecto desde el 2027-12-11**, la fecha de
+aplicación del CRA, **para evitar dos regímenes de ciberseguridad solapados**. Su **considerando 3**
+afirma que el Anexo I del CRA «include all the elements» del **art. 3(3)(d), (e) y (f) de la RED**.
+⚠️ **La ventana de transición importa para un cliente real: los equipos puestos en el mercado entre
+el 2025-08-01 y el 2027-12-10 siguen bajo RED** (con **EN 18031** como norma armonizada) **y la
+vigilancia de mercado sobre ellos continúa después de la derogación.** ⇒ **Un fabricante con catálogo
+vivo va a tener DOS regímenes a la vez en su cartera durante años, no una migración limpia.**
+🔴 **Fechas SECUNDARIAS: `eur-lex.europa.eu` sigue rechazado (`G37-1`).**
+
+**Quién fija el formato de hecho, al no fijarlo la ley:** el **BSI alemán acepta CycloneDX 1.6+ y
+SPDX 3.0.1** ⚠️ **fuente única, grado C — no citar como requisito** (`intel/trends.md`, grados de
+fuente). ⇒ **En ausencia de acto de ejecución, el que manda es el regulador NACIONAL, y eso
+fragmenta el mercado único exactamente en la capa que este plano cubre.**
+
+🔵 **Y el movimiento legislativo que puede mover todo:** el Consejo adoptó posición sobre el paquete
+de simplificación **«Digital Omnibus» en octubre de 2026** y **el Parlamento aún no ha actuado**.
+⚠️ **La fuente no dice que el paquete toque el CRA.** **No usarlo como argumento; sí vigilarlo.**
+
+🥇 **Oportunidad, y es la de mayor valor de las cuatro regiones:** **el motor del reloj del artículo
+14** — dado un aviso, decidir en minutos si un producto del catálogo contiene el componente
+explotado, y **dejar registro de por qué sí o por qué no**. Se construye con `Receta 77` sobre
+`dependency-track` + `osv.dev`, y **se justifica solo: la obligación ya está vigente desde
+septiembre.** **Es el único sitio del plano donde no hay que explicar por qué hace falta.**
 ### APAC
 
 > **Actualización del pase 10 (2026-11-23) — el mapa regulatorio, por país y con fechas.**
@@ -3988,6 +4079,47 @@ exige resistencia a ataque con pruebas de penetración). ⚠️ Una fuente da nu
 sostenida sobre Singapur, Japón e India; **Corea, Australia y Taiwán no medidos en este plano**;
 `imda.gov.sg` e `ipa.go.jp` **inalcanzables** (`G36-1`).
 
+
+#### Añadido 2026-12-12 (pase 37) — APAC · identidad del componente de software: **la única región con una plataforma abierta alineada a su propio régimen — y es AGPL, de 12 estrellas y de una sola persona**
+
+🎯 **El hallazgo regional del pase, y es medido, no inferido:** de las doce plataformas del plano,
+**exactamente una trae un régimen nacional dentro**, y es de APAC: **`youichi-uda/sbomhub`**
+(**AGPL-3.0, 12★**, push 2026-11-21), un panel que **correlaciona NVD + JVN**, con **UI en japonés**
+y alineado a la **guía METI**. ⇒ 🔴 **Y es, además, la ÚNICA pieza recíproca del plano entero: lo
+permisivo aquí es global y genérico, lo recíproco es local y específico** (`T37-2`). **Para un
+encargo japonés, la pieza que encaja es la que no se puede entregar cerrada** — de ahí `Receta 80`,
+la única receta del pase que es una **reimplementación** y no una composición.
+
+**El régimen, y es GUÍA en los tres países medidos — ninguno es un mandato:**
+
+| País | Instrumento | Naturaleza |
+|---|---|---|
+| **Japón** | **METI, «Guide on SBOM for Software Management» v2.0** (ago. 2024) | Guía de implantación para proveedores y compradores |
+| **Japón** | **JC-STAR** (Japan Cyber STAR), esquema de evaluación de conformidad de seguridad de producto IoT | Esquema; ⚠️ **no verifiqué si exige SBOM** |
+| **India** | **CERT-In, «Technical Guidelines on SBOM, QBOM & CBOM, AIBOM and HBOM» v2.0** (jul. 2025) | 🥇 **Guía técnica — y la ÚNICA del mundo que nombra cinco clases de BOM a la vez** |
+| **Singapur** | 🔴 **Ningún requisito de SBOM encontrado** | La agencia es **CSA**, no IMDA; firmó la visión conjunta de 2025 |
+
+🥇 **Y el dato que reordena la jerarquía de la región: Japón e India NO son receptores de la norma
+norteamericana, son COFIRMANTES de ella.** **METI y la NCO (Japón) y CERT-In (India) van
+co-sellados en los «2026 Minimum Elements» de CISA del 2026-07-29.** ⇒ **El instrumento operativo de
+APAC está escrito en Washington y firmado en Tokio y Delhi. Para una propuesta, eso significa que el
+MISMO expediente sirve en las dos regiones** — es la base del expediente de doble mercado que el
+pase 36 ya encontró en otro plano, confirmada aquí por un camino independiente.
+
+🔵 **Contexto de IA que acota lo que se puede prometer:** la **AI Promotion Act japonesa** (mayo de
+2025) es **ley marco sin obligaciones exigibles**; **Corea del Sur tiene AI Basic Act desde enero de
+2026**; India **no tiene ley de IA** y se gobierna vía **DPDP Act 2023**; Singapur va por **marcos
+voluntarios** (Model AI Governance Framework 2.ª ed., **AI Verify**, con **trato preferente en
+licitaciones públicas** para lo certificado). ⇒ **En APAC el incentivo es la LICITACIÓN, no la multa**
+— igual que en Norteamérica, y al contrario que en EMEA.
+
+🔴 **Brecha declarada: CHINA NO MEDIDA (`G37-8`).** La región se sostiene sobre **JP + SG + IN**. El
+único rastro chino del plano es **`XmirrorSecurity/OpenSCA-cli`** (Apache-2.0, **1.136★**), que es
+además **el top-1 del término `SWID`** — ⇒ **hay ingeniería china de primer nivel en este plano y no
+medí su régimen.** **Decirlo es más útil que el silencio.**
+
+🔵 **Oportunidad:** la **reconciliación JVN ↔ NVD**, porque **los dos registros no comparten
+identificador** — el defecto central del plano, en su forma regional. `Receta 80`.
 ### LATAM
 
 > **Actualización del pase 10 (2026-11-23) — el estado legislativo, corregido por país.**
@@ -5415,6 +5547,46 @@ brasileño es incorrecto en México, Chile y Argentina, donde **no hay deber de 
 acto marco de Anatel (**2436/2021** vs **2436/2023**) — **`G36-7`**; Colombia, Perú y el Caribe
 **no medidos**; ninguna fuente primaria alcanzable (`G36-1`).
 
+
+#### Añadido 2026-12-12 (pase 37) — LATAM · identidad del componente de software: **un CERO MEDIDO, no un silencio — y el cumplimiento llega igual, por la puerta de la exportación**
+
+🔴 **Lo primero, dicho sin adornos: NO ENCONTRÉ NINGÚN INSTRUMENTO DE SBOM NI DE IDENTIFICACIÓN DE
+SOFTWARE EN NINGÚN PAÍS DE LA REGIÓN.** Busqué explícitamente por Brasil y México con términos de
+SBOM y ciberseguridad de software, y **las fuentes devuelven regulación de IA y de datos
+personales, no de cadena de suministro de software**. ⚠️ **Y declaro el límite del instrumento: es
+un cero de MI BÚSQUEDA, con hosts primarios bloqueados (`G37-1`); no es una prueba de que no
+exista.** 📌 **`P37-7` predijo que LATAM quedaría última en este plano y que tendría que escribirlo
+como hueco medido: ACERTÓ, y es el único acierto del pase que preferiría haber fallado.**
+🥇 **Y conviene subrayar el contraste con el pase 36 de esta misma KB, que midió LATAM como la
+jurisdicción MÁS ESTRICTA DEL MUNDO en evidencia de conformidad de dispositivo conectado
+(Brasil).** ⇒ **La severidad regional NO es una propiedad de la región: es una propiedad del PLANO.
+La misma LATAM es la primera en un plano y la última en el de al lado. Dejar de hablar de
+«madurez regulatoria de LATAM» en abstracto.**
+
+**Lo que sí existe, que es gobernanza de IA y de datos, no de componente:**
+
+| País | Estado medido |
+|---|---|
+| **Perú** | 🥇 **La ÚNICA ley de IA promulgada de la región** |
+| **Brasil** | **PL 2338/2023**: aprobado por el **Senado en dic. 2024**, en la **Cámara desde mar. 2025**. ⚠️ **Las fuentes discrepan**: una dice aplazado tras las elecciones de octubre, otra que la ventana legislativa **se cerró en agosto de 2026 sin votar**, lo que lo empuja a **2027**. Sí vigente: **Decreto 12.880/2026**, con deberes de transparencia, evaluación de riesgo y salvaguardas para **IA generativa conversacional accesible a menores** |
+| **México** | **Sin ley de IA.** En **feb. 2026** propuso un **régimen de IA basado en riesgo DENTRO de su ley de datos personales**; **LFPDPPP y LGPDPPSO** vigentes desde **2025-03-21** |
+| **Chile** | Proyecto de IA basado en riesgo, en desarrollo activo |
+
+🥇 **Y aquí está la lectura comercial que SÍ aguanta sin ninguna ley local, que es el verdadero
+hallazgo de la región:** **el proveedor latinoamericano de software queda sujeto al CRA y a los
+mínimos de CISA NO por su derecho interno, sino por EXPORTAR.** Un fabricante europeo que incorpora
+un componente de un proveedor brasileño o mexicano **le pasa el deber por contrato**, porque el CRA
+**prohíbe al upstream poner el marcado CE** (hallazgo del pase 29 de esta KB) pero **no le impide
+exigir el expediente**. ⇒ 🥇 **En LATAM el cumplimiento de este plano es EXTRATERRITORIAL y llega
+por la cadena de suministro, no por el boletín oficial.** **Eso cambia a quién se le vende: no al
+área de compliance —que no tiene obligación que citar— sino al área COMERCIAL, que está perdiendo
+contratos de exportación por no poder entregar un SBOM reconciliado.**
+
+🔵 **Oportunidad, y es la más fácil de cerrar de las cuatro regiones precisamente porque no hay
+norma local que discutir:** el **expediente de exportación** — `Receta 77` + `Receta 79` empaquetadas
+como **entregable único por producto**, en CycloneDX + purl, con la lista de componentes no
+reconciliables y su motivo. **Se vende como requisito de cliente, no como cumplimiento regulatorio**,
+y por tanto **no depende de que el PL 2338 se vote nunca.**
 ## Posicionamiento Globant
 
 | Palanca | Por qué es defendible |
@@ -6510,3 +6682,77 @@ al primer cambio. Lo que sí fijo aquí son **las tres que condicionan una cotiz
 🔵 **Y las dos que acotan el alcance geográfico de lo que se puede prometer:** **`G36-2`** China no
 medida (APAC se sostiene sobre SG + JP + IN) y **`G36-9`** África subsahariana y Oriente Medio no
 alcanzados, **decimotercera pasada consecutiva**.
+
+## Market size — addendum del pase 37 (2026-12-12): **el plano no tiene mercado propio, y el adyacente mide el DOCUMENTO en vez del NOMBRE**
+
+🔴 **No hay cifra de mercado de la identidad del componente de software, y no la voy a inventar
+(`G37-10`).** Lo que existe son informes de «SBOM tools», «SCA» y «software supply chain security»,
+y **todos miden el DOCUMENTO (el SBOM) o el ESCÁNER, no el IDENTIFICADOR**. ⇒ **Un informe de
+mercado de SBOM no dimensiona este plano: dimensiona la capa que ya está resuelta y regalada por
+doce plataformas Apache-2.0 con 91.011★ sumadas.**
+
+📌 **Los números que SÍ puedo defender, porque los medí yo hoy, y son los que mueven un comité:**
+
+| Número medido | Valor | Por qué mueve una decisión |
+|---|---|---|
+| ★ del tier que **escanea** | **91.011** (n=12, permisivo) | La capa que el cliente cree que tiene que comprar **ya es gratis** |
+| ★ del repo del **estándar formal del identificador** | 🥇 **2** (`Ecma-TC54/ECMA-427`) | **Cuatro órdenes y medio de magnitud** entre lo que se usa y lo que se normaliza |
+| Repos dedicados al **defecto central** | **1**, con **0★** y **sin licencia** | El problema del que depende todo el cumplimiento **no tiene substrato comercializable** |
+| Registros CVE **sin CPE** en el atraso del NVD | **>30.000** (mar. 2025, secundaria) | El identificador heredado **no empareja**, y es cuantificable |
+| Desfase entre el deber de **notificar** (2026-09-11) y el de **inventariar** (2027-12-11) en EMEA | **15 meses** | **El cliente ya tiene la obligación de responder sin la de tener con qué** |
+
+🔵 **La lectura comercial que aguanta sin cifra de mercado:** **el comprador no paga por un SBOM
+—eso lo genera `syft` gratis— paga por la LISTA DE LO QUE SU SBOM NO PUEDE PROBAR.** Ese entregable
+no lo produce ninguna de las doce plataformas, y **es el único que tiene las cuatro regiones dentro**:
+en EMEA se justifica por el art. 14, en Norteamérica por la cláusula de contratación, en APAC por el
+expediente co-sellado, y en LATAM por la exportación. ⚠️ **Y el número que NO hay que llevar a una
+reunión es el recuento de campos de los mínimos de CISA: las secundarias se contradicen
+(`G37-5`).**
+
+## Regional-insert pointer — pase 37
+
+**Medido DESPUÉS de mis cuatro inserciones**, para que el pase 38 no tenga que recontar:
+
+| Región | Cabecera canónica (línea) | **El pase 38 inserta DESPUÉS de la línea** |
+|---|---|---|
+| **North America** | 206 | **1367** |
+| **EMEA** | 1368 | **2841** |
+| **APAC** | 2842 | **4122** |
+| **LATAM** | 4123 | **5589** |
+| `## Posicionamiento Globant` | 5590 | — |
+
+⚠️ **Las fronteras son las cabeceras PLANAS `^### (North America|EMEA|APAC|LATAM)\s*$`. En este
+fichero hay EXACTAMENTE 4**, porque los bloques por pase anidan debajo como `####`. **MANTENERLO ASÍ.**
+
+📌 **Verificado tras insertar, en código, con aserciones que abortan:** exactamente **UN**
+`## Opportunities by region` · las cuatro cabeceras en orden (**206 < 1368 < 2842 < 4123 < 5590**) ·
+**censo 1/1/1/1**, cada bloque confirmado **caminando HACIA ARRIBA** hasta su cabecera de región ·
+y **el título de cada bloque nombra su propia región** (aserción heredada del pase 35, mantenida).
+Inserté **de abajo arriba** afirmando el **TEXTO** de la cabecera siguiente, nunca su número: **4 de 4.**
+
+✅ **Y esta vez el puntero heredado ACERTÓ:** el pase 36 publicó 1320 / 2750 / 3990 / 5417 y mi
+re-derivación dio **exactamente esos cuatro números**. ⚠️ **Re-derivar de todos modos:** el pase 51
+de `travel` publicó punteros con errores de 2, 1, 2, 3 y 46 líneas. **Un acierto no es una garantía.**
+⚠️ **Sigue vigente: `read().split('\n')` devuelve un elemento MÁS que `wc -l`.**
+
+## Citability & gaps — addendum del pase 37 (2026-12-12): **10 brechas, `G37-1..G37-10`, contiguas**
+
+📌 **La tabla completa de las 10 brechas y los grados de fuente viven en `intel/trends.md`, al final
+del pase 37.** No la duplico: diez filas en dos ficheros se desincronizan al primer cambio. Lo que
+fijo aquí son **las tres que condicionan una cotización**:
+
+- 🔴🔴 **`G37-1` — CERO FUENTES PRIMARIAS, DECIMOCUARTO PASE CONSECUTIVO.** Cinco hosts probados
+  (`www.cisa.gov`, `media.defense.gov`, `ecma-international.org`, `eur-lex.europa.eu`, `tc54.org`):
+  **403 `connect_rejected` por `curl`, ENOTFOUND por WebFetch.** ⚠️ **Y el control de host inventado
+  dio el MISMO 403** (tercera confirmación de `T36-1`). ⇒ **TODA fecha, edición, artículo y precio
+  de este pase es SECUNDARIO.** Lo que lo cierra es **una autorización de dominios**, no reintentar.
+- 🔴 **`G37-6` — NO SÉ SI LOS «2026 Minimum Elements» DE CISA NOMBRAN UN FORMATO O UN IDENTIFICADOR
+  CONCRETO.** Es **la pregunta de más valor comercial del pase**, porque de ella depende si purl,
+  CPE o SWID cuentan en Norteamérica, y **es la pregunta que el pase 38 debería atacar primero.**
+- 🔴 **`G37-10` — sin tamaño de mercado del plano.** Ver el addendum de arriba: lo adyacente mide el
+  documento, no el nombre. **Cualquier cifra sería inventada.**
+
+🔵 **Y las dos que acotan el alcance geográfico de lo que se puede prometer:** **`G37-8`** China no
+medida (APAC se sostiene sobre JP + SG + IN, **con ingeniería china de primer nivel en el plano sin
+régimen medido**) y **`G37-9`** África subsahariana y Oriente Medio no alcanzados, **decimocuarto
+pase consecutivo**.

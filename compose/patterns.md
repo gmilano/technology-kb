@@ -1,7 +1,7 @@
 ---
 industry: technology
 region: Global
-updated: 2026-12-11
+updated: 2026-12-12
 ---
 
 # 🧩 Patrones de composición — Technology
@@ -4192,3 +4192,149 @@ no ciberseguridad).
   **5,0×** en el mismo año base (11,66 a 58,35 MM USD). **Rango con alcance, o nada.**
 - ⛔ **Presentar Brasil como el estándar de LATAM.** Es la **excepción**: México, Chile y Argentina
   **no tienen régimen de producto**, medido explícitamente.
+
+## Pase 37 (2026-12-12) — recetas del plano de la identidad del componente de software (P077-P080)
+
+## Receta 77 — **El reconciliador de identidad: la única pieza del plano que no existe, y está ejecutada** *(nueva, pase 37 — las cuatro regiones)*
+
+**El problema, medido:** doce plataformas permisivas con 91.011★ sumadas resuelven **inventariar** y
+**escanear**. Ninguna resuelve **reconciliar** un componente de SBOM con un aviso cuando el
+componente no trae purl. Y el único repo del mundo dedicado a ese defecto
+(`ebube-onuorah/vuln-agent`) tiene **0★ y ninguna licencia**.
+
+**Las piezas, todas verificadas hoy:**
+
+| Pieza | Repo | Licencia | ★ | Papel |
+|---|---|---|---|---|
+| Generador de SBOM | `anchore/syft` | Apache-2.0 | 10.051 | Emite **purl por componente** |
+| Base de avisos | `google/osv.dev` | Apache-2.0 | 3.140 | **Indexada por purl**, autoalojable |
+| Emparejador | `google/osv-scanner` | Apache-2.0 | 11.759 | Consume purl de forma nativa |
+| Inventario y política | `DependencyTrack/dependency-track` | Apache-2.0 | 4.612 | El servidor donde vive el estado |
+| **Reconciliador** | 🔴 **no existe** → `compose/pase37_purl_identity.py` | — | — | **Lo que hay que escribir** |
+
+**El cableado, concreto:**
+
+1. `syft <imagen> -o cyclonedx-json` → SBOM con purl donde el gestor de paquetes lo permite.
+2. **`canoniza_purl()`** sobre cada componente → la clave de emparejamiento es **una igualdad de
+   cadenas**, no una heurística (minúsculas por tipo, `_`→`-` en pypi, cualificadores **ordenados**,
+   subpath normalizado).
+3. **`reconcilia()`** clasifica cada componente en **los cuatro casos del plano** y, lo importante,
+   **dice POR QUÉ** no es emparejable: `purl` → automatizable · solo `cpe` → **exige que alguien
+   haya escrito el nombre CPE a mano** · purl inválido → **degrada a cpe en vez de mentir** · sin
+   identificador → **no es un fallo de herramienta, es un dato que no existe**.
+4. Los emparejables van a `osv-scanner`; **los no emparejables son el entregable**: la lista de
+   componentes que ningún escáner puede cubrir, con su motivo. **Eso es lo que el cliente no tiene.**
+5. `dependency-track` guarda el estado y dispara la política.
+
+✅ **EJECUTADA:** `cd compose && python3 -I pase37_purl_identity_test.py` → **PASS=43, FAIL=0**,
+sobre **3 ficheros de licencia reales**, **7 casos de canonización con idempotencia afirmada en cada
+uno**, **4 casos de reconciliación** y **6 controles negativos que fallan como deben**.
+⚠️ **Límite declarado (`G37-2`): las reglas de canonización son conocimiento del modelo, NO
+ECMA-427 leído.** El arnés afirma **idempotencia y consistencia interna**, nunca conformidad.
+🥇 **Y el arnés se ganó el sueldo contra MÍ: mis tres primeras aserciones fallaron (1.022 B en vez
+de 1.020) porque mi TRANSCRIPCIÓN del fichero comentado emitía `"#"` sin su salto de línea. El
+motor estaba bien sobre bytes reales desde el principio.** 📌 **Método para el pase 38: cuando un
+test y una medición real discrepan, sospechar primero del banco de pruebas.**
+
+## Receta 78 — **El auditor de licencia que no se cree a la API: tres mecanismos, un grant** *(nueva, pase 37 — global)*
+
+**Por qué:** el filtro de adopción de Globant («MIT / Apache 2.0 / BSD») **se alimenta del campo
+`license.spdx_id` de la API de GitHub**, y hoy quedó medido que ese campo da **tres respuestas
+distintas para la misma licencia de los mismos autores**. ⇒ **El filtro descarta software usable y
+aprueba software con la atribución rota.**
+
+**El procedimiento, 5 pasos, todo con biblioteca estándar:**
+
+1. `gh api -X GET search/repositories -f q='repo:owner/name'` → `license.spdx_id`, ★ y
+   **`default_branch`** ⚠️ **(no asumir `main`: 9 de 24 repos de este pase estaban en `master` o
+   `develop`)**.
+2. Para cada repo, probar **6 nombres** de fichero (`LICENSE`, `LICENSE.md`, `LICENSE.txt`,
+   `COPYING`, `mit.LICENSE`, `NOTICE`) en `raw.githubusercontent.com/<repo>/<rama>/<nombre>`.
+   🥇 **`mit.LICENSE` entra en la lista por el hallazgo de hoy.**
+3. **`despeja_comentario()`** — quitar `^#[ ]?` de **CADA línea**, no solo del título.
+4. **`grant_sha()`** → comparar contra **1.020 B / `fe2a9817987f`**. Si no coincide, **correr
+   `difflib` ANTES de concluir nada** (regla `T52-1` de `travel`; hoy aisló una inserción de 86
+   caracteres y evitó una acusación falsa).
+5. **`comprueba_atribucion()`** — **comprobación SEPARADA**: ¿hay línea?, ¿hay año?, ¿el titular es
+   identificable o un colectivo? **Las dos comprobaciones son independientes y hoy 3 de 3 repos
+   pasaron la primera y 0 de 3 la segunda.**
+
+**Entregable:** una tabla de tres columnas —**lo que dice la API**, **lo que dicen los bytes**, **lo
+que falta para poder redistribuir**— que es exactamente lo que un comité de OSPO no puede producir
+hoy.
+
+## Receta 79 — **El expediente de formato: elegir contenedor e identificador como decisión de arquitectura** *(nueva, pase 37 — EMEA y Norteamérica)*
+
+**El hecho que la hace vendible:** **ningún texto normativo de las cuatro regiones obliga a un
+formato.** El CRA deja el SBOM en el **Anexo I Parte II sin nombrar formato** y la Comisión **no ha
+dictado el acto de ejecución** (a finales de octubre de 2026, secundaria). ⇒ **El formato lo fija de
+hecho una agencia, un consorcio o el contrato de aguas arriba.**
+
+**La matriz de decisión, con lo medido:**
+
+| Eje | CycloneDX | SPDX |
+|---|---|---|
+| Estándar formal | **ECMA-424**, 2.ª ed. dic-2025, **descarga GRATUITA** | **ISO/IEC 5962** (SPDX 2.2.1) |
+| Licencia del repo de spec | **Apache-2.0** (595★) | 🔴 **Community Specification License 1.0** (398★) |
+| Encaje en el filtro MIT/Apache/BSD | ✅ | 🔴 **NO** |
+| Señal de adopción (`total_count`) | 1.769, **4 de 4 del top en plano** | 1.654, **4 de 4** |
+
+**Recomendación defendible:** **CycloneDX como contenedor** (Apache-2.0, estándar de emisor que lo
+regala) **+ purl como identificador** (camino a **ISO DIS 27056**) **+ SPDX como salida de
+interoperabilidad**, porque el **BSI alemán acepta CycloneDX 1.6+ y SPDX 3.0.1** ⚠️ *(fuente única,
+grado C — no citar como requisito)*. **Emitir los dos cuesta poco: `syft`, `trivy` y `cdxgen` ya lo
+hacen.**
+🔴 **Lo que NO se puede prometer:** que los «2026 Minimum Elements» de CISA nombren purl o CPE.
+**No pude leer el PDF** (`G37-6`) y **las secundarias se contradicen en el número de campos**
+(`G37-5`).
+
+## Receta 80 — **El panel japonés sin AGPL: la receta regional, y la única del plano que es una REIMPLEMENTACIÓN** *(nueva, pase 37 — APAC)*
+
+**El problema de licencia, medido:** la **única** plataforma del plano con un régimen nacional
+dentro es **`youichi-uda/sbomhub`** (correlación **NVD + JVN**, UI japonesa, guía **METI v2.0**)
+y es **AGPL-3.0, 12★**. Un panel AGPL **servido por red obliga a entregar la fuente del servicio
+completo**. ⇒ **Para un entregable cerrado, es la pieza que encaja y que no se puede usar.**
+
+**La receta:** **no forkear `sbomhub`.** Reimplementar sus **dos** aportaciones sobre
+`dependency-track` (Apache-2.0):
+
+1. **El segundo origen de avisos.** `dependency-track` trae NVD/OSV; lo que `sbomhub` añade es
+   **JVN** (el registro japonés). Se añade como fuente adicional y **se reconcilia con `Receta 77`**,
+   porque **JVN y NVD no comparten identificador** — que es, otra vez, el defecto central del plano.
+2. **El mapeo a la guía METI v2.0** como política de `dependency-track`, no como código.
+
+⚠️ **Y leer `sbomhub` para entender el mapeo es legítimo; copiar su código no lo es.** La frontera
+es la de siempre: **las ideas no llevan licencia, el código sí.**
+🔵 **Por qué APAC y no otra región:** es la única donde encontré una plataforma alineada a un
+régimen nacional concreto. **India (CERT-In) y Japón (METI) tienen GUÍAS, no mandatos**, y
+**Singapur no aparece con requisito de SBOM** — su agencia es CSA, no IMDA (`G37-8` deja China
+fuera).
+
+## Method notes added 2026-12-12 (pase 37)
+
+- 🥇 **Cuando un arnés y una medición real discrepan, sospechar del arnés.** Mis tres primeras
+  aserciones fallaron por una transcripción mía, no por el motor. **Medir sobre bytes reales
+  TAMBIÉN, no solo sobre la cadena del test** (lo hice: los tres ficheros reales dan `grant_ok=True`).
+- ⚠️ **`python3 -I` quita el directorio del script de `sys.path`.** Hace falta la línea
+  `sys.path.insert(0, dirname(abspath(__file__)))`, igual que `pase36_conformity_gate_test.py`.
+- ⚠️ **Probar 6 nombres de fichero de licencia, y `mit.LICENSE` entre ellos.** Un repo real de
+  referencia lo usa y la API lo reporta como `null`.
+- ⚠️ **`grep -c` sale con código 1 cuando cuenta 0**: envolver en `{ ...; || true; }`.
+- ⚠️ **Contar las líneas del fichero de entrada contra las comprobadas** en cualquier bucle
+  `while read` (y escribirlo con salto final).
+
+## Anti-patterns added 2026-12-12 (pase 37)
+
+- 🔴 **NO tratar `license.spdx_id` de GitHub como la licencia.** Es un detector de **nombre de
+  fichero y formato**. Tres repos, una licencia, tres respuestas.
+- 🔴 **NO concluir que un repo no tiene licencia porque `raw.../main/LICENSE` da 404.** 9 de 24
+  repos de este pase no están en `main`.
+- 🔴 **NO afirmar que «ISO vende el estándar».** Heredado de `travel`, **no medido aquí**
+  (`G37-4`), y la mitad de ECMA salió **gratuita**. **Retirar la afirmación hasta que alguien lea
+  `iso.org`.**
+- 🔴 **NO embeber un volcado de `purldb` en un entregable propietario:** el dato es
+  **CC-BY-SA-4.0** aunque el código sea Apache-2.0.
+- 🔴 **NO prometer «cumplimiento del formato SBOM del CRA»:** el CRA **no nombra formato** y el
+  acto de ejecución **no existe**. Lo que se vende es la **decisión de arquitectura**.
+- 🔴 **NO contar `microsoft/hve-core` como «agente de VEX de 1.677★»:** las estrellas son del
+  repositorio entero y el agente son **dos issues**.

@@ -1,7 +1,7 @@
 ---
 industry: technology
 region: Global
-updated: 2026-12-11
+updated: 2026-12-12
 ---
 
 # 🎯 Agentes AI — Technology
@@ -1738,3 +1738,45 @@ ingeniero no tiene delante el formulario.** Es la misma estructura que `travel` 
 el *gate* de buceo, **pero el cociente aquí es de DOS órdenes de magnitud (1.351 : 13), no de
 tres o cuatro** — porque en Europa el deber es **obligatorio y su alternativa tiene precio**, así
 que alguien terminó escribiendo la plantilla. **Ver `P36-1` en `compose/predicciones_pase36.md`.**
+
+## Pase 37 (2026-12-12) — el plano de la **identidad del componente de software**: **5 agentes reales, el mayor es una PROPUESTA sin código, y el único que ataca el problema de verdad tiene 0★ y ninguna licencia**
+
+🔴 **Primero el aviso que condiciona toda la tabla: este plano NO TIENE una capa agéntica
+madura.** Busqué agentes de triaje de vulnerabilidad e identidad de componente y lo que hay son
+**cinco artefactos reales de tamaño muy desigual**, uno de ellos **ni siquiera es código todavía**.
+Escribo cinco filas porque encontré cinco cosas reales; **no relleno hasta un número bonito**, y digo
+de cada una en qué estado está. ⚠️ **`microsoft/hve-core` entra con una advertencia explícita: sus
+1.677★ son del repositorio ENTERO (una colección de prompts y skills de Copilot); el agente de VEX
+son las ISSUES #1220 y #1221, es decir una PROPUESTA. Contarlo como «agente de 1.677★» sería el
+error que esta KB lleva treinta y seis pases evitando.**
+
+| Agente | Repo | Licencia | ★ | Estado real | Qué hace en el plano |
+|---|---|---|---|---|---|
+| **SBOMHub** | `github.com/youichi-uda/sbomhub` | **AGPL-3.0** | 12 | Código, activo (push 2026-11-21) | Panel de gestión de SBOM **para el mercado japonés**: correlaciona **NVD + JVN**, UI en japonés, alineado a la **guía METI v2.0**. El triaje VEX por LLM está en su hoja de ruta, con **aprobación humana obligatoria** y cada salida con confianza, evidencia en código y cita del aviso |
+| **HVE VEX agent** | `github.com/microsoft/hve-core` | **MIT** | 1.677 *(del repo entero)* | 🔴 **PROPUESTA, no código** (issues #1220/#1221) | Flujo con tres disparadores (tag de release-please, PR de Dependabot fusionado, cron semanal): ejecuta **OSV-Scanner sin IA** y después un agente **redacta** el VEX. La propia issue dice que **el VEX no se autogenera: exige triaje humano** |
+| **sbom-vulnerability-scanner** | `github.com/masahiroid/sbom-vulnerability-scanner` | **Apache-2.0** | 4 | Código, muy activo (push 2026-12-09) | Extensión de VS Code: genera **CycloneDX y SPDX**, emite **OpenVEX** y CycloneDX 1.5 VEX, predice explotación con **EPSS** y **expone herramientas al modelo** para que Copilot consulte el inventario |
+| **AI-Security-Agents** | `github.com/Milind2135/AI-Security-Agents` | **MIT** | 0 | Código, nuevo (push 2026-12-03) | Incluye un agente de caza de vulnerabilidad que toma **salida de triaje + SBOM** y decide **si te afecta, si estás expuesto y con qué urgencia** — es decir, la decisión que el VEX documenta |
+| **vuln-agent** | `github.com/ebube-onuorah/vuln-agent` | 🔴 **SIN FICHERO DE LICENCIA** | 0 | Código (push 2026-03-28) | **Es el único de los cinco que ataca el problema REAL de este plano:** reconocimiento + NVD + LLM, y **elimina falsos positivos con filtrado de CPE consciente de plataforma** y emparejado de versión. Informe en Excel en ~66 s |
+
+🥇 **Y el hallazgo que ordena la tabla: `vuln-agent` es, literalmente, el ÚNICO repositorio del
+mundo que devuelve el término `CPE matching false positive`** (`total_count` = 1, medido hoy, con
+dos controles negativos a 0 antes de registrar la cifra). **Tiene 0★ y ninguna licencia.** ⇒ **El
+defecto central del plano —que el identificador que la ley hereda no empareja— tiene exactamente un
+repositorio dedicado en todo GitHub, y es inutilizable comercialmente por ausencia de licencia.**
+**Ver `P37-5` en `compose/predicciones_pase37.md`: lo predije como término de cero y salió UNO, y
+el fallo es mejor que el acierto.**
+
+📌 **Substrato que un agente de este plano necesita y que NO es un agente** (lo separo para no
+inflar la tabla): **`github.com/aboutcode-org/purldb`**, 71★, **`Apache-2.0 AND CC-BY-SA-4.0`** —
+la base de datos de metadatos **indexada por purl**. ⚠️ **Es dual y la mitad de DATOS es
+share-alike:** el código es Apache, pero lo que devuelve la consulta está bajo **CC-BY-SA-4.0**.
+**Esto es exactamente la trampa `gratis ≠ sublicenciable` que `retail` midió en GS1 y `travel` en la
+WASG: se puede CONSULTAR en runtime, no se puede EMBEBER en un entregable cerrado.** Tercer plano
+consecutivo de la flota donde el dato es más restrictivo que el código que lo sirve.
+
+🔵 **Lectura para el estudio:** no hay nada que «customizar» en la capa agéntica de este plano —
+hay un hueco. Lo que sí está maduro y permisivo es la capa de **escáner** (`syft`, `grype`,
+`trivy`, `osv-scanner`: ver `repos/foundations.md`), que **no es agéntica y no decide nada**.
+⇒ **El agente de este plano se construye, no se adopta**, y la pieza que hay que escribir es la que
+`vuln-agent` insinúa con 0★: **el reconciliador de identidad**. Receta ejecutable en
+`compose/patterns.md`, `Receta 77`.

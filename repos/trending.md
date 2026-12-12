@@ -1,8 +1,44 @@
 ---
 industry: technology
 region: Global
-updated: 2026-12-11
+updated: 2026-12-12
 ---
+
+## 2026-12-12 — pase 37: **los modos #75, #76 y #77 de fallo de licencia, y la ley de licencias de la flota se INVIERTE 7.584 : 1**
+
+🥇 **Tres modos de fallo nuevos, los tres medidos sobre bytes reales de
+`raw.githubusercontent.com`, los tres del MISMO emisor (`package-url`) y la MISMA licencia (MIT):**
+• **#75 — licencia ENTERAMENTE COMENTADA.** `purl-spec/LICENSE`, 1.209 B, **21 de 22 líneas con
+  prefijo `# `** → la API dice `NOASSERTION`. Extiende `T52-1` de `travel`, que solo arreglaba el
+  TÍTULO: **hay que despejar cada línea**.
+• **#76 — licencia con NOMBRE DE FICHERO NO CANÓNICO.** `packageurl-python/mit.LICENSE`, 1.054 B,
+  texto MIT ortodoxo, `setup.cfg` con `license = MIT` → la API dice `null`. **El fallo es del
+  nombre, no del contenido.**
+• **#77 — ATRIBUCIÓN AUSENTE en el que la API aprueba.** `packageurl-java/LICENSE`, 1.036 B, título
+  `MIT License` y **cero líneas de atribución** → la API dice `MIT`. **El bendecido es el más
+  débil.**
+
+✅ **Y el resultado que valida la flota entera: con el normalizador corregido los TRES convergen a
+1.020 B / `fe2a9817987f` — la constante que `travel` publicó en su pase 52.** Dos industrias
+independientes, misma constante. **`difflib` aisló la única diferencia de `purl-spec`: una
+inserción de 86 caracteres (`Visit https://... for support`) DENTRO del texto de licencia.**
+
+🎯 **`T37-2` — la ley de licencias se invierte.** `travel` pase 52: recíproco **14.617★** vs
+permisivo **201★** = **72,7 : 1 hacia el RECÍPROCO**. Este plano, medido hoy: permisivo **91.011★**
+(n=12) vs recíproco **12★** (n=1) = **7.584 : 1 hacia el PERMISIVO**. ⇒ **No es una ley de la
+flota, es una propiedad del plano.** Y lo único recíproco (`sbomhub`, AGPL-3.0) es **lo único
+local**.
+
+🔵 **Tendencia de substrato:** el plano está **sobre-abastecido de escáneres y vacío de
+decisores**. `trivy` 40.161★, `grype` 13.447★, `osv-scanner` 11.759★, `syft` 10.051★,
+`dependency-track` 4.612★ — **todos Apache-2.0, ninguno decide nada**. Frente a eso, el repo del
+**estándar formal del identificador**, `Ecma-TC54/ECMA-427`, tiene **2★**.
+
+🔧 **Instrumentos:** `gh api repos/{owner}/{repo}` → **403** (17.ª confirmación); sustituto
+`search/repositories -f q='repo:owner/name'`. **9 de 24 repos NO en `main`** (`master`×7,
+`develop`×2). ⚠️ **`repo:intel/cve-bin-tool` → 422 «cannot be searched» mientras `ls-remote` dice
+LIVE**: segunda confirmación de que **la ausencia en la búsqueda no es ausencia en GitHub**, por lo
+que `cve-bin-tool` queda FUERA de las tablas en vez de entrar con una licencia no medida.
 
 ## 2026-12-11 — pase 36: **los modos #72, #73 y #74 de fallo de licencia; `curl` NO distingue bloqueado de inexistente (el control falla igual que lo real); y una conclusión dramática que MI PROPIA SONDA REFUTÓ antes de publicarla**
 

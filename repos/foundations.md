@@ -1,7 +1,7 @@
 ---
 industry: technology
 region: Global
-updated: 2026-12-11
+updated: 2026-12-12
 ---
 
 # 🏗️ Repos fundacionales — Technology
@@ -2737,3 +2737,99 @@ Globant escribe (recipes, capas, metadatos) cae en terreno MIT; lo GPL es la maq
 | `JC-STAR` | 138 | 🔴 **0 de 8 muestreados** (`-starter` de Spring Boot, `T36-4`) |
 | `cybersecurity labelling` | 170 | 🔴 **1 de 8 muestreados** |
 | **controles inventados** ×2 | **0** | ✅ |
+
+## Substrato del plano de la **identidad del componente de software** (37.ª pase, 2026-12-12)
+
+🎯 **La tesis del substrato, y es la inversa exacta de la capa agéntica:** aquí hay **doce
+plataformas permisivas con 91.011★ sumadas** y **una recíproca con 12★**. El plano está
+sobre-abastecido de lectores y escáneres, y vacío donde se decide.
+
+### Capa 1 — la ESPECIFICACIÓN del identificador (lo que la ley acabará citando)
+
+| Repo | Licencia (API GitHub) | Licencia REAL (bytes leídos) | ★ | Rama | Nota |
+|---|---|---|---|---|---|
+| `github.com/package-url/purl-spec` | 🔴 **NOASSERTION** | **MIT** (grant 1.020 B / `fe2a9817987f`) | 1.143 | `main` | La especificación del identificador de TODO el plano. **La API se equivoca; ver `T37-1`** |
+| `github.com/Ecma-TC54/ECMA-427` | 🔴 **null** (sin fichero) | — | **2** | `main` | 🥇 **El repo del ESTÁNDAR FORMAL de purl tiene DOS estrellas** |
+| `github.com/CycloneDX/specification` | **Apache-2.0** | Apache-2.0 | 595 | `master` | ECMA-424. El formato contenedor |
+| `github.com/spdx/spdx-spec` | 🔴 **NOASSERTION** | **Community Specification License 1.0** (35.889 B) | 398 | `develop` | ⚠️ **NO es MIT/Apache/BSD: cae FUERA del filtro de Globant** |
+
+### Capa 2 — las implementaciones de referencia de purl (y el defecto de licencia del pase)
+
+| Repo | Licencia (API) | Fichero real | Bytes | ★ | Rama |
+|---|---|---|---|---|---|
+| `github.com/package-url/packageurl-java` | **MIT** | `LICENSE` | 1.036 | 49 | `master` |
+| `github.com/package-url/packageurl-go` | **MIT** | `LICENSE` | — | 76 | `master` |
+| `github.com/package-url/packageurl-js` | **MIT** | `LICENSE` | — | 31 | `master` |
+| `github.com/package-url/packageurl-python` | 🔴 **null** | **`mit.LICENSE`** | 1.054 | 94 | `main` |
+
+🥇🥇 **`T37-1` — UNA ORGANIZACIÓN, UNA LICENCIA, CUATRO REPOS, TRES VEREDICTOS DISTINTOS DE LA API.
+Y los tres convergen al grant que la flota ya había publicado.** Leí los bytes y corrí `difflib`
+antes de acusar a nadie (lección `T52-1` de `travel`). Los tres mecanismos, medidos:
+
+1. **`purl-spec` → `NOASSERTION`** porque **21 de sus 22 líneas van prefijadas con `# `**. El
+   fichero entero está comentado.
+2. **`packageurl-python` → `null`** porque el fichero **no se llama `LICENSE`, se llama
+   `mit.LICENSE`** — el texto es MIT canónico y `setup.cfg` declara `license = MIT`.
+3. **`packageurl-java` → `MIT`** porque fichero y formato son ortodoxos — y es **el ÚNICO de los
+   tres que NO TIENE NINGUNA LÍNEA DE ATRIBUCIÓN** (sus dos apariciones de «copyright» son las dos
+   frases del cuerpo canónico, verificado con `grep -n`).
+
+📌 **La corrección al instrumento de la flota, y es una EXTENSIÓN de la de `travel`, no una
+refutación:** el pase 52 de `travel` arregló el normalizador para quitar `^#+\s*` **del título**.
+**No basta: hay que quitarlo de CADA LÍNEA.** Con esa extensión, los tres ficheros convergen a
+**1.020 B / `fe2a9817987f`**, que es **exactamente la constante MIT que `travel` publicó**.
+⇒ **Validación cruzada entre dos industrias independientes: la constante de la flota es correcta y
+el detector de la API es un detector de NOMBRE DE FICHERO Y FORMATO, no de licencia.**
+**Implementado y ejecutado en `compose/pase37_purl_identity.py` (PASS=43, FAIL=0, 6 controles
+negativos).**
+
+⚠️ **Y la segunda comprobación falla en los TRES, con tres formas distintas de fallar** — la regla
+de dos comprobaciones de `travel` aguanta en un plano nuevo: `purl-spec` y `packageurl-python`
+atribuyen a **`Copyright (c) the purl authors`** (**un COLECTIVO, sin año**: forma nueva, ni el
+«nombre real sin año» de `T52-4` ni la plantilla sin rellenar de `retail` `T36-4`), y
+`packageurl-java` **no atribuye a nadie**. 🥇 **El repo que la API bendice es el legalmente más
+débil de los tres.**
+
+### Capa 3 — las plataformas (todas permisivas, y por estrellas de forma aplastante)
+
+| Repo | Licencia | ★ | Rama | Qué aporta al plano |
+|---|---|---|---|---|
+| `github.com/aquasecurity/trivy` | **Apache-2.0** | **40.161** | `main` | Escáner de referencia; emite CycloneDX y SPDX |
+| `github.com/anchore/grype` | **Apache-2.0** | 13.447 | `main` | Emparejado de vulnerabilidad sobre SBOM |
+| `github.com/google/osv-scanner` | **Apache-2.0** | 11.759 | `main` | 🥇 **Consume purl de forma nativa** |
+| `github.com/anchore/syft` | **Apache-2.0** | 10.051 | `main` | Generador de SBOM; **emite purl por componente** |
+| `github.com/DependencyTrack/dependency-track` | **Apache-2.0** | 4.612 | `main` | Plataforma de inventario continuo; **el top-1 del término `purl`** |
+| `github.com/google/osv.dev` | **Apache-2.0** | 3.140 | `master` | La base de avisos **indexada por purl, no por CPE** |
+| `github.com/oss-review-toolkit/ort` | **Apache-2.0** | 2.129 | `main` | Cumplimiento de licencia + SBOM |
+| `github.com/microsoft/sbom-tool` | **MIT** | 2.102 | `main` | Generador SPDX de Microsoft |
+| `github.com/cdxgen/cdxgen` | **Apache-2.0** | 1.156 | `master` | Generador CycloneDX multi-lenguaje |
+| `github.com/XmirrorSecurity/OpenSCA-cli` | **Apache-2.0** | 1.136 | `master` | SCA; **el top-1 del término `SWID`** |
+| `github.com/aboutcode-org/vulnerablecode` | **Apache-2.0** | 723 | `main` | Agregador de avisos por purl |
+| `github.com/aboutcode-org/scancode-toolkit` | **NOASSERTION** (API) | 2.698 | `develop` | Detección de licencia en origen |
+
+🎯 **`T37-2` — LA LEY DE LICENCIAS DE LA FLOTA NO SE DOBLA AQUÍ: SE INVIERTE CINCO ÓRDENES DE
+MAGNITUD.** `travel` midió en el pase 52 que la ley es «real pero PONDERADA»: por número el tier de
+plataforma puede ser permisivo, **pero por estrellas mandaba el recíproco, 14.617★ contra 201★ =
+72,7 : 1 hacia el recíproco**. Medido hoy en este plano: **permisivo 91.011★ (n=12) contra recíproco
+12★ (n=1) = 7.584 : 1 HACIA EL PERMISIVO.** ⇒ **La ley no es una ley: es una propiedad del plano.**
+**`P37-4` ACERTÓ**, y la magnitud del acierto es el hallazgo.
+
+⚠️ **Lo único recíproco del plano es `youichi-uda/sbomhub` (AGPL-3.0, 12★)** — y es, además, **la
+única plataforma con alineación regional explícita** (Japón/METI). **La correlación merece decirse:
+en este plano lo recíproco es lo LOCAL, y lo permisivo es lo global.**
+
+🔧 **Instrumentos, para el pase 38:**
+• 🔴 **`gh api repos/{owner}/{repo}` sigue dando 403** para repos no adjuntos (17.ª confirmación).
+  Sustituto que funciona: `gh api -X GET search/repositories -f q='repo:owner/name'`.
+• 🔴 **Y VOLVIÓ A IMPORTAR: 9 de 24 repos NO están en `main`** (`master` ×7, `develop` ×2). Pedir
+  `raw.githubusercontent.com/.../main/LICENSE` habría dado 404 en nueve casos y se habría
+  registrado como «sin licencia».
+• ⚠️ **SEGUNDA CONFIRMACIÓN de que `search/repositories` no lo indexa todo:** `repo:intel/cve-bin-tool`
+  devolvió **422 «cannot be searched»** y `git ls-remote` dice **LIVE**. `travel` lo midió con
+  `yealexchen/flyai`. **La ausencia en la búsqueda no es ausencia en GitHub** — y por eso
+  `cve-bin-tool` (GPL-3.0 según conocimiento del modelo, **NO medido**) **no entra en la tabla**:
+  no pude leer sus bytes y no voy a publicar una licencia que no medí.
+• 🟢 **`git ls-remote` LIVE en 25 de 26 handles**; el control inventado
+  `gmilano/invented-dead-control-p37` **correctamente DEAD**. ⚠️ **Conté las líneas del fichero de
+  entrada (26) contra las comprobadas (26)** — `travel` perdió la última línea de su lista por un
+  fichero sin salto final.

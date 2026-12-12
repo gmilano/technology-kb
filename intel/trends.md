@@ -1,7 +1,7 @@
 ---
 industry: technology
 region: Global
-updated: 2026-12-11
+updated: 2026-12-12
 ---
 
 # 📡 Tendencias — Technology
@@ -3826,3 +3826,163 @@ segmento acotado que encontré, *IoT certificate lifecycle management*, da **1,6
 - 🔵 **SECUNDARIO (blogs de cumplimiento, despachos, prensa técnica):** **todo** el contenido
   normativo — fechas, artículos, cláusulas, niveles, recuentos de productos etiquetados y cifras de
   mercado. **Ver `G36-1`: no hay una sola fuente primaria en este pase.**
+
+## Pase 37 (2026-12-12) — el plano de la **identidad del componente de software**: cuatro regiones, **cero textos normativos que nombren un formato**, y el identificador que todas usarán se estandariza DOS VECES este mes
+
+## 209. 🥇🥇 **UNA ORGANIZACIÓN, UNA LICENCIA, TRES VEREDICTOS — Y LA CONSTANTE DE LA FLOTA QUEDA CONFIRMADA DESDE OTRO PLANO**
+
+`package-url` publica MIT en cuatro repos. La API de GitHub devuelve **`NOASSERTION`**
+(`purl-spec`: 21 de 22 líneas prefijadas con `# `), **`null`** (`packageurl-python`: el fichero se
+llama **`mit.LICENSE`**) y **`MIT`** (`packageurl-java`). Corrí `difflib` **antes** de acusar a
+nadie, como ordenó `T52-1` de `travel`. Extendiendo su arreglo —despejar el prefijo de comentario de
+**CADA línea**, no solo del título— **los tres convergen a 1.020 B / `fe2a9817987f`: exactamente la
+constante MIT publicada por `travel`.** ⇒ **Dos industrias independientes, misma constante: el
+instrumento de la flota es correcto, y el detector de la API es un detector de NOMBRE DE FICHERO Y
+DE FORMATO.** Ejecutado en `compose/pase37_purl_identity.py` — **PASS=43, FAIL=0, 6 controles
+negativos**.
+
+## 210. 🔴 **EL REPO QUE LA API BENDICE ES EL LEGALMENTE MÁS DÉBIL**
+
+`packageurl-java` es el único de los tres **sin ninguna línea de atribución** (sus dos «copyright»
+son las dos frases del cuerpo canónico, verificado con `grep -n`). Los otros dos atribuyen a
+**`Copyright (c) the purl authors`**: un **COLECTIVO y SIN AÑO**. 📌 **Forma nueva en la flota:**
+`travel` `T52-4` midió *nombre real sin año* y `retail` `T36-4` una *plantilla sin rellenar*; esto es
+un **sujeto no identificable**. **La regla de dos comprobaciones (hash del grant + aserción separada
+de año Y titular) aguanta en un plano nuevo: 3 de 3 pasan la primera, 0 de 3 la segunda.**
+
+## 211. 🎯 **LA LEY DE LICENCIAS DE LA FLOTA NO SE DOBLA: SE INVIERTE 7.584 : 1**
+
+`travel` pase 52 la dejó como «real pero PONDERADA»: **72,7 : 1 hacia el recíproco** por estrellas.
+Medido aquí: **permisivo 91.011★ (n=12) contra recíproco 12★ (n=1) = 7.584 : 1 hacia el
+PERMISIVO.** ⇒ **No es una ley de la flota, es una PROPIEDAD DEL PLANO**, y la flota debería dejar
+de llamarla ley. **`P37-4` acertó; la magnitud es el hallazgo.**
+
+## 212. 🔵 **Y LA CORRELACIÓN QUE MERECE DECIRSE: LO RECÍPROCO ES LO LOCAL**
+
+Lo único no permisivo del tier de plataforma es **`youichi-uda/sbomhub` (AGPL-3.0, 12★)** — y es
+**lo único con un régimen nacional dentro** (METI, correlación NVD+JVN, UI japonesa). **Lo
+permisivo es global y genérico; lo recíproco es local y específico.** ⇒ Para un encargo en Japón,
+**la pieza que encaja es la que no se puede entregar cerrada.**
+
+## 213. 🥇🥇 **NINGÚN RÉGIMEN DE LAS CUATRO REGIONES OBLIGA A UN FORMATO DE IDENTIFICADOR — Y ESO ES EL PRODUCTO, NO EL PROBLEMA**
+
+El CRA pone el SBOM en el **Anexo I Parte II sin nombrar formato**, y la Comisión **no ha dictado el
+acto de ejecución** que podría fijarlo (situación a finales de octubre de 2026). Norteamérica lo
+hace por **guía de agencia**, no por ley. APAC, por **guía**. LATAM, por nada. ⇒ **Quien fija el
+formato de hecho es una agencia nacional, un consorcio privado o el cliente de aguas arriba en su
+contrato** — y por tanto **elegir formato es una decisión de ARQUITECTURA que el estudio toma, no un
+requisito que el cliente hereda.**
+
+## 214. 🥇 **EL IDENTIFICADOR DEL PLANO SE ESTÁ ESTANDARIZANDO DOS VECES EN PARALELO, Y UNA DE LAS DOS SE DECIDE ESTE MES**
+
+**purl** es ya **ECMA-427 1.ª edición** (aprobada por Ecma en diciembre de 2025). La **2.ª edición
+está aprobada por TC54 y pendiente de la Asamblea General de Ecma de DICIEMBRE DE 2026** — es decir,
+**ahora**. Y además va por **vía rápida a ISO con número de DIS asignado: 27056**. ⚠️ **Todo
+secundario:** `tc54.org` y `ecma-international.org` están fuera de los dominios permitidos
+(`G37-1`). 🔵 **Para una propuesta: el identificador que el cliente elija hoy será norma ISO; el
+CPE no va a ninguna parte.**
+
+## 215. 🎯 **`P37-1` FALLA EN SU MITAD MÁS INTERESANTE: EL EJE QUE `travel` TRAZÓ ESTÁ MAL, PERO NO COMO YO PREDIJE**
+
+`travel` avisó para este plano que «**ISO y ECMA VENDEN estándares**». Predije que **ECMA caería del
+lado gratuito y ISO del de pago**. **Medido: la mitad de ECMA ACIERTA** — Ecma ofrece **ECMA-424
+(CycloneDX) en descarga gratuita**, y un distribuidor comercial (Intertek) lista el PDF de
+**ECMA-424:2025 a USD 0,00**. 🔴 **Pero la mitad de ISO NO SE PUDO CERRAR:** una fuente marca
+**ISO/IEC 5962 como de acceso libre** y **no encontré confirmación del precio oficial**
+(`G37-4`). ⇒ **Lo que queda establecido es más fino y más útil que mi predicción: ECMA regala, y
+«ISO vende» es una SUPOSICIÓN NO MEDIDA que esta KB no debe seguir repitiendo.** 📌 **Quinta forma
+de la ley del contenido: ESTÁNDAR FORMAL DE CONSORCIO, REGALADO POR EL EMISOR.**
+
+## 216. 🔴 **Y EL VOCABULARIO QUE SÍ ES DE PAGO O DE LICENCIA RARA NO ES EL QUE SE SOSPECHABA**
+
+**`spdx/spdx-spec` está bajo `Community Specification License 1.0`** (fichero real de **35.889 B**,
+leído). **No es MIT, ni Apache, ni BSD.** ⇒ **Cae FUERA del filtro «MIT/Apache/BSD» de Globant, y el
+filtro no lo ve porque mira la etiqueta del repo.** **SPDX es ISO/IEC 5962: el estándar que más se
+cita en este plano es el que peor encaja en el filtro de adopción.**
+
+## 217. 🔴 **EL DATO ES MÁS RESTRICTIVO QUE EL CÓDIGO QUE LO SIRVE — TERCER PLANO CONSECUTIVO DE LA FLOTA**
+
+**`aboutcode-org/purldb` es `Apache-2.0 AND CC-BY-SA-4.0`** (leído en su `NOTICE`, 586 B). Código
+Apache; **datos share-alike**. ⇒ **Consulta en runtime sí, volcado embebido en entregable
+propietario no.** 📌 **Misma forma exacta que `retail`→GS1 y `travel`→WASG. La diferencia es que
+aquí está DECLARADA en un SPDX compuesto y es MEDIBLE**, mientras en los otros dos había que leer un
+aviso de copyright inalcanzable. **Es el primer caso de la serie en el que el instrumento funciona.**
+
+## 218. 🔴 **EL DEFECTO CENTRAL DEL PLANO TIENE EXACTAMENTE UN REPOSITORIO DEDICADO EN TODO GITHUB, CON 0★ Y SIN LICENCIA**
+
+El término `CPE matching false positive` devuelve **`total_count` = 1**: `ebube-onuorah/vuln-agent`
+(0★, **sin fichero de licencia**, push 2026-03-28), que «elimina falsos positivos con filtrado de
+CPE consciente de plataforma». **Controles negativos a 0 ejecutados antes de registrar la cifra.**
+⇒ **El emparejado roto entre identificador y aviso —el problema del que depende todo el
+cumplimiento del plano— no tiene substrato comercializable.**
+
+## 219. ⚠️ **`P37-5` FALLA, Y FALLA POR LA RAZÓN CONTRARIA A `travel`**
+
+Predije que **≥2 de 3** términos darían 0. Medido: `SBOM identity reconciliation` = **0**,
+`purl spec conformance` = **1** (off-plane, 0★), `CPE matching false positive` = **1** (**on-plane**,
+0★). **Solo UNO dio cero: la predicción FALLA en su letra.** 📌 **Pero el motivo es nuevo:
+`travel` rompió la cláusula por CONTAMINACIÓN (el PNR ferroviario indio); aquí los términos no
+están contaminados — son PRECISOS, y el substrato es literalmente un repositorio de 0★.**
+⇒ **La cláusula sigue siendo obligatoria, pero hay que dejar de esperar un cero: 3 de 3 industrias
+la han roto, cada una por un mecanismo distinto.**
+
+## 220. 🔴 **`P37-3` ACIERTA EN EL ORDEN Y FALLA EN LA CONTAMINACIÓN — Y EL CONTAMINADO ES EL NOMBRE LARGO, NO EL CORTO**
+
+Órdenes, acertados: `CPE` **26.899** > `SBOM` **7.294** > `purl` **2.497**. 🔴 **Pero predije que
+menos de la mitad del top-4 de `CPE` estaría en plano y salió al revés: 3 de 4 SÍ lo están**
+(`nmap-vulners`, `ComplianceAsCode/content`, `cve-search`; solo `cpeditor`, un editor de
+programación competitiva, es ruido). 🥇 **Y la inversión que no esperaba: el término contaminado es
+`package-url` (2.391, con `gorilla/mux` 21.828★ e `img2dataset` 4.467★ en el top-4), mientras
+`purl` está más limpio (3 de 4 en plano).** ⇒ **El nombre LARGO del identificador es el
+contaminado, porque «package» + «url» empareja cualquier router o cargador de datasets. Para
+`enterprise`: buscar por el ACRÓNIMO, no por la forma desarrollada.**
+
+## 221. 🔵 **LA SERIE DE RUIDO, #109–#118, con controles negativos previos a 0**
+
+`#109` `purl` **2.497** (3/4 en plano) · `#110` `package-url` **2.391** (2/4) · `#111` `CPE`
+**26.899** (3/4) · `#112` `SBOM` **7.294** (4/4) · `#113` `SWID` **519** (2/4) · `#114` `CycloneDX`
+**1.769** (4/4) · `#115` `SPDX` **1.654** (4/4) · `#116` `purl spec conformance` **1** ·
+`#117` `CPE matching false positive` **1** · `#118` `SBOM identity reconciliation` **0**.
+🟢 Controles `purl zebra quixote pelican` y `identifier vocabulary unicorn quantum` = **0 los dos,
+ejecutados antes de registrar cualquier número**. ⚠️ **`SWID` = 519 con solo 2 de 4 en plano y el
+top-1 siendo `OpenSCA-cli`: el formato que ISO/IEC 19770-2 estandarizó es el más pequeño y el más
+contaminado de los tres contenedores.**
+
+## 222. ✅ **`G36-3` CERRADA — LA PREGUNTA EMEA QUE EL PASE 36 DEJÓ ABIERTA TIENE RESPUESTA, Y MI PREDICCIÓN DE QUE SEGUIRÍA ABIERTA FALLA**
+
+El pase 36 marcó como «la pregunta EMEA de más valor para el pase 37» el presunto **Reglamento
+Delegado (UE) 2026/339**. **Existe, y las fuentes secundarias ahora CONVERGEN** (dos
+independientes): **adoptado el 2026-02-16, publicado en el DOUE el 2026-04-29, deroga el
+Reglamento Delegado 2022/30 con efecto desde el 2027-12-11**, fecha de aplicación del CRA, para
+evitar dos regímenes solapados. El considerando 3 dice que el Anexo I del CRA «include all the
+elements» del art. 3(3)(d), (e) y (f) de la RED. **Ventana de transición: los equipos puestos en el
+mercado entre 2025-08-01 y 2027-12-10 siguen bajo RED, con vigilancia de mercado posterior a la
+derogación.** 📌 **`P37-6` predijo que las secundarias seguirían discrepando: FALLA, y es el mejor
+fallo del pase — cierra una brecha heredada.** ⚠️ **La mitad primaria del pronóstico ACIERTA:
+`eur-lex.europa.eu` sigue rechazado (`G37-1`), así que las fechas son SECUNDARIAS.**
+
+## Citability & gaps — addendum del pase 37 (2026-12-12): **10 brechas, `G37-1..G37-10`, contiguas**
+
+🔴 **NO CITABLE A CLIENTE, EXPLÍCITAMENTE.**
+
+| ID | Brecha declarada |
+|---|---|
+| `G37-1` | 🔴🔴 **CERO FUENTES PRIMARIAS, DECIMOCUARTO PASE CONSECUTIVO.** Probé **5 hosts** (`www.cisa.gov`, `media.defense.gov`, `ecma-international.org`, `eur-lex.europa.eu`, `tc54.org`): **los cinco 403 `connect_rejected` por `curl` y ENOTFOUND por WebFetch.** ⚠️ **Y el control de host inventado (`www.invented-standards-body-p37.org`) devolvió EXACTAMENTE el mismo 403** — tercera confirmación de `T36-1`: **`curl` no prueba que una fuente primaria exista.** **No amplié la campaña: `travel` `G50-1` ya midió que reintentar no hace nada.** ⇒ **TODA fecha, artículo, edición y precio de este pase es SECUNDARIO** |
+| `G37-2` | 🔴 **EL TEXTO DE ECMA-427 NO FUE LEÍDO.** Las reglas de canonización de purl en `compose/pase37_purl_identity.py` son **CONOCIMIENTO DEL MODELO**, no especificación leída. **El arnés afirma idempotencia y consistencia interna, NUNCA conformidad con ECMA-427**, y está escrito así a propósito |
+| `G37-3` | 🔴 **NO SÉ SI LA 2.ª EDICIÓN DE ECMA-427 FUE APROBADA.** La Asamblea General de Ecma es de **diciembre de 2026** y hoy es **2026-12-12**: la aprobación puede haber ocurrido ayer o no haber ocurrido. **Una fuente la fecha como borrador del 2026-12-08.** ⇒ **NO AFIRMAR en un entregable que la 2.ª edición está vigente** |
+| `G37-4` | 🔴 **EL PRECIO OFICIAL DE ISO/IEC 5962 NO SE PUDO CONFIRMAR** (host bloqueado). Una fuente lo marca como de acceso libre. ⇒ **La afirmación heredada de `travel` «ISO vende estándares» queda SIN MEDIR, y por eso la retiro en vez de repetirla.** **Es la brecha más barata de cerrar del pase: una sola página de `iso.org`** |
+| `G37-5` | 🔴 **EL NÚMERO DE CAMPOS DE LOS «2026 Minimum Elements» DE CISA ESTÁ EN CONTRADICCIÓN ENTRE SECUNDARIAS**: una dice que pasan de **7 a 17**, otra habla de **23 elementos**, otra de **10 nuevos + 8 revisados + 5 menores + 1 eliminado**. **NO CITAR UN NÚMERO DE CAMPOS EN UNA PROPUESTA** |
+| `G37-6` | 🔴 **NO SÉ SI LOS «Minimum Elements» DE CISA NOMBRAN UN FORMATO O UN IDENTIFICADOR CONCRETO.** Es **la pregunta de más valor comercial del pase** —de ella depende si purl, CPE o SWID cuentan en Norteamérica— y **el PDF es inalcanzable** por ambas vías |
+| `G37-7` | 🔴 **`intel/cve-bin-tool` NO MEDIDO.** `repo:intel/cve-bin-tool` → **422 «cannot be searched»**; `git ls-remote` → **LIVE**. No pude leer sus bytes de licencia, así que **queda FUERA de las tablas** en vez de entrar con una licencia de oídas |
+| `G37-8` | 🔴 **CHINA NO MEDIDA.** APAC se sostiene sobre **JP + SG + IN**. `OpenSCA-cli` (1.136★, Apache-2.0) es de origen chino y es el único rastro del plano; **no medí régimen chino de SBOM** |
+| `G37-9` | 🔴 **ÁFRICA SUBSAHARIANA Y ORIENTE MEDIO NO ALCANZADOS — DECIMOCUARTO PASE CONSECUTIVO.** La flota debería medirlo deliberadamente o dejar de llamar «EMEA» al campo |
+| `G37-10` | 🔴 **NO EXISTE TAMAÑO DE MERCADO DE ESTE PLANO.** Ver `intel/market.md`: lo adyacente mide otra cosa. **Cualquier cifra sería inventada** |
+
+### Grados de fuente — pase 37
+
+| Grado | Qué lo respalda | Qué hay en este pase |
+|---|---|---|
+| **A — medido por mí, reproducible** | Bytes leídos, `total_count`, `ls-remote`, código ejecutado | Las **3 licencias de `package-url`** y su convergencia a `fe2a9817987f` · `spdx-spec` 35.889 B Community-Spec-1.0 · `purldb` `Apache-2.0 AND CC-BY-SA-4.0` · **licencias y ★ de 24 repos** · **serie de ruido #109–#118 con controles** · **liveness 25/26** · `pase37_purl_identity_test.py` **PASS=43 FAIL=0** |
+| **B — secundaria nombrada y corroborada ≥2** | Dos fuentes independientes que coinciden | **Reg. Delegado (UE) 2026/339** y sus fechas · CRA art. 14 desde 2026-09-11 y aplicación plena 2027-12-11 · **ECMA-424 de descarga gratuita** · purl = **ECMA-427**, DIS **27056** |
+| **C — secundaria única, NO citable** | Una sola fuente, sin corroborar | Que el BSI acepte **CycloneDX 1.6+ y SPDX 3.0.1** · el recuento de campos de CISA (y se contradice: `G37-5`) · ISO/IEC 5962 «de acceso libre» (`G37-4`) |
+| **D — conocimiento del modelo, DECLARADO** | Ni leído ni corroborado | Las **reglas de canonización de purl** (`G37-2`) · la licencia GPL-3.0 de `cve-bin-tool` (`G37-7`, **por eso no se publica**) |
