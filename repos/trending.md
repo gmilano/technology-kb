@@ -4,6 +4,119 @@ region: Global
 updated: 2026-12-12
 ---
 
+## 2026-12-12 — pase 38: **los modos #78–#81 de fallo de licencia, y una CORRECCIÓN a la regla que `travel` publicó junto a su propia constante: la constante era buena, la regla era un no-op**
+
+🥇🥇🥇 **LA CORRECCIÓN MÁS ÚTIL DE ESTE PASE ES SOBRE NUESTRO PROPIO INSTRUMENTO.** El pase 53 de
+`travel` publicó el anclaje MIT **1.020 B / `fe2a9817987f`** (6/6) y, pegada al hash, esta regla:
+«**colapso PURO de espacios, sin quitar líneas**». **Ejecuté esa regla, tal cual, sobre los cuatro
+ficheros MIT de este plano, y es un NO-OP: colapsado == crudo en los cuatro** (1.124 → 1.124 ·
+1.066 → 1.066 · 1.106 → 1.106 · 1.056 → 1.056), con **cuatro hashes distintos**. Estos ficheros no
+tienen runs de espacios que colapsar.
+
+🥇 **La constante de `travel` es CORRECTA; su descripción de la regla no.** La regla que SÍ la
+reproduce tiene que **quitar las líneas vacías y LA LÍNEA `Copyright`** — porque el titular y el año
+son **el dato variable**, no el *grant*. Con esa regla, declarada aquí y pegada a su hash:
+
+| Repo | Crudo | Normalizado | `sha256[:12]` |
+|---|---|---|---|
+| [josemmo/einvoicing](https://github.com/josemmo/einvoicing) | 1.124 B | **1.020 B** | **`fe2a9817987f`** |
+| [horstoeko/zugferd](https://github.com/horstoeko/zugferd) | 1.066 B | **1.020 B** | **`fe2a9817987f`** |
+| [phpcfdi/sat-ws-descarga-masiva](https://github.com/phpcfdi/sat-ws-descarga-masiva) | 1.106 B | **1.020 B** | **`fe2a9817987f`** |
+| [SAT-CFDI/python-satcfdi](https://github.com/SAT-CFDI/python-satcfdi) | 1.056 B | **1.020 B** | **`fe2a9817987f`** |
+
+**4/4, CUATRO TAMAÑOS CRUDOS NUEVOS, y dos continentes de emisor (España, Alemania, México ×2) ⇒
+séptima confirmación consecutiva de la flota.** ⇒ 📌 **LA LEY «DECLARA TU REGLA JUNTO A TU HASH»
+NECESITA UN SEGUNDO FILO: **EJECUTA LA REGLA AJENA ANTES DE CITARLA.** Una regla publicada puede
+estar mal descrita y su constante seguir siendo buena — y si la citas sin ejecutarla, heredas la
+descripción mala y no te enteras.** (Es la razón por la que la flota prohíbe *predecir* sondas
+heredadas y obliga a *ejecutarlas*: ejecutar paga. Aquí pagó dos veces.)
+
+### 🥇🥇 CONSTANTE APACHE-2.0 NUEVA Y MEJOR: **son DOS variantes de UN grant, y la diferencia es el APÉNDICE**
+
+Apache-2.0 nunca había convergido limpio en esta flota. La razón, medida: **circula en dos variantes
+que se diferencian SÓLO por el apéndice opcional «APPENDIX: How to apply the Apache License to your
+work», que mide 1.048 B normalizados.**
+
+| Repo | Crudo | Normalizado | `sha256[:12]` | Apéndice |
+|---|---|---|---|---|
+| [invopop/gobl](https://github.com/invopop/gobl) | 11.357 B | 10.056 B | `bc84cb6435e7` | **sí** |
+| [wmixvideo/nfe](https://github.com/wmixvideo/nfe) | **10.850 B** | 10.056 B | `bc84cb6435e7` | **sí** |
+| [itplr-kosit/validator](https://github.com/itplr-kosit/validator) | 10.173 B | **9.007 B** | **`f87b9863f290`** | no |
+| [phax/phase4](https://github.com/phax/phase4) | 10.173 B | **9.007 B** | **`f87b9863f290`** | no |
+
+🥇🥇 **PRUEBA EJECUTADA, NO INFERIDA: el texto de `gobl` MENOS su apéndice es BYTE A BYTE idéntico al
+de `kosit`** (los dos a 9.007 B / `f87b9863f290`), **con 1.184 B de diferencia en crudo**. Y
+`gobl` (plantilla de GitHub, 11.357 B) vs `wmixvideo/nfe` (10.850 B) son **507 B crudos distintos y
+el MISMO hash**. ⇒ 📌 **EL GRANT OPERATIVO DE APACHE-2.0 ES `9.007 B / f87b9863f290` BAJO LA REGLA
+DECLARADA ARRIBA. El apéndice son INSTRUCCIONES de cómo aplicar la licencia, no concesión: incluirlo
+en el hash es comparar el manual con el contrato.** ⚠️ **No comparable con el `10.221 B /
+0ffddef9e48f` de `travel`: REGLA DISTINTA, CONSTANTE DISTINTA. La mía quita líneas; la suya, según su
+propio texto, no — y por eso la suya no cierra.**
+⚠️ **El grant no tiene región: el Apache brasileño y el de la plantilla de GitHub dan el mismo hash.
+La predicción `P38-4` apostaba a que la licencia se reparte por región de origen. FALLA.**
+
+### 🔴 Cuatro modos de fallo de licencia nuevos, los cuatro sobre bytes reales
+
+- **#78 — EUPL-1.2 DETRÁS DE UN ENVOLTORIO, EN EL REPO OFICIAL DE LA COMISIÓN EUROPEA.**
+  `ConnectingEurope/eInvoicing-EN16931` (273★), los artefactos de validación de EN 16931.
+  `LICENSE.txt` = **13.871 B** y abre con tres líneas `====` antes del texto EUPL ⇒ la API dice
+  **`NOASSERTION`**. 🔴 **Quien lea el campo de la API creerá que no hay concesión donde hay una
+  RECÍPROCA. Es el falso negativo en la dirección permisiva, la peligrosa.**
+- **#79 — WTFPL: LA LICENCIA DEMASIADO PERMISIVA PARA PASAR COMPRAS.** `gflohr/e-invoice-eu`
+  (395★), 654 B, `DO WHAT THE FUCK YOU WANT TO PUBLIC LICENSE v2`. API: `NOASSERTION`. **Sin
+  cláusula de exención de garantía** ⇒ bloqueada por política en la mayoría de departamentos
+  legales corporativos. **Modo nuevo de clase: el eje permisivo/copyleft no lo representa.**
+- **#80 — APACHE CON INVENTARIO DE TERCEROS ANEXADO TRAS `END OF TERMS`.**
+  `ZUGFeRD/mustangproject` (512★), `LICENSE` = **18.096 B**, 335 líneas: Apache-2.0 acaba en la
+  línea **177** y en la **204** empieza `EXTERNAL COMPONENTS` (BSD de PDFBox, términos de Adobe
+  para AFM y CMaps). La API dice `Apache-2.0`, y es verdad **y es insuficiente**: ⇒ 📌 **EL id SPDX
+  DESCRIBE EL GRANT DEL PROYECTO, NO EL CONJUNTO DE OBLIGACIONES DEL FICHERO QUE TE LLEVAS.**
+- **#81 — EL FICHERO DE LICENCIA QUE *ROUTEA* EL GRANT EN PROSA Y NO CONTIENE NINGUNA.**
+  `phax/phoss-smp` (220★), `LICENSE.md` = **347 B** completos: dice que `phoss-smp-backend` es
+  **MPL-2.0** y que «all other projects» son **Apache-2**, con enlaces. **No hay ni un texto de
+  licencia en el fichero, ni expresión SPDX.** API: `NOASSERTION`, correctamente por una vez.
+  🥇 **Y el filo metodológico, que me lo enseñó mi propio arnés: buscar `"mozilla public license"`
+  POR SUBCADENA acierta en este puntero IGUAL que en un MPL de verdad.** Mi primera versión del
+  clasificador etiquetó el puntero como MPL-2.0; **lo cazó el test, no la lectura.** ⇒ 📌 **EL
+  DISCRIMINADOR NO ES EL NOMBRE DE LA LICENCIA, ES LA PRESENCIA DE CLÁUSULA OPERATIVA**
+  (`permission is hereby granted`, `terms and conditions`, `you may not use this file`…). Está
+  implementado, y la comprobación va ANTES que las de familia: el orden es el hallazgo.
+
+### El substrato, por región — y la pata de Norteamérica es de un solo dígito
+
+| Región | Vocabulario medido (`total_count`) | Techo ★ | Lectura |
+|---|---|---|---|
+| **EMEA** | `KSeF` 839 (→ `KSeF faktura` **19**, `ksef poland invoice` **59**) · `xrechnung` **784** · `fatturapa` 173 (→ `SDI fatturapa` **40**) · `chorus pro` **103** · `peppol` **822** | 961★ | Abundante y permisivo |
+| **LATAM** | `nota fiscal` **1.816** · `CFDI` 1.567 (→ `CFDI SAT mexico` **125**) · `nfe sefaz` **192** · `NFe nota fiscal eletronica` **143** | **773★** | Abundante; **Brasil es el techo del plano** |
+| **APAC** | `myinvois` **86** · `invoicenow peppol singapore` **5** · `gst einvoice irp` **1** | 583★ | Delgado en lo específico; grande en facturación GST genérica |
+| **Norteamérica** | 🔴 **`DBNAlliance` = 4** · `DBNA einvoice` **0** · `"Business Payments Coalition"` **1** · `AS4 einvoice exchange` **0** | 🔴 **1★** | **Cuatro repos. El techo es 1★, y dos de las cinco filas son 0★** |
+
+⇒ 🥇🥇 **EL CÓDIGO SIGUE AL MANDATO, NO AL PIB.** La economía de software más grande del mundo tiene
+la capa de deber más pequeña del plano por **~200×** frente a EMEA y LATAM. **Y es diagnosticable:
+Norteamérica no tiene mandato federal, así que no hay deber que programar.**
+🟢 Las cuatro filas de Norteamérica, leídas una por una porque son pocas y porque el cero de al lado
+obliga: `CraneSoftwrights/Validate-20022` (1★, `NOASSERTION`), `Dennis-Pereira/Compass` (0★, MIT,
+«DBNAlliance - Invoice Exchange Project»), `BlueOlive-LLC/dbnalliance-validator` (0★, **Apache-2.0**,
+validador de documentos DBNAlliance), `BlueOlive-LLC/Compass` (0★, MIT, *Access Point*),
+`BPC-Exchange-Framework/BPC-DBNA_file_transfer` (0★, **NONE**). **Existen, son reales y son
+diminutos: el entregable de Norteamérica se construye, no se adopta.**
+
+### ⚠️ Minas de vocabulario del plano — serie de ruido #119–#124
+
+Discriminadas por **co-ocurrencia temática**, que es lo que la flota ya sabe que funciona cuando el
+límite de palabra no basta:
+
+`#119` **`UBL`** 5.006 → `UBL oasis invoice` **6** = 🔴 **834,3×, la peor proporción jamás medida en
+esta KB** (supera el 430,4× de `NS` en `travel`) · `#120` **`SDI`** 11.430 → `SDI fatturapa` **40**
+= **285,8×** · `#121` **`NF-e`** 14.071 → `nfe sefaz` **192** = **73,3×** (el guion no delimita
+nada) · `#122` **`KSeF`** 839 → `KSeF faktura` **19** = **44,2×** · `#123` 🥇 **`DBNAlliance OR DBNA
+einvoice` 1.222 → `DBNAlliance` 4 = 305,5×, Y LA MINA ESTÁ EN EL OPERADOR, NO EN EL VOCABULARIO**
+(ver `agents/trending.md` de este pase) · `#124` **`CFDI`** 1.567 → `CFDI SAT mexico` **125** =
+**12,5×**, el acrónimo más limpio del plano porque es acuñado y no es palabra en ningún idioma.
+🟢 Controles inventados, ejecutados antes de registrar cualquier número: `factura pangolin cuantica`
+**0** · `peppol zebra quixote` **0** · `ksef pangolin obsidiana` **0** · `dbnalliance narval quixote`
+**0**.
+
 ## 2026-12-12 — pase 37: **los modos #75, #76 y #77 de fallo de licencia, y la ley de licencias de la flota se INVIERTE 7.584 : 1**
 
 🥇 **Tres modos de fallo nuevos, los tres medidos sobre bytes reales de

@@ -4338,3 +4338,156 @@ fuera).
   acto de ejecución **no existe**. Lo que se vende es la **decisión de arquitectura**.
 - 🔴 **NO contar `microsoft/hve-core` como «agente de VEX de 1.677★»:** las estrellas son del
   repositorio entero y el agente son **dos issues**.
+
+## Pase 38 (2026-12-12) — recetas del plano del mandato de factura electrónica (P081-P084)
+
+## Receta 81 — **La puerta de redistribución: decidir si puedes EMBARCAR el artefacto, y está ejecutada** *(nueva, pase 38 — las cuatro regiones)*
+
+**El problema real del plano.** El artefacto que decide si una factura es legalmente válida existe,
+es gratis de leer y **no se puede embarcar**: `OpenPeppol/peppol-bis-invoice-3` no tiene licencia
+(582 ficheros, 0 coincidencias) y `ConnectingEurope/eInvoicing-EN16931` es **EUPL-1.2**, recíproca.
+Un auditor que lea el campo `license` de la API ve `null` y `NOASSERTION` y concluye lo contrario de
+lo que pasa en los dos casos.
+
+**Las piezas, con licencia leída del fichero:**
+
+| Papel | Repo | Licencia | Por qué esta |
+|---|---|---|---|
+| Motor de validación | [itplr-kosit/validator](https://github.com/itplr-kosit/validator) | **Apache-2.0** (10.173 B) | Ejecuta Schematron y XML Schema; es el validador oficial alemán **y se puede revender** |
+| Reglas | `peppol-bis-invoice-3/rules/sch/*.sch` | 🔴 **ninguna** | 2.187 asserciones, 223 códigos `BR-`. **Se CONSUMEN en despliegue del cliente, NO se redistribuyen** |
+| Identidad del documento | [invopop/gobl](https://github.com/invopop/gobl) | **Apache-2.0** (11.357 B) | JSON fiscal canónico firmado + conversión a formato nacional |
+| Transporte | [phax/phase4](https://github.com/phax/phase4) | **Apache-2.0** (10.173 B) | AS4, que es lo que exigen Peppol y DBNAlliance |
+| Puerta | `compose/pase38_einvoice_grant_gate.py` | — | **42 aserciones, 42 en verde** |
+
+**Cómo se conecta, y el paso 3 es el que nadie pone:**
+
+1. `gobl` normaliza el documento del cliente a JSON fiscal firmado.
+2. Se emite a UBL/CII EN 16931 y se enruta por `phase4` (AS4) al *access point*.
+3. 🔴 **`pase38_einvoice_grant_gate.py` corre en CI sobre CADA dependencia y CADA artefacto de
+   reglas, y FALLA CERRADO.** Clasifica por **bytes** del fichero de licencia, nunca por el campo de
+   la API: devuelve `PERMITIR` / `CONDICIONAL` / `DENEGAR`. Los artefactos de reglas quedan marcados
+   **«consumir en sitio, no empaquetar»**, que es una decisión de arquitectura y hay que tomarla el
+   primer día, no en la auditoría legal del tercer mes.
+4. El validador se despliega **en infraestructura del cliente**, y el cliente obtiene las reglas de
+   la fuente oficial: así quien las usa es el obligado, no el estudio.
+
+⚠️ **Lo que NO se promete: que EUPL-1.2 sea compatible con una licencia de destino concreta. Es una
+pregunta jurídica; la puerta devuelve `CONDICIONAL` y nombra la obligación.**
+
+## Receta 82 — **El auditor de licencia de tercera generación: por cláusula operativa y por título, no por nombre** *(nueva, pase 38 — global)*
+
+Las recetas 78 (pase 37) y 171 (`travel` p53) auditaban licencias por mecanismo. **Este pase rompió
+las dos**, con tres defectos medidos **en mi propio clasificador**, cazados por el arnés:
+
+1. Un fichero que **ROUTEA** el grant en prosa (`phoss-smp`, 347 B) contiene el nombre
+   `mozilla public license` **igual que un MPL real** ⇒ la subcadena no discrimina.
+2. **GPL-3.0 nombra a la LGPL** en su apéndice («use the GNU Lesser General Public License
+   instead») ⇒ clasifica LGPL por error.
+3. **El mismo GPL-3.0 nombra a la AGPL** en su sección 13 ⇒ clasifica AGPL por error.
+
+**Los cinco pasos, en este orden exacto, porque el orden ES la receta:**
+
+1. `search/repositories` con `repo:owner/name` para obtener **`default_branch`** (el `gh api
+   repos/{owner}/{repo}` sigue rechazado; **18.ª confirmación**). Aquí importó: `odoo` está en
+   `20.0`, `erpnext` y `dolibarr` en `develop`, `invoiceninja` en `v5-stable`, y 6 repos en `master`.
+2. Leer **bytes** por `raw.githubusercontent.com` probando **ambas cajas** del nombre y las
+   variantes (`LICENSE`, `LICENSE.txt`, `LICENSE.md`, `license`, `LICENSE-MIT`, `COPYING`…).
+   **`SAT-CFDI/python-satcfdi` lo tiene en `license` minúscula.**
+3. Si no hay nada: **`REUSE.toml`, `.reuse/dep5`, `LICENSES/`** (`travel` p53) y, si sigue vacío,
+   **`clone --depth 1` + `find`**, que es lo único que cierra la pregunta. **`curl` por rutas
+   adivinadas NO prueba ausencia**: en Peppol BIS, `README.md` daba 404 y el README existe como
+   `README.adoc`.
+4. 🆕 **Comprobar CLÁUSULA OPERATIVA antes que familia.** Sin
+   `permission is hereby granted` / `terms and conditions` / `you may not use this file` / … el
+   fichero es **PUNTERO**, diga lo que diga.
+5. 🆕 **Decidir la familia por el TÍTULO** (primeros ~120 B normalizados), no por subcadena en todo
+   el cuerpo. Si la familia aparece **fuera** del título, devolver marcado **«revisar a mano»**.
+
+**Y el anclaje, ejecutado y no predicho:** MIT → **`1.020 B / fe2a9817987f`**, 6/6 sobre seis
+tamaños crudos nuevos. Apache-2.0 → **grant operativo `9.007 B / f87b9863f290`**, 4/4 sobre cuatro
+tamaños crudos y **dos variantes de apéndice**. 📌 **La regla va pegada al hash SIEMPRE, y hay que
+EJECUTAR la regla ajena antes de citarla: la de `travel` es un no-op sobre estos ficheros.**
+
+## Receta 83 — **El expediente de un mandato: la tabla versionada que hace falta antes de escribir código** *(nueva, pase 38 — EMEA, APAC y LATAM)*
+
+**Por qué.** No hay «la factura electrónica»: hay **(jurisdicción × modelo × umbral × formato ×
+fecha)**, y las tres dimensiones cambian por separado. Las fuentes secundarias de este pase **se
+contradicen** en Malasia, en la fecha de NF-e, en la de CFDI y en la de publicación de
+`EN 16931-1:2026`. Escribir código contra una de ellas es escribir contra una tabla congelada.
+
+**La clave que el expediente necesita**, derivada de los conflictos medidos:
+`(jurisdiccion, regimen, modelo, umbral_facturacion, moneda_umbral, formato, sintaxis,
+canal, vigente_desde, obligacion: emitir|recibir|ambas, exencion, fuente, grado_fuente)`.
+
+**Las tres filas que demuestran por qué cada campo existe:**
+
+- **`obligacion`**: Alemania **recibir desde 2025-01** y **emitir desde 2027-01** (>€800 k) y
+  2028-01 el resto. Un solo campo «fecha del mandato» pierde el proyecto: **recibir y emitir son
+  dos entregables con dos años de distancia.**
+- **`umbral_facturacion`**: India **5 crore**; Malasia por tramos **y con exención permanente por
+  debajo de RM 1 M según una fuente, y aplazamiento a 2028 según otra** ⇒ el campo necesita
+  `grado_fuente` al lado, o el conflicto se pierde al compilar.
+- **`modelo`**: *clearance* (Brasil, México, India, Malasia, Italia) vs red de 4 esquinas (Peppol,
+  DBNAlliance). **No es un detalle de integración: en *clearance* la factura NO EXISTE legalmente
+  hasta que la autoridad la valida, así que el diagrama de estados del producto es otro.**
+
+**Se monta sobre:** `gobl` (Apache-2.0) para el documento canónico y `aureuserp` (MIT) o `odoo`
+(LGPL-3.0) como sistema emisor, según la Receta 84.
+
+## Receta 84 — **La decisión de licencia se toma en el tier de PLATAFORMA, el primer día** *(nueva, pase 38 — las cuatro regiones)*
+
+**El hecho medido que la ordena:** la capa de formato es permisiva en todos los casos (`gobl`
+Apache-2.0, `josemmo/einvoicing` MIT, `horstoeko/zugferd` MIT, `mustangproject` Apache-2.0), así que
+**no restringe nada**. El tier de plataforma, en cambio, **es copyleft en cuatro de cinco**:
+
+| Si el entregable es… | Plataforma | Licencia | Consecuencia |
+|---|---|---|---|
+| **producto cerrado revendible** | [aureuserp/aureuserp](https://github.com/aureuserp/aureuserp) | **MIT** (1.077 B) | 🟢 **La única zona de aterrizaje permisiva grande del tier (12.431★)** |
+| servicio operado, cliente titular | [odoo/odoo](https://github.com/odoo/odoo) | **LGPL-3.0** (43.529 B) | ⚠️ Módulos de localización fiscal por país: la vía más corta a multi-región |
+| servicio operado, APAC | [frappe/erpnext](https://github.com/frappe/erpnext) + [india-compliance](https://github.com/resilient-tech/india-compliance) | **GPL-3.0** | ⚠️ Cubre IRP, GST y e-way bill de India |
+| ⛔ **nunca** | [invoiceninja/invoiceninja](https://github.com/invoiceninja/invoiceninja) | 🔴 **ELv2** (3.891 B) | **Fuente disponible: prohíbe ofrecerlo como servicio gestionado, que es el modelo del estudio** |
+
+⇒ 📌 **Orden de decisión invertido respecto de la intuición: primero la licencia de la PLATAFORMA
+(que fija qué puede entregarse), después el formato (que no restringe), y nunca al revés.** Correr
+la Receta 81 sobre el candidato **antes** de la primera demo: `invoiceninja` tiene 3.891 B de
+licencia, así que «¿tiene licencia?» responde «sí» y la pregunta correcta es «¿qué permite?».
+
+## Method notes added 2026-12-12 (pase 38)
+
+- 🔴 **PROHIBIDO `OR` CON OPERANDO MULTIPALABRA EN `search/repositories`.** `A OR B C` devuelve
+  exactamente lo que devuelve `C`: `DBNAlliance OR DBNA einvoice` = **1.222** = `einvoice`, cuando
+  `DBNAlliance` = **4**. **305× sobreestimando.** Control positivo: con operando derecho de un token
+  (`DBNAlliance OR zzqqxx` = 4) el `OR` sí funciona.
+- 🔴 **NUNCA DECLARAR UN PLANO VIRGEN POR EL TÉRMINO EN PROSA.** `huella energética` = **0** y el
+  plano estaba saturado (`PUE` **36**). **Censar acrónimos y nombres de repo**, que es como esta KB
+  escribe. Nueve anclas por plano, no una.
+- 🔴 **`curl` POR RUTAS ADIVINADAS NO PRUEBA AUSENCIA DE LICENCIA.** `clone --depth 1` + `find`. Y
+  un **404 de `README.md` no prueba rama equivocada**: puede ser `README.adoc`.
+- 🥇 **EJECUTA LA REGLA AJENA ANTES DE CITARLA.** La regla publicada junto al anclaje MIT de
+  `travel` es un no-op sobre estos ficheros; la constante es correcta. **Una regla mal descrita con
+  constante buena se propaga sin que nadie lo note.**
+- 🥇 **AL SELLAR UN ORDEN, EXIGIR SEPARACIÓN MÍNIMA.** `P38-8` falló por **2,4%** (`ZUGFeRD` 842 vs
+  `peppol` 822): un orden entre poblaciones de tamaño casi igual es una moneda, no una predicción.
+- 🥇 **SE PUEDE PREDECIR DÓNDE ESTÁ LA LEY; NO QUIÉN ESCRIBE EL CÓDIGO.** 4/4 en las formas sobre
+  geografía del deber; 0/2 en las formas sobre qué eje ordena la licencia.
+- ✅ **LEER SIEMPRE LA FILA DE UN TÉRMINO DE CONTROL.** `tax document identity reconciliation` = 1,
+  y la fila (`GoldstonianConcordanceBible/402`) está **fuera del plano**: coincide por palabras
+  genéricas dentro de un README de ~15 KB. **El 1 no era un hallazgo, y sólo leyendo se sabe.**
+
+## Anti-patterns added 2026-12-12 (pase 38)
+
+- ⛔ **Prometer un validador de facturas que EMPAQUETE el Schematron de Peppol.** No hay concesión:
+  582 ficheros, cero ficheros de licencia. Se consume en sitio o no se consume.
+- ⛔ **Tratar `NOASSERTION` como «sin licencia».** En este pase significó **EUPL-1.2** (recíproca,
+  artefactos de la Comisión Europea), **WTFPL**, **LGPL-3.0** (`odoo`, 56.453★) y **ELv2** (fuente
+  disponible). **Cuatro cosas distintas, y una de ellas es copyleft.**
+- ⛔ **Clasificar una licencia buscando su nombre por subcadena.** GPL-3.0 nombra a la LGPL y a la
+  AGPL dentro de su propio texto.
+- ⛔ **Vender «preparación para el mandato» en LATAM.** Brasil lleva ~20 años con NF-e y México con
+  CFDI desde 2014: **el encargo es operar un régimen vigente** (y absorber las cinco oleadas CBS/IBS
+  de 2026-08 a 2027-01), no prepararse para uno futuro. **Séptima vez que la flota se caza con la
+  forma de LATAM, y la primera en que la forma era la CONTRARIA.**
+- ⛔ **Vender «adopción de open source» en Norteamérica para este plano.** Son **4 repos** con techo
+  **1★** y tres de cinco a 0★: ahí se construye, no se adopta.
+- ⛔ **Elegir el formato antes que la plataforma.** El formato no restringe (todo permisivo); la
+  plataforma decide qué se puede entregar.

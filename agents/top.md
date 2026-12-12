@@ -1780,3 +1780,63 @@ hay un hueco. Lo que sí está maduro y permisivo es la capa de **escáner** (`s
 ⇒ **El agente de este plano se construye, no se adopta**, y la pieza que hay que escribir es la que
 `vuln-agent` insinúa con 0★: **el reconciliador de identidad**. Receta ejecutable en
 `compose/patterns.md`, `Receta 77`.
+
+## Pase 38 (2026-12-12) — el plano del **mandato de factura electrónica**: **11 filas reales con licencia leída por bytes, CERO agentes autónomos, y los dos artefactos que la ley señala son los dos que no se pueden embarcar**
+
+> **Plano virgen por censo de ancla, hecho ANTES de buscar**, sobre 12 ficheros / 26.586 líneas:
+> `peppol` **0** · `ViDA` **0** · `16931` **0** · `UBL` **0** · `ZUGFeRD`/`Factur-X` **0** ·
+> `NF-e`/`nfephp`/`SPED` **0** · `CFDI` **0** · `GoBL`/`invopop` **0** · `CIUS` **0**.
+> Controles negativos inventados `factura pangolin cuántica` / `peppol zebra quixote` /
+> `nis2 narwhal obsidiana` = **0/0/0**.
+> ⚠️ **Y la advertencia de método que vale más que el censo: antes de este plano censé el de la
+> huella energética con el término EN PROSA ESPAÑOLA (`huella energética` = **0**) y lo declaré
+> virgen. Estaba SATURADO: `PUE` **36**, `boavizta` **20**, `kepler` **20**, `co2.js` **17**.**
+> ⇒ 📌 **NUNCA DECLARAR UN PLANO VIRGEN POR EL TÉRMINO EN PROSA. Hay que censar LOS ACRÓNIMOS Y LOS
+> NOMBRES DE REPO, que es como esta KB escribe de verdad.** El mismo error descartó C2PA (`C2PA`
+> **86**, pase 25) y post-cuántico (`CBOM` **50**, `PQC` **46**, pases 15 y 33) *correctamente*,
+> pero sólo porque esa vez sondeé los acrónimos.
+
+### 🔴 El resultado central: **el tier de AGENTE está vacío y el tier de BIBLIOTECA está lleno**
+
+**No hay ningún agente que lea un mandato y decida si una factura concreta lo cumple.** Cuatro
+compuestos inventados para buscarlo: `invoice mandate compliance tracking` **0** ·
+`e-invoicing clearance tracking` **0** · `invoice schema drift tracking` **0** ·
+`tax document identity reconciliation` **1** — y la única fila, **leída** como obliga la cláusula,
+es `GoldstonianConcordanceBible/402` (4★, MIT), doctrina de gobernanza cripto, **fuera del plano**.
+⇒ **Lo que publico son 11 bibliotecas y validadores reales, no agentes, y lo digo en la cabecera
+para que el compilador no cree una entidad «agente» que no existe.**
+
+| Pieza | Repo | Licencia **leída del fichero** | ★ | Qué hace, y la trampa si la tiene |
+|---|---|---|---|---|
+| **nfe (Java)** | [wmixvideo/nfe](https://github.com/wmixvideo/nfe) | **Apache-2.0** (10.850 B → operativo `f87b9863f290`) | **773** | NF-e brasileña en Java. **El techo del plano entero.** ⚠️ Refuta mi predicción `P38-4`: la pieza líder de LATAM es **permisiva**, no copyleft |
+| **mustangproject** | [ZUGFeRD/mustangproject](https://github.com/ZUGFeRD/mustangproject) | **Apache-2.0** + inventario anexo (18.096 B) | 512 | Librería, validador y CLI de Factur-X/ZUGFeRD/XRechnung. 🔴 **Apache acaba en la línea 177; en la 204 empieza `EXTERNAL COMPONENTS`** (BSD de PDFBox, términos de Adobe para AFM/CMaps): **el conjunto de obligaciones es MAYOR que el id SPDX** |
+| **zugferd (PHP)** | [horstoeko/zugferd](https://github.com/horstoeko/zugferd) | **MIT** (1.066 B → grant `fe2a9817987f`) | 449 | ZUGFeRD / XRechnung / Factur-X en PHP |
+| **ZUGFeRD-csharp** | [stephanstapel/ZUGFeRD-csharp](https://github.com/stephanstapel/ZUGFeRD-csharp) | **Apache-2.0** (11.356 B → operativo `f87b9863f290`) | 394 | Lo mismo en C#. 🥇 **Su licencia normaliza a la MISMA longitud que la de `gobl` (10.056 B) con hash DISTINTO: la única diferencia son los caracteres `{}` donde `gobl` pone `[]`, en el apéndice** |
+| **GoBL** | [invopop/gobl](https://github.com/invopop/gobl) | **Apache-2.0** (11.357 B → operativo `f87b9863f290`) | 324 | *Go Business Language*: documento fiscal canónico en JSON firmado + conversión a formatos nacionales. **La capa de identidad del documento: donde se gana el encargo multi-región** |
+| **phase4** | [phax/phase4](https://github.com/phax/phase4) | **Apache-2.0** (10.173 B, **sin apéndice**) | 247 | Cliente y servidor **AS4**: el transporte que Peppol y DBNAlliance exigen |
+| **KoSIT validator** | [itplr-kosit/validator](https://github.com/itplr-kosit/validator) | **Apache-2.0** (10.173 B, **sin apéndice**) | 211 | Validador oficial alemán de XRechnung (XML Schema + Schematron). **La pieza que SÍ se puede embarcar — y la que ejecuta un Schematron que NO se puede redistribuir** |
+| **sat-ws-descarga-masiva** | [phpcfdi/sat-ws-descarga-masiva](https://github.com/phpcfdi/sat-ws-descarga-masiva) | **MIT** (1.106 B → grant `fe2a9817987f`) | 201 | Descarga masiva de CFDI del SAT mexicano |
+| **einvoicing (PHP)** | [josemmo/einvoicing](https://github.com/josemmo/einvoicing) | **MIT** (1.124 B → grant `fe2a9817987f`) | 181 | Lee y crea EN 16931 (UBL y CII) en PHP |
+| **python-satcfdi** | [SAT-CFDI/python-satcfdi](https://github.com/SAT-CFDI/python-satcfdi) | **MIT** (1.056 B → grant `fe2a9817987f`) | 177 | Genera y procesa CFDI del SAT. ⚠️ **El fichero se llama `license` en MINÚSCULAS**: un lector que pruebe sólo `LICENSE` publica «sin licencia» |
+| **CfdiUtils** | [eclipxe13/CfdiUtils](https://github.com/eclipxe13/CfdiUtils) | **MIT** (1.111 B → grant `fe2a9817987f`) | 148 | Utilidades PHP para CFDI 3.2 / 3.3 / 4.0 |
+
+🥇 **Las CINCO filas MIT de esta tabla convergen al grant `1.020 B / fe2a9817987f` desde CINCO
+tamaños crudos distintos (1.056 · 1.066 · 1.106 · 1.111 · 1.124) ⇒ séptima confirmación consecutiva
+de la flota, y la lista de tamaños crudos sigue creciendo, que es exactamente por qué el tamaño
+crudo no sirve como test.**
+
+### ⚠️ Verificar antes de usar — las seis trampas de este plano, todas medidas
+
+| Pieza | ★ | Lo que dice la API | **Lo que dicen los bytes** | Por qué importa |
+|---|---|---|---|---|
+| [OpenPeppol/peppol-bis-invoice-3](https://github.com/OpenPeppol/peppol-bis-invoice-3) | 161 | `null` | 🔴 **NINGUNA licencia: 582 ficheros, cero `*licen*`/`*copying*`/`*reuse*`/`NOTICE*`** | **Es el Schematron que decide si una factura es legal en Bélgica.** 2.187 asserciones, 223 códigos `BR-`. **No se puede embarcar** |
+| [ConnectingEurope/eInvoicing-EN16931](https://github.com/ConnectingEurope/eInvoicing-EN16931) | 273 | 🔴 `NOASSERTION` | **EUPL-1.2** (13.871 B; abre con tres líneas `====`) | Artefactos **oficiales de la Comisión Europea**, y son **RECÍPROCOS**. Quien lea la API creerá que no hay concesión donde hay copyleft |
+| [gflohr/e-invoice-eu](https://github.com/gflohr/e-invoice-eu) | 395 | 🔴 `NOASSERTION` | **WTFPL v2** (654 B) | Sería la 2.ª del tier por estrellas. **Sin cláusula de garantía ⇒ bloqueada por política en la mayoría de departamentos legales.** Primera licencia de esta KB **demasiado permisiva para usarse** |
+| [TadaSoftware/PyNFe](https://github.com/TadaSoftware/PyNFe) | 601 | 🔴 `NOASSERTION` | **LGPL-3.0** (7.854 B) | Sería la 2.ª de LATAM por estrellas y es **copyleft débil** |
+| [nfewizard-org/nfewizard-io](https://github.com/nfewizard-org/nfewizard-io) | 334 | `GPL-3.0` | **GPL-3.0** (34.618 B) | 🥇 **Su propio texto NOMBRA a la LGPL (apéndice) y a la AGPL (sección 13): clasificar por subcadena devuelve una de esas dos POR ERROR.** Es lo que le pasó a mi clasificador, tres veces |
+| [phax/phoss-smp](https://github.com/phax/phoss-smp) | 220 | `NOASSERTION` | 🔴 **PUNTERO: 347 B que ROUTEAN el grant por subproyecto en prosa** (`phoss-smp-backend` = MPL-2.0, «all other projects» = Apache-2) | **No hay ni un texto de licencia ni expresión SPDX en el repo.** El SMP es el servicio de directorio que todo participante Peppol necesita |
+
+📌 **La regla que sale de las seis: el discriminador de una licencia NO ES EL NOMBRE, ES LA PRESENCIA
+DE CLÁUSULA OPERATIVA** (`permission is hereby granted`, `terms and conditions`, `you may not use
+this file`…) **y, cuando hay varias familias nombradas, EL TÍTULO DEL DOCUMENTO.** Implementado y
+ejecutado en `compose/pase38_einvoice_grant_gate.py` (**39 aserciones, 39 ok**).

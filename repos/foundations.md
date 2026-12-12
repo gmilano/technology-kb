@@ -2833,3 +2833,64 @@ en este plano lo recíproco es lo LOCAL, y lo permisivo es lo global.**
   `gmilano/invented-dead-control-p37` **correctamente DEAD**. ⚠️ **Conté las líneas del fichero de
   entrada (26) contra las comprobadas (26)** — `travel` perdió la última línea de su lista por un
   fichero sin salto final.
+
+## Substrato del plano del **mandato de factura electrónica** (38.ª pase, 2026-12-12)
+
+> **13 filas reales**, licencia **leída del fichero** por `raw.githubusercontent.com` con
+> `default_branch` pedido antes por `search/repositories`. El plano se ordena en cuatro capas y
+> **la asimetría está entre la capa 1 y las otras tres**: las dos piezas que la ley señala son las
+> dos que no se pueden redistribuir con libertad; las once comunitarias son permisivas sin
+> excepción (**arnés: `0 de 2` institucionales dan PERMITIR, `8 de 8` comunitarios sí**).
+
+### Capa 1 — lo que la ley señala (y lo que NO se puede embarcar)
+
+| Repo | Licencia por bytes | ★ | Qué es | Puerta de redistribución |
+|---|---|---|---|---|
+| [OpenPeppol/peppol-bis-invoice-3](https://github.com/OpenPeppol/peppol-bis-invoice-3) | 🔴 **NINGUNA** (582 ficheros, 0 coincidencias) | 161 | El Schematron de Peppol BIS Billing 3.0: **2.187 asserciones**, **223 códigos `BR-`**, 1,07 MB de reglas | 🔴 **DENEGAR** |
+| [ConnectingEurope/eInvoicing-EN16931](https://github.com/ConnectingEurope/eInvoicing-EN16931) | **EUPL-1.2** (13.871 B) | 273 | Artefactos oficiales de validación de EN 16931, de la Comisión Europea | ⚠️ **CONDICIONAL** (recíproca) |
+
+🔴 **El `pushed_at` de los dos es reciente (`peppol-bis-invoice-3`: 2026-12-10, dos días antes de
+medir). No son repos abandonados: son los artefactos vivos del deber, y están así.**
+
+### Capa 2 — validación y transporte (la que un estudio SÍ puede embarcar)
+
+| Repo | Licencia por bytes | ★ | Qué aporta |
+|---|---|---|---|
+| [itplr-kosit/validator](https://github.com/itplr-kosit/validator) | **Apache-2.0** (10.173 B, sin apéndice) | 211 | Motor de validación XML Schema + Schematron; es **el validador oficial alemán** |
+| [phax/phase4](https://github.com/phax/phase4) | **Apache-2.0** (10.173 B, sin apéndice) | 247 | **AS4**: el transporte que exigen Peppol y DBNAlliance |
+| [ZUGFeRD/mustangproject](https://github.com/ZUGFeRD/mustangproject) | **Apache-2.0** + inventario (18.096 B) | 512 | Validador y CLI de Factur-X/ZUGFeRD/XRechnung |
+| [phax/phoss-smp](https://github.com/phax/phoss-smp) | 🔴 **PUNTERO, 347 B** (backend MPL-2.0, resto Apache-2) | 220 | Servidor **SMP**: el directorio sin el que no se puede enrutar en Peppol |
+
+### Capa 3 — la identidad del documento fiscal (la capa que gana el encargo multi-región)
+
+| Repo | Licencia por bytes | ★ | Qué aporta |
+|---|---|---|---|
+| [invopop/gobl](https://github.com/invopop/gobl) | **Apache-2.0** (11.357 B) | 324 | Documento fiscal canónico en JSON **firmado**, con conversión a formatos nacionales |
+| [josemmo/einvoicing](https://github.com/josemmo/einvoicing) | **MIT** (1.124 B) | 181 | EN 16931 en UBL y CII desde PHP |
+| [stephanstapel/ZUGFeRD-csharp](https://github.com/stephanstapel/ZUGFeRD-csharp) | **Apache-2.0** (11.356 B) | 394 | Lo mismo en C# |
+| [horstoeko/zugferd](https://github.com/horstoeko/zugferd) | **MIT** (1.066 B) | 449 | Lo mismo en PHP |
+
+### Capa 4 — los formatos nacionales (donde vive el volumen real, y es LATAM)
+
+| Repo | Licencia por bytes | ★ | País / régimen |
+|---|---|---|---|
+| [wmixvideo/nfe](https://github.com/wmixvideo/nfe) | **Apache-2.0** (10.850 B) | **773** | Brasil, NF-e (Java) |
+| [TadaSoftware/PyNFe](https://github.com/TadaSoftware/PyNFe) | ⚠️ **LGPL-3.0** (7.854 B) | 601 | Brasil, NF-e (Python) |
+| [nfewizard-org/nfewizard-io](https://github.com/nfewizard-org/nfewizard-io) | ⚠️ **GPL-3.0** (34.618 B) | 334 | Brasil, NF-e (Node) |
+| [phpcfdi/sat-ws-descarga-masiva](https://github.com/phpcfdi/sat-ws-descarga-masiva) | **MIT** (1.106 B) | 201 | México, CFDI / SAT |
+| [SAT-CFDI/python-satcfdi](https://github.com/SAT-CFDI/python-satcfdi) | **MIT** (1.056 B, fichero `license`) | 177 | México, CFDI / SAT |
+| [eclipxe13/CfdiUtils](https://github.com/eclipxe13/CfdiUtils) | **MIT** (1.111 B) | 148 | México, CFDI 3.2 / 3.3 / 4.0 |
+
+🥇 **El reparto de licencia de la capa 4 es el hallazgo que refuta `P38-4`: Brasil tiene las tres
+licencias (Apache-2.0, LGPL-3.0, GPL-3.0) y México es MIT en las tres filas. NO hay eje regional.
+El eje que sí ordena es INSTITUCIONAL vs COMUNITARIO, y cruza las cuatro regiones.**
+
+### 🔵 Censo, con sus falsos positivos declarados
+
+`peppol` **822** · `ZUGFeRD` **842** · `CFDI` **1.567** · `EN 16931` **421** · `16931` **483** ·
+`e-invoicing` **4.088** · `facturación electrónica` **1.464** (⚠️ esta KB publicó **1.454** en un
+pase anterior como control positivo de idioma: **deriva de +10 en el intervalo**, que es lo que hace
+un enjambre vivo) · `nota fiscal` **1.816** · `UBL` 5.006 **con 834,3× de contaminación** ·
+`SDI` 11.430 **con 285,8×** · `NF-e` 14.071 **con 73,3×**.
+🔴 **No uso ninguna de las tres últimas como medida del plano: están en la serie de ruido
+#119–#124 de `repos/trending.md`.**

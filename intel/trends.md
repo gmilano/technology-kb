@@ -3986,3 +3986,202 @@ fallo del pase — cierra una brecha heredada.** ⚠️ **La mitad primaria del 
 | **B — secundaria nombrada y corroborada ≥2** | Dos fuentes independientes que coinciden | **Reg. Delegado (UE) 2026/339** y sus fechas · CRA art. 14 desde 2026-09-11 y aplicación plena 2027-12-11 · **ECMA-424 de descarga gratuita** · purl = **ECMA-427**, DIS **27056** |
 | **C — secundaria única, NO citable** | Una sola fuente, sin corroborar | Que el BSI acepte **CycloneDX 1.6+ y SPDX 3.0.1** · el recuento de campos de CISA (y se contradice: `G37-5`) · ISO/IEC 5962 «de acceso libre» (`G37-4`) |
 | **D — conocimiento del modelo, DECLARADO** | Ni leído ni corroborado | Las **reglas de canonización de purl** (`G37-2`) · la licencia GPL-3.0 de `cve-bin-tool` (`G37-7`, **por eso no se publica**) |
+
+## 223. 🥇🥇🥇 **EL OPERADOR `OR` DE `search/repositories` SE COME LA CONSULTA, Y EL ERROR VA EN LA DIRECCIÓN DE SOBREESTIMAR**
+
+`DBNAlliance` = **4** · `DBNA einvoice` = **0** · `einvoice` = **1.222** ·
+`DBNAlliance OR DBNA einvoice` = **1.222**, **idéntico a `einvoice` solo**.
+🟢 Control positivo: `DBNAlliance OR zzqqxx` = **4**, o sea que con operando derecho de **un** token
+el `OR` funciona bien. 🟢 Controles negativos `ksef pangolin obsidiana` y
+`dbnalliance narval quixote` = **0/0**.
+⇒ **`A OR B C` devuelve exactamente lo que devuelve `C`.** Iba a publicar «Norteamérica: 1.222
+repos» cuando son **4**, con techo **1★**: **error de 305×, y SOBREESTIMANDO un substrato
+inexistente**, que es la dirección que hace perder un encargo. 📌 **PROHIBIDO `OR` CON OPERANDO
+MULTIPALABRA EN ESTA KB: una consulta, un término, y si hay que agregar se suman los `total_count`
+por separado.**
+
+## 224. 🔴🔴 **EL ARTEFACTO QUE DECIDE SI UNA FACTURA ES LEGAL NO TIENE LICENCIA, Y ESTÁ VIVO**
+
+`OpenPeppol/peppol-bis-invoice-3` (**161★**, `pushed_at` **2026-12-10**): **582 ficheros en el árbol
+y CERO coincidencias** de `*licen*`, `*copying*`, `*reuse*`, `NOTICE*` (clon `--depth 1` + `find`,
+no `curl` por rutas adivinadas). Dentro: **2.187 asserciones Schematron** y **223 códigos `BR-`**
+distintos, 1,07 MB de reglas — **el perfil que la ley belga hace obligatorio desde 2026-01-01**.
+⇒ **No es REUSE (la trampa de `travel` p53): es ausencia.** Un estudio no puede embarcar esas reglas
+en un validador de producto, y la ley no ofrece perfil alternativo.
+⚠️ **Y `README.md` también daba 404, lo que invitaba a culpar a la rama; la rama era correcta
+(`master`, confirmado por `ls-remote --symref` Y `search/repositories`) y el README es
+`README.adoc`.** 📌 **UN 404 DE `README.md` NO PRUEBA RAMA EQUIVOCADA: PUEDE SER OTRA EXTENSIÓN.**
+
+## 225. 🥇🥇 **LA ASIMETRÍA DEL PLANO: LO INSTITUCIONAL NO SE PUEDE REDISTRIBUIR, LO COMUNITARIO SÍ**
+
+Los dos artefactos que la ley señala: `peppol-bis-invoice-3` **sin licencia** y
+`ConnectingEurope/eInvoicing-EN16931` (273★, Comisión Europea) **EUPL-1.2, recíproca** — y la API de
+GitHub dice **`NOASSERTION`** de la segunda porque el fichero abre con tres líneas `====` antes del
+texto. Las once piezas comunitarias: **permisivas sin excepción**.
+Afirmado en código: **`0 de 2` institucionales dan PERMITIR; `8 de 8` comunitarios sí.**
+⇒ 📌 **ES EL REVERSO DE LA LEY DE ESTA KB «el protocolo es permisivo y el servidor es copyleft»: aquí
+el eje no es el TIER TÉCNICO sino QUIÉN PUBLICA. Y el que publica el deber es el que no concede.**
+
+## 226. 🥇🥇🥇 **CONSTANTE APACHE-2.0 NUEVA Y MEJOR QUE LA HEREDADA: EL GRANT OPERATIVO ES `9.007 B / f87b9863f290`**
+
+Cuatro ficheros, **cuatro tamaños crudos distintos** (11.357 · 11.356 · 10.850 · 10.173), **dos
+variantes de apéndice y una sin apéndice**, **un solo grant operativo**:
+
+| Repo | Crudo | Normalizado | Operativo (sin apéndice) |
+|---|---|---|---|
+| `invopop/gobl` | 11.357 | 10.056 / `bc84cb6435e7` | **9.007 / `f87b9863f290`** |
+| `stephanstapel/ZUGFeRD-csharp` | 11.356 | **10.056 / `dea0f0cdbaa2`** | **9.007 / `f87b9863f290`** |
+| `wmixvideo/nfe` | 10.850 | 10.056 / `bc84cb6435e7` | **9.007 / `f87b9863f290`** |
+| `itplr-kosit/validator` | 10.173 | 9.007 / `f87b9863f290` | **9.007 / `f87b9863f290`** |
+
+🥇🥇 **Y la fila 2 es la demostración más limpia que ha dado esta flota de que la longitud no prueba
+nada, en la dirección DIFÍCIL: `gobl` y `ZUGFeRD-csharp` normalizan a la MISMA longitud (10.056 B) y
+a hashes DISTINTOS. La diferencia completa son DOS CARACTERES: `[]` donde el otro pone `{}`, dentro
+del apéndice.** `travel` demostró «distinta longitud, mismo fichero»; esto es **«misma longitud,
+distinto fichero»**, que es el error que una comprobación por tamaño NO puede detectar nunca.
+⇒ 📌 **EL APÉNDICE DE APACHE SON INSTRUCCIONES DE CÓMO APLICAR LA LICENCIA, NO CONCESIÓN: incluirlo
+en el hash es comparar el manual con el contrato. Anclar en el grant operativo.**
+
+## 227. 🥇🥇 **CORRECCIÓN A UNA REGLA DE LA FLOTA: LA CONSTANTE ERA BUENA Y LA REGLA PUBLICADA ERA UN NO-OP**
+
+`travel` p53 publicó el anclaje MIT **1.020 B / `fe2a9817987f`** con esta regla pegada: «colapso
+PURO de espacios, **sin quitar líneas**». **Ejecutada tal cual sobre los seis ficheros MIT de este
+plano: colapsado == crudo en los seis, y seis hashes distintos.** La regla que SÍ reproduce la
+constante **tiene que quitar líneas vacías y LA LÍNEA `Copyright`**, porque el titular y el año son
+**el dato variable, no el grant**. Con ella: **6/6 → `1.020 B / fe2a9817987f`** desde **seis tamaños
+crudos nuevos** (1.056 · 1.066 · 1.077 · 1.106 · 1.111 · 1.124) y cuatro países de emisor.
+⇒ 📌 **LA LEY «DECLARA TU REGLA JUNTO A TU HASH» NECESITA UN SEGUNDO FILO: EJECUTA LA REGLA AJENA
+ANTES DE CITARLA. Una regla mal descrita con constante buena se propaga sin que nadie lo note —
+y la prohibición de *predecir* sondas heredadas es justo lo que lo descubre: ejecutar paga.**
+
+## 228. 🥇🥇 **UN TEXTO DE LICENCIA NOMBRA OTRAS LICENCIAS DENTRO DE SÍ. TRES VECES EN ESTE PASE, Y GPL-3.0 ES EL PEOR INFRACTOR**
+
+1. `phax/phoss-smp`: `LICENSE.md` de **347 B** que **ROUTEA** el grant en prosa (backend MPL-2.0,
+   «all other projects» Apache-2) y **no contiene ningún texto de licencia**. Buscar
+   `"mozilla public license"` por subcadena acierta aquí **igual** que en un MPL real.
+2. `nfewizard-org/nfewizard-io`: GPL-3.0 de 34.618 B cuyo **apéndice dice literalmente «use the GNU
+   Lesser General Public License instead»** ⇒ clasificado **LGPL-3.0** por error.
+3. El mismo fichero: su **sección 13 nombra la AGPL** ⇒ clasificado **AGPL-3.0** por error.
+
+🔴 **Los tres fallos eran de MI clasificador y los cazó EL ARNÉS, no la lectura del código.**
+⇒ 📌 **EL DISCRIMINADOR NO ES EL NOMBRE DE LA LICENCIA: es (a) la presencia de CLÁUSULA OPERATIVA
+y (b) el TÍTULO del documento. Y el ORDEN de las comprobaciones es parte del hallazgo: la de
+cláusula operativa va ANTES que las de familia.** Mismo mecanismo en dos sitios más del pase: la
+API falla en `odoo/odoo` (**LGPL-3.0**, 43.529 B) porque el fichero abre con una línea de puntero, y
+en `eInvoicing-EN16931` por las líneas `====`. **Prosa antepuesta al grant = `NOASSERTION`.**
+
+## 229. 🥇🥇🥇 **LA FORMA DE LATAM SE INVIERTE: AQUÍ TIENE EL DEBER MÁS ANTIGUO Y MÁS DURO DE LAS CUATRO REGIONES**
+
+La flota se ha cazado **seis veces** a punto de venderle a LATAM un cumplimiento que su ley no exige
+(`financial` p33, `legal` p37, `healthcare` p33, `media` p99, `retail` p37, `travel` p53). **En este
+plano la forma se invierte**, y es la primera vez:
+
+| Región | Mandato B2B | Antigüedad | Modelo |
+|---|---|---|---|
+| **LATAM** | 🥇 **Brasil NF-e, el más antiguo del mundo** (fuentes dan **2005 / 2006 / 2008**, conflicto registrado y **no promediado**); México CFDI (**2014**, una tabla dice 2010) | **~20 años** | *Clearance*: la autoridad **valida antes** de que la factura exista legalmente |
+| **EMEA** | Italia 2019 (sin umbrales desde 2024), Bélgica 2026-01-01, Francia 2026-09→2027, Alemania 2027→2028, ViDA intra-UE **2030** | en transición | mixto: SdI, plataformas acreditadas, Peppol |
+| **APAC** | India (IRP, umbral **5 crore**), Malasia MyInvois por tramos, Singapur InvoiceNow 2028→2031, Japón desde 2023 | reciente | *clearance* (India, Malasia) o sólo contenido (Japón) |
+| **Norteamérica** | 🔴 **ninguno federal** | — | red **voluntaria** (DBNAlliance) |
+
+⇒ 🥇 **El entregable de LATAM cambia de naturaleza: no es «prepararse para una ley que viene», es
+«operar una ley que lleva veinte años vigente», con cinco oleadas de campos CBS/IBS de la reforma
+tributaria brasileña entre 2026-08-03 y 2027-01-01.** Son dos encargos distintos, y la flota llevaba
+seis planos vendiendo el primero.
+
+## 230. 🥇🥇 **EL CÓDIGO SIGUE AL MANDATO, NO AL PIB: NORTEAMÉRICA TIENE CUATRO REPOS Y TECHO DE 1★**
+
+| Región | Vocabulario medido | Techo ★ |
+|---|---|---|
+| LATAM | `nota fiscal` **1.816** · `CFDI SAT mexico` **125** · `nfe sefaz` **192** | **773★** |
+| EMEA | `KSeF` 839 · `xrechnung` **784** · `peppol` **822** · `chorus pro` **103** | 961★ |
+| APAC | `myinvois` **86** · `invoicenow peppol singapore` **5** · `gst einvoice irp` **1** | 583★ |
+| **Norteamérica** | 🔴 **`DBNAlliance` 4** · `"Business Payments Coalition"` **1** · `AS4 einvoice exchange` **0** | 🔴 **1★** |
+
+⇒ **La economía de software más grande del mundo tiene la capa de deber más pequeña del plano por
+~200×, y es diagnosticable: sin mandato federal no hay deber que programar.** 🟢 Las cinco filas de
+Norteamérica, leídas una por una porque son pocas: dos MIT, una Apache-2.0, una `NOASSERTION` y una
+`NONE`; **tres de las cinco a 0★**. **El entregable de Norteamérica se construye, no se adopta.**
+
+## 231. ⚠️ **`P38-5` FALLA, Y LO QUE APARECE ES MÁS ÚTIL QUE LA PREDICCIÓN: LA NORMA ESTÁ PARTIDA POR DENTRO**
+
+Predije que **EN 16931 se vende** mientras UBL es gratis. Medido (fuente **SECUNDARIA**: la propia
+página de la Comisión sobre cómo obtener la norma, más fichas de catálogo): **las partes 1 y 2 son
+GRATUITAS desde el 2019-01-15 por acuerdo entre CEN y la Comisión Europea**, y **las partes 3 a 6
+—las *syntax bindings*, las guías y la metodología— SE VENDEN** a través de los organismos
+nacionales de normalización. ⇒ **FALLA la predicción.**
+🥇 **Pero la forma real es mejor: ES GRATIS LA PARTE QUE LA LEY CITA Y SE VENDE LA PARTE QUE HAY QUE
+IMPLEMENTAR.** El modelo semántico no basta para escribir código: lo que ata el modelo a UBL o CII
+son las *bindings* de pago. 📌 **Para un presupuesto: el coste de acceso a la norma no es cero, y no
+aparece en ninguna comparativa de herramientas.**
+⚠️ **Y una tabla versionada más, cuarta confirmación de esa ley: CEN publicó `EN 16931-1:2026`
+(fuentes en conflicto: 18 de marzo vs. mayo de 2026) retirando la edición de 2017, que sigue siendo
+conforme durante la migración. Clave: `(parte, edición, vigente_desde, retirada, conforme_hasta)`.**
+
+## 232. 🔵 **LA SERIE DE RUIDO, #119–#124, con dos controles positivos y cuatro negativos**
+
+`#119` **`UBL`** 5.006 → `UBL oasis invoice` **6** = 🔴 **834,3×, la peor proporción medida en esta
+KB** (supera el 430,4× de `NS` en `travel`) · `#120` **`SDI`** 11.430 → `SDI fatturapa` **40** =
+**285,8×** · `#121` **`NF-e`** 14.071 → `nfe sefaz` **192** = **73,3×** (**el guion no delimita
+nada**) · `#122` **`KSeF`** 839 → `KSeF faktura` **19** = **44,2×** · `#123` **el `OR`**, 305,5×
+(entrada 223) · `#124` **`CFDI`** 1.567 → `CFDI SAT mexico` **125** = **12,5×**, el acrónimo más
+limpio del plano **porque es acuñado y no es palabra en ningún idioma**.
+🟢 Controles negativos: `factura pangolin cuantica` · `peppol zebra quixote` ·
+`ksef pangolin obsidiana` · `dbnalliance narval quixote` = **0/0/0/0**.
+⚠️ **`facturación electrónica` = 1.464 hoy contra las 1.454 que esta KB publicó en un pase anterior:
+deriva de +10. Un enjambre vivo deriva; úsese como control de idioma, nunca como línea base.**
+
+## 233. 🎯 **SOBRE SELLADO: 5 ACIERTOS · 3 FALLOS — Y LA REGLA DE `travel` «SELLA FORMAS, NO CIFRAS» NECESITA UN MATIZ**
+
+`compose/predicciones_pase38.md`, **11.460 B / `sha256 59f57d2fffef`**, sellado
+**2026-12-12T13:37:56Z**, **antes de la primera búsqueda web y antes de la primera llamada a la API
+de GitHub**.
+
+| Id | Qué predecía | Veredicto |
+|---|---|---|
+| `P38-1` | `peppol` < 1.454 (cifra YA publicada por esta KB) | ✅ **822** |
+| `P38-2` | LATAM tiene el deber más antiguo y duro; capa de código no nula | ✅ **las dos patas** |
+| `P38-3` | sin mandato federal en EEUU; lo más cercano, red voluntaria | ✅ **DBNAlliance** |
+| `P38-4` | la licencia se reparte por **región de origen** | 🔴 **FALLA** |
+| `P38-5` | EN 16931 se vende, UBL gratis | 🔴 **FALLA** (partes 1–2 gratis) |
+| `P38-6` | las cuatro patas regionales no nulas | ✅ **4/4** (Norteamérica a duras penas: 4 repos) |
+| `P38-7` | ≥4 de 5 hosts primarios rechazan | ✅ **5 de 5** |
+| `P38-8` | orden `CFDI > peppol > ZUGFeRD > EN 16931` | 🔴 **FALLA** en un par |
+
+🥇🥇 **EL MATIZ, Y ES EL APRENDIZAJE DEL PASE SOBRE EL MÉTODO: `travel` concluyó «acerté todas las
+de FORMA y fallé todas las de TAMAÑO». Aquí NO se sostiene así. Mis formas acertaron 4/4 cuando
+eran sobre LA GEOGRAFÍA DEL DEBER (`P38-2`, `P38-3`, `P38-6`, `P38-7`) y fallaron 2/2 cuando eran
+sobre QUÉ EJE ORDENA LA LICENCIA (`P38-4` región, `P38-5` emisor).** ⇒ 📌 **REGLA REFINADA: SE PUEDE
+PREDECIR DÓNDE ESTÁ LA LEY; NO SE PUEDE PREDECIR LA SOCIOLOGÍA DE QUIÉN PUBLICA CÓDIGO. La primera
+está escrita en diarios oficiales; la segunda emerge de quién tenía el picor.** El eje real resultó
+ser **institucional vs comunitario** (entrada 225), que no se me ocurrió al sellar.
+🔴 **`P38-8` falla por 20 repos sobre 822 (2,4%): `ZUGFeRD` 842 > `peppol` 822.** ⇒ 📌 **UN ORDEN
+ENTRE DOS POBLACIONES DE TAMAÑO CASI IGUAL NO ES UNA PREDICCIÓN: es una moneda. Al sellar un orden
+hay que exigir separación mínima (p. ej. 2×) o declararlo intestable.** La restricción de orden
+sigue valiendo para los pares separados: `CFDI` 1.567 > … > `EN 16931` 421 se cumplió.
+✅ **CUMPLÍ LA PROHIBICIÓN DE PREDECIR SONDAS HEREDADAS: no aposté el anclaje MIT, lo EJECUTÉ — y
+por eso encontré que la regla publicada con él era un no-op (entrada 227). Ejecutar paga; van dos
+pases seguidos de la flota en que paga.**
+
+## Citability & gaps — addendum del pase 38 (2026-12-12): **10 brechas, `G38-1..G38-10`, contiguas**
+
+| Id | Brecha | Gravedad | Cómo se cierra |
+|---|---|---|---|
+| `G38-1` | **Ninguna fuente primaria alcanzada, 15.ª pasada consecutiva de la flota.** `eur-lex.europa.eu`, `www.gov.br`, `www.sat.gob.mx`, `www.iso.org`, `ec.europa.eu` → **HTTP 000 / `connect_rejected, 403`, 5 de 5** | 🔴 Alta | Toda cita regulatoria de este pase va **SECUNDARIA**. No re-sondear a ciegas (regla de presupuesto de `media` p99) |
+| `G38-2` | **La fecha de arranque de NF-e no se puede fijar**: 2005 / 2006 / 2008 en tres fuentes secundarias. Igual México: 2014 vs 2010 | ⚠️ Media | SEFAZ y SAT, inalcanzables desde aquí. **Registrado como conflicto, NO promediado** |
+| `G38-3` | **No medí el PRECIO real en euros de las partes 3–6 de EN 16931**; sólo listados de revendedor en USD (179,28 y 93,22) | ⚠️ Media | Tienda de un organismo nacional de normalización |
+| `G38-4` | **La fecha de publicación de `EN 16931-1:2026` está en conflicto** (18-mar vs. mayo de 2026) | 🔵 Baja | Catálogo de CEN |
+| `G38-5` | **Malasia se contradice**: una fuente da la fase 4 el 2026-01-01 y otra la aplaza a 2028; una tercera exime permanentemente por debajo de RM 1 M | ⚠️ Media | LHDN |
+| `G38-6` | **`tryton/tryton` (250★): `NONE` en la API y sin fichero en 10 rutas probadas.** NO afirmo que no tenga licencia | 🔵 Baja | Un `clone --depth 1` + `find`, como se hizo con Peppol BIS. **Barata** |
+| `G38-7` | **Origen regional de los repos NO medido** ⇒ **ninguna afirmación de autoría por región** en este pase; la columna «país» de la capa 4 es por FORMATO que implementa, no por domicilio del autor | ⚠️ Media | API de usuarios |
+| `G38-8` | **No hay cifra de mercado del plano.** El dato adyacente citable es de informe de analista con dueño y reserva, no medición | ⚠️ Media | Ver el addendum de `intel/market.md` |
+| `G38-9` | **África subsahariana y Oriente Medio no alcanzados**, aunque las fuentes nombran Arabia Saudí entre los países *clearance*. Hereda `G53-10` de `travel`, **y lo digo en vez de callarlo** | ⚠️ Media | Una pata de búsqueda propia |
+| `G38-10` | **No ejecuté el Schematron contra una factura real**: medí 2.187 asserciones **estáticamente**. Y no podría embarcarlo aunque lo ejecutara (sin licencia) | 🔵 Baja | `itplr-kosit/validator` + una factura de ejemplo del propio repo |
+
+### Grados de fuente — pase 38
+
+| Grado | Qué es | Qué hay en este pase |
+|---|---|---|
+| **A — medición propia, reproducible** | Bytes, `total_count`, `find` sobre un clon, aserciones de un arnés | **Todo lo de licencias y censos**: 19 ficheros de licencia leídos, 42 aserciones en verde, 582 ficheros enumerados, 2.187 asserciones Schematron contadas |
+| **B — secundaria con fuente nombrada** | Blogs de proveedor y páginas institucionales alcanzables | **Todas las fechas de mandato** (ViDA, Francia, Alemania, Italia, Bélgica, Brasil, México, India, Japón, Malasia, Singapur) y el régimen de precio de EN 16931 |
+| **C — primaria, NO alcanzada** | Diarios oficiales y catálogos de norma | **5 de 5 hosts rechazados** (`G38-1`) |
+| **D — conocimiento del modelo, DECLARADO** | Ni leído ni medido en este pase | La compatibilidad jurídica concreta de EUPL-1.2 con una licencia de destino: **el arnés devuelve CONDICIONAL y NO dictamina** |

@@ -1297,3 +1297,55 @@ filtro «MIT/Apache/BSD» no lo ve porque mira el repo, no el campo de datos.**
 componente no trae purl** — que es el caso mayoritario fuera de los gestores de paquetes.
 Motor mínimo ejecutable en `compose/pase37_purl_identity.py`; receta de despliegue en
 `Receta 77`.
+
+## Plataformas del mandato de factura electrónica: **la factura la emite el ERP, y el ERP del plano es COPYLEFT — con UNA excepción permisiva de 12.431★ que esta KB no tenía** (2026-12-12, pase 38)
+
+> El deber no se cumple en una herramienta de IA: se cumple **dentro del sistema que ya emite las
+> facturas**. Así que el tier vertical de este plano es el **ERP / contabilidad**, y la pregunta
+> que decide el encargo es la de siempre en esta KB: **¿puede un estudio revender lo que
+> despliega?** Todas las licencias de abajo están **leídas del fichero**, con `default_branch`
+> pedido antes (y aquí importó: el de `odoo/odoo` es **`20.0`**, el de `erpnext` y `dolibarr` es
+> **`develop`**, el de `invoiceninja` es **`v5-stable`**).
+
+### Las plataformas reales que se pueden customizar con IA encima
+
+| Plataforma | Repo | Licencia **leída del fichero** | ★ | Qué aporta al plano | Puerta |
+|---|---|---|---|---|---|
+| **Odoo** | [odoo/odoo](https://github.com/odoo/odoo) | ⚠️ **LGPL-3.0** (43.529 B) — 🔴 **la API dice `NOASSERTION`** | **56.453** | El ERP abierto de referencia; trae módulos de localización fiscal por país, que es exactamente la capa del mandato | ⚠️ **CONDICIONAL** |
+| **ERPNext** | [frappe/erpnext](https://github.com/frappe/erpnext) | **GPL-3.0** | **42.102** | ERP completo; con `india-compliance` encima cubre el IRP de India | 🔴 DENEGAR (cerrado) |
+| **AureusERP** | [aureuserp/aureuserp](https://github.com/aureuserp/aureuserp) | 🥇 **MIT** (1.077 B → grant `fe2a9817987f`) | **12.431** | ERP sobre Laravel/Filament. **La única plataforma grande del tier que un estudio puede revender cerrada** | 🟢 **PERMITIR** |
+| **Dolibarr** | [Dolibarr/dolibarr](https://github.com/Dolibarr/dolibarr) | **GPL-3.0** | 7.960 | ERP/CRM muy implantado en pymes europeas, con módulos de factura electrónica | 🔴 DENEGAR (cerrado) |
+| **india-compliance** | [resilient-tech/india-compliance](https://github.com/resilient-tech/india-compliance) | **GPL-3.0** | 294 | GST, e-invoice y e-way bill sobre ERPNext: **la pata APAC del tier, y existe** | 🔴 DENEGAR (cerrado) |
+
+### ⛔ La trampa mayor del tier: **la 3.ª plataforma por estrellas NO es open source, y su fichero no lo dice en el nombre**
+
+[invoiceninja/invoiceninja](https://github.com/invoiceninja/invoiceninja), **10.682★**, sería la
+tercera de la tabla. Su `LICENSE` son **3.891 B** y empiezan con **`Elastic License 2.0 (ELv2)`**.
+La API de GitHub dice **`NOASSERTION`**.
+
+🔴 **ELv2 es FUENTE DISPONIBLE, no open source: prohíbe ofrecer el software como servicio
+gestionado.** Es decir: **prohíbe exactamente el modelo de negocio de un estudio que lo despliegue
+para un cliente y lo opere.** ⇒ 📌 **Añadida al clasificador como familia propia
+(`fuente-disponible`, junto a BUSL-1.1 y SSPL-1.0) con puerta `DENEGAR`, porque la trampa no es que
+sea restrictiva: es que un auditor que busque «¿tiene licencia?» encuentra 3.891 B de licencia y
+responde «sí».**
+
+### 🥇 El hallazgo del tier: **por primera vez en este plano, la plataforma permisiva existe y es grande**
+
+La ley de esta KB, repetida desde el pase 17, es «**la plataforma que un estudio desplegaría es la
+que no puede revender**». Aquí **se cumple para cuatro de las cinco y se rompe para una, y la que la
+rompe tiene 12.431★**: `aureuserp` es **MIT puro** — mismo grant que las cinco bibliotecas MIT del
+plano, `1.020 B / fe2a9817987f`, desde un sexto tamaño crudo (1.077 B).
+
+⇒ **Consecuencia de arquitectura, no de opinión:** un encargo multi-región que quiera entregar
+producto cerrado tiene **una** zona de aterrizaje permisiva en el tier de plataforma
+(`aureuserp`) y **cuatro** que obligan a entregar el derivado bajo copyleft o a operar en modo
+servicio con el cliente como titular del despliegue. **Y la capa de formato encima es permisiva en
+los dos casos** (`gobl` Apache-2.0, `josemmo/einvoicing` MIT), así que **la decisión de licencia se
+toma ENTERA en el tier de plataforma**: es la primera elección del proyecto, no la última.
+
+⚠️ **No resuelto y declarado: `tryton/tryton` (250★) da `NONE` en la API y no encontré fichero de
+licencia en diez rutas probadas de su rama `main`. No afirmo que no tenga licencia** — el caso de
+`travel` p53 (`osrd`, que la tenía en `REUSE.toml`) y el de este pase (`README.adoc` en vez de
+`README.md`) enseñan que la ausencia en las rutas probadas no es ausencia en el repo. **Queda como
+hueco `G38-6`, y lo barato que es cerrarlo es la razón de que lo deje escrito.**

@@ -1365,6 +1365,39 @@ como **la lista de componentes que ningún escáner puede cubrir, con el motivo 
 requiere que exista ninguna ley nueva, y es exactamente lo que una atestación de proveedor no
 contiene hoy.** ⚠️ **No prometer que los mínimos de CISA nombren purl o CPE: no pude leer el PDF
 (`G37-6`).**
+
+#### Mandato de factura electrónica — North America (pase 38, 2026-12-12)
+
+🔴 **NO HAY MANDATO FEDERAL B2B, y no hay ninguno propuesto.** Es la misma forma que `travel` midió
+para la compensación ferroviaria: **el entregable no es cumplimiento, es política comercial.**
+Fuentes **SECUNDARIAS** (guías de proveedor y de red; los hosts primarios rechazaron, `G38-1`):
+
+- **Lo que sí existe es VOLUNTARIO:** la **DBNAlliance**, red de intercambio de cuatro esquinas
+  (diseño análogo a Peppol, transporte **AS4**), nacida de la **Business Payments Coalition**
+  facilitada por la **Reserva Federal**. ⚠️ **Conflicto de fuentes registrado y no promediado** sobre
+  su constitución: enero de **2024** según una, **2023** según otra, con el piloto de la BPC
+  arrancando en **2018** y traspasado en **2022**.
+- **La excepción es la contratación pública:** las agencias federales llevan desde ~2015 empujadas a
+  factura electrónica, principalmente por el *Invoice Processing Platform* del Tesoro. **B2G, no B2B.**
+- **Exposición indirecta, y es la que vende:** una multinacional estadounidense que facture a la UE
+  queda alcanzada por **EN 16931 vía ViDA** en el horizonte **2030**, y por los mandatos nacionales
+  europeos mucho antes (Francia 2026-09, Alemania 2027-01).
+- **Adopción:** una fuente estima que sólo **~25%** del volumen de facturas del mercado
+  estadounidense lleva dato estructurado; el resto es papel, PDF o EDI.
+
+🔴 **Y el substrato de código es de un solo dígito: `DBNAlliance` = 4 repos, techo 1★**
+(`"Business Payments Coalition"` **1**, `AS4 einvoice exchange` **0**). Las cinco filas leídas una a
+una: `CraneSoftwrights/Validate-20022` (1★, `NOASSERTION`), `Dennis-Pereira/Compass` (0★, MIT),
+`BlueOlive-LLC/dbnalliance-validator` (0★, **Apache-2.0**), `BlueOlive-LLC/Compass` (0★, MIT),
+`BPC-Exchange-Framework/BPC-DBNA_file_transfer` (0★, **NONE**).
+⚠️ **Casi publico 1.222 aquí: es el número que devuelve `DBNAlliance OR DBNA einvoice`, y es el de
+`einvoice` solo (entrada 223 de `intel/trends.md`). Sobreestimación de 305×.**
+
+⇒ **Oportunidad, y es de construcción:** **un *access point* DBNAlliance y un validador**, que a
+0★–1★ **no existen como producto adoptable**. Las dos piezas base ya son permisivas
+(`phax/phase4` AS4 Apache-2.0, `BlueOlive-LLC/dbnalliance-validator` Apache-2.0). **El argumento de
+venta no es la multa —no hay— sino el coste por factura y la exposición europea del cliente.**
+
 ### EMEA
 
 > **Actualización del pase 10 (2026-11-23).**
@@ -2839,6 +2872,45 @@ de simplificación **«Digital Omnibus» en octubre de 2026** y **el Parlamento 
 explotado, y **dejar registro de por qué sí o por qué no**. Se construye con `Receta 77` sobre
 `dependency-track` + `osv.dev`, y **se justifica solo: la obligación ya está vigente desde
 septiembre.** **Es el único sitio del plano donde no hay que explicar por qué hace falta.**
+
+#### Mandato de factura electrónica — EMEA (pase 38, 2026-12-12)
+
+**La región con el calendario más denso y el substrato más grande — y con el deber partido en DOS
+obligaciones separadas por años.** Fuentes **SECUNDARIAS** (`G38-1`), conflictos registrados:
+
+| País | Obligación | Fecha | Canal |
+|---|---|---|---|
+| **Italia** | emitir+recibir, **sin umbrales desde 2024-01** | **2019** | **SdI** (clearance nacional), FatturaPA |
+| **Bélgica** | emitir+recibir B2B estructurado | **2026-01-01** | **Peppol BIS Billing 3.0** |
+| **Francia** | recibir todos + emitir grandes y medianas | **2026-09-01**; pequeñas **2027-09** | **plataformas acreditadas (PA, antes PDP)** |
+| **Alemania** | **recibir desde 2025-01**; **emitir** >€800 k | **2027-01**; resto **2028-01** | modelo descentralizado, Peppol |
+| **Polonia** | KSeF | en curso | KSeF nacional |
+| **UE (ViDA)** | B2B intra-UE estructurado | **2030-07-01** (una fuente dice 2028–2030) | EN 16931 |
+
+🥇 **El hecho que decide el plan de proyecto: en Alemania RECIBIR y EMITIR están separados por DOS
+AÑOS.** Un campo único «fecha del mandato» pierde el encargo; la clave correcta está en la Receta 83.
+
+**La norma, y está PARTIDA POR DENTRO** (fuente secundaria: la propia página de la Comisión sobre
+cómo obtener la norma): **las partes 1 y 2 de EN 16931 son GRATUITAS desde el 2019-01-15** por
+acuerdo entre **CEN** y la Comisión; **las partes 3 a 6 —las *syntax bindings*, guías y
+metodología— SE VENDEN** por los organismos nacionales de normalización. ⚠️ **No medí el precio
+real en euros (`G38-3`): sólo vi listados de revendedor en USD (179,28 y 93,22), que no son el
+precio oficial de CEN.** ⇒ **Es gratis la parte que la ley cita y se vende la parte que hay que
+implementar**, y ese coste no aparece en ninguna
+comparativa de herramientas. ⚠️ **`EN 16931-1:2026` retiró la edición de 2017** (fecha en conflicto:
+18-mar vs. mayo de 2026), **y la de 2017 sigue siendo conforme durante la migración**.
+
+🔴 **Y los dos artefactos que deciden la validez son los dos que no se pueden embarcar:**
+`OpenPeppol/peppol-bis-invoice-3` **sin licencia** (582 ficheros, 2.187 asserciones Schematron, 223
+códigos `BR-`) y `ConnectingEurope/eInvoicing-EN16931` **EUPL-1.2, recíproca** (la API dice
+`NOASSERTION`). **El substrato comunitario, en cambio, es permisivo sin excepción:** `peppol` **822**
+repos, `xrechnung` **784**, `KSeF` 839, `chorus pro` **103**, con techo 961★.
+
+⇒ **Oportunidad:** **el validador desplegable en casa del cliente** (`itplr-kosit/validator`
+Apache-2.0, que ejecuta las reglas sin redistribuirlas) **y el conector multi-país sobre `gobl`**
+(Apache-2.0). **La primera hora facturable es el expediente de la Receta 83 para los cinco países
+del cliente, porque las fuentes se contradicen y el conflicto hay que registrarlo, no promediarlo.**
+
 ### APAC
 
 > **Actualización del pase 10 (2026-11-23) — el mapa regulatorio, por país y con fechas.**
@@ -4120,6 +4192,40 @@ medí su régimen.** **Decirlo es más útil que el silencio.**
 
 🔵 **Oportunidad:** la **reconciliación JVN ↔ NVD**, porque **los dos registros no comparten
 identificador** — el defecto central del plano, en su forma regional. `Receta 80`.
+
+#### Mandato de factura electrónica — APAC (pase 38, 2026-12-12)
+
+**Región de *clearance* por umbral de facturación, y con un outlier que los rastreadores globales
+clasifican mal.** Fuentes **SECUNDARIAS** (`G38-1`):
+
+- **India** — modelo *clearance* por **IRP** (*Invoice Registration Portal*); el umbral vigente que
+  dan las fuentes es **INR 5 crore**. Cobertura escalonada de grandes y medianas.
+- **Malasia (MyInvois)** — *clearance* por tramos de facturación. 🔴 **Tres fuentes en conflicto,
+  registrado y no promediado (`G38-5`):** fase 4 el **2026-01-01** para RM 1–5 M según una; **aplazada
+  a enero de 2028** según otra; **exención permanente por debajo de RM 1 M** tras una revisión de
+  diciembre de 2025 según una tercera.
+- **Singapur (InvoiceNow)** — **basado en Peppol**. Voluntario desde mayo de 2025; desde
+  **2026-04-01** los nuevos inscritos voluntarios en GST transmiten a **IRAS**; obligatoriedad
+  general escalonada **2028-04 → 2031-04**.
+- **Japón** — ⚠️ **el outlier, y por eso se clasifica mal:** el *Qualified Invoice System* está vigente
+  desde **octubre de 2023**, pero **regula el CONTENIDO y el registro para el crédito fiscal; NO
+  obliga a transmisión estructurada ni a *clearance*.** ⇒ **Un proyecto que lo trate como mandato de
+  factura electrónica construye lo que no se pide.**
+
+**Substrato:** delgado en lo específico y grande en lo genérico. `myinvois` **86** ·
+`invoicenow peppol singapore` **5** · `gst einvoice irp` **1**; techo 583★ en facturación GST
+genérica (`IamRamgarhia/Free-GST-Billing-Software`, MIT). La pieza vertical real es
+[resilient-tech/india-compliance](https://github.com/resilient-tech/india-compliance) (294★,
+**GPL-3.0**) sobre ERPNext: cubre GST, e-invoice y e-way bill. Los SDK de MyInvois existen y son
+**MIT**, pero diminutos (`zahidaramai/MyInvoice-SDK-Middleware` 14★,
+`pyhoon/lhdn-einvoice-api-client-b4x` 9★, `obsidia-my/myinvois-sdk` 1★).
+
+⇒ **Oportunidad:** **el conector por umbral**, porque aquí el deber **entra y sale** según la
+facturación del cliente y el umbral se mueve. **Y una advertencia que vale dinero: la pieza vertical
+de India es GPL-3.0, así que el derivado no se entrega cerrado** — se opera con el cliente como
+titular (Receta 84). 🪶 **`G38-4` abierta: China y Corea no alcanzados en este plano; APAC queda
+sostenida por India, Malasia, Singapur y Japón.**
+
 ### LATAM
 
 > **Actualización del pase 10 (2026-11-23) — el estado legislativo, corregido por país.**
@@ -5587,6 +5693,44 @@ norma local que discutir:** el **expediente de exportación** — `Receta 77` + 
 como **entregable único por producto**, en CycloneDX + purl, con la lista de componentes no
 reconciliables y su motivo. **Se vende como requisito de cliente, no como cumplimiento regulatorio**,
 y por tanto **no depende de que el PL 2338 se vote nunca.**
+
+#### Mandato de factura electrónica — LATAM (pase 38, 2026-12-12)
+
+🥇🥇🥇 **LA REGIÓN LÍDER DEL MUNDO EN ESTE PLANO, Y ESO INVIERTE LA FORMA QUE ESTA FLOTA HA
+PUBLICADO SEIS VECES.** `financial` p33, `legal` p37, `healthcare` p33, `media` p99, `retail` p37 y
+`travel` p53 se cazaron a punto de venderle a LATAM un cumplimiento que su ley no exigía. **Aquí es
+al revés: LATAM tiene el deber más antiguo y más duro de las cuatro regiones.** Fuentes
+**SECUNDARIAS** (`G38-1`):
+
+- **Brasil (NF-e)** — **el sistema de *clearance* de referencia mundial**, y el más antiguo.
+  ⚠️ **Conflicto de fuentes registrado y NO promediado (`G38-2`): 2005, 2006 y 2008** según la
+  fuente; el despliegue nacional se describe desde **2008** y la operación «desde 2006». **SEFAZ
+  valida la factura ANTES de que exista legalmente.**
+- **Brasil, lo que pasa AHORA:** **NFS-e nacional obligatoria desde 2026-01-01**, y los campos de
+  **CBS/IBS** de la reforma tributaria entran en **cinco oleadas**: **2026-08-03, 2026-10-01,
+  2026-11-15, 2026-12-01 y 2027-01-01**. ⇒ **Es trabajo de este trimestre, no una previsión.**
+- **México (CFDI)** — *clearance* vía **PAC**, que timbra y transmite al **SAT**. Obligatorio desde
+  **2014** según la mayoría de fuentes; **una tabla dice 2010** (`G38-2`).
+- **El resto de la región** es *clearance* también: las fuentes nombran **Chile, Colombia, Perú y
+  Ecuador** en el mismo modelo.
+
+**Substrato: abundante, maduro y —esto refuta mi predicción `P38-4`— con las tres licencias.**
+`nota fiscal` **1.816** repos · `CFDI` 1.567 (limpio: `CFDI SAT mexico` **125**) · `nfe sefaz`
+**192**. Brasil: [wmixvideo/nfe](https://github.com/wmixvideo/nfe) **773★ Apache-2.0** (el techo del
+plano entero), [TadaSoftware/PyNFe](https://github.com/TadaSoftware/PyNFe) 601★ **LGPL-3.0**,
+[nfewizard-org/nfewizard-io](https://github.com/nfewizard-org/nfewizard-io) 334★ **GPL-3.0**.
+México: **las tres filas son MIT** (`phpcfdi/sat-ws-descarga-masiva` 201★,
+`SAT-CFDI/python-satcfdi` 177★, `eclipxe13/CfdiUtils` 148★). ⚠️ **Chile es una excepción medida: su
+capa específica tiene techo 14★** (`tonicanada/erpnext_chile_factura`, Apache-2.0), así que **la
+abundancia de LATAM es brasileña y mexicana, no regional.**
+
+⇒ **Oportunidad, y es de naturaleza distinta a la de las otras tres regiones: no se vende
+«preparación», se vende OPERACIÓN DE UN RÉGIMEN VIGENTE.** Lo concreto de este trimestre es
+**absorber las cinco oleadas CBS/IBS sobre un emisor que ya factura**, con `wmixvideo/nfe`
+(Apache-2.0, revendible) como base y el expediente de la Receta 83 para no congelar las fechas.
+**Y el conector México↔Brasil sobre `gobl` (Apache-2.0) es el entregable multi-país, porque los dos
+son *clearance* con autoridades y formatos distintos.**
+
 ## Posicionamiento Globant
 
 | Palanca | Por qué es defendible |
@@ -6756,3 +6900,94 @@ fijo aquí son **las tres que condicionan una cotización**:
 medida (APAC se sostiene sobre JP + SG + IN, **con ingeniería china de primer nivel en el plano sin
 régimen medido**) y **`G37-9`** África subsahariana y Oriente Medio no alcanzados, **decimocuarto
 pase consecutivo**.
+
+## Market size — addendum del pase 38 (2026-12-12): **el plano NO tiene mercado propio medible, y lo que sí tiene es un contable primario que vale más que cualquier pronóstico**
+
+🔴 **No doy un tamaño de mercado, y es una decisión, no un olvido.** Octavo pase consecutivo de esta
+KB en que el plano no existe como categoría de informe: lo que se vende bajo «e-invoicing market»
+mezcla software de cumplimiento, redes de intercambio, OCR de facturas y automatización de cuentas
+por pagar, que son cuatro compras distintas con cuatro compradores distintos.
+
+### 🔵 Lo que SÍ hay, con su dueño y su reserva
+
+- **`IDC MarketScape: Worldwide Compliant E-Invoicing Solutions 2026 Vendor Assessment`** — existe y
+  nombra líderes (una fuente secundaria cita a **Comarch** entre ellos, operando en **KSeF** polaco
+  y **Chorus Pro** francés). ⚠️ **Es un cuadrante de PROVEEDORES, no un tamaño de mercado, y es de
+  pago. Citarlo como «el mercado vale X» es un error de categoría.**
+- **Cifras de exactitud de extracción, todas de origen comercial y NO verificadas
+  independientemente**, y en conflicto entre sí: **95–99%** de exactitud en campos de cabecera y
+  **~70–85%** de procesamiento directo según una fuente; **60–70%** de techo de extracción
+  automática para OCR genérico según otra. ⇒ **Rango de 1,6× sobre la misma métrica: úsese como
+  rango o no se use.**
+- **Penetración de dato estructurado en EEUU: ~25%** del volumen de facturas (fuente secundaria).
+  **Es el número más útil del addendum** porque convierte la ausencia de mandato en una cifra.
+
+### 💡 Contables primarios y de primera mano (úsense en vez de un pronóstico)
+
+🥇 **El mejor contable de este plano es el CALENDARIO LEGAL, porque es público, fechado y no admite
+opinión:** Bélgica 2026-01-01 · Francia 2026-09-01 y 2027-09 · Alemania 2027-01 y 2028-01 · ViDA
+2030-07-01 · Singapur 2028-04 → 2031-04 · **Brasil, cinco oleadas CBS/IBS entre 2026-08-03 y
+2027-01-01**. ⇒ **Un plan de ingresos por región se construye sobre fechas de obligación y censo de
+obligados, no sobre un CAGR.**
+
+🥇 **Y el segundo contable es propio y reproducible: el censo de código por región**, que mide dónde
+hay substrato que adoptar y dónde hay que construir — `nota fiscal` **1.816** · `KSeF` 839 ·
+`peppol` **822** · `xrechnung` **784** · `myinvois` **86** · 🔴 **`DBNAlliance` 4**. **Doscientas
+veces de diferencia entre la región con más deber y la que no tiene mandato federal.**
+
+## Regional-insert pointer — pase 39
+
+**Medido DESPUÉS de mis cuatro inserciones**, para que el pase 39 no tenga que recontar:
+
+| Región | Cabecera canónica (línea) | **El pase 39 inserta DESPUÉS de la línea** |
+|---|---|---|
+| **North America** | 206 | **1400** |
+| **EMEA** | 1401 | **2911** |
+| **APAC** | 2912 | **4226** |
+| **LATAM** | 4227 | **5731** |
+| `## Posicionamiento Globant` | 5732 | — |
+
+⚠️ **Las fronteras son las cabeceras PLANAS `^### (North America|EMEA|APAC|LATAM)\s*$`. En este
+fichero hay EXACTAMENTE 4**, porque los bloques por pase anidan debajo como `####`. **MANTENERLO ASÍ.**
+
+📌 **Verificado tras insertar, en código, con aserciones que abortan:** exactamente **UN**
+`## Opportunities by region` (línea 204) · las cuatro cabeceras en orden
+(**206 < 1401 < 2912 < 4227 < 5732**) · **censo 1/1/1/1**, cada bloque confirmado **caminando HACIA
+ARRIBA** hasta su cabecera de región · y **el título de cada bloque nombra su propia región**.
+Inserté **de abajo arriba** afirmando el **TEXTO** de la cabecera siguiente, nunca su número: **4/4**.
+
+✅ **El puntero heredado del pase 37 ACERTÓ EXACTO (1367 / 2841 / 4122 / 5589 re-derivados dan los
+mismos cuatro números), segundo pase consecutivo.** ⚠️ **Re-derivé de todos modos, y hay que seguir
+haciéndolo: el pase 51 de `travel` publicó punteros desviados 2, 1, 2, 3 y 46 líneas. Un acierto no
+es una garantía.**
+
+🥇 **Y una aserción heredada del pase 35 que ESTE pase demostró que no es decorativa: «el título de
+cada bloque nombra su propia región» ABORTÓ mi primera inserción**, porque había titulado el bloque
+de Norteamérica **«Norteamérica»** mientras la cabecera canónica dice **`North America`**. **La
+escritura es todo-o-nada, así que el fichero quedó intacto y lo corregí antes de tocar nada.**
+⇒ 📌 **EL VOCABULARIO DE REGIÓN ES CERRADO Y EN INGLÉS INCLUSO EN UNA KB QUE ESCRIBE EN ESPAÑOL:
+`North America`, no `Norteamérica`. El país va en la prosa; la región, en el campo.**
+⚠️ **Sigue vigente: `read().split('\n')` devuelve un elemento MÁS que `wc -l`.**
+
+## Citability & gaps — addendum del pase 38 (2026-12-12): **10 brechas, `G38-1..G38-10`, contiguas**
+
+📌 **La tabla completa de las 10 brechas y los grados de fuente viven en `intel/trends.md`, al final
+del pase 38.** Lo que importa para citar desde este fichero:
+
+- 🔴 **`G38-1`: NINGUNA fuente primaria alcanzada, 15.ª pasada consecutiva de la flota.** 5 de 5
+  hosts rechazados (`eur-lex.europa.eu`, `www.gov.br`, `www.sat.gob.mx`, `www.iso.org`,
+  `ec.europa.eu`) con **HTTP 000 / `connect_rejected, 403`**. ⇒ **TODA fecha de mandato de este
+  addendum es SECUNDARIA con fuente nombrada.** No se re-sondearon hosts ya bloqueados.
+- ⚠️ **`G38-2`: la fecha de arranque de NF-e no se puede fijar** (2005 / 2006 / 2008) ni la de CFDI
+  (2014 / 2010). **Registrado como conflicto y NO promediado.** La afirmación que SÍ se sostiene es
+  comparativa: **ninguna otra región tiene un mandato B2B anterior al de Brasil.**
+- ⚠️ **`G38-5`: Malasia se contradice** entre 2026-01-01, aplazamiento a 2028 y exención permanente
+  por debajo de RM 1 M. **No usar la fase 4 malaya como hito de plan sin confirmar con LHDN.**
+- ⚠️ **`G38-7`: el origen regional de los repos NO se midió**, así que **este addendum no hace
+  ninguna afirmación de autoría por región**: la columna de país de la capa 4 es por **formato que
+  implementa**, no por domicilio del autor.
+- ⚠️ **`G38-8`: no hay cifra de mercado del plano** — es la razón de que este addendum ofrezca
+  calendario y censo en lugar de un tamaño.
+- ⚠️ **`G38-9`: África subsahariana y Oriente Medio no alcanzados**, aunque las fuentes nombran
+  **Arabia Saudí** entre los países de modelo *clearance*. **Hereda `G53-10` de `travel` y lo digo
+  en vez de callarlo.**

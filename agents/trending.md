@@ -4,6 +4,107 @@ region: Global
 updated: 2026-12-12
 ---
 
+## 2026-12-12 — pase 38: **el `OR` de GitHub se comió mi consulta y casi publico un 305× de más sobre Norteamérica; y el Schematron que decide si una factura es legal en Bélgica no tiene licencia**
+
+🥇🥇🥇 **EL HALLAZGO DE LA SEMANA ES UN DEFECTO DE INSTRUMENTO, Y ES NUEVO EN ESTA FLOTA: EL
+OPERADOR `OR` DE `search/repositories` COLAPSA LA CONSULTA CUANDO EL OPERANDO DERECHO TIENE MÁS DE
+UNA PALABRA.** Medido con control positivo y dos controles negativos en el mismo bucle:
+
+| Consulta | `total_count` | Lectura |
+|---|---|---|
+| `DBNAlliance` | **4** | el término solo, que es la verdad |
+| `DBNA einvoice` | **0** | el operando derecho, solo, no existe |
+| `einvoice` | **1222** | el ÚLTIMO token de la consulta compuesta |
+| `DBNAlliance OR DBNA einvoice` | **1222** | 🔴 **IDÉNTICO a `einvoice`: el `OR` se comió todo** |
+| 🟢 `DBNAlliance OR zzqqxx` (control positivo) | **4** | con operando derecho de UN token, el `OR` SÍ funciona |
+| 🟢 `ksef pangolin obsidiana` / `dbnalliance narval quixote` | **0 / 0** | controles negativos |
+
+⇒ 📌 **`A OR B C` devuelve EXACTAMENTE lo que devuelve `C`.** Iba a publicar «Norteamérica: 1.222
+repos» cuando la cifra real es **4**, con techo de **1★**. **Error de 305×, Y EN LA DIRECCIÓN DE
+SOBREESTIMAR UNA REGIÓN**, que es la peligrosa: habría vendido un substrato que no existe.
+🔴 **PROHIBIDO `OR` CON OPERANDO MULTIPALABRA EN ESTA KB. Una consulta, un término, y si hace falta
+agregar, se suman los `total_count` por separado.** Lo cacé porque medí el término desnudo *después*
+de la consulta compuesta; si lo hubiera hecho en el otro orden, no lo veo.
+
+🥇🥇🥇 **EL ARTEFACTO QUE DECIDE LA VALIDEZ LEGAL DE UNA FACTURA NO TIENE NINGUNA LICENCIA, Y ESTÁ
+VIVO.** `OpenPeppol/peppol-bis-invoice-3` (**161★**, `pushed_at` **2026-12-10**, 5.517 KB) contiene
+el Schematron de Peppol BIS Billing 3.0 — **el perfil que la ley belga hace obligatorio desde el
+2026-01-01**. Medido, no supuesto:
+
+- API de GitHub: `license: null`.
+- **`git clone --depth 1` y `find` sobre el árbol COMPLETO: 582 ficheros, CERO coincidencias de
+  `*licen*`, `*copying*`, `*reuse*`, `NOTICE*`.** No es REUSE (la trampa del pase 53 de `travel`):
+  es **ausencia**.
+- Y lo que hay dentro, medido en código: **2.187 asserciones Schematron** en 5 ficheros `.sch`
+  (`CEN-EN16931-UBL.sch` 311.611 B / 982 asserciones · `CEN-EN16931-CII.sch` 242.102 B / 810 ·
+  `PEPPOL-EN16931-UBL.sch` 139.017 B / 295 · `PEPPOL-EN16931-CII.sch` 69.261 B / 96 ·
+  `PeppolBIS-Envelope-Rules.sch` 5.425 B / 4), con **223 códigos `BR-` distintos** sólo en el CEN.
+
+⇒ 🔴 **1,07 MB de reglas que deciden si una factura es legalmente válida, sin un solo byte de
+concesión. Un estudio NO PUEDE embarcarlas en un validador de producto.** Y la ley no ofrece
+alternativa: el perfil es el que es.
+
+⚠️ **Y la trampa de segundo orden que casi me hace culpar a la rama:** `README.md` también daba
+**404**, y la ley de la flota dice «cuando el badge y los bytes discrepan, el sospechoso es la
+rama». Aquí la rama era correcta —`master`, confirmado por **`ls-remote --symref` Y por
+`search/repositories`, dos oráculos independientes**— y el README existe como **`README.adoc`**
+(248 B). 📌 **UN 404 DE `README.md` NO ES PRUEBA DE RAMA EQUIVOCADA: PUEDE SER OTRA EXTENSIÓN. El
+`find` sobre el clon es lo que cierra la pregunta; `curl` por rutas adivinadas no.**
+
+### 🥇🥇 La asimetría que ordena el plano: **lo institucional no se puede redistribuir, lo comunitario sí — y es el reverso de lo que predije**
+
+Los dos artefactos que la ley señala son los dos que no se pueden embarcar; **las ocho piezas
+comunitarias son permisivas sin excepción.** Medido por bytes y afirmado en el arnés (`0 de 2`
+institucionales dan PERMITIR; `8 de 8` comunitarios dan PERMITIR):
+
+| Artefacto | Quién lo publica | Licencia POR BYTES | API de GitHub | Puerta |
+|---|---|---|---|---|
+| [OpenPeppol/peppol-bis-invoice-3](https://github.com/OpenPeppol/peppol-bis-invoice-3) | OpenPeppol (consorcio) | **NINGUNA** (582 ficheros) | `null` | 🔴 **DENEGAR** |
+| [ConnectingEurope/eInvoicing-EN16931](https://github.com/ConnectingEurope/eInvoicing-EN16931) | **Comisión Europea** | **EUPL-1.2** (13.871 B) | 🔴 `NOASSERTION` | ⚠️ **CONDICIONAL** |
+| [ZUGFeRD/mustangproject](https://github.com/ZUGFeRD/mustangproject) | comunidad | Apache-2.0 (18.096 B) | `Apache-2.0` | 🟢 PERMITIR |
+| [itplr-kosit/validator](https://github.com/itplr-kosit/validator) | KoSIT (DE) | Apache-2.0 (10.173 B) | `Apache-2.0` | 🟢 PERMITIR |
+| [invopop/gobl](https://github.com/invopop/gobl) | comunidad | Apache-2.0 (11.357 B) | `Apache-2.0` | 🟢 PERMITIR |
+| [wmixvideo/nfe](https://github.com/wmixvideo/nfe) | comunidad (BR) | Apache-2.0 (10.850 B) | `Apache-2.0` | 🟢 PERMITIR |
+
+⚠️ **`CONDICIONAL` no es `PERMITIR` y tampoco es `DENEGAR`: EUPL-1.2 es RECÍPROCA con lista de
+compatibilidad. Si el producto del encargo es cerrado, es una pregunta JURÍDICA, y el arnés la
+devuelve como tal en vez de dictaminar.** Lo que SÍ es ingeniería: **la API la llama `NOASSERTION`
+porque el fichero abre con tres líneas `====` antes del texto EUPL**, y quien lea el campo de la API
+creerá que no hay licencia donde hay una recíproca.
+
+### Los cuatro agentes y herramientas reales del plano — **4 filas, y digo que son cuatro**
+
+No hay cinco. El plano tiene mucho código de *biblioteca* y muy poco de *agente*; publico las cuatro
+que existen y lo que falta, en vez de rellenar.
+
+| Herramienta | Repo | Licencia (POR BYTES) | ★ | Qué hace, y la trampa |
+|---|---|---|---|---|
+| **mustangproject** | [ZUGFeRD/mustangproject](https://github.com/ZUGFeRD/mustangproject) | **Apache-2.0** + inventario anexo (18.096 B) | 512 | Librería, **validador** y CLI de Factur-X/ZUGFeRD/XRechnung. ⚠️ **El fichero trae un inventario de componentes de terceros DESPUÉS de `END OF TERMS` (línea 204): el conjunto de obligaciones es MAYOR que el id SPDX** — incluye BSD de PDFBox y términos de Adobe para las AFM/CMap |
+| **KoSIT validator** | [itplr-kosit/validator](https://github.com/itplr-kosit/validator) | **Apache-2.0** (10.173 B, SIN apéndice) | 211 | El validador oficial alemán de XRechnung: XML Schema + Schematron. **La pieza que un estudio SÍ puede embarcar** — y la que ejecuta el Schematron que no puede redistribuir |
+| **GoBL** | [invopop/gobl](https://github.com/invopop/gobl) | **Apache-2.0** (11.357 B, CON apéndice) | 324 | *Go Business Language*: documento fiscal canónico en JSON firmado, con conversión a los formatos nacionales. **La capa de identidad del documento, que es donde se gana el encargo multi-región** |
+| **einvoicing (PHP)** | [josemmo/einvoicing](https://github.com/josemmo/einvoicing) | **MIT** (1.124 B → grant `fe2a9817987f`) | 181 | Lee y crea facturas EN 16931 (UBL y CII) en PHP. El MIT más limpio del plano |
+
+🔴 **Y la fila que NO escribo como fila: `gflohr/e-invoice-eu` (395★) generaría EN 16931 y sería la
+segunda más estrellada del tier — pero su licencia, leída por bytes (654 B), es la
+`DO WHAT THE FUCK YOU WANT TO PUBLIC LICENSE v2`.** La API dice `NOASSERTION`. Técnicamente es
+máximamente permisiva; **operativamente NO TIENE CLÁUSULA DE EXENCIÓN DE GARANTÍA**, que es
+exactamente el motivo por el que los departamentos legales corporativos la bloquean. ⇒ 📌 **PRIMERA
+VEZ EN ESTA KB QUE UNA LICENCIA ES DEMASIADO PERMISIVA PARA USARSE. El eje «permisivo vs copyleft»
+no captura este caso: hace falta un tercer valor, `permisiva-no-estándar`, y el arnés lo tiene.**
+
+### Lo que NO existe, dicho como cero medido
+
+🔴 **NO HAY NINGÚN AGENTE que lea un mandato y decida si una factura concreta lo cumple.** Los
+cuatro términos compuestos que inventé para buscarlo: `invoice mandate compliance tracking` **0** ·
+`e-invoicing clearance tracking` **0** · `invoice schema drift tracking` **0** ·
+`tax document identity reconciliation` **1**. ✅ **Y LEÍ LA FILA DEL ÚNICO 1, como obliga la
+cláusula: `GoldstonianConcordanceBible/402` (4★, MIT) es un repo de doctrina de gobernanza
+cripto-financiera que coincide por las palabras genéricas «tax», «document», «identity» y
+«reconciliation» dentro de un README de ~15 KB. ESTÁ FUERA DEL PLANO.** ⇒ 📌 **La cláusula de
+inmedibilidad se SOSTIENE este pase (4 de 4 compuestos vacíos en la práctica), y lo que lo
+establece es haber LEÍDO la fila, no haber contado el 1.** `travel` p53 encontró sus mejores
+artefactos así; aquí no había nada. **Las dos cosas sólo se distinguen leyendo.**
+
 ## 2026-12-12 — pase 37: **tres veredictos de licencia para el MISMO MIT de los MISMOS autores, y el agente que ataca el defecto central del plano tiene 0★ y ninguna licencia**
 
 🥇🥇 **El hallazgo de la semana no es un agente, es un INSTRUMENTO.** `package-url` publica su
