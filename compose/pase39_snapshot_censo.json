@@ -1,0 +1,228 @@
+{
+ "_medido": "2026-12-13, pase 39, modo BARE (ni fork:true ni fork:only), search/repositories",
+ "_aviso": "Totales de GitHub en el instante de la medicion. Se mueven. El VALOR de este fichero no son los totales sino las RELACIONES entre ellos, que son estructurales.",
+ "variantes_numero": {
+  "2023/1230": 37,
+  "2023-1230": 37,
+  "2023 1230": 37,
+  "1230/2023": 37
+ },
+ "terminos": {
+  "2023/1230": {
+   "total": 37,
+   "relevantes": 1,
+   "k": 6,
+   "clase_esperada": "NUMERO",
+   "fiable_esperado": false,
+   "nota": "unica fila real: omxnt/openconformity. El resto es docencia (CSCI1230, COMP1230) y una base de datos de trenes de 2023."
+  },
+  "1910.212": {
+   "total": 36,
+   "relevantes": 0,
+   "k": 4,
+   "clase_esperada": "NUMERO",
+   "fiable_esperado": false,
+   "nota": "OSHA 29 CFR 1910.212. Cero filas reales: JSON de Lottie, scripts aleatorios."
+  },
+  "13849": {
+   "total": 83,
+   "relevantes": 4,
+   "k": 6,
+   "clase_esperada": "NUMERO",
+   "fiable_esperado": true,
+   "nota": "CONTRASTE CLAVE: este numero SI discrimina, porque 13849 es un token raro. 2023 y 1230 no lo son."
+  },
+  "PFHd": {
+   "total": 13,
+   "relevantes": 0,
+   "k": 6,
+   "clase_esperada": "NOMBRE",
+   "fiable_esperado": false,
+   "nota": "La magnitud central de ISO 13849-1 es inconsultable: coincide con cadenas aleatorias."
+  },
+  "NR-12": {
+   "total": 447,
+   "relevantes": 0,
+   "k": 6,
+   "clase_esperada": "PALABRA",
+   "fiable_esperado": false,
+   "nota": "Tokeniza NR + 12. El techo es NeuralScreen (1494*, DLSS). Cero filas del plano."
+  },
+  "OpenPLC": {
+   "total": 645,
+   "relevantes": 6,
+   "k": 6,
+   "clase_esperada": "NOMBRE",
+   "fiable_esperado": true,
+   "nota": "Un NOMBRE distintivo es tan buen instrumento como una frase entrecomillada."
+  },
+  "\"machinery regulation\"": {
+   "total": 13,
+   "relevantes": 7,
+   "k": 8,
+   "clase_esperada": "QUOTED_PHRASE",
+   "fiable_esperado": true,
+   "nota": "El instrumento de mayor COBERTURA fiable del plano: 13 filas, 7 de 8 reales."
+  },
+  "\"machinery directive\"": {
+   "total": 4,
+   "relevantes": 4,
+   "k": 4,
+   "clase_esperada": "QUOTED_PHRASE",
+   "fiable_esperado": true,
+   "nota": "El instrumento de mayor PRECISION del plano: 4 de 4."
+  }
+ },
+ "licencias_mit": {
+  "AniketSherigar/iso13849-tia-safety-sistema": {
+   "crudo": 1066,
+   "v21_space": [
+    1020,
+    "fe2a9817987f"
+   ],
+   "v21_newline": [
+    1020,
+    "ee796286d939"
+   ],
+   "sin_copyright": [
+    1049,
+    "9509482daf4d"
+   ]
+  },
+  "ebiossanto/IA-RESEARCH-QESCUDO-NR12": {
+   "crudo": 1072,
+   "v21_space": [
+    1020,
+    "fe2a9817987f"
+   ],
+   "v21_newline": [
+    1020,
+    "ee796286d939"
+   ],
+   "sin_copyright": [
+    1055,
+    "5aa78a2bcf03"
+   ]
+  },
+  "jherrodthomas/robotics-skills-suite": {
+   "crudo": 1071,
+   "v21_space": [
+    1020,
+    "fe2a9817987f"
+   ],
+   "v21_newline": [
+    1020,
+    "ee796286d939"
+   ],
+   "sin_copyright": [
+    1054,
+    "7b888b30e83a"
+   ]
+  },
+  "ntexier-belenos/Sistema-Cloud": {
+   "crudo": 1072,
+   "v21_space": [
+    1020,
+    "fe2a9817987f"
+   ],
+   "v21_newline": [
+    1020,
+    "ee796286d939"
+   ],
+   "sin_copyright": [
+    1055,
+    "f22cb141130d"
+   ]
+  },
+  "samy-cr/sistema-mcp": {
+   "crudo": 1064,
+   "v21_space": [
+    1020,
+    "fe2a9817987f"
+   ],
+   "v21_newline": [
+    1020,
+    "ee796286d939"
+   ],
+   "sin_copyright": [
+    1047,
+    "6cbf7d673067"
+   ]
+  },
+  "tsadi/iso13849-pl-calc": {
+   "crudo": 1067,
+   "v21_space": [
+    1020,
+    "fe2a9817987f"
+   ],
+   "v21_newline": [
+    1020,
+    "ee796286d939"
+   ],
+   "sin_copyright": [
+    1050,
+    "c86da1386142"
+   ]
+  }
+ },
+ "pares_misma_descripcion": [
+  {
+   "nombres": [
+    "thiagoralves/OpenPLC_Editor",
+    "Autonomy-Logic/openplc-editor"
+   ],
+   "licencias": [
+    "GPL-2.0",
+    "GPL-3.0"
+   ],
+   "es_enjambre": false,
+   "nota": "SUCESION DE PROYECTO, no clon: descripcion identica pero LICENCIA DISTINTA y propietario distinto. Autonomy-Logic continua OpenPLC v4."
+  },
+  {
+   "nombres": [
+    "herefortheworldaaliyaha-fl7/Make-ai-safer",
+    "herefortheworldaaliyaha-fl7/Make-ai-better"
+   ],
+   "licencias": [
+    "NONE",
+    "NONE"
+   ],
+   "es_enjambre": true,
+   "nota": "Enjambre real: mismo propietario, misma descripcion, ambas sin licencia. Fuera del plano."
+  }
+ ],
+ "poblacion_limpia": {
+  "repos_unicos": 109,
+  "con_licencia": 59,
+  "con_licencia_estricto": 47,
+  "tasa": 54.1,
+  "tasa_estricta": 43.1,
+  "reparto": {
+   "NONE": 50,
+   "MIT": 23,
+   "NOASSERTION": 12,
+   "GPL-3.0": 11,
+   "Apache-2.0": 9,
+   "EUPL-1.2": 1,
+   "CC-BY-4.0": 1,
+   "GPL-2.0": 1,
+   "CC0-1.0": 1
+  }
+ },
+ "techos_por_capa": {
+  "runtime_bus": 1588,
+  "calculo_norma": 246,
+  "expediente": 9,
+  "agente": 0
+ },
+ "ceros_genuinos": {
+  "GB 5226": 0,
+  "JIS B 9700": 0,
+  "machine safety China GB standard": 0,
+  "JIS machine safety": 0,
+  "\"performance level\" safety": 0,
+  "performance level attestation ledger": 0,
+  "self-evolving safety dossier router": 0,
+  "machinery annex I conformity quetzal": 0
+ }
+}

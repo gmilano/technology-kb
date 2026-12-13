@@ -1,7 +1,7 @@
 ---
 industry: technology
 region: Global
-updated: 2026-12-12
+updated: 2026-12-13
 ---
 
 # 🏭 Verticales de partida — Technology
@@ -1349,3 +1349,45 @@ licencia en diez rutas probadas de su rama `main`. No afirmo que no tenga licenc
 `travel` p53 (`osrd`, que la tenía en `REUSE.toml`) y el de este pase (`README.adoc` en vez de
 `README.md`) enseñan que la ausencia en las rutas probadas no es ausencia en el repo. **Queda como
 hueco `G38-6`, y lo barato que es cerrarlo es la razón de que lo deje escrito.**
+
+## Pase 39 (2026-12-13) — verticales del plano de la **función de seguridad definida por software**
+
+**La forma del vertical, medida:** la plataforma que **ejecuta** la función de seguridad es abierta,
+madura y **copyleft**; la que **acredita** que cumple la ley tiene seis semanas de vida y techo de
+9★. Un encargo de este plano se compone **poniendo la capa de acreditación encima de una plataforma
+de ejecución que ya existe**, no construyendo la ejecución.
+
+### 🏭 Plataformas de EJECUCIÓN (automatización) — reales, maduras, personalizables
+
+| Plataforma | Repo | Licencia | ★ | Qué aporta al plano |
+|---|---|---|---|---|
+| **OpenPLC v3** | [thiagoralves/OpenPLC_v3](https://github.com/thiagoralves/OpenPLC_v3) | **GPL-3.0** | **1.588** | Runtime PLC **IEC 61131-3** completo. La base sobre la que instrumentar la lógica de seguridad. 🔴 **Copyleft fuerte: condiciona el modelo de entrega desde el día uno** |
+| **Beremiz** | [beremiz/beremiz](https://github.com/beremiz/beremiz) | **GPL-3.0** | 475 | IDE IEC 61131-3 con generación de código C. **La vía para AUDITAR el código generado**, que es lo que un organismo notificado va a pedir |
+| **Eclipse 4diac** | [eclipse-4diac/4diac-ide](https://github.com/eclipse-4diac/4diac-ide) | **EPL-2.0** | 89 | **IEC 61499** (control distribuido por eventos). La norma que se usa cuando la función de seguridad está repartida entre nodos |
+| **open62541** | [open62541/open62541](https://github.com/open62541/open62541) | **MPL-2.0** | 3.305 | Pila **OPC UA** en C99. 🥇 **MPL-2.0 es copyleft DE FICHERO: se puede enlazar en un producto cerrado si no se modifican sus ficheros.** La opción permisiva realista de la capa de transporte |
+| **EtherNet/IP + CIP Safety** | [CristianMori/EthernetIpSharp](https://github.com/CristianMori/EthernetIpSharp) | **Apache-2.0** | 20 | **La única familia PERMISIVA de bus seguro del plano**, en .NET, Python, Rust y C++ |
+| **GRFICSv3** | [Fortiphyd/GRFICSv3](https://github.com/Fortiphyd/GRFICSv3) | **GPL-3.0** | 321 | Laboratorio OT con proceso 3D. **El entorno donde se DEMUESTRA que la función de seguridad actúa**, sin planta real |
+
+### 🏭 Plataformas de GESTIÓN (ERP / MES) — donde vive el expediente y la trazabilidad
+
+| Plataforma | Repo | Licencia | ★ | Reserva que hay que decir al cliente |
+|---|---|---|---|---|
+| **Odoo** (Community) | [odoo/odoo](https://github.com/odoo/odoo) | 🔴 API dice **`NOASSERTION`**; es **LGPL-3.0** | **56.460** | **Octavo caso de la flota en que `NOASSERTION` ≠ «sin licencia».** ⚠️ **Y la trampa comercial: el módulo *Shop Floor* es de la edición ENTERPRISE, no de Community** |
+| **ERPNext** | [frappe/erpnext](https://github.com/frappe/erpnext) | **GPL-3.0** | **42.119** | MRP y BOM más maduros para manufactura discreta. **Copyleft** |
+| **Aureus ERP** | [aureuserp/aureuserp](https://github.com/aureuserp/aureuserp) | **MIT** | **12.434** | 🥇 **La opción PERMISIVA de más tracción del tier ERP.** Si el encargo exige embarcar cerrado, es el punto de partida |
+| **Apache OFBiz** | [apache/ofbiz-framework](https://github.com/apache/ofbiz-framework) | **Apache-2.0** | 1.182 | ERP/CRM/SCM/MRP permisivo y de fundación. **Viejo y verboso, pero sin sorpresas de licencia** |
+| **Dolibarr** | [Dolibarr/dolibarr](https://github.com/Dolibarr/dolibarr) | **GPL-3.0** | 7.963 | ERP/CRM ligero. Útil para el PYME industrial europeo, que es exactamente quien tiene el problema de 2027 |
+
+### 🧩 La composición que vende el plano
+
+**Capa de ejecución** (`OpenPLC` o `Beremiz`, + `open62541` para transporte) **→ capa de evidencia**
+(`worldflux/safety-gate-action` en CI sobre trazas `.mcap`) **→ capa de cálculo**
+(`tsadi/iso13849-pl-calc` para `PL`/`MTTFd`, envuelto con `samy-cr/sistema-mcp` si el cliente ya
+usa SISTEMA) **→ capa de expediente** (`mariuswin/open-safety` con reglas Clingo + los *checklists*
+del Anexo IV) **→ ERP** (`aureuserp` si hay que cerrar el producto, `erpnext` si no).
+
+🔴 **La decisión que hay que tomar el primer día: si el entregable se embarca CERRADO, la capa de
+ejecución abierta NO está disponible** — 6 de las 7 cabezas son GPL. Las salidas son **(1)**
+`EthernetIp*` (Apache-2.0) y `open62541` (MPL-2.0, copyleft de fichero), **(2)** mantener el GPL en
+un proceso separado con frontera de proceso, o **(3)** vender servicio y expediente en vez de
+binario. **Las tres son defendibles; elegir tarde no lo es.**

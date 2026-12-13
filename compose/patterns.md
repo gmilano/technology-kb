@@ -1,7 +1,7 @@
 ---
 industry: technology
 region: Global
-updated: 2026-12-12
+updated: 2026-12-13
 ---
 
 # 🧩 Patrones de composición — Technology
@@ -4491,3 +4491,171 @@ licencia, así que «¿tiene licencia?» responde «sí» y la pregunta correcta
   **1★** y tres de cinco a 0★: ahí se construye, no se adopta.
 - ⛔ **Elegir el formato antes que la plataforma.** El formato no restringe (todo permisivo); la
   plataforma decide qué se puede entregar.
+
+## Pase 39 (2026-12-13) — recetas del plano de la función de seguridad definida por software (P085-P088)
+
+## Receta 85 — **La puerta de instrumento de censo: decidir si un término puede publicar un total o un cero, y está ejecutada** *(nueva, pase 39 — global)*
+
+**El problema.** Esta KB publica totales de GitHub y, sobre todo, publica **ceros**. Un cero falso
+es el peor dato posible: parece cobertura. El pase 38 documentó un cero falso (`huella energética`
+= 0 cuando el plano valía 36 bajo `PUE`); `travel` corrigió al revés (*«el número del instrumento
+es el único discriminador»*). **Este pase midió que el número también miente, en la otra
+dirección.**
+
+**La receta, en orden.**
+
+1. **Clasifica el término**: `QUOTED_PHRASE` · `NUMERO` · `NOMBRE` · `PALABRA`.
+2. **Si es un NÚMERO, prueba la invariancia de separador** con ≥2 escrituras, **incluida una
+   INVERTIDA**: `2023/1230`, `2023-1230`, `2023 1230`, `1230/2023`. Si los cuatro totales
+   coinciden, el buscador descarta separador **y orden**: la consulta es una bolsa de tokens.
+3. **Mide la precisión en el top-k a mano** (k = 4–8). Umbral **0,50**.
+4. **Si la precisión < 0,50, NO PUBLIQUES SU TOTAL.** Publica el total de la frase y usa el número
+   sólo para **cobertura**, verificando fila por fila.
+5. **Corre SIEMPRE las dos sondas y une.** La frase es alta precisión / baja cobertura; el número
+   es baja precisión / **alta cobertura**.
+6. **Para un cero, valida el instrumento aparte** con 2 controles positivos reales y 2 negativos
+   **inventados e impronunciables**.
+
+**Ejecutable:** `compose/pase39_censo_instrument_gate.py` (**22 aserciones, 22 ok**) y
+`compose/pase39_censo_instrument_gate_test.py` (**43 aserciones, 43 ok**), sin red, contra
+`compose/pase39_snapshot_censo.json`. El umbral está probado por los dos lados (0,50 pasa,
+0,33 no) y `mejor_instrumento()` **lanza `LookupError` en vez de devolver basura** cuando ningún
+candidato es fiable: **la ausencia de instrumento se DECLARA, no se rellena.**
+
+```python
+from pase39_censo_instrument_gate import evaluar, mejor_instrumento, separador_es_ignorado
+assert separador_es_ignorado({"2023/1230": 37, "1230/2023": 37})   # bolsa de tokens
+evaluar("2023/1230", total=37, relevantes=1, k=6).fiable           # -> False
+evaluar("13849",      total=83, relevantes=4, k=6).fiable          # -> True  (token raro)
+mejor_instrumento([...])  # LookupError si no hay ninguno fiable
+```
+
+## Receta 86 — **El gradiente de la fecha: fechar un tier por su distribución de CREACIÓN, no por su total** *(nueva, pase 39 — las cuatro regiones)*
+
+**Lo que corrige.** La flota venía preguntando *«¿la fecha crea el tier?»* como un **booleano**.
+Este pase mide que es una **DISTANCIA**, y da el procedimiento para medirla.
+
+1. Fija la **fecha de aplicación** del deber (aquí 2027-01-20).
+2. Recupera el tier **uniendo las dos sondas** (receta 85) y **verifica a mano** cada fila.
+3. Pide `created_at` de cada repo y calcula **T− en semanas** respecto a la fecha.
+4. **Histograma por mes.** Si crece monótonamente hacia el plazo, la fecha es un **gradiente**.
+5. **Mide la adopción aparte** (estrellas). **Lo que distingue un tier anticipatorio de un mercado
+   es que tiene repos y no tiene usuarios.**
+
+**Medición de este pase (20 repos reales):**
+2024-11 **1** · 2025-05 **1** · 2026-03/04/05 **1·1·1** · 2026-08 **2** · 2026-10 **3** ·
+2026-11 **3** · **2026-12 (13 días) 7**. **10 de 20 en las últimas 5 semanas; 4 el mismo día
+(2026-12-11, T−6 semanas), de 4 propietarios con 4 estados de licencia distintos.**
+**Techo 9★. 19 de 20 a CERO estrellas.**
+
+📌 **Cómo se usa comercialmente:** a T−6 semanas el tier está **lleno de repos y vacío de
+usuarios**. Eso no es «mercado maduro» (no hay adopción) ni «no hay nada» (hay 20 implementaciones
+que leer). **Es la ventana en la que un estudio puede definir la referencia del sector**, porque
+nadie ha ganado todavía y el plazo garantiza demanda.
+
+## Receta 87 — **Envolver el gratis-cerrado en vez de reimplementarlo** *(nueva, pase 39 — EMEA y APAC)*
+
+**El patrón, medido:** `iso13849` devuelve **5 repos en todo GitHub**, porque el cálculo ya lo
+regala **SISTEMA**, la herramienta **gratuita pero CERRADA** del IFA alemán. De las piezas que hay,
+**tres son envoltorios y cero son reimplementaciones**:
+
+| Envoltorio | Repo | Licencia | Vía |
+|---|---|---|---|
+| **MCP** | [samy-cr/sistema-mcp](https://github.com/samy-cr/sistema-mcp) | **MIT** | Servidor MCP: el agente genera y comprueba proyectos SISTEMA |
+| **Nube** | [ntexier-belenos/Sistema-Cloud](https://github.com/ntexier-belenos/Sistema-Cloud) | **MIT** | Plataforma web tipo SISTEMA |
+| **Generador de entrada** | [Allen-Mai/Sistema-automodel](https://github.com/Allen-Mai/Sistema-automodel) | 🔴 **NONE** | Genera ficheros que SISTEMA 3.0.4 abre, desde descripción estructurada. **En chino** |
+
+**Cómo montarlo:** describe la función de seguridad en estructura propia → genera el proyecto nativo
+(`Sistema-automodel`) → calcula lo barato en abierto y auditable (`tsadi/iso13849-pl-calc`:
+`PLr`, `MTTFd` desde `B10D`, `DCavg`, `CCF`) → **expón las dos cosas al agente por MCP**
+(`sistema-mcp`) → y **deja la firma al ingeniero**, porque el número que vale es el que él avala.
+
+🔴 **El hueco que ningún envoltorio tapa, y es el encargo:** la calculadora abierta **declara ella
+misma** que no cubre **fallos sistemáticos**, **el software de la función de seguridad
+(ISO 13849-1 cl. 4.6)**, **la exclusión de fallos** ni **la validación de ISO 13849-2**. ⇒ **Justo
+lo que el Reglamento de 2027 vuelve obligatorio para el software es lo que nadie calcula en
+abierto.**
+
+## Receta 88 — **La decisión de embarque de la capa de ejecución, tomada el primer día** *(nueva, pase 39 — las cuatro regiones)*
+
+**El dato que fuerza la decisión:** en la capa que **ejecuta** la función de seguridad, **6 de las 7
+cabezas son GPL** (`OpenPLC_v3` GPL-3.0 1.588★, `OpenPLC_Editor` **GPL-2.0** 580★,
+`openplc-runtime` GPL-3.0 492★, `beremiz` GPL-3.0 475★, `openplc-editor` GPL-3.0 472★, `GRFICSv3`
+GPL-3.0 321★). **Lo único permisivo es `EthernetIp*` (Apache-2.0, un propietario) y `open62541`
+(MPL-2.0).**
+
+**El árbol de decisión, con su consecuencia escrita:**
+
+| Si el entregable… | Entonces | Coste |
+|---|---|---|
+| se **entrega como servicio** | usa `OpenPLC`/`Beremiz` sin más | ninguno; el GPL no se dispara |
+| se **embarca cerrado** | `EthernetIp*` (Apache-2.0) o `open62541` (**MPL-2.0 = copyleft DE FICHERO**: enlazable si no modificas sus ficheros) | menos madurez, 20★ frente a 1.588★ |
+| **debe** usar OpenPLC y cerrarse | frontera de **proceso** separado, no de biblioteca | arquitectura más pesada; revisión legal obligatoria |
+| vende **expediente**, no binario | `openconformity` (EUPL-1.2) como **referencia, NO embarcada** + los MIT/Apache del tier | ninguno, y es la vía con menos riesgo |
+
+⚠️ **La versión de licencia cambia DENTRO del mismo proyecto** (`OpenPLC_v3` es GPL-3.0 y
+`OpenPLC_Editor` es **GPL-2.0**, que son incompatibles entre sí en una dirección). **Hay que leer
+la licencia POR REPO, no por proyecto.** Confirma la receta 84 del pase 38 en un plano nuevo.
+
+## Method notes added 2026-12-13 (pase 39)
+
+- **Corre las dos sondas.** Frase (alta precisión, baja cobertura) **y** número (baja precisión,
+  **alta cobertura**). Con la frase sola habría publicado 13 repos; uniendo y verificando salen
+  **20**. Declara la precisión de cada sonda.
+- **Prueba la invariancia de separador con una variante INVERTIDA.** `1230/2023` = `2023/1230` = 37
+  es la prueba de una sola llamada de que la consulta es una bolsa de tokens sin orden.
+- **Las comillas compran ADYACENCIA, no ortografía.** 37 → 21 (`"2023/1230"`) → 7
+  (`"EU 2023-1230"`). El separador se descarta también dentro de comillas.
+- **Deduplica por NOMBRE antes de contar descripciones.** Contar líneas pre-dedup **fabrica
+  enjambres**: a mí me inventó uno ×3 que era un repo visto desde tres consultas.
+- **Enjambre ≠ sucesión.** Misma descripción **+ misma licencia + fechas contiguas** = enjambre.
+  Misma descripción **+ licencia DISTINTA** = linaje de proyecto; borrar una fila destruye dato.
+- **Publica la constante de licencia con FUNCIÓN + PARÁMETROS + CONSTANTE.** `join=' '` da
+  `1.020 B / fe2a9817987f`; `join='\n'` da **la misma longitud** con `ee796286d939`.
+  **La longitud no identifica la implementación.**
+- **Un control negativo tiene que ser impronunciable como proyecto real.** La corrección de
+  `travel` funciona: 3/3 ceros, y la cláusula de inmedibilidad aguanta por primera vez en 4 pases.
+- **Para contar ficheros de un repo hay que CLONAR**: `repos/{owner}/{repo}/git/trees` sigue
+  REFUSADO (`G39-7`), igual que en `travel`.
+- 🔴 **`git ls-remote --exit-code` NO distingue «no existe» de «existe y está vacío»** (modo #86).
+  `--exit-code` falla si no hay refs, y un repo creado y nunca empujado no tiene ninguna. **Usa
+  `git ls-remote` SIN `--exit-code`: `rc=0` = existe, `rc=128` = no existe**, y mira `size`/refs
+  para saber si tiene contenido. Crítico en un tier anticipatorio, que es donde viven los vacíos.
+- 🔴 **No midas el código de salida de un comando ENTUBADO.** `git ... | head; echo $?` devuelve el
+  estado de `head`. Me hizo creer que un repo estaba vivo cuando el bucle decía, con razón, que no.
+- 🔴 **LA INSENSIBILIDAD A CASO DEBE SER POR TOKEN, NO GLOBAL — corrección a `travel` descubierta
+  en la auditoría de este pase.** `travel` ordenó que *«los tests de texto deben ser INSENSIBLES A
+  CASO»*. Aplicado literalmente, el detector de placeholders dio **16 FALSOS POSITIVOS** en esta
+  KB: **`todo` es una palabra española corrientísima** («todo lo legal», «en todo GitHub», «todo-o-
+  nada») y colisiona con el token inglés `TODO`. ⇒ 📌 **`TODO`, `TBD`, `FIXME` y `XXX` sólo valen
+  en MAYÚSCULAS; `lorem ipsum`, `coming soon` y `por determinar` sí van insensibles.** Con la
+  corrección: **0 tokens de relleno**, y la contraprueba confirma que sigue pillando un `TODO` real
+  y ya no marca «esto es todo lo que hay». **Una regla de higiene heredada de una KB en inglés
+  puede ser ERRÓNEA en una KB en español: hay que re-probarla, no adoptarla.**
+- 🔴 **Y LA EXCLUSIÓN DE AUTO-REFERENCIA TIENE QUE SER DE ÁMBITO PÁRRAFO, NO LÍNEA.** `travel`
+  ordenó *«el detector de placeholders debe EXCLUIR la auto-referencia»*. Con ámbito de LÍNEA me
+  dejó **2 falsos positivos**: esta misma nota nombra `TODO` y `lorem ipsum` como ejemplos, y la
+  palabra que la exculpa («detector», «placeholder») había caído en **otra línea del mismo párrafo**
+  por el plegado de texto. ⇒ 📌 **Agrupa las líneas añadidas en párrafos (contiguas no vacías) y
+  aplica la exclusión al PÁRRAFO. Con ámbito párrafo: 0 de 0.** Un detector que se dispara con su
+  propia documentación acaba desactivado por quien lo mantiene, que es el peor final posible.
+
+## Anti-patterns added 2026-12-13 (pase 39)
+
+- 🔴 **Publicar el total de un número sin medir su precisión.** `NR-12` = **447** y **cero filas
+  del plano**: el techo es un *upscaler* de vídeo. `1910.212` = 36, cero reales. `PFHd` = 13, cero
+  reales. Tres totales que habrían sido tres mentiras.
+- 🔴 **Declarar un plano virgen (o un tier vacío) con una sola sonda.** Y al revés: **declararlo
+  poblado** sin verificar fila por fila — 36 de los 37 de `2023/1230` son docencia universitaria.
+- 🔴 **Leer un tier anticipatorio como un mercado.** 20 repos y 19 a 0★ no es demanda demostrada;
+  es gente posicionándose antes de un plazo.
+- 🔴 **Modelar una fecha de aplicación como una PUERTA.** Mi `P39-1` lo hizo y falló: el tier
+  existía seis semanas antes. Es un **gradiente**, y se mide con `created_at`.
+- 🔴 **Suponer que una regla heredada se transfiere.** La doble licencia de *skills* de `travel`
+  **no se reprodujo** (241 ficheros, 91,3% prosa, un único MIT). Lo que se hereda es el
+  **procedimiento**, no la conclusión. Y el guion de `2023-1230` **no** escondía nada: lo iba a
+  publicar y era falso.
+- 🔴 **Embarcar la capa de ejecución sin mirar la licencia POR REPO.** `OpenPLC_v3` es GPL-3.0 y
+  `OpenPLC_Editor` es GPL-2.0.
+- 🔴 **Tomar `NOASSERTION` por «sin licencia».** Séptima y octava confirmación del pase:
+  `profisafe-telegram-stack` y **`odoo/odoo`**, que es LGPL-3.0 y mueve 56.460★.

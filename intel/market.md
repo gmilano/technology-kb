@@ -1,7 +1,7 @@
 ---
 industry: technology
 region: Global
-updated: 2026-12-12
+updated: 2026-12-13
 ---
 
 # 🗺️ Mapa de mercado — Technology
@@ -1397,6 +1397,45 @@ una: `CraneSoftwrights/Validate-20022` (1★, `NOASSERTION`), `Dennis-Pereira/Co
 0★–1★ **no existen como producto adoptable**. Las dos piezas base ya son permisivas
 (`phax/phase4` AS4 Apache-2.0, `BlueOlive-LLC/dbnalliance-validator` Apache-2.0). **El argumento de
 venta no es la multa —no hay— sino el coste por factura y la exposición europea del cliente.**
+
+
+#### Función de seguridad definida por software — North America (pase 39, 2026-12-13)
+
+🔴 **NI LEY EQUIVALENTE NI CÓDIGO, y el obstáculo estructural es que la norma que decide SE PAGA.**
+
+**El hecho regulatorio, y es una ausencia:** **no hay equivalente norteamericano al Reglamento (UE)
+2023/1230.** Lo que hay es **OSHA 29 CFR 1910.212** (*guarding of machines*, de 1971, genérica y sin
+nada sobre software) más un cuerpo de **normas de consenso voluntario**: **ANSI B11** (serie de
+seguridad de máquinas), **NFPA 79** (eléctrica de maquinaria industrial) y **RIA/ANSI R15.06**
+(robótica). **Las tres se compran.**
+
+**El tier abierto, medido:** `"ANSI B11"` = **1** fila (`jplatting/Machinery-Safety-Distance-Calculator`,
+0★, **sin licencia**) · `"NFPA 79"` = **4** filas, **todas a 0★**, de las que la mejor es
+[alfresonico666/cadcraft-electrical-mcp](https://github.com/alfresonico666/cadcraft-electrical-mcp)
+(**Apache-2.0**, servidor MCP de planos eléctricos industriales IEC 81346/60617/61082 + NFPA 79) ·
+`1910.212` = 36 filas y **cero reales** (ruido puro, modo #127). **Techo del tier norteamericano:
+0★.** `P39-7` predijo ≤4 filas y techo ≤80★: **acertó las dos bandas.**
+
+🔴 **La consecuencia estructural, que es la misma que el pase 38 encontró con el Schematron de
+Peppol y el 27 con el último metro: una norma DE PAGO no se puede embarcar en un repositorio, así
+que el artefacto que DECIDE no puede ser abierto.** En EMEA el texto del Reglamento es público y
+`arol-varesi/ue_machine_regulation_html_to_md` lo convierte a markdown; en Norteamérica el
+equivalente sería redistribuir ANSI B11, y eso no va a pasar.
+
+**El contexto de adopción (terceros, con dueño y reserva).** **ARC Advisory** sitúa a Norteamérica
+**en cabeza aplicando IA/ML en manufactura: 12%, frente a 7% en Europa y 9% en Asia**, y atribuye
+parte del retraso europeo a su enfoque regulatorio. **Automation.com** informa de que el uso de IA
+en manufactura estadounidense **se ha cuadruplicado**, con la reserva que la propia fuente pone:
+**el 87% de las plantas todavía no ha dado el paso**. **A3** reporta pedidos de robot en
+Norteamérica **al alza moderada en el primer semestre de 2026** pese a la debilidad de automoción.
+⚠️ **Ninguna de estas cifras es del plano**: son del mercado adyacente de automatización, y las doy
+como contexto, no como tamaño.
+
+⇒ **Lo que se vende aquí: DEFENDIBILIDAD, no cumplimiento con fecha.** Sin un plazo legal, el
+comprador no tiene reloj; lo que tiene es **exposición a litigio y a inspección**. El entregable es
+el **rastro de prueba** — y la pieza que lo hace, `worldflux/safety-gate-action` (MIT, puerta de CI
+sobre trazas `.mcap`), es **la más transferible del plano a Norteamérica precisamente porque no cita
+ninguna norma de pago**: comprueba comportamiento, no conformidad documental.
 
 ### EMEA
 
@@ -2911,6 +2950,75 @@ Apache-2.0, que ejecuta las reglas sin redistribuirlas) **y el conector multi-pa
 (Apache-2.0). **La primera hora facturable es el expediente de la Receta 83 para los cinco países
 del cliente, porque las fuentes se contradicen y el conflicto hay que registrarlo, no promediarlo.**
 
+
+#### Función de seguridad definida por software — EMEA (pase 39, 2026-12-13)
+
+🥇 **LA REGIÓN DEL PLANO, con la única fecha dura — y su tier tiene 20 repos y 19 a CERO estrellas.**
+
+**El instrumento:** **Reglamento (UE) 2023/1230 de Máquinas**, que **deroga la Directiva 2006/42/CE
+y se aplica el 2027-01-20** — **a cinco semanas de este pase**. Lo que lo hace un plano de
+*technology* y no de industria pesada: por primera vez **el software que garantiza una función de
+seguridad es un COMPONENTE DE SEGURIDAD** por derecho propio, y las **máquinas con comportamiento
+total o parcialmente autoevolutivo basado en aprendizaje automático** entran en el **Anexo I
+Parte A**, la lista que obliga a **organismo notificado** (no cabe autocertificación). Las
+obligaciones asociadas que convergen en las fuentes: el sistema **no debe actuar fuera de su tarea
+y espacio de movimiento definidos**, debe **registrar los datos de sus decisiones de seguridad**
+(conservación de un año) y debe **seguir siendo corregible**; y la apreciación de riesgos debe
+considerar **cómo puede cambiar el comportamiento después de la puesta en el mercado**. Encadena con
+el escalón del **RIA Art. 6(1) + Anexo I (2027-08-02)**.
+
+🔴🔴 **GRADO DE FUENTE, y es la reserva más importante de este bloque (`G39-1`, `G39-2`):
+`eur-lex.europa.eu` NO RESUELVE en esta sesión, así que NO leí el texto primario.** Todo lo
+anterior viene de **fuentes secundarias**. Y hay una **discrepancia de fecha sin resolver**: la
+ficha EN da **20/01/2027** y el Art. 54 en **francés** dice **«à partir du 14 janvier 2027»**, con
+mención no verificada a una corrección en el Diario Oficial. **Uso 2027-01-20 por convergencia,
+declarando la duda. Antes de citar esto a un cliente, hay que abrir el Diario Oficial.**
+
+**El tier abierto, medido uniendo las dos sondas (frase + número) y verificando a mano: 20 repos.**
+
+| Repo | Licencia | ★ | Creado | Qué es |
+|---|---|---|---|---|
+| [omxnt/openconformity](https://github.com/omxnt/openconformity) | **EUPL-1.2** | **9** | 2026-04-30 | Marcado CE de máquinas en navegador. **El techo — y es RECÍPROCO** |
+| [mariuswin/open-safety](https://github.com/mariuswin/open-safety) | **Apache-2.0** | 0 | **2026-12-11** | *Safety-as-Code* ISO 12100 / 2023-1230 con **Clingo** |
+| [worldflux/safety-gate-action](https://github.com/worldflux/safety-gate-action) | **MIT** | 0 | **2026-12-11** | Puerta de **CI** sobre `.mcap` de ROS 2 / LeRobot |
+| [selimalp1979/machinery-readiness-desk](https://github.com/selimalp1979/machinery-readiness-desk) | **Apache-2.0** | 0 | **2026-12-11** | Mesa de preparación y *rulebook* |
+| [dossure/machinery-regulation-2023-1230-checklist](https://github.com/dossure/machinery-regulation-2023-1230-checklist) | 🔴 NOASSERTION | 0 | **2026-12-11** | Listas del **Anexo IV A/B** + correspondencia Anexo XII |
+| [pjrpjr/machlog-1230-lite](https://github.com/pjrpjr/machlog-1230-lite) | **MIT** | 0 | 2026-12-06 | Registro del «acantilado 2027-01-20» + CRA |
+| [kilicozgur77/din-iso-engineering-spec-assistant](https://github.com/kilicozgur77/din-iso-engineering-spec-assistant) | 🔴 NONE | 0 | 2026-12-01 | Auditor de especificación DIN EN ISO |
+| [normasuite-b2b/reglamento-maquinas-2023-1230-linter](https://github.com/normasuite-b2b/reglamento-maquinas-2023-1230-linter) | **MIT** | 0 | 2026-11-24 | *Linter* **determinista** de la transición 2006/42 → 2023/1230 |
+| [incognitamus-works/safetydocs-rag](https://github.com/incognitamus-works/safetydocs-rag) | 🔴 NONE | 0 | 2026-11-26 | RAG local sobre normas públicas de seguridad |
+| [nico9902/regmac](https://github.com/nico9902/regmac) | 🔴 NONE | 0 | 2026-11-11 | Pre-evaluación de máquinas (2023/1230 + CRA) |
+| [albertolantaron/safemachine-ce](https://github.com/albertolantaron/safemachine-ce) | 🔴 NONE | 0 | 2026-10-27 | Plataforma de expediente técnico y marcado CE |
+| [eyeon0116/robot-compliance-copilot](https://github.com/eyeon0116/robot-compliance-copilot) | 🔴 NONE | 0 | 2026-10-17 | Borrador de evaluación de seguridad funcional (ISO 13482) |
+| [ITGSuisse/machinery-regulation-cra-requirements](https://github.com/ITGSuisse/machinery-regulation-cra-requirements) | 🔴 NOASSERTION | 0 | 2026-10-06 | **Registro abierto de requisitos** 2023/1230 + CRA |
+| [fabio-rovai/machinery-semantics](https://github.com/fabio-rovai/machinery-semantics) | **MIT** | 0 | 2026-08-17 | Auditorías reproducibles de los estándares del Reglamento |
+| [tiwarishivansh758-cmd/eu-machinery-compliance-system](https://github.com/tiwarishivansh758-cmd/eu-machinery-compliance-system) | 🔴 NONE | 0 | 2026-08-20 | Evidencia y trazabilidad de conformidad |
+| [dimitrisvard/multilingual-content-engine](https://github.com/dimitrisvard/multilingual-content-engine) | **MIT** | 0 | 2026-05-02 | RAG de producción sobre directivas de maquinaria |
+| [arol-varesi/ue_machine_regulation_html_to_md](https://github.com/arol-varesi/ue_machine_regulation_html_to_md) | 🔴 NONE | 0 | 2026-03-26 | ⚠️ **NOMBRE RESERVADO Y VACÍO: 0 KB, 0 refs, `pushed_at` = `created_at`.** Dice que convertiría el Reglamento de HTML a markdown. **El repo existe; el código no.** El único de los 20 así |
+| [ChrisKnapp/RiskAssessment-alpha-JAVAFX-](https://github.com/ChrisKnapp/RiskAssessment-alpha-JAVAFX-) | 🔴 NONE | 0 | 2025-05-29 | Apreciación de riesgos en JavaFX con exportación PDF |
+| [Flauer82/machinery-regulation](https://github.com/Flauer82/machinery-regulation) | 🔴 NONE | 0 | 2024-11-08 | Análisis de los cambios 2006/42/CE → 2023/1230 |
+| [Pipfury007/ab-makine-kullanma-kilavuzu-sablonu](https://github.com/Pipfury007/ab-makine-kullanma-kilavuzu-sablonu) | **CC-BY-4.0** | 0 | 2022-02-18 | Plantilla de manual de instrucciones de máquina UE (turco) |
+
+**Comprobado uno por uno: 19 de los 20 tienen código (de 2 KB a 109 MB); UNO está vacío.** Es un
+tier real, no una ocupación de nombres.
+
+🥇🥇 **La forma de este tier es el titular del pase: 7 de los 20 creados en los TRECE primeros días
+de diciembre de 2026, 10 en las últimas cinco semanas, CUATRO el mismo día (2026-12-11, T−6
+semanas) y de cuatro propietarios independientes — contra 2 en todo 2024–2025. Techo 9★ y 19 de 20
+a CERO estrellas.** ⇒ **Es un tier ANTICIPATORIO: lleno de repos y vacío de usuarios.** Tasa de
+licencia del sub-tier: **50,0%** (40,0% estricta), **peor que el 54,1% del plano entero** — la
+población que corre delante de un plazo licencia peor.
+
+**Contexto de adopción (terceros, con dueño y reserva):** **IDC** cifra el gasto en IA de EMEA en
+**319.000 M$ en 2026 (+19,2%)** y publica que **el 59% de las organizaciones ha descontinuado algún
+proyecto de IA**; **Accenture vía WEF** sostiene que **el 56% de las grandes organizaciones
+europeas aún no ha escalado una inversión de IA transformadora**. ⚠️ **Comentario de consultora,
+no verificado de forma independiente, y del mercado adyacente — no del plano.**
+
+⇒ **Lo que se vende aquí: CUMPLIMIENTO CON FECHA.** Es la única de las cuatro regiones donde el
+comprador tiene un reloj. Y la ventana es ahora: a T−6 semanas **nadie ha ganado** (techo 9★) y el
+plazo **garantiza la demanda**.
+
 ### APAC
 
 > **Actualización del pase 10 (2026-11-23) — el mapa regulatorio, por país y con fechas.**
@@ -4225,6 +4333,50 @@ facturación del cliente y el umbral se mueve. **Y una advertencia que vale dine
 de India es GPL-3.0, así que el derivado no se entrega cerrado** — se opera con el cliente como
 titular (Receta 84). 🪶 **`G38-4` abierta: China y Corea no alcanzados en este plano; APAC queda
 sostenida por India, Malasia, Singapur y Japón.**
+
+
+#### Función de seguridad definida por software — APAC (pase 39, 2026-12-13)
+
+🔴 **TIENE NORMAS Y CERO CÓDIGO, y su único repo apunta a la herramienta ALEMANA.**
+
+**Cuatro sondas regionales, cuatro ceros:** `GB 5226` **0** · `JIS B 9700` **0** ·
+`machine safety China GB standard` **0** · `JIS machine safety` **0**. **Y el cero NO es del mundo,
+es del instrumento** — lo que sigue existe y está fechado.
+
+**China.** **GB/T 20867.1-2024**, especificación de aplicación de requisitos de seguridad para
+robots industriales, **vigente desde marzo de 2025**. La alineación **GB/T 20438 ↔ IEC 61508** se
+cita como motor del despliegue de controladores de seguridad (**afirmación de informe de mercado,
+secundaria**). Y la puerta de acceso real: **CCC (China Compulsory Certification)** es obligatoria
+para maquinaria con componentes eléctricos o de seguridad. ⇒ **En China el obstáculo no es el
+expediente, es la CERTIFICACIÓN DE TERCERO, que ya existía: el Reglamento europeo no sorprende a
+nadie aquí.**
+
+**Japón.** **METI** anunció en **noviembre de 2025** una revisión integral de las JIS, incluidas las
+de seguridad de robots (**JIS B 8445** para robots de asistencia personal). Bajo la **Ley de
+Seguridad e Higiene Industrial**, la maquinaria peligrosa debe llevar medidas de protección
+definidas por el ministerio. Las directrices japonesas **siguen de cerca ISO e IEC**.
+
+**Corea.** Revisión de las normas de seguridad de maquinaria de construcción **para reducir
+desviaciones locales y alinearse con lo internacional** (fuente: asociación comercial). Y un dato
+de especificación: **Japón y Corea están exigiendo SIL-2 o superior** en sistemas de seguridad para
+robótica y líneas de celda de batería (informe de mercado).
+
+🥇🥇 **EL DATO DE MÉTODO, y es transferible a toda la flota: el único repositorio de origen APAC del
+plano, [Allen-Mai/Sistema-automodel](https://github.com/Allen-Mai/Sistema-automodel) (en chino, 0★,
+sin licencia), fue INVISIBLE a las cuatro sondas regionales y apareció bajo el nombre de la
+herramienta ALEMANA (`SISTEMA ISO 13849`).** Genera ficheros que **SISTEMA 3.0.4
+(ISO 13849-1:2023)** abre correctamente. ⇒ 📌 **APAC participa en el INSTRUMENTO DE EMEA, no en uno
+local. Censar APAC por sus propias normas publica un cero que es del instrumento, no del mundo** —
+el mismo defecto que el pase 34 documentó en otra forma, y la razón por la que esta región no se
+declara «no alcanzada» aunque sus cuatro sondas dieran cero.
+
+⚠️ **Brecha declarada (`G39-4`, `G39-5`): ningún documento PRIMARIO de SAMR/TC, METI/JISC ni
+MOEL/KOSHA fue alcanzado. India no se sondeó en este eje.** Todo lo de arriba es secundario.
+
+⇒ **Lo que se vende aquí: PUENTE DE INSTRUMENTO.** El fabricante asiático que exporta a la UE
+necesita el expediente europeo, y ya tiene cultura de certificación de tercero (CCC). La pieza
+`Sistema-automodel` demuestra que la demanda existe y que **se resuelve generando la entrada de la
+herramienta europea**, no construyendo una local.
 
 ### LATAM
 
@@ -5731,6 +5883,66 @@ abundancia de LATAM es brasileña y mexicana, no regional.**
 **Y el conector México↔Brasil sobre `gobl` (Apache-2.0) es el entregable multi-país, porque los dos
 son *clearance* con autoridades y formatos distintos.**
 
+
+#### Función de seguridad definida por software — LATAM (pase 39, 2026-12-13)
+
+🥇 **EL DEBER MÁS VIEJO Y MÁS DURO DE LAS CUATRO REGIONES, y un techo de 1★: la inversión se repite y ROMPE la ley de la fecha.**
+
+**El instrumento:** la **NR-12 brasileña** (*Segurança no Trabalho em Máquinas e Equipamentos*),
+cuya versión vigente resulta de la **revisión profunda de 2010**. No es autorregulación ni norma
+voluntaria: es **norma reglamentadora del Ministerio del Trabajo**, con **inspección laboral** y
+poder de **paralizar una planta**. ⇒ **Es más antigua que el Reglamento europeo en dieciséis años y
+más coercitiva que él hoy, porque el europeo todavía no se aplica.** **Segundo pase consecutivo en
+que la forma de LATAM se invierte respecto al supuesto** (el pase 38 lo publicó como titular 229).
+
+**Grado de fuente, declarado (`G39-6`):** la última alteración que **converge** entre fuentes es la
+**Portaria MTE n.º 344 de 2024-03-21** (que sacó del glosario de la NR-12 las definiciones de
+normas técnicas y las concentró en la NR-01). Una fuente **única** menciona además la **Portaria
+MTE 1.758/2026**, que actualizaría la tipificación de infracciones de varias NR incluida la NR-12;
+**no verificada en gov.br, NO CITABLE**. ⚠️ **Y una advertencia de higiene: varias páginas del
+sector describen cambios de 2026 con numeración de ítems que no existe en la norma. No usar prosa
+del sector como fuente de la norma.**
+
+**El tier abierto, medido con sondas en portugués: 6 filas, techo 1★.**
+
+| Repo | Licencia | ★ | Qué es |
+|---|---|---|---|
+| [DanielGMT/NR12Consolidado](https://github.com/DanielGMT/NR12Consolidado) | 🔴 NONE | **1** | Web para generar *laudos* de seguridad del trabajo. **El techo de la región** |
+| [rybeirosilva-beep/gestao-nr12-msr](https://github.com/rybeirosilva-beep/gestao-nr12-msr) | 🔴 NONE | 0 | Inventario y adecuación de máquinas conforme a la NR-12 |
+| [FelipeLeiteSSTMA/nr12-seguranca-maquinas](https://github.com/FelipeLeiteSSTMA/nr12-seguranca-maquinas) | 🔴 NONE | 0 | Identificación de peligros y evaluación de riesgos |
+| [Amadeuscosta/avaliacao-nr12](https://github.com/Amadeuscosta/avaliacao-nr12) | 🔴 NONE | 0 | Evaluación NR-12 de puentes grúa |
+| [ebiossanto/IA-RESEARCH-QESCUDO-NR12](https://github.com/ebiossanto/IA-RESEARCH-QESCUDO-NR12) | **MIT** (1.072 B → `fe2a9817987f`) | 0 | *Q-ESCUDO*: oráculo de diagnóstico y contrafactuales para funciones de seguridad. **La única fila con licencia de toda la región** |
+| [claratecnocursos/NR12-SEGURANCA-MAQ-LEROY](https://github.com/claratecnocursos/NR12-SEGURANCA-MAQ-LEROY) | 🔴 NONE | 0 | Material de curso |
+
+🔥 **ESTE ES EL BRAZO QUE ROMPE LA LEY DE LA FECHA, y lo declaré en el sobre ANTES de medir para no
+ajustarlo después.** Si «la fecha crea el tier» bastara, un deber de **2010** con fiscalización real
+tendría tier. **Tiene 6 repos, 5 sin licencia y techo de 1★.** ⇒ 📌 **Hace falta una SEGUNDA
+condición: el deber tiene que DESCARGARSE CON SOFTWARE.** La NR-12 se descarga con **chapa,
+enclavamientos físicos y un técnico firmando un *laudo***; el Reglamento europeo de 2027 exige
+**documentación, trazabilidad y lógica verificable**, que es código. **LEY FINAL:
+FECHA (como distancia) × DESCARGABILIDAD POR SOFTWARE.**
+
+⚠️ **Y el ruido que lo acompaña (modo #125): `NR-12` como término de búsqueda devuelve 447 filas y
+CERO del plano** — tokeniza `NR`+`12` y su techo es `NeuralScreen` (1.494★, *upscaling* de vídeo).
+**El acrónimo de la norma de seguridad de máquinas más estricta del hemisferio es inconsultable sin
+acotarlo en portugués.** Las 6 filas de arriba sólo aparecen con `"NR-12" seguranca`,
+`NR12 maquinas` y `"seguranca de maquinas"`.
+
+**Contexto regulatorio de IA (terceros):** la **ANPD** brasileña pasó a **agencia reguladora plena
+el 2026-02-25** y tiene asignado el papel de regulador de IA; el marco general de IA sigue en
+tramitación. Comentaristas describen que la región **sigue el modelo europeo**. ⚠️ **No es del
+plano**: ninguna de estas piezas regula la seguridad de maquinaria.
+
+⇒ **Lo que se vende aquí: ADECUACIÓN, no cumplimiento documental.** El comprador brasileño no
+necesita que le expliquen que tiene un deber — lo tiene desde 2010 y le inspeccionan. Necesita
+**inventario de parque, priorización y el *laudo***, que es exactamente lo que hacen las dos
+primeras filas de la tabla y lo hacen sin licencia. **La oportunidad es el tier vacío de HERRAMIENTA
+LICENCIADA sobre un deber con demanda ya demostrada** — la situación inversa a EMEA, donde hay 20
+herramientas y ningún usuario.
+
+⚠️ **Brecha (`G39-11`): México NO se sondeó** (`NOM-004-STPS`). **En este eje LATAM la sostiene
+Brasil sola**, igual que APAC la sostuvo Australia sola en el pase 54 de `travel`.
+
 ## Posicionamiento Globant
 
 | Palanca | Por qué es defendible |
@@ -6991,3 +7203,118 @@ del pase 38.** Lo que importa para citar desde este fichero:
 - ⚠️ **`G38-9`: África subsahariana y Oriente Medio no alcanzados**, aunque las fuentes nombran
   **Arabia Saudí** entre los países de modelo *clearance*. **Hereda `G53-10` de `travel` y lo digo
   en vez de callarlo.**
+
+## Market size — addendum del pase 39 (2026-12-13): **el plano NO tiene mercado propio, su adyacente SÍ es una categoría de informe — y eso refuta mi propia predicción**
+
+🔴 **`P39-9` falló aquí, y lo digo antes de los números:** predije que **no existiría ninguna
+categoría de informe**. Existe: *functional safety market* tiene **al menos cuatro informes de
+pago** (Mordor Intelligence, Straits Research, GII Research y otros) con horizontes 2026-2031 /
+2026-2032 / 2034. ⇒ 📌 **Diecisiete pases diciendo «no hay categoría» no autorizan a predecir que
+nunca la habrá: la ausencia de categoría es una MEDICIÓN POR PLANO, no una ley.**
+
+### 🔴 Lo que NO publico, y por qué (`G39-8`)
+
+**No doy una cifra de tamaño del mercado de *functional safety*.** Los cuatro informes son de pago,
+no los compré y no leí su metodología. **Publicar una cifra de portada sin su metodología es
+exactamente lo que esta KB prohíbe**, y el pase 32 midió que estos adyacentes se dispersan ≥3× en el
+mismo año base. **El hueco queda declarado, no disimulado.**
+
+### 💡 Contables primarios y de primera mano (medidos por mí en GitHub el 2026-12-13, modo BARE)
+
+Éstos sí son citables, porque los medí:
+
+| Contable | Valor | Cómo se midió |
+|---|---|---|
+| **Tier de EXPEDIENTE del Reglamento** | **20 repos** | Unión de frase (`"machinery regulation"` 13, `"machinery directive"` 4) y número (`2023/1230` 37), **verificado fila por fila** |
+| **Techo del tier de expediente** | **9★** (`omxnt/openconformity`, EUPL-1.2) | API, ordenado por estrellas |
+| **Repos del tier a CERO estrellas** | **19 de 20** | API |
+| **Creados en los 13 primeros días de 2026-12** | **7** (contra **2** en todo 2024–2025) | `created_at` |
+| **Creados el mismo día 2026-12-11 (T−6 semanas)** | **4**, de 4 propietarios y 4 estados de licencia | `created_at` |
+| **Techo de la capa de EJECUCIÓN** | **1.588★** (`OpenPLC_v3`, GPL-3.0) | API |
+| **Techo de la capa de CÁLCULO** | **246★** (`robotics-skills-suite`, MIT) | API |
+| **Repos en todo GitHub bajo `iso13849`** | **5** | API |
+| **Tasa de licencia del plano** | **54,1%** (59/109); estricta **43,1%** | Población limpia deduplicada por nombre |
+| **Tasa de licencia del sub-tier de expediente** | **50,0%** (10/20); estricta **40,0%** | 10 de 20 sin licencia ninguna |
+| **Tier norteamericano** | **≤5 filas, techo 0★** | `"ANSI B11"` 1 · `"NFPA 79"` 4 |
+| **Tier LATAM (NR-12)** | **6 filas, techo 1★** | Sondas en portugués |
+| **Tier APAC por sondas regionales** | **0 filas** (4 sondas, 4 ceros) | Y 1 repo APAC hallado bajo el término ALEMÁN |
+
+### 🔵 Cifras de terceros que SÍ cito, con su dueño y su reserva
+
+- **ARC Advisory**: Norteamérica lidera la aplicación de IA/ML en manufactura con **12%**, frente a
+  **7%** en Europa y **9%** en Asia. *Reserva: encuesta de consultora; del mercado adyacente.*
+- **IDC**: gasto en IA en EMEA de **319.000 M$ en 2026 (+19,2%)**, y **59%** de organizaciones con
+  algún proyecto de IA descontinuado. *Reserva: vendor research.*
+- **Accenture / WEF**: **56%** de las grandes organizaciones europeas aún no ha escalado una
+  inversión de IA transformadora. *Reserva: comentario de consultora.*
+- **Automation.com**: el uso de IA en manufactura estadounidense **se ha cuadruplicado**, con la
+  reserva de la propia fuente: **87% de plantas todavía no ha dado el paso**.
+- **A3**: pedidos de robot en Norteamérica **al alza moderada en el primer semestre de 2026**.
+
+⚠️ **Ninguna de las cinco es del plano.** Son del mercado adyacente de automatización industrial y
+se dan como contexto. **El número que decide este plano no es un tamaño de mercado: es una FECHA
+(2027-01-20) y un TECHO (9★).**
+
+## Regional-insert pointer — pase 40
+
+**Medido DESPUÉS de mis cuatro inserciones**, para que el pase 40 no tenga que recontar:
+
+| Región | Cabecera canónica (línea) | **El pase 40 inserta DESPUÉS de la línea** |
+|---|---|---|
+| **North America** | 206 | **1439** |
+| **EMEA** | 1440 | **3018** |
+| **APAC** | 3019 | **4377** |
+| **LATAM** | 4378 | **5942** |
+| `## Posicionamiento Globant` | 5943 | — |
+
+⚠️ **Las fronteras son las cabeceras PLANAS `^### (North America|EMEA|APAC|LATAM)\s*$`. En este
+fichero hay EXACTAMENTE 4**, porque los bloques por pase anidan debajo como `####`. **MANTENERLO ASÍ.**
+
+🔴🔴 **LA ADVERTENCIA QUE ESTE PASE TUVO QUE APRENDER A GOLPES, Y QUE EL PUNTERO NO DABA: LA
+CONVENCIÓN DE CABECERA REGIONAL NO ES `#### Pase NN`.** Es
+**`#### <Tema> — <Región> (pase NN, YYYY-MM-DD)`**. Escribí los cuatro bloques con la forma
+equivocada y **mi propia aserción de deriva los rechazó** (`North America: 0 bloques "#### Pase 38",
+esperaba 1`), así que **el fichero quedó intacto** y los corregí antes de tocar nada.
+⇒ 📌 **PARA EL PASE 40: la auditoría de deriva debe buscar el patrón
+`^#### .*\(pase NN, \d{4}-\d{2}-\d{2}\)`, NO un prefijo. Y si tu bloque no encaja, el error es de tu
+bloque, no de la aserción.** La escritura todo-o-nada es lo que hizo que esto costara una iteración
+y no una corrupción de 940 KB.
+
+📌 **Verificado tras insertar, en código, con aserciones que abortan:** exactamente **UN**
+`## Opportunities by region` (línea 204) **como línea completa** — ⚠️ **y 7 veces como SUBCADENA
+suelta, así que un `str.index()` habría corrompido el fichero** · las cuatro cabeceras en orden
+(**206 < 1440 < 3019 < 4378 < 5943**) · **censo 1/1/1/1**, cada bloque confirmado **caminando HACIA
+ARRIBA** sólo hasta una cabecera cuyo texto sea **EXACTAMENTE** un nombre de región · y **el título
+de cada bloque nombra su propia región**. Inserté **de abajo arriba** afirmando el **TEXTO** de la
+cabecera siguiente, nunca su número: **4/4**.
+
+🔴 **El puntero heredado del pase 38 estaba DESVIADO +2 en tres de las cuatro filas** (decía APAC
+2912 / LATAM 4227 / Globant 5732; lo real en HEAD era **2914 / 4229 / 5734**). Acertó NA y EMEA.
+⇒ **Re-derivar SIEMPRE. Dos pases seguidos de acierto exacto no son una garantía, y éste lo
+demuestra: el puntero del pase 37 acertó 4/4 y el del 38 falló 3/4.**
+⚠️ **Sigue vigente: `read().split('\n')` devuelve un elemento MÁS que `wc -l`.**
+⚠️ **Y el vocabulario de región es CERRADO y EN INGLÉS incluso en una KB que escribe en español:
+`North America`, no `Norteamérica`.** El país va en la prosa; la región, en el campo.
+
+## Citability & gaps — addendum del pase 39 (2026-12-13): **11 brechas, `G39-1..G39-11`, contiguas**
+
+🔴🔴 **La brecha que condiciona todo este plano: `G39-1` — NO LEÍ EL TEXTO PRIMARIO.**
+`eur-lex.europa.eu` **no resuelve en esta sesión** (fuera de los dominios de red permitidos), así
+que **todo lo legal del Reglamento (UE) 2023/1230 en este fichero viene de fuentes SECUNDARIAS**:
+blogs de proveedores de cumplimiento y la ficha de EUR-Lex vía buscador. **El Anexo I Parte A, la
+definición de «componente de seguridad» del Art. 3 y la redacción del Art. 54 NO están verificados
+contra el Diario Oficial.**
+
+🔴 **`G39-2` — y es irónico para esta KB: no pude verificar LA FECHA.** La ficha EN da
+**20/01/2027**; el **Art. 54 en francés** dice **«à partir du 14 janvier 2027»**. Una fuente
+secundaria menciona una **corrección en el Diario Oficial** que no pude comprobar. **Uso 2027-01-20
+por convergencia de fuentes y declaro la duda.** ⚠️ **La KB cuyo titular del pase es «la fecha crea
+el tier» no ha podido leer la fecha en su fuente primaria. Antes de citar esto a un cliente, hay que
+abrir el Diario Oficial.**
+
+El registro completo `G39-1..G39-11` —con Japón/Corea/India y China sólo en fuentes secundarias
+(`G39-4`, `G39-5`), la *Portaria MTE 1.758/2026* como fuente única no citable (`G39-6`), el refuso
+de `git/trees` (`G39-7`), la cifra de mercado que no publico (`G39-8`), la política de no ejecutar
+código de terceros por decimocuarto pase (`G39-9`), el filtrado manual de relevancia (`G39-10`) y
+**México no sondeado, con LATAM sostenida por Brasil sola (`G39-11`)**— está en
+`intel/trends.md`, al final del addendum del pase 39.

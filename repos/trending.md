@@ -1,8 +1,153 @@
 ---
 industry: technology
 region: Global
-updated: 2026-12-12
+updated: 2026-12-13
 ---
+
+## 2026-12-13 — pase 39: **el separador y el ORDEN del número se descartan (`1230/2023` = `2023/1230` = 37), así que la regla de `travel` «el número es el único discriminador» se parte en dos: baja precisión, alta cobertura — y hay que usar LAS DOS SONDAS**
+
+**Plano:** la **función de seguridad definida por software** (Reglamento (UE) 2023/1230, aplicable
+**2027-01-20**). Modo declarado: **BARE** (ni `fork:true` ni `fork:only`).
+Motor ejecutable de este pase: **`compose/pase39_censo_instrument_gate.py`** —
+**22 aserciones, 22 ok**, más **`..._test.py`** con **43 aserciones, 43 ok**. Total **65 verdes**,
+sin red, contra `compose/pase39_snapshot_censo.json`.
+
+### 🥇🥇🥇 Modo de fallo de instrumento **#82** — **EL SEPARADOR Y EL ORDEN DEL NÚMERO SE IGNORAN. Cuatro escrituras, un total.**
+
+| Consulta | `total_count` |
+|---|---|
+| `2023/1230` | **37** |
+| `2023-1230` | **37** |
+| `2023 1230` | **37** |
+| **`1230/2023`** (¡invertido!) | **37** |
+
+**La consulta numérica no es un identificador: es una CONJUNCIÓN DE TOKENS sin orden.** Y por eso,
+cuando los tokens son comunes (`2023` y `1230` lo son muchísimo), el total se llena de docencia:
+en el top-6 de `2023/1230` hay `YixiangSun/2023-CSCI1230-final-project`,
+`gblearn01/COMP1230-Fall2023`, `digipodium/2023-NOV-PYDS-1230-MTWF` y una base de datos de trenes
+chinos de 2023. **Precisión medida: 1 fila real de 6.**
+
+⚠️ **Y el quoting NO lo arregla, que es lo que yo esperaba: `"2023-1230"` = `"2023/1230"` = 21, y
+`"EU 2023-1230"` = `"EU 2023/1230"` = 7.** El separador se descarta **en el tokenizador**, también
+dentro de comillas. **Lo que las comillas cambian es la ADYACENCIA, no la ortografía**: 37 (tokens a
+cualquier distancia) → 21 (adyacentes) → 7 (tres tokens adyacentes). ⇒ 📌 **Para estrechar una
+consulta numérica, lo que se compra con las comillas es PROXIMIDAD. Escribir el guion o la barra es
+indiferente, y gastar una consulta en comprobarlo es gastarla bien: yo iba a publicar que el guion
+escondía `mariuswin/open-safety`, y es FALSO — está dentro de los 37.**
+
+### 🥇🥇 Modo **#83** — **LA REGLA DE `travel` NO ES FALSA, ES PARCIAL: el número tiene PEOR precisión y MEJOR cobertura. Hay que correr las dos sondas.**
+
+`travel` cerró su pase 54 con un titular fuerte: *«para un deber legal con fecha, el número del
+instrumento no es UN discriminador, es el ÚNICO que encuentra el tier; un censo que sólo pregunta
+por el asunto publica una ausencia que no existe»*. **Lo probé en una industria distinta y el
+resultado es un desdoblamiento, no un refutón:**
+
+| Sonda | Clase | `total` | Precisión top-k | Filas del plano que APORTA EN EXCLUSIVA |
+|---|---|---|---|---|
+| `"machinery directive"` | frase | **4** | **4/4 = 1,00** | 2 |
+| `"machinery regulation"` | frase | **13** | **7/8 = 0,88** | 5 |
+| `2023/1230` | número | **37** | **1/6 = 0,17** | **7**, entre ellas `worldflux/safety-gate-action` (MIT) y `fabio-rovai/machinery-semantics` (MIT) |
+| `13849` | número | **83** | **4/6 = 0,67** | 3 |
+| `NR-12` | código | **447** | **0/6 = 0,00** | 0 |
+
+⇒ 📌 **LA SÍNTESIS, que es la regla que esta KB debe heredar: la FRASE es una red de ALTA PRECISIÓN
+y BAJA COBERTURA; el NÚMERO es una red de BAJA PRECISIÓN y ALTA COBERTURA. Censar con una sola
+publica un tier incompleto (la frase) o un total que es casi todo ruido (el número). HAY QUE CORRER
+LAS DOS Y UNIR, y declarar la precisión de cada una.** Con la frase sola habría publicado **13**;
+con el número solo habría publicado **37** de los que 36 no son el plano; **uniendo y verificando a
+mano salen 20 repos reales**, que es el número que publico.
+
+### 🥇 Modo **#84** — **UN NÚMERO SÍ DISCRIMINA SI SUS TOKENS SON RAROS. `13849` funciona; `2023/1230` no. Es la condición que faltaba.**
+
+`13849` = **83** filas con **4 de 6 reales** (`robotics-skills-suite`, `sistema-mcp`,
+`LimbsSafetySw_ESP32`, `Sistema-Cloud`). `2023/1230` = **37** con **1 de 6**. La diferencia no es la
+longitud ni el formato: es que **`13849` es un token léxicamente raro y `2023`, `1230`, `NR` y `12`
+no lo son.** ⇒ 📌 **Antes de publicar el total de un número, hay que preguntarse si sus FRAGMENTOS
+son comunes. `2024/825` le funcionó a `travel` porque `825` es raro; `2023/1230` falla porque los
+dos fragmentos son basura léxica.** Implementado como puerta ejecutable en
+`pase39_censo_instrument_gate.evaluar()`, con umbral de precisión declarado en **0,50** y el borde
+probado por los dos lados (0,50 pasa, 0,33 no).
+
+### 🔴 Modo **#85** — **DOS DESCRIPCIONES IDÉNTICAS CON LICENCIAS DISTINTAS NO SON UN ENJAMBRE, SON UNA SUCESIÓN DE PROYECTO. Corrección a la regla de `travel`.**
+
+`travel` ordenó **deduplicar por descripción antes de contar**, tras encontrar `TerraTrust` ×4
+byte-idéntico. Aplicada aquí **a ciegas, me salía un enjambre ×3 que NO EXISTE**: era **un solo
+repo apareciendo desde tres consultas**, porque conté líneas **antes** de deduplicar por nombre.
+Deduplicando primero por nombre, los pares con descripción idéntica son **dos**, y sólo uno es
+enjambre:
+
+| Par | Licencias | Veredicto |
+|---|---|---|
+| `thiagoralves/OpenPLC_Editor` (580★) / `Autonomy-Logic/openplc-editor` (472★) | **GPL-2.0 / GPL-3.0** | 🟢 **SUCESIÓN**: propietarios distintos, **licencias distintas**. Autonomy-Logic continúa OpenPLC v4 |
+| `…/Make-ai-safer` / `…/Make-ai-better` | NONE / NONE | 🔴 **ENJAMBRE** real: mismo propietario, misma descripción, ambas sin licencia. Fuera del plano |
+
+⇒ 📌 **DISCRIMINADOR: enjambre = misma descripción **Y** mismo estado de licencia (casi siempre
+ausente) **Y** fechas de creación contiguas. Si la licencia DIFIERE, es linaje, y borrar una de las
+dos destruye información.** Y el orden importa: **deduplicar por NOMBRE antes de contar
+descripciones**, o el propio método fabrica enjambres.
+
+### 🔴🔴 Modo **#86** — **`git ls-remote --exit-code` DA MUERTO A UN REPO QUE EXISTE PERO ESTÁ VACÍO. El instrumento de verificación de la flota tiene un falso negativo, y cae justo donde más daño hace**
+
+`travel` dejó instrucción literal: *«`curl -sI` devuelve 200 para un repo inventado — USA
+`git ls-remote --exit-code` SIN `-h`»*. **La primera mitad sigue siendo buena; la segunda tiene un
+defecto que encontré porque un repo de mi propia tabla salió MUERTO y la API decía que existía.**
+
+| Caso | `ls-remote --exit-code` | `ls-remote` SIN `--exit-code` | refs | `size` |
+|---|---|---|---|---|
+| repo normal (`tsadi/iso13849-pl-calc`) | **0** (vivo) | **0** | 2 | 1.067 B+ |
+| **repo que EXISTE pero está VACÍO** (`arol-varesi/ue_machine_regulation_html_to_md`) | 🔴 **2 (= «muerto»)** | **0** | **0** | **0 KB** |
+| repo inventado | **128** | **128** | — | — |
+
+**`--exit-code` significa «falla si no hay refs coincidentes», y un repositorio creado y nunca
+empujado NO TIENE REFS.** Por eso confunde **«no existe»** con **«existe y está vacío»**.
+⇒ 📌 **DISCRIMINADOR CORRECTO: `git ls-remote` SIN `--exit-code`. `rc=0` ⇒ el repo EXISTE (y el
+recuento de refs dice si tiene contenido); `rc=128` ⇒ NO existe.** Validado con los dos inventados,
+que siguen dando 128.
+
+🔥 **Y por qué este defecto es grave en ESTE pase en particular: un tier ANTICIPATORIO —gente
+registrando repos antes de un plazo— es exactamente donde se acumulan los repos vacíos.** El
+instrumento defectuoso sesga sistemáticamente la medición del fenómeno que es el titular del pase.
+**Lo comprobé en los 20: 19 tienen código (2 KB … 109 MB) y 1 está vacío**, así que el tier es real;
+pero de no haber mirado, habría publicado una fila «muerta» que está viva, o —peor— habría contado
+nombres reservados como herramientas. ⚠️ **Y mi primera comprobación manual me dijo lo contrario
+porque puse `git ... | head -3; echo $?`: en una tubería `$?` es el estado de `head`, no de `git`.
+Medir el código de salida de un comando entubado es medir el comando equivocado.**
+
+### 🔵 Serie de ruido **#125–#131**
+
+| # | Término | GitHub | Qué es en realidad |
+|---|---|---|---|
+| **#125** | `NR-12` | **447** | 🥇 **La peor del pase.** Tokeniza `NR`+`12`; el techo es `NeuralScreen` (**1.494★**, DLSS/upscaling). **0 filas del plano en el top-6.** El acrónimo de la norma brasileña de seguridad de máquinas es **inconsultable** |
+| **#126** | `PFHd` | **13** | **La magnitud central de ISO 13849-1** (probabilidad de fallo peligroso por hora) y **0 de 6 reales**: coincide con cadenas aleatorias (`9pfhdur592h9`, `pfhdvntw`) |
+| **#127** | `1910.212` | **36** | OSHA 29 CFR 1910.212. **0 de 4 reales**: JSON de animación, scripts sueltos |
+| **#128** | `CRA` | **587.592** | *Create React App*. ⚠️ **Y en ESTA KB `CRA` ya vale 425 apariciones como Cyber Resilience Act: el mismo trigrama es ruido masivo fuera y vocabulario cargado dentro** |
+| **#129** | `machine` | **1.872.440** | Colisión total con *machine learning*. Seis cifras y media |
+| **#130** | `SIL` | **198.612** | *Safety Integrity Level* contra el código de idioma SIL y la fuente SIL |
+| **#131** | `safety` | **178.796** | Hoy domina *AI safety* / *guardrails*, no la seguridad de máquinas |
+
+**Controles positivos del pase:** `OpenPLC` = **645** con **6/6 reales** (un nombre distintivo es
+tan buen instrumento como una frase) y `"CIP Safety"` = **5** con **5/5**.
+**Controles negativos inventados:** `performance level attestation ledger` **0** ·
+`self-evolving safety dossier router` **0** · `machinery annex I conformity quetzal` **0**.
+🥇 **La cláusula de inmedibilidad AGUANTA por primera vez en cuatro pases de la flota**, aplicando
+la corrección de `travel`: **un control negativo tiene que ser impronunciable como proyecto real.**
+
+### 🟢 La constante MIT de la flota, **OCTAVA confirmación**, con función y parámetros al lado
+
+| Repo | Crudo | v21 `join=' '` | `sha256₁₂` |
+|---|---|---|---|
+| [samy-cr/sistema-mcp](https://github.com/samy-cr/sistema-mcp) | 1.064 B | **1.020 B** | **`fe2a9817987f`** |
+| [AniketSherigar/iso13849-tia-safety-sistema](https://github.com/AniketSherigar/iso13849-tia-safety-sistema) | 1.066 B | **1.020 B** | **`fe2a9817987f`** |
+| [tsadi/iso13849-pl-calc](https://github.com/tsadi/iso13849-pl-calc) | 1.067 B | **1.020 B** | **`fe2a9817987f`** |
+| [jherrodthomas/robotics-skills-suite](https://github.com/jherrodthomas/robotics-skills-suite) | 1.071 B | **1.020 B** | **`fe2a9817987f`** |
+| [ntexier-belenos/Sistema-Cloud](https://github.com/ntexier-belenos/Sistema-Cloud) | 1.072 B | **1.020 B** | **`fe2a9817987f`** |
+| [ebiossanto/IA-RESEARCH-QESCUDO-NR12](https://github.com/ebiossanto/IA-RESEARCH-QESCUDO-NR12) | 1.072 B | **1.020 B** | **`fe2a9817987f`** |
+
+**6/6 desde 5 tamaños crudos distintos.** Y las dos cláusulas que la flota aprendió a publicar
+juntas, **re-verificadas aquí**: con `join='\n'` sale **la misma longitud, 1.020 B, con hash
+`ee796286d939`** ⇒ **la longitud NO identifica la implementación**; y **sin quitar la línea
+`Copyright (c) …` los 6 ficheros dan 6 hashes DISTINTOS** ⇒ **ésa es la cláusula load-bearing**.
+Las dos están como aserciones que abortan en el módulo, no como prosa.
 
 ## 2026-12-12 — pase 38: **los modos #78–#81 de fallo de licencia, y una CORRECCIÓN a la regla que `travel` publicó junto a su propia constante: la constante era buena, la regla era un no-op**
 

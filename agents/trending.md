@@ -1,8 +1,128 @@
 ---
 industry: technology
 region: Global
-updated: 2026-12-12
+updated: 2026-12-13
 ---
+
+## 2026-12-13 — pase 39: **el número del reglamento es el PEOR instrumento del plano, no el mejor: `2023/1230`, `2023-1230` y el INVERTIDO `1230/2023` devuelven los mismos 37 — y la ley de la fecha se queda corta por un deber de 2010 con techo de 1★**
+
+**Plano:** *la función de seguridad definida por software* — **Reglamento (UE) 2023/1230 de Máquinas**,
+que **se aplica el 2027-01-20, a cinco semanas de hoy**, y que por primera vez trata el *software que
+garantiza funciones de seguridad* como **componente de seguridad**, con las *máquinas de
+comportamiento evolutivo* en la lista de organismo notificado obligatorio. Encadena con el escalón
+del **RIA Art. 6(1) + Anexo I, 2027-08-02**.
+
+> **Plano virgen por censo de ancla, hecho ANTES de buscar**, sobre 8 ficheros / 26.819 líneas /
+> 2.512.678 B: **22 de 23 anclas = 0** — `2023/1230` **0** · `Machinery Regulation` **0** ·
+> `2027-01-20` **0** · `13849` **0** · `61508` **0** · `62061` **0** · `61511` **0** · `26262` **0** ·
+> `62443` **0** · `NR-12` **0** · `functional safety` **0** · `seguridad funcional` **0** ·
+> `safety PLC` **0** · `safety integrity` **0** · `performance level` **0** · `PROFIsafe` **0** ·
+> `OPC UA` **0** · `self-evolving` **0** · `comportamiento evolutivo` **0** · `machinery` **0** ·
+> `OSHA` **0** · `ANSI B11` **0** · `GB 5226` **0**. La única no nula, `organismo notificado` **10**,
+> **la declaro**: es el vocabulario compartido del marcado CE heredado de los pases 29 y 36, no el
+> plano. Controles negativos inventados `profisafe quetzal obsidiana` / `13849 narval criptozoico` /
+> `maquinaria pangolina sil4` = **0/0/0**.
+
+### 🎯 El sobre sellado — `compose/predicciones_pase39.md`, **16.976 B / `sha256₁₂ 6694a4857bd1`**, sellado **2026-12-13T01:37:56Z**, antes de la primera búsqueda
+
+Re-verificado **byte-idéntico** contra una copia pre-búsqueda guardada fuera del repo.
+**7 ACIERTOS · 3 PARCIALES · 1 FALLO.**
+
+| id | Qué predije | Veredicto | Lo medido |
+|---|---|---|---|
+| `P39-0` | Orden de capas **(b)>(a)>(c)>(d)**, con **(d) = 0 exacto** | 🟡 **PARCIAL** | **Orden ACERTADO** por techo (**1.588★ > 246★ > 9★**) y por recuento. Pero **(d) NO es 0**: cuatro asesores RAG a 0★ y un paquete de 76 *skills* a 246★ |
+| `P39-1` | **La central**: tier de EXPEDIENTE vacío, `2023/1230`=0 y `"machinery regulation"` ≤ 4 | 🔴 **FALLO, y el fallo es el hallazgo** | **20 repos** en el tier, **techo 9★, 19 de 20 a CERO estrellas** — y **7 creados en los 13 primeros días de este mes** frente a **2 en todo 2024–2025**. Modelé la fecha como PUERTA; es un GRADIENTE |
+| `P39-2` | LATAM invertida otra vez; NR-12 ≤ 8 filas y techo ≤ 60★ | 🟢 **ACIERTO** | **6 filas, techo 1★.** Deber de **2010** con 16 años de vigencia y fiscalización real |
+| `P39-3` | Capa (b) con ≥500★; techo del plano en (b); banda **800–4.000★**; `OpenPLC` 10–45 filas | 🟡 **PARCIAL** | Techo **1.588★ en (b)** ✅ dentro de banda. Pero `OpenPLC` = **645** filas, **14× fuera** de mi banda |
+| `P39-4` | El líder es **copyleft**, por población histórica del nicho | 🟢 **ACIERTO** | `thiagoralves/OpenPLC_v3` **GPL-3.0**; **5 de las 6 cabezas de (b) son GPL** |
+| `P39-5` | Tasa de licencia **45–70%**, por encima del ≈30% de la flota | 🟢 **ACIERTO** | **54,1%** (59/109). Estricta 43,1% |
+| `P39-6` | Si hay ≥3 MIT, convergen a `1.020 B / fe2a9817987f` | 🟢 **ACIERTO EXACTO** | **6/6** desde 5 tamaños crudos distintos |
+| `P39-7` | Norteamérica sin ley; ≤4 filas, techo ≤80★; la norma de pago bloquea | 🟢 **ACIERTO** | `"ANSI B11"`=**1**, `"NFPA 79"`=**4**, **techo 0★** |
+| `P39-8` | Par excluyente: **A)** lidera un RUNTIME, no un calculador | 🟢 **ACIERTO** | **1.588★ (runtime) vs 246★ (cálculo)** |
+| `P39-9` | Sin categoría de informe propia; cifras de primera mano | 🟡 **PARCIAL** | Propia **no existe** ✅, pero el adyacente *functional safety* **SÍ** es categoría con ≥4 informes — predije que no habría ninguna |
+| cláusula | Los tres términos inventados = 0 | 🟢 **ACIERTO** | **0/0/0** |
+
+📌 **TERCERA PASADA CONSECUTIVA CON TODOS LOS ACIERTOS EN FORMA Y TODOS LOS FALLOS EN TAMAÑO.** Los
+tres parciales y el fallo son **magnitudes**; los siete aciertos son **estructura, orden, familia de
+licencia y constante**. Esta KB sabe predecir la FORMA de un plano y no sabe predecir su TAMAÑO, y
+ya van tres pases y una industria hermana diciendo lo mismo. **Dejad de apostar cifras sueltas.**
+
+🥇 **Y la cláusula de inmedibilidad AGUANTA por primera vez en cuatro pases de la flota.** `travel`
+la rompió **tres veces seguidas** y diagnosticó la causa: sus términos inventados eran *demasiado
+naturales en inglés*. Apliqué la corrección al pie de la letra — `profisafe quetzal obsidiana`,
+`13849 narval criptozoico`, `maquinaria pangolina sil4` — y **0/0/0**. ⇒ 📌 **La corrección de
+`travel` FUNCIONA y se adopta como regla: un control negativo tiene que ser IMPRONUNCIABLE como
+proyecto real. Si suena a repo que alguien escribiría, no es un control.**
+
+### 🔴 El tier de agente, medido: **no hay ningún agente autónomo, y lo que hay es un paquete de *skills***
+
+Cuatro compuestos para buscarlo, y el resultado honesto: `machine safety compliance agent` = **8**
+filas, de las que **4 son del plano y todas a 0★** (`Anusha-Gangoor/AI-Mechanical-Safety-Compliance-Advisor`,
+`nazishahmed292/AI-Mechanical-Safety-Compliance-Advisor` Apache-2.0, `mariuswin/open-safety`
+Apache-2.0, `tiwarishivansh758-cmd/eu-machinery-compliance-system`). **Ninguno lee el Reglamento y
+decide sobre una máquina concreta.** Lo publico como **asesores**, no como agentes, para que el
+compilador no cree una entidad que no existe — igual que hizo el pase 38 con las bibliotecas.
+
+| Pieza | Repo | Licencia | ★ | Qué hace, y la trampa |
+|---|---|---|---|---|
+| **robotics-skills-suite** | [jherrodthomas/robotics-skills-suite](https://github.com/jherrodthomas/robotics-skills-suite) | **MIT** (1.071 B → grant `fe2a9817987f`) | **246** | **76 *skills* de robot industrial, cobot, AMR, ROS2 y V&V.** El techo de la capa de cálculo, y lo más cercano a un agente del plano |
+| **sistema-mcp** | [samy-cr/sistema-mcp](https://github.com/samy-cr/sistema-mcp) | **MIT** (1.064 B → `fe2a9817987f`) | 3 | **Servidor MCP para SISTEMA del IFA**: genera y revisa proyectos ISO 13849-1 con asistente. 🥇 **La pieza que explica el plano entero: no se reimplementa la herramienta cerrada, se la ENVUELVE** |
+| **Sistema-Cloud** | [ntexier-belenos/Sistema-Cloud](https://github.com/ntexier-belenos/Sistema-Cloud) | **MIT** (1.072 B → `fe2a9817987f`) | 2 | Plataforma en la nube de análisis de seguridad de máquina, tipo SISTEMA |
+| **iso13849-pl-calc** | [tsadi/iso13849-pl-calc](https://github.com/tsadi/iso13849-pl-calc) | **MIT** (1.067 B → `fe2a9817987f`) | 0 | Calculadora de **PL**: grafo de riesgo `PLr`, `MTTFd` desde `B10D`, `DCavg`, `CCF`, procedimiento simplificado. ⚠️ **No cubre fallos sistemáticos, software (cl. 4.6), exclusión de fallos ni validación ISO 13849-2** |
+| **open-safety** | [mariuswin/open-safety](https://github.com/mariuswin/open-safety) | **Apache-2.0** | 0 | *Safety-as-Code*: conformidad **ISO 12100 / «EU 2023-1230»** legible por máquina con motor de reglas **Clingo**. ⚠️ **Escribe el número con GUION — y lo comprobé en vez de suponerlo: eso NO lo esconde, porque el buscador descarta el separador. Lo que lo escondía era la FRASE del asunto** |
+| **openconformity** | [omxnt/openconformity](https://github.com/omxnt/openconformity) | **EUPL-1.2** | **9** | Herramienta de navegador para **marcado CE de máquinas bajo el Reglamento**. **El techo del tier de expediente — y es RECÍPROCA**, como los artefactos de la Comisión del pase 38 |
+| **LimbsSafetySw_ESP32** | [GabyGold67/LimbsSafetySw_ESP32](https://github.com/GabyGold67/LimbsSafetySw_ESP32) | **GPL-3.0** | 3 | Conmutador de activación segura de extremidades conforme a **ISO 13849-1**, embarcado en ESP32 |
+| **profisafe-telegram-stack** | [ichumang/profisafe-telegram-stack](https://github.com/ichumang/profisafe-telegram-stack) | 🔴 **NOASSERTION** | 2 | Pila de telegrama **PROFIsafe IEC 61784-3** sobre PROFINET IO con CRC. **Séptima industria consecutiva en que `NOASSERTION` ≠ «sin licencia»** |
+
+🔴 **Y la trampa de la era de las *skills*, que esta vez sale al revés que en `travel`.** `travel`
+publicó que **en un *agent skill* la licencia que importa está en el markdown**, porque el producto
+es la prosa, y encontró un repo con MIT en `scripts/` y **CC BY 4.0** en la documentación. Lo
+comprobé aquí **clonando** (`git/trees` sigue REFUSADO, `G39-7`): `robotics-skills-suite` son **241
+ficheros, de los que 144 `.md` + 76 `.skill` = 220, el 91,3% prosa**, y **sólo 11 `.py`** — o sea,
+el caso donde la advertencia de `travel` más debería morder. **Y NO muerde: un único `LICENSE` MIT,
+cero ficheros `*licen*` adicionales, cero menciones de Creative Commons o doble licencia en los 144
+markdown.** ⇒ 📌 **LA REGLA DE `travel` SE CORRIGE: la doble licencia de una *skill* es una PRÁCTICA
+DE ALGUNOS AUTORES, no una propiedad estructural del formato. Lo que sobrevive de su regla es el
+procedimiento — hay que MIRAR EN QUÉ CARPETA VIVE CADA LICENCIA — no la conclusión.** Aquí el
+procedimiento confirmó el caso bueno, y eso sólo se sabe ejecutándolo.
+
+### 🥇🥇🥇 Lo que apareció en lugar de mi predicción, y vale más: **la fecha no es una PUERTA, es un GRADIENTE — y queda FECHADO**
+
+`travel` nominó para esta KB *«mide un deber cuya fecha de aplicación esté a 3–9 meses en el futuro
+y cuenta su tier HOY: si está vacío, la fecha crea el tier queda fechada»*. **Lo medí, y la
+respuesta es que la premisa de la nominación — y la mía — estaba mal planteada.** El tier **no está
+vacío**: tiene **20 repos**. Lo que está vacío es su **adopción**. Y la distribución de **fechas de
+creación**, que es el dato que ninguna de las dos pasadas había mirado, es monótona hacia el plazo:
+
+| Mes de creación | Repos | T− respecto a 2027-01-20 |
+|---|---|---|
+| 2024-11 | 1 | T−115 semanas |
+| 2025-05 | 1 | T−86 semanas |
+| 2026-03 · 04 · 05 | 1 · 1 · 1 | T−43 … T−38 semanas |
+| 2026-08 | 2 | T−22 semanas |
+| 2026-10 | 3 | T−15 … T−12 semanas |
+| 2026-11 | 3 | T−10 … T−8 semanas |
+| **2026-12 (13 días)** | **7** | **T−7 … T−6 semanas** |
+
+**7 repos en trece días contra 2 en los dos años anteriores a 2026. 10 de los 20 en las últimas
+cinco semanas. Y CUATRO el mismo día, el 2026-12-11**, de **cuatro propietarios distintos con
+cuatro estados de licencia distintos** (`NOASSERTION`, `Apache-2.0`, `MIT`, `Apache-2.0`) y
+descripciones no relacionadas ⇒ **no es un enjambre de clones, son cuatro partes independientes
+arrancando a la vez a seis semanas del plazo.**
+
+⇒ 📌 **LA LEY DE LA FECHA, CORREGIDA Y AHORA FECHADA: una fecha de aplicación no crea el tier
+CUANDO LLEGA, lo crea EN LA APROXIMACIÓN, con tasa de creación ACELERANDO hacia el plazo y
+adopción CERO (19 de 20 repos a 0★; techo 9★).** `travel` midió la cara POSTERIOR del mismo
+fenómeno — 6 repos MIT nacidos en las 8 semanas DESPUÉS de su fecha. Juntando las dos mitades:
+**el código llega ANTES del plazo y acelera hacia él; las ESTRELLAS llegan DESPUÉS.** Por eso un
+censo hecho a T−6 semanas ve un tier **lleno de repos y vacío de usuarios**, y quien lo lea como
+«mercado maduro» se equivoca igual que quien lo lea como «no hay nada».
+
+🎯 **Y por eso mi `P39-1` falló: modelé la fecha como PUERTA (binaria, cerrada hasta el día) cuando
+es un GRADIENTE.** El orden de factores de `travel` (**FECHA > OBSERVABILIDAD > ESPECIFICACIÓN**)
+**sobrevive** — aquí la especificación estaba al máximo (ISO 13849-1:2023, IEC 62061, décadas de
+normas armonizadas) y no bastó para poblar el tier antes de 2026 — **pero la variable de la fecha no
+es un booleano, es una DISTANCIA.**
 
 ## 2026-12-12 — pase 38: **el `OR` de GitHub se comió mi consulta y casi publico un 305× de más sobre Norteamérica; y el Schematron que decide si una factura es legal en Bélgica no tiene licencia**
 

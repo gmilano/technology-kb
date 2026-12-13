@@ -1,7 +1,7 @@
 ---
 industry: technology
 region: Global
-updated: 2026-12-12
+updated: 2026-12-13
 ---
 
 # 📡 Tendencias — Technology
@@ -4185,3 +4185,193 @@ pases seguidos de la flota en que paga.**
 | **B — secundaria con fuente nombrada** | Blogs de proveedor y páginas institucionales alcanzables | **Todas las fechas de mandato** (ViDA, Francia, Alemania, Italia, Bélgica, Brasil, México, India, Japón, Malasia, Singapur) y el régimen de precio de EN 16931 |
 | **C — primaria, NO alcanzada** | Diarios oficiales y catálogos de norma | **5 de 5 hosts rechazados** (`G38-1`) |
 | **D — conocimiento del modelo, DECLARADO** | Ni leído ni medido en este pase | La compatibilidad jurídica concreta de EUPL-1.2 con una licencia de destino: **el arnés devuelve CONDICIONAL y NO dictamina** |
+
+## 234. 🥇🥇🥇 **LA FECHA NO ES UNA PUERTA, ES UN GRADIENTE — Y AHORA ESTÁ FECHADO**
+
+`travel` nominó medir *«un deber cuya fecha esté a 3–9 meses en el futuro y contar su tier HOY: si
+está vacío, la fecha crea el tier queda fechada»*. **Lo medí y la premisa estaba mal planteada por
+las dos partes.** El tier **no está vacío: tiene 20 repos** — y comprobados uno por uno, **19 tienen código** (de
+2 KB a 109 MB) y **sólo UNO es un nombre reservado vacío**, así que es un tier real y no una
+ocupación de nombres. Lo que está vacío es la **adopción**. La distribución de **fechas de creación** — el dato que ni `travel` ni yo
+habíamos mirado — es monótona hacia el plazo: **2024-11 1 · 2025-05 1 · 2026-03/04/05 1·1·1 ·
+2026-08 2 · 2026-10 3 · 2026-11 3 · 2026-12 (trece días) 7.** **10 de 20 en las últimas cinco
+semanas, y CUATRO el mismo día (2026-12-11, T−6 semanas)**, de cuatro propietarios con cuatro
+estados de licencia distintos y descripciones no relacionadas ⇒ **no es enjambre, son cuatro partes
+independientes arrancando a la vez.** **Techo 9★; 19 de los 20 a CERO estrellas.**
+⇒ 📌 **LEY CORREGIDA: una fecha de aplicación no crea el tier CUANDO LLEGA, lo crea EN LA
+APROXIMACIÓN, acelerando, y con adopción cero. `travel` midió la cara posterior (6 repos MIT en
+las 8 semanas DESPUÉS de su fecha); junto con ésta: EL CÓDIGO LLEGA ANTES DEL PLAZO Y ACELERA HACIA
+ÉL; LAS ESTRELLAS LLEGAN DESPUÉS.** El orden de factores de `travel` (**FECHA > OBSERVABILIDAD >
+ESPECIFICACIÓN**) **sobrevive** — aquí la especificación estaba al máximo (ISO 13849-1:2023,
+IEC 62061, décadas de normas) y no bastó para poblar el tier antes de 2026 — **pero la variable de
+la fecha es una DISTANCIA, no un booleano.** Procedimiento reutilizable en `Receta 86`.
+
+## 235. 🥇🥇🥇 **EL SEPARADOR Y EL ORDEN DEL NÚMERO SE DESCARTAN: `1230/2023` = `2023/1230` = 37**
+
+Cuatro escrituras del mismo número, **un solo total**: `2023/1230` **37** · `2023-1230` **37** ·
+`2023 1230` **37** · **`1230/2023` (invertido) 37**. ⇒ **La consulta numérica no es un
+identificador: es una CONJUNCIÓN DE TOKENS SIN ORDEN.** Por eso se llena de docencia
+(`2023-CSCI1230-final-project`, `COMP1230-Fall2023`, `2023-NOV-PYDS-1230-MTWF`) y su precisión es
+**1 de 6**. ⚠️ **Y las comillas NO arreglan la ortografía, que es lo que yo creía: `"2023-1230"` =
+`"2023/1230"` = 21 y `"EU 2023-1230"` = `"EU 2023/1230"` = 7.** El separador se descarta **en el
+tokenizador**, también entre comillas. **Lo que compran las comillas es ADYACENCIA:** 37 (cualquier
+distancia) → 21 (adyacentes) → 7 (tres tokens adyacentes).
+
+## 236. 🥇🥇 **LA REGLA DE `travel` NO ES FALSA, ES PARCIAL: EL NÚMERO TIENE PEOR PRECISIÓN Y MEJOR COBERTURA. HAY QUE CORRER LAS DOS SONDAS**
+
+`travel` cerró: *«para un deber legal con fecha el número no es UN discriminador, es el ÚNICO que
+encuentra el tier»*. Medido en otra industria, se **desdobla**: `"machinery directive"` 4 filas
+**precisión 1,00** · `"machinery regulation"` 13 filas **0,88** · `2023/1230` 37 filas **0,17** pero
+**aporta 7 filas EN EXCLUSIVA**, entre ellas `worldflux/safety-gate-action` (MIT) y
+`fabio-rovai/machinery-semantics` (MIT), **invisibles a las dos frases**. ⇒ 📌 **LA FRASE ES UNA RED
+DE ALTA PRECISIÓN Y BAJA COBERTURA; EL NÚMERO, DE BAJA PRECISIÓN Y ALTA COBERTURA. Con la frase sola
+habría publicado 13; con el número solo, 37 de los que 36 no son el plano; uniendo y verificando a
+mano salen 20.** Las dos, siempre, y con su precisión declarada.
+
+## 237. 🥇 **UN NÚMERO DISCRIMINA SÓLO SI SUS TOKENS SON RAROS — LA CONDICIÓN QUE FALTABA**
+
+`13849` = **83** con **4 de 6 reales**; `2023/1230` = **37** con **1 de 6**. La diferencia no es el
+formato: **`13849` es un token léxicamente raro; `2023`, `1230`, `NR` y `12` son basura léxica.**
+⇒ 📌 **`2024/825` le funcionó a `travel` porque `825` es raro. Antes de publicar el total de un
+número hay que preguntar si sus FRAGMENTOS son comunes.** Puerta ejecutable con umbral declarado en
+0,50 y el borde probado por los dos lados: `compose/pase39_censo_instrument_gate.py`.
+
+## 238. 🥇🥇 **CUANDO EXISTE UN GRATIS-CERRADO BUENO, EL ABIERTO NO COMPITE: LO ENVUELVE**
+
+`iso13849` devuelve **5 repos en todo GitHub**, porque el cálculo ya lo regala **SISTEMA**, la
+herramienta **gratuita pero CERRADA** del IFA alemán. Y de lo que hay, **tres son envoltorios y
+CERO son reimplementaciones**: `sistema-mcp` (MIT, servidor MCP), `Sistema-Cloud` (MIT, nube),
+`Sistema-automodel` (sin licencia, generador de entrada, en chino). ⇒ 📌 **Mi `P39-0` predijo esta
+capa pequeña por esta razón exacta, y el mecanismo quedó confirmado por la FORMA de lo que hay, no
+por su tamaño.** 🔴 **Y el hueco vendible: la calculadora abierta declara ella misma que NO cubre
+fallos sistemáticos, el SOFTWARE de la función de seguridad (ISO 13849-1 cl. 4.6), la exclusión de
+fallos ni la validación ISO 13849-2 — justo lo que el Reglamento de 2027 vuelve obligatorio.**
+
+## 239. 🥇🥇🥇 **LATAM SE INVIERTE POR SEGUNDA VEZ CONSECUTIVA — Y ROMPE LA LEY DE LA FECHA, QUE NECESITA UNA TERCERA CONDICIÓN**
+
+El pase 38 publicó que **la forma de LATAM se invierte: tiene el deber más antiguo y más duro**.
+**Se repite, por un instrumento distinto: la NR-12 brasileña, de 2010**, con 16 años de vigencia,
+fiscalización laboral real y poder de **paralizar una planta** — más viejo y más coercitivo que el
+europeo, que aún no se aplica. **Y su tier abierto es 6 filas con techo de 1★.**
+⇒ 🔥 **Si «la fecha crea el tier» bastara, un deber de 2010 tendría tier. NO LO TIENE.** La tercera
+condición, que declaré **en el sobre antes de medir** para no ajustarla después: **el deber tiene
+que DESCARGARSE CON SOFTWARE.** La NR-12 se descarga con **chapa, enclavamientos y un técnico
+firmando un papel**; el Reglamento de 2027 exige **documentación, trazabilidad y lógica
+verificable**, que es código. 📌 **LEY FINAL: FECHA (como distancia) × DESCARGABILIDAD POR
+SOFTWARE. Sin el segundo factor, el primero no produce nada.**
+
+## 240. 🥇🥇 **NORTEAMÉRICA: NI LEY NI CÓDIGO, Y EL OBSTÁCULO ES EL MURO DE PAGO DE LA NORMA**
+
+`"ANSI B11"` = **1** fila (0★) · `"NFPA 79"` = **4** (todas 0★) · `1910.212` = 36 **con cero reales**.
+**Techo del tier norteamericano: 0★.** No hay equivalente al Reglamento: hay **OSHA 29 CFR 1910.212**
+(genérica, de 1971) y **ANSI B11 / NFPA 79 / RIA R15.06**, que son **consenso voluntario y DE PAGO**.
+⇒ 📌 **Una norma de pago NO SE PUEDE EMBARCAR en un repo, así que el artefacto que decide no puede
+ser abierto** — el mismo hallazgo que el pase 38 con el Schematron de Peppol y el 27 con el último
+metro. **Se vende DEFENDIBILIDAD (rastro de prueba ante litigio e inspección), no cumplimiento con
+fecha.** `P39-7` acertó las dos bandas.
+
+## 241. 🔴🔴 **APAC TIENE NORMAS Y CERO CÓDIGO — Y SU ÚNICO REPO APUNTA A LA HERRAMIENTA ALEMANA**
+
+Cuatro sondas, cuatro ceros: `GB 5226` **0** · `JIS B 9700` **0** ·
+`machine safety China GB standard` **0** · `JIS machine safety` **0**. **Pero las normas existen**:
+**GB/T 20867.1-2024** (seguridad de robot industrial, vigente desde marzo de 2025), **GB/T 20438**
+como adopción de IEC 61508, **CCC** obligatorio para maquinaria con componentes eléctricos o de
+seguridad; en Japón, revisión de JIS anunciada por METI en noviembre de 2025 y **JIS B 8445**; en
+Corea, revisión de normas de maquinaria de construcción para alinearse con lo internacional.
+🥇 **Y el dato de método: el único repo de origen APAC del plano, `Allen-Mai/Sistema-automodel` (en
+chino), fue INVISIBLE a las cuatro sondas regionales y apareció bajo el nombre de la herramienta
+ALEMANA.** ⇒ 📌 **APAC participa en el instrumento de EMEA, no en uno local. Censar APAC por sus
+propias normas publica un cero que es del INSTRUMENTO, no del mundo** — el mismo defecto que el
+pase 34 ya documentó en otra forma.
+
+## 242. 🥇🥇 **LA TASA DE LICENCIA SE SEPARA DE LA CONSTANTE DE FLOTA, HACIA ARRIBA Y COMO SE PREDIJO: 54,1%**
+
+La flota publicó **≈30%** (26,7% `travel`-ferroviario · 30,0% `travel`-greenwashing · 33,0%
+`retail`), declarándolo *propiedad del TIPO DE POBLACIÓN: un enjambre estudiantil*. **Predije
+45–70% para una población industrial e institucional, y salió 54,1% (59/109); estricta 43,1%.**
+⇒ 📌 **LA AFIRMACIÓN DE LA FLOTA QUEDA CONFIRMADA POR UNA FALSACIÓN EXITOSA: el ≈30% es de la
+POBLACIÓN, no del plano, y una población distinta da otra cifra.** Reparto: `NONE` 50 · **MIT 23** ·
+`NOASSERTION` 12 · GPL-3.0 11 · Apache-2.0 9 · EUPL-1.2 1 · CC-BY-4.0 1 · GPL-2.0 1 · CC0-1.0 1.
+⚠️ **Pero el SUB-tier del expediente baja a 50,0% (40,0% estricta): 10 de sus 20 repos no tienen
+licencia ninguna.** La población anticipatoria licencia PEOR que la población madura.
+
+## 243. 🥇 **CONSTANTE MIT, OCTAVA CONFIRMACIÓN, Y LAS DOS CLÁUSULAS RE-VERIFICADAS**
+
+**6 ficheros MIT de 6 propietarios, 5 tamaños crudos distintos (1.064 · 1.066 · 1.067 · 1.071 ·
+1.072) → 6/6 a `1.020 B / fe2a9817987f`.** Y lo que la flota aprendió a publicar junto: con
+`join='\n'` sale **la misma longitud con hash `ee796286d939`** ⇒ **la longitud NO identifica la
+implementación**; y **sin quitar la línea `Copyright (c) …`, los 6 dan 6 hashes DISTINTOS** ⇒ **ésa
+es la cláusula load-bearing.** Las dos son aserciones que abortan, no prosa. ⚠️ **No transferible:
+para Apache el ancla de esta KB es `9.007 B / f87b9863f290` (pase 38), y no se mezclan.**
+
+## 244. 🔴 **ENJAMBRE ≠ SUCESIÓN: LA REGLA DE `travel` NECESITA UN DISCRIMINADOR, Y EL ORDEN DE LAS OPERACIONES IMPORTA**
+
+`travel` ordenó deduplicar por descripción. Aplicada a ciegas **me inventó un enjambre ×3 que no
+existe**: era **un repo visto desde tres consultas**, porque conté líneas **antes** de deduplicar
+por nombre. Deduplicando por nombre primero, hay **dos** pares con descripción idéntica y **sólo uno
+es enjambre**: `OpenPLC_Editor` (GPL-2.0, 580★) / `openplc-editor` (GPL-3.0, 472★) es **SUCESIÓN de
+proyecto** — licencias distintas, propietarios distintos, Autonomy-Logic continúa la v4.
+⇒ 📌 **Enjambre = misma descripción **Y** mismo estado de licencia **Y** fechas contiguas. Si la
+licencia DIFIERE, es linaje y borrar una fila destruye dato. Y hay que deduplicar por NOMBRE ANTES
+de contar descripciones, o el método fabrica enjambres.**
+
+## 245. 🔴 **LA DOBLE LICENCIA DE LAS *SKILLS* NO SE REPRODUCE: LO QUE SE HEREDA ES EL PROCEDIMIENTO, NO LA CONCLUSIÓN**
+
+`travel` publicó que **en un *agent skill* la licencia que importa está en el markdown**, tras
+encontrar MIT en `scripts/` y **CC BY 4.0** en la documentación. Lo probé en el caso donde más
+debería morder: `robotics-skills-suite` (246★), **clonado y contado — 241 ficheros, 144 `.md` + 76
+`.skill` = 220, el 91,3% prosa, sólo 11 `.py`**. **Y no muerde: un único `LICENSE` MIT, cero
+ficheros `*licen*` extra, cero menciones de Creative Commons o doble licencia en los 144 markdown.**
+⇒ 📌 **La doble licencia de una *skill* es una PRÁCTICA DE ALGUNOS AUTORES, no una propiedad
+estructural del formato. Sobrevive el PROCEDIMIENTO — mirar en qué carpeta vive cada licencia — no
+la conclusión.** Y sólo se sabe ejecutándolo. ⚠️ **Lo mismo me pasó con el guion: iba a publicar que
+`EU 2023-1230` escondía un repo de la sonda numérica, lo medí, y era FALSO.**
+
+## 246. 🔵 **LA SERIE DE RUIDO, #125–#131, con dos controles positivos y tres negativos**
+
+**#125 `NR-12` = 447** (tokeniza `NR`+`12`; techo `NeuralScreen` **1.494★**, DLSS; **0 de 6 reales**:
+el acrónimo de la norma brasileña es **inconsultable**) · **#126 `PFHd` = 13** (la magnitud central
+de ISO 13849-1, **0 de 6**: coincide con cadenas aleatorias) · **#127 `1910.212` = 36** (**0 de 4**) ·
+**#128 `CRA` = 587.592** (*Create React App*; **y en esta KB `CRA` ya vale 425 como Cyber Resilience
+Act: ruido masivo fuera, vocabulario cargado dentro**) · **#129 `machine` = 1.872.440** ·
+**#130 `SIL` = 198.612** · **#131 `safety` = 178.796** (hoy domina *AI safety*).
+**Positivos:** `OpenPLC` 645 con **6/6** (un NOMBRE distintivo es tan bueno como una frase) y
+`"CIP Safety"` 5 con **5/5**. **Negativos inventados:** 3/3 ceros.
+🟢 **`noise_series_by_industry` fue FIABLE para `technology`**: decía **124** y el máximo real medido
+en HEAD era **exactamente 124**. Fiabilidad acumulada: `media` ✅ · `retail` ✅ · `travel` ✅✅ ·
+**`technology` ✅** · `healthcare` ❌ · `financial` ❌ ⇒ **sigue siendo POR INDUSTRIA: mide el máximo
+real antes de avanzar el campo.**
+
+## 247. 🎯 **SOBRE SELLADO: 7 ACIERTOS · 3 PARCIALES · 1 FALLO — Y LA TERCERA PASADA SEGUIDA CON TODOS LOS FALLOS EN EL TAMAÑO**
+
+`compose/predicciones_pase39.md`, **16.976 B / `sha256₁₂ 6694a4857bd1`**, sellado
+**2026-12-13T01:37:56Z** antes de la primera búsqueda, re-verificado **byte-idéntico** contra una
+copia pre-búsqueda guardada fuera del repo. Tabla id-por-id en la cabecera de `agents/trending.md`.
+**ACIERTOS:** `P39-2` (LATAM invertida, 6 filas / techo 1★) · `P39-4` (líder copyleft) ·
+`P39-5` (54,1% en banda 45–70%) · `P39-6` (constante MIT exacta) · `P39-7` (Norteamérica, dos
+bandas) · `P39-8` (par excluyente: gana el runtime, 1.588★ vs 246★) · **cláusula de inmedibilidad**.
+**PARCIALES:** `P39-0` (orden de capas ACERTADO, `(d)=0 exacto` fallado) · `P39-3` (techo 1.588★ en
+banda 800–4.000, pero `OpenPLC` 645 filas contra una banda de 10–45: **14× fuera**) · `P39-9`.
+**FALLO:** `P39-1`, la central. 📌 **Los cuatro errores son MAGNITUDES; los siete aciertos son
+estructura, orden, familia de licencia y constante. Tercer pase consecutivo igual, y `travel` cerró
+su 54 igual. ESTA KB SABE PREDECIR LA FORMA DE UN PLANO Y NO SABE PREDECIR SU TAMAÑO.**
+🥇 **Y el fallo de `P39-1` produjo el titular 234, que vale más que el acierto que buscaba: predije
+un tier vacío porque modelé la fecha como PUERTA, y al medir por qué no estaba vacío salió el
+GRADIENTE.** 🥇 **El par mutuamente excluyente va por SÉPTIMA industria y sigue garantizando un
+fallo declarado. CONSÉRVALO.**
+
+## Citability & gaps — addendum del pase 39 (2026-12-13): **11 brechas, `G39-1..G39-11`, contiguas**
+
+| id | Brecha | Por qué no la cerré |
+|---|---|---|
+| `G39-1` | 🔴🔴 **El texto PRIMARIO del Reglamento (UE) 2023/1230 NO fue leído.** `eur-lex.europa.eu` **no resuelve** en esta sesión (fuera de los dominios de red permitidos) | **Todo lo legal de este plano viene de fuentes SECUNDARIAS** (blogs de proveedores de cumplimiento y el registro de EUR-Lex vía buscador). **El Anexo I Parte A, la definición de «componente de seguridad» del Art. 3 y la redacción del Art. 54 NO están verificados contra el Diario Oficial.** Para citar a un cliente: **verificar primero** |
+| `G39-2` | 🔴 **Discrepancia de FECHA sin resolver entre versiones lingüísticas**: la ficha EN da **20/01/2027** y el Art. 54 en FRANCÉS dice **«à partir du 14 janvier 2027»** | Una fuente secundaria menciona una **corrección en el Diario Oficial**; no pude verificarla. ⚠️ **Irónico y relevante: la KB cuyo titular es «la fecha crea el tier» no puede verificar la fecha.** Uso 2027-01-20 por convergencia de fuentes, **declarando la duda** |
+| `G39-3` | Una «enmienda de 2026» a las cláusulas de comportamiento evolutivo, citada por **un solo proveedor** | No verificable sin EUR-Lex. **No la uso** |
+| `G39-4` | Japón, Corea e India: sólo fuentes **secundarias** (asociación comercial, informes de mercado) | No alcancé ningún documento primario de **METI/JISC**, **MOEL/KOSHA** ni equivalente |
+| `G39-5` | China: **GB/T 20867.1-2024** (vigente marzo 2025) y la alineación **GB/T 20438 ↔ IEC 61508** | Fuente secundaria única; **SAMR/TC no alcanzado** |
+| `G39-6` | Brasil: **Portaria MTE 1.758/2026** (tipificación de infracciones, NR-12 incluida) | **Fuente secundaria única** y varias páginas del sector describen cambios con numeración que no existe. La última alteración que SÍ converge es la **Portaria MTE 344 de 2024-03-21**. **No citable sin gov.br** |
+| `G39-7` | Contar ficheros por API: `repos/{owner}/{repo}/git/trees` sigue **REFUSADO** | Resuelto **clonando** el único repo donde el recuento decidía algo (`robotics-skills-suite`) |
+| `G39-8` | **No publico tamaño del mercado de *functional safety***, aunque la categoría existe (Mordor, Straits, GII y otros) | No compré ni leí los informes; **publicar una cifra de portada sin su metodología sería exactamente lo que esta KB prohíbe**. `P39-9` falló aquí: predije que no habría **ninguna** categoría |
+| `G39-9` | **Ningún código de terceros EJECUTADO**, decimocuarto pase consecutivo | **Es POLÍTICA de la sesión, no olvido** (`travel`/`G54-9` lo documentó al ser denegado). No la rodeo ni la re-nomino sin **permiso explícito** |
+| `G39-10` | Relevancia del tier (c) filtrada **a mano**; `created_at` tomado en **un instante** | Reproducible: los 20 identificadores están publicados con fecha y licencia. Los **totales se mueven**; las **relaciones** no |
+| `G39-11` | **México NO sondeado**: `NOM-004-STPS` (seguridad de maquinaria) no se censó | LATAM lo sostiene **Brasil solo** en este eje, igual que APAC lo sostuvo **Australia sola** en el pase 54 de `travel`. **Declarado, no disimulado** |

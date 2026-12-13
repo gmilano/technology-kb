@@ -1,7 +1,7 @@
 ---
 industry: technology
 region: Global
-updated: 2026-12-12
+updated: 2026-12-13
 ---
 
 # 🏗️ Repos fundacionales — Technology
@@ -2894,3 +2894,55 @@ un enjambre vivo) · `nota fiscal` **1.816** · `UBL` 5.006 **con 834,3× de con
 `SDI` 11.430 **con 285,8×** · `NF-e` 14.071 **con 73,3×**.
 🔴 **No uso ninguna de las tres últimas como medida del plano: están en la serie de ruido
 #119–#124 de `repos/trending.md`.**
+
+## Pase 39 (2026-12-13) — fundacionales del plano de la **función de seguridad**: **la capa que EJECUTA la parada lleva veinte años aquí y es GPL; la que ACREDITA tiene seis semanas y techo de 9★**
+
+**El orden de capas, medido (predicho en el sobre `P39-0` y ACERTADO):**
+**(b) RUNTIME/BUS 1.588★ > (a) CÁLCULO 246★ > (c) EXPEDIENTE 9★ > (d) AGENTE 0★.**
+La razón no es la ley: **(b) precede al Reglamento en veinte años** y la movió la automatización de
+aficionado y la academia, no un plazo. **(c) la crea la fecha, y la fecha no ha llegado.**
+
+### 🏗️ Capa (b) — RUNTIME y BUS SEGURO: donde está el techo del plano
+
+| Repo | Licencia | ★ | Qué es, y por qué está aquí |
+|---|---|---|---|
+| [thiagoralves/OpenPLC_v3](https://github.com/thiagoralves/OpenPLC_v3) | **GPL-3.0** | **1.588** | **El techo del plano entero.** Runtime de PLC abierto (IEC 61131-3). 🔴 **Copyleft fuerte: confirma `P39-4` — la familia de licencia la decide la POBLACIÓN HISTÓRICA del nicho, no la región ni el tier** |
+| [thiagoralves/OpenPLC_Editor](https://github.com/thiagoralves/OpenPLC_Editor) | **GPL-2.0** | 580 | IDE para programar el runtime. ⚠️ **GPL-2.0, no 3.0: dentro del mismo proyecto la versión de licencia cambia entre repos** |
+| [Autonomy-Logic/openplc-runtime](https://github.com/Autonomy-Logic/openplc-runtime) | **GPL-3.0** | 492 | **Runtime v4.** 🥇 **SUCESIÓN de proyecto, no clon** (ver modo #85): otro propietario continúa la línea |
+| [beremiz/beremiz](https://github.com/beremiz/beremiz) | **GPL-3.0** | 475 | *Free software for machine automation*: IDE IEC 61131-3 completo con generación de código. **La alternativa madura a OpenPLC** |
+| [Autonomy-Logic/openplc-editor](https://github.com/Autonomy-Logic/openplc-editor) | **GPL-3.0** | 472 | Editor v4 de la línea de sucesión |
+| [Fortiphyd/GRFICSv3](https://github.com/Fortiphyd/GRFICSv3) | **GPL-3.0** | 321 | Laboratorio de seguridad OT con red realista y proceso 3D. **La pieza de FORMACIÓN y de prueba: aquí se rompe una función de seguridad sin matar a nadie** |
+| [CristianMori/EthernetIpSharp](https://github.com/CristianMori/EthernetIpSharp) | **Apache-2.0** | 20 | **EtherNet/IP + CIP Safety** para .NET 8: cliente/servidor de tags Logix, adaptador, escáner. 🥇 **La única familia PERMISIVA de la capa de bus, y existe en CUATRO lenguajes** |
+| [CristianMori/EthernetIpPython](https://github.com/CristianMori/EthernetIpPython) | **Apache-2.0** | 9 | Lo mismo en Python asíncrono (`asyncio`). También `EthernetIpRust` (9★) y `EthernetIpCpp` (7★), los cuatro Apache-2.0 |
+| [ichumang/profisafe-telegram-stack](https://github.com/ichumang/profisafe-telegram-stack) | 🔴 **NOASSERTION** | 2 | Pila de telegrama **PROFIsafe (IEC 61784-3)** sobre PROFINET IO. **El protocolo de seguridad dominante en Europa, y su única implementación abierta no declara concesión** |
+
+🔴 **El reparto de licencia de la capa (b) es el hallazgo estructural: 6 de las 7 cabezas son GPL
+(5 × GPL-3.0 + 1 × GPL-2.0) y lo único permisivo es la familia `EthernetIp*` de un solo
+propietario.** ⇒ 📌 **Para un encargo que deba EMBARCARSE cerrado, la capa que ejecuta la función
+de seguridad NO ESTÁ DISPONIBLE en términos permisivos salvo por EtherNet/IP. Esto se decide el
+primer día del proyecto, no al final** (receta 84 del pase 38, confirmada en un plano nuevo).
+
+### 🏗️ Capa (a) — CÁLCULO DE NORMA: pequeña, porque compite con un gratis-cerrado
+
+| Repo | Licencia | ★ | Qué es |
+|---|---|---|---|
+| [jherrodthomas/robotics-skills-suite](https://github.com/jherrodthomas/robotics-skills-suite) | **MIT** | **246** | 76 *skills* de robot industrial / cobot / AMR / ROS2 / V&V. **El techo de la capa** |
+| [tsadi/iso13849-pl-calc](https://github.com/tsadi/iso13849-pl-calc) | **MIT** | 0 | **La única calculadora de PL abierta y declarada del plano**: `PLr`, `MTTFd` desde `B10D`, `DCavg`, `CCF`, subsistemas combinados |
+| [samy-cr/sistema-mcp](https://github.com/samy-cr/sistema-mcp) | **MIT** | 3 | Puente **MCP** a SISTEMA del IFA |
+| [ntexier-belenos/Sistema-Cloud](https://github.com/ntexier-belenos/Sistema-Cloud) | **MIT** | 2 | SISTEMA-like en la nube |
+| [AniketSherigar/iso13849-tia-safety-sistema](https://github.com/AniketSherigar/iso13849-tia-safety-sistema) | **MIT** | 1 | Laboratorios de seguridad funcional EN ISO 13849-1 con Siemens S7-1516F / ET 200SP PROFIsafe |
+| [Allen-Mai/Sistema-automodel](https://github.com/Allen-Mai/Sistema-automodel) | 🔴 **NONE** | 0 | **Genera proyectos que SISTEMA 3.0.4 (ISO 13849-1:2023) abre**, desde descripción estructurada. **En chino** |
+| [jplatting/Machinery-Safety-Distance-Calculator](https://github.com/jplatting/Machinery-Safety-Distance-Calculator) | 🔴 **NONE** | 0 | Distancias mínimas de seguridad (ISO 13855 / **ANSI B11**). **La única pieza que encontró el ancla norteamericana** |
+
+🥇 **EL HALLAZGO DE LA CAPA (a), y explica su tamaño: `iso13849` devuelve SÓLO 5 repos en todo
+GitHub.** La razón es que el cálculo ya lo regala **SISTEMA**, la herramienta **gratuita pero
+CERRADA** del IFA alemán. ⇒ 📌 **Cuando existe un gratis-cerrado bueno, el abierto no compite: lo
+ENVUELVE.** `sistema-mcp` (MCP), `Sistema-Cloud` (nube) y `Sistema-automodel` (generador de
+entrada) son **tres envoltorios y cero reimplementaciones**. Mi `P39-0` predijo esta capa pequeña
+por esta razón exacta, y el mecanismo quedó confirmado por la FORMA de lo que hay.
+
+🔴 **Y el hueco de capacidad, que es lo vendible:** la calculadora abierta
+(`iso13849-pl-calc`) **declara ella misma** que no cubre **fallos sistemáticos, el software de la
+función de seguridad (ISO 13849-1 cláusula 4.6), la exclusión de fallos ni la validación de
+ISO 13849-2**. ⇒ **Justo la parte que el Reglamento de 2027 vuelve obligatoria para el software es
+la que ningún repo abierto calcula.** Ése es el encargo.

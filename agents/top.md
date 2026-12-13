@@ -1,7 +1,7 @@
 ---
 industry: technology
 region: Global
-updated: 2026-12-12
+updated: 2026-12-13
 ---
 
 # 🎯 Agentes AI — Technology
@@ -1840,3 +1840,59 @@ crudo no sirve como test.**
 DE CLÁUSULA OPERATIVA** (`permission is hereby granted`, `terms and conditions`, `you may not use
 this file`…) **y, cuando hay varias familias nombradas, EL TÍTULO DEL DOCUMENTO.** Implementado y
 ejecutado en `compose/pase38_einvoice_grant_gate.py` (**39 aserciones, 39 ok**).
+
+## Pase 39 (2026-12-13) — el plano de la **función de seguridad definida por software**: **20 repos de expediente, 19 de ellos a CERO estrellas, y ningún agente que decida sobre una máquina**
+
+> **Plano virgen por censo de ancla, hecho ANTES de buscar**, sobre 8 ficheros / 26.819 líneas:
+> **22 de 23 anclas = 0** (`2023/1230`, `Machinery Regulation`, `13849`, `61508`, `62061`, `NR-12`,
+> `PROFIsafe`, `functional safety`, `self-evolving`, `OSHA`, `ANSI B11`, `GB 5226`…). La única no
+> nula, `organismo notificado` **10**, es vocabulario compartido del marcado CE de los pases 29 y 36.
+> Controles negativos inventados **0/0/0**.
+> **El ancla legal:** Reglamento **(UE) 2023/1230**, que **se aplica el 2027-01-20** y trata por
+> primera vez el *software que garantiza funciones de seguridad* como **componente de seguridad**,
+> con las *máquinas de comportamiento evolutivo* en la lista de **organismo notificado obligatorio**.
+> Encadena con el escalón del **RIA Art. 6(1) + Anexo I (2027-08-02)**.
+
+### 🔴 El resultado central: **el tier de AGENTE está vacío; lo que existe son ASESORES y un paquete de *skills***
+
+**No hay ningún agente que lea el Reglamento y decida si una máquina concreta cumple.** Cuatro
+compuestos para buscarlo: `machine safety compliance agent` = **8** filas, **4 del plano y todas a
+0★**; `performance level attestation ledger` **0**; `self-evolving safety dossier router` **0**;
+`machinery annex I conformity quetzal` **0**. ⇒ **Publico ASESORES y HERRAMIENTAS, no agentes, para
+que el compilador no cree una entidad «agente» que no existe** — la misma cautela que el pase 38.
+
+| Pieza | Repo | Licencia **leída del fichero** | ★ | Qué hace, y la trampa si la tiene |
+|---|---|---|---|---|
+| **robotics-skills-suite** | [jherrodthomas/robotics-skills-suite](https://github.com/jherrodthomas/robotics-skills-suite) | **MIT** (1.071 B → grant `fe2a9817987f`) | **246** | **76 *skills* auditables** de robot industrial, cobot, AMR, ROS2, V&V y AI/ML. **El techo de todo lo agéntico del plano.** 🥇 **Clonado y medido: 241 ficheros, 144 `.md` + 76 `.skill` = 91,3% PROSA, sólo 11 `.py`, y un único `LICENSE` MIT que SÍ cubre la prosa** |
+| **sistema-mcp** | [samy-cr/sistema-mcp](https://github.com/samy-cr/sistema-mcp) | **MIT** (1.064 B → `fe2a9817987f`) | 3 | Servidor **MCP** para **SISTEMA del IFA**: genera y comprueba proyectos ISO 13849-1 con asistente. 🥇 **La pieza que explica el plano: ante una herramienta gratis-pero-cerrada, el abierto no la reimplementa, la ENVUELVE** |
+| **Sistema-Cloud** | [ntexier-belenos/Sistema-Cloud](https://github.com/ntexier-belenos/Sistema-Cloud) | **MIT** (1.072 B → `fe2a9817987f`) | 2 | Plataforma en la nube de análisis de seguridad de máquina (ISO 13849 / tipo SISTEMA), asistida |
+| **open-safety** | [mariuswin/open-safety](https://github.com/mariuswin/open-safety) | **Apache-2.0** | 0 | *Safety-as-Code*: conformidad **ISO 12100 / «EU 2023-1230»** legible por máquina con motor de reglas **Clingo** (programación por conjuntos de respuesta). **La arquitectura más interesante del tier: reglas declarativas, no prompts.** Creado el **2026-12-11** |
+| **openconformity** | [omxnt/openconformity](https://github.com/omxnt/openconformity) | **EUPL-1.2** | **9** | Herramienta de navegador para el **marcado CE de máquinas bajo el Reglamento**. **El techo del tier de expediente — y es RECÍPROCA (EUPL):** quien la embarque en un producto cerrado tiene un problema, igual que con los artefactos de la Comisión del pase 38 |
+| **machinery-semantics** | [fabio-rovai/machinery-semantics](https://github.com/fabio-rovai/machinery-semantics) | **MIT** | 0 | Auditorías reproducibles de los **estándares abiertos** detrás del Reglamento. ⚠️ **Invisible a `"machinery regulation"`; sólo lo encontró la sonda numérica** |
+| **safety-gate-action** | [worldflux/safety-gate-action](https://github.com/worldflux/safety-gate-action) | **MIT** | 0 | **Puerta de CI**: regresión de seguridad sobre `.mcap` de ROS 2 y LeRobot + comprobación «EU 2023/1230». 🥇 **El único del tier que se ejecuta en un *pipeline* en vez de producir un PDF.** Creado el **2026-12-11** |
+| **reglamento-maquinas-…-linter** | [normasuite-b2b/reglamento-maquinas-2023-1230-linter](https://github.com/normasuite-b2b/reglamento-maquinas-2023-1230-linter) | **MIT** | 0 | *Linter* documental determinista de la **transición 2006/42/CE → 2023/1230**. **Determinista, no generativo** — por eso es auditable |
+| **machinery-readiness-desk** | [selimalp1979/machinery-readiness-desk](https://github.com/selimalp1979/machinery-readiness-desk) | **Apache-2.0** | 0 | Mesa de preparación y *rulebook* del Reglamento. Creado el **2026-12-11** |
+| **LimbsSafetySw_ESP32** | [GabyGold67/LimbsSafetySw_ESP32](https://github.com/GabyGold67/LimbsSafetySw_ESP32) | **GPL-3.0** | 3 | Conmutador de activación segura de extremidades conforme a **ISO 13849-1**, embarcado en ESP32. **La única pieza del plano que toca el hardware que para la máquina** |
+| **iso13849-pl-calc** | [tsadi/iso13849-pl-calc](https://github.com/tsadi/iso13849-pl-calc) | **MIT** (1.067 B → `fe2a9817987f`) | 0 | Calculadora de **Performance Level**: grafo de riesgo `PLr`, `MTTFd` desde `B10D`, `DCavg`, `CCF`, procedimiento simplificado y subsistemas combinados. ⚠️ **NO cubre fallos sistemáticos, software (cl. 4.6), exclusión de fallos ni validación ISO 13849-2: es la mitad barata del cálculo** |
+
+🥇 **Las CINCO filas MIT de esta tabla cuya licencia leí por bytes convergen al grant
+`1.020 B / fe2a9817987f` desde CINCO tamaños crudos distintos (1.064 · 1.066 · 1.067 · 1.071 ·
+1.072) ⇒ OCTAVA confirmación consecutiva de la flota.**
+
+### ⚠️ Verificar antes de usar — las trampas de este plano, todas medidas
+
+| Pieza | ★ | Lo que dice la API | **Lo que hay de verdad** | Por qué importa |
+|---|---|---|---|---|
+| [ichumang/profisafe-telegram-stack](https://github.com/ichumang/profisafe-telegram-stack) | 2 | 🔴 `NOASSERTION` | Pila **PROFIsafe IEC 61784-3** sobre PROFINET IO con CRC | **Séptima industria consecutiva en que `NOASSERTION` ≠ «sin licencia»**: hay que abrir el repo. Es la capa que transporta la orden de parada |
+| [omxnt/openconformity](https://github.com/omxnt/openconformity) | **9** | `EUPL-1.2` | **EUPL-1.2 de verdad — y es COPYLEFT RECÍPROCO** | **El techo del tier de expediente no se puede embarcar en un producto cerrado.** Quien lea sólo «open source» en el README se lleva el problema al cliente |
+| [ITGSuisse/machinery-regulation-cra-requirements](https://github.com/ITGSuisse/machinery-regulation-cra-requirements) | 0 | 🔴 `NOASSERTION` | Registro abierto de requisitos de **2023/1230 + CRA 2024/2847** | **El dato (el registro de requisitos) es lo valioso y es lo que está sin concesión clara.** Quinta confirmación de la ley «el DATO es más restrictivo que el CÓDIGO» |
+| [dossure/machinery-regulation-2023-1230-checklist](https://github.com/dossure/machinery-regulation-2023-1230-checklist) | 0 | 🔴 `NOASSERTION` | Listas del **Anexo IV (Partes A y B)** y tabla de correspondencia del Anexo XII | Es **exactamente el expediente técnico** que el Reglamento exige, y no se puede redistribuir con seguridad |
+| [Pipfury007/ab-makine-kullanma-kilavuzu-sablonu](https://github.com/Pipfury007/ab-makine-kullanma-kilavuzu-sablonu) | 0 | `CC-BY-4.0` | Plantilla de **manual de instrucciones** de máquina UE, en turco | 🥇 **La única licencia de CONTENIDO del tier, y es la correcta para una plantilla documental.** Confirma el procedimiento de `travel`: mirar **dónde** vive la licencia |
+| [lucasccgex4700030/robotics-skills-suite-updated](https://github.com/lucasccgex4700030/robotics-skills-suite-updated) | 0 | 🔴 `NOASSERTION` | Copia con nombre parásito de la suite de 246★, descripción de reclamo (*«the premier utility…»*) | ⚠️ **Tipoescamoteo del líder del tier.** No es enjambre (descripción distinta), es **suplantación de nombre**: verificar siempre el propietario, no el nombre |
+
+📌 **La regla operativa del plano: de los 20 repos del tier de expediente, SÓLO 8 llevan licencia
+permisiva o recíproca identificable (5 MIT, 2 Apache-2.0, 1 EUPL-1.2) y 10 no tienen NINGUNA.
+Tasa de concesión del tier: 50,0% (40,0% si `NOASSERTION` no cuenta).** Para un encargo, **la lista
+corta embarcable es: `safety-gate-action`, `machinery-semantics`, `reglamento-…-linter`,
+`machinery-readiness-desk`, `open-safety`** — las cinco MIT/Apache. `openconformity`, que es la
+mejor del tier, **se usa como referencia y NO se embarca**.
