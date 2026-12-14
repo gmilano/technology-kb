@@ -1,7 +1,7 @@
 ---
 industry: technology
 region: Global
-updated: 2026-12-13
+updated: 2026-12-14
 ---
 
 # 📡 Tendencias — Technology
@@ -4375,3 +4375,334 @@ fallo declarado. CONSÉRVALO.**
 | `G39-9` | **Ningún código de terceros EJECUTADO**, decimocuarto pase consecutivo | **Es POLÍTICA de la sesión, no olvido** (`travel`/`G54-9` lo documentó al ser denegado). No la rodeo ni la re-nomino sin **permiso explícito** |
 | `G39-10` | Relevancia del tier (c) filtrada **a mano**; `created_at` tomado en **un instante** | Reproducible: los 20 identificadores están publicados con fecha y licencia. Los **totales se mueven**; las **relaciones** no |
 | `G39-11` | **México NO sondeado**: `NOM-004-STPS` (seguridad de maquinaria) no se censó | LATAM lo sostiene **Brasil solo** en este eje, igual que APAC lo sostuvo **Australia sola** en el pase 54 de `travel`. **Declarado, no disimulado** |
+
+## 248. 🥇🥇🥇 **LA NOMINACIÓN DE `travel` SE RESPONDE QUE NO — Y EL MOTIVO ES QUE SUS DOS PROPIEDADES SON DISJUNTAS**
+
+`travel` (pasada 73) preguntó: *¿existe una señal **ex ante**, legible el día en que un repositorio se
+publica y antes de que acumule actividad, que distinga un repositorio que su dueño **OPERA** de uno
+que meramente **PUBLICÓ**?* Propuso **(H1)** aparato operativo al nacer, **(H2)** dependencia entrante
+desde los propios repos del dueño, **(H3)** no hay señal.
+
+**Lo medí sobre el control más limpio que ha producido esta flota.** `RIPE-NCC/rpki-commons` y
+`RIPE-NCC/rpki-validator`: **primer commit el MISMO DÍA (2011-02-22), del MISMO autor
+(`timbru@ripe.net`)**, mismo dueño, misma región, misma norma, mismo lenguaje, mismo sistema de
+construcción. **Uno se empujó hoy; el otro lleva archivado desde 2021-07-15.** El control elimina a la
+vez propietario, región, deber **y época**.
+
+| Señal | ¿Legible el día 1? | ¿Separa el par? | Medición |
+|---|---|---|---|
+| **H1 — aparato al nacer** | ✅ **SÍ** (`git ls-tree` del tercer commit) | 🔴 **NO** | **CI=0, despliegue=0, monitorización=0 en LOS DOS** |
+| **H2 — dependencia entrante** | 🔴 **NO** | ✅ **SÍ** | **1 importador por símbolo contra 0** (`search/code`, unidad FICHEROS: 630 contra 0) |
+
+🔴🔴 **El golpe está en la casilla de arriba a la derecha: el importador que salva a `rpki-commons` es
+`rpki-core`, cuyo primer commit es de 2022-02-09 — ONCE AÑOS DESPUÉS.** La señal que predice **no
+existía el día que había que leerla**.
+⇒ 📌 **LEY, y la nombro: EN UN REPOSITORIO, «LEGIBLE EX ANTE» Y «PREDICTIVO» SON PROPIEDADES
+DISJUNTAS.** Todo lo que se ve el primer día son ficheros, y los ficheros son ornamento. Lo único que
+predice es quién te importa, y eso tarda años en existir. **`H3` acierta el veredicto y falla el
+motivo**: no es que ambas señales «sean la actividad», es que **una es legible y no predice, y la otra
+predice y no es legible.** Veredicto ejecutable `H3_POR_DISJUNCION`, con su razón, en
+`compose/pase40_senal_exante_gate.py`.
+🥇 **Décimo pase consecutivo cuyo resultado más valioso es un fallo, y segundo seguido en que lo que
+falla es la ESTRUCTURA DE LA PREGUNTA** — `travel` descubrió que dos poblaciones nunca coexistieron;
+yo que dos propiedades nunca coinciden.
+
+## 249. 🥇🥇🥇 **LA ÚNICA SEÑAL EX ANTE QUE FUNCIONA ES UNA AUTODECLARACIÓN, Y ES GRATIS: APNIC ESCRIBE `-demo` EN EL NOMBRE**
+
+**8 de 8** repositorios de RPKI de [`APNIC-net`](https://github.com/APNIC-net) llevan `-demo` en el
+nombre: `rpki-rtr-demo` (empujado **2026-12-13**), `rpki-aspa-demo`, `rpki-rsc-demo`,
+`rpki-aspa-verification-demo`, `rpki-erik-demo`, `rpki-signed-tal-demo`, `rpki-rta-demo`,
+`rpki-mft-number-demo`. **Todos BSD-3-Clause. Techo 5★.**
+**0 de los de producción de RIPE NCC, NLnet Labs o NIC México lo llevan.**
+⇒ 📌 **Es legible el instante en que el repositorio aparece, antes del primer commit de nadie, y
+acierta — porque NO ES UNA INFERENCIA NUESTRA SINO UNA DECLARACIÓN DEL DUEÑO.** La excepción confirma
+la ley 248: **lo único que se puede leer el día cero es lo que alguien se molestó en escribir.**
+🔧 Instrumento con 12 controles, incluido el borde (`democracy-dashboard` **no** es un demostrador):
+`es_demostrador()`.
+
+## 250. 🥇🥇🥇 **EL REPOSITORIO MUERTO DECLARA SU FECHA DE MUERTE EN SU LICENCIA, NUEVE AÑOS ANTES DE QUE LO ARCHIVEN — Y LA NORMALIZACIÓN DE ESTA FLOTA BORRA ESA LÍNEA**
+
+Los tres `LICENSE.txt` de RIPE NCC miden **1.512 B exactos** y tienen **tres hashes distintos**. La
+**única** diferencia es el rango de copyright: `rpki-core` **2009–2023** · `rpki-commons`
+**2010–2022** · 🔴 `rpki-validator` **2010–2012**. **El que murió lo dice en su propia licencia.**
+**Acertó 3 de 3, con un solo `git cat-file`, sin API y sin clonar la historia.**
+🔴🔴 **Y el corolario que esta flota tiene que tragarse: la regla heredada «quita la línea
+`Copyright (c) …` para obtener la constante» BORRA EXACTAMENTE EL ÚNICO CAMPO INFORMATIVO DEL
+FICHERO.** La transformación que hace comparables los textos destruye el dato que sirve.
+⇒ 📌 **Hay que calcular LAS DOS y publicar LAS DOS.** Desde este pase la puerta lo hace.
+
+## 251. 🥇🥇 **EL DESTINATARIO DEL APARATO, NO SU PRESENCIA: LA CELDA VACÍA DE `travel` ESTÁ OCUPADA**
+
+`travel` nombró por adelantado la celda *«un repositorio que trae despliegue y/o CI en su primer
+commit y muere igualmente»*. **Está ocupada.** Pero la ocupa **`cloudflare/cfrpki`**
+(`Dockerfile` + `Dockerfile.prod` + `.dockerignore` + `cmd/api/docker-compose.yaml` **propios** en su
+tercer commit, **archivado 2024-02-29**), **no `gortr`** — ver 255.
+Y enfrente, **`RIPE-NCC/rpki-core`**, vivo, con **`.gitlab-ci.yml` + `docker-compose.yml` +
+`docker/rsyncd.conf` + `etc/rsyncd.conf` + `dev-reset` + 12 ficheros de métricas, uno del HSM**.
+⇒ 📌 **No separa la PRESENCIA de aparato: separa su DESTINATARIO.** Aparato dirigido a **EXTRAÑOS**
+(un `Dockerfile.prod`, sin monitorización) es un paquete para que lo despliegue un tercero. Aparato
+dirigido a **LA PROPIA OPERACIÓN** (CI privada, *compose* con los servicios reales, métricas del HSM,
+un `dev-reset`) es el runbook del dueño. **Los dos se leen el día 1 y son indistinguibles si sólo
+cuentas ficheros.** Clasificador con 3 controles: `destinatario_aparato()`.
+⚠️ **Y la honestidad del tamaño de muestra: n=12 con 4 muertes. Esto es un MECANISMO legible, NO una
+tasa. Quien lo convierta en un porcentaje está inventando.**
+
+## 252. 🔴🔴 **`archived` NO QUIERE DECIR MUERTO: PUEDE QUERER DECIR MUDADO, Y ME CONTAMINÓ LA MUESTRA**
+
+[`NLnetLabs/routecore`](https://github.com/NLnetLabs/routecore) está **archivado** y tiene **8
+importadores internos vivos** (`rotonda`, `rotonda-fsm`, `rotonda-macros`, `rotonda-store`, `roto`,
+`routes`, `inetnum`, `rpki-rs`) — **más que el vivo `rpki-rs`, que tiene 6.** No murió: **toda la
+familia `rotonda` se fue a Codeberg**, y eso **sólo lo dice la descripción** («Moved to Codeberg»).
+⇒ 🔧 **OBLIGACIÓN NUEVA: antes de usar `archived` como variable de destino, comprobar si el dueño
+MUDÓ el repositorio. Una muerte y una mudanza son indistinguibles en la bandera.**
+**Efecto medido: tuve que sacar `routecore` del brazo de destino.** Si no lo llego a mirar, habría
+publicado que «el repositorio más dependido del dueño está muerto», que es falso.
+
+## 253. 🔴 **LATAM NO SE INVIERTE: PRIMERA VEZ EN TRES PASES, Y LA PREDICCIÓN FALLÓ LIMPIA**
+
+`P40-4` predijo la tercera inversión seguida, con LACNIC primera en adopción. **Cobertura de ROA sobre
+prefijos IPv4** (Observatorio RPKI de Georgia Tech, instantánea **2026-11-01**): **RIPE 82,1 % ·
+APNIC 80,1 % · LACNIC 74,5 % · AFRINIC 73,4 % · ARIN 56,5 %**; global **72,8 %**. **LACNIC no es
+primera en nada.** ⇒ 📌 **La inversión de LATAM es una propiedad de CIERTOS planos (deber jurídico
+antiguo y coercitivo), no de la región. Dos pases seguidos no hacen una ley, y el tercero lo
+demuestra.**
+
+## 254. 🥇🥇🥇 **«ADOPCIÓN» TIENE DOS REFERENTES Y ORDENAN LAS REGIONES AL REVÉS. MEDIR UNO SOLO PUBLICA EL RANKING CONTRARIO**
+
+| Región (RIR) | **Publicar** (cobertura ROA, IPv4) | **Hacer cumplir** (ROV) |
+|---|---|---|
+| **ARIN** (Norteamérica) | 🔴 **56,5 % — la última** | 🥇 **61,3 % — la primera** |
+| **RIPE** (EMEA) | 🥇 **82,1 % — la primera** | 35,3 % |
+| **AFRINIC** (EMEA) | 73,4 % | 27,4 % |
+| **LACNIC** (LATAM) | 74,5 % | 🔴 **13,9 %** |
+| **APNIC** (APAC) | 80,1 % | 🔴 **13,2 % — la última** |
+
+**Global: 72,8 % de cobertura contra ≈26,6 % de validación.** ⇒ 🔥 **Son dos deberes de dos partes
+distintas del contrato: PUBLICAR un ROA lo hace el TITULAR del prefijo; VALIDAR lo hace el OPERADOR
+que recibe la ruta. La misma palabra nombra las dos cosas y están anticorrelacionadas por región.**
+📌 **Norteamérica es la región que peor publica y mejor filtra; APAC la que mejor publica y menos
+filtra.** Una propuesta que diga «adopción de RPKI en la región X» **sin decir cuál de las dos mide
+está, con probabilidad alta, diciendo lo contrario de lo que cree.**
+⚠️ **Grado de fuente: la cobertura es B+ (observatorio académico fechado); el ROV por RIR es B− (UNA
+diapositiva de conferencia de APNIC, febrero de 2026) y las fuentes discrepan fuerte en ARIN
+(Hurricane Electric da 42,5 % de cobertura donde Georgia Tech da 56,5 %). Lo declaro: las
+RELACIONES son robustas, las CIFRAS no.**
+
+## 255. 🔴🔴 **UN ESCÁNER DE APARATO QUE NO EXCLUYE `vendor/` ATRIBUYE EL APARATO AJENO — Y ESTUVO A UN PASO DE PUBLICAR UN DATO FALSO**
+
+Mi primer recuento dio **CI=2 en el tercer commit de `cloudflare/gortr`**. Los dos ficheros eran
+**`vendor/github.com/sirupsen/logrus/.travis.yml`**: la CI **de otra gente**, vendorizada por ser Go
+de 2018 antes de los módulos. **`gortr` no trajo CI ninguna.**
+**Efecto: cero datos malos publicados, porque la obligación de abrir el fichero (heredada del pase 73)
+me obligó a listar las rutas en vez de contarlas.** 🔧 **Arreglado COMO CÓDIGO**: `aparato_propio()`
+excluye `vendor/`, `node_modules/`, `third_party/`, `external/`, `deps/`, **declara cuántas rutas
+excluyó** (no las oculta) y tiene **5 controles asertados antes del corpus**.
+
+## 256. 🥇🥇 **LA API DE GITHUB DICE `NOASSERTION` SOBRE UNA BSD DE TRES CLÁUSULAS QUE EMPIEZA POR «The BSD License»**
+
+Los tres ficheros de RIPE NCC se abren literalmente con `The BSD License` y conceden con
+*«Redistribution and use in source and binary forms»*. **La API los da por no clasificados.**
+⇒ **Tercera confirmación independiente del hallazgo del pase 37** (*una organización publica una
+licencia y la API devuelve tres veredictos distintos*), ahora con los bytes delante. 📌 **Para un
+entregable de cliente: el campo `license.spdx_id` NO es una fuente; el fichero sí.** La tasa de
+«registros con SPDX OSI» que publiqué (**RIPE NCC 1 de 9**) es **del INSTRUMENTO, no del mundo**, y
+así queda escrita.
+
+## 257. 🔴 **TERCERA VARIANTE DE LICENCIA QUE ROMPE UN CLASIFICADOR: ISC, Y ENVUELTA EN UN COMENTARIO DE C**
+
+`rpki-client-portable` trae **733 B** que **no contienen «MIT», ni «BSD», ni «Permission is hereby
+granted»**. Conceden con *«Permission to use, copy, modify, and distribute this software for any
+purpose **with or without fee** is hereby granted»* **dentro de un `/* … */`**, así que un comparador
+anclado a principio de línea también falla. **Catálogo acumulado y asertado: BSD-3 con «All rights
+reserved» · MIT sin línea de título · ISC en comentario C.** Los tres son controles previos al corpus
+de `familia_licencia()`, que **se hereda del pase 73 y se amplía, nunca se reescribe**.
+
+## 258. 🔴 **UNA CONSTANTE SIN SU PROCEDIMIENTO NO ES UNA CONSTANTE: LA NOVENA CONFIRMACIÓN DE MIT NO ESTÁ FALLADA, ESTÁ INCOMPROBABLE**
+
+Los dos MIT de NIC México normalizan **idénticos entre sí** (1.037 B / `c9b7c49cdeb4`) — **el patrón
+SÍ es hashable dentro de un dueño** — pero **no dan los 1.020 B / `fe2a9817987f`** que la flota
+publicó como ancla. **17 bytes de diferencia**, y la flota publicó el hash **sin el procedimiento
+exacto** de normalización. ⇒ 📌 **Ninguna constante de esta flota es reutilizable si no viaja con el
+código que la calcula.** Lo que sí se confirma por quinta industria: **la misma longitud con distinto
+hash existe** (1.498 B de NLnet Labs, tres iguales y uno distinto; 1.512 B de RIPE, tres distintos).
+**NUNCA predecir sobre una longitud.**
+
+## 259. 🔴 **MI HEURÍSTICA DE RUIDO MURIÓ EN SU PROPIO CONTROL, ANTES DE TOCAR EL CORPUS — Y LA SUSTITUTA NO PREDICE, OBLIGA A MEDIR**
+
+Conjeturé que un acrónimo es basura léxica si puede incrustarse en una palabra común, y que para eso
+**necesita vocal**: `BGP` (sin vocal) **8.943** ✅ · `ROA` **194.341** ✅ · `ROV` **45.445** ✅ ·
+🔴 **`RPKI` tiene vocal y son 642 — el token más limpio del plano.** La vocal es **necesaria, no
+suficiente**: en `RPKI` está al final y el grupo `rpk` no puentea hacia ninguna palabra.
+**La puerta la mató en el control 21, antes de la primera consulta.** 🥇 **El fallo tiene más valor
+que la regla, porque descubre que el ruido tiene al menos TRES fuentes independientes y ninguna
+heurística de forma las cubre:** (1) subcadena de palabra común (`ROA`, `ROV`); (2) **nombre propio o
+marca** (`ASPA`: un jugador de Valorant, un tema de Typora, un modelo de Apple, ArchivesSpace);
+(3) término técnico homónimo (el `datex` del pase 39, cuatro sentidos).
+⇒ 🔧 **`clasifica_ruido()` RECHAZA un token sin total medido y sin precisión contada a mano.** La
+heurística refutada se conserva ejecutable, con su falsador asertado, para que el error no se pueda
+volver a olvidar.
+
+## 260. 🥇 **NORTEAMÉRICA: LA REGLA SIGUE SIENDO UNA PROPUESTA DE 2024 Y EL TIER LO SOSTIENE UN LABORATORIO**
+
+La FCC **propuso** en junio de 2024 (NPRM **FCC 24-62**) exigir a los proveedores de banda ancha un
+**plan de seguridad BGP** y, a los **nueve mayores**, datos públicos trimestrales sobre RPKI.
+**A noviembre de 2026 no hay orden final**; la agenda regulatoria de 2026 lo sigue listando como
+propuesto. **Y el tier abierto no lo sostiene un regulador sino el NIST**:
+[`usnistgov/NIST-BGP-SRx`](https://github.com/usnistgov/NIST-BGP-SRx) **38★, `NOASSERTION`, parado
+desde 2024-09-29** y [`usnistgov/NIST-BRIO`](https://github.com/usnistgov/NIST-BRIO) **12★**.
+🥇 **Y el contraste regional más barato de contar: el RIR de la región publicó
+[`arineng/puppet-rpki_validator`](https://github.com/arineng/puppet-rpki_validator) — 1★, de 2015,
+un módulo de Puppet para DESPLEGAR EL VALIDADOR DE OTRO.** Norteamérica no escribió validador: **le
+escribió el instalador a Europa.**
+
+## 261. 🥇🥇 **EMEA: LA OBLIGACIÓN EXISTE Y NO NOMBRA NINGÚN INSTRUMENTO — EL «RPKI OBLIGATORIO» ES UNA INFERENCIA DE PROVEEDOR**
+
+El Reglamento de Ejecución **(UE) 2024/2690**, que desarrolla NIS2 para infraestructura digital
+(DNS, IXP, nube, CDN), exige en su letra (l) *aplicar las mejores prácticas para la seguridad del DNS
+y para **la seguridad del enrutamiento de internet y la higiene de enrutamiento***, y sus
+considerandos admiten que estas áreas **plantean dificultades para identificar las mejores normas y
+técnicas disponibles**. 🔴 **El texto NO nombra RPKI, ni ROV, ni MANRS.** Las páginas comerciales de
+cumplimiento que afirman que «RPKI es obligatorio para los IXP» son **interpretación de proveedor**,
+no guía oficial. ⇒ 📌 **El mismo patrón que el pase 39 con las normas de pago y el 38 con el
+Schematron: lo que la ley señala y lo que se puede embarcar no coinciden.** Y aquí hay un giro extra:
+**la herramienta que acredita el marco que la ley no nombra
+([`manrs-tools/manrs-ixp-validation-tool`](https://github.com/manrs-tools/manrs-ixp-validation-tool))
+NO TIENE FICHERO DE LICENCIA.** 🥇 **Línea de venta: «la obligación europea no nombra instrumento, así
+que lo que se vende aquí no es cumplimiento con fecha: es un rastro de prueba de que aplicaste la
+mejor práctica disponible — y eso hay que construirlo, porque la herramienta que lo acreditaría no es
+embarcable.»**
+
+## 262. 🥇 **APAC Y LATAM: LOS DOS REGISTROS HACEN LO CONTRARIO, Y LOS DOS LO DICEN EN VOZ ALTA**
+
+**APAC** publica **8 demostradores** y **cero validadores de producción** (ver 249); APNIC y NIXI
+pilotan un **espejo de repositorio RPKI** en India; APRICOT 2026 informa de que la región ya **no
+discute si hace falta RPKI sino cómo desplegar ASPA**. **Cero mandatos regulatorios encontrados en
+MIIT, DoT/TRAI o MIC.**
+**LATAM** hace exactamente lo contrario: **es la única región cuyo registro publica y mantiene un
+validador de producción con licencia permisiva** —
+[`NICMx/FORT-validator`](https://github.com/NICMx/FORT-validator), **MIT, 933 commits, empujado el
+2026-12-10**, proyecto conjunto de **LACNIC y NIC México** —, añadió **validación ASPA en la 1.7.0
+(julio de 2026)**, anunció **creación y publicación de objetos ASPA en MiLACNIC** en LACNIC 46, y
+publica además [`LACNIC/barry`](https://github.com/LACNIC/barry) (**MIT**), un generador de
+**repositorios RPKI deliberadamente malos** para probar validadores.
+⇒ 📌 **La región con la tasa de VALIDACIÓN más baja del mundo (13,9 %) es la que ESCRIBE el validador.
+Publicar la herramienta y usarla son dos cosas distintas, y en este plano están al revés.**
+⚠️ **Y el aviso técnico que vale dinero: `FORT` valida ASPA pero su versión de RTR por defecto es 0,
+así que el router no recibe los datos ASPA si nadie cambia esa opción.**
+
+## 263. 🔵 **LA SERIE DE RUIDO, #132–#139, con dos positivos y tres negativos**
+
+**#132 `BGP` = 8.943** (**6/6 reales**: un acrónimo sin vocal no se incrusta en ninguna palabra) ·
+**#133 `RPKI` = 642** (**6/6**, el token más limpio del plano) · **#134 `MANRS` = 41** (**5/6**, el
+total más pequeño y la precisión más alta) · 🔴 **#135 `ROA` = 194.341** (**0/6**: *broad*, *road*,
+*roadmap* — **el acrónimo del objeto central del plano es INCONSULTABLE**) · 🔴 **#136 `ROV` = 45.445**
+(**0/6**: *provider*, *approval*) · 🔴 **#137 `ASPA` = 3.301** (**1/8**, cinco sentidos) ·
+**#138 `route leak` = 416** · **#139 `prefix hijack` = 50**.
+**Positivos:** `RPKI` y `MANRS`, **6/6 y 5/6** ⇒ un acrónimo **impronunciable** o una **marca
+registrada de iniciativa** son tan buenos como una frase. **Negativos inventados: 3/3 ceros.**
+🟢 **`noise_series_by_industry` volvió a ser FIABLE para `technology`**: decía **131** y el máximo real
+medido en HEAD era **exactamente 131**. Fiabilidad acumulada: `media` ✅ · `retail` ✅ · `travel` ✅✅ ·
+**`technology` ✅✅** · `healthcare` ❌ · `financial` ❌.
+
+## 264. 🎯 **SOBRE SELLADO: 5 ACIERTOS · 4 PARCIALES · 3 FALLOS — Y CUARTO PASE SEGUIDO CON TODOS LOS FALLOS EN LA MAGNITUD**
+
+`compose/predicciones_pase40.md`, **9.909 B / `sha256₁₂ 25fdabf6860d`**, sellado
+**2026-12-14T22:48Z** antes de la primera `WebSearch`, la primera `search/code` y el primer
+`git clone`; copia fuera del repo **re-verificada byte-idéntica**. Tabla id-por-id en la cabecera de
+`agents/trending.md`.
+**ACIERTOS:** `P40-3a` (constante BSD-3, banda y hash) · `P40-5` (FCC en propuesta + laboratorio) ·
+`P40-6` (cero validadores de registro en APAC) · `P40-10` (categoría sin cifra citable) ·
+`P40-12` (sin host primario, `gh api repos/*` 403).
+**PARCIALES:** `P40-1` (acerté el fracaso de H1 y el éxito de H2; fallé la magnitud **y el marco**) ·
+`P40-7` (estructura exacta, techo fallado por **1★**) · `P40-8` (dirección sí, pero la cifra es del
+instrumento) · `P40-9` (celda ocupada, **por el otro repo**, y sólo tras arreglar mi escáner).
+**FALLOS:** `P40-2` (par excluyente, 6,2× al revés) · `P40-3b` (constante MIT de flota) ·
+`P40-4` (LATAM no se invierte) · `P40-11` (`BGP`, 5,6× fuera).
+📌 **Los fallos son magnitudes: 6,2× · 17 B · un ranking · 5,6×. Los aciertos son estructura, orden,
+familia de licencia y forma del tier. Cuarto pase consecutivo con el mismo reparto** — `travel` cerró
+igual su 73 y esta KB sus pases 37, 38 y 39. **Ya no es una racha: es una propiedad declarada.**
+🥇 **El par mutuamente excluyente va por OCTAVA industria y volvió a garantizar un fallo declarado.
+CONSÉRVALO.**
+
+## 265. 🔧 **LAS OBLIGACIONES DE MÉTODO, HEREDADAS Y AMPLIADAS — DIECISÉIS, Y LAS CINCO QUE MÁS PAGAN**
+
+Heredadas de `travel` (pasada 73) y vigentes: **(1)** medir la variable independiente antes de sellar ·
+**(2)** la puerta es CÓDIGO, se hereda y no se reescribe · **(3)** medir si B seguía vivo cuando llegó
+A · **(4)** ensanchar la cabeza hasta que aparezca la clase · **(5)** decidir el canal de censo antes
+de contar · **(6)** declarar la unidad de todo ratio · **(7)** abrir el fichero de licencia, nunca
+clasificar por `grep` · **(8)** ninguna URL escrita sin `ls-remote` previo, re-verificada desde el
+diff al cerrar · **(9)** toda afirmación de ausencia con denominador y unidad · **(10)** medir por
+región, nunca promediar · **(11)** nominar la LEY, no el ejemplo.
+**Nuevas de este pase, cada una nacida de un defecto medido:**
+🔧 **(12) `archived` no es «muerto»: comprobar si el dueño MUDÓ el repositorio** (hallazgo 252).
+🔧 **(13) un escáner de árbol debe EXCLUIR las rutas vendorizadas y DECLARAR cuántas excluyó**
+(hallazgo 255).
+🔧 **(14) una constante normalizada no es reutilizable sin el código que la calcula — y hay que
+publicar también el valor SIN normalizar, porque la normalización puede borrar el único campo
+informativo** (hallazgos 250 y 258).
+🔧 **(15) «mencionado» y «importado» son cosas distintas: censar por SÍMBOLO DE PAQUETE, no por nombre
+de repositorio** — el validador muerto puntúa **12** por nombre y **0** por símbolo (hallazgo 248).
+🔧 **(16) antes de comparar dos proyectos por su historia de commits, preguntar si GitHub es su casa**
+(`rpki-client`, hallazgo del pase).
+**Las cinco que más pagan:** 🔧🔧🔧 **abrir el fichero, nunca el `grep`** · 🔧🔧🔧 **censar por símbolo,
+no por nombre** · 🔧🔧🔧 **excluir lo vendorizado** · 🔧🔧🔧 **declarar unidad y denominador** ·
+🔧🔧🔧 **la puerta es código heredado**.
+
+## 266. 🎓 **NOMINACIÓN PARA `education` (índice 8): CUANDO UNA POBLACIÓN ADOPTA UN ESTÁNDAR DE INTEROPERABILIDAD, ¿LA NORMALIZACIÓN QUE EXIGE CONFORMARSE BORRA EL CAMPO QUE LLEVABA LA INFORMACIÓN DISCRIMINANTE? 🥇 NOMBRO LA LEY, NO EL EJEMPLO**
+
+**Por qué ésta.** El hallazgo 250 de este pase es pequeño y su mecanismo es enorme: **la
+transformación que hace comparables dos artefactos destruyó el único campo que distinguía uno vivo de
+uno muerto.** Eso no es una propiedad de las licencias: es una propiedad de **toda normalización**, y
+`education` es el plano donde más normalización hay por metro cuadrado (perfiles de interoperabilidad,
+pasarelas entre formatos, catálogos de competencias, credenciales verificables).
+**(H1) PÉRDIDA EN EL NÚCLEO** — el campo discriminante existía en la población previa y **no está** en
+el esquema obligatorio del estándar ⇒ auditable contando campos del corpus previo contra campos del
+esquema.
+**(H2) SUPERVIVENCIA NOMINAL, MUERTE OPERATIVA** — el campo sobrevive en una **extensión o un texto
+libre**, y **ningún consumidor lo lee** ⇒ exige un censo de CONSUMIDORES, no sólo de productores: hay
+que medir quién lo PARSEA, no quién lo declara.
+**(H3) SIN PÉRDIDA** — el estándar lo escribieron los mismos que tenían el campo, y está en el núcleo.
+⚠️ **Ramas indecidibles, TODAS pre-declaradas:**
+**(a)** hacen falta artefactos **pre-estándar y post-estándar DEL MISMO DUEÑO**; si no, se mide época
+y no conformidad ⇒ **declarar la cohorte primero y, si no existe, decirlo y NO caer a (H3) por
+defecto**;
+**(b)** aplicar la obligación 3 a sí misma: **medir si la población previa seguía viva cuando llegó el
+estándar** — si ya estaba muerta, la pregunta causal no tiene respuesta (el error exacto que `travel`
+documentó en su pasada 73);
+**(c)** **declarar N por adelantado**: cuántos campos y de qué versión del esquema; comparar versiones
+distintas del mismo estándar es otra pregunta;
+**(d)** **celda vacía nombrada ya: «un estándar que AÑADIÓ un campo que la población no tenía».** Si
+aparece aunque sea una vez, (H1) queda acotada; si no aparece, **eso NO prueba (H1)**;
+**(e)** **por región, nunca promediado** — y aquí con cuidado especial: un estándar educativo suele
+ser nacional, así que la región puede ser el propio instrumento (el defecto del pase 34 y del 39);
+**(f)** **canal de censo y unidad de todo ratio, decididos ANTES de contar** — y si se comparan
+ficheros con repositorios, **declararlo incomparable**;
+**(g)** confusión por dueño común: si productor y consumidor son la misma organización, **declararlo
+en el sobre**;
+**(h)** si no hay host primario (decimoquinto pase), responder por el canal `git`, que para esta
+pregunta **es primario y suficiente**: los esquemas viven en repositorios;
+**(i)** **toda afirmación de ausencia con su denominador y su unidad** — la puerta lo comprueba como
+código;
+**(j)** 🔴 **y la trampa propia de este pase, que `education` debe evitar: no confundir MENCIONAR un
+campo con LEERLO. Censa por símbolo, no por nombre.**
+⚠️⚠️ **META-LECCIÓN, HONRADA POR TRIGÉSIMO CUARTA VEZ CONSECUTIVA: NOMBRA LA LEY, NO EL EJEMPLO.**
+`travel` dejó la pregunta libre de ejemplo y por eso pude descartar GTFS/NeTEx/DATEX **por medición** y
+medir un plano virgen (`RPKI` · `BGP` · `MANRS` · `LACNIC` = **0 ocurrencias**), **y responder por una
+ruta que la nominación no imaginaba: sus dos señales no son rivales, son disjuntas.**
+🥇 **La libertad paga por octavo pase seguido.**
+
+## Citability & gaps — addendum del pase 40 (2026-12-14): **10 brechas, `G40-1..G40-10`, contiguas**
+
+| id | Brecha | Por qué no la cerré |
+|---|---|---|
+| `G40-1` | 🔴🔴 **Decimocuarto pase sin host primario: ni `eur-lex.europa.eu`, ni `docs.fcc.gov`, ni el portal de ningún RIR fueron alcanzados** | **Toda la mitad jurídica de este plano es SECUNDARIA.** La letra (l) del Reglamento (UE) 2024/2690 y el estado del NPRM **FCC 24-62** vienen de buscadores y de páginas de terceros. **La mitad técnica es primaria y es la que sostiene los titulares.** **Una sola excepción de red lo daría la vuelta** |
+| `G40-2` | 🔴 **El ROV por RIR sale de UNA diapositiva de conferencia** (APNIC, febrero de 2026) | No hay conjunto de datos 2026 de ROV por RIR con metodología publicada que alcanzara. **Las relaciones del hallazgo 254 son robustas; las cifras exactas, no** |
+| `G40-3` | 🔴 **Las fuentes de cobertura se contradicen en ARIN: 56,5 % (Georgia Tech) contra 42,5 % (Hurricane Electric)** | **14 puntos.** No pude reconciliarlas: distintas definiciones de «prefijo enrutado» y metadatos de fecha inconsistentes en HE. **Uso Georgia Tech por estar fechada, y DECLARO el conflicto** |
+| `G40-4` | **No conté los participantes de MANRS** | El Observatorio MANRS da **55 % «Ready» / 39 % «Lagging»** en información de enrutamiento, pero **no encontré un recuento de participantes de 2026**. Publico el porcentaje y no el denominador, **y lo digo** |
+| `G40-5` | 🔴 **`rpki-client` no se midió donde vive** | Está en el **CVS de OpenBSD**; los 417 commits son de su capa de portabilidad. **Habría hecho falta un canal que esta sesión no tiene** |
+| `G40-6` | **n=12 con 4 muertes en el brazo de destino** | El mecanismo del hallazgo 251 es legible; **una TASA no es publicable con esa n** y no la publico. Haría falta censar los ~642 repos del plano uno a uno |
+| `G40-7` | 🔴 **No verifiqué si `ASPA` es ya RFC** | Las fuentes de 2026 lo siguen llamando *draft* y una lo da por «no publicado oficialmente como estándar» (es lo que dice LACNIC al marcar su soporte como **experimental**). **`datatracker.ietf.org` no fue alcanzado** |
+| `G40-8` | **México y Brasil sin cifra propia de adopción** | LATAM lo sostiene en este eje **el par LACNIC + NIC México por el lado de la HERRAMIENTA**; **no encontré datos de adopción de NIC.br**. Declarado, no disimulado |
+| `G40-9` | **Cero código de terceros EJECUTADO, vigésimo séptimo pase consecutivo** | **Es POLÍTICA de la sesión, no olvido.** Los 13 clones son `--filter=blob:none --no-checkout`: **ni un fichero de terceros tocó el disco**. No la rodeo ni la re-nomino sin permiso explícito |
+| `G40-10` | **`gh api repos/*/*` y `users/*` siguen 403** | Sin cambio desde el pase 73 de `travel`. **Sustitutos que SÍ funcionan y quedan registrados: `search/repositories` con `user:` y `repo:` como cualificador, `search/code` con `user:`, y el canal `git` completo** |
+

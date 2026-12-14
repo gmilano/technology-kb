@@ -1,7 +1,7 @@
 ---
 industry: technology
 region: Global
-updated: 2026-12-13
+updated: 2026-12-14
 ---
 
 # 🏭 Verticales de partida — Technology
@@ -1391,3 +1391,44 @@ ejecución abierta NO está disponible** — 6 de las 7 cabezas son GPL. Las sal
 `EthernetIp*` (Apache-2.0) y `open62541` (MPL-2.0, copyleft de fichero), **(2)** mantener el GPL en
 un proceso separado con frontera de proceso, o **(3)** vender servicio y expediente en vez de
 binario. **Las tres son defendibles; elegir tarde no lo es.**
+
+## Pase 40 (2026-12-14) — verticales del plano de la **seguridad del origen de ruta**
+
+**El patrón «Odoo» de este plano tiene nombre y es `NetBox`**: un sistema de registro maduro,
+Apache-2.0, con API y plugins, que ya es la fuente de verdad de la red — **y encima del cual la capa
+de IA se pone sin pedir permiso a nadie**. **6/6 URL verificadas vivas con `git ls-remote`.**
+
+### 🏭 Plataformas de FUENTE DE VERDAD — reales, maduras, personalizables
+
+| Plataforma | Repo | Licencia | ★ | Nacida | Último empuje | Por qué es la base |
+|---|---|---|---|---|---|---|
+| **NetBox** | [`netbox-community/netbox`](https://github.com/netbox-community/netbox) | **Apache-2.0** | **22.096** | 2016-02-29 | **2026-12-14** | 🥇 El Odoo de la red: IPAM + DCIM + API + plugins. **Dos órdenes de magnitud por encima de todo el plano RPKI junto** |
+| **Nautobot** | [`nautobot/nautobot`](https://github.com/nautobot/nautobot) | **Apache-2.0** | 1.660 | 2021-02-19 | **2026-12-14** | Bifurcación de NetBox orientada a automatización: *Jobs*, GraphQL, Golden Config |
+| **Peering Manager** | [`peering-manager/peering-manager`](https://github.com/peering-manager/peering-manager) | **Apache-2.0** | 581 | 2017-08-15 | 2026-12-13 | Fuente de verdad **de las sesiones BGP**: es el sitio exacto donde se decide a quién se filtra |
+| **IXP Manager** | [`inex/IXP-Manager`](https://github.com/inex/IXP-Manager) | 🟠 **GPL-2.0** | 437 | 2011-05-24 | **2026-12-14** | Gobierna el *peering* de **más de 250 puntos neutros**. Genera la configuración del servidor de rutas, que es donde muerde NIS2 |
+| **ARouteServer** | [`pierky/arouteserver`](https://github.com/pierky/arouteserver) | 🟠 **GPL-3.0** | 319 | 2017-01-30 | **2026-12-14** | Construye **y prueba** configuraciones de servidor de rutas con filtros RPKI/IRR |
+| **MANRS IXP validation tool** | [`manrs-tools/manrs-ixp-validation-tool`](https://github.com/manrs-tools/manrs-ixp-validation-tool) | 🔴 **SIN LICENCIA** | 6 | 2020-09-24 | 2026-08-10 | Valida que el filtrado de un IXP cumple MANRS. **La herramienta que acredita el marco que el regulador europeo no nombra — y no se puede embarcar** |
+
+### 🧩 La composición que vende el plano
+
+**El hueco no está en validar: está en EXPLICAR.** Un validador dice `INVALID` y un router filtra.
+**Nadie en esta lista dice *por qué* ni *qué pasa si lo arreglas*.** La pila completa, toda con
+licencia leída:
+
+1. **Fuente de verdad** → `NetBox` (Apache-2.0) o `Peering Manager` (Apache-2.0) — el inventario de
+   prefijos, AS y sesiones que ya existe en el cliente.
+2. **Validación** → `routinator` (BSD-3) o `FORT-validator` (MIT) — **ambas embarcables en producto
+   cerrado**, y FORT es la única de un registro.
+3. **Vigilancia** → `BGPalerter` (BSD-3) — detecta el secuestro en tiempo real.
+4. **Capa agéntica** → `bird-mcp` (MIT) contra el demonio, `peerglass` (MIT) contra los 5 RIR.
+5. **Lo que hay que escribir, porque no existe** → el agente que, ante un `INVALID`, **cruce el
+   inventario de NetBox con el ROA que falta y redacte el cambio** — con revisión humana, porque un
+   filtro mal puesto es un corte de servicio.
+
+⚠️ **Dos avisos de embarque, medidos:** (1) **la capa que APLICA el filtro es GPL** (`frr`, `bird`,
+`IXP Manager`, `ARouteServer`) mientras **la que DECIDE es permisiva** — la frontera de licencia cae
+justo en medio de la arquitectura, y conviene dibujarla en la propuesta; (2) **`FORT` valida ASPA
+desde la 1.7.0 (julio de 2026) pero su versión de RTR por defecto es 0**, así que **el router no
+recibe los datos ASPA si nadie cambia esa opción** — es el tipo de ajuste que un cliente da por hecho
+y no está hecho.
+

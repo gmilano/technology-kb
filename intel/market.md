@@ -1,7 +1,7 @@
 ---
 industry: technology
 region: Global
-updated: 2026-12-13
+updated: 2026-12-14
 ---
 
 # 🗺️ Mapa de mercado — Technology
@@ -1436,6 +1436,41 @@ comprador no tiene reloj; lo que tiene es **exposición a litigio y a inspecció
 el **rastro de prueba** — y la pieza que lo hace, `worldflux/safety-gate-action` (MIT, puerta de CI
 sobre trazas `.mcap`), es **la más transferible del plano a Norteamérica precisamente porque no cita
 ninguna norma de pago**: comprueba comportamiento, no conformidad documental.
+
+#### Pase 40 (2026-12-14) — **seguridad del origen de ruta: la región que PEOR publica y MEJOR filtra, y cuyo RIR le escribió el instalador a Europa**
+
+**La cifra que ordena la región, y es contraintuitiva.** Cobertura de ROA sobre prefijos IPv4:
+🔴 **ARIN 56,5 %, la ÚLTIMA de los cinco RIR** (Observatorio RPKI de Georgia Tech, instantánea
+2026-11-01; **Hurricane Electric da 42,5 %, 14 puntos de conflicto sin reconciliar**). Validación
+(ROV): 🥇 **ARIN 61,3 %, la PRIMERA del mundo** (diapositiva de APNIC, febrero de 2026, grado B−).
+⇒ 📌 **Norteamérica apenas publica y es la que más filtra. Una propuesta que hable de «adopción de
+RPKI en Norteamérica» sin decir de qué lado del contrato habla dirá lo contrario de lo que cree**
+(`Receta 91`).
+
+**Regulación: sigue siendo una propuesta de hace dos años y medio.** La FCC abrió en junio de 2024 el
+**NPRM FCC 24-62**: plan confidencial de seguridad BGP para todo proveedor de banda ancha y **datos
+públicos trimestrales sobre RPKI sólo para los nueve mayores**. **A noviembre de 2026 no hay orden
+final** y la agenda regulatoria de 2026 lo mantiene como propuesto. ⇒ **no hay fecha que vender**;
+lo que se vende es **preparación ante una regla anunciada** y **defendibilidad**.
+
+**Código de la región: lo sostiene un laboratorio, no un regulador ni un operador.**
+[`usnistgov/NIST-BGP-SRx`](https://github.com/usnistgov/NIST-BGP-SRx) **38★, `NOASSERTION`, parado
+desde 2024-09-29** · [`usnistgov/NIST-BRIO`](https://github.com/usnistgov/NIST-BRIO) **12★**.
+🥇 **Y el dato que más dice de la región: su RIR publicó
+[`arineng/puppet-rpki_validator`](https://github.com/arineng/puppet-rpki_validator) — 1★, de 2015, un
+módulo de Puppet para DESPLEGAR EL VALIDADOR DE OTRO.** ARIN no escribió validador: **le escribió el
+instalador a Europa.**
+**Lo que sí es de aquí y es grande:** Cloudflare — [`isbgpsafeyet.com`](https://github.com/cloudflare/isbgpsafeyet.com)
+(**MIT**, 333★) y el despliegue de **ASPA en toda su red**; ARIN habilitó **publicación de ASPA en su
+portal en enero de 2026**. 🔴 Pero sus dos piezas de código, [`gortr`](https://github.com/cloudflare/gortr)
+y [`cfrpki`](https://github.com/cloudflare/cfrpki), **están archivadas desde 2024-02-29** y las
+continúa la comunidad en [`bgp/stayrtr`](https://github.com/bgp/stayrtr).
+
+**Oportunidad, concreta:** el operador norteamericano **ya filtra y no publica**. El encargo no es
+desplegar un validador: es **ordenar el inventario de prefijos y emitir los ROA que faltan** — y eso
+es exactamente un proyecto de fuente de verdad (`NetBox`, Apache-2.0) con un agente que cruce el
+inventario contra los ROA existentes. **Mercado accesible sin esperar a la FCC.**
+
 
 ### EMEA
 
@@ -3019,6 +3054,45 @@ no verificado de forma independiente, y del mercado adyacente — no del plano.*
 comprador tiene un reloj. Y la ventana es ahora: a T−6 semanas **nadie ha ganado** (techo 9★) y el
 plazo **garantiza la demanda**.
 
+#### Pase 40 (2026-12-14) — **seguridad del origen de ruta: la obligación existe, NO nombra ningún instrumento, y la herramienta que la acreditaría no tiene licencia**
+
+**La región que mejor publica.** Cobertura de ROA IPv4: 🥇 **RIPE 82,1 %, la primera**; **AFRINIC
+73,4 %** (Georgia Tech, 2026-11-01). Validación: **RIPE 35,3 % · AFRINIC 27,4 %** — por encima de APAC
+y LATAM, por debajo de ARIN.
+
+**El texto vinculante, y su silencio.** El **Reglamento de Ejecución (UE) 2024/2690** (17-10-2024),
+que desarrolla **NIS2** para infraestructura digital (DNS, **IXP**, nube, CDN), exige en su letra (l)
+*aplicar las mejores prácticas para la seguridad del DNS y para la seguridad del enrutamiento de
+internet y la higiene de enrutamiento del tráfico que entra y sale de la red*; sus considerandos
+reconocen que estas áreas **plantean dificultades específicas para identificar las mejores normas y
+técnicas disponibles**. 🔴 **No nombra RPKI. No nombra ROV. No nombra MANRS.** Las páginas comerciales
+que venden «RPKI obligatorio para IXP» son **interpretación de proveedor**; la guía técnica de ENISA
+recomienda, no obliga. ⚠️ **Grado C: el Diario Oficial no fue alcanzado en esta sesión** (`G40-1`).
+⇒ 📌 **Mismo patrón que el pase 39 (norma de pago) y el 38 (Schematron sin licencia): lo que la ley
+señala y lo que se puede embarcar no coinciden.** Y el giro: **la herramienta que acredita el marco
+que la ley no nombra,
+[`manrs-tools/manrs-ixp-validation-tool`](https://github.com/manrs-tools/manrs-ixp-validation-tool),
+NO TIENE FICHERO DE LICENCIA** (6★, empujada 2026-08-10).
+
+**El código del mundo está aquí, y es el mejor del plano.** NLnet Labs (Países Bajos):
+[`routinator`](https://github.com/NLnetLabs/routinator) **BSD-3, 592★, 2.568 commits** ·
+[`krill`](https://github.com/NLnetLabs/krill) **MPL-2.0, 374★** ·
+[`rpki-rs`](https://github.com/NLnetLabs/rpki-rs) **BSD-3, 1.090 commits**. RIPE NCC:
+[`rpki-core`](https://github.com/RIPE-NCC/rpki-core), **el back-end que el RIR EJECUTA**, y
+[`rpki-commons`](https://github.com/RIPE-NCC/rpki-commons), **1.703 commits y 21 estrellas**, que es
+el código que firma los ROA del continente. CZ.NIC: [`bird`](https://github.com/CZ-NIC/bird).
+🔴 **Y el cementerio, en la misma estantería:** los dos validadores de RIPE NCC
+([`rpki-validator`](https://github.com/RIPE-NCC/rpki-validator) y
+[`rpki-validator-3`](https://github.com/RIPE-NCC/rpki-validator-3)) **archivados el mismo día,
+2021-07-15**. El RIR dejó de mantener la herramienta **y siguió manteniendo el servicio**.
+
+**Oportunidad, concreta:** el IXP y el proveedor de nube europeos necesitan **un expediente de «mejor
+práctica aplicada»** porque la norma no les da una lista que marcar. Eso es un entregable de
+consultoría puro: **inventario, política de filtrado, evidencia continua y trazabilidad de incidentes
+del artículo 23** — construido sobre `ARouteServer` (GPL-3.0) e `IXP Manager` (GPL-2.0) **operados**,
+no embarcados, con la capa de informe escrita de cero porque **la que existe no es embarcable**.
+
+
 ### APAC
 
 > **Actualización del pase 10 (2026-11-23) — el mapa regulatorio, por país y con fechas.**
@@ -4377,6 +4451,39 @@ MOEL/KOSHA fue alcanzado. India no se sondeó en este eje.** Todo lo de arriba e
 necesita el expediente europeo, y ya tiene cultura de certificación de tercero (CCC). La pieza
 `Sistema-automodel` demuestra que la demanda existe y que **se resuelve generando la entrada de la
 herramienta europea**, no construyendo una local.
+
+#### Pase 40 (2026-12-14) — **seguridad del origen de ruta: la región que mejor publica y menos filtra, y cuyo registro sólo publica DEMOSTRADORES — y lo escribe en el nombre**
+
+**Las dos cifras, y su contradicción.** Cobertura de ROA IPv4: **APNIC 80,1 %, segunda del mundo**, con
+**IPv6 al 90,8 %, la primera** (Georgia Tech, 2026-11-01). Validación: 🔴 **APNIC 13,2 %, la ÚLTIMA**
+(APNIC, febrero de 2026). ⚠️ **Y una división interna brutal que no se puede promediar: Asia oriental
+31 % de cobertura IPv4 contra Asia meridional 89,9 % y Sudeste asiático ≈92,4 %** — tres regiones
+dentro de una.
+
+**Regulación: ninguna encontrada.** 🔴 **Cero mandatos de RPKI o BGP de MIIT (China), DoT/TRAI (India)
+o MIC (Japón)** en las búsquedas de este pase. ⚠️ **Ausencia con su denominador: cuatro sondas
+regulatorias, cuatro ceros; no es prueba de inexistencia, es ausencia de evidencia alcanzable y así
+queda declarada** (`G40-1`). Lo que sí hay es **coordinación**: APNIC y **NIXI** pilotan un **espejo de
+repositorio RPKI en India**, y APRICOT 2026 informa de que la región **ya no discute si hace falta
+RPKI sino cómo desplegar ASPA**. APNIC tenía previsto habilitar ASPA **para final del segundo
+trimestre de 2026**.
+
+🥇🥇 **El hallazgo de método de la región, y vale para cualquier vertical.**
+[`APNIC-net`](https://github.com/APNIC-net) tiene **8 repositorios de RPKI y los 8 llevan `-demo` en el
+nombre**: [`rpki-rtr-demo`](https://github.com/APNIC-net/rpki-rtr-demo) (empujado **2026-12-13**),
+[`rpki-aspa-demo`](https://github.com/APNIC-net/rpki-aspa-demo), `rpki-rsc-demo`,
+`rpki-aspa-verification-demo`, `rpki-erik-demo`, `rpki-signed-tal-demo`, `rpki-rta-demo`,
+`rpki-mft-number-demo`. **Todos BSD-3-Clause. Techo 5★. Cero validadores de producción.**
+⇒ 📌 **El registro de APAC no publica producto: publica demostradores de especificación, y es honesto
+al punto de decirlo en el nombre del repositorio.** Para un cliente: **estos repos son excelentes para
+entender un objeto RPKI nuevo y NO son una base de producto.**
+
+**Oportunidad, concreta:** la región **ya tiene los ROA y no filtra**. El encargo aquí es el inverso
+del norteamericano: **desplegar y operar la validación** (`routinator` BSD-3 o `FORT` MIT +
+`stayrtr` BSD-3) **con la gestión del riesgo de corte por delante** — que es la razón real del 13,2 %.
+Y, con la división interna medida, **la oferta no es «APAC»: es Asia oriental, que va 60 puntos por
+detrás de sus vecinas en cobertura y es donde está el trabajo.**
+
 
 ### LATAM
 
@@ -5943,6 +6050,49 @@ herramientas y ningún usuario.
 ⚠️ **Brecha (`G39-11`): México NO se sondeó** (`NOM-004-STPS`). **En este eje LATAM la sostiene
 Brasil sola**, igual que APAC la sostuvo Australia sola en el pase 54 de `travel`.
 
+#### Pase 40 (2026-12-14) — **seguridad del origen de ruta: la única región cuyo REGISTRO escribe y mantiene el validador, con licencia permisiva — y la que menos valida del mundo**
+
+🔴 **La predicción de este pase falló aquí, y conviene que quede escrito.** `P40-4` predijo la tercera
+inversión consecutiva de LATAM, con LACNIC primera en adopción. **No lo es:** cobertura de ROA IPv4
+**LACNIC 74,5 %**, cuarta de cinco (RIPE 82,1 · APNIC 80,1 · LACNIC 74,5 · AFRINIC 73,4 · ARIN 56,5);
+validación **13,9 %, penúltima** (Georgia Tech 2026-11-01 y APNIC 2026-02). ⇒ 📌 **La inversión de
+LATAM es propiedad de CIERTOS planos — deber jurídico antiguo y coercitivo —, no de la región. Dos
+pases seguidos no hacen una ley.**
+
+🥇🥇 **Pero la región gana otra cosa, y es la más vendible del plano entero: es la ÚNICA cuyo registro
+publica y mantiene un validador de producción con licencia permisiva.**
+[`NICMx/FORT-validator`](https://github.com/NICMx/FORT-validator) — **MIT (1.067 B / `9c08e3428fe9`,
+leída por bytes), 65★, 933 commits, primer commit 2018-08-16, empujado 2026-12-10** — proyecto
+conjunto de **LACNIC y NIC México**, con el objetivo declarado de coordinar el despliegue de RPKI en
+América Latina y el Caribe. Añadió **validación de ASPA en la 1.7.0 (julio de 2026)**, LACNIC anunció
+**creación y publicación de objetos ASPA en MiLACNIC** en LACNIC 46 / LACNOG 2026, y **FORT 2.0** trae
+arquitectura modular y **más de 50 optimizaciones y correcciones**.
+Y además [`LACNIC/barry`](https://github.com/LACNIC/barry) (**MIT**, 3★, empujado 2026-10-30): un
+**generador de repositorios RPKI deliberadamente MALOS** para probar validadores. **Ningún otro
+registro del mundo publica una herramienta así.**
+**Comparación que cierra el punto, y está medida:** ARIN publicó un módulo de Puppet de 1★ para
+desplegar el validador de otro; RIPE NCC **archivó los suyos en 2021**; APNIC publica **8
+demostradores**; **NIC México lleva ocho años manteniendo uno de producción, MIT, con 933 commits.**
+
+⚠️ **El aviso técnico que vale dinero en un despliegue:** `FORT` valida ASPA **pero su versión de RTR
+por defecto es 0**, así que **el router no recibe los datos ASPA hasta que alguien cambia esa
+opción**. Es el tipo de ajuste que un cliente da por hecho y no está hecho.
+
+🔵 **Control intra-región del arco muerto, que es también el hallazgo de método.** El mismo NIC México
+tiene un brazo parado: la familia [`rdap-*`](https://github.com/NICMx/rdap-core) — **10 repositorios
+Apache-2.0, 2–13★, último empuje entre 2019 y 2023**. **Y la diferencia se lee en el primer commit:**
+el brazo vivo lo firma `ydahhrk@gmail.com` **sostenido ocho años**; el brazo muerto lo firman
+`david.alpuche@itesm.mx` y **`L00000185@L00000185L01.svcs.itesm.mx` — una matrícula en una máquina de
+campus del Tec de Monterrey.** ⇒ 📌 **El correo del cometedor en el primer commit dice más del destino
+de un repositorio que el nombre de la organización que lo firma**, confirmando `R73-6` de `travel`
+desde dentro de LATAM.
+
+**Oportunidad, concreta:** la región **escribe la herramienta y no la usa** (13,9 % de validación).
+El encargo es despliegue y operación — **y con una ventaja competitiva real: el validador es de la
+región, es MIT y se puede integrar en un producto cerrado.** Para una oferta de Globant, es el único
+sitio del mundo donde «seguridad de enrutamiento» y «tecnología de la región» son la misma frase.
+
+
 ## Posicionamiento Globant
 
 | Palanca | Por qué es defendible |
@@ -7318,3 +7468,57 @@ de `git/trees` (`G39-7`), la cifra de mercado que no publico (`G39-8`), la polí
 código de terceros por decimocuarto pase (`G39-9`), el filtrado manual de relevancia (`G39-10`) y
 **México no sondeado, con LATAM sostenida por Brasil sola (`G39-11`)**— está en
 `intel/trends.md`, al final del addendum del pase 39.
+
+## Market size — addendum del pase 40 (2026-12-14): **la categoría existe, no tiene cifra autónoma, y por eso no publico ninguna**
+
+`P40-10` predijo exactamente esto y acertó. **«Seguridad de enrutamiento» / «route security» aparece
+SIEMPRE dentro de informes de seguridad de red o de protección frente a DDoS, nunca como categoría con
+su propia metodología publicada.** No compré ningún informe. ⇒ **No publico tamaño de mercado de este
+plano**, porque una cifra de portada sin su metodología es precisamente lo que esta KB prohíbe
+(`G39-8` del pase anterior, misma política).
+
+**Lo que SÍ se puede citar, con su fuente y su fecha, y sirve para dimensionar un encargo:**
+
+| Magnitud | Valor | Fuente y fecha | Grado |
+|---|---|---|---|
+| Cobertura ROA global, IPv4 | **72,8 %** | Observatorio RPKI, Georgia Tech, instantánea **2026-11-01** | **B+** |
+| Validación (ROV) global | **≈26,6 %** de redes | Diapositiva APNIC, **febrero de 2026** | **B−** |
+| ASes que despliegan ROV de forma observable | **≈27 %** | Estudio NDSS 2026 (secundario) | **B−** |
+| Observatorio MANRS, información de enrutamiento | **55 % «Ready» / 39 % «Lagging»** | MANRS, 2026 | **B** |
+| Publicación de ASPA | 🔴 **muy por debajo del 1 % del espacio global de ASN** | MANRS / Cloudflare Radar, febrero de 2026 | **B−** |
+| Repos de RPKI en GitHub | **642** (unidad: REPOSITORIOS) | `search/repositories`, 2026-12-14 | **A** |
+
+📌 **La frase de dimensionamiento que se puede defender: «tres de cada cuatro prefijos ya están
+firmados y sólo uno de cada cuatro operadores filtra; el trabajo no está en firmar, está en filtrar
+sin cortar el servicio».** ⚠️ **Y el conflicto declarado: para ARIN, Georgia Tech da 56,5 % de
+cobertura y Hurricane Electric 42,5 % — 14 puntos sin reconciliar** (`G40-3`).
+
+## Regional-insert pointer — pase 40
+
+Las cuatro inserciones regionales de este pase van **dentro** del ancla `## Opportunities by region`,
+una al final de cada región, y **ninguna fuera**:
+
+| Región | Qué dice la inserción, en una línea |
+|---|---|
+| **North America** | La que peor publica (ARIN 56,5 %) y mejor filtra (61,3 %); la FCC sigue en propuesta; su RIR escribió el **instalador** del validador europeo |
+| **EMEA** | La que mejor publica (82,1 %); la obligación de NIS2 **no nombra instrumento**; aquí vive el mejor código del plano **y su cementerio** |
+| **APAC** | Mejor publicación (80,1 %), **peor validación (13,2 %)**; su registro publica **8 demostradores y lo dice en el nombre**; Asia oriental va 60 puntos por detrás de sus vecinas |
+| **LATAM** | **No se invierte** (falló `P40-4`), pero es la **única región cuyo registro mantiene un validador de producción MIT**; valida el 13,9 % |
+
+⚠️ **Regla honrada: ni una sola sección «sólo-LATAM». Las cuatro regiones llevan cifra propia,
+oportunidad propia y, donde no hay dato, la ausencia declarada con su denominador.**
+
+## Citability & gaps — addendum del pase 40 (2026-12-14)
+
+**Las 10 brechas de este pase (`G40-1..G40-10`) están en `intel/trends.md`, contiguas y con su motivo.**
+Las tres que más afectan a lo que se puede citar **desde este fichero**:
+
+- 🔴 **`G40-1` — decimocuarto pase sin host primario.** Ni `eur-lex.europa.eu`, ni `docs.fcc.gov`, ni
+  el portal de ningún RIR. **Toda la mitad jurídica de las cuatro inserciones regionales es
+  SECUNDARIA**; la mitad técnica (licencias, commits, censos) es **primaria y de grado A**.
+- 🔴 **`G40-2` y `G40-3` — el ROV por RIR sale de UNA diapositiva y las fuentes de cobertura se
+  contradicen en ARIN por 14 puntos.** **Las RELACIONES del hallazgo 254 (quién publica y quién
+  filtra) son robustas; las CIFRAS exactas, no.** Antes de ponerlas en una propuesta, verificar.
+- ⚠️ **`G40-4` — publico el porcentaje del Observatorio MANRS y no su denominador**, porque no
+  encontré un recuento de participantes de 2026.
+

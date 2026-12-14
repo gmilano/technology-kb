@@ -1,7 +1,7 @@
 ---
 industry: technology
 region: Global
-updated: 2026-12-13
+updated: 2026-12-14
 ---
 
 # 🧩 Patrones de composición — Technology
@@ -4659,3 +4659,89 @@ la licencia POR REPO, no por proyecto.** Confirma la receta 84 del pase 38 en un
   `OpenPLC_Editor` es GPL-2.0.
 - 🔴 **Tomar `NOASSERTION` por «sin licencia».** Séptima y octava confirmación del pase:
   `profisafe-telegram-stack` y **`odoo/odoo`**, que es LGPL-3.0 y mueve 56.460★.
+
+## Receta 89 — **La auditoría de dependencia del día cero: tres preguntas, un `git`, ninguna API** *(nueva, pase 40 — las cuatro regiones)*
+
+**Para qué.** Un cliente va a construir sobre un repositorio y pregunta «¿esto va a seguir vivo?».
+El pase 40 demostró que **la respuesta honesta el día cero es «no se puede saber»** (hallazgo 248),
+pero también que hay **tres lecturas baratísimas** que acotan el riesgo. Ninguna necesita la API de
+GitHub, ninguna ejecuta código del tercero, y las tres juntas son un minuto de trabajo.
+
+```bash
+# 0) Clon sin un solo byte de codigo ajeno en disco.
+git clone --filter=blob:none --no-checkout https://github.com/OWNER/REPO /tmp/x
+
+# 1) ¿El dueño se autodeclara? (la UNICA senal ex ante que funciona, hallazgo 249)
+#    APNIC escribe -demo en 8 de 8 de sus repos de RPKI. RIPE, NLnet Labs y NIC Mexico, en 0.
+echo "REPO" | grep -qiE '(^|[-_])(demo|example|sample|poc|sandbox|toy)([-_]|$)' \
+  && echo "AUTODECLARADO DEMOSTRADOR: no lo opera su dueno"
+
+# 2) ¿Que anos declara su propia licencia? (hallazgo 250: acerto 3 de 3)
+git -C /tmp/x cat-file blob HEAD:LICENSE 2>/dev/null | grep -iE 'copyright.*[0-9]{4}'
+#    rpki-validator dice "2010-2012" y lo archivaron en 2021. Lo dijo nueve anos antes.
+
+# 3) ¿A quien va dirigido su aparato? (hallazgo 251 — NO su presencia, su DESTINATARIO)
+C3=$(git -C /tmp/x log --reverse --format=%H HEAD | sed -n 3p)
+git -C /tmp/x ls-tree -r --name-only "$C3" | grep -vE '(^|/)(vendor|node_modules|third_party)/'
+#    PROPIO   = CI privada + compose con servicios reales + metricas  -> rpki-core, vivo
+#    EXTRANOS = Dockerfile(.prod) y nada de monitorizacion            -> cfrpki, archivado
+```
+
+**La pregunta que SÍ decide, y que no es del día cero:** `search/code` con
+`q="<SIMBOLO.DE.PAQUETE>" user:<DUEÑO>` ⇒ **¿importa alguien más del propio dueño este símbolo?**
+`net.ripe.rpki.commons` = **630 ficheros en 2 repos**; `net.ripe.certification.validator` = **0**.
+⚠️ **Por NOMBRE el repositorio muerto puntúa 12 y por SÍMBOLO puntúa 0: censar por nombre miente.**
+📌 **Lo que se le dice al cliente: «el día que eliges la dependencia no hay auditoría que te salve;
+lo que te salva es depender del servicio, no del repositorio publicado al lado».**
+Ejecutable con 24 controles: `compose/pase40_senal_exante_gate.py`.
+
+## Receta 90 — **La pila de seguridad de enrutamiento con la frontera de licencia dibujada** *(nueva, pase 40 — las cuatro regiones)*
+
+**Para qué.** Una oferta de «seguridad de enrutamiento» para un operador, un IXP o una empresa con AS
+propio. **La frontera de licencia cae justo en medio de la arquitectura y hay que dibujarla antes de
+firmar**, no después.
+
+| Capa | Qué poner | Licencia | ¿Embarcable en producto cerrado? |
+|---|---|---|---|
+| Fuente de verdad | [`netbox-community/netbox`](https://github.com/netbox-community/netbox) · [`peering-manager/peering-manager`](https://github.com/peering-manager/peering-manager) | **Apache-2.0** | ✅ |
+| Validación (RP) | [`NLnetLabs/routinator`](https://github.com/NLnetLabs/routinator) **BSD-3** · [`NICMx/FORT-validator`](https://github.com/NICMx/FORT-validator) **MIT** | **permisiva** | ✅ |
+| Alimentación a router | [`bgp/stayrtr`](https://github.com/bgp/stayrtr) · [`NLnetLabs/rtrtr`](https://github.com/NLnetLabs/rtrtr) | **BSD-3** | ✅ |
+| Firma (CA delegada) | [`NLnetLabs/krill`](https://github.com/NLnetLabs/krill) | 🟠 **MPL-2.0** | ⚠️ fichero a fichero: **se despliega al lado, no se integra** |
+| Vigilancia | [`nttgin/BGPalerter`](https://github.com/nttgin/BGPalerter) | **BSD-3** | ✅ |
+| **Aplicación del filtro** | [`FRRouting/frr`](https://github.com/FRRouting/frr) · [`CZ-NIC/bird`](https://github.com/CZ-NIC/bird) · [`inex/IXP-Manager`](https://github.com/inex/IXP-Manager) · [`pierky/arouteserver`](https://github.com/pierky/arouteserver) | 🔴 **GPL** | ❌ **se opera, no se embarca** |
+| Acreditación MANRS | [`manrs-tools/manrs-ixp-validation-tool`](https://github.com/manrs-tools/manrs-ixp-validation-tool) | 🔴 **SIN LICENCIA** | ❌ **sin derechos** |
+
+📌 **La regla de arquitectura en una frase: lo que DECIDE es permisivo y lo que APLICA es copyleft.**
+Todo lo que calcula «esta ruta es inválida» se puede meter en un producto; **el proceso que la
+rechaza, no.** ⚠️ **Y el ajuste que nadie hace: `FORT` valida ASPA desde la 1.7.0 pero su versión de
+RTR por defecto es 0 — el router no recibe ASPA hasta que alguien toca esa opción.**
+
+## Receta 91 — **Nunca publicar «adopción» sin decir de qué lado del contrato** *(nueva, pase 40 — las cuatro regiones, y obligatoriamente desagregada)*
+
+**Para qué.** Es el error más caro y más fácil de este plano, y es trasladable a cualquier norma con
+dos partes obligadas. **«Adopción de RPKI» nombra dos deberes distintos de dos actores distintos, y
+ordenan las regiones AL REVÉS** (hallazgo 254).
+
+| | **PUBLICAR** (cobertura ROA) | **HACER CUMPLIR** (ROV) |
+|---|---|---|
+| **Quién tiene el deber** | el **titular** del prefijo | el **operador** que recibe la ruta |
+| **Qué cuesta** | un formulario en el portal del RIR | un validador, un RTR y **riesgo de cortar tráfico** |
+| **Norteamérica (ARIN)** | 🔴 **56,5 %, la última** | 🥇 **61,3 %, la primera** |
+| **EMEA (RIPE)** | 🥇 **82,1 %** | 35,3 % |
+| **APAC (APNIC)** | 80,1 % | 🔴 **13,2 %, la última** |
+| **LATAM (LACNIC)** | 74,5 % | 🔴 **13,9 %** |
+
+**Procedimiento, en tres pasos y sin excepción:**
+1. **Nombrar el lado** antes de la cifra: «cobertura de publicación» o «aplicación de validación».
+   Nunca «adopción» a secas.
+2. **Dar la fuente con su fecha y su grado.** Aquí: cobertura = Observatorio RPKI de Georgia Tech,
+   instantánea **2026-11-01** (grado B+); ROV por RIR = **una diapositiva de APNIC** de febrero de
+   2026 (grado B−). **Y declarar el conflicto abierto: Hurricane Electric da 42,5 % donde Georgia
+   Tech da 56,5 % para ARIN — 14 puntos sin reconciliar.**
+3. **Publicar las dos columnas o ninguna.** Una sola columna, en este plano, **invierte el ranking**.
+
+📌 **Generalización, que es lo que hay que llevarse a otro vertical: en toda norma con dos partes
+obligadas, la métrica barata mide a la parte a la que le sale barato cumplir.** Por eso la cobertura
+va al 72,8 % global y la validación se queda en el 26,6 %: **publicar un ROA es un formulario;
+filtrar es arriesgarse a cortarle el servicio a un cliente.**
+

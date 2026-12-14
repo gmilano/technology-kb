@@ -1,8 +1,77 @@
 ---
 industry: technology
 region: Global
-updated: 2026-12-13
+updated: 2026-12-14
 ---
+
+## 2026-12-14 — pase 40: **el repositorio muerto declara su propia fecha de muerte en el fichero de licencia, nueve años antes de que lo archiven — y la normalización que la flota usa para comparar licencias BORRA justo esa línea**
+
+**Plano:** seguridad del origen de ruta (RPKI · ROV · ASPA · BGP). Todo lo de licencias y fechas de
+este bloque es **grado A** (bytes leídos por el canal `git`, sin ejecutar nada).
+
+### 🥇🥇🥇 Los tres `LICENSE.txt` de RIPE NCC: **1.512 B exactos los tres, tres hashes distintos, y la única diferencia es el rango de años**
+
+| Repo | Bytes | `sha256₁₂` | Rango de copyright | Último empuje |
+|---|---|---|---|---|
+| [`RIPE-NCC/rpki-core`](https://github.com/RIPE-NCC/rpki-core) | 1.512 | `39420c21c5ce` | **2009–2023** | 2026-11-27 |
+| [`RIPE-NCC/rpki-commons`](https://github.com/RIPE-NCC/rpki-commons) | 1.512 | `c5e8b2d485fb` | **2010–2022** | **2026-12-14** |
+| [`RIPE-NCC/rpki-validator`](https://github.com/RIPE-NCC/rpki-validator) | 1.512 | `7b7dd201e655` | 🔴 **2010–2012** | 2021-07-15 (**ARCHIVADO**) |
+
+⇒ 📌 **El rango de copyright es la señal de destino más barata que existe: un solo `git cat-file`,
+sin API, sin clonar la historia, sin mirar los commits. Acertó 3 de 3.** El repositorio que murió
+**lo dice en su propia licencia: su rango termina en 2012**, nueve años antes de que nadie pulsara
+«archivar».
+🔴🔴 **Y el corolario incómodo para esta flota: la regla heredada «quita la línea `Copyright (c) …`
+para obtener la constante» BORRA EXACTAMENTE EL ÚNICO CAMPO INFORMATIVO DE UNA LICENCIA.** La
+normalización que hace comparables los textos destruye el dato que sirve. **Hay que calcular las dos
+cosas y publicar las dos**, y a partir de este pase la puerta lo hace: `rango_copyright()` en
+`compose/pase40_senal_exante_gate.py`, con cinco controles.
+
+### 🔵 La constante BSD-3 de NLnet Labs — **y la misma longitud con distinto hash, otra vez**
+
+| Repo | Bytes | `sha256₁₂` |
+|---|---|---|
+| [`NLnetLabs/routinator`](https://github.com/NLnetLabs/routinator) | 1.498 | `699edcf925cf` |
+| [`NLnetLabs/rpki-rs`](https://github.com/NLnetLabs/rpki-rs) | 1.498 | `699edcf925cf` |
+| [`NLnetLabs/bcder`](https://github.com/NLnetLabs/bcder) | 1.498 | `699edcf925cf` |
+| [`NLnetLabs/routecore`](https://github.com/NLnetLabs/routecore) | 1.498 | 🔴 `03e5e0709f97` |
+
+**Tres de cuatro byte-idénticos EN CRUDO** (sin normalizar nada) y **el cuarto mide lo mismo y no es
+lo mismo.** ⚠️ Confirma por quinta industria la regla de `travel`: **NUNCA predecir sobre una
+longitud, en ninguna de las dos direcciones.**
+
+### 🔴 Tercera variante de licencia que rompe un clasificador automático: **ISC**
+
+[`rpki-client/rpki-client-portable`](https://github.com/rpki-client/rpki-client-portable) trae
+**733 B** que **ni dicen «MIT» ni dicen «BSD» ni contienen «Permission is hereby granted»**: conceden
+con *«Permission to use, copy, modify, and distribute this software for any purpose **with or without
+fee** is hereby granted»*, **y van envueltos en un comentario de C (`/* … */`)**, así que un
+comparador anclado a principio de línea también falla. **Catálogo acumulado de la flota: BSD-3 que
+contiene «All rights reserved» (pase 73 de `travel`) · MIT sin línea de título (ídem) · ISC en
+comentario C (este pase).** Las tres están asertadas como controles previos al corpus.
+
+### 📉 El fallo del censo que hay que heredar: **GitHub infra-mide al segundo validador del mundo**
+
+Predije que `rpki-client` tendría más commits que `routinator`. Medido: **417 contra 2.568.** Pero
+**el número no mide lo que yo creía**: `rpki-client` se desarrolla **en el CVS de OpenBSD**, y el repo
+de GitHub es sólo su *portability shim*. ⇒ 🔧 **Antes de comparar dos proyectos por su historia de
+commits hay que preguntar si GITHUB ES SU CASA. Si no lo es, el recuento mide el envoltorio.**
+
+### 🔵 Censo del plano, con su canal y su unidad declarados
+
+| Consulta | Canal | Unidad | Total | Precisión en cabeza |
+|---|---|---|---|---|
+| `RPKI` | `search/repositories` | REPOSITORIOS | **642** | **6/6** |
+| `BGP` | `search/repositories` | REPOSITORIOS | **8.943** | **6/6** |
+| `ASPA` | `search/repositories` | REPOSITORIOS | **3.301** | 🔴 **1/8** |
+| `MANRS` | `search/repositories` | REPOSITORIOS | **41** | **5/6** |
+| `ROA` | `search/repositories` | REPOSITORIOS | **194.341** | 🔴 **0/6** |
+| `ROV` | `search/repositories` | REPOSITORIOS | **45.445** | 🔴 **0/6** |
+| `"net.ripe.rpki.commons" user:RIPE-NCC` | `search/code` | **FICHEROS** | **630** | **2 repos distintos** |
+| `"net.ripe.certification.validator" user:RIPE-NCC` | `search/code` | **FICHEROS** | **0** | **0 repos** |
+
+⚠️ **FICHEROS y REPOSITORIOS no son conmensurables y ningún ratio de este bloque los mezcla**
+(obligación heredada del pase 73 de `travel`).
 
 ## 2026-12-13 — pase 39: **el separador y el ORDEN del número se descartan (`1230/2023` = `2023/1230` = 37), así que la regla de `travel` «el número es el único discriminador» se parte en dos: baja precisión, alta cobertura — y hay que usar LAS DOS SONDAS**
 

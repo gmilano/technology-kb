@@ -1,7 +1,7 @@
 ---
 industry: technology
 region: Global
-updated: 2026-12-13
+updated: 2026-12-14
 ---
 
 # 🏗️ Repos fundacionales — Technology
@@ -2946,3 +2946,85 @@ por esta razón exacta, y el mecanismo quedó confirmado por la FORMA de lo que 
 función de seguridad (ISO 13849-1 cláusula 4.6), la exclusión de fallos ni la validación de
 ISO 13849-2**. ⇒ **Justo la parte que el Reglamento de 2027 vuelve obligatoria para el software es
 la que ningún repo abierto calcula.** Ése es el encargo.
+
+## Pase 40 (2026-12-14) — fundacionales del plano de la **seguridad del origen de ruta**: **la capa que VALIDA es permisiva y está viva; la que FIRMA es copyleft; y la biblioteca de 1.703 commits que sostiene el sistema de un RIR tiene 21 estrellas**
+
+**Canal primario: `git`.** Commits y licencias de las filas marcadas 🔬 salen de
+`git clone --filter=blob:none --no-checkout` + `git log` + `git cat-file`. **23/23 URL verificadas
+vivas con `git ls-remote` después de escribirlas y extraídas del propio diff.**
+
+### 🏗️ Capa (a) — **PARTE CONFIANTE (validador / RP)**: donde está el músculo y es permisiva
+
+| Repo | Licencia | ★ | Commits | Nacido (1.er commit) | Último empuje |
+|---|---|---|---|---|---|
+| 🔬 [`NLnetLabs/routinator`](https://github.com/NLnetLabs/routinator) | **BSD-3-Clause** (1.498 B / `699edcf925cf`) | **592** | **2.568** | 2018-05-14 | 2026-12-10 |
+| 🔬 [`NICMx/FORT-validator`](https://github.com/NICMx/FORT-validator) | **MIT** (1.067 B / `9c08e3428fe9`) | 65 | **933** | 2018-08-16 | 2026-12-10 |
+| [`bgp/stayrtr`](https://github.com/bgp/stayrtr) | **BSD-3-Clause** | 168 | — | 2021-05-07 | **2026-12-14** |
+| 🔬 [`rpki-client/rpki-client-portable`](https://github.com/rpki-client/rpki-client-portable) | **ISC** (733 B / `42fed4dbd2c9`) | 72 | 417 ⚠️ | 2020-04-10 | 2026-12-08 |
+| [`rtrlib/rtrlib`](https://github.com/rtrlib/rtrlib) | **MIT** | 83 | — | 2013-06-13 | 2026-09-09 |
+| 🔬 [`cloudflare/cfrpki`](https://github.com/cloudflare/cfrpki) | **BSD-3-Clause** (1.481 B) | 179 | 240 | 2019-02-15 | 🔴 **ARCHIVADO 2024-02-29** |
+| 🔬 [`cloudflare/gortr`](https://github.com/cloudflare/gortr) | **BSD-3-Clause** (1.482 B) | 317 | 176 | 2018-08-06 | 🔴 **ARCHIVADO 2024-02-29** |
+
+⚠️ **El 417 de `rpki-client-portable` NO mide el validador**: `rpki-client` se desarrolla en el **CVS
+de OpenBSD** y ese repo es sólo su capa de portabilidad. **Es el segundo validador más desplegado del
+mundo y GitHub no lo ve.** 🥇 **Y la sucesión que hay que contar a un cliente: Cloudflare archivó sus
+dos piezas el mismo día (2024-02-29) y la comunidad continuó `gortr` como
+[`bgp/stayrtr`](https://github.com/bgp/stayrtr), que se empujó hoy.** El código no murió: **cambió de
+dueño**, que es exactamente lo que una licencia BSD-3 permite y una licencia ausente impide.
+
+### 🏗️ Capa (b) — **AUTORIDAD DE CERTIFICACIÓN y PUBLICACIÓN**: aquí el copyleft gana
+
+| Repo | Licencia | ★ | Nacido | Último empuje | Qué es |
+|---|---|---|---|---|---|
+| [`NLnetLabs/krill`](https://github.com/NLnetLabs/krill) | 🟠 **MPL-2.0** | **374** | 2018-12-11 | 2026-12-08 | La CA delegada que usa quien no quiere depender del portal de su RIR |
+| 🔬 [`RIPE-NCC/rpki-core`](https://github.com/RIPE-NCC/rpki-core) | **BSD-3 por bytes** (la API dice `NOASSERTION`) | 15 | **2022-02-09** | 2026-11-27 | 🥇 **El back-end de RPKI que RIPE NCC EJECUTA.** 1.004 ficheros en su tercer commit |
+| [`RIPE-NCC/rpki-publication-server`](https://github.com/RIPE-NCC/rpki-publication-server) | **BSD-3-Clause** | 11 | 2015-05-12 | **2026-12-14** | El servidor RRDP del RIR más grande |
+| [`NLnetLabs/krill-sync`](https://github.com/NLnetLabs/krill-sync) | **BSD-3-Clause** | 16 | 2020-10-05 | 2026-11-24 | Sincroniza RRDP/rsync desde una CA «escondida» |
+
+📌 **La asimetría que decide una arquitectura: VALIDAR es BSD/MIT/ISC (embarcable en producto
+cerrado); FIRMAR es MPL-2.0 (fichero a fichero, obliga a devolver cambios).** Para una oferta de
+Globant eso significa: **el validador se integra, la CA se despliega al lado.**
+
+### 🏗️ Capa (c) — **BIBLIOTECAS**: el trabajo invisible, y la fila más desproporcionada del plano
+
+| Repo | Licencia | ★ | Commits | Importadores internos del dueño |
+|---|---|---|---|---|
+| 🔬 [`NLnetLabs/rpki-rs`](https://github.com/NLnetLabs/rpki-rs) | **BSD-3-Clause** (`699edcf925cf`) | 44 | **1.090** | **6 repos distintos** |
+| 🔬 [`RIPE-NCC/rpki-commons`](https://github.com/RIPE-NCC/rpki-commons) | **BSD-3 por bytes** (1.512 B / `c5e8b2d485fb`) | **21** | **1.703** | **1** (`rpki-core`) |
+| 🔬 [`NLnetLabs/bcder`](https://github.com/NLnetLabs/bcder) | **BSD-3-Clause** (`699edcf925cf`) | 23 | 254 | 1 |
+| 🔬 [`NICMx/libasn1fort`](https://github.com/NICMx/libasn1fort) | **MIT** (1.067 B / `f7e5808a305f`) | 2 | 24 | 1 |
+
+🥇 **`rpki-commons`: 1.703 commits, quince años de vida, 21 estrellas — y es el código que firma los
+ROA de toda la región RIPE.** ⇒ 📌 **En este plano las estrellas no miden nada: la biblioteca más
+portante del continente tiene menos que un *looking glass* de fin de semana.**
+
+### 🏗️ Capa (d) — **PLANO DE DATOS**: lo grande, lo viejo y lo que de verdad aplica el filtro
+
+| Repo | Licencia | ★ | Nacido | Último empuje |
+|---|---|---|---|---|
+| [`FRRouting/frr`](https://github.com/FRRouting/frr) | `NOASSERTION` (GPL-2.0 en el árbol) | **4.422** | 2016-12-15 | **2026-12-14** |
+| [`osrg/gobgp`](https://github.com/osrg/gobgp) | **Apache-2.0** | **4.128** | 2014-09-14 | 2026-12-02 |
+| [`CZ-NIC/bird`](https://github.com/CZ-NIC/bird) | `NONE` en la API (GPL-2.0 real) | 238 | 2015-03-31 | **2026-12-14** |
+
+📌 **El techo del plano entero está aquí y es copyleft.** Quien aplica el `reject invalid` es un
+demonio GPL; **lo permisivo es todo lo que le dice QUÉ rechazar.**
+
+### 🏗️ Capa (e) — **MEDICIÓN**: la única capa donde LATAM y la academia mandan
+
+| Repo | Licencia | ★ | Qué mide |
+|---|---|---|---|
+| [`pmacct/pmacct`](https://github.com/pmacct/pmacct) | `NOASSERTION` | **1.263** | Telemetría pasiva con soporte RPKI, 11 años |
+| [`bgpkit/bgpkit-parser`](https://github.com/bgpkit/bgpkit-parser) | **MIT** | 145 | Lector MRT/BGP en Rust |
+| [`CAIDA/MANRS_Data_Analysis`](https://github.com/CAIDA/MANRS_Data_Analysis) | — | 7 | Conformidad MANRS, desde CAIDA |
+| [`ctestart/BGP-RPKI-ROV`](https://github.com/ctestart/BGP-RPKI-ROV) | **MIT** | 2 | Datos y código de la medición de ROV publicada |
+| [`tonusoo/per-country-rov-analysis`](https://github.com/tonusoo/per-country-rov-analysis) | **MIT** | 0 | ROV **por país** con sondas RIPE Atlas |
+| [`LACNIC/barry`](https://github.com/LACNIC/barry) | **MIT** | 3 | 🥇 Generador de **repositorios RPKI deliberadamente MALOS**, de LACNIC: para probar validadores |
+| [`job/rpki-ov-checker`](https://github.com/job/rpki-ov-checker) | **ISC** | 30 | Comparador de validadores (2021, parado) |
+
+### 🔵 Censo, con sus falsos positivos declarados
+
+`RPKI` **642 repos / 6 de 6 reales en cabeza**. `BGP` **8.943 / 6 de 6**. `MANRS` **41 / 5 de 6**.
+🔴 `ROA` **194.341 / 0 de 6** y `ROV` **45.445 / 0 de 6**: **el acrónimo del objeto central de este
+plano es inconsultable** (cae dentro de *broad*, *road*, *provider*, *approval*).
+🔴 `ASPA` **3.301 / 1 de 8**, con cinco sentidos distintos en la cabeza.
+

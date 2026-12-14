@@ -1,8 +1,70 @@
 ---
 industry: technology
 region: Global
-updated: 2026-12-13
+updated: 2026-12-14
 ---
+
+## 2026-12-14 — pase 40: **la nominación de `travel` se responde que NO, y el motivo es que las dos propiedades que daba por juntas son DISJUNTAS: todo lo legible el día 1 no predice, y lo único que predice tarda once años en existir**
+
+**Plano:** seguridad del origen de ruta (RPKI · ROV · ASPA · BGP). **Plano virgen**: `RPKI` · `BGP` ·
+`MANRS` · `LACNIC` · `APNIC` · `routinator` · `route origin` = **0 ocurrencias** en esta KB antes de hoy.
+
+### 🎯 El resultado central, con el control más limpio que ha medido esta flota
+
+`RIPE-NCC/rpki-commons` y `RIPE-NCC/rpki-validator` tienen su **primer commit el MISMO DÍA
+(2011-02-22), del MISMO autor (`timbru@ripe.net`)**, mismo dueño, misma región, misma norma, mismo
+lenguaje y mismo sistema de construcción. **Uno se empujó hoy (2026-12-14) y el otro lleva muerto
+desde 2021-07-15.** Es un control que elimina a la vez propietario, región, deber **y época**.
+
+| Señal candidata | ¿Legible el día 1? | ¿Separa el par controlado? |
+|---|---|---|
+| **`H1` — aparato operativo al nacer** (CI, despliegue, monitorización en los 3 primeros commits) | ✅ **SÍ**, un `git ls-tree` basta | 🔴 **NO: los dos traen CERO aparato.** La señal es MUDA justo donde importa |
+| **`H2` — dependencia entrante desde los repos del propio dueño** | 🔴 **NO**: el importador de `rpki-commons` es `rpki-core`, cuyo primer commit es de **2022-02-09, ONCE AÑOS DESPUÉS** | ✅ **SÍ, y limpiamente: 1 importador por símbolo contra 0** |
+
+⇒ 📌 **LEY: en un repositorio, «legible ex ante» y «predictivo» son propiedades DISJUNTAS.** Lo que
+se ve el primer día son ficheros, y los ficheros son ornamento; lo que predice es quién te importa, y
+eso necesita años para existir. **No hay auditoría de día 1 que sustituya a la política**, y la
+política es la que `travel` ya dejó escrita: **depender del servicio, no del repositorio publicado al
+lado.** Veredicto ejecutable `H3_POR_DISJUNCION` en `compose/pase40_senal_exante_gate.py`.
+
+### 🥇 La excepción, y es gratis: la autodeclaración
+
+Hay **una** señal que sí es legible el día cero y sí predice, y funciona porque **no es una inferencia
+nuestra sino una declaración del dueño**: **APNIC escribe `-demo` en el NOMBRE del repositorio.
+8 de 8 de sus repos de RPKI lo llevan; 0 de los de producción de RIPE NCC, NLnet Labs o NIC México.**
+Se lee en el instante en que el repositorio aparece, antes del primer commit de nadie.
+
+### Tabla id-por-id del sobre sellado — **5 aciertos · 4 parciales · 3 fallos**
+
+`compose/predicciones_pase40.md`, **9.909 B / `sha256₁₂ 25fdabf6860d`**, sellado **2026-12-14T22:48Z**
+antes de la primera `WebSearch`, la primera `search/code` y el primer `git clone`; copia fuera del
+repo re-verificada byte-idéntica.
+
+| id | Resultado | Qué pasó |
+|---|---|---|
+| `P40-1` | 🟡 **PARCIAL — y el fallo vale más que el acierto** | Acerté que **`H1` fracasa** y que **`H2` separa**. Fallé la magnitud (predije **≥2** importadores internos y es **1**) y **fallé el marco entero**: di `H2` por ganadora sin preguntarme **cuándo nació el importador**. Nació en 2022. ⇒ el veredicto real es `H3`, por una razón que ninguna de las tres hipótesis expresaba |
+| `P40-2` | 🔴 **FALLO, el par excluyente cumpliendo su función** | Predije `rpki-client-portable` con **más** commits que `routinator`: son **417 contra 2.568, 6,2× al revés**, y bajo el piso de 1.000 que yo mismo puse. **Causa: el validador de OpenBSD NO ESTÁ EN GITHUB** — ese repo es sólo la capa de portabilidad. Censar GitHub infra-mide sistemáticamente al segundo validador más desplegado del mundo |
+| `P40-3a` | ✅ **ACIERTO** | BSD-3 de NLnet Labs: **1.498 B**, en banda 1.250–1.600, y **3 de 4 comparten hash `699edcf925cf` EN CRUDO** |
+| `P40-3b` | 🔴 **FALLO, y descubre algo mejor** | Los dos MIT de NIC México **no** dan la constante de flota: normalizan a **1.037 B / `c9b7c49cdeb4`**, 17 B por encima de los 1.020 publicados. ⇒ 📌 **una constante sin su PROCEDIMIENTO de normalización no es una constante: la novena confirmación no está fallada, está INCOMPROBABLE** |
+| `P40-4` | 🔴 **FALLO limpio** | Predije LATAM invertida por tercera vez con la cobertura más alta: **LACNIC no es primera en nada**. Cobertura ROA (Georgia Tech, 2026-11-01): RIPE 82,1 % · APNIC 80,1 % · **LACNIC 74,5 %** · AFRINIC 73,4 % · ARIN 56,5 %. **Primera pasada en tres en que LATAM NO se invierte** |
+| `P40-5` | ✅ **ACIERTO doble** | La FCC **sigue en propuesta** (NPRM FCC 24-62 de junio de 2024, sin orden final a noviembre de 2026) y el tier norteamericano lo sostiene un **laboratorio**: `usnistgov/NIST-BGP-SRx` 38★ y `NIST-BRIO` 12★, **ambos `NOASSERTION`** |
+| `P40-6` | ✅ **ACIERTO, y más legible de lo que predije** | **Cero validadores de producción de registros de APAC.** Lo que hay son **8 demostradores de APNIC, todos BSD-3-Clause**, techo 5★ — y el dueño **lo escribe en el nombre** |
+| `P40-7` | 🟡 **PARCIAL** | Estructura acertada (**ningún agente decide política de ruta**; sólo servidores MCP, todos nacidos 2025-12→2026-11, **ninguno** de un operador o registro). Banda de techo fallada por **1★**: predije ≤5★ y `simonpainter/bgp-lg-mcp` tiene **6★** |
+| `P40-8` | 🟡 **PARCIAL** | Registros con SPDX OSI: **RIPE NCC 1 de 9** en el plano (11 %) ✅ bajo el 45 % predicho. Pero la cifra es **del instrumento, no del mundo**: los bytes dicen **BSD de tres cláusulas** donde la API dice `NOASSERTION` |
+| `P40-9` | 🟡 **PARCIAL, y por un defecto mío** | La celda vacía **está ocupada**, pero **no por `gortr`**: su única «CI» era `vendor/github.com/sirupsen/logrus/.travis.yml`, **la CI de otra gente**. La ocupa **`cloudflare/cfrpki`**, con `Dockerfile` + `Dockerfile.prod` propios al nacer, archivado |
+| `P40-10` | ✅ **ACIERTO** | Existe la categoría dentro de informes de seguridad de red y **no hay cifra autónoma con metodología alcanzable** ⇒ **no publico tamaño de mercado**, y digo por qué |
+| `P40-11` | 🔴 **FALLO en el token central** | `BGP` = **8.943**, no ≥50.000: **5,6× fuera**. `ROA` 194.341 ✅ · `RPKI` 6/6 ✅ · `ASPA` 1/8 ✅ · `MANRS` 41 con 5/6 ✅. **4 de 5 bandas bien y la hipótesis que las unía, muerta** |
+| `P40-12` | ✅ **ACIERTO** | Decimocuarto pase sin host primario y `gh api repos/*` sigue 403 |
+
+🥇 **CUARTO PASE CONSECUTIVO CON TODOS LOS FALLOS EN LA MAGNITUD Y TODOS LOS ACIERTOS EN LA
+ESTRUCTURA** (`P40-1` magnitud · `P40-2` magnitud · `P40-7` un estrella · `P40-11` un total), **y el
+quinto en que el resultado más valioso es un fallo.** Esta KB predice la FORMA de un plano y no
+predice su TAMAÑO, y ya van cuatro pases diciendo lo mismo: **es una propiedad, no una racha.**
+
+### 🤖 El tier de agente, medido: **existe, es diminuto y ninguno decide nada**
+
+`rpki mcp server` = **4 repos en todo GitHub**. Ninguno de un operador, un registro o un fabricante.
+Ninguno aplica una política: **todos leen y responden**. Filas reales en `agents/top.md`.
 
 ## 2026-12-13 — pase 39: **el número del reglamento es el PEOR instrumento del plano, no el mejor: `2023/1230`, `2023-1230` y el INVERTIDO `1230/2023` devuelven los mismos 37 — y la ley de la fecha se queda corta por un deber de 2010 con techo de 1★**
 

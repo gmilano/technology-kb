@@ -1,0 +1,339 @@
+{
+  "pase": 40,
+  "industria": "technology",
+  "plano": "seguridad del origen de ruta (RPKI / ROV / ASPA / BGP)",
+  "fecha": "2026-12-14",
+  "canal_primario": "git (clone --filter=blob:none --no-checkout, log --reverse, ls-tree, cat-file)",
+  "unidad_declarada": {
+    "search_repositories": "REPOSITORIOS",
+    "search_code": "FICHEROS (y, por separado, REPOS DISTINTOS)",
+    "advertencia": "ficheros y repositorios NO son conmensurables; ningun ratio los mezcla"
+  },
+  "veredicto_esperado": "H3_POR_DISJUNCION",
+  "cohorte": [
+    {
+      "nombre": "rpki-commons",
+      "dueno": "RIPE-NCC",
+      "region": "EMEA",
+      "primer_commit": "2011-02-22",
+      "autor_primer_commit": "timbru@ripe.net",
+      "created_at_api": "2012-11-22",
+      "ultimo_empuje": "2026-12-14",
+      "archivado": false,
+      "produccion": true,
+      "par_controlado": true,
+      "commits_total": 1703,
+      "ficheros_commit_3": 140,
+      "aparato": {
+        "ci": 0,
+        "despliegue": 0,
+        "monitorizacion": 0,
+        "vendorizadas_excluidas": 0
+      },
+      "importadores_internos": 1,
+      "importador_mas_antiguo_anos_despues": 11,
+      "nota": "importado por rpki-core, que nacio en 2022: la senal que lo salva no existia el dia 1"
+    },
+    {
+      "nombre": "rpki-validator",
+      "dueno": "RIPE-NCC",
+      "region": "EMEA",
+      "primer_commit": "2011-02-22",
+      "autor_primer_commit": "timbru@ripe.net",
+      "created_at_api": "2012-11-22",
+      "ultimo_empuje": "2021-07-15",
+      "archivado": true,
+      "produccion": false,
+      "par_controlado": true,
+      "commits_total": 1320,
+      "ficheros_commit_3": 119,
+      "aparato": {
+        "ci": 0,
+        "despliegue": 0,
+        "monitorizacion": 0,
+        "vendorizadas_excluidas": 0
+      },
+      "importadores_internos": 0,
+      "importador_mas_antiguo_anos_despues": 0,
+      "nota": "cero importadores por SIMBOLO en todo el patrimonio del dueno"
+    },
+    {
+      "nombre": "rpki-core",
+      "dueno": "RIPE-NCC",
+      "region": "EMEA",
+      "primer_commit": "2022-02-09",
+      "autor_primer_commit": "rpki@ripe.net",
+      "created_at_api": "2022-01-11",
+      "ultimo_empuje": "2026-11-27",
+      "archivado": false,
+      "produccion": true,
+      "par_controlado": false,
+      "commits_total": 147,
+      "ficheros_commit_3": 1004,
+      "aparato": {
+        "ci": 1,
+        "despliegue": 2,
+        "monitorizacion": 12,
+        "vendorizadas_excluidas": 0
+      },
+      "importadores_internos": 0,
+      "importador_mas_antiguo_anos_despues": 0,
+      "nota": "aparato PROPIO: gitlab-ci privada, compose con rsyncd real, 12 ficheros de metricas"
+    },
+    {
+      "nombre": "gortr",
+      "dueno": "cloudflare",
+      "region": "North America",
+      "primer_commit": "2018-08-06",
+      "ultimo_empuje": "2024-02-29",
+      "archivado": true,
+      "produccion": false,
+      "par_controlado": false,
+      "commits_total": 176,
+      "ficheros_commit_3": 289,
+      "aparato": {
+        "ci": 0,
+        "despliegue": 0,
+        "monitorizacion": 0,
+        "vendorizadas_excluidas": 1
+      },
+      "importadores_internos": 0,
+      "importador_mas_antiguo_anos_despues": 0,
+      "nota": "DEFECTO D40-1: un grep sin excluir vendor/ le atribuia CI=2 que es de logrus"
+    },
+    {
+      "nombre": "cfrpki",
+      "dueno": "cloudflare",
+      "region": "North America",
+      "primer_commit": "2019-02-15",
+      "ultimo_empuje": "2024-02-29",
+      "archivado": true,
+      "produccion": false,
+      "par_controlado": false,
+      "commits_total": 240,
+      "ficheros_commit_3": 39,
+      "aparato": {
+        "ci": 0,
+        "despliegue": 3,
+        "monitorizacion": 0,
+        "vendorizadas_excluidas": 0
+      },
+      "importadores_internos": 0,
+      "importador_mas_antiguo_anos_despues": 0,
+      "nota": "OCUPA la celda vacia: Dockerfile + Dockerfile.prod propios al nacer, y murio"
+    },
+    {
+      "nombre": "routinator",
+      "dueno": "NLnetLabs",
+      "region": "EMEA",
+      "primer_commit": "2018-05-14",
+      "ultimo_empuje": "2026-12-10",
+      "archivado": false,
+      "produccion": true,
+      "par_controlado": false,
+      "commits_total": 2568,
+      "ficheros_commit_3": 21,
+      "aparato": {
+        "ci": 0,
+        "despliegue": 0,
+        "monitorizacion": 0,
+        "vendorizadas_excluidas": 0
+      },
+      "importadores_internos": 0,
+      "importador_mas_antiguo_anos_despues": 0,
+      "nota": "el repo MAS vivo del plano y nacio SIN aparato ninguno"
+    },
+    {
+      "nombre": "FORT-validator",
+      "dueno": "NICMx",
+      "region": "LATAM",
+      "primer_commit": "2018-08-16",
+      "autor_primer_commit": "ydahhrk@gmail.com",
+      "ultimo_empuje": "2026-12-10",
+      "archivado": false,
+      "produccion": true,
+      "par_controlado": false,
+      "commits_total": 933,
+      "ficheros_commit_3": 13,
+      "aparato": {
+        "ci": 0,
+        "despliegue": 0,
+        "monitorizacion": 0,
+        "vendorizadas_excluidas": 0
+      },
+      "importadores_internos": 0,
+      "importador_mas_antiguo_anos_despues": 0,
+      "nota": "correo personal sostenido 8 anos; el unico validador de produccion de un registro con licencia permisiva"
+    },
+    {
+      "nombre": "rdap-core",
+      "dueno": "NICMx",
+      "region": "LATAM",
+      "primer_commit": "2016-09-07",
+      "autor_primer_commit": "david.alpuche@itesm.mx",
+      "ultimo_empuje": "2019-11-23",
+      "archivado": false,
+      "produccion": false,
+      "par_controlado": false,
+      "commits_total": 107,
+      "ficheros_commit_3": 8,
+      "aparato": {
+        "ci": 0,
+        "despliegue": 0,
+        "monitorizacion": 0,
+        "vendorizadas_excluidas": 0
+      },
+      "importadores_internos": 0,
+      "importador_mas_antiguo_anos_despues": 0,
+      "nota": "segundo cometedor: L00000185@L00000185L01.svcs.itesm.mx - una matricula en una maquina de campus"
+    },
+    {
+      "nombre": "routecore",
+      "dueno": "NLnetLabs",
+      "region": "EMEA",
+      "primer_commit": "2021-10-14",
+      "ultimo_empuje": "2026-04-01",
+      "archivado": true,
+      "produccion": true,
+      "par_controlado": false,
+      "commits_total": 605,
+      "ficheros_commit_3": 10,
+      "aparato": {
+        "ci": 0,
+        "despliegue": 0,
+        "monitorizacion": 0,
+        "vendorizadas_excluidas": 0
+      },
+      "importadores_internos": 8,
+      "importador_mas_antiguo_anos_despues": 0,
+      "nota": "DEFECTO D40-2: archivado NO es muerto. Se MUDO a Codeberg con toda la familia rotonda. Excluido del brazo de destino."
+    }
+  ],
+  "censo_apnic": [
+    "rpki-rtr-demo",
+    "rpki-rsc-demo",
+    "rpki-aspa-demo",
+    "rpki-aspa-verification-demo",
+    "rpki-erik-demo",
+    "rpki-signed-tal-demo",
+    "rpki-rta-demo",
+    "rpki-mft-number-demo"
+  ],
+  "licencias": [
+    {
+      "repo": "RIPE-NCC/rpki-commons",
+      "bytes": 1512,
+      "sha256_12": "c5e8b2d485fb",
+      "familia_esperada": "BSD",
+      "rango_esperado": [
+        2010,
+        2022
+      ],
+      "cabecera": "The BSD License\n\nCopyright (c) 2010-2022 RIPE NCC\nAll rights reserved.\n\nRedistribution and use in source and binary forms, with or without\nmodification, are permitted provided that the following conditions are met:"
+    },
+    {
+      "repo": "RIPE-NCC/rpki-core",
+      "bytes": 1512,
+      "sha256_12": "39420c21c5ce",
+      "familia_esperada": "BSD",
+      "rango_esperado": [
+        2009,
+        2023
+      ],
+      "cabecera": "The BSD License\n\nCopyright (c) 2009-2023 RIPE NCC\nAll rights reserved.\n\nRedistribution and use in source and binary forms, with or without\nmodification, are permitted provided that the following conditions are met:"
+    },
+    {
+      "repo": "RIPE-NCC/rpki-validator",
+      "bytes": 1512,
+      "sha256_12": "7b7dd201e655",
+      "familia_esperada": "BSD",
+      "rango_esperado": [
+        2010,
+        2012
+      ],
+      "cabecera": "The BSD License\n\nCopyright (c) 2010-2012 RIPE NCC\nAll rights reserved.\n\nRedistribution and use in source and binary forms, with or without\nmodification, are permitted provided that the following conditions are met:"
+    },
+    {
+      "repo": "NICMx/FORT-validator",
+      "bytes": 1067,
+      "sha256_12": "9c08e3428fe9",
+      "familia_esperada": "MIT",
+      "rango_esperado": [
+        2018,
+        2018
+      ],
+      "cabecera": "MIT License\n\nCopyright (c) 2018 NIC Mexico\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files"
+    },
+    {
+      "repo": "rpki-client/rpki-client-portable",
+      "bytes": 733,
+      "sha256_12": "42fed4dbd2c9",
+      "familia_esperada": "ISC",
+      "rango_esperado": [
+        2020,
+        2020
+      ],
+      "cabecera": "/*\n * Copyright (c) 2020 Job Snijders\n *\n * Permission to use, copy, modify, and distribute this software for any\n * purpose with or without fee is hereby granted, provided that the above\n * copyright notice and this permission notice appear in all copies."
+    }
+  ],
+  "ruido": {
+    "BGP": {
+      "total": 8943,
+      "precision": 1.0,
+      "clase_esperada": "BAJO",
+      "cabeza": "6/6 reales en la cabeza de 6 por estrellas"
+    },
+    "ROA": {
+      "total": 194341,
+      "precision": 0.0,
+      "clase_esperada": "INCONSULTABLE",
+      "cabeza": "0/6: broad, road, roadmap; el acronimo del objeto central del plano es inconsultable"
+    },
+    "RPKI": {
+      "total": 642,
+      "precision": 1.0,
+      "clase_esperada": "BAJO",
+      "cabeza": "6/6 reales: asn, pmacct, BGPalerter, routinator, krill, isbgpsafeyet"
+    },
+    "ROV": {
+      "total": 45445,
+      "precision": 0.0,
+      "clase_esperada": "INCONSULTABLE",
+      "cabeza": "0/6: provider, approval, improve"
+    },
+    "ASPA": {
+      "total": 3301,
+      "precision": 0.125,
+      "clase_esperada": "INCONSULTABLE",
+      "cabeza": "1/8: ml-aspanformer (Apple), Aspasia (cheats), aspark, aspace, Aspartate, Aspas (Valorant)"
+    },
+    "MANRS": {
+      "total": 41,
+      "precision": 0.833,
+      "clase_esperada": "BAJO",
+      "cabeza": "5/6 reales; el total mas pequeno y la precision mas alta del plano"
+    }
+  },
+  "ausencias": [
+    {
+      "afirmacion": "ningun registro de APAC publica un validador de produccion",
+      "denominador": "32 repos de APNIC-net censados, 8 de ellos del plano RPKI",
+      "unidad": "REPOSITORIOS"
+    },
+    {
+      "afirmacion": "el validador de OpenBSD no esta en GitHub",
+      "denominador": "417 commits medidos en rpki-client-portable, que es solo la capa de portabilidad",
+      "unidad": "COMMITS"
+    },
+    {
+      "afirmacion": "cero importadores por simbolo del validador muerto de RIPE",
+      "denominador": "38 repositorios de RIPE-NCC, censo search/code completo del patrimonio",
+      "unidad": "FICHEROS"
+    },
+    {
+      "afirmacion": "ningun agente autonomo decide politica de ruta",
+      "denominador": "4 repos en 'rpki mcp server' y 37 en 'bgp mcp server'",
+      "unidad": "REPOSITORIOS"
+    }
+  ]
+}

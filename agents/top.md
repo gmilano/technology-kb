@@ -1,7 +1,7 @@
 ---
 industry: technology
 region: Global
-updated: 2026-12-13
+updated: 2026-12-14
 ---
 
 # 🎯 Agentes AI — Technology
@@ -1896,3 +1896,64 @@ Tasa de concesión del tier: 50,0% (40,0% si `NOASSERTION` no cuenta).** Para un
 corta embarcable es: `safety-gate-action`, `machinery-semantics`, `reglamento-…-linter`,
 `machinery-readiness-desk`, `open-safety`** — las cinco MIT/Apache. `openconformity`, que es la
 mejor del tier, **se usa como referencia y NO se embarca**.
+
+## Pase 40 (2026-12-14) — el plano de la **seguridad del origen de ruta**: **10 filas reales, CERO agentes que apliquen una política, y el techo del plano es una herramienta de línea de órdenes**
+
+**Grado de fuente.** Las columnas **★ · licencia · fechas** vienen de `search/repositories` (**grado A,
+instrumento declarado**); los **bytes de licencia** de las cuatro filas marcadas 🔬 vienen de
+`git cat-file` sobre un clon `--filter=blob:none --no-checkout` (**grado A, canal primario, sin
+ejecutar nada**). **Ninguna fila se escribió sin un `git ls-remote` previo: 10/10 verificadas vivas.**
+
+### 🔴 El resultado central: **el tier de AGENTE existe, es diminuto, y ninguno DECIDE — todos LEEN**
+
+`rpki mcp server` devuelve **4 repositorios en todo GitHub**. Ninguno es de un operador, un registro
+ni un fabricante. **Y la propiedad que importa para vender: ninguno aplica una política de ruta.**
+Leen el estado del enrutamiento y lo responden en lenguaje natural; **la decisión de filtrar sigue
+siendo del router y del humano que escribe su configuración.** La frase que viaja a un cliente:
+**«en diciembre de 2026 no existe un agente abierto que acepte o rechace una ruta; existe un agente
+que te explica por qué la rechazarías».**
+
+| Agente / herramienta | Repo | Licencia | ★ | Nacido | Último empuje | Qué hace realmente |
+|---|---|---|---|---|---|---|
+| **BGPalerter** | [`nttgin/BGPalerter`](https://github.com/nttgin/BGPalerter) | **BSD-3-Clause** | **1.030** | 2019-07-18 | **2026-12-14** | Lo más cercano a un agente en producción: vigila visibilidad, secuestros y validez RPKI en tiempo real y **avisa**. De NTT GIN, un operador de tránsito real |
+| **BGP Routing Security Monitor** | [`nokia-steward/bgp-routing-security-monitor`](https://github.com/nokia-steward/bgp-routing-security-monitor) | **BSD-3-Clause** | 34 | 2026-04-15 | **2026-12-14** | Observabilidad BMP + ROV + **validación de camino ASPA** en un solo proceso. El único del tier que mira ASPA |
+| **asn** | [`nitefood/asn`](https://github.com/nitefood/asn) | **MIT** | **1.961** | 2020-07-22 | 2026-12-10 | 🥇 **El techo del plano entero** — y es una **herramienta de línea de órdenes**, no un agente: validez RPKI, estadísticas BGP, camino de AS |
+| **librenms-mcp** | [`mhajder/librenms-mcp`](https://github.com/mhajder/librenms-mcp) | **MIT** | 47 | 2025-08 | **2026-12-14** | Adyacente, no del plano: expone un NMS entero por MCP. **Es el MCP de red más vivo que hay, y no sabe de RPKI** |
+| **bgp-lg-mcp** | [`simonpainter/bgp-lg-mcp`](https://github.com/simonpainter/bgp-lg-mcp) | 🔴 **SIN LICENCIA** | 6 | 2026-02 | 2026-11-23 | *Looking glass* por MCP. **Techo del sub-tier MCP — y no se puede embarcar** |
+| **peerglass** | [`duksh/peerglass`](https://github.com/duksh/peerglass) | **MIT** | 1 | 2026-02 | 2026-03-18 | MCP determinista: RDAP de los 5 RIR + validación RPKI |
+| **net-mcp** | [`steelcutoatmeal/net-mcp`](https://github.com/steelcutoatmeal/net-mcp) | **MIT** | 1 | 2026-03 | 2026-09-16 | MCP de ingeniería de red: BGP, validación RPKI, DNS con DNSSEC |
+| **bird-mcp** | [`rmoriz/bird-mcp`](https://github.com/rmoriz/bird-mcp) | **MIT** | 1 | 2026-11 | 2026-11-29 | MCP contra el demonio **BIRD**: el único que habla con un router real |
+| **ioda-outages-mcp** | [`cyanheads/ioda-outages-mcp-server`](https://github.com/cyanheads/ioda-outages-mcp-server) | **Apache-2.0** | 1 | 2026-10 | 2026-12-10 | MCP sobre IODA (Georgia Tech): cortes de conectividad por país y por AS |
+| **rpki-mcp** | [`dadepo/rpki-mcp`](https://github.com/dadepo/rpki-mcp) | 🔴 **SIN LICENCIA** | 0 | 2025-12 | 2026-01-03 | El único MCP cuyo nombre **es** el plano, y **lleva once meses sin un commit** |
+
+### 🥇 El reparto que vende el tier
+
+**2 filas de operador (BSD-3, vivas, con estrellas) · 1 herramienta CLI que es el techo · 7 servidores
+MCP nacidos todos entre 2025-12 y 2026-11, techo 6★, dos de ellos sin licencia.** ⇒ 📌 **La capa
+agéntica de este plano tiene trece meses de edad, cabe en una tarde de lectura y su mayor riesgo no
+es técnico: es que 2 de los 7 no son embarcables.**
+
+### ⚠️ Verificar antes de usar — las trampas de este plano, todas medidas
+
+1. 🔴 **La API de GitHub dice `NOASSERTION` sobre licencias BSD de tres cláusulas perfectamente
+   normales.** Los tres `LICENSE.txt` de RIPE NCC empiezan literalmente por `The BSD License` y la
+   API no los clasifica. **Clasifica por la cláusula de concesión, leyendo los bytes** — hay función
+   con 4 controles en `compose/pase40_senal_exante_gate.py`.
+2. 🔴 **`archivado` NO quiere decir muerto: puede querer decir MUDADO.**
+   `NLnetLabs/routecore` está archivado **y tiene 8 importadores internos vivos**, porque toda la
+   familia `rotonda` se fue a Codeberg. **La bandera no distingue una muerte de una mudanza; sólo lo
+   dice la descripción.** Si usas `archived` como variable de destino sin leer la descripción,
+   contaminas la muestra — me pasó y tuve que sacar el repo del brazo.
+3. 🔴 **Un escáner de aparato que no excluye `vendor/` atribuye el aparato ajeno.** Conté CI en el
+   primer commit de `cloudflare/gortr` y los dos ficheros eran
+   `vendor/github.com/sirupsen/logrus/.travis.yml`. **Estuve a un paso de publicar que gortr nació
+   con CI: nació sin ninguna.**
+4. ⚠️ **`ROA` y `ROV` son INCONSULTABLES como término de búsqueda** (194.341 y 45.445 repos, **0 de 6
+   reales**: *broad*, *road*, *provider*, *approval*). **El objeto central del plano no se puede
+   buscar por su acrónimo.** Usa `RPKI` (642, **6/6**) o `MANRS` (41, **5/6**).
+5. ⚠️ **`ASPA` tiene al menos cinco significados y sólo 1 de 8 es el nuestro**: un modelo de visión de
+   Apple (`ml-aspanformer`), un marco de ingeniería inversa (`Aspasia`), un tema de Typora
+   (*Aspartate*), ArchivesSpace (*aspace*) y **un jugador profesional de Valorant (*Aspas*)**.
+6. ⚠️ **Dos de los siete MCP no tienen fichero de licencia**, incluido el que encabeza el sub-tier.
+   Para un entregable de cliente eso **no es «licencia permisiva por defecto», es sin derechos**.
+
