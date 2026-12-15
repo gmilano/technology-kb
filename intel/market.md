@@ -8494,10 +8494,15 @@ el censo de código son **639 FICHEROS** (`ocsf.io/schema`) y **564 FICHEROS** (
 
 Las cuatro actualizaciones regionales de este pase están **dentro** del único
 `^## Opportunities by region$` del fichero, una al final de cada región:
-**North America**, **EMEA**, **APAC** y **LATAM**. 🔴 **La subcadena laxa
-`Opportunities by region` casa 18 veces en este fichero (recuento de OCURRENCIAS,
-sensible a mayúsculas, hecho DESPUÉS de insertar este pase); el anclaje exacto
-`^## Opportunities by region$` casa UNA.** Cualquier
+**North America**, **EMEA**, **APAC** y **LATAM**. 🔴 **La subcadena laxa casa 19 veces en este fichero y el anclaje exacto
+`^## Opportunities by region$` casa UNA** (recuento de OCURRENCIAS, sensible a
+mayúsculas, hecho DESPUÉS de insertar el pase 45).
+
+⚠️ **Y este párrafo es AUTORREFERENTE, así que la cifra lo incluye:** antes de escribirlo
+la subcadena casaba **18** veces; al nombrarla, el propio texto añade ocurrencias y el
+recuento sube a **19** — exactamente 18 + la ÚNICA ocurrencia que este párrafo añade. 🔧 **Una métrica medida sobre el fichero que la publica se mide
+DESPUÉS de publicarla, o no cuadra — y por eso la cifra va siempre con el momento del
+recuento, nunca sola.** Cualquier
 lector automático debe anclar con `^## Opportunities by region$`, nunca con la subcadena.
 
 ## Citability & gaps — addendum del pase 45 (2026-12-15): **7 brechas, `G45-1..G45-7`, contiguas**
