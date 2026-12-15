@@ -1562,3 +1562,46 @@ y otro lista como MIT un IAM que no lo es. ⇒ **Combinado con lo medido en `int
 `NOASSERTION` sobre un fichero cuya primera línea es un SPDX — la conclusión operativa es dura y
 simple: en este plano, la única fuente de licencia admisible es el FICHERO, leído por bytes.**
 **Ningún directorio, ninguna API, ninguna insignia.**
+
+## Pase 44 (2026-12-15) — **las plataformas reales del plano OSCAL: 10.000★ de sustrato, y la pregunta «¿puedo cerrarlo para un cliente?» tiene UNA sola respuesta limpia**
+
+El sustrato del plano no es OSCAL: es la **plataforma GRC** que consume OSCAL. Aquí están las reales,
+las que un estudio puede desplegar y personalizar, con la frontera de licencia dibujada por bytes.
+
+| Plataforma | Repo | Licencia (por bytes) | ★ | Commits | Vivo (rama por defecto) | ¿Se puede entregar cerrado a un cliente? |
+|---|---|---|---|---|---|---|
+| **CISO Assistant** | [intuitem/ciso-assistant-community](https://github.com/intuitem/ciso-assistant-community) | **AGPL-3.0** (34.523 B) | 4.763★ | 8.383 | 2026-12-14 | 🔴 **No sin liberar el servicio.** La AGPL alcanza al uso en red. |
+| **Comp AI** | [trycompai/comp](https://github.com/trycompai/comp) | **AGPL-3.0** (34.564 B) | 2.220★ | 8.306 | 2026-12-14 | 🔴 **No.** Mismo motivo. |
+| **Probo** | [getprobo/probo](https://github.com/getprobo/probo) | 🥇 **MIT** (1.085 B) | 1.590★ | 8.467 | 2026-12-14 | ✅ **SÍ. Es la única plataforma GRC grande y permisiva del plano.** |
+| **Openlane** | [theopenlane/core](https://github.com/theopenlane/core) | **Apache-2.0** (11.346 B) | 346★ | 2.699 | 2026-12-14 | ✅ **Sí**, con aviso de patentes y `NOTICE`. |
+| **Compliance Trestle** | [oscal-compass/compliance-trestle](https://github.com/oscal-compass/compliance-trestle) | **Apache-2.0** (11.358 B) | 298★ | 1.683 | 2026-12-14 | ✅ **Sí.** Es el motor de autoría, no una interfaz. |
+| **OSCAL Hub** | [RegScale/oscal-hub](https://github.com/RegScale/oscal-hub) | **MIT** (1.067 B) | 16★ | 956 | 2026-12-13 | ✅ **Sí.** Interfaz visual lista para marca blanca. |
+| **Editor OSCAL (React)** | [EasyDynamics/oscal-react-library](https://github.com/EasyDynamics/oscal-react-library) | **MIT** (1.065 B) | 65★ | 1.821 | 2026-03-05 | ✅ **Sí**, pero ⚠️ **sin commits en rama por defecto desde marzo de 2026**. |
+| **OSCAL-GUI** | [brian-ruf/OSCAL-GUI](https://github.com/brian-ruf/OSCAL-GUI) | 🔴 **GPL-3.0** (35.149 B) | 52★ | 52 | 2026-03-27 | 🔴 **No cerrado.** Herramienta conjunta NIST/FedRAMP. 🥇 **50 de sus 52 commits vienen de `gsa.gov`: vive en un espacio PERSONAL y lo escribe el Estado.** |
+| **Compliance Framework** | [compliance-framework/api](https://github.com/compliance-framework/api) | **AGPL-3.0** (34.515 B) | 12★ | 955 | 2026-12-13 | 🔴 **No.** |
+| **gigachad-grc** | [grcengineering/gigachad-grc](https://github.com/grcengineering/gigachad-grc) | 🔴 **Elastic-2.0** (4.913 B) | 175★ | 700 | 2026-12-11 | 🔴🔴 **Prohibido como servicio gestionado. NO IMPORTAR.** |
+
+### 🥇🥇 La frase de venta, con el byte detrás
+
+**«De las diez plataformas reales de este mercado, nueve se pueden desplegar y SÓLO CUATRO se pueden
+entregar cerradas. La más estrellada con diferencia —4.763★— es AGPL, y su licencia no la ve ninguna
+API porque el fichero se llama `LICENSE-AGPL.txt`. La única grande y permisiva es Probo, MIT de
+1.085 bytes.»** **Denominador: 10 plataformas medidas por `git`, unidad = repositorios.**
+
+### Sobre qué sistema se monta el catálogo de controles, por región
+
+- **Norteamérica** — `usnistgov/oscal-content` **ya trae NIST SP 800-53 serializado** (444 commits).
+  No se teclea un catálogo: se importa. 🔴 **Pero el organismo que lo EXIGE, FedRAMP, publica
+  `FedRAMP/rules` y `FedRAMP/schemas` (88 commits cada uno, vivos) SIN NINGÚN FICHERO DE LICENCIA.**
+- **EMEA** — 🥇 **`BSI-Bund/Stand-der-Technik-Bibliothek` (419★, CC-BY-SA-4.0, 20.137 B) contiene
+  `documentation/OSCAL.md` y un esquema OSCAL propio** (`oscal_satzschablone_schema.json`). **Es el
+  artefacto OSCAL de una autoridad nacional más estrellado del plano después de NIST — y el censo de
+  nombre lo declara inexistente.** Encima, `bsi-community/Stand-der-Technik-Viewer` (80 commits, vivo
+  2026-12-11) es el visor de esa biblioteca, y **no lo firma el BSI**.
+- **APAC** — `AustralianCyberSecurityCentre/ism-oscal` (74★, 30 commits) publica el ISM australiano
+  en OSCAL. 🔴 **SIN FICHERO DE LICENCIA en el repositorio.**
+- **LATAM** — **0 de 9 consultas del plano** (unidad: repositorios, canal `search/repositories`).
+  **No hay sustrato regional que personalizar; se monta sobre el catálogo de otra región.** El
+  control intrarregional descarta que sea falta de capacidad: `lgpd compliance` = **280 repositorios**.
+
+➡️ Las recetas concretas para montar esto están en `compose/patterns.md` como **recetas 100, 101 y 102**.

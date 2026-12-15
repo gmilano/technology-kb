@@ -1,0 +1,859 @@
+{
+ "pase": 44,
+ "industria": "technology",
+ "fecha": "2026-12-15",
+ "plano": "OSCAL — evaluacion de controles de seguridad legible por maquina",
+ "sello": {
+  "fichero": "compose/predicciones_pase44.md",
+  "bytes": 8248,
+  "sha256_12": "707639d4cc33"
+ },
+ "censos": {
+  "nombre": {
+   "consulta": "oscal",
+   "canal": "search/repositories",
+   "unidad": "repositorios",
+   "total": 1052,
+   "cabeza": 100,
+   "duenos_distintos": 58,
+   "ruido_subcadena_en_cabeza": 4
+  },
+  "codigo": [
+   {
+    "consulta": "csrc.nist.gov/ns/oscal",
+    "unidad": "ficheros",
+    "total": 3704
+   },
+   {
+    "consulta": "oscal-version",
+    "unidad": "ficheros",
+    "total": 10304
+   },
+   {
+    "consulta": "system-security-plan",
+    "unidad": "ficheros",
+    "total": 4112
+   }
+  ],
+  "advertencia_unidades": "repositorios y ficheros NO son conmensurables; todo ratio publica la unidad de cada lado"
+ },
+ "cohorte": [
+  {
+   "agregado": "usnistgov",
+   "artefactos_plano": 15,
+   "tipo_dueno": "agencia",
+   "dialecto": null,
+   "hermanos": [
+    {
+     "espacio": "usnistgov-clone",
+     "repos": 1,
+     "artefactos_plano": 0
+    }
+   ],
+   "E1_hermano_con_repos": true,
+   "E2_hermano_con_artefacto_del_plano": false
+  },
+  {
+   "agregado": "GSA",
+   "artefactos_plano": 8,
+   "tipo_dueno": "agencia",
+   "dialecto": "unidad-digital",
+   "hermanos": [
+    {
+     "espacio": "18F",
+     "repos": 993,
+     "artefactos_plano": 0
+    },
+    {
+     "espacio": "GSA-TTS",
+     "repos": 175,
+     "artefactos_plano": 3
+    }
+   ],
+   "E1_hermano_con_repos": true,
+   "E2_hermano_con_artefacto_del_plano": true
+  },
+  {
+   "agregado": "EasyDynamics",
+   "artefactos_plano": 7,
+   "tipo_dueno": "empresa",
+   "dialecto": null,
+   "hermanos": [
+    {
+     "espacio": "easydynamics-edgelabs",
+     "repos": 1,
+     "artefactos_plano": 0
+    }
+   ],
+   "E1_hermano_con_repos": true,
+   "E2_hermano_con_artefacto_del_plano": false
+  },
+  {
+   "agregado": "oscal-compass",
+   "artefactos_plano": 5,
+   "tipo_dueno": "fundacion",
+   "dialecto": "ciclo-de-vida",
+   "hermanos": [
+    {
+     "espacio": "oscal-compass-lab",
+     "repos": 12,
+     "artefactos_plano": 4
+    },
+    {
+     "espacio": "oscal-compass-demos",
+     "repos": 8,
+     "artefactos_plano": 0
+    },
+    {
+     "espacio": "oscal-compass-archive",
+     "repos": 3,
+     "artefactos_plano": 0
+    },
+    {
+     "espacio": "oscal-compass-sandbox",
+     "repos": 4,
+     "artefactos_plano": 0
+    }
+   ],
+   "E1_hermano_con_repos": true,
+   "E2_hermano_con_artefacto_del_plano": true
+  },
+  {
+   "agregado": "RedHatProductSecurity",
+   "artefactos_plano": 3,
+   "tipo_dueno": "empresa",
+   "dialecto": null,
+   "hermanos": [
+    {
+     "espacio": "RedHatOfficial",
+     "repos": 131,
+     "artefactos_plano": 0
+    },
+    {
+     "espacio": "redhat-developer",
+     "repos": 244,
+     "artefactos_plano": 0
+    },
+    {
+     "espacio": "redhat-cop",
+     "repos": null,
+     "artefactos_plano": 0
+    },
+    {
+     "espacio": "RedHatGov",
+     "repos": null,
+     "artefactos_plano": 0
+    }
+   ],
+   "E1_hermano_con_repos": true,
+   "E2_hermano_con_artefacto_del_plano": false
+  },
+  {
+   "agregado": "oscal-club",
+   "artefactos_plano": 2,
+   "tipo_dueno": "comunidad",
+   "dialecto": null,
+   "hermanos": [],
+   "E1_hermano_con_repos": false,
+   "E2_hermano_con_artefacto_del_plano": false
+  },
+  {
+   "agregado": "metaschema-framework",
+   "artefactos_plano": 2,
+   "tipo_dueno": "comunidad",
+   "dialecto": null,
+   "hermanos": [
+    {
+     "espacio": "metaschema",
+     "repos": 0,
+     "artefactos_plano": 0
+    }
+   ],
+   "E1_hermano_con_repos": false,
+   "E2_hermano_con_artefacto_del_plano": false
+  },
+  {
+   "agregado": "ethanolivertroy",
+   "artefactos_plano": 2,
+   "tipo_dueno": "persona",
+   "dialecto": null,
+   "hermanos": [],
+   "E1_hermano_con_repos": false,
+   "E2_hermano_con_artefacto_del_plano": false
+  },
+  {
+   "agregado": "docker-archive",
+   "artefactos_plano": 2,
+   "tipo_dueno": "empresa",
+   "dialecto": "muerte",
+   "hermanos": [
+    {
+     "espacio": "docker",
+     "repos": 133,
+     "artefactos_plano": 0
+    },
+    {
+     "espacio": "dockersamples",
+     "repos": null,
+     "artefactos_plano": 0
+    }
+   ],
+   "E1_hermano_con_repos": true,
+   "E2_hermano_con_artefacto_del_plano": false
+  },
+  {
+   "agregado": "brian-ruf",
+   "artefactos_plano": 2,
+   "tipo_dueno": "persona",
+   "dialecto": "empleador",
+   "hermanos": [
+    {
+     "espacio": "brian-ruf-ezd",
+     "repos": 1,
+     "artefactos_plano": 1
+    },
+    {
+     "espacio": "brian-ruf-zb",
+     "repos": 1,
+     "artefactos_plano": 0
+    }
+   ],
+   "E1_hermano_con_repos": true,
+   "E2_hermano_con_artefacto_del_plano": true
+  },
+  {
+   "agregado": "awslabs",
+   "artefactos_plano": 2,
+   "tipo_dueno": "empresa",
+   "dialecto": "audiencia",
+   "hermanos": [
+    {
+     "espacio": "aws",
+     "repos": 593,
+     "artefactos_plano": 1
+    },
+    {
+     "espacio": "aws-samples",
+     "repos": 9695,
+     "artefactos_plano": 1
+    },
+    {
+     "espacio": "awsdocs",
+     "repos": 268,
+     "artefactos_plano": 0
+    },
+    {
+     "espacio": "aws-ia",
+     "repos": 233,
+     "artefactos_plano": 0
+    }
+   ],
+   "E1_hermano_con_repos": true,
+   "E2_hermano_con_artefacto_del_plano": true
+  },
+  {
+   "agregado": "GoComply",
+   "artefactos_plano": 2,
+   "tipo_dueno": "empresa",
+   "dialecto": null,
+   "hermanos": [
+    {
+     "espacio": "GoComply-New",
+     "repos": 1,
+     "artefactos_plano": 0
+    },
+    {
+     "espacio": "gocomplyai",
+     "repos": 0,
+     "artefactos_plano": 0
+    }
+   ],
+   "E1_hermano_con_repos": true,
+   "E2_hermano_con_artefacto_del_plano": false
+  },
+  {
+   "agregado": "GRCEngClub",
+   "artefactos_plano": 2,
+   "tipo_dueno": "comunidad",
+   "dialecto": null,
+   "hermanos": [],
+   "E1_hermano_con_repos": false,
+   "E2_hermano_con_artefacto_del_plano": false
+  },
+  {
+   "agregado": "ComplianceAsCode",
+   "artefactos_plano": 2,
+   "tipo_dueno": "comunidad",
+   "dialecto": null,
+   "hermanos": [
+    {
+     "espacio": "Ansible-Security-Compliance",
+     "repos": 8,
+     "artefactos_plano": 0
+    },
+    {
+     "espacio": "ComplianceAsCodePOC",
+     "repos": 0,
+     "artefactos_plano": 0
+    },
+    {
+     "espacio": "ComplianceAsCodeV2",
+     "repos": 0,
+     "artefactos_plano": 0
+    }
+   ],
+   "E1_hermano_con_repos": true,
+   "E2_hermano_con_artefacto_del_plano": false
+  }
+ ],
+ "medidas_git": [
+  {
+   "repo": "usnistgov/OSCAL",
+   "commits": 1587,
+   "primer_commit": "2016-09-16",
+   "ultimo_commit_rama_defecto": "2026-12-01",
+   "rama_defecto": "main",
+   "licencia_fichero": "LICENSE.md",
+   "licencia_bytes": 5255,
+   "licencia_blob_sha1_12": "b31bb0e51ab6",
+   "raiz_sha1": "0960025699daa54fc5270ace73b59fbd956653b0",
+   "dominios_committer": "nist.gov:977 users.noreply.github.com:286 gsa.gov:92"
+  },
+  {
+   "repo": "usnistgov/oscal-content",
+   "commits": 444,
+   "primer_commit": "2020-08-05",
+   "ultimo_commit_rama_defecto": "2026-10-22",
+   "rama_defecto": "main",
+   "licencia_fichero": "LICENSE.md",
+   "licencia_bytes": 2106,
+   "licencia_blob_sha1_12": "109af23dd24c",
+   "raiz_sha1": "99977f86f1a302f3ee840541cdf41e6e1cb9357b",
+   "dominios_committer": "nist.gov:362 users.noreply.github.com:47 gsa.gov:12"
+  },
+  {
+   "repo": "usnistgov/oscal-cli",
+   "commits": 154,
+   "primer_commit": "2018-04-19",
+   "ultimo_commit_rama_defecto": "2024-02-02",
+   "rama_defecto": "main",
+   "licencia_fichero": "LICENSE.md",
+   "licencia_bytes": 3541,
+   "licencia_blob_sha1_12": "610ea538192a",
+   "raiz_sha1": "20f1dc0f9e4ac3bcd4d9a758a364713981ac3124",
+   "dominios_committer": "users.noreply.github.com:80 nist.gov:73 govready.com:1"
+  },
+  {
+   "repo": "usnistgov/metaschema",
+   "commits": 624,
+   "primer_commit": "2019-09-19",
+   "ultimo_commit_rama_defecto": "2026-10-27",
+   "rama_defecto": "main",
+   "licencia_fichero": "LICENSE.md",
+   "licencia_bytes": 2087,
+   "licencia_blob_sha1_12": "971b2b89fca3",
+   "raiz_sha1": "b9c2ec237f23ae0f011523350eebd37fc87ee578",
+   "dominios_committer": "nist.gov:481 users.noreply.github.com:138 wendellpiez.com:2"
+  },
+  {
+   "repo": "oscal-compass/compliance-trestle",
+   "commits": 1683,
+   "primer_commit": "2020-08-30",
+   "ultimo_commit_rama_defecto": "2026-12-14",
+   "rama_defecto": "develop",
+   "licencia_fichero": "LICENSE",
+   "licencia_bytes": 11358,
+   "licencia_blob_sha1_12": "b5312355281c",
+   "raiz_sha1": "59e4db084e169ad5c9b139d68a59037a8d32aba8",
+   "dominios_committer": "users.noreply.github.com:543 gmail.com:380 thebutlers.me:301"
+  },
+  {
+   "repo": "oscal-compass-lab/compliance-trestle-skills",
+   "commits": 22,
+   "primer_commit": "2026-02-12",
+   "ultimo_commit_rama_defecto": "2026-08-04",
+   "rama_defecto": "main",
+   "licencia_fichero": "LICENSE",
+   "licencia_bytes": 10798,
+   "licencia_blob_sha1_12": "5ef382c0bad3",
+   "raiz_sha1": "9017774506774af86b6b5b58fd00790678f60153",
+   "dominios_committer": "users.noreply.github.com:10 cursor.com:10 protonmail.com:2"
+  },
+  {
+   "repo": "docker-archive/oscalkit",
+   "commits": 207,
+   "primer_commit": "2018-04-13",
+   "ultimo_commit_rama_defecto": "2020-04-28",
+   "rama_defecto": "master",
+   "licencia_fichero": "LICENSE.md",
+   "licencia_bytes": 7537,
+   "licencia_blob_sha1_12": "cef9a9294523",
+   "raiz_sha1": "da53371e3482ecd745bcd0cb08e71b1e802ddd1e",
+   "dominios_committer": "fedoraproject.org:114 docker.com:35 users.noreply.github.com:28"
+  },
+  {
+   "repo": "GoComply/oscalkit",
+   "commits": 434,
+   "primer_commit": "2018-04-13",
+   "ultimo_commit_rama_defecto": "2025-10-29",
+   "rama_defecto": "master",
+   "licencia_fichero": "LICENSE.md",
+   "licencia_bytes": 7537,
+   "licencia_blob_sha1_12": "cef9a9294523",
+   "raiz_sha1": "da53371e3482ecd745bcd0cb08e71b1e802ddd1e",
+   "dominios_committer": "fedoraproject.org:291 users.noreply.github.com:67 docker.com:35"
+  },
+  {
+   "repo": "awslabs/mcp-server-for-oscal",
+   "commits": 78,
+   "primer_commit": "2025-12-05",
+   "ultimo_commit_rama_defecto": "2026-04-08",
+   "rama_defecto": "main",
+   "licencia_fichero": "LICENSE",
+   "licencia_bytes": 10142,
+   "licencia_blob_sha1_12": "67db8588217f",
+   "raiz_sha1": "9ddd06099c169f076030d40e205190ce92703d99",
+   "dominios_committer": "users.noreply.github.com:51 amazon.com:27"
+  },
+  {
+   "repo": "aws/cats",
+   "commits": 20,
+   "primer_commit": "2026-10-29",
+   "ultimo_commit_rama_defecto": "2026-12-07",
+   "rama_defecto": "main",
+   "licencia_fichero": "LICENSE",
+   "licencia_bytes": 11358,
+   "licencia_blob_sha1_12": "d64569567334",
+   "raiz_sha1": "a40667165ab0a5eec112e9bcaaf556b9d56c077a",
+   "dominios_committer": "amazon.co.uk:9 amazon.com:6 users.noreply.github.com:5"
+  },
+  {
+   "repo": "aws-samples/cccs-oscal-samples",
+   "commits": 26,
+   "primer_commit": "2024-10-04",
+   "ultimo_commit_rama_defecto": "2025-10-06",
+   "rama_defecto": "main",
+   "licencia_fichero": "LICENSE.md",
+   "licencia_bytes": 945,
+   "licencia_blob_sha1_12": "3b1fad48b446",
+   "raiz_sha1": "93c94623cfdcd5ddb27d54c857eb9c56ea357322",
+   "dominios_committer": "amazon.com:22 users.noreply.github.com:4"
+  },
+  {
+   "repo": "brian-ruf/OSCAL-GUI",
+   "commits": 52,
+   "primer_commit": "2019-08-12",
+   "ultimo_commit_rama_defecto": "2026-03-27",
+   "rama_defecto": "master",
+   "licencia_fichero": "LICENSE",
+   "licencia_bytes": 35149,
+   "licencia_blob_sha1_12": "f288702d2fa1",
+   "raiz_sha1": "6ed4c0cb211ac60380a2c2b358394e6c9b55fe4a",
+   "dominios_committer": "gsa.gov:50 users.noreply.github.com:1 frogmouth.net:1"
+  },
+  {
+   "repo": "brian-ruf-ezd/oscal-templates",
+   "commits": 6,
+   "primer_commit": "2022-09-19",
+   "ultimo_commit_rama_defecto": "2022-10-03",
+   "rama_defecto": "main",
+   "licencia_fichero": "NOFILE",
+   "licencia_bytes": 0,
+   "licencia_blob_sha1_12": "",
+   "raiz_sha1": "9bb8fd1892cbdb72621e54449107f1658ce2b11b",
+   "dominios_committer": "easydynamics.com:4 users.noreply.github.com:2"
+  },
+  {
+   "repo": "AustralianCyberSecurityCentre/ism-oscal",
+   "commits": 30,
+   "primer_commit": "2022-09-14",
+   "ultimo_commit_rama_defecto": "2026-09-03",
+   "rama_defecto": "main",
+   "licencia_fichero": "NOFILE",
+   "licencia_bytes": 0,
+   "licencia_blob_sha1_12": "",
+   "raiz_sha1": "eb6c50e99648c560add543994ec70aaec3e99ab4",
+   "dominios_committer": "users.noreply.github.com:30"
+  },
+  {
+   "repo": "bradh/ism-oscal",
+   "commits": 12,
+   "primer_commit": "2019-11-28",
+   "ultimo_commit_rama_defecto": "2021-12-05",
+   "rama_defecto": "main",
+   "licencia_fichero": "NOFILE",
+   "licencia_bytes": 0,
+   "licencia_blob_sha1_12": "",
+   "raiz_sha1": "e49825da8cae028b63d0102c73a421b3abd5af61",
+   "dominios_committer": "frogmouth.net:12"
+  },
+  {
+   "repo": "NTTDATA-DACH/BSI-GS-Benutzerdefinierte-Edition23-OSCAL",
+   "commits": 148,
+   "primer_commit": "2025-06-25",
+   "ultimo_commit_rama_defecto": "2026-10-19",
+   "rama_defecto": "main",
+   "licencia_fichero": "LICENSE.txt",
+   "licencia_bytes": 3557,
+   "licencia_blob_sha1_12": "8353fb28d875",
+   "raiz_sha1": "69deaeebb8b8e208eca9693e22db8f81601c40ec",
+   "dominios_committer": "nttdata.com:147 soprasteria.com:1"
+  },
+  {
+   "repo": "bsi-community/Stand-der-Technik-Viewer",
+   "commits": 80,
+   "primer_commit": "2026-04-09",
+   "ultimo_commit_rama_defecto": "2026-12-11",
+   "rama_defecto": "main",
+   "licencia_fichero": "LICENSE",
+   "licencia_bytes": 20137,
+   "licencia_blob_sha1_12": "7d4f96c54aa1",
+   "raiz_sha1": "e3b3539f6e697b215ee5ebe1b18fd56697853b18",
+   "dominios_committer": "bsi.bund.de:68 users.noreply.github.com:7 gmx.de:5"
+  },
+  {
+   "repo": "GSA-TTS/oscal-vault-core",
+   "commits": 192,
+   "primer_commit": "2026-10-19",
+   "ultimo_commit_rama_defecto": "2026-12-11",
+   "rama_defecto": "main",
+   "licencia_fichero": "LICENSE",
+   "licencia_bytes": 7048,
+   "licencia_blob_sha1_12": "0e259d42c996",
+   "raiz_sha1": "917f38abc6382e17d1b8d0abb3706797ae20221e",
+   "dominios_committer": "users.noreply.github.com:119 gsa.gov:69 example.test:4"
+  },
+  {
+   "repo": "GSA-TTS/compliance-trestle-gsa",
+   "commits": 27,
+   "primer_commit": "2024-09-04",
+   "ultimo_commit_rama_defecto": "2026-08-05",
+   "rama_defecto": "main",
+   "licencia_fichero": "LICENSE.md",
+   "licencia_bytes": 1369,
+   "licencia_blob_sha1_12": "a9eb4a921cbe",
+   "raiz_sha1": "53c5871cfffd17cc424dea8e9cbf0057538a6586",
+   "dominios_committer": "gsa.gov:27"
+  },
+  {
+   "repo": "GSA/oscal-js",
+   "commits": 212,
+   "primer_commit": "2024-06-05",
+   "ultimo_commit_rama_defecto": "2025-03-31",
+   "rama_defecto": "main",
+   "licencia_fichero": "NOFILE",
+   "licencia_bytes": 0,
+   "licencia_blob_sha1_12": "",
+   "raiz_sha1": "76831e3e867fb1ec59dc0c2b9139886aeed9edcc",
+   "dominios_committer": "gsa.gov:185 users.noreply.github.com:27"
+  },
+  {
+   "repo": "RedHatProductSecurity/oscal-profiles",
+   "commits": 119,
+   "primer_commit": "2023-05-17",
+   "ultimo_commit_rama_defecto": "2024-09-13",
+   "rama_defecto": "main",
+   "licencia_fichero": "LICENSE",
+   "licencia_bytes": 1392,
+   "licencia_blob_sha1_12": "bd9df0e7e883",
+   "raiz_sha1": "1b671ccf633c6dfe412ed440a1e5ddf0bc24359b",
+   "dominios_committer": "gmail.com:83 redhat.com:19 users.noreply.github.com:17"
+  },
+  {
+   "repo": "EasyDynamics/oscal-react-library",
+   "commits": 1821,
+   "primer_commit": "2020-12-18",
+   "ultimo_commit_rama_defecto": "2026-03-05",
+   "rama_defecto": "main",
+   "licencia_fichero": "LICENSE",
+   "licencia_bytes": 1065,
+   "licencia_blob_sha1_12": "072790325790",
+   "raiz_sha1": "a99584130f31f575fd883f9507b17818ed547a5b",
+   "dominios_committer": "easydynamics.com:1187 users.noreply.github.com:486 rgauss.com:117"
+  },
+  {
+   "repo": "metaschema-framework/oscal-cli",
+   "commits": 412,
+   "primer_commit": "2018-04-19",
+   "ultimo_commit_rama_defecto": "2026-05-14",
+   "rama_defecto": "main",
+   "licencia_fichero": "LICENSE.md",
+   "licencia_bytes": 2249,
+   "licencia_blob_sha1_12": "471b8b530bc9",
+   "raiz_sha1": "20f1dc0f9e4ac3bcd4d9a758a364713981ac3124",
+   "dominios_committer": "users.noreply.github.com:193 nist.gov:83 gmail.com:68"
+  },
+  {
+   "repo": "CISecurity/CISControls_OSCAL",
+   "commits": 41,
+   "primer_commit": "2022-06-14",
+   "ultimo_commit_rama_defecto": "2025-03-20",
+   "rama_defecto": "main",
+   "licencia_fichero": "LICENSE.md",
+   "licencia_bytes": 5728,
+   "licencia_blob_sha1_12": "9881d86aa0e0",
+   "raiz_sha1": "cd2d07facbb3bcfa231526abd0edd064c65c35be",
+   "dominios_committer": "users.noreply.github.com:21 nist.gov:16 cisecurity.org:3"
+  },
+  {
+   "repo": "defenseunicorns/go-oscal",
+   "commits": 673,
+   "primer_commit": "2023-01-04",
+   "ultimo_commit_rama_defecto": "2026-11-30",
+   "rama_defecto": "main",
+   "licencia_fichero": "LICENSE",
+   "licencia_bytes": 11346,
+   "licencia_blob_sha1_12": "8dd2f8876cb7",
+   "raiz_sha1": "92bb3506a8d595f4178d8e160d6b1a8de5a82210",
+   "dominios_committer": "users.noreply.github.com:352 defenseunicorns.com:309 brandtkeller.net:11"
+  },
+  {
+   "repo": "oscal-club/awesome-oscal",
+   "commits": 135,
+   "primer_commit": "2021-04-13",
+   "ultimo_commit_rama_defecto": "2026-12-08",
+   "rama_defecto": "main",
+   "licencia_fichero": "LICENSE",
+   "licencia_bytes": 7048,
+   "licencia_blob_sha1_12": "0e259d42c996",
+   "raiz_sha1": "8370e4bc58bd1cb8fde47c982daa70f91ad88395",
+   "dominios_committer": "member.fsf.org:56 il5.in:50 users.noreply.github.com:9"
+  },
+  {
+   "repo": "GRCEngClub/claude-grc-engineering",
+   "commits": 296,
+   "primer_commit": "2025-12-26",
+   "ultimo_commit_rama_defecto": "2026-11-29",
+   "rama_defecto": "main",
+   "licencia_fichero": "LICENSE",
+   "licencia_bytes": 2413,
+   "licencia_blob_sha1_12": "4cb847a3cca0",
+   "raiz_sha1": "de7f241dcd035b3a30a365ed9decbfc191a22bde",
+   "dominios_committer": "users.noreply.github.com:216 gmail.com:42 cursor.com:23"
+  },
+  {
+   "repo": "ComplianceAsCode/oscal",
+   "commits": 894,
+   "primer_commit": "2020-01-26",
+   "ultimo_commit_rama_defecto": "2023-03-02",
+   "rama_defecto": "master",
+   "licencia_fichero": "NOFILE",
+   "licencia_bytes": 0,
+   "licencia_blob_sha1_12": "",
+   "raiz_sha1": "5400c3d94687d68661f9ae30e16f0dd19e8e34f0",
+   "dominios_committer": "users.noreply.github.com:862 fedoraproject.org:32"
+  },
+  {
+   "repo": "lutaml/oscal",
+   "commits": 82,
+   "primer_commit": "2023-03-20",
+   "ultimo_commit_rama_defecto": "2026-12-11",
+   "rama_defecto": "main",
+   "licencia_fichero": "LICENSE",
+   "licencia_bytes": 1311,
+   "licencia_blob_sha1_12": "c722f12311a3",
+   "raiz_sha1": "5709fe9228273db77c12146848852998cbdcb9c0",
+   "dominios_committer": "credentive.com:32 ribose.com:29 github.com:9"
+  },
+  {
+   "repo": "FedRAMP/rules",
+   "commits": 88,
+   "primer_commit": "2026-04-19",
+   "ultimo_commit_rama_defecto": "2026-12-03",
+   "rama_defecto": "main",
+   "licencia_fichero": "NOFILE",
+   "licencia_bytes": 0,
+   "licencia_blob_sha1_12": "",
+   "raiz_sha1": "d2cc9288c3e1f6909d336e7af0eae2846ab5e375",
+   "dominios_committer": "gsa.gov:84 fedramp.gov:4"
+  },
+  {
+   "repo": "FedRAMP/schemas",
+   "commits": 88,
+   "primer_commit": "2026-06-09",
+   "ultimo_commit_rama_defecto": "2026-12-01",
+   "rama_defecto": "main",
+   "licencia_fichero": "NOFILE",
+   "licencia_bytes": 0,
+   "licencia_blob_sha1_12": "",
+   "raiz_sha1": "10df0f7cd35cd1a0193894ccd81a3030d2975f73",
+   "dominios_committer": "gsa.gov:85 users.noreply.github.com:3"
+  },
+  {
+   "repo": "FedRAMP/JSONViewer",
+   "commits": 15,
+   "primer_commit": "2026-10-05",
+   "ultimo_commit_rama_defecto": "2026-11-25",
+   "rama_defecto": "master",
+   "licencia_fichero": "LICENSE.md",
+   "licencia_bytes": 1312,
+   "licencia_blob_sha1_12": "1ca3575d14e3",
+   "raiz_sha1": "38e5d205a01582e78f1cce1f66ba87216be5ba76",
+   "dominios_committer": "gsa.gov:15"
+  },
+  {
+   "repo": "BSI-Bund/Stand-der-Technik-Bibliothek",
+   "commits": 87,
+   "primer_commit": "2025-09-15",
+   "ultimo_commit_rama_defecto": "2026-12-08",
+   "rama_defecto": "main",
+   "licencia_fichero": "LICENSE",
+   "licencia_bytes": 20137,
+   "licencia_blob_sha1_12": "7d4f96c54aa1",
+   "raiz_sha1": "16701d4d70546d584030b02d2330bf7bd6831141",
+   "dominios_committer": "bsi.bund.de:68 users.noreply.github.com:15 daniel-ruf.de:3"
+  },
+  {
+   "repo": "trycompai/comp",
+   "commits": 8306,
+   "primer_commit": "2025-01-15",
+   "ultimo_commit_rama_defecto": "2026-12-14",
+   "rama_defecto": "main",
+   "licencia_fichero": "LICENSE",
+   "licencia_bytes": 34564,
+   "licencia_blob_sha1_12": "1de57993fb6d",
+   "raiz_sha1": "e7fc4a4c9ddcaec585a651b9667584291560d254",
+   "dominios_committer": "gmail.com:4684 users.noreply.github.com:2036 flexops.dev:536"
+  },
+  {
+   "repo": "theopenlane/core",
+   "commits": 2699,
+   "primer_commit": "2024-08-24",
+   "ultimo_commit_rama_defecto": "2026-12-14",
+   "rama_defecto": "main",
+   "licencia_fichero": "LICENSE",
+   "licencia_bytes": 11346,
+   "licencia_blob_sha1_12": "79306f52aac3",
+   "raiz_sha1": "0f4c8740df530a1db0ddb274f7a8a0dd5b3d6f28",
+   "dominios_committer": "users.noreply.github.com:2282 lanre.wtf:358 awtechconsulting.com:36"
+  },
+  {
+   "repo": "intuitem/ciso-assistant-community",
+   "commits": 8383,
+   "primer_commit": "2023-09-20",
+   "ultimo_commit_rama_defecto": "2026-12-14",
+   "rama_defecto": "main",
+   "licencia_fichero": "LICENSE-AGPL.txt",
+   "licencia_bytes": 34523,
+   "licencia_blob_sha1_12": "0ad25db4bd1d",
+   "raiz_sha1": "a1184836e292294b2d4f207fc6e57f770585fea9",
+   "dominios_committer": "gmail.com:4828 users.noreply.github.com:2820 intuitem.com:576"
+  },
+  {
+   "repo": "getprobo/probo",
+   "commits": 8467,
+   "primer_commit": "2025-01-07",
+   "ultimo_commit_rama_defecto": "2026-12-14",
+   "rama_defecto": "main",
+   "licencia_fichero": "LICENSE",
+   "licencia_bytes": 1085,
+   "licencia_blob_sha1_12": "f0c1b620fa08",
+   "raiz_sha1": "195f919abef02619ac685e6f8d2155d8f8eddab3",
+   "dominios_committer": "probo.com:3094 getprobo.com:2951 cursor.com:768"
+  },
+  {
+   "repo": "grcengineering/gigachad-grc",
+   "commits": 700,
+   "primer_commit": "2025-12-19",
+   "ultimo_commit_rama_defecto": "2026-12-11",
+   "rama_defecto": "main",
+   "licencia_fichero": "LICENSE",
+   "licencia_bytes": 4913,
+   "licencia_blob_sha1_12": "01b2be62adf3",
+   "raiz_sha1": "7a7760d3b7fdc68c4f9a6b880747e282cb6e47c8",
+   "dominios_committer": "docker.com:346 users.noreply.github.com:335 gmail.com:18"
+  },
+  {
+   "repo": "better-isms/grcskills",
+   "commits": 28,
+   "primer_commit": "2026-10-19",
+   "ultimo_commit_rama_defecto": "2026-12-02",
+   "rama_defecto": "main",
+   "licencia_fichero": "LICENSE",
+   "licencia_bytes": 1063,
+   "licencia_blob_sha1_12": "4f1e3c6064ed",
+   "raiz_sha1": "7bad5d38626ffb24305a25d1256a9d7233d3041c",
+   "dominios_committer": "users.noreply.github.com:24 proton.me:4"
+  },
+  {
+   "repo": "RegScale/oscal-hub",
+   "commits": 956,
+   "primer_commit": "2018-04-19",
+   "ultimo_commit_rama_defecto": "2026-12-13",
+   "rama_defecto": "main",
+   "licencia_fichero": "LICENSE.md",
+   "licencia_bytes": 1067,
+   "licencia_blob_sha1_12": "205bbc9aba4b",
+   "raiz_sha1": "20f1dc0f9e4ac3bcd4d9a758a364713981ac3124",
+   "dominios_committer": "users.noreply.github.com:860 nist.gov:73 regscale.com:17"
+  },
+  {
+   "repo": "compliance-framework/api",
+   "commits": 955,
+   "primer_commit": "2023-08-21",
+   "ultimo_commit_rama_defecto": "2026-12-13",
+   "rama_defecto": "main",
+   "licencia_fichero": "LICENSE",
+   "licencia_bytes": 34515,
+   "licencia_blob_sha1_12": "e737087357d0",
+   "raiz_sha1": "3b5af92c84032b755a5f895926d691d0aec076a9",
+   "dominios_committer": "container-solutions.com:280 users.noreply.github.com:250 outlook.com:150"
+  },
+  {
+   "repo": "Polycentric-Labs/evidentia",
+   "commits": 959,
+   "primer_commit": "2026-04-14",
+   "ultimo_commit_rama_defecto": "2026-12-02",
+   "rama_defecto": "main",
+   "licencia_fichero": "LICENSE",
+   "licencia_bytes": 10775,
+   "licencia_blob_sha1_12": "70a0261b9293",
+   "raiz_sha1": "8ee894e6384ca702f06e255ef286ceb235e81724",
+   "dominios_committer": "users.noreply.github.com:959"
+  }
+ ],
+ "regional": {
+  "North America": {
+   "anclas": [
+    "usnistgov/OSCAL 991*",
+    "FedRAMP (16 repos, 0 con nombre del estandar, 15/16 sin fichero de licencia)",
+    "GSA-TTS/oscal-vault-core 192 commits en <2 meses"
+   ]
+  },
+  "EMEA": {
+   "anclas": [
+    "BSI-Bund/Stand-der-Technik-Bibliothek 419* CONTIENE OSCAL pero el censo de nombre devuelve 0",
+    "bsi-community/Stand-der-Technik-Viewer vivo 2026-12-11",
+    "NTTDATA-DACH 148 commits"
+   ],
+   "oscal_en_bsi_bund_por_nombre": 0,
+   "oscal_en_bsi_bund_por_bytes": 3
+  },
+  "APAC": {
+   "anclas": [
+    "AustralianCyberSecurityCentre/ism-oscal 74* SIN FICHERO DE LICENCIA",
+    "bradh/ism-oscal persona fisica, muerta 2021-12-05, NUEVE MESES ANTES de que llegara la agencia",
+    "au1.ibm.com = 228 commits en compliance-trestle, el mayor dominio IBM del plano"
+   ],
+   "korea": 0,
+   "japan": 1,
+   "india": 1,
+   "singapore": 5,
+   "china": 1
+  },
+  "LATAM": {
+   "plano": 0,
+   "consultas_plano": 9,
+   "control_intrarregional": {
+    "lgpd compliance": 280,
+    "user:govbr": 17,
+    "gobierno datos abiertos mexico": 11
+   },
+   "lectura": "frontera de estandar, no brecha de capacidad: misma unidad (repositorios), mismo canal"
+  }
+ },
+ "obligacion_nueva": {
+  "29": "una afirmacion de vitalidad declara SU REF: rama por defecto o cualquier rama. Divergencia medida: 6 de 13 repos, hasta 1.046 dias",
+  "30": "la raiz de un repositorio es el CONJUNTO rev-list --max-parents=0, nunca log --reverse|head -1: 3 repos de este pase tienen DOS raices"
+ }
+}

@@ -4,6 +4,36 @@ region: Global
 updated: 2026-12-15
 ---
 
+## 2026-12-15 (pase 44) — **el plano OSCAL: la plataforma GRC más estrellada del mercado abierto tiene 4.763★ y su licencia es INVISIBLE a la API por el NOMBRE DEL FICHERO**
+
+**Repositorios que se mueven esta semana, todos verificados por `git` con la `ref` declarada:**
+
+| Repo | ★ | Licencia real (bytes) | Commits | Último commit (rama por defecto) | Qué es |
+|---|---|---|---|---|---|
+| [intuitem/ciso-assistant-community](https://github.com/intuitem/ciso-assistant-community) | **4.763★** | 🔴 **AGPL-3.0** (`LICENSE-AGPL.txt`, **34.523 B**) — la API dice `NOASSERTION` | 8.383 | 2026-12-14 | GRC de una pieza: riesgo, auditoría, privacidad. **El más estrellado del mercado GRC abierto.** |
+| [trycompai/comp](https://github.com/trycompai/comp) | 2.220★ | **AGPL-3.0** (34.564 B) | 8.306 | 2026-12-14 | Plataforma de *compliance* «IA nativa». |
+| [getprobo/probo](https://github.com/getprobo/probo) | 1.590★ | **MIT** (1.085 B) | 8.467 | 2026-12-14 | SOC 2, GDPR, ISO 27001. **El único de los grandes con licencia permisiva.** |
+| [BSI-Bund/Stand-der-Technik-Bibliothek](https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek) | **419★** | **CC-BY-SA-4.0** (20.137 B) | 87 | 2026-12-08 | 🥇 **La biblioteca del BSI alemán. CONTIENE OSCAL — y el censo de nombre del plano devuelve CERO para `bsi-bund`.** |
+| [theopenlane/core](https://github.com/theopenlane/core) | 346★ | **Apache-2.0** (11.346 B) | 2.699 | 2026-12-14 | Automatización de *compliance* para SOC 2, ISO 27001 y NIST 800-53. |
+| [oscal-club/awesome-oscal](https://github.com/oscal-club/awesome-oscal) | 235★ | **CC0-1.0** (7.048 B, blob `0e259d42c996`) | 135 | 2026-12-08 | El índice del plano. Punto de partida obligado. |
+| [grcengineering/gigachad-grc](https://github.com/grcengineering/gigachad-grc) | 175★ | 🔴 **Elastic-2.0 (4.913 B) — NO LIBRE** | 700 | 2026-12-11 | **Se publicita como «open-source GRC platform» y prohíbe el servicio gestionado. No importar.** |
+| [compliance-framework/api](https://github.com/compliance-framework/api) | 12★ | **AGPL-3.0** (34.515 B) | 955 | 2026-12-13 | Servicio de almacenamiento de configuración OSCAL. |
+
+### 🥇 El hallazgo del censo: **el mismo valor `NOASSERTION`, cuatro realidades jurídicas**
+
+Abiertos por bytes en este pase: **dominio público de EE. UU. + CC0** (NIST, 13 repos),
+**AGPL-3.0 bajo nombre de fichero no canónico** (`ciso-assistant`), **Elastic-2.0 no libre**
+(`gigachad-grc`) y **MIT para el código con CC BY-ND 4.0 para los datos**
+(`claude-grc-engineering`). ⇒ 🔧 **`NOASSERTION` es una pregunta, nunca una respuesta.**
+
+### 🔵 Dos constantes de plantilla, confirmadas y acotadas
+
+- **CC0-1.0 = 7.048 B y blob `0e259d42c996` IDÉNTICO** en `GSA-TTS/oscal-vault-core` y
+  `oscal-club/awesome-oscal`, **dos dueños sin relación**. La plantilla es *hashable*.
+- 🔴 **MIT toma NUEVE longitudes distintas en este solo plano**: 1.030 · 1.063 · 1.065 · 1.067 (×3) ·
+  1.069 · 1.075 · 1.077 · 1.084 · 1.085 B. **Nunca se predice sobre una longitud.**
+- ⚠️ **Y la advertencia que me hago a mí mismo: los hashes de este pase son `git rev-parse` (SHA-1 de
+  blob); los que `travel` publicó eran `sha256₁₂`. NO SON COMPARABLES ENTRE PASES, y no se comparan.**
 ## 2026-12-15 — pase 43 — **lo que GitHub devuelve en el plano del autenticador registrado, y por qué su término técnico central da 0 de 10**
 
 🔴🔴 **`attestation` = 9.292 repositorios y 0 DE 10 EN PLANO.** *Attestation* es una pieza CENTRAL

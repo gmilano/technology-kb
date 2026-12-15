@@ -3166,3 +3166,55 @@ falso**), mientras que las **ramas** dicen `L3-CR`, **`L3-REC` (fusionada 2026-0
 - `solokeys/solo1` (1.742 d) · `fido-alliance/webauthn-demo` (2.128 d) ·
   `google/CTAP2-test-tool` (1.253 d, archivado) · `Yubico/webauthn-recovery-extension` (1.117 d,
   sin licencia) — **todos muertos y así etiquetados.**
+
+## Pase 44 (2026-12-15) — **los cimientos del plano OSCAL: diez piezas reales, nueve libres, y el repositorio OFICIAL es el descendiente MENOS desarrollado de su propia raíz**
+
+Todo medido por canal `git`. **Obligación 29 de este pase: `commits` y `último commit` son de la
+RAMA POR DEFECTO y así se declara**, porque el `pushed_at` de la API informa de *cualquier* rama y
+las dos cifras llegan a distar **1.046 días** en este mismo plano.
+
+| Pieza | Repo | Licencia (por bytes) | Commits | Primer → último commit (rama por defecto) | Para qué sirve |
+|---|---|---|---|---|---|
+| **OSCAL** (los modelos) | [usnistgov/OSCAL](https://github.com/usnistgov/OSCAL) | **CC0-1.0 + obra del gobierno de EE. UU.** (`LICENSE.md` 5.255 B; la API dice `NOASSERTION`) | 1.587 | 2016-09-16 → 2026-12-01 | La definición de los seis modelos. **El plano entero cuelga de aquí: 991★.** |
+| **oscal-content** | [usnistgov/oscal-content](https://github.com/usnistgov/oscal-content) | **CC0-1.0 + obra del gobierno** (2.106 B) | 444 | 2020-08-05 → 2026-10-22 | **NIST SP 800-53 ya serializado.** El catálogo que no hay que teclear. |
+| **metaschema** | [usnistgov/metaschema](https://github.com/usnistgov/metaschema) | **CC0-1.0 + obra del gobierno** (2.087 B) | 624 | 2019-09-19 → 2026-10-27 | La capa bajo OSCAL: un modelo se declara una vez y salen XML, JSON y YAML. **Invisible al censo de nombre; sólo el censo de código la encuentra.** |
+| **compliance-trestle** | [oscal-compass/compliance-trestle](https://github.com/oscal-compass/compliance-trestle) | **Apache-2.0** (11.358 B) | 1.683 | 2020-08-30 → 2026-12-14 | La plataforma de *compliance as code* de referencia. **Rama por defecto `develop`.** 🥇 **228 de sus commits vienen de `au1.ibm.com` — IBM AUSTRALIA, el mayor dominio IBM del plano, por encima de `ibm.com` (55).** |
+| **go-oscal** | [defenseunicorns/go-oscal](https://github.com/defenseunicorns/go-oscal) | **Apache-2.0** (11.346 B) | 673 | 2023-01-04 → 2026-11-30 | Tipos de datos OSCAL generados para Go. El cimiento de cualquier servicio Go del plano. |
+| **oscal-react-library** | [EasyDynamics/oscal-react-library](https://github.com/EasyDynamics/oscal-react-library) | **MIT** (1.065 B) | 1.821 | 2020-12-18 → 2026-03-05 | Componentes React para leer y editar OSCAL. **El mayor número de commits del plano fuera de NIST.** |
+| **oscal-cli** (el vivo) | [metaschema-framework/oscal-cli](https://github.com/metaschema-framework/oscal-cli) | **CC0-1.0 + obra del gobierno** (`LICENSE.md` 2.249 B) | 412 | 2018-04-19 → 2026-05-14 | Validación y conversión desde la línea de órdenes. **2,7× los commits del repo oficial del que desciende.** |
+| **oscal-hub** | [RegScale/oscal-hub](https://github.com/RegScale/oscal-hub) | **MIT** (1.067 B) | 956 | 2018-04-19 → 2026-12-13 | Interfaz visual sobre OSCAL, de un proveedor comercial. **6,2× los commits del repo oficial, desde la MISMA raíz.** |
+| **oscal-vault-core** | [GSA-TTS/oscal-vault-core](https://github.com/GSA-TTS/oscal-vault-core) | **CC0-1.0** (`LICENSE` 7.048 B, blob `0e259d42c996`) | 192 | 2026-10-19 → 2026-12-11 | Almacén de artefactos OSCAL de la unidad digital de la GSA. **192 commits en menos de dos meses: lo más acelerado del plano.** |
+| **oscal** (Ruby) | [lutaml/oscal](https://github.com/lutaml/oscal) | **BSD-2-Clause** (1.311 B) | 82 | 2023-03-20 → 2026-12-11 | *Gem* para leer y escribir OSCAL. La única vía Ruby del plano. |
+
+### 🥇🥇 `R44-1` — **LA FAMILIA DE TRES QUE COMPARTE RAÍZ, Y EL OFICIAL ES EL ÚLTIMO**
+
+**Tres repositorios de tres dueños de naturaleza distinta comparten su CONJUNTO COMPLETO de raíces**
+— las dos, `bd109cf0eefe` y `20f1dc0f9e4a`, primer commit **2018-04-19**:
+
+| Repo | Dueño | Commits | Último commit (rama por defecto) |
+|---|---|---|---|
+| [usnistgov/oscal-cli](https://github.com/usnistgov/oscal-cli) | organismo de normalización | **154** | 🔴 **2024-02-02** |
+| [metaschema-framework/oscal-cli](https://github.com/metaschema-framework/oscal-cli) | organización desgajada | **412** | 2026-05-14 |
+| [RegScale/oscal-hub](https://github.com/RegScale/oscal-hub) | **proveedor comercial** | **956** | **2026-12-13** |
+
+🥇 **Desde el mismo primer commit, el espacio OFICIAL tiene 154 commits y el COMERCIAL 956: 6,2×.**
+**Frase que viaja a una propuesta: «el `oscal-cli` de NIST lleva sin tocar su rama por defecto desde
+febrero de 2024; el descendiente comercial de su misma raíz committeó anteayer».**
+⚠️ **Y la coexistencia está comprobada (obligación 3): los tres estuvieron vivos a la vez entre 2018
+y 2024, así que aquí la comparación SÍ mide apparatus y no época.**
+
+### 🔧 `D44-2` — **MI PROPIO INSTRUMENTO ESTABA ROTO Y LO CACÉ ANTES DE PUBLICAR**
+
+Medí «la raíz» con `git log --reverse --format=%H | head -1`. **Los tres repos de arriba tienen DOS
+raíces cada uno, y ese comando sólo enseña UNA.** El instrumento correcto es
+`git rev-list --max-parents=0 HEAD`, que devuelve el **conjunto**.
+🔧 **Obligación 30, ya como código** (`raices()` lanza `TypeError` si se le pasa un escalar):
+**la raíz de un repositorio es un CONJUNTO, nunca un escalar.**
+
+### 🥇 `R44-2` — **EL CONTROL QUE REFUTA EL NOMBRE: «-gsa» NO ES UN DESCENDIENTE**
+
+`GSA-TTS/compliance-trestle-gsa` **parece** un *fork* de `oscal-compass/compliance-trestle`. **No lo
+es:** raíz `53c5871cfffd` contra `59e4db084e169`, **conjuntos disjuntos**. 27 commits propios.
+🥇 **Y el espejo exacto, en la misma pasada: `GoComply/oscalkit` NO parece pariente de
+`docker-archive/oscalkit` y comparte raíz `da53371e3482` byte por byte.**
+⇒ 🔧 **El nombre afirma linajes que no existen y calla los que sí. Sólo el hash decide.**

@@ -4,6 +4,33 @@ region: Global
 updated: 2026-12-15
 ---
 
+## 2026-12-15 (pase 44) — **la capa agéntica del plano OSCAL: lo más estrellado del plano es un juego de *plugins* de Claude Code, y su licencia parte en dos**
+
+**Lo nuevo de esta semana, por canal `git` y con la `ref` declarada:**
+
+- 🥇 **`GRCEngClub/claude-grc-engineering` — 458★, 296 commits, último en rama por defecto
+  2026-11-29.** Es el **tercer repositorio más estrellado de todo el plano OSCAL**, por delante de
+  `oscal-compass/compliance-trestle` (298★) y sólo detrás de los dos de NIST. 🔴 **Y su `LICENSE` de
+  2.413 B es MIT para el código y CC BY-ND 4.0 para el cruce SCF: SIN DERIVADAS.** La API dice
+  `NOASSERTION`. **Un estudio que adapte el cruce para un cliente incumple, y eso no se ve en
+  ninguna pantalla de metadatos.**
+- 🥇 **`oscal-compass-lab/compliance-trestle-skills` — 22 commits, 10 de ellos desde `cursor.com`.**
+  Primer repositorio del plano **escrito en mayoría desde un editor con agente**. Apache-2.0
+  (10.798 B). Vive en el espacio `-lab`, no en el principal.
+- **`awslabs/mcp-server-for-oscal` — 52★, Apache-2.0, 78 commits, último 2026-04-08 (rama por
+  defecto; `pushed_at` dice 2026-06-23 y las dos son ciertas).** «OSCAL tools for AI agents».
+- **`better-isms/grcskills` — 67★, MIT (1.063 B), 28 commits, vivo (2026-12-02).** Habilidades GRC
+  para agentes.
+- **`0xBahalaNa/oscal-evidence-pipeline` — 4★, MIT (1.069 B), 38 commits, 2026-12-14.** De hallazgos
+  de auditoría a evidencia OSCAL. **No aparece en la cabeza de 100 del censo de nombre: salió al
+  ampliar a la página 2 por obligación 4.**
+
+🔴 **Lo que el canal secundario dijo y los bytes desmintieron, medido:** de 4 recuentos de estrellas
+citados por un agregador de tendencias, **1 acertó**, **1 estaba 9,5× alto** (`theopenlane/core`:
+~3.300 citadas contra **346** reales) y **1 estaba 3× bajo** (`intuitem/ciso-assistant-community`:
+~1.600 citadas contra **4.763** reales); además **dos descripciones venían cruzadas entre
+repositorios**. ⇒ **Ninguna fila de esta KB sale de un agregador. Las 10 de este pase salen de
+`search/repositories` + `git`.**
 ## 2026-12-15 — pase 43 — **el plano del AUTENTICADOR REGISTRADO: el agente NO PUEDE tener una *passkey*, y la identidad de agente ya es categoría propia con 218★ de techo**
 
 **Plano nuevo y virgen** (censado ANTES de elegirlo: `webauthn`=1, `fido`=1, `passkey`=1,

@@ -2086,3 +2086,57 @@ autorización y cumplimiento de agentes interoperables.
 - ✅ **Lo que sí se puede llevar a un cliente cerrado:** `agntcy/*`, `highflame-ai/zeroid` y
   `cedar-policy/cedar` son **Apache-2.0**; `logto-io/logto` es **MPL-2.0** (copyleft por fichero:
   obliga a publicar los ficheros modificados, no el producto).
+
+## Pase 44 (2026-12-15) — **el plano de la EVALUACIÓN DE CONTROLES LEGIBLE POR MÁQUINA (OSCAL): 9 filas reales de capa agéntica, y el techo del plano es un `NOASSERTION` que esconde CUATRO realidades jurídicas distintas**
+
+**Plano:** OSCAL (*Open Security Controls Assessment Language*), de NIST — el formato en que un
+catálogo de controles, un perfil, una definición de componente y un plan de seguridad del sistema
+dejan de ser un Word y pasan a ser datos. Censo de virginidad ANTES de elegirlo: `OSCAL`=2 (ambas
+como token suelto de serie de ruido), `fedramp`=2, `800-53`=0, `trestle`=0, `compliance-as-code`=0,
+`system security plan`=0, `EUCS`=0, `IRAP`=0.
+
+**Censo de nombre declarado antes de contar:** `search/repositories q=oscal sort=stars`,
+`total_count=1.052` **repositorios**, cabeza de 100, **58 dueños distintos**.
+🥇 **El token es el MÁS LIMPIO que ha medido esta flota: sólo 4 de 100 son ruido de subcadena**
+(`bugcoding/macOSCalendar`, `chjwrr/RNAndiOSCallEachOther`, `codeWithCal/iOSCalculatorTutorial`,
+`jbaetens-ugent/OSCalculusandAnalysis`) — contra el **60 %** que `travel` midió en `datex`.
+
+### Las 9 filas reales de capa agéntica
+
+Todas verificadas por canal `git` (`clone --filter=blob:none --no-checkout` + `ls-tree` + `cat-file`).
+**`commits` y `último commit` son de la RAMA POR DEFECTO** — obligación 29 de este pase: una fecha de
+vitalidad sin su `ref` no es una medición.
+
+| Nombre | Repo | Licencia (abierta por bytes) | ★ | Commits | Último commit (rama por defecto) | Qué hace y por qué está aquí |
+|---|---|---|---|---|---|
+| **mcp-server-for-oscal** | [awslabs/mcp-server-for-oscal](https://github.com/awslabs/mcp-server-for-oscal) | **Apache-2.0** (10.142 B) | 52★ | 78 | 2026-04-08 | Servidor MCP que expone OSCAL a un agente. **Es el techo agéntico del plano y lo publica un hiperescalador en su espacio `labs`, no en el suyo.** |
+| **claude-grc-engineering** | [GRCEngClub/claude-grc-engineering](https://github.com/GRCEngClub/claude-grc-engineering) | 🔴 **MIT el código + CC BY-ND 4.0 LOS DATOS** (2.413 B; la API dice `NOASSERTION`) | 458★ | 296 | 2026-11-29 | *Plugins* de Claude Code para recolección de evidencia, cruces SCF y flujos OSCAL. **Lo más estrellado de la capa agéntica — y el cruce SCF es SIN DERIVADAS: modificarlo para un cliente incumple.** |
+| **agentic-agile-authoring** | [oscal-compass/agentic-agile-authoring](https://github.com/oscal-compass/agentic-agile-authoring) | **Apache-2.0** (11.358 B) | 8★ | 90 | 2026-11-29 | Autoría de artefactos OSCAL con servidor MCP + agentes. **El único del plano firmado por el proyecto de fundación, no por un tercero.** |
+| **compliance-trestle-skills** | [oscal-compass-lab/compliance-trestle-skills](https://github.com/oscal-compass-lab/compliance-trestle-skills) | **Apache-2.0** (10.798 B) | 18★ | 22 | 2026-08-04 | Habilidades portables de *trestle* para un agente. 🥇 **10 de sus 22 commits vienen de `cursor.com`: es el primer repo del plano escrito en mayoría por un editor con agente.** |
+| **grcskills** | [better-isms/grcskills](https://github.com/better-isms/grcskills) | **MIT** (1.063 B) | 67★ | 28 | 2026-12-02 | Habilidades GRC abiertas para agentes, de ISMS Copilot. |
+| **open-ctrl-tools** | [ethanolivertroy/open-ctrl-tools](https://github.com/ethanolivertroy/open-ctrl-tools) | **MIT** (1.067 B) | 12★ | 120 | 2026-12-13 | Auditores de nube e identidad y *skills* de agente para GRC. |
+| **nist-mcp-server** | [tnicholson/nist-mcp-server](https://github.com/tnicholson/nist-mcp-server) | **MIT** (1.084 B) | 11★ | 33 | 2025-10-06 | Servidor MCP que sirve marcos NIST a un asistente. ⚠️ **Sin commits en la rama por defecto desde 2025-10-06.** |
+| **evidentia** | [Polycentric-Labs/evidentia](https://github.com/Polycentric-Labs/evidentia) | **Apache-2.0** (10.775 B) | 10★ | 959 | 2026-12-02 | GRC en Python con análisis de brechas y redacción de riesgos por IA, OSCAL de salida. |
+| **oscal-evidence-pipeline** | [0xBahalaNa/oscal-evidence-pipeline](https://github.com/0xBahalaNa/oscal-evidence-pipeline) | **MIT** (1.069 B) | 4★ | 38 | 2026-12-14 | Convierte hallazgos de herramientas de auditoría en evidencia OSCAL. **Invisible al censo de nombre en cabeza de 100: salió sólo al ampliar a la página 2.** |
+
+### 🔴 La fila que NO se importa, y por qué está escrita igual
+
+| Nombre | Repo | Licencia real (sólo los bytes la dicen) | Por qué NO |
+|---|---|---|---|
+| **gigachad-grc** | [grcengineering/gigachad-grc](https://github.com/grcengineering/gigachad-grc) | 🔴 **Elastic License 2.0** (4.913 B) — **NO es software libre** | La API de GitHub dice `NOASSERTION` y un *listicle* de 2026 la presenta como «open-source GRC platform». **ELv2 prohíbe ofrecer el software como servicio gestionado a terceros**, que es exactamente lo que un estudio hace por un cliente. **175★, 700 commits, vivo — y aun así no entra en una propuesta.** |
+
+### 🥇🥇 Lo que este pase deja como ley de compra
+
+**Un `NOASSERTION` de la API de GitHub escondió CUATRO realidades jurídicas distintas en un solo
+pase, sobre el mismo plano y el mismo día:**
+
+1. **Dedicación al dominio público** — los 13 `NOASSERTION` de `usnistgov` son obra del gobierno de
+   EE. UU. **+ CC0 1.0**, escrita en prosa (4 de 13 abiertos por bytes, 4 de 4 con licencia real).
+2. **AGPL-3.0 bajo nombre de fichero no canónico** — `intuitem/ciso-assistant-community` la guarda en
+   `LICENSE-AGPL.txt` (**34.523 B**). El clasificador falla por el NOMBRE DEL FICHERO, no por el texto.
+3. **Licencia de fuente disponible que NO es libre** — `gigachad-grc`, **Elastic-2.0**.
+4. **Código permisivo con DATOS restringidos** — `claude-grc-engineering`, **MIT + CC BY-ND 4.0**.
+
+🔧 **Regla, ya como código en `compose/pase44_fraccion_emisora_gate.py`:** se clasifica por
+**precedencia de cláusula** y la concesión por sí sola NO basta — **ELv2 concede y no es libre**.
+Nueve controles se afirman antes de tocar el corpus; 17 pruebas en `..._gate_test.py`.

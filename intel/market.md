@@ -1570,6 +1570,38 @@ que la postura DMARC del cliente «cumpla» una norma — la BOD obliga a agenci
 > ⚠️ **Lo que NO se puede decir:** las cifras de adopción de esta región proceden de la FIDO
 > Alliance y de blogs de proveedor. **Ningún host regulador primario se descargó este pase**
 > (`G43-1`), así que la mitad jurídica es SECUNDARIA y así se declara.
+
+### Actualización del pase 44 (2026-12-15) — **el plano OSCAL: el organismo que EXIGE el formato publica sus artefactos SIN FICHERO DE LICENCIA**
+
+**Oportunidad, con el byte detrás.** Norteamérica es donde este plano es importable sin condiciones:
+`usnistgov/oscal-content` (444 commits) trae **NIST SP 800-53 ya serializado** bajo **CC0 + obra del
+gobierno de EE. UU.** (`LICENSE.md` 2.106 B). Un encargo no empieza tecleando controles: los importa.
+
+🔴 **Y aquí está la asimetría que se vende.** El organismo que convierte eso en obligación —FedRAMP—
+publica **16 repositorios** y:
+- **0 de 16 llevan el nombre del estándar** en el repositorio, así que **el censo de nombre del plano
+  no los encuentra**;
+- **15 de 16 no declaran licencia alguna** y **1 da `NOASSERTION`**;
+- sus dos artefactos legibles por máquina vivos, [`FedRAMP/rules`](https://github.com/FedRAMP/rules)
+  y [`FedRAMP/schemas`](https://github.com/FedRAMP/schemas) (**88 commits cada uno**, últimos
+  2026-12-03 y 2026-12-01), **no tienen fichero de licencia**.
+
+⚠️ **Lo que NO se puede decir:** que eso los haga inutilizables. Una obra del gobierno federal de
+EE. UU. no tiene *copyright* dentro de EE. UU. por estatuto. **Lo medible es el CONTRASTE: NIST
+escribe la dedicación en bytes y FedRAMP la deja a inferir.** **Para un cliente eso es exactamente la
+diferencia entre importar y preguntar al abogado.**
+
+🥇 **La unidad digital de la GSA es el actor más acelerado del plano:**
+[`GSA-TTS/oscal-vault-core`](https://github.com/GSA-TTS/oscal-vault-core), **192 commits entre
+2026-10-19 y 2026-12-11**, **CC0-1.0** (7.048 B). Y `GSA-TTS` tiene **3 artefactos OSCAL** mientras
+`GSA` tiene 8 y `18F` **0**: la segregación de espacios dentro de la misma agencia es real y
+medible.
+
+> ⚠️ **Lo que NO se puede decir:** las cifras de adopción (más de 100 autorizaciones Rev5 en 2025 sin
+> una sola entrega OSCAL, y ningún participante de la fase 1 de 20x usando OSCAL) vienen de **blogs
+> de consultoría que probablemente repiten un único origen**. **`G44-1`: ningún host regulador
+> primario se descargó este pase** — `data.consilium.europa.eu` **no resuelve** en esta sesión —,
+> así que **la mitad jurídica es SECUNDARIA y la técnica es PRIMARIA por canal `git`.**
 ### EMEA
 
 > **Actualización del pase 10 (2026-11-23).**
@@ -3293,6 +3325,39 @@ rúbrica. **Las dos piezas son permisivas: el entregable puede ser cerrado.**
 > `kanidm/webauthn-rs` (MPL-2.0) y `web-auth/webauthn-framework` (MIT). 🔴 **`Yubico` (Suecia) es el
 > dueño más importante del plano y la API de GitHub se equivoca sobre su licencia** — ver
 > `## Market size — addendum del pase 43`.
+
+### Actualización del pase 44 (2026-12-15) — **EMEA: la autoridad nacional publica OSCAL con 419★ y el censo de nombre del plano devuelve CERO**
+
+🥇🥇 **El hallazgo regional del pase, y es comprobable en una orden.**
+`search/repositories q='oscal user:bsi-bund'` ⇒ **`total_count = 0`**. La lectura fácil sería «el BSI
+alemán no hace OSCAL». **Los bytes dicen lo contrario:**
+[`BSI-Bund/Stand-der-Technik-Bibliothek`](https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek)
+—**419★, 87 commits, vivo el 2026-12-08, CC-BY-SA-4.0 (20.137 B)**— contiene
+**`documentation/OSCAL.md`** (una FAQ OSCAL del BSI, en alemán) y
+**`documentation/datamodel/oscal_satzschablone_schema.json`**, un esquema propio. **3 de sus 54
+ficheros llevan OSCAL en la ruta.**
+
+⇒ 🔧 **El token vive en el FICHERO, no en el nombre del repositorio. Una ausencia leída por censo de
+nombre es una ausencia DEL INSTRUMENTO.** **Es el artefacto OSCAL de una autoridad nacional más
+estrellado del plano después de NIST (419★ contra los 74★ de Australia).**
+
+**Y el reparto oficial/comunidad, medido:** el visor de esa misma biblioteca,
+[`bsi-community/Stand-der-Technik-Viewer`](https://github.com/bsi-community/Stand-der-Technik-Viewer)
+(80 commits, vivo 2026-12-11, CC-BY-SA-4.0), **no lo firma el BSI**: `bsi-community` es otra
+organización. Y [`NTTDATA-DACH/BSI-GS-Benutzerdefinierte-Edition23-OSCAL`](https://github.com/NTTDATA-DACH/BSI-GS-Benutzerdefinierte-Edition23-OSCAL)
+(**148 commits**, 2025-06-25 → 2026-10-19) es un **integrador** publicando el Grundschutz en OSCAL.
+**Tres capas —autoridad, comunidad, integrador— y las tres vivas.**
+
+**Oportunidad:** en EMEA el catálogo existe y es reutilizable, **pero CC-BY-SA obliga a compartir
+igual**: un entregable derivado del catálogo del BSI no se cierra. **Eso cambia la arquitectura de la
+propuesta, no sólo su anexo legal.**
+
+> ⚠️ **Lo que NO se puede decir:** el marco regulador que empuja esto —**CADA**, propuesta de la
+> Comisión del **2026-06-04**, con cuatro **Union Assurance Levels**, y el **EUCS todavía sin
+> adoptar**— está tomado de **notas de asesoría y de prensa especializada**. **El documento primario
+> del Consejo NO se pudo descargar: el host no resuelve en esta sesión (`G44-1`).** España publica
+> **14 repositorios** bajo `ENS esquema nacional seguridad` y **0** con OSCAL: brecha declarada, no
+> medida de capacidad.
 ### APAC
 
 > **Actualización del pase 10 (2026-11-23) — el mapa regulatorio, por país y con fechas.**
@@ -4788,6 +4853,41 @@ un agente aporta, porque el 100 % del plano deja esa decisión en manos humanas.
 > crecido** — ver la ley del espacio de nombres en `intel/trends.md` §283.
 > ⚠️ **India:** sólo encontré un titular (*Visa Payment Passkey* en cinco bancos estatales) y
 > **ningún dato del lado RBI/Aadhaar. Es una brecha declarada, `G43-5`, no una ausencia.**
+
+### Actualización del pase 44 (2026-12-15) — **APAC: la agencia llegó NUEVE MESES DESPUÉS de que muriera el particular, y ninguno de los dos puso licencia**
+
+**Australia es el plano de APAC, y conviene no promediar dentro de la región.**
+
+| Repo | Dueño | Commits | Primer → último commit (rama por defecto) | Licencia |
+|---|---|---|---|---|
+| [AustralianCyberSecurityCentre/ism-oscal](https://github.com/AustralianCyberSecurityCentre/ism-oscal) | **agencia federal** | 30 | 2022-09-14 → 2026-09-03 | 🔴 **SIN FICHERO** |
+| [bradh/ism-oscal](https://github.com/bradh/ism-oscal) | persona física | 12 | 2019-11-28 → **2021-12-05** | 🔴 **SIN FICHERO** |
+
+🥇🥇 **Obligación 3 aplicada y disparada: NO COEXISTIERON.** El particular hizo el ISM en OSCAL
+**dos años y diez meses antes** que la agencia, y **murió el 2021-12-05, nueve meses y nueve días
+ANTES del primer commit de la agencia (2022-09-14)**. ⇒ **No se puede decir que la agencia
+desplazara al particular, ni que lo complementara: nunca estuvieron vivos a la vez.** Lo que hubo
+fue **re-siembra**, igual que midió `travel` en DATEX II.
+
+🔴 **Y el dato duro para una propuesta: NINGUNO DE LOS DOS tiene fichero de licencia en el
+repositorio.** El catálogo nacional de controles de Australia, en el formato que lo hace
+automatizable, **no se puede redistribuir sin resolver antes los términos con la agencia.** **Eso no
+es una opinión: es `git ls-tree -r HEAD`.**
+
+🥇 **El segundo hallazgo de APAC está escondido en un proyecto que todo el mundo archivaría bajo
+Norteamérica.** `oscal-compass/compliance-trestle`, la plataforma de referencia del plano, tiene
+**`au1.ibm.com` = 228 commits**, su mayor dominio IBM, **por encima de `ibm.com` (55)** y de
+`us.ibm.com` (4). ⇒ 🔧 **La región de un proyecto por la sede de su dueño y por el correo de sus
+committers NO son la misma región.** Un estudio que dotara este encargo «donde está el proyecto»
+dotaría Norteamérica; los commits dicen Australia.
+
+**El resto de APAC, con denominador y unidad (repositorios, canal `search/repositories`):**
+Singapur **5**, Japón **1**, India **1**, China **1**, **Corea 0**.
+
+> ⚠️ **Lo que NO se puede decir:** **no encontré NADA sobre ISMAP (Japón) ni IRAP (Australia)** por
+> canal web — la búsqueda regional lo declara explícitamente. **`G44-2`: es una brecha declarada, no
+> una ausencia.** El dato de que la seguridad sea barrera en Australia para el **86 %** frente al
+> **43 %** global procede de **una encuesta de proveedor** y así se marca.
 ### LATAM
 
 > **Actualización del pase 10 (2026-11-23) — el estado legislativo, corregido por país.**
@@ -6522,6 +6622,39 @@ acotado y repetible**: inventario de remitentes legítimos desde los informes RU
 > 🥇 **La frase que viaja a un cliente de la región:** «la región que no escribe el código de este
 > plano sostiene, aun así, el despliegue de mayor penetración del mundo — y además mantiene la
 > biblioteca Ruby de referencia desde Montevideo.»
+
+### Actualización del pase 44 (2026-12-15) — **LATAM: 0 de 9 en el plano, y el control intrarregional prueba que es una FRONTERA DE ESTÁNDAR, no una brecha de capacidad**
+
+**La ausencia, con denominador y unidad, como exige la obligación (i).**
+Canal `search/repositories`, unidad **repositorios**, **9 consultas**, todas a cero:
+`oscal brasil`, `oscal mexico`, `oscal chile`, `oscal colombia`, `oscal argentina`,
+`oscal gobierno`, `oscal lgpd`, `controles seguridad oscal`, `ENS oscal esquema nacional`
+⇒ **0 de 9.**
+
+🥇 **Y el control intrarregional, mismo canal y misma unidad, DISPARA:**
+
+| Consulta de control | Repositorios |
+|---|---|
+| `lgpd compliance` | **280** |
+| `user:govbr` | **17** |
+| `gobierno datos abiertos mexico` | **11** |
+| `ciberseguridad gobierno chile` | 0 |
+
+⇒ 🥇🥇 **La región publica código de cumplimiento —280 repositorios sólo sobre LGPD— y CERO en
+OSCAL. Eso es una frontera de estándar, probada desde DENTRO de la región, no una falta de
+capacidad.** Es exactamente la forma que `travel` midió en DATEX II y que esta KB ya ha visto varias
+veces: **el estándar no cruzó; la gente que lo usaría ya está ahí.**
+
+**Oportunidad, y es la más concreta de las cuatro regiones.** No hay catálogo regional que
+personalizar, así que el encargo LATAM empieza **importando `usnistgov/oscal-content` (CC0, el único
+catálogo de los cuatro redistribuible sin condiciones) y mapeando contra el marco local**. **El
+trabajo de mapeo es el entregable, y no compite con ningún proyecto abierto regional porque no
+existe ninguno.** Las piezas del mapeo están en `compose/patterns.md`, receta 102.
+
+> ⚠️ **Lo que NO se puede decir:** el marco regulador de referencia —**PL 2338/2023** de Brasil, con
+> votación anunciada para **febrero de 2026** y estado **sin confirmar** en las fuentes consultadas—
+> viene de **prensa y comentario jurídico, no del texto primario**. **México y Chile: la búsqueda
+> regional no devolvió NADA sobre adopción ni sobre nube pública. `G44-3`, brecha declarada.**
 ## Posicionamiento Globant
 
 | Palanca | Por qué es defendible |
@@ -8149,3 +8282,61 @@ aparece **exactamente una vez**, pero la subcadena laxa `opportunities by region
 - **`G43-6` — la cifra de Banesco procede del propio promotor del estándar.** Es un caso de estudio
   publicado por la FIDO Alliance; **el ≈92 % no está auditado por un tercero** y así se cita.
   **No se encontró contraste independiente. Unidad: usuarios activos de UNA entidad, no del país.**
+
+## Market size — addendum del pase 44 (2026-12-15): **el plano OSCAL, donde el tamaño del censo depende de qué se cuenta y la diferencia es 3,52× con unidades que NO son conmensurables**
+
+**Censos declarados ANTES de contar** (obligación f: canal, unidad, denominador y orden fijados en
+`caja_declarada` antes de la primera consulta):
+
+| Censo | Consulta | Canal | Unidad | Total |
+|---|---|---|---|---|
+| Nombre | `oscal` | `search/repositories` | **repositorios** | **1.052** |
+| Código | `"csrc.nist.gov/ns/oscal"` | `search/code` | **ficheros** | **3.704** |
+| Código | `"oscal-version"` | `search/code` | **ficheros** | **10.304** |
+| Código | `"system-security-plan"` | `search/code` | **ficheros** | **4.112** |
+
+⚠️⚠️ **3.704 ficheros / 1.052 repositorios = 3,52× — Y LAS UNIDADES NO SON CONMENSURABLES.** Se
+publica así o no se publica. **Mi predicción sellada decía ≥10× y quedó REFUTADA**, lo cual no es un
+fallo de medición sino la prueba de que la intuición sobre tamaños cruzados de censo no vale nada.
+
+🥇 **Lo que el censo de código ve y el de nombre NO:** `usnistgov/metaschema`,
+`usnistgov/metaschema-xslt`, `usnistgov/xslt-blender`, `wendellpiez/XMLjellysandwich`,
+`gborough/roscal` y `athiasjerome/XORCISM`. **`metaschema` es la capa sobre la que se define OSCAL
+entero y el censo de nombre del plano no la contiene.**
+
+🥇 **Y la limpieza del token, que es noticia en esta flota:** sólo **4 de 100** de la cabeza son ruido
+de subcadena. **Contra el 60 % que `travel` midió en `datex`, `oscal` es el token más limpio que ha
+medido esta KB.** La marca de móviles homónima, que predije que aparecería, **da `total_count = 0`:
+predicción REFUTADA.**
+
+## Regional-insert pointer — pase 44
+
+Los cuatro insertos regionales de este pase viven **DENTRO** del ancla única
+`^## Opportunities by region$` (línea 204), uno por región, verificados caminando **hacia arriba**
+hasta su cabecera `^### <región>$`: **North America** (1.574), **EMEA** (3.329), **APAC** (4.857),
+**LATAM** (6.626). 🔴 **La subcadena suelta «Opportunities by region» aparece 14 veces en este
+fichero y el ancla exacta UNA: anclar con `^...$`, nunca por subcadena.**
+
+## Citability & gaps — addendum del pase 44 (2026-12-15)
+
+**Lo PRIMARIO de este pase** (canal `git`, 42 repositorios clonados sin *blobs* y sin ejecutar nada):
+las 42 cuentas de commits, las 42 fechas, los 42 ficheros de licencia leídos por bytes, los
+conjuntos de raíces y los dominios de committer. **Nada de eso depende de la web.**
+
+**Lo SECUNDARIO, y marcado como tal en cada sitio:** toda la mitad jurídica. FedRAMP 20x y su
+calendario, CADA y los *Union Assurance Levels*, el estado del EUCS, PL 2338/2023, los regímenes APAC
+y las cifras de adopción.
+
+**Brechas declaradas de este pase:**
+- **`G44-1` — VIGÉSIMO SEGUNDO PASE CONSECUTIVO SIN HOST REGULADOR PRIMARIO.**
+  `data.consilium.europa.eu` **no resuelve** en esta sesión (fuera de los dominios permitidos), así
+  que el documento primario de CADA no se pudo leer. **Un solo host en la lista lo cambiaría.**
+- **`G44-2` — ISMAP (Japón) e IRAP (Australia): la búsqueda regional devolvió NADA.** Brecha, no
+  ausencia.
+- **`G44-3` — México y Chile: sin ningún dato de adopción ni de nube pública.** Brecha, no ausencia.
+- **`G44-4` — `gh api users/*` y `gh api repos/*/*` siguen devolviendo 403** en esta sesión. Los
+  sustitutos que SÍ funcionan y quedan registrados: **`search/users`** (único modo de obtener
+  `type=Organization|User`) y **`search/repositories q=user:<org>`**. ⚠️ **Y un hallazgo nuevo del
+  instrumento: `user:<org>` devuelve HTTP 422 «cannot be searched» cuando la organización existe pero
+  no tiene repositorios indexados — eso es un CERO, no un error** (`gocomplyai`,
+  `ComplianceAsCodePOC`, `ComplianceAsCodeV2`, `metaschema`).

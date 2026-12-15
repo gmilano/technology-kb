@@ -5100,3 +5100,109 @@ así, y uno de ellos PERDIÓ la licencia que tenía el día 1.**
   acotado y dígalo en la propuesta.
 - 🔴 **Vender un compromiso en Australia con la cifra agregada de APAC.** La prensa del sector
   titula «APAC — **except for Australia**». **Tampoco se promedia DENTRO de una región.**
+
+## Receta 100 — **Auditar si una dependencia de *compliance* es realmente libre, cuando la API dice `NOASSERTION`** *(nueva, pase 44 — las cuatro regiones)*
+
+**Problema real y con denominador:** en un solo plano y un solo día, **el valor `NOASSERTION` de la
+API de GitHub escondió CUATRO realidades jurídicas incompatibles entre sí**. Dos de ellas habrían
+roto una entrega: una prohíbe el servicio gestionado, otra prohíbe las obras derivadas de los datos.
+
+**Las cuatro, medidas:**
+
+| Repo | Lo que dice la API | Lo que dicen los BYTES | Consecuencia para una entrega |
+|---|---|---|---|
+| [usnistgov/OSCAL](https://github.com/usnistgov/OSCAL) | `NOASSERTION` | Obra del gobierno de EE. UU. **+ CC0 1.0** (5.255 B) | ✅ Reutilizable sin condiciones |
+| [intuitem/ciso-assistant-community](https://github.com/intuitem/ciso-assistant-community) | `NOASSERTION` | **AGPL-3.0** en `LICENSE-AGPL.txt` (34.523 B) | 🔴 Copyleft de red |
+| [grcengineering/gigachad-grc](https://github.com/grcengineering/gigachad-grc) | `NOASSERTION` | **Elastic-2.0** (4.913 B) | 🔴🔴 **No libre: prohíbe el servicio gestionado** |
+| [GRCEngClub/claude-grc-engineering](https://github.com/GRCEngClub/claude-grc-engineering) | `NOASSERTION` | **MIT el código + CC BY-ND 4.0 los datos SCF** (2.413 B) | 🔴 **Sin derivadas de los datos** |
+
+**Receta, sin ejecutar nada de terceros:**
+
+1. `git clone --filter=blob:none --no-checkout https://github.com/<owner>/<repo> /ruta/vacía`
+2. `git ls-tree -r HEAD --name-only | grep -iE '^(LICEN[CS]E|COPYING|UNLICENSE)'`
+   — ⚠️ **sin anclar a `LICENSE` exacto: `ciso-assistant` lo llama `LICENSE-AGPL.txt` y por eso la
+   API falla.**
+3. `git cat-file -s HEAD:<fichero>` para la longitud y `git rev-parse HEAD:<fichero>` para el blob.
+4. `git cat-file -p HEAD:<fichero>` y **clasificar por PRECEDENCIA DE CLÁUSULA**, con
+   `familia_licencia()` de `compose/pase44_fraccion_emisora_gate.py`:
+   **primero la fuente-disponible** (ELv2/BUSL *conceden* y no son libres), luego el dominio
+   público, luego el copyleft por su encabezado, luego la concesión permisiva
+   (`Permission is hereby granted`), y **la reserva de derechos SÓLO en ausencia de concesión**.
+5. **Leer el fichero HASTA EL FINAL.** `claude-grc-engineering` es MIT en la línea 3 y restringe los
+   datos en la línea 120. **Una cabeza de 8 líneas habría publicado «MIT» y habría sido falso.**
+
+**Por qué pagar este minuto:** el paso 5 es el que separa una propuesta cumplible de un incumplimiento.
+**Coste: 4 órdenes `git` por dependencia. Beneficio: la única respuesta defendible ante el cliente.**
+
+---
+
+## Receta 101 — **Decidir, el día 1, si el repositorio del que va a depender lo SOSTIENE su dueño** *(nueva, pase 44 — las cuatro regiones)*
+
+**Problema real:** el pase 43 dejó una ley —*la señal ex ante vive en el espacio de nombres del
+dueño*— y este pase midió **cuántos dueños la emiten siquiera**. Respuesta: **depende del numerador,
+y por eso la señal NO se usa sola.**
+
+**Lo medido, cohorte de 14 agregados con ≥2 artefactos del plano (unidad: AGREGADOS, no repositorios):**
+
+- **E1 — existe un espacio hermano con ≥1 repositorio: 10 de 14 = 71,4 % (MAYORÍA).**
+- **E2 — ese hermano contiene ≥1 artefacto DEL PLANO: 4 de 14 = 28,6 % (MINORÍA).**
+
+⇒ 🥇 **La misma cohorte, el mismo día y el mismo canal dan «mayoría» o «minoría» según qué se cuente.**
+**Para un cliente sólo sirve E2: el 28,6 %.**
+
+**La señal que SÍ decide, y es más barata:** el **dominio de correo del committer**. Separó la verdad
+del nombre en **4 de 4 casos** en que ambos discrepaban:
+
+| Repo | Lo que dice el espacio de nombres | Lo que dicen los committers | Lectura |
+|---|---|---|---|
+| [docker-archive/oscalkit](https://github.com/docker-archive/oscalkit) | «Docker» | **`fedoraproject.org` 114 · `docker.com` 35** | Lo escribía Fedora, no Docker |
+| [GoComply/oscalkit](https://github.com/GoComply/oscalkit) | un tercero cualquiera | **`fedoraproject.org` 291 · `docker.com` 35 (CONGELADO)** | 🥇 **Misma gente, cesión consentida** |
+| [brian-ruf/OSCAL-GUI](https://github.com/brian-ruf/OSCAL-GUI) | una persona | **`gsa.gov` 50 de 52** | Trabajo del Estado en espacio personal |
+| [oscal-compass/compliance-trestle](https://github.com/oscal-compass/compliance-trestle) | fundación neutra | **`au1.ibm.com` 228 · `ibm.com` 55** | **IBM Australia, no Norteamérica** |
+
+**Receta:**
+
+1. `git clone --filter=blob:none --no-checkout <url> && cd <dir>`
+2. `git log --format='%ae' | awk -F@ '{print $2}' | sort | uniq -c | sort -rn | head -5`
+3. **Si el dominio mayoritario es el del dueño ⇒ lo sostiene. Si no lo es, el dueño PUBLICÓ y otro
+   MANTIENE** — y entonces se depende de ese otro, se le mire el nombre o no.
+4. **Declarar la `ref`** (obligación 29): `git log -1 --format=%ad` es la rama por defecto;
+   `git log --all -1` es cualquier rama. **En este plano las dos cifras distan hasta 1.046 días.**
+5. ⚠️ **No contar un espacio `-labs`/`-sandbox` como señal de nada sin el paso 2:** cinco dueños de
+   esta cohorte emiten el mismo signo con **cinco significados distintos** (ciclo de vida, audiencia,
+   muerte, unidad digital, empleador).
+
+---
+
+## Receta 102 — **Arrancar un catálogo de controles por región sin teclear el catálogo** *(nueva, pase 44 — las cuatro regiones)*
+
+**Problema real:** un encargo de *compliance* empieza siempre por el mismo coste: convertir un
+catálogo de controles en datos. **En tres de las cuatro regiones ya está hecho y es importable; en
+una no existe.**
+
+| Región | Pieza que se importa | Licencia (bytes) | Qué ahorra | Trampa medida |
+|---|---|---|---|---|
+| **North America** | [usnistgov/oscal-content](https://github.com/usnistgov/oscal-content) | CC0 + obra del gobierno (2.106 B) | **NIST SP 800-53 entero, ya serializado** | 🔴 **FedRAMP, que lo exige, publica `rules` y `schemas` SIN fichero de licencia** |
+| **EMEA** | [BSI-Bund/Stand-der-Technik-Bibliothek](https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek) | **CC-BY-SA-4.0** (20.137 B) | La biblioteca del BSI **con su propio esquema OSCAL** | 🔴 **`search q='oscal user:bsi-bund'` devuelve 0: hay que entrar por `git ls-tree`, no por el buscador** · **SA = compartir igual** |
+| **APAC** | [AustralianCyberSecurityCentre/ism-oscal](https://github.com/AustralianCyberSecurityCentre/ism-oscal) | 🔴 **SIN FICHERO DE LICENCIA** | El ISM australiano en OSCAL | **No se redistribuye sin resolver antes los términos con la agencia** |
+| **LATAM** | — | — | **Nada: 0 de 9 consultas** | **Se importa el catálogo de otra región y se mapea; el control `lgpd compliance`=280 repos prueba que hay capacidad, no plano** |
+
+**Receta, montada sobre piezas verificadas de este pase:**
+
+1. **Catálogo** → `usnistgov/oscal-content` (CC0) como base universal, aunque el encargo sea de otra
+   región: es el único catálogo redistribuible sin condiciones de los cuatro.
+2. **Motor de autoría** → `oscal-compass/compliance-trestle` (Apache-2.0, 1.683 commits, rama por
+   defecto `develop`).
+3. **Tipos y validación** → `defenseunicorns/go-oscal` (Apache-2.0) para Go, o
+   `metaschema-framework/oscal-cli` para la línea de órdenes. **No `usnistgov/oscal-cli`: su rama por
+   defecto lleva parada desde 2024-02-02.**
+4. **Interfaz** → `RegScale/oscal-hub` (MIT) o `EasyDynamics/oscal-react-library` (MIT).
+   **Ninguna de las dos obliga a abrir el entregable.**
+5. **Capa agéntica** → `awslabs/mcp-server-for-oscal` (Apache-2.0) como servidor MCP + las
+   habilidades de `oscal-compass/agentic-agile-authoring` (Apache-2.0).
+   🔴 **`GRCEngClub/claude-grc-engineering` sólo si el cruce SCF se usa SIN MODIFICAR (CC BY-ND 4.0).**
+6. **Plataforma de entrega** → `getprobo/probo` (MIT) si el cliente quiere producto cerrado;
+   `intuitem/ciso-assistant-community` (AGPL-3.0) **sólo** si acepta copyleft de red.
+
+**El agente propone el mapeo de controles y redacta la narrativa; el humano firma el SSP.** La
+autorización la concede un organismo, y ningún organismo de este plano acepta una firma de agente.

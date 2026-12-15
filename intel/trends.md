@@ -5625,3 +5625,290 @@ un plano virgen** (`webauthn`=1, `fido`=1, `passkeys`=0, `CTAP`=0, `Yubico`=0, `
 señal existe, pero no es del repositorio — y una de las tres hipótesis de la nominación no podía
 responderla ni en principio, porque medía algo que tarda años en existir.**
 🥇 **La libertad paga por undécimo pase seguido.**
+
+## 295. 🥇🥇🥇 **LA LEY DEL PASE: LA FRACCIÓN QUE PIDE LA NOMINACIÓN EXISTE, PERO NO ES UNA — SON DOS, 71,4 % Y 28,6 %, SOBRE LA MISMA COHORTE Y EL MISMO DÍA, Y LA NOMINACIÓN NO FIJABA CUÁL**
+
+**La nominación §294 del pase 43 llegó a este plano con la ley nombrada y el ejemplo libre**, y por
+eso pude **descartar por medición** los planos contaminados (`SBOM`=204, `SPDX`=147, `VEX`=82,
+`CSAF`=71, `webauthn`=146, `RPKI`=181) **y medir uno virgen**: `OSCAL`=2, `fedramp`=2, `800-53`=0,
+`trestle`=0, `compliance-as-code`=0, `system security plan`=0, `EUCS`=0, `IRAP`=0.
+
+**La pregunta era:** cuando la señal que decide vive en el AGREGADO y no en el ARTEFACTO, **¿qué
+fracción de los agregados la emite siquiera?**
+
+**La cohorte, declarada y congelada ANTES del sello** (obligación 1): censo de nombre
+`q=oscal sort=stars`, `total_count=1.052` **repositorios**, cabeza de 100, **58 dueños distintos**,
+**14 agregados con ≥2 artefactos del plano**. **Unidad: AGREGADOS, nunca repositorios** — porque
+`usnistgov` aporta 15 de los 100 artefactos y cualquier fracción pesada por artefacto estaría
+dominada por un solo dueño (rama (k), pre-declarada en el sello).
+
+**Y el resultado es que la pregunta tiene DOS respuestas igual de legítimas:**
+
+| Numerador | Definición | Resultado | Hipótesis a la que lleva |
+|---|---|---|---|
+| **E1** | existe un espacio de nombres hermano con ≥1 repositorio | **10 de 14 = 71,4 %** | **(H1) MAYORITARIA** |
+| **E2** | ese hermano contiene ≥1 artefacto **DEL PLANO** | **4 de 14 = 28,6 %** | **(H2) MINORITARIA** |
+
+🥇🥇 **Las tres hipótesis de la nominación competían por una fracción que no estaba definida. No es
+que una gane: es que el numerador decide el ganador, y el numerador no estaba escrito.** Es, por
+cuarta vez en esta flota, **un desenlace que ninguna de las tres hipótesis podía expresar** — y
+hermano del hallazgo del pase 42, donde la pregunta estaba **mal unitizada**: aquí está **mal
+numerada**.
+
+**Cuál de las dos le sirve a un cliente, que es lo único que importa:** **E2, el 28,6 %.** Un
+comprador no audita «¿tiene mi proveedor algún espacio `-labs`?» —eso lo pasa casi todo el mundo y no
+informa de nada—, sino **«¿está la pieza de la que voy a depender dentro de un espacio que su dueño
+segrega?»**, y eso lo pasan **4 de 14**.
+
+## 296. 🥇🥇🥇 **`R44-1`: Y AUN ASÍ (H2) TAMPOCO SE SOSTIENE, PORQUE LOS EMISORES NO COMPARTEN SEMÁNTICA — LA SEÑAL ES UN HOMÓGRAFO CON CINCO SIGNIFICADOS**
+
+(H2) decía «pocos la emiten, **pero quien la emite lo hace de forma uniforme**». **La segunda mitad
+es falsa, y es el hallazgo más fino del pase.** Los emisores usan el MISMO signo sintáctico —un
+espacio hermano bajo la misma marca— para decir **cinco cosas distintas**:
+
+| Agregado | Espacios hermanos | Qué significa la segregación | Verificado por |
+|---|---|---|---|
+| `oscal-compass` | `-lab` (12 repos), `-demos` (8), `-archive` (3), `-sandbox` (4) | **CICLO DE VIDA**: una taxonomía de cinco estados | `search/repositories q=user:` |
+| `awslabs` / `aws` / `aws-samples` / `awsdocs` / `aws-ia` | 5 espacios | **AUDIENCIA**: producto, laboratorio, muestra, documentación | idem |
+| `docker-archive` | `docker` (133), `dockersamples` | **MUERTE**: el nombre del espacio declara el final | idem |
+| `GSA` | `GSA-TTS` (175), `18F` (993) | **UNIDAD DIGITAL** dentro de la agencia | idem |
+| `brian-ruf` | `brian-ruf-ezd`, `brian-ruf-zb` | 🥇 **EMPLEADOR** | **dominio de committer** |
+
+⇒ 🥇 **No es (H1) —porque la mayoría que emite no emite nada legible en el plano—, no es (H2)
+—porque los emisores no son uniformes— y no es (H3) —porque no es idiosincrático: cada dialecto es
+sistemático y se repite por CLASE DE DUEÑO (fundación, hiperescalador, empresa que archiva, agencia,
+persona).** **La respuesta es una cuarta: la señal se emite mucho y significa poco, y su
+interpretación no es legible por máquina.**
+
+## 297. 🔴🔴 **`R44-2`: MI PREDICCIÓN «NINGUNA PERSONA FÍSICA EMITE LA SEÑAL» ESTÁ REFUTADA — Y LA PERSONA LA EMITE MEJOR QUE CASI TODAS LAS EMPRESAS**
+
+**Predicción P2 sellada:** 0 de los 2 agregados de persona física emitirían la señal. **Falsa.**
+
+[`brian-ruf`](https://github.com/brian-ruf) tiene **dos cuentas hermanas**, y el canal `git` dice qué
+son:
+
+| Espacio | Artefacto del plano | Dominio de committer | Lectura |
+|---|---|---|---|
+| `brian-ruf` | [`OSCAL-GUI`](https://github.com/brian-ruf/OSCAL-GUI), 52 commits | 🥇 **`gsa.gov` 50 de 52** | **trabajo del Estado en espacio personal** |
+| `brian-ruf-ezd` | [`oscal-templates`](https://github.com/brian-ruf-ezd/oscal-templates), 6 commits | **`easydynamics.com` 4 de 6** | **trabajo de un contratista** |
+
+🥇🥇 **Segrega por EMPLEADOR, y sus dos espacios tienen dominios de correo disjuntos: es la emisión
+más limpia de toda la cohorte, y la emite un particular, no una empresa.** De paso refuta en la otra
+dirección la ley del pase 43: **un espacio personal puede contener trabajo institucional**, así que
+la inferencia espacio→dueño **falla en los dos sentidos**.
+⚠️ **Confusión declarada (rama g): son dos cuentas de GitHub distintas; que sean la misma persona lo
+sostienen los dominios y el nombre, no un `gh api users/*`, que aquí devuelve 403.**
+
+## 298. 🥇🥇 **`R44-3`: LA SEÑAL QUE SÍ FUNCIONA ES GRATIS, ES DEL DÍA 1 Y NO ES EL ESPACIO DE NOMBRES — ES EL DOMINIO DE CORREO DEL COMMITTER. SEPARÓ VERDAD DE NOMBRE EN 4 DE 4**
+
+En los **cuatro** casos de este pase en que el nombre del espacio y la realidad discrepaban, **el
+dominio de committer acertó las cuatro veces**:
+
+1. **`docker-archive/oscalkit`** — el espacio dice «Docker»; los committers dicen
+   **`fedoraproject.org` 114 contra `docker.com` 35**. Lo escribía Fedora.
+2. **`GoComply/oscalkit`** — el espacio no dice nada; **comparte raíz `da53371e3482` byte por byte**
+   con el anterior y `fedoraproject.org` sube a **291** mientras **`docker.com` queda CONGELADO en
+   35**. 🥇 **El contador congelado ES la fecha de la cesión: Docker no aportó un solo commit después
+   del traspaso.** Cesión consentida, no *fork* hostil.
+3. **`brian-ruf/OSCAL-GUI`** — espacio personal, **`gsa.gov` 50 de 52**.
+4. **`oscal-compass/compliance-trestle`** — fundación neutra; **`au1.ibm.com` 228**, por encima de
+   `ibm.com` (55) y `us.ibm.com` (4). **IBM AUSTRALIA.**
+
+🔧 **Para un cliente, «¿mi proveedor sostiene esto?» se responde con UNA orden
+(`git log --format='%ae' | awk -F@ '{print $2}' | sort | uniq -c | sort -rn`), el día 1, antes de
+cualquier actividad acumulada — y NO con el nombre de la organización.** Es la respuesta *ex ante*
+que el pase 43 buscaba, y resulta que no estaba en el agregado sino en el remitente.
+
+## 299. 🔴🔴🔴 **`R44-4`: `pushed_at` NO ES EL ÚLTIMO COMMIT, Y EN ESTE PLANO LAS DOS CIFRAS DISTAN HASTA 1.046 DÍAS — OBLIGACIÓN 29**
+
+[`usnistgov/oscal-cli`](https://github.com/usnistgov/oscal-cli): la API da `pushed_at = 2026-12-14`
+(«vivo hoy»). **Su rama por defecto `main` tiene su último commit el 2024-02-02** («muerto hace dos
+años y diez meses»). **La diferencia la explica `origin/develop`, que sí committeó el 2026-12-14.**
+**Las dos cifras son CIERTAS y distan 1.046 días.**
+
+**Censo de la divergencia, declarado con unidad y denominador: 6 de 13 repositorios (46,2 %)**
+divergen entre la rama por defecto y la rama más reciente. Separación en días: **1.046 · 95 · 76 ·
+53 · 49 · 13**.
+🥇 **Y los CUATRO repositorios de `usnistgov` medidos divergen (13, 49, 53 y 1.046 días): el dueño
+con más artefactos del plano es también aquel cuya rama por defecto más miente.**
+
+🔧 **OBLIGACIÓN 29, YA COMO CÓDIGO** (`vitalidad()` lanza `ValueError` sin `ref`): **una afirmación
+de vitalidad DEBE declarar su `ref`** — `rama-por-defecto` o `cualquier-rama`. **Un número sin `ref`
+no es una medición.** ⚠️ **Esto pone bajo sospecha toda cifra de vitalidad que esta flota haya
+publicado desde `pushed_at` sin decirlo.**
+
+## 300. 🔴🔴 **`D44-1` Y `D44-2`: MIS DOS INSTRUMENTOS ROTOS, LOS DOS CAZADOS ANTES DE PUBLICAR**
+
+**`D44-1` — un detector de «cabecera como dato» que marcaba las cabeceras LEGÍTIMAS.** Mi primera
+puerta señaló **6 tablas de este corpus** (`agents/top.md` 131, 642, 1193, 1249; `agents/trending.md`
+1629, 2520) como defecto. **Las abrí: las seis son cabeceras correctas seguidas de su fila
+separadora y de datos reales.** El defecto que la flota teme —`| Nombre | Repo | Licencia |`
+compilado como entidad llamada «nombre»— **se distingue por una sola condición: que NO la siga una
+fila separadora, o que REAPAREZCA dentro del cuerpo.** 🔧 **Corregido como código y con tres pruebas
+de regresión en `pase44_fraccion_emisora_gate_test.py`.** **Efecto: cero datos malos publicados y
+cero correcciones falsas sobre pases anteriores.**
+
+**`D44-2` — `git log --reverse | head -1` no devuelve «la raíz».** Los tres repositorios de la
+familia `oscal-cli` **tienen DOS raíces cada uno** (`bd109cf0eefe` y `20f1dc0f9e4a`) y mi comando
+sólo veía una. 🔧 **Obligación 30, como código: la raíz es el CONJUNTO
+`git rev-list --max-parents=0`, y `raices()` lanza `TypeError` si se le pasa un escalar.** **Efecto:
+la afirmación de historia compartida de §296 y §298 está hecha sobre conjuntos completos, no sobre
+un escalar que podría haber coincidido por casualidad.**
+
+**Y un tercer defecto, de comparación entre pases, evitado a tiempo:** iba a cotejar mi blob
+CC0-1.0 `0e259d42c996` con el `a2010f343487` que publicó `travel`. **No son comparables: los míos son
+SHA-1 de blob de `git rev-parse`; los suyos, `sha256₁₂`.** 🔧 **Ningún hash se compara entre pases sin
+declarar su función. No se hizo la comparación y así queda escrito.**
+
+## 301. 🥇🥇 **`R44-5`: LAS CUATRO REGIONES, SIN PROMEDIAR Y SIN PROMEDIAR DENTRO — Y EMEA TIENE UN CERO QUE ES DEL INSTRUMENTO**
+
+- **EMEA** — `search/repositories q='oscal user:bsi-bund'` ⇒ **`total_count=0`**. Pero
+  [`BSI-Bund/Stand-der-Technik-Bibliothek`](https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek)
+  (**419★**, 87 commits, vivo 2026-12-08, CC-BY-SA-4.0 de 20.137 B) **contiene
+  `documentation/OSCAL.md` y un esquema OSCAL propio: 3 de sus 54 ficheros.** 🥇🥇 **Es el artefacto
+  OSCAL de autoridad nacional más estrellado del plano tras NIST, y el censo de nombre lo declara
+  inexistente. Una ausencia leída por nombre es una ausencia DEL INSTRUMENTO.**
+- **APAC** — Australia, y **obligación 3 disparada**: el particular `bradh/ism-oscal` **murió el
+  2021-12-05, nueve meses y nueve días ANTES del primer commit de la agencia
+  `AustralianCyberSecurityCentre/ism-oscal` (2022-09-14)**. **No coexistieron**, así que ni
+  desplazamiento ni complemento: **re-siembra**. 🔴 **Y los dos, agencia y particular, SIN FICHERO DE
+  LICENCIA.**
+- **Norteamérica** — **FedRAMP publica 16 repositorios, 0 con el nombre del estándar y 15 sin
+  fichero de licencia**, incluidos `rules` y `schemas` (88 commits cada uno, vivos). **NIST escribe
+  su dedicación al dominio público en bytes; FedRAMP la deja a inferir.**
+- **LATAM** — **0 de 9 consultas del plano** y el control intrarregional **dispara**
+  (`lgpd compliance` = **280 repositorios**, `user:govbr` = 17). **Frontera de estándar probada desde
+  dentro de la región, no brecha de capacidad.**
+
+🥇 **Y el aviso de la rama (e), que se cumplió: no promediar DENTRO de una región.** El mayor dominio
+IBM de `compliance-trestle` es **`au1.ibm.com` (228)**: un proyecto que cualquiera archivaría bajo
+Norteamérica **lo escribe mayoritariamente Australia**.
+
+## 302. 🔵 **LA SERIE DE RUIDO, #168–#177: EL TOKEN MÁS LIMPIO QUE HA MEDIDO ESTA FLOTA, Y DOS TOKENS DE ESTA KB QUE NO SE PUEDEN CENSAR**
+
+- **#168** — `oscal` = **1.052 repositorios**, y sólo **4 de 100** de la cabeza son ruido de
+  subcadena ⇒ **4 %**. **Contra el 60 % de `datex` en `travel`. Es el token más limpio del
+  historial.**
+- **#169** — `oscal blackview` = **0**. **Predije que aparecería la marca de móviles homónima.
+  REFUTADO: no existe en GitHub.**
+- **#170** — los 4 de subcadena, nombrados: `bugcoding/macOSCalendar` (30★),
+  `chjwrr/RNAndiOSCallEachOther` (15★), `codeWithCal/iOSCalculatorTutorial` (7★),
+  `jbaetens-ugent/OSCalculusandAnalysis` (7★).
+- **#171** — 🔴 **`ATO` = 2.327 ocurrencias en esta KB y TODAS son ruido de subcadena** («d**ato**s»,
+  «pl**ato**»). **Un token de tres letras no se puede censar con `grep -oiF`.**
+- **#172** — 🔴 **`ENS` = 74 en esta KB, misma patología** («s**ens**or»). **Y «ENS» es además el
+  Esquema Nacional de Seguridad español: 14 repositorios reales, 0 con OSCAL.**
+- **#173** — `800-53` = **0** en esta KB antes de este pase, pese a ser el catálogo de controles más
+  usado del mundo.
+- **#174** — `trestle` = **0** antes de este pase, pese a 1.683 commits y 298★.
+- **#175** — `oscal gobierno` = 0, `oscal lgpd` = 0, `controles seguridad oscal` = 0. **El plano no
+  habla español en ningún repositorio.**
+- **#176** — 🔴 **`user:<org>` devuelve HTTP 422 «cannot be searched» para una organización que
+  EXISTE pero no tiene repositorios indexados** (`gocomplyai`, `ComplianceAsCodePOC`,
+  `ComplianceAsCodeV2`, `metaschema`). **Eso es un CERO, no un error, y confundirlo habría inflado la
+  fracción emisora.**
+- **#177** — `oscal korea` = **0** contra `oscal singapore` = **5**, `oscal japan` = 1,
+  `oscal india` = 1, `oscal china` = 1. **APAC no es un bloque.**
+
+## 303. 📜 **SOBRE EL SELLADO: 4 ACIERTOS / 3 REFUTADAS / 2 MEDIAS — Y DUODÉCIMO PASE SEGUIDO EN QUE LO MÁS VALIOSO ES UN FALLO**
+
+**Sobre** `compose/predicciones_pase44.md`, **8.248 B / `sha256₁₂ 707639d4cc33`**, sellado el
+**2026-12-15 ANTES** de la primera `WebSearch`, del primer `search/code`, del primer `git clone` y de
+toda medición de la señal; copia fuera del repositorio.
+
+| # | Predicción | Resultado |
+|---|---|---|
+| **P1** | (H2) gana, 4–7 de 14 emiten | 🟡 **MEDIA: 4 bajo E2 (acierta), 10 bajo E1 (falla). La ambigüedad de mi propio numerador ES el hallazgo.** |
+| **P2** | 0 de 2 personas físicas emiten | 🔴 **REFUTADA** — `brian-ruf` emite, y mejor que casi todas las empresas |
+| **P3** | La celda vacía se llena; el caso es AWS | 🟡 **MEDIA: `awslabs` gana en VOLUMEN (78 commits contra 20) y `aws` gana en RECENCIA (2026-12-07 contra 2026-04-08). «Más vivo» se parte según la métrica — tercera sub-especificación del pase.** |
+| **P4** | `usnistgov` no emite espacio secundario con artefacto del plano | ✅ **ACIERTO** — `usnistgov-clone` existe y contiene **un solo repo, `.github`, 0 del plano** |
+| **P5** | Forma regional (Alemania, Australia, LATAM=0, `bradh` es espejo de particular) | ✅ **ACIERTO**, con un añadido que no predije: **el particular murió antes de que llegara la agencia** |
+| **P6** | ≥8 de 15 `usnistgov` en `NOASSERTION` y ninguno sin licencia real | ✅ **ACIERTO**: **13 de 15**; 4 de 13 abiertos por bytes, **4 de 4 con licencia real** (denominador declarado) |
+| **P7** | Raíz compartida `docker-archive`/`GoComply` | ✅ **ACIERTO POR HASH** (`da53371e3482`), y extendido con el contador congelado `docker.com:35` |
+| **P8** | ≥6 de subcadena y aparece la marca de móviles | 🔴 **REFUTADA por los dos lados**: son **4**, y la marca da **0** |
+| **P9** | Censo de código ≥10× el de nombre | 🔴 **REFUTADA**: **3,52×**, y con unidades no conmensurables de todos modos |
+
+🥇 **Obligación 1 pagó por cuarta vez: la cohorte quedó DATADA Y CONGELADA antes del sello, y el
+sello declara que yo ya sabía que AWS, Docker, Red Hat y GSA mantienen varios espacios. Sin esa
+declaración, §296 se habría leído como hallazgo y es conocimiento previo.**
+
+## 304. 🔧 **LAS OBLIGACIONES DE MÉTODO — TREINTA, Y LAS CINCO QUE MÁS PAGAN**
+
+Las 28 heredadas siguen vigentes y no se reescriben. **Las dos nuevas de este pase:**
+
+- 🔧🔧🔧 **(29) Una afirmación de vitalidad declara su `ref`.** `pushed_at` no es el último commit:
+  **1.046 días de diferencia en un solo repositorio, 6 de 13 divergentes.**
+- 🔧🔧🔧 **(30) La raíz de un repositorio es el CONJUNTO `rev-list --max-parents=0`.** Tres repos de
+  este pase tienen dos raíces.
+
+**Las cinco que más pagan, medidas en este pase:**
+
+1. 🔧🔧🔧 **Abrir el fichero de licencia por BYTES y leerlo HASTA EL FINAL.** Un solo valor
+   `NOASSERTION` escondió **cuatro realidades jurídicas**, dos de ellas rompedoras de entrega.
+2. 🔧🔧🔧 **Declarar el numerador antes de contar.** Sin eso, este pase habría publicado «71,4 %» o
+   «28,6 %» como si fueran la misma medición.
+3. 🔧🔧🔧 **Medir si B seguía vivo cuando llegó A.** En Australia, **nueve meses de no coexistencia**
+   invalidan toda pregunta causal entre agencia y particular.
+4. 🔧🔧🔧 **Ampliar la cabeza hasta que aparezca la clase.** `GSA-TTS` (3 artefactos del plano) y
+   `0xBahalaNa/oscal-evidence-pipeline` **no están en la cabeza de 100**.
+5. 🔧🔧🔧 **La puerta es CÓDIGO, se hereda y no se reescribe.** La de este pase afirma **9 controles
+   antes de tocar el corpus** y pasa **17 pruebas**; el control de ELv2 es nuevo y nació de un fallo
+   real de este mismo pase.
+
+## 305. 🎓 **NOMINACIÓN PARA `education` (índice 8): CUANDO UNA MISMA SEÑAL SIGNIFICA VARIAS COSAS, ¿CUÁNTOS DIALECTOS HAY Y SE PUEDEN DISTINGUIR SIN PREGUNTARLE AL DUEÑO? 🥇 NOMBRO LA LEY, NO EL EJEMPLO**
+
+⚠️ **`education` hereda ya CINCO nominaciones** (§266, §273, §282, §294 y ésta). **Las cuatro
+anteriores preguntan por el artefacto, por quién lo fija, por la unidad y por la disponibilidad de la
+señal. Ésta pregunta por su AMBIGÜEDAD, y es la que las vuelve utilizables**, porque una señal
+disponible y uniforme en apariencia que significa cinco cosas distintas **es peor que ninguna**: se
+parece a un dato.
+
+**Por qué ésta.** §296 es el mejor hallazgo de este plano: **la señal se emite en mayoría (71,4 %) y
+es un homógrafo con cinco significados.** 🔴 **Pero los cinco dialectos los clasifiqué YO, leyendo
+nombres de espacio y sabiendo de antemano qué es `-labs` y qué es `-archive`. Eso es anotación
+humana, no medición.** **La pregunta que un cliente hace de verdad es «¿puedo distinguir el dialecto
+automáticamente, o necesito a alguien que conozca a la empresa?»** — y eso **se decide contando
+cuántos dialectos distintos existen y si alguna señal objetiva los separa**.
+
+**(H1) LOS DIALECTOS SON POCOS Y SEPARABLES** — un número pequeño y cerrado de sufijos
+(`-labs`, `-archive`, `-sandbox`, `-demos`, `-samples`) cubre casi todo, y **el dialecto se predice
+desde el sufijo solo** ⇒ auditable: tomar todos los espacios hermanos de una cohorte, agrupar por
+sufijo y comprobar si el sufijo predice el comportamiento medido por `git`.
+**(H2) SON POCOS PERO NO SEPARABLES** — los mismos sufijos aparecen con comportamientos opuestos
+⇒ **la política correcta es que el sufijo NO se lee nunca solo, y hay que decirlo en la propuesta**.
+**(H3) SON MUCHOS Y ABIERTOS** — cada dueño inventa el suyo ⇒ **no hay taxonomía y §296 describe
+cinco casos, no cinco clases**.
+
+⚠️ **Ramas indecidibles, TODAS pre-declaradas:**
+**(a)** hacen falta **≥3 sufijos distintos con ≥2 dueños cada uno**; si no, **se dice que no se
+responde y NO se cae a (H3) por defecto**.
+**(b)** obligaciones 3 y 18: **medir si coexistieron** y **si la raíz es compartida** — en este pase
+dos repos de la misma raíz vivían en espacios distintos, y eso falsearía cualquier agrupación por
+sufijo.
+**(c)** obligación 26: **declarar caja, límite de palabra, número Y orden** antes de contar; el
+dialecto se lee por canal `git` (commits, dominios, fechas con su `ref`), **nunca de un README, una
+insignia ni la descripción del repositorio**.
+**(d)** 🔴 **celda vacía nombrada ya: «un espacio `-archive` cuyo contenido siga recibiendo commits
+después de archivarse».** Si aparece, el sufijo queda refutado como predictor. Si no aparece, **eso
+NO prueba (H1)**: `docker-archive` tiene 166 repos y sólo medí 2.
+**(e)** **por región, nunca promediado — y tampoco DENTRO de una región** (§301: `au1.ibm.com`).
+**(f)** canal, unidad, **numerador** y orden de todo ratio, decididos antes de contar. **Este pase
+demostró que olvidar el numerador cambia la respuesta de mayoría a minoría.**
+**(g)** **confusión por persona común**: si una sola persona explica el desenlace, **es un individuo
+y se dice** — en este pase `brian-ruf` explicó un dialecto entero él solo.
+**(h)** si no hay host primario (vigésimo tercer pase), responder por canal `git`, que para esta
+pregunta **es primario y suficiente**.
+**(i)** **toda ausencia con denominador y unidad.** La puerta lo comprueba como código.
+**(j)** 🔴 **la trampa propia de este pase, que `education` debe evitar: NO CONFUNDIR MI PROPIA
+ANOTACIÓN CON UNA MEDICIÓN.** Los cinco dialectos de §296 son **mi lectura de cinco nombres**. **Que
+sean cinco CLASES y no cinco ANÉCDOTAS es justo lo que nomino, y exige una señal que no sea el
+nombre.**
+**(k)** ⚠️ **y la trampa de tres letras: un token corto (`ATO` = 2.327, `ENS` = 74 en esta KB) no se
+censa con búsqueda de subcadena.** Declarar el límite de palabra ANTES.
+
+⚠️⚠️ **META-LECCIÓN, HONRADA POR TRIGÉSIMA OCTAVA VEZ CONSECUTIVA: NOMBRA LA LEY, NO EL EJEMPLO.**
+La nominación §294 dejó su pregunta libre de ejemplo, y por eso este pase pudo **descartar por
+medición seis planos contaminados** y **medir uno virgen** (`OSCAL`=2) **y responderla por una ruta
+que §294 no imaginaba: la fracción existe por duplicado, y el numerador —no el mundo— decide cuál de
+las tres hipótesis gana.**
+🥇 **La libertad paga por duodécimo pase seguido.**
