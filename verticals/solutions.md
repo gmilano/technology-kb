@@ -1519,3 +1519,46 @@ el cliente **no cambia de MTA**. Se le deja mailcow/Stalwart/Exchange donde est�
 lado el lazo **RUA → `parsedmarc` → almacén → agente que redacta el cambio de política**. ✅
 **Nada de eso toca código GPL, así que la frontera de licencia deja de importar.** Desarrollada
 como receta 95 en `compose/patterns.md`.
+
+## Pase 43 (2026-12-15) — **las plataformas reales del autenticador registrado: 12 sistemas, 148.000★ de sustrato, y la pregunta «¿puedo cerrarlo?» se parte en tres respuestas distintas**
+
+**Esto es el «Odoo» de este plano: sistemas completos que se despliegan y se personalizan, no
+bibliotecas.** Todas las URLs verificadas por `git ls-remote`; licencia y fechas por la **API**,
+canal declarado como tal.
+
+| Plataforma | Repo | Licencia | ★ | Último push | ¿Entregable cerrado? |
+|---|---|---|---|---|---|
+| Keycloak | `github.com/keycloak/keycloak` | **Apache-2.0** | 38.368 | **2026-12-15** | ✅ **Sí** — el defecto de facto para SSO de plantilla; proyecto CNCF |
+| Authelia | `github.com/authelia/authelia` | **Apache-2.0** | 29.933 | 2026-12-13 | ✅ **Sí** — portal de autenticación para *reverse proxy* |
+| ZITADEL | `github.com/zitadel/zitadel` | AGPL-3.0 | 15.819 | 2026-12-14 | 🔴 **No sin licencia comercial** |
+| Logto | `github.com/logto-io/logto` | MPL-2.0 | 15.061 | **2026-12-15** | 🟡 **Por fichero** — publique lo que modifique, no el producto |
+| Casdoor | `github.com/casdoor/casdoor` | **Apache-2.0** | 15.094 | 2026-12-14 | ✅ **Sí** |
+| Pocket ID | `github.com/pocket-id/pocket-id` | **BSD-2-Clause** | 10.946 | 2026-12-14 | ✅ **Sí** — IdP centrado en *passkeys*, el más permisivo del grupo |
+| Hanko | `github.com/teamhanko/hanko` | AGPL-3.0 | 9.096 | 2026-12-14 | 🔴 **No sin licencia comercial** |
+| OpenBao | `github.com/openbao/openbao` | MPL-2.0 | 9.622 | 2026-12-11 | 🟡 **Por fichero** — gestión de secretos del lado servidor |
+| Kanidm | `github.com/kanidm/kanidm` | MPL-2.0 | 5.670 | 2026-12-12 | 🟡 **Por fichero** — IDM en Rust, con su propia `webauthn-rs` |
+| Ory Kratos | `github.com/ory/kratos` | **Apache-2.0** | 14.046 | 2026-07-29 | ✅ **Sí** — ⚠️ 139 días sin push |
+| privacyIDEA | `github.com/privacyidea/privacyidea` | AGPL-3.0 | 1.809 | 2026-12-14 | 🔴 **No sin licencia comercial** |
+| Rauthy | `github.com/sebadob/rauthy` | **Apache-2.0** | 1.532 | 2026-12-11 | ✅ **Sí** |
+
+### Lo que esto cambia en una propuesta
+
+🥇 **El sustrato pesa ~148.000★ y está PARTIDO casi por la mitad en términos de licencia**, y la
+partición no se correlaciona con la calidad: **Apache-2.0** (Keycloak, Authelia, Casdoor, Kratos,
+Rauthy) ≈ **99.000★** contra **copyleft** (AGPL en ZITADEL, Hanko, privacyIDEA; MPL en Logto,
+OpenBao, Kanidm) ≈ **49.000★**. ⇒ **La decisión «qué base elijo» es, en este plano, una decisión
+JURÍDICA antes que técnica, y se puede justificar por escrito con esta tabla.**
+
+🥇 **Y hay una respuesta nueva que dar al cliente que quiere *passkeys* y producto cerrado:**
+`pocket-id/pocket-id` (**BSD-2-Clause, 10.946★**) es un IdP construido **alrededor** de *passkeys* y
+es la licencia más permisiva del grupo. **Antes de este pase la recomendación obvia era Keycloak por
+inercia; medido, hay una opción más pequeña, más permisiva y más centrada en el plano.**
+
+### 🔴🔴 La advertencia que vale una *due diligence*: **en este plano la etiqueta de licencia de un directorio de terceros NO es dato**
+
+Un directorio consultado este pase **lista Keycloak como ISC**, lo que **contradice su Apache-2.0**;
+y otro lista como MIT un IAM que no lo es. ⇒ **Combinado con lo medido en `intel/trends.md` §284 y
+§288 — la API de GitHub afirmando `BSD-3-Clause` sobre un árbol SIN fichero de licencia, y
+`NOASSERTION` sobre un fichero cuya primera línea es un SPDX — la conclusión operativa es dura y
+simple: en este plano, la única fuente de licencia admisible es el FICHERO, leído por bytes.**
+**Ningún directorio, ninguna API, ninguna insignia.**

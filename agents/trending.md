@@ -4,6 +4,34 @@ region: Global
 updated: 2026-12-15
 ---
 
+## 2026-12-15 — pase 43 — **el plano del AUTENTICADOR REGISTRADO: el agente NO PUEDE tener una *passkey*, y la identidad de agente ya es categoría propia con 218★ de techo**
+
+**Plano nuevo y virgen** (censado ANTES de elegirlo: `webauthn`=1, `fido`=1, `passkey`=1,
+`passkeys`=0, `CTAP`=0, `Yubico`=0, `SimpleWebAuthn`=0, `webauthn4j`=0, `hanko`=0, `AAGUID`=0,
+`passwordless`=0, `duo-labs`=0, `PSD2`=0, `800-63`=0 ocurrencias en esta KB).
+
+🥇 **Lo nuevo de esta semana, y es estructural:** WebAuthn exige un **gesto de usuario** aislado por
+el sistema operativo, que un agente en servidor **no puede disparar** ⇒ **un agente no puede
+sostener una *passkey***. El patrón viable es **humano con *passkey* → delegación en el agente por
+token OAuth acotado**. **Y eso ha hecho nacer una categoría entera en 2026:**
+`agntcy/identity-service` (Apache-2.0, push **2026-12-14**), `highflame-ai/zeroid` (Apache-2.0,
+**218★**, push 2026-12-14), `agntcy/identity` (Apache-2.0, 111★). **`goauthentik/authentik` se
+redescribe como IAM «AI-first» y pasarela MCP**, y `logto-io/logto` (MPL-2.0, **15.061★**) hizo push
+**hoy mismo**. **Contexto: NIST AI Agent Standards Initiative, febrero de 2026, cubre identidad y
+autorización de agentes.**
+
+🔴 **El techo con su denominador:** 218★ y 111★ de la capa agéntica contra **38.368★** de
+`keycloak/keycloak` y **29.933★** de `authelia/authelia`. **Categoría real, permisiva y sin
+incumbente.**
+
+🔴🔴 **La trampa de la semana, medida, no supuesta:** `duo-labs/webauthn.io` — **el servidor contra
+el que el ecosistema prueba sus *passkeys*** — **no tiene fichero de licencia en ninguna parte de su
+árbol**, lo tenía el día 1, y **la API de GitHub sigue devolviendo `BSD-3-Clause`.**
+
+🥇 **Y el dato de exposición que se vende solo: 97 ficheros `go.mod` dependen todavía de
+`duo-labs/webauthn`, archivado hace 1.471 días**, cuyo último commit se titula literalmente
+*«Emphasize deprecated status»*. **El sucesor vivo tiene 2.944.** Migración barata: **la misma
+historia (raíz compartida `795027627813`) y la misma licencia salvo la línea de titularidad.**
 ## 2026-12-15 — pase 42 — **el plano de la AUTENTICACIÓN DEL REMITENTE DE CORREO: la capa agéntica existe por primera vez en este plano, y su techo es 9 ESTRELLAS contra un sustrato de 17.037**
 
 **Plano nuevo y virgen** (14 de 15 tokens a **0 ocurrencias** en esta KB antes de este pase:

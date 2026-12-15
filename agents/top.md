@@ -2042,3 +2042,47 @@ cerrado de cliente.** 🔴 **Lo que NO lo es:** el sustrato de servidor —
 Apache-2.0 + `LicenseRef-SEL`**) —. **La frontera de licencia de este plano cae EXACTAMENTE entre
 la biblioteca (permisiva) y el servidor (copyleft), y es la misma frontera que el pase 39 midió
 entre lo que EJECUTA y lo que ACREDITA.**
+
+## Pase 43 (2026-12-15) — **el plano del AUTENTICADOR REGISTRADO: el agente NO PUEDE sostener una *passkey*, y por eso la identidad de agente nació como categoría propia en 2026**
+
+🥇 **El dato que ordena este plano entero para AI Studios, y es del estándar, no de un producto:**
+WebAuthn exige un **gesto de usuario** (biometría o PIN) en una interacción **aislada por el sistema
+operativo**, que un agente en servidor **no puede disparar**. ⇒ **Un agente no puede tener una
+*passkey*.** El patrón viable es: **el humano se autentica con *passkey* y delega en el agente con
+tokens OAuth acotados y temporales.** ⚠️ Fuente del patrón: blog de proveedor (secundaria, así
+declarada); **el requisito de gesto está en la propia especificación**, cuyo estado verifiqué por
+canal `git` en `w3c/webauthn` (rama `L3-REC` fusionada 2026-09-09).
+
+**Por eso la fila agéntica de este plano no es «WebAuthn con IA»: es IDENTIDAD DE AGENTE, y existe
+de verdad.** Seis filas reales, todas con URL verificada por `git ls-remote` y licencia de la API
+declarada como tal:
+
+| Agente / pieza | Repo | Licencia (canal: API) | Último push | ★ | Qué hace en este plano |
+|---|---|---|---|---|---|
+| AGNTCY Identity Service | `github.com/agntcy/identity-service` | Apache-2.0 | 2026-12-14 | 67 | Alta y verificación de identidad para agentes, servidores MCP y sistemas multiagente |
+| AGNTCY Identity | `github.com/agntcy/identity` | Apache-2.0 | 2026-10-07 | 111 | Núcleo del modelo de identidad de agente |
+| ZeroID | `github.com/highflame-ai/zeroid` | Apache-2.0 | 2026-12-14 | 218 | Protocolo abierto y SDK TypeScript: delegación acotada y recibos firmados **antes** de la acción |
+| authentik | `github.com/goauthentik/authentik` | (ver verticals) | 2026-12-14 | — | IdP que se describe ya como **IAM «AI-first» y pasarela MCP**; habla WebAuthn, TOTP, OIDC, SAML |
+| Logto | `github.com/logto-io/logto` | MPL-2.0 | **2026-12-15 (hoy)** | 15.061 | Base de identidad para sistemas autónomos; soporta *passkeys* |
+| Cedar | `github.com/cedar-policy/cedar` | Apache-2.0 | 2026-12-14 | 1.952 | Lenguaje de políticas para autorizar **qué** puede hacer el agente una vez delegado |
+
+🔴 **El techo, con su denominador y su unidad (estrellas, canal API):** frente a un sustrato de
+**38.368 ★** (`keycloak/keycloak`) y **29.933 ★** (`authelia/authelia`), las piezas específicas de
+identidad de agente miden **218 ★ y 111 ★**. ⇒ **La categoría es real, permisiva y SIN INCUMBENTE.
+Ése es exactamente el momento en que un estudio aporta.** **Contexto regulatorio:** la **NIST AI
+Agent Standards Initiative** (anunciada en **febrero de 2026**) cubre explícitamente identidad,
+autorización y cumplimiento de agentes interoperables.
+
+### ⚠️ Verificar antes de usar — las trampas de este plano, todas medidas este pase
+
+- 🔴🔴 **No clasifique licencias por la API en este plano.** `duo-labs/webauthn.io` **no tiene
+  fichero de licencia en NINGUNA parte de su árbol** y la API sigue devolviendo `BSD-3-Clause`; y
+  `Yubico/libfido2` devuelve `NOASSERTION` **cuando la primera línea de su `LICENSE` es
+  `SPDX-License-Identifier: BSD-2-Clause`**. **Abra el fichero.**
+- 🔴 **No fije fechas por `pushed_at`.** En `fido-alliance/webauthn-demo` la API dice **2024-03-05**
+  y el último commit real es **2021-02-16**: **1.113 días de error**.
+- 🔴 **`attestation` es inconsultable:** 9.292 repos y **0 de 10 en plano** (la cabeza entera es
+  integridad de Android y procedencia de compilación).
+- ✅ **Lo que sí se puede llevar a un cliente cerrado:** `agntcy/*`, `highflame-ai/zeroid` y
+  `cedar-policy/cedar` son **Apache-2.0**; `logto-io/logto` es **MPL-2.0** (copyleft por fichero:
+  obliga a publicar los ficheros modificados, no el producto).

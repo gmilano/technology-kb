@@ -1546,6 +1546,30 @@ está muerto; el que traía sólo el README commiteó ayer — y eso es `git log
 **Oportunidad concreta y acotada:** montar el lazo **RUA → `parsedmarc` → almacén → informe** sobre
 `cisagov/trustymail` (CC0) para clientes con exposición federal. 🔴 **Lo que NO se puede prometer:
 que la postura DMARC del cliente «cumpla» una norma — la BOD obliga a agencias, no a empresas.**
+
+> **Actualización del pase 43 (2026-12-15) — el plano del AUTENTICADOR REGISTRADO (WebAuthn/FIDO2),
+> y el dato que ordena la región: Norteamérica es donde el ESTADO ya compró la tecnología.**
+> **Obligación:** OMB **M-22-09** (Estrategia Federal Zero Trust) exige MFA resistente a *phishing*
+> a personal, contratistas y socios de agencias federales, y admite explícitamente autenticadores
+> **FIDO2/WebAuthn** junto a PIV; no alcanzaba a sistemas de seguridad nacional. Una guía alojada
+> en **GSA/idmanagement.gov** sitúa las *passkeys* FIDO2 en **AAL3** de NIST.
+> **2026:** el FBI lanzó **Operation Winter SHIELD** el **28 de enero de 2026**, campaña de dos
+> meses que pide desplegar llaves FIDO2 o *passkeys* **ligadas al dispositivo** para acceso remoto
+> y sistemas críticos. Forrester informa de que las *passkeys* pasan a ser la experiencia por
+> defecto en **Entra ID el 1 de septiembre de 2026**, y que Microsoft retira SMS y voz propias en
+> **Entra ID el 1 de febrero de 2027**.
+> 🔴 **La brecha facturable, y está escrita en una alegación de agosto de 2026:** la FIDO Alliance
+> pide al Department of War que conserve el MFA resistente a *phishing* como control en la reforma
+> **CMMC**, señalando que **NIST SP 800-171 no contiene ninguna referencia a MFA resistente a
+> *phishing***. ⇒ **La base industrial de defensa está regulada por un documento que no nombra el
+> control que su propio cliente exige.** Eso es una discrepancia de cumplimiento, no una opinión.
+> 🥇 **Y el sustrato de código es norteamericano y permisivo:** `MasterKale/SimpleWebAuthn`
+> (**MIT**, 2.600 commits, último commit **hace 1 día**) y `go-webauthn/webauthn` (**BSD-3-Clause**,
+> 862 commits, **hace 1 día**) son las dos piezas que más se importan del plano, y las dos son
+> **droppables en producto cerrado**.
+> ⚠️ **Lo que NO se puede decir:** las cifras de adopción de esta región proceden de la FIDO
+> Alliance y de blogs de proveedor. **Ningún host regulador primario se descargó este pase**
+> (`G43-1`), así que la mitad jurídica es SECUNDARIA y así se declara.
 ### EMEA
 
 > **Actualización del pase 10 (2026-11-23).**
@@ -3242,6 +3266,33 @@ presupuestar.**
 **Oportunidad concreta:** cliente europeo bajo NIS2/DORA que necesita **evidencia** y no política
 escrita ⇒ `mailgoose` (BSD-3) + `parsedmarc` (Apache-2.0) + el criterio de `BSI TR-03182` como
 rúbrica. **Las dos piezas son permisivas: el entregable puede ser cerrado.**
+
+> **Actualización del pase 43 (2026-12-15) — el plano del autenticador registrado en EMEA:
+> 🔴 LA FECHA MÁS CERCANA QUE ESTA KB HA PUBLICADO JAMÁS ESTÁ A NUEVE DÍAS.**
+> **eIDAS 2 / EUDI Wallet:** varias fuentes sitúan en el **24 de diciembre de 2026** — **dentro de
+> nueve días contados desde hoy** — la obligación de que **cada Estado miembro ofrezca al menos una
+> cartera** a su ciudadanía; y en el **24 de diciembre de 2027** la de que **los bancos acepten la
+> cartera para SCA**. La UE mantiene **seis pilotos** grandes desde enero de 2026, con pagos y banca
+> entre los focos. ⚠️ Una fuente de 2024 decía noviembre de 2026; **la fecha posterior es la
+> vigente y las dos se declaran.**
+> **El marco cambia de nombre:** PSD2 se sustituye por un **Reglamento de Servicios de Pago (PSR)**
+> más **PSD3**, y el PSR pasaría a ser el libro de reglas de la SCA. **No he podido confirmar que
+> se haya publicado formalmente**, y se dice así.
+> 🥇🥇 **EL HALLAZGO QUE UN CLIENTE PAGA, Y ES TERMINOLÓGICO, NO TÉCNICO:** eIDAS 2 dice
+> **«strong USER authentication»** donde PSD2 decía **«strong CUSTOMER authentication»**. **Son dos
+> términos distintos para dos ámbitos distintos, y no está resuelto quién responde cuando la
+> cartera autentica un pago.** ⇒ Una matriz de responsabilidad entre las dos normas es un
+> entregable concreto, y el pase 42 ya había demostrado en otro plano que **«adopción» con dos
+> referentes ordena las regiones al revés**. **Aquí vuelve a pasar, con la palabra del propio
+> legislador.**
+> 🔴 **Y el acrónimo es inconsultable:** `SCA` mide **845 ocurrencias** en esta KB sin distinguir
+> caja y **6** con `\bSCA\b` — **99,3 % es ortografía española** (`buscar` 76, `scanner` 49,
+> `fiscal` 38, `escala` 38). **El token central del lado regulatorio de EMEA no se puede buscar en
+> un corpus en español.**
+> **Sustrato europeo, por bytes:** `webauthn4j/webauthn4j` (Apache-2.0, 3.467 commits, hace 1 día),
+> `kanidm/webauthn-rs` (MPL-2.0) y `web-auth/webauthn-framework` (MIT). 🔴 **`Yubico` (Suecia) es el
+> dueño más importante del plano y la API de GitHub se equivoca sobre su licencia** — ver
+> `## Market size — addendum del pase 43`.
 ### APAC
 
 > **Actualización del pase 10 (2026-11-23) — el mapa regulatorio, por país y con fechas.**
@@ -4712,6 +4763,31 @@ mayor brecha entre **obligación anunciada** (METI, 5 niveles) y **aplicación m
 `p=reject`). **El trabajo es llevar dominios de `p=none` a `p=reject` sin romper el correo
 legítimo** — que es exactamente el lazo RUA → `parsedmarc` → informe de la receta 95, y es donde
 un agente aporta, porque el 100 % del plano deja esa decisión en manos humanas.
+
+> **Actualización del pase 43 (2026-12-15) — APAC lidera el plano del autenticador registrado,
+> 🔴 Y DENTRO DE LA REGIÓN HAY UN PAÍS QUE VA AL REVÉS: PROMEDIARLA LO BORRA.**
+> **Cifras (FIDO Alliance, encuesta 2026 — cuerpo industrial interesado, declarado):** APAC
+> encabeza la adopción de consumo, con **China e India al 88 %**; **72 %** de las organizaciones de
+> la región ya despliegan o despliegan activamente *passkeys* y **37 %** declara plantilla
+> totalmente sin contraseña. **Singapur: 80 % de conocimiento y 65 % con una *passkey* activada en
+> al menos una cuenta**; **65 %** de sus organizaciones desplegando para empleados.
+> 🥇🥇 **EL CONTROL INTRARREGIONAL, Y ES UN TITULAR DE PRENSA TÉCNICA, NO UNA INFERENCIA MÍA:**
+> «Passkey Adoption Is Accelerating in APAC — **Except for Australia**» (TechRepublic). ⇒ **La
+> obligación de esta flota es «medir por región, nunca promediar»; este pase la extiende: TAMPOCO
+> SE PROMEDIA DENTRO DE UNA REGIÓN.** Un compromiso australiano vendido con la cifra agregada de
+> APAC parte de una premisa que la propia prensa del sector desmiente.
+> **Japón es el caso donde la regulación precede al despliegue:** un blog de proveedor (Corbado,
+> secundario y así declarado) describe un borrador de directriz **JSDA de julio de 2025** que
+> exigiría MFA resistente a *phishing* **activado por defecto** para acceso, retirada y cambios de
+> cuenta, con cumplimiento en **verano de 2026**. **Rakuten Securities completó FIDO2 en todos sus
+> canales en octubre de 2025**, y la FIDO Alliance informa de uso de *passkey* **por encima del
+> 50 %** en **Mercari, NTT DOCOMO y KDDI**.
+> 🥇 **Y APAC PUBLICA CÓDIGO, no sólo despliegues:** `line/line-fido2-server` (Apache-2.0, servidor
+> RP completo) y `webauthn4j/webauthn4j` (Apache-2.0) salen de la región. 🔴 **Pero
+> `line/line-fido2-server` lleva 43 commits y 289 ficheros en su primer commit: nació volcado, no
+> crecido** — ver la ley del espacio de nombres en `intel/trends.md` §283.
+> ⚠️ **India:** sólo encontré un titular (*Visa Payment Passkey* en cinco bancos estatales) y
+> **ningún dato del lado RBI/Aadhaar. Es una brecha declarada, `G43-5`, no una ausencia.**
 ### LATAM
 
 > **Actualización del pase 10 (2026-11-23) — el estado legislativo, corregido por país.**
@@ -6412,6 +6488,40 @@ anteriores), **así que la ausencia aquí es de ESTE plano y de este corpus, no 
 acotado y repetible**: inventario de remitentes legítimos desde los informes RUA, y migración
 `none → quarantine → reject` por fases. **Las piezas son permisivas (`parsedmarc` Apache-2.0,
 `checkdmarc` Apache-2.0) ⇒ el entregable puede ser cerrado y revendible.**
+
+> **Actualización del pase 43 (2026-12-15) — 🥇🥇🥇 LATAM REFUTA LA PREDICCIÓN SELLADA DE ESTE
+> PASE POR LOS DOS LADOS, Y ES EL MEJOR RESULTADO DE LA PASADA.**
+> **Yo sellé `P43-6`: «0 dueños latinoamericanos en la cohorte, con control intrarregional ⇒
+> frontera de estándar, no brecha de capacidad». Las dos mitades cayeron.**
+> 🥇🥇 **(1) EL LADO DEL DESPLIEGUE: LATAM TIENE EL NÚMERO MÁS ALTO DEL MUNDO EN ESTE PLANO.** El
+> caso de estudio de la FIDO Alliance sobre **Banesco Banco Universal (Venezuela)** declara
+> **2,2 millones de usuarios autenticándose con *passkeys* de forma regular, ≈92 % de los usuarios
+> activos, y 12 millones de transacciones sin contraseña en el año.** **Compárese con Singapur
+> (65 % con una *passkey* activada) y con el 88 % de conocimiento de China e India.** ⇒ **Ningún
+> despliegue citado en este pase, en ninguna región, supera el 92 % de Banesco.**
+> 🥇🥇🥇 **(2) EL LADO DE LA PRODUCCIÓN: HAY UN DUEÑO LATINOAMERICANO EN LA COHORTE Y MANTIENE LA
+> PIEZA CANÓNICA DE SU LENGUAJE.** `cedarcode/webauthn-ruby` — **MIT, 784 estrellas, 1.121 commits,
+> último commit 2026-12-01** — es la gema WebAuthn de referencia de Ruby, y `cedarcode/fido_metadata`
+> (MIT) resuelve los metadatos FIDO. **Acreditado por CORREO DE COMMITTER, no por nombre de
+> organización: `cedarcode.com` firma 183 commits de la gema y 36 de los metadatos.** Cedarcode es
+> una casa de software **uruguaya**.
+> 🔧🔧🔧 **Y DE AHÍ SALE LA LEY, QUE VALE PARA TODA LA FLOTA: UN CENSO REGIONAL POR TOKEN DE IDIOMA
+> ES CIEGO JUSTO AL PRODUCTOR REGIONAL BUENO.** Medido: `webauthn brasil` = **0 repos**;
+> `webauthn autenticacion` = **12 repos, techo de 0 estrellas y casi todos sin licencia**;
+> `passkey mexico` = **1**. **El productor real de la región no aparece en ninguno de esos censos,
+> porque publica EN INGLÉS y bajo una marca que no lleva país ni idioma.** ⇒ 🔴 **Toda afirmación
+> «LATAM = 0» que esta flota haya publicado apoyándose en un censo por token en español queda bajo
+> sospecha, y la sospecha es auditable.** Instrumento como código: `censo_regional_ciego()` en
+> `compose/pase43_espacio_de_nombres_gate.py`.
+> **Brasil, regulación (fuente de proveedor, secundaria y declarada):** resoluciones
+> **CMN 5.274/2025** y **BCB 538/2025** exigirían **14 controles de ciberseguridad auditables** y
+> MFA explícito para **PIX**, con plazo **1 de marzo de 2026**. **Verificar contra el texto del
+> Banco Central antes de usarlo en propuesta.**
+> ⚠️ **México sigue sin dato verificado**: una página de proveedor usa «passkeys méxico» como
+> palabra clave SEO sin contenido. **Brecha declarada `G43-6`, con su denominador.**
+> 🥇 **La frase que viaja a un cliente de la región:** «la región que no escribe el código de este
+> plano sostiene, aun así, el despliegue de mayor penetración del mundo — y además mantiene la
+> biblioteca Ruby de referencia desde Montevideo.»
 ## Posicionamiento Globant
 
 | Palanca | Por qué es defendible |
@@ -7961,3 +8071,81 @@ suelta 10 veces en este fichero y el ancla exacta UNA. Anclar con `^...$`, nunca
 - **`G42-6` — la plantilla de licencia no es predecible por longitud ni dentro de un mismo dueño.**
   En `EFForg`: GPL de 35.368 B y 35.377 B (hashes distintos), Apache de 10.789 B y 10.363 B.
   **Nunca inferir familia ni versión desde el tamaño; abrir el fichero y declarar el canal.**
+
+## Market size — addendum del pase 43 (2026-12-15): **la cifra del plano es un CONTADOR DE UNIDADES, no dinero — y el mismo cuerpo que lo publica da dos números a la vez**
+
+**En este plano la magnitud que todo el mundo cita no es un mercado en dólares: es un censo de
+credenciales.** Y ahí está el defecto, medido y declarado.
+
+| Magnitud declarada | Valor | Fecha | Alcance | Fuente (y su interés) |
+|---|---|---|---|---|
+| *Passkeys* en uso activo | **5.000 millones** | mayo 2026 | Global | FIDO Alliance (cuerpo industrial promotor) |
+| *Passkeys* («and counting») | **7.000 millones** | 2026 | Global | FIDO Alliance (misma organización) |
+| Organizaciones con *Passkey Pledge* firmado | **>200** | mayo 2026 | Global | FIDO Alliance |
+| Plantillas desplegando *passkeys* | **87 %** | **2025**, recitado como 2026 | EE. UU. + Reino Unido | Encuesta FIDO + HID |
+| Organizaciones APAC desplegando | **72 %** | 2026 | APAC | FIDO Alliance |
+| Plantilla totalmente sin contraseña | **37 %** | 2026 | APAC | FIDO Alliance |
+| Usuarios activos con *passkey* en un banco | **≈92 %** (2,2 M usuarios) | 2026 | LATAM (Venezuela) | Caso de estudio FIDO/Banesco |
+
+🔴🔴 **EL DEFECTO, Y ES DE CITA, NO DE ESTIMACIÓN: la misma organización publica 5.000 millones y
+7.000 millones en el mismo año.** No es una contradicción necesariamente — pueden ser fechas de
+corte distintas o «en uso» contra «emitidas» — **pero ninguna de las dos páginas declara cuál es
+cuál, así que el número NO ES CITABLE SIN SU DEFINICIÓN.** ⇒ Ratio entre ambas: **1,4×**, con
+**unidad idéntica y alcance idéntico**, lo que descarta que sea una diferencia de alcance.
+
+🔴 **Y UN SEGUNDO DEFECTO, PEOR, PORQUE VIAJA SOLO: el «87 % de empresas desplegando» es una
+encuesta de 2025 que varios blogs de proveedor recitan como dato de 2026.** Quien lo copie en una
+propuesta estará fechando mal un dato de plantilla con un año de antigüedad. **Comprobado contra
+la nota original antes de escribirlo aquí.**
+
+🥇 **Lo que sí es citable, y es lo que esta KB aporta:** la cifra de **penetración** más alta de
+todo el pase **no está en Norteamérica ni en APAC, sino en LATAM** (≈92 % de usuarios activos de
+Banesco), mientras que la cifra de **producción de código** de LATAM por censo de token es **0**.
+**Las dos son ciertas y miden cosas distintas** — exactamente la ley que el pase 42 publicó sobre
+«adopción» y que este pase replica en un plano virgen.
+
+## Regional-insert pointer — pase 43
+
+Las cuatro inserciones regionales de este pase viven **dentro** del ancla
+`## Opportunities by region`, al final de su región, y se verificaron subiendo hasta su
+encabezado `###`:
+
+| Región | Línea tras la inserción | Contenido |
+|---|---|---|
+| North America | 1550 | OMB M-22-09 · AAL3 · Operation Winter SHIELD · brecha CMMC/SP 800-171 |
+| EMEA | 3270 | EUDI Wallet a **9 días** · PSD3/PSR · «user» contra «customer» · `SCA` inconsultable |
+| APAC | 4767 | China/India 88 % · Japón FSA/JSDA · **Australia va al revés** · LINE publica RP |
+| LATAM | 6492 | **Banesco ≈92 %** · **Cedarcode (Uruguay) mantiene la gema Ruby** · censo ciego |
+
+🔴 **Nota de instrumento, heredada y vuelta a pagar:** el ancla `^## Opportunities by region$`
+aparece **exactamente una vez**, pero la subcadena laxa `opportunities by region` coincide
+**12 veces** en este fichero. **Un ancla por subcadena habría corrompido el fichero.**
+
+## Citability & gaps — addendum del pase 43 (2026-12-15): **6 brechas, `G43-1..G43-6`, contiguas**
+
+- **`G43-1` — DECIMONOVENO pase sin host regulador primario, PERO LA RACHA SE ROMPE A MEDIAS.**
+  No se descargó ni un texto de NIST, OMB, EUR-Lex, FSA ni BCB, así que **la mitad jurídica de este
+  pase es SECUNDARIA**. 🥇 **Lo que sí fue primario: el estado del propio estándar.** La prensa dice
+  «WebAuthn Level 3 fue Recomendación en agosto de 2026»; el repositorio `w3c/webauthn` dice por
+  canal `git` **«Prepare WebAuthn Level 3 Recommendation» el 2026-08-19** y **`Merge branch
+  'L3-REC'` el 2026-09-09**. ⇒ **Agosto es la preparación, septiembre la fusión, y el dato de
+  prensa está un mes adelantado.** **Y el `git` dio algo que ninguna fuente web tenía: existe ya la
+  rama `origin/L4-FPWD`, es decir, Level 4 ya está en borrador.**
+- **`G43-2` — las etiquetas del repositorio del estándar mienten por omisión.** `w3c/webauthn` no
+  tiene etiqueta posterior a **`PR-L2-2021-04-08`**. **Quien lea etiquetas concluirá que el estándar
+  lleva parado desde 2021; es FALSO.** El estado vive en los **nombres de rama** (`L3-CR`,
+  `L3-REC`, `L4-FPWD`). 🔧 **Leer ramas, no sólo etiquetas.**
+- **`G43-3` — la licencia del estándar no es software libre y no es un descuido.**
+  `w3c/webauthn` lleva **152 B** (`sha256₁₂ 6bb0235e84e1`) que **no contienen texto de licencia
+  alguno**: son un enlace, **en HTTP plano**, a la *W3C Document License*, que **prohíbe modificar
+  el documento**. ⇒ **Un cliente puede IMPLEMENTAR la especificación; no puede publicar una obra
+  derivada de su texto.** Denominador: **1 de 1** repositorios de estándar del plano.
+- **`G43-4` — India: 0 datos del lado regulador.** Buscado el lado RBI/Aadhaar y sólo apareció un
+  titular comercial (*Visa Payment Passkey*, cinco bancos estatales). **Denominador: 1 de 4
+  subregiones APAC consultadas sin fuente reguladora. Unidad: fuentes, no países.**
+- **`G43-5` — México: 0 datos verificados.** Una página de proveedor usa «passkeys méxico» como
+  palabra clave SEO sin contenido sustantivo. **Denominador: 1 de 3 países LATAM buscados
+  (Brasil sí, Venezuela sí, México no).**
+- **`G43-6` — la cifra de Banesco procede del propio promotor del estándar.** Es un caso de estudio
+  publicado por la FIDO Alliance; **el ≈92 % no está auditado por un tercero** y así se cita.
+  **No se encontró contraste independiente. Unidad: usuarios activos de UNA entidad, no del país.**

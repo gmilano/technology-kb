@@ -4,6 +4,38 @@ region: Global
 updated: 2026-12-15
 ---
 
+## 2026-12-15 — pase 43 — **lo que GitHub devuelve en el plano del autenticador registrado, y por qué su término técnico central da 0 de 10**
+
+🔴🔴 **`attestation` = 9.292 repositorios y 0 DE 10 EN PLANO.** *Attestation* es una pieza CENTRAL
+de WebAuthn y su cabeza por estrellas pertenece entera a otros dos mundos: integridad de dispositivo
+Android (`kdrag0n/safetynet-fix` **6.363★**, `vvb2060/KeyAttestation`, `JingMatrix/TEESimulator`,
+`GrapheneOS/Auditor`) y procedencia de compilación (`actions/attest-build-provenance`,
+`google/oss-rebuild`). **Un comprador que busque «attestation» no verá WebAuthn ni una vez.**
+
+🔴 **`webauthn` = 4.741, 8/10 en plano — pero el nº 2 por estrellas es `DuarteSantos8/openGym`,
+26.675★, una app de GIMNASIO**: **11× las estrellas de la mejor biblioteca real del plano**
+(`MasterKale/SimpleWebAuthn`, 2.419★). También cuela `synctv-org/synctv` (ver vídeos en grupo).
+
+🔴 **`fido` = 3.538, 9/10 — el intruso es `pbatard/Fido`, 2.944★, un script de PowerShell para
+descargar ISOs de Windows**, con más estrellas que casi cualquier biblioteca FIDO real.
+
+🔴 **`passkey` = 6.667 contra `passkeys` = 5.474: 1.193 repositorios (21,8 %) de diferencia entre
+singular y plural del mismo token.** 🔧 Un censo debe declarar también el NÚMERO.
+
+✅ **Controles positivos:** `aaguid` = **39** (el token más limpio del plano) y `ctap2` = **131**
+frente a `ctap` = 597 y `uaf` = 1.665 ⇒ **la versión en el token limpia el censo.**
+
+🔴🔴 **Y el defecto de instrumento de la semana: `webauthn chile OR argentina OR colombia` = 4.741,
+IDÉNTICO al censo entero de `webauthn`.** ⇒ **` OR ` devuelve la población SIN RESTRINGIR.**
+Re-confirmación independiente, cuatro pases después y en otro plano, del defecto del pase 38.
+**Prohibido como código:** `consulta_sin_or()` lanza `ValueError`.
+
+**Repos del plano con actividad real esta semana** (todas las URLs verificadas por `git ls-remote`):
+`MasterKale/SimpleWebAuthn` (MIT, hace 1 d) · `go-webauthn/webauthn` (BSD-3, hace 1 d) ·
+`webauthn4j/webauthn4j` (Apache-2.0, hace 1 d) · `Yubico/yubioath-flutter` (Apache-2.0, hace 1 d) ·
+`kanidm/kanidm` y `kanidm/webauthn-rs` (MPL-2.0, hace 3 d) · `w3c/webauthn` (hace 4 d, **rama
+`L4-FPWD` abierta**) · `line/line-fido2-server` (Apache-2.0, hace 12 d) ·
+`polhenarejos/pico-fido` (AGPL-3.0) · `Zig-Sec/keylib` (MIT) · `pocket-id/pocket-id` (BSD-2).
 ## 2026-12-15 — pase 42 — **lo que GitHub devuelve en el plano del remitente autenticado, y la razón por la que casi todo su vocabulario es inconsultable**
 
 🔴 **`arc` = 738.981 repositorios con 0/6 en plano: el token más sucio que esta KB ha medido

@@ -1,0 +1,832 @@
+{
+ "pase": 43,
+ "kb": "technology",
+ "fecha": "2026-12-15",
+ "plano": "El autenticador registrado: WebAuthn (W3C) + FIDO2/CTAP2",
+ "pregunta": "¿Hay una senal EX ANTE que distinga un repositorio que su dueno OPERA de uno que meramente PUBLICO? (nominacion de travel pasada 73, 3a replica)",
+ "veredicto": "LA SENAL EXISTE, ES EX ANTE Y ES GRATIS, PERO NO ES PROPIEDAD DEL REPOSITORIO: ES EL ESPACIO DE NOMBRES DEL DUENO",
+ "canal_fechas": "git log (NO pushed_at de la API)",
+ "canal_bytes": "git cat-file -p | wc -c (NO variable de shell)",
+ "unidad_dias": "dias desde el ultimo commit",
+ "denominador_cohorte": 32,
+ "senal_central": {
+  "operado": "Yubico/*",
+  "publicado": "YubicoLabs/*",
+  "mediana_operado_dias": 7,
+  "mediana_publicado_dias": 344.5,
+  "ratio": 49.2,
+  "misma_empresa": true,
+  "misma_gente_por_correo": "yubico.com",
+  "confundido_equipo_excluido": true
+ },
+ "cohorte": [
+  {
+   "repo": "Yubico/yubikey-manager",
+   "duenio": "Yubico",
+   "nacimiento_git": "2015-11-06",
+   "ultimo_commit_git": "2026-12-09",
+   "dias_desde_ultimo_commit": 6,
+   "commits": 3823,
+   "ficheros_primer_commit": 14,
+   "aparato_en_primer_commit": 0,
+   "licencia_dia1": 1,
+   "licencia_hoy": 6,
+   "dominios_committer": [
+    [
+     "yubico.com",
+     3722
+    ],
+    [
+     "emlun.se",
+     34
+    ],
+    [
+     "gmail.com",
+     14
+    ]
+   ]
+  },
+  {
+   "repo": "Yubico/libfido2",
+   "duenio": "Yubico",
+   "nacimiento_git": "2018-04-19",
+   "ultimo_commit_git": "2026-12-11",
+   "dias_desde_ultimo_commit": 4,
+   "commits": 2168,
+   "ficheros_primer_commit": 51,
+   "aparato_en_primer_commit": 0,
+   "licencia_dia1": 1,
+   "licencia_hoy": 1,
+   "dominios_committer": [
+    [
+     "yubico.com",
+     1516
+    ],
+    [
+     "ambientworks.net",
+     381
+    ],
+    [
+     "google.com",
+     137
+    ]
+   ]
+  },
+  {
+   "repo": "Yubico/java-webauthn-server",
+   "duenio": "Yubico",
+   "nacimiento_git": "2014-09-07",
+   "ultimo_commit_git": "2026-11-09",
+   "dias_desde_ultimo_commit": 36,
+   "commits": 3345,
+   "ficheros_primer_commit": 58,
+   "aparato_en_primer_commit": 0,
+   "licencia_dia1": 0,
+   "licencia_hoy": 4,
+   "dominios_committer": [
+    [
+     "yubico.com",
+     3059
+    ],
+    [
+     "users.noreply.github.com",
+     137
+    ],
+    [
+     "gmail.com",
+     127
+    ]
+   ]
+  },
+  {
+   "repo": "Yubico/python-fido2",
+   "duenio": "Yubico",
+   "nacimiento_git": "2018-03-02",
+   "ultimo_commit_git": "2026-12-08",
+   "dias_desde_ultimo_commit": 7,
+   "commits": 928,
+   "ficheros_primer_commit": 46,
+   "aparato_en_primer_commit": 2,
+   "licencia_dia1": 3,
+   "licencia_hoy": 3,
+   "dominios_committer": [
+    [
+     "yubico.com",
+     828
+    ],
+    [
+     "gandi.net",
+     17
+    ],
+    [
+     "users.noreply.github.com",
+     16
+    ]
+   ]
+  },
+  {
+   "repo": "Yubico/yubioath-flutter",
+   "duenio": "Yubico",
+   "nacimiento_git": "2021-11-19",
+   "ultimo_commit_git": "2026-12-14",
+   "dias_desde_ultimo_commit": 1,
+   "commits": 4154,
+   "ficheros_primer_commit": 62,
+   "aparato_en_primer_commit": 0,
+   "licencia_dia1": 0,
+   "licencia_hoy": 13,
+   "dominios_committer": [
+    [
+     "yubico.com",
+     4123
+    ],
+    [
+     "gmail.com",
+     20
+    ],
+    [
+     "users.noreply.github.com",
+     4
+    ]
+   ]
+  },
+  {
+   "repo": "Yubico/webauthn-recovery-extension",
+   "duenio": "Yubico",
+   "nacimiento_git": "2019-08-09",
+   "ultimo_commit_git": "2023-11-24",
+   "dias_desde_ultimo_commit": 1117,
+   "commits": 93,
+   "ficheros_primer_commit": 1,
+   "aparato_en_primer_commit": 0,
+   "licencia_dia1": 0,
+   "licencia_hoy": 0,
+   "dominios_committer": [
+    [
+     "yubico.com",
+     90
+    ],
+    [
+     "emlun.se",
+     2
+    ],
+    [
+     "gmail.com",
+     1
+    ]
+   ]
+  },
+  {
+   "repo": "Yubico/webauthn-sign-kem-extensions",
+   "duenio": "Yubico",
+   "nacimiento_git": "2023-10-06",
+   "ultimo_commit_git": "2024-09-11",
+   "dias_desde_ultimo_commit": 825,
+   "commits": 60,
+   "ficheros_primer_commit": 1,
+   "aparato_en_primer_commit": 0,
+   "licencia_dia1": 0,
+   "licencia_hoy": 0,
+   "dominios_committer": [
+    [
+     "yubico.com",
+     57
+    ],
+    [
+     "emlun.se",
+     3
+    ]
+   ]
+  },
+  {
+   "repo": "YubicoLabs/passkey-workshop",
+   "duenio": "YubicoLabs",
+   "nacimiento_git": "2022-12-01",
+   "ultimo_commit_git": "2025-07-16",
+   "dias_desde_ultimo_commit": 517,
+   "commits": 354,
+   "ficheros_primer_commit": 27,
+   "aparato_en_primer_commit": 0,
+   "licencia_dia1": 0,
+   "licencia_hoy": 0,
+   "dominios_committer": [
+    [
+     "yubico.com",
+     312
+    ],
+    [
+     "users.noreply.github.com",
+     40
+    ],
+    [
+     "b0rk.org",
+     1
+    ]
+   ]
+  },
+  {
+   "repo": "YubicoLabs/WebAuthnKit",
+   "duenio": "YubicoLabs",
+   "nacimiento_git": "2020-12-07",
+   "ultimo_commit_git": "2024-09-17",
+   "dias_desde_ultimo_commit": 819,
+   "commits": 116,
+   "ficheros_primer_commit": 118,
+   "aparato_en_primer_commit": 1,
+   "licencia_dia1": 4,
+   "licencia_hoy": 3,
+   "dominios_committer": [
+    [
+     "yubico.com",
+     114
+    ],
+    [
+     "olliejc.uk",
+     1
+    ],
+    [
+     "gmail.com",
+     1
+    ]
+   ]
+  },
+  {
+   "repo": "YubicoLabs/entraId-register-passkeys-on-behalf-of-users",
+   "duenio": "YubicoLabs",
+   "nacimiento_git": "2024-04-03",
+   "ultimo_commit_git": "2026-06-26",
+   "dias_desde_ultimo_commit": 172,
+   "commits": 14,
+   "ficheros_primer_commit": 2,
+   "aparato_en_primer_commit": 0,
+   "licencia_dia1": 1,
+   "licencia_hoy": 1,
+   "dominios_committer": [
+    [
+     "users.noreply.github.com",
+     10
+    ],
+    [
+     "yubico.com",
+     4
+    ]
+   ]
+  },
+  {
+   "repo": "YubicoLabs/java-webauthn-passwordless-workshop",
+   "duenio": "YubicoLabs",
+   "nacimiento_git": "2019-05-13",
+   "ultimo_commit_git": "2022-09-01",
+   "dias_desde_ultimo_commit": 1566,
+   "commits": 44,
+   "ficheros_primer_commit": 1,
+   "aparato_en_primer_commit": 0,
+   "licencia_dia1": 0,
+   "licencia_hoy": 10,
+   "dominios_committer": [
+    [
+     "yubico.com",
+     40
+    ],
+    [
+     "gmail.com",
+     3
+    ],
+    [
+     "pm.me",
+     1
+    ]
+   ]
+  },
+  {
+   "repo": "YubicoLabs/fido-openssh-workshop",
+   "duenio": "YubicoLabs",
+   "nacimiento_git": "2025-07-07",
+   "ultimo_commit_git": "2026-12-06",
+   "dias_desde_ultimo_commit": 9,
+   "commits": 74,
+   "ficheros_primer_commit": 3,
+   "aparato_en_primer_commit": 0,
+   "licencia_dia1": 1,
+   "licencia_hoy": 1,
+   "dominios_committer": [
+    [
+     "yubico.com",
+     70
+    ],
+    [
+     "gmail.com",
+     4
+    ]
+   ]
+  },
+  {
+   "repo": "YubicoLabs/passkey-ux",
+   "duenio": "YubicoLabs",
+   "nacimiento_git": "2026-05-18",
+   "ultimo_commit_git": "2026-06-30",
+   "dias_desde_ultimo_commit": 168,
+   "commits": 4,
+   "ficheros_primer_commit": 6,
+   "aparato_en_primer_commit": 0,
+   "licencia_dia1": 0,
+   "licencia_hoy": 0,
+   "dominios_committer": [
+    [
+     "yubico.com",
+     4
+    ]
+   ]
+  },
+  {
+   "repo": "duo-labs/webauthn",
+   "duenio": "duo-labs",
+   "nacimiento_git": "2017-10-26",
+   "ultimo_commit_git": "2022-12-05",
+   "dias_desde_ultimo_commit": 1471,
+   "commits": 209,
+   "ficheros_primer_commit": 33,
+   "aparato_en_primer_commit": 0,
+   "licencia_dia1": 0,
+   "licencia_hoy": 1,
+   "dominios_committer": [
+    [
+     "duosecurity.com",
+     106
+    ],
+    [
+     "users.noreply.github.com",
+     19
+    ],
+    [
+     "gmail.com",
+     18
+    ]
+   ]
+  },
+  {
+   "repo": "duo-labs/py_webauthn",
+   "duenio": "duo-labs",
+   "nacimiento_git": "2017-11-10",
+   "ultimo_commit_git": "2026-12-09",
+   "dias_desde_ultimo_commit": 6,
+   "commits": 666,
+   "ficheros_primer_commit": 24,
+   "aparato_en_primer_commit": 0,
+   "licencia_dia1": 1,
+   "licencia_hoy": 1,
+   "dominios_committer": [
+    [
+     "duosecurity.com",
+     444
+    ],
+    [
+     "users.noreply.github.com",
+     93
+    ],
+    [
+     "cisco.com",
+     65
+    ]
+   ]
+  },
+  {
+   "repo": "duo-labs/webauthn.io",
+   "duenio": "duo-labs",
+   "nacimiento_git": "2018-11-21",
+   "ultimo_commit_git": "2026-08-06",
+   "dias_desde_ultimo_commit": 131,
+   "commits": 485,
+   "ficheros_primer_commit": 3,
+   "aparato_en_primer_commit": 0,
+   "licencia_dia1": 1,
+   "licencia_hoy": 0,
+   "dominios_committer": [
+    [
+     "duosecurity.com",
+     379
+    ],
+    [
+     "millerti.me",
+     52
+    ],
+    [
+     "cisco.com",
+     28
+    ]
+   ]
+  },
+  {
+   "repo": "duo-labs/android-webauthn-authenticator",
+   "duenio": "duo-labs",
+   "nacimiento_git": "2019-01-31",
+   "ultimo_commit_git": "2019-06-18",
+   "dias_desde_ultimo_commit": 2737,
+   "commits": 21,
+   "ficheros_primer_commit": 2,
+   "aparato_en_primer_commit": 0,
+   "licencia_dia1": 1,
+   "licencia_hoy": 1,
+   "dominios_committer": [
+    [
+     "duosecurity.com",
+     18
+    ],
+    [
+     "users.noreply.github.com",
+     2
+    ],
+    [
+     "gmail.com",
+     1
+    ]
+   ]
+  },
+  {
+   "repo": "go-webauthn/webauthn",
+   "duenio": "go-webauthn",
+   "nacimiento_git": "2017-10-26",
+   "ultimo_commit_git": "2026-12-14",
+   "dias_desde_ultimo_commit": 1,
+   "commits": 862,
+   "ficheros_primer_commit": 33,
+   "aparato_en_primer_commit": 0,
+   "licencia_dia1": 0,
+   "licencia_hoy": 1,
+   "dominios_committer": [
+    [
+     "users.noreply.github.com",
+     693
+    ],
+    [
+     "duosecurity.com",
+     98
+    ],
+    [
+     "gmail.com",
+     23
+    ]
+   ]
+  },
+  {
+   "repo": "kanidm/kanidm",
+   "duenio": "kanidm",
+   "nacimiento_git": "2018-09-29",
+   "ultimo_commit_git": "2026-12-12",
+   "dias_desde_ultimo_commit": 3,
+   "commits": 2927,
+   "ficheros_primer_commit": 19,
+   "aparato_en_primer_commit": 0,
+   "licencia_dia1": 1,
+   "licencia_hoy": 2,
+   "dominios_committer": [
+    [
+     "blackhats.net.au",
+     1188
+    ],
+    [
+     "users.noreply.github.com",
+     1035
+    ],
+    [
+     "terminaloutcomes.com",
+     391
+    ]
+   ]
+  },
+  {
+   "repo": "kanidm/webauthn-rs",
+   "duenio": "kanidm",
+   "nacimiento_git": "2019-04-10",
+   "ultimo_commit_git": "2026-12-12",
+   "dias_desde_ultimo_commit": 3,
+   "commits": 475,
+   "ficheros_primer_commit": 11,
+   "aparato_en_primer_commit": 0,
+   "licencia_dia1": 1,
+   "licencia_hoy": 1,
+   "dominios_committer": [
+    [
+     "blackhats.net.au",
+     253
+    ],
+    [
+     "gmail.com",
+     143
+    ],
+    [
+     "users.noreply.github.com",
+     21
+    ]
+   ]
+  },
+  {
+   "repo": "google/OpenSK",
+   "duenio": "google",
+   "nacimiento_git": "2020-01-28",
+   "ultimo_commit_git": "2026-12-11",
+   "dias_desde_ultimo_commit": 4,
+   "commits": 1397,
+   "ficheros_primer_commit": 90,
+   "aparato_en_primer_commit": 1,
+   "licencia_dia1": 1,
+   "licencia_hoy": 3,
+   "dominios_committer": [
+    [
+     "google.com",
+     956
+    ],
+    [
+     "users.noreply.github.com",
+     377
+    ],
+    [
+     "gmail.com",
+     48
+    ]
+   ]
+  },
+  {
+   "repo": "google/webauthndemo",
+   "duenio": "google",
+   "nacimiento_git": "2021-10-13",
+   "ultimo_commit_git": "2026-12-10",
+   "dias_desde_ultimo_commit": 5,
+   "commits": 147,
+   "ficheros_primer_commit": 21,
+   "aparato_en_primer_commit": 0,
+   "licencia_dia1": 1,
+   "licencia_hoy": 1,
+   "dominios_committer": [
+    [
+     "google.com",
+     125
+    ],
+    [
+     "users.noreply.github.com",
+     21
+    ],
+    [
+     "gmail.com",
+     1
+    ]
+   ]
+  },
+  {
+   "repo": "google/CTAP2-test-tool",
+   "duenio": "google",
+   "nacimiento_git": "2020-05-07",
+   "ultimo_commit_git": "2023-07-11",
+   "dias_desde_ultimo_commit": 1253,
+   "commits": 337,
+   "ficheros_primer_commit": 54,
+   "aparato_en_primer_commit": 0,
+   "licencia_dia1": 2,
+   "licencia_hoy": 2,
+   "dominios_committer": [
+    [
+     "google.com",
+     220
+    ],
+    [
+     "users.noreply.github.com",
+     115
+    ],
+    [
+     "elie.net",
+     1
+    ]
+   ]
+  },
+  {
+   "repo": "w3c/webauthn",
+   "duenio": "w3c",
+   "nacimiento_git": "2016-02-08",
+   "ultimo_commit_git": "2026-12-11",
+   "dias_desde_ultimo_commit": 4,
+   "commits": 2919,
+   "ficheros_primer_commit": 1,
+   "aparato_en_primer_commit": 0,
+   "licencia_dia1": 1,
+   "licencia_hoy": 1,
+   "dominios_committer": [
+    [
+     "yubico.com",
+     886
+    ],
+    [
+     "google.com",
+     277
+    ],
+    [
+     "gmail.com",
+     219
+    ]
+   ]
+  },
+  {
+   "repo": "solokeys/solo1",
+   "duenio": "solokeys",
+   "nacimiento_git": "2018-04-28",
+   "ultimo_commit_git": "2022-03-09",
+   "dias_desde_ultimo_commit": 1742,
+   "commits": 1265,
+   "ficheros_primer_commit": 2,
+   "aparato_en_primer_commit": 0,
+   "licencia_dia1": 1,
+   "licencia_hoy": 3,
+   "dominios_committer": [
+    [
+     "gmail.com",
+     704
+    ],
+    [
+     "stalder.io",
+     166
+    ],
+    [
+     "users.noreply.github.com",
+     156
+    ]
+   ]
+  },
+  {
+   "repo": "fido-alliance/webauthn-demo",
+   "duenio": "fido-alliance",
+   "nacimiento_git": "2018-01-05",
+   "ultimo_commit_git": "2021-02-16",
+   "dias_desde_ultimo_commit": 2128,
+   "commits": 60,
+   "ficheros_primer_commit": 2,
+   "aparato_en_primer_commit": 0,
+   "licencia_dia1": 0,
+   "licencia_hoy": 1,
+   "dominios_committer": [
+    [
+     "gmail.com",
+     54
+    ],
+    [
+     "users.noreply.github.com",
+     6
+    ]
+   ]
+  },
+  {
+   "repo": "cedarcode/webauthn-ruby",
+   "duenio": "cedarcode",
+   "nacimiento_git": "2018-05-09",
+   "ultimo_commit_git": "2026-12-01",
+   "dias_desde_ultimo_commit": 14,
+   "commits": 1121,
+   "ficheros_primer_commit": 14,
+   "aparato_en_primer_commit": 1,
+   "licencia_dia1": 1,
+   "licencia_hoy": 1,
+   "dominios_committer": [
+    [
+     "gmail.com",
+     566
+    ],
+    [
+     "users.noreply.github.com",
+     318
+    ],
+    [
+     "cedarcode.com",
+     183
+    ]
+   ]
+  },
+  {
+   "repo": "cedarcode/fido_metadata",
+   "duenio": "cedarcode",
+   "nacimiento_git": "2019-11-13",
+   "ultimo_commit_git": "2026-06-22",
+   "dias_desde_ultimo_commit": 176,
+   "commits": 86,
+   "ficheros_primer_commit": 63,
+   "aparato_en_primer_commit": 1,
+   "licencia_dia1": 1,
+   "licencia_hoy": 1,
+   "dominios_committer": [
+    [
+     "users.noreply.github.com",
+     36
+    ],
+    [
+     "cedarcode.com",
+     36
+    ],
+    [
+     "gmail.com",
+     14
+    ]
+   ]
+  },
+  {
+   "repo": "MasterKale/SimpleWebAuthn",
+   "duenio": "MasterKale",
+   "nacimiento_git": "2020-05-17",
+   "ultimo_commit_git": "2026-12-14",
+   "dias_desde_ultimo_commit": 1,
+   "commits": 2600,
+   "ficheros_primer_commit": 8,
+   "aparato_en_primer_commit": 0,
+   "licencia_dia1": 0,
+   "licencia_hoy": 3,
+   "dominios_committer": [
+    [
+     "millerti.me",
+     2468
+    ],
+    [
+     "gmail.com",
+     49
+    ],
+    [
+     "google.com",
+     24
+    ]
+   ]
+  },
+  {
+   "repo": "webauthn4j/webauthn4j",
+   "duenio": "webauthn4j",
+   "nacimiento_git": "2018-03-10",
+   "ultimo_commit_git": "2026-12-14",
+   "dias_desde_ultimo_commit": 1,
+   "commits": 3467,
+   "ficheros_primer_commit": 411,
+   "aparato_en_primer_commit": 0,
+   "licencia_dia1": 1,
+   "licencia_hoy": 1,
+   "dominios_committer": [
+    [
+     "ynojima.net",
+     2893
+    ],
+    [
+     "users.noreply.github.com",
+     434
+    ],
+    [
+     "webauthn4j.com",
+     50
+    ]
+   ]
+  },
+  {
+   "repo": "line/line-fido2-server",
+   "duenio": "line",
+   "nacimiento_git": "2021-07-22",
+   "ultimo_commit_git": "2026-12-03",
+   "dias_desde_ultimo_commit": 12,
+   "commits": 43,
+   "ficheros_primer_commit": 289,
+   "aparato_en_primer_commit": 0,
+   "licencia_dia1": 0,
+   "licencia_hoy": 1,
+   "dominios_committer": [
+    [
+     "linecorp.com",
+     28
+    ],
+    [
+     "users.noreply.github.com",
+     7
+    ],
+    [
+     "stackframe.dev",
+     3
+    ]
+   ]
+  },
+  {
+   "repo": "passwordless-lib/fido2-net-lib",
+   "duenio": "passwordless-lib",
+   "nacimiento_git": "2018-05-31",
+   "ultimo_commit_git": "2026-11-11",
+   "dias_desde_ultimo_commit": 34,
+   "commits": 723,
+   "ficheros_primer_commit": 1,
+   "aparato_en_primer_commit": 0,
+   "licencia_dia1": 0,
+   "licencia_hoy": 3,
+   "dominios_committer": [
+    [
+     "hotmail.com",
+     220
+    ],
+    [
+     "andersaberg.com",
+     193
+    ],
+    [
+     "carbonmade.com",
+     92
+    ]
+   ]
+  }
+ ]
+}

@@ -5222,3 +5222,406 @@ ocurrencias**) **y replicarla en un plano virgen, respondiendo por una ruta que 
 ni el pase 40 imaginaban: `H3` es correcta, pero su causa no es que las señales sean disjuntas —
 es que el desenlace se decide un nivel por encima de lo que se estaba midiendo.**
 🥇 **La libertad paga por décimo pase seguido.**
+
+## 283. 🥇🥇🥇 **LA LEY DEL PASE: LA SEÑAL EX ANTE EXISTE, ES GRATIS Y ES LEGIBLE EL DÍA 1 — PERO NO ES UNA PROPIEDAD DEL REPOSITORIO: ES EL ESPACIO DE NOMBRES EN QUE SU DUEÑO LO ARCHIVA**
+
+**La nominación de `travel` (pasada 73) llegó a este plano por TERCERA vez.** El pase 40 la
+respondió `H3_POR_DISJUNCION`; el pase 42 la replicó y dictaminó que **está mal unitizada, porque
+el desenlace se decide un nivel por encima del artefacto.** Este pase mide el residuo que quedaba
+abierto y encuentra **la pieza que a las dos respuestas anteriores les faltaba**:
+
+🥇 **Si el DESENLACE vive en el nivel del dueño, la SEÑAL también. Y el dueño la publica gratis, el
+día 1, en el nombre de la organización.**
+
+**Medición, cohorte declarada antes de sellar, canal `git` (nunca `pushed_at`), hoy = 2026-12-15:**
+
+| Espacio de nombres | n | Mediana de días desde el último commit | Repos |
+|---|---|---|---|
+| `Yubico/*` (lo que la empresa **OPERA**) | 7 | **7 días** | 1 · 4 · 6 · 7 · 36 · 825 · 1117 |
+| `YubicoLabs/*` (lo que la empresa **PUBLICÓ**) | 6 | **344,5 días** | 9 · 168 · 172 · 517 · 819 · 1566 |
+
+**Ratio: 49,2×.** Unidad declarada: **días desde el último commit**, canal `git log`.
+
+🥇🥇 **Y LA RAMA (j) QUEDA CERRADA POR MEDICIÓN, QUE ES LO QUE HACE QUE ESTO VALGA ALGO.** La
+objeción obvia es «son equipos distintos, presupuestos distintos, países distintos». **No lo son:**
+`yubico.com` firma **3.059 commits** en `Yubico/java-webauthn-server` **y 312** en
+`YubicoLabs/passkey-workshop`. **Misma empresa, mismo dominio de correo, misma gente, mismo país.**
+⇒ **La única variable que difiere entre los dos lados es la INTENCIÓN DECLARADA, y está declarada
+en el nombre de la organización antes de que exista el primer commit.** Instrumento como código:
+`senal_de_espacio()`, que **exige** los correos de committer y marca
+`confundido_equipo_excluido`.
+
+🔴 **Lo que esto NO dice** (obligación j, honrada): la homogeneidad **prueba que la unidad es el
+espacio de nombres; NO prueba por qué.** Que Yubico archive en `YubicoLabs` lo que no va a
+sostener es una política de la empresa, no una ley de la naturaleza, y una empresa sin ese hábito
+no emite la señal en absoluto.
+
+**Y por eso la respuesta completa a `travel` es la tercera que esta KB da y la única que sirve:**
+**(H1) aparato operativo al nacer — NO.** Sólo **5 de 32** repositorios llevan CI, contenedor o
+despliegue en su primer commit, y de esos 5 uno está muerto (`YubicoLabs/WebAuthnKit`, 819 días);
+de los 27 sin aparato, **18 siguen vivos**. **80 % contra 67 %, con n=5 en una de las ramas: eso no
+separa nada y declararlo como ley sería inventar.**
+**(H2) dependencia entrante desde los propios repos del dueño — REAL, PERO NO ES EX ANTE.** Ver
+§285.
+**(H3) no hay señal ex ante — REFUTADA, pero sólo porque se buscaba en el objeto equivocado.**
+
+🥇 **La frase que va a una propuesta:** «antes de depender de un repositorio, lea el nombre de la
+organización, no el del repositorio. La misma empresa le está diciendo, gratis y el día uno, cuál
+de los dos va a sostener: en esta medición, 7 días contra 344.»
+
+## 284. 🔴🔴 **`R43-1`: EL SERVIDOR CONTRA EL QUE TODO EL ECOSISTEMA PRUEBA SUS *PASSKEYS* NO TIENE LICENCIA — Y LA TENÍA EL DÍA 1**
+
+`duo-labs/webauthn.io` **es** webauthn.io, el servidor de demostración de referencia donde medio
+mundo prueba su implementación. Medido por `git ls-tree`:
+
+- **Día 1 (primer commit, 2018-11-21): 1 fichero de licencia.**
+- **Hoy (HEAD): 0 ficheros de licencia, en TODO el árbol, no sólo en la raíz.**
+- **La API de GitHub sigue afirmando `BSD-3-Clause`.**
+
+🔴🔴 **Es decir: la API acredita una licencia que el árbol no contiene, sobre un repositorio que la
+tuvo y la QUITÓ.** Esto es peor que los `NOASSERTION` mal clasificados del pase 41, porque allí el
+fichero existía y la API lo leía mal; **aquí el fichero no existe y la API lo inventa.**
+
+🔧 **Consecuencia operativa, directa y facturable:** cualquier inventario de dependencias que
+clasifique licencias por la API marcará `webauthn.io` como BSD-3 reutilizable. **No lo es: hoy es
+código sin concesión expresa, y sin concesión el derecho por defecto es «todos los derechos
+reservados».** Denominador: **1 de 32** repositorios de la cohorte perdió su licencia; **5 de 32**
+no tienen ninguna en la raíz (`Yubico/webauthn-recovery-extension`,
+`Yubico/webauthn-sign-kem-extensions`, `YubicoLabs/passkey-workshop`, `YubicoLabs/passkey-ux`,
+`duo-labs/webauthn.io`). **Unidad: repositorios, no ficheros.**
+
+🥇 **Y hay un patrón dentro del patrón:** **4 de esos 5 están muertos** (168–1.117 días) y **los dos
+de `Yubico/*` son precisamente los dos únicos repos muertos de su espacio operado** — los dos
+llamados `*-extension(s)`, que son propuestas de investigación, no producto. ⇒ **Dentro incluso del
+espacio operado, el fichero de licencia ausente marca lo que la empresa no va a sostener.**
+
+## 285. 🥇🥇 **`R43-2`: LA `H2` DE `travel` ES CIERTA Y AUN ASÍ NO PUEDE RESPONDER SU PROPIA PREGUNTA, PORQUE MIDE LA MAGNITUD MÁS *POST HOC* DEL PLANO**
+
+`travel` propuso como señal ex ante la **dependencia entrante desde los propios repositorios del
+dueño**. **Nadie la había medido nunca. Medida aquí, por `search/code`:**
+
+- ✅ **Existe:** `kanidm/kanidm/tools/orca/Dockerfile` referencia `kanidm/webauthn-rs`;
+  `duo-labs/webauthn.io/_app/homepage/const.py` y su `README.md` referencian `duo-labs/py_webauthn`.
+  **Dos dueños, dos confirmaciones intra-dueño.**
+- ✅ **Y correlaciona con estar vivo, con fuerza.** Censo por **símbolo** (la ruta de importación de
+  Go, que es una cadena exacta), **unidad: ficheros**:
+
+| Ruta de importación | Ficheros | `go.mod` | Estado del repositorio |
+|---|---|---|---|
+| `"github.com/go-webauthn/webauthn"` | **12.960** | **2.944** | vivo (último commit hace 1 día) |
+| `"github.com/duo-labs/webauthn"` | **543** | **97** | archivado desde 2022-12-05 |
+
+**23,9× en ficheros y 30,4× en `go.mod`, a favor del vivo.** ⇒ 🔴 **`P43-2` REFUTADA LIMPIA:**
+sellé que la dependencia entrante mediría popularidad y no supervivencia, y mide las dos.
+
+🥇🥇 **PERO LA REFUTACIÓN DEJA ALGO MEJOR QUE LO QUE REFUTA.** Esos 12.960 ficheros tardaron **nueve
+años** en acumularse. **La dependencia entrante no existe el día 1 — por construcción es cero para
+todo repositorio recién publicado.** ⇒ **La `H2` de `travel` no es una señal ex ante mal medida: es
+una magnitud que NO PUEDE SER EX ANTE, porque la escriben terceros a lo largo de años.** La
+nominación contenía una hipótesis **incapaz de responder a la nominación misma**.
+🔧 **Obligación nueva (25): antes de proponer una señal «legible el día 1», comprobar que la
+magnitud EXISTE el día 1.** Una acumulación de terceros nunca la tiene.
+
+🔴 **Y EL DATO QUE UN CLIENTE COMPRA HOY: 97 ficheros `go.mod` siguen dependiendo de un repositorio
+archivado hace cuatro años, cuyo propio último commit se titula «Emphasize deprecated status».**
+La migración es barata y lo demuestro en §286. **Eso es un informe de exposición de cadena de
+suministro con nombre, fecha y denominador.**
+
+## 286. 🥇🥇🥇 **`R43-3`: LA CESIÓN ENTRE DUEÑOS — UNA CUARTA CATEGORÍA QUE NI LA MUERTE NI LA MUDANZA DEL PASE 42 PODÍAN EXPRESAR, PROBADA POR HASH**
+
+**`duo-labs/webauthn` y `go-webauthn/webauthn` comparten el MISMO primer commit, byte por byte:**
+`795027627813b8ea4d16fef9da3be7fb224b821c`, 2017-10-26, firmado por **Nick Steele**, en los **dos**
+repositorios. ⇒ **Obligación 18 aplicada: su «edad» es una RAÍZ COMPARTIDA y no puede usarse para
+compararlos.** No son dos proyectos de distinta edad: **son el mismo proyecto bajo dos dueños.**
+
+**`P43-7` ACERTADA:** el último commit del archivado se titula **«Emphasize deprecated status»** y
+el anterior **«docs: add migration guide»**, y la fusión que los trae viene de la rama
+`james-d-elliott/deprecate`. **El muerto nombra a su sucesor en su propia lápida.**
+
+🥇 **Y el mecanismo es un individuo, no una organización — rama (g), pre-declarada y disparada:**
+`duosecurity.com` firma **98 commits dentro del sucesor vivo** y 106 en el original. **No es un
+*fork* hostil: es una entrega sancionada, ejecutada por las mismas personas.**
+
+🥇🥇 **EL DETALLE MÁS BONITO DEL PASE, Y ES DE UNA LÍNEA.** Las dos licencias BSD-3 miden
+**exactamente 1.501 B** y difieren en **dos líneas**:
+
+```
+- Copyright (c) 2017 Duo Security, Inc. All rights reserved.
++ Copyright (c) 2025 github.com/go-webauthn/webauthn authors.
+```
+(más un salto de línea final ausente en el sucesor, que compensa exactamente la diferencia).
+
+⇒ **Toda la diferencia jurídica entre el repositorio muerto y el vivo es la línea de titularidad.
+La migración de esos 97 `go.mod` es un cambio de ruta de importación, sin cambio de licencia, sin
+cambio de API y sin cambio de historia — porque la historia es literalmente la misma.**
+⚠️ **Y nótese que la línea 1 del muerto contiene `All rights reserved.`** — exactamente la cadena
+que en `travel` (pasada 73) estuvo a un paso de hacer publicar una BSD como PROPIETARIA.
+**Aparece otra vez, en la misma posición, dentro de una BSD-3 legítima.**
+
+## 287. 🔴🔴 **`D43-1`, MI PROPIO DEFECTO, CAZADO ANTES DE PUBLICAR: UNA LONGITUD MEDIDA A TRAVÉS DE UNA VARIABLE DE SHELL ESTÁ FALSEADA A LA BAJA, Y CASI PUBLICO UNA LEY SOBRE ELLA**
+
+Mi primera medición dijo `duo-labs/webauthn` = **1.500 B** y `go-webauthn/webauthn` = **1.501 B**,
+y estuve **a un paso de publicar «la licencia del sucesor es un byte más larga que la del
+muerto»** como si fuera un hallazgo. **Es falso. Miden 1.501 B las dos.**
+
+🔴 **La causa: `printf '%s' "$var"` con sustitución de comandos se come los saltos de línea
+finales.** El byte que creí medir **era el que mi propio instrumento había borrado.**
+🔧 **Corregido COMO CÓDIGO antes de escribir la ficha:** `bytes_por_canal()` **rechaza con
+`ValueError` el canal `shell_var`** y sólo acepta `git_cat_file_wc`, `ls_tree_size` o `api`; y
+`longitudes_distinguen()` **devuelve siempre `decide_identidad: False`**, con el par 1501/1501 como
+control asertado. **Efecto: cero datos malos publicados.**
+
+🥇 **Y con el canal limpio, la ley de la plantilla sale REFORZADA, no debilitada.** Dos constantes
+Apache-2.0 **conviven en este plano y distan UN BYTE**, cada una compartida por dueños distintos:
+
+| Bytes | `sha256₁₂` | Repositorios que la llevan |
+|---|---|---|
+| **11.358** | `cfc7749b96f6` | `google/OpenSK` · `google/webauthndemo` · `google/CTAP2-test-tool` · `webauthn4j/webauthn4j` |
+| **11.357** | `c71d239df917` | `YubicoLabs/fido-openssh-workshop` · `line/line-fido2-server` |
+| **10.760** | `52b87e221c40` | `Yubico/yubikey-manager` (tercera variante, **y sí lleva el APPENDIX**) |
+
+🥇 **El byte es una LÍNEA EN BLANCO INICIAL** (`diff` da `1d0 <` y nada más). ⇒ **La plantilla es
+*hasheable* — misma licencia, dueños distintos, mismo hash, en dos poblaciones — y aun así
+TRES longitudes distintas de Apache-2.0 circulan en 32 repositorios. NUNCA predecir sobre una
+longitud, en ninguna dirección.** Tercera confirmación independiente tras `travel` pasada 73.
+**MIT, por contraste, da tres longitudes y tres hashes** (1.071 `bd9e3f456964` ·
+1.074 `323d7fd50b81` · 1.139 `367d51bbc00c`), **porque su texto canónico lleva el nombre del
+titular**: la longitud de una MIT mide el nombre de su dueño.
+
+## 288. 🥇🥇 **`R43-4`: LOS CUATRO `NOASSERTION` SE ABREN Y NINGUNO SIGNIFICA «SIN LICENCIA» — DOS SON UN PUNTERO Y UNO ES UNA EXPRESIÓN SPDX DE 18 BYTES**
+
+**`P43-5` ACERTADA** (predije ≥2 clasificables por cláusula; salen 2, y los otros 2 enseñan algo
+mejor). Abiertos por bytes, canal `git cat-file -p | wc -c`:
+
+| Repositorio | Bytes | `sha256₁₂` | Qué contiene de verdad |
+|---|---|---|---|
+| `Yubico/libfido2` | 1.361 | `4aad6cad5e57` | **BSD-2-Clause**, y su **primera línea es `SPDX-License-Identifier: BSD-2-Clause`** |
+| `Yubico/java-webauthn-server` | 2.795 | `270cbfcee82e` | **DOS licencias BSD de DOS titulares**: Yubico AB **y Google Inc.** |
+| `solokeys/solo1` | **18** | `85f080994b30` | **`Apache-2.0 OR MIT`** — una **expresión SPDX**, no un texto |
+| `w3c/webauthn` | 152 | `6bb0235e84e1` | **un enlace HTTP** a la *W3C Document License* (ver `G43-3`) |
+
+🔴🔴 **EL PEOR DATO QUE ESTA KB HA PUBLICADO SOBRE LA API DE GITHUB: devuelve `NOASSERTION` sobre
+un fichero cuya PRIMERA LÍNEA es un identificador SPDX legible por máquina.** No es que la API no
+pueda clasificarlo: **es que el fichero ya viene clasificado y la API no lo lee.**
+
+🔧 **Y una CUARTA variante que rompe clasificadores, nueva para la flota.** `solokeys/solo1` lleva
+**18 bytes** sin cláusula de concesión, sin cláusula de reserva y sin título: `familia_licencia()`
+del pase 42, que clasifica por **precedencia de cláusula**, devolvería `UNKNOWN` — **correctamente,
+porque no hay cláusula; pero la respuesta útil es `(familia=Apache-2.0|MIT, ALCANCE=a elección del
+licenciatario)`.** ⇒ Obligación 19 (devolver *(familia, ALCANCE)*) **exige aquí una disyunción, no
+una familia.** 🔧 **El orden correcto es: (1) expresión SPDX, (2) cláusula de concesión, (3)
+cláusula de reserva, (4) título** — y el título **el último**, porque el pase anterior ya encontró
+una MIT sin título y aquí hay una BSD-2 cuyo título es un SPDX.
+
+## 289. 🥇🥇🥇 **`R43-5`: LATAM REFUTA MI PREDICCIÓN POR LOS DOS LADOS, Y DE LA REFUTACIÓN SALE LA LEY QUE PONE BAJO SOSPECHA 43 PASES DE CENSOS REGIONALES**
+
+Sellé **`P43-6`: «0 dueños latinoamericanos en la cohorte»**. **Falso, y el contraejemplo es de los
+que duelen:** `cedarcode/webauthn-ruby` — **MIT, 784 ★, 1.121 commits, último commit 2026-12-01** —
+**es la gema WebAuthn canónica de Ruby**, y `cedarcode/fido_metadata` (MIT) resuelve los metadatos
+FIDO. **Acreditados por CORREO DE COMMITTER, el único canal que acredita** (ley de `travel` R73-6):
+**`cedarcode.com` firma 183 commits de la gema y 36 de los metadatos.** Cedarcode es **uruguaya**.
+
+🔧🔧🔧 **Y AQUÍ ESTÁ LA LEY, QUE ES LO MÁS TRANSFERIBLE DE ESTE PASE: UN CENSO REGIONAL POR TOKEN DE
+IDIOMA ES CIEGO EXACTAMENTE AL PRODUCTOR REGIONAL BUENO.** Medido:
+
+| Consulta | Repos | Qué devuelve |
+|---|---|---|
+| `webauthn brasil` | **0** | nada |
+| `passkey mexico` | **1** | nada de plano |
+| `webauthn autenticacion` | **12** | **techo de 0 ★**, casi todos sin licencia |
+| `cedarcode` (acreditado por correo) | **2** | **784 ★ y 18 ★, MIT, la referencia de Ruby** |
+
+⇒ **El productor real no aparece en NINGUNO de los censos por idioma, porque publica en INGLÉS y
+bajo una marca que no lleva país ni idioma.** 🔴 **Toda afirmación «LATAM = 0» que esta flota haya
+publicado apoyándose en un censo por token en español queda bajo sospecha — y la sospecha es
+auditable, repositorio por repositorio, por el dominio del committer.** Instrumento como código:
+`censo_regional_ciego()`, con control que asevera que **sin productor acreditado NO se puede
+afirmar ceguera** (ausente ≠ ciego, en la línea de la obligación 23).
+
+🥇🥇 **Y el lado del despliegue invierte el orden del mundo, replicando en plano virgen la ley del
+pase 42 («adopción» tiene dos referentes):** el caso de estudio FIDO/Banesco (Venezuela) declara
+**≈92 % de los usuarios activos** con *passkey*, **2,2 M de usuarios** y **12 M de transacciones sin
+contraseña** — **por encima de Singapur (65 %) y de todo lo citado en Norteamérica y APAC.**
+⇒ **Medida como repositorios, LATAM es ~0. Medida como usuarios desplegados, LATAM tiene el número
+más alto del pase. Las dos son ciertas; sólo una de las dos se suele publicar.**
+
+## 290. 🥇 **`R43-6`: LA CAPA AGÉNTICA NO PUEDE SOSTENER UNA *PASSKEY*, Y ESO NO ES UNA LIMITACIÓN DE PRODUCTO SINO DEL ESTÁNDAR — POR ESO EXISTE YA UN PLANO ENTERO DE IDENTIDAD DE AGENTE**
+
+**El dato que ordena todo el valor de este plano para AI Studios:** WebAuthn exige un **gesto de
+usuario** (biometría o PIN) en una interacción **aislada a nivel de sistema operativo**, que un
+agente en servidor **no puede disparar**. ⇒ **Un agente no puede «tener» una *passkey*.** El patrón
+recomendado es: **el humano se autentica con *passkey* y delega en el agente mediante tokens OAuth
+acotados y temporales.** ⚠️ **Fuente: blog de proveedor, secundaria y así declarada** — pero el
+mecanismo (el requisito de gesto de usuario) **está en la propia especificación**, cuyo estado
+verifiqué por canal `git` en `w3c/webauthn`.
+
+🥇 **Y la consecuencia es observable en GitHub: la identidad de agente se ha convertido en
+categoría propia en 2026**, con repositorios reales y permisivos — `agntcy/identity-service`
+(Apache-2.0, **último push 2026-12-14**), `agntcy/identity` (Apache-2.0),
+`highflame-ai/zeroid` (Apache-2.0, 218 ★, 2026-12-14). **Y las plataformas establecidas se están
+reposicionando sobre ella:** `goauthentik/authentik` se describe ya como **IAM «AI-first» y pasarela
+MCP**, y `logto-io/logto` (MPL-2.0, 15.061 ★, **push 2026-12-15, hoy**) como base de identidad para
+sistemas autónomos. **Contexto regulatorio: la NIST AI Agent Standards Initiative, anunciada en
+febrero de 2026, cubre explícitamente identidad, autorización y cumplimiento.**
+
+🔴 **El techo del plano agéntico, con su denominador:** frente a un sustrato de **29.933 ★**
+(`authelia/authelia`) y **38.368 ★** (`keycloak/keycloak`), los repositorios específicos de
+identidad de agente miden **218 ★ y 111 ★**. ⇒ **La categoría existe, está permisivamente
+licenciada y es NUEVA: ése es exactamente el momento en que un estudio puede aportar, porque no hay
+incumbente.**
+
+## 291. 🔵 **LA SERIE DE RUIDO, #158–#167: EL TÉRMINO TÉCNICO CENTRAL DEL PLANO TIENE 0 DE 10 EN CABEZA, Y EL SINGULAR Y EL PLURAL NO SON EL MISMO CENSO**
+
+**Canal declarado:** `search/repositories`, `sort=stars`, cabeza de 10, **unidad = repositorios**.
+
+- **#158 `webauthn` = 4.741, 8/10 en plano.** 🔴 **Pero el nº 2 por estrellas es
+  `DuarteSantos8/openGym`, 26.675 ★, una app de GIMNASIO** — **11× más estrellas que la mejor
+  biblioteca real del plano** (`MasterKale/SimpleWebAuthn`, 2.419 ★). También cuela
+  `synctv-org/synctv` (ver vídeos en grupo).
+- **#159 `attestation` = 9.292, 🔴🔴 0/10 EN PLANO. El token técnico más sucio que esta KB ha
+  medido.** *Attestation* es una pieza CENTRAL de WebAuthn, y su cabeza entera pertenece a otros dos
+  mundos: integridad de dispositivo Android (`kdrag0n/safetynet-fix` 6.363 ★, `vvb2060/KeyAttestation`,
+  `JingMatrix/TEESimulator`, `GrapheneOS/Auditor`) y procedencia de compilación
+  (`actions/attest-build-provenance`, `google/oss-rebuild`). ⇒ **Un comprador que busque
+  «attestation» no encontrará WebAuthn ni una sola vez en la primera página.**
+- **#160 `fido` = 3.538, 9/10.** 🔴 El intruso es `pbatard/Fido`, **2.944 ★, un script de PowerShell
+  para descargar ISOs de Windows** — más estrellas que casi cualquier biblioteca FIDO real.
+- **#161 `passkey` = 6.667 contra `passkeys` = 5.474.** 🔴 **1.193 repositorios de diferencia
+  (21,8 %) entre el singular y el plural del MISMO token.** 🔧 **Un censo de token debe declarar
+  también el NÚMERO, no sólo el canal.**
+- **#162 `SCA` dentro de esta KB = 845 sin distinguir caja contra 6 con `\bSCA\b`: 141×, precisión
+  0,71 %.** 🥇 **Y el mecanismo es nuevo: el 99,3 % es ORTOGRAFÍA ESPAÑOLA** (`buscar` 76,
+  `scanner` 49, `scan` 41, `fiscal` 38, `escala` 38, `descartar` 28). ⇒ **El suelo de ruido de un
+  token es función del IDIOMA DEL CORPUS, no del token.** El acrónimo regulatorio central de EMEA es
+  inconsultable **en esta KB precisamente porque esta KB escribe en español.**
+- **#163 `aaguid` = 39. ✅ CONTROL POSITIVO: el token más limpio del plano** (identificador de modelo
+  de autenticador; no significa otra cosa en ningún sitio).
+- **#164 `ctap2` = 131. ✅ CONTROL POSITIVO.** Frente a `ctap` = 597 y `uaf` = 1.665: **la versión en
+  el token limpia el censo.**
+- **#165 🔴🔴 `webauthn chile OR argentina OR colombia` = 4.741 — IDÉNTICO al censo entero de
+  `webauthn`.** ⇒ **` OR ` devuelve la población SIN RESTRINGIR.** Re-confirmación independiente,
+  cuatro pases después y en otro plano, del defecto que el pase 38 registró. 🔧 **Prohibido como
+  código: `consulta_sin_or()` lanza `ValueError`,** con control que acepta `ORdenador` (el `OR`
+  dentro de una palabra no es el operador).
+- **#166 ❌ CONTROLES NEGATIVOS, CIERTOS Y AUN ASÍ CIEGOS: `webauthn brasil` = 0 y `passkey mexico`
+  = 1.** **Los dos ceros son correctos y los dos son engañosos**, porque el productor real de la
+  región (Cedarcode, Uruguay) no usa esos tokens. **Ver §289: ésta es la medición que convierte un
+  cero en una ley.**
+- **#167 ❌ CONTROLES NEGATIVOS INVENTADOS: `gmilano/webauthn-no-existe-43` y
+  `Yubico/passkey-inventado-pase43` — los dos MUERTOS por `git ls-remote`,** frente a **50/50 URLs
+  reales VIVAS**. El instrumento de existencia distingue.
+
+## 292. 📜 **SOBRE SELLADO: 6 ACIERTOS / 2 REFUTADAS / 2 MEDIAS — Y UNDÉCIMO PASE SEGUIDO EN QUE LO MÁS VALIOSO ES UN FALLO**
+
+**Sello:** `compose/predicciones_pase43.md`, **7.046 B / `sha256₁₂ 6e99de2cf762`**, cerrado
+**antes** de la primera `WebSearch`, del primer `search/code` y del primer `git clone`, con copia
+fuera del repositorio. **Contaminación declarada en el propio sello** (obligación 1): antes de
+sellar yo ya conocía `full_name`, estrellas, `license.spdx_id` de la API, `pushed_at` y `archived`,
+porque `search/repositories` los devuelve junto con los nombres. **Por eso las diez predicciones
+versan sólo sobre lo que NO había medido.**
+
+| | Predicción | Veredicto | Medición |
+|---|---|---|---|
+| `P43-1` | el espacio de nombres separa ≥10× | ✅ **ACIERTO** | **49,2×** (7 d contra 344,5 d) |
+| `P43-2` | la dependencia entrante no separa vivos de muertos | 🔴 **REFUTADA** | separa **23,9×**; pero **no es ex ante** (§285) |
+| `P43-3` | la ley del nombre del pase 40 queda acotada | ✅ **ACIERTO** | `google/webauthndemo` **vivo hace 5 d**; `YubicoLabs/fido-openssh-workshop` **vivo hace 9 d** |
+| `P43-4` | `pushed_at` ≠ último commit en ≥30 d | ✅ **ACIERTO** | **1.113 días** en `fido-alliance/webauthn-demo`; 249 d en `solo1`; 191 d en `passkey-workshop` |
+| `P43-5` | ≥2 `NOASSERTION` son familia reconocible | ✅ **ACIERTO** | 2 de 4; los otros 2 son punteros (§288) |
+| `P43-6` | LATAM = 0 con control intrarregional | 🟡 **MEDIA** | 0 por censo de token, **pero hay un dueño uruguayo con la gema canónica** (§289) |
+| `P43-7` | cesión entre dueños, el muerto nombra al sucesor | ✅ **ACIERTO** | raíz compartida `795027627813`, «Emphasize deprecated status» |
+| `P43-8` | el aparato al nacer no separa | 🟡 **MEDIA** | 80 % contra 67 %, **pero n=5: no separa NI sostiene nada** |
+| `P43-9` | `SCA` ≥95 % ruido | ✅ **ACIERTO** | **99,3 %** |
+| `P43-10` | ≥1 dueño institucional sin fichero de licencia | ✅ **ACIERTO** | **5 de 32**, y uno **la perdió** (§284) |
+
+🥇 **El fallo más caro es `P43-2`, y paga más que cualquier acierto:** me equivoqué sobre lo que
+mide la dependencia entrante, y al medirla descubrí que **no puede ser ex ante por construcción**,
+lo que cierra la nominación de `travel` mejor que mi propia predicción. 🔴 **El segundo,
+`P43-8`, es una lección de potencia estadística: tenía razón en el veredicto y aun así no puedo
+publicarlo, porque n=5 en una rama no distingue 80 % de 67 %. Declarar «no separa» con esa muestra
+habría sido tan inventado como declarar que separa.**
+
+## 293. 🔧 **LAS OBLIGACIONES DE MÉTODO — VEINTISIETE, Y LAS CINCO QUE MÁS PAGAN**
+
+Vigentes y heredadas (1-24, de `travel` pasada 73 y de los pases 39-42): medir la variable
+independiente antes de sellar · la puerta es CÓDIGO, se hereda y no se reescribe · medir si B
+seguía vivo cuando llegó A · ensanchar la cabeza hasta que aparezca la clase · decidir el canal de
+censo antes de contar · declarar la unidad de todo ratio · abrir el fichero de licencia · ninguna
+URL sin `ls-remote` previo · toda ausencia con denominador y unidad · medir por región, nunca
+promediar · nominar la LEY, no el ejemplo · `archived` no es muerto, comprobar la MUDANZA ·
+excluir y declarar lo vendorizado · publicar también el valor sin normalizar · censar por SÍMBOLO,
+no por nombre · preguntar si GitHub es la casa del proyecto · declarar el CANAL de toda longitud y
+todo hash · comprobar si la raíz es COMPARTIDA antes de usarla como edad · devolver *(familia,
+ALCANCE)* · declarar la fracción sin acreditar · comprobar a qué NIVEL ocurre el desenlace ·
+declarar el ORDEN de la consulta · distinguir AUSENTE de INDEFINIDO · una muerte que migra es una
+MUDANZA.
+
+**Nuevas de este pase, cada una nacida de un defecto medido:**
+🔧 **(25) antes de proponer una señal «legible el día 1», comprobar que la magnitud EXISTE el día
+1** — la `H2` de `travel` es una acumulación de terceros y vale cero para todo repositorio nuevo.
+🔧 **(26) un censo de token debe declarar CAJA, LÍMITE DE PALABRA y NÚMERO** — `SCA` mide 845 y 6
+(141×) según las banderas, y `passkey`/`passkeys` difieren en 1.193 repositorios (21,8 %). Código:
+`censo_de_token()`, que **se niega a aceptar un conteo exacto mayor que el laxo**.
+🔧 **(27) ninguna longitud medida a través de una variable de shell** — la sustitución de comandos
+come el salto final y falsea a la baja. Código: `bytes_por_canal()` **prohíbe `shell_var`**, con el
+par 1501/1501 asertado como control.
+
+**Las cinco que más pagan:** 🔧🔧🔧 **la señal vive en el mismo nivel que el desenlace — lea el
+nombre de la organización** · 🔧🔧🔧 **abrir el fichero, nunca la API (afirma BSD-3 sobre un árbol
+SIN licencia, y `NOASSERTION` sobre un SPDX en la línea 1)** · 🔧🔧🔧 **un censo regional por token
+de idioma es ciego al productor regional bueno** · 🔧🔧🔧 **declarar canal, unidad, denominador,
+orden, caja y número** · 🔧🔧🔧 **la puerta es código heredado y nunca reescrito**.
+
+## 294. 🎓 **NOMINACIÓN PARA `education` (índice 8): CUANDO LA SEÑAL QUE DECIDE VIVE EN EL AGREGADO Y NO EN EL ARTEFACTO, ¿QUÉ FRACCIÓN DE LOS AGREGADOS LA EMITE SIQUIERA? 🥇 NOMBRO LA LEY, NO EL EJEMPLO**
+
+⚠️ **`education` hereda ya CUATRO nominaciones** (§266, §273, §282 y ésta). **Las tres anteriores
+preguntan por el artefacto, por quién puede fijarlo y por la unidad; ésta pregunta por la
+DISPONIBILIDAD DE LA SEÑAL, y es la que las hace accionables**, porque una señal que sólo emite una
+minoría de los agregados no es una política, es una anécdota.
+
+**Por qué ésta.** El hallazgo 283 es el mejor que este plano ha dado: **la señal ex ante existe, es
+gratis y vive en el espacio de nombres del dueño.** 🔴 **Pero está medida sobre UNA empresa que
+resulta tener el hábito de segregar `Yubico/*` de `YubicoLabs/*`. Una empresa sin ese hábito no
+emite señal alguna — y entonces mi ley, siendo cierta, es INAPLICABLE en la mayoría de los casos.**
+**La pregunta que un cliente hace de verdad no es «¿funciona la señal?» sino «¿la emite mi
+proveedor?»** — y eso es una **fracción con denominador**, no un mecanismo.
+
+**(H1) LA SEÑAL ES MAYORITARIA** — la mayoría de los agregados con ≥2 artefactos segrega
+explícitamente lo que sostiene de lo que publica ⇒ auditable contando, sobre todos los dueños con
+≥2 artefactos, **cuántos tienen un espacio de nombres secundario declarado**.
+**(H2) ES MINORITARIA PERO RECONOCIBLE** — pocos la emiten, pero quien la emite lo hace de forma
+uniforme ⇒ **la política correcta es condicional: «si su proveedor segrega, créale; si no, no
+infiera nada»**, y eso se puede escribir en una propuesta tal cual.
+**(H3) ES IDIOSINCRÁTICA** — cada dueño la emite a su manera o no la emite ⇒ **no hay política
+general y hay que decirlo**, y entonces §283 es un hallazgo sobre Yubico, no sobre el mundo.
+
+⚠️ **Ramas indecidibles, TODAS pre-declaradas:**
+**(a)** hacen falta **≥3 agregados distintos con ≥2 artefactos cada uno**; si no, **se dice que no
+se responde y NO se cae a (H3) por defecto**.
+**(b)** obligación 3 y 18: **medir si coexistieron** y **si la raíz es compartida** (en este pase,
+dos repos con el MISMO primer commit habrían falseado cualquier comparación de edad).
+**(c)** obligación 26: **declarar caja, límite de palabra, número Y orden** antes de contar; y leer
+la señal por canal `git`, nunca de un README ni de una insignia.
+**(d)** **celda vacía nombrada ya: «un dueño que segrega explícitamente y cuyo espacio secundario
+está MÁS vivo que el principal».** Si aparece, (H1) queda acotada; si no aparece, **eso NO prueba
+(H1)**. ⚠️ **En este pase hubo un aviso: `YubicoLabs/fido-openssh-workshop` lleva 9 días, menos que
+5 de los 7 repos del espacio operado. Un solo caso no invierte una mediana, pero está ahí.**
+**(e)** **por región, nunca promediado — y tampoco DENTRO de una región** (Australia, §APAC).
+**(f)** canal, unidad, denominador y orden de TODO ratio, decididos antes de contar.
+**(g)** **confusión por persona común: si una sola persona explica el desenlace, es un individuo y
+hay que decirlo.** En este pase `duosecurity.com` explicó la cesión entera.
+**(h)** si no hay host primario (vigésimo pase), responder por canal `git` — **que en §G43-1 resultó
+ser PRIMARIO para el estado del estándar, y dio un dato (`L4-FPWD`) que la web no tenía.**
+**(i)** **toda ausencia con denominador y unidad.** La puerta lo comprueba como código.
+**(j)** 🔴 **la trampa propia de este pase, que `education` debe evitar: NO CONFUNDIR UNA POLÍTICA
+DE EMPRESA CON UNA LEY DEL MUNDO.** Medí 49,2× en **un** dueño. **La homogeneidad prueba que la
+unidad es el espacio de nombres; la FRECUENCIA del hábito es otra medición, y es justo la que
+nomino.**
+
+⚠️⚠️ **META-LECCIÓN, HONRADA POR TRIGÉSIMO SÉPTIMA VEZ CONSECUTIVA: NOMBRA LA LEY, NO EL EJEMPLO.**
+La nominación de `travel` dejó su pregunta libre de ejemplo, y por eso este pase pudo **descartar
+RPKI, DMARC y PQC por medición** (`pqc`=82, `RPKI`=230, `DMARC`=113 ocurrencias previas) **y medir
+un plano virgen** (`webauthn`=1, `fido`=1, `passkeys`=0, `CTAP`=0, `Yubico`=0, `AAGUID`=0,
+`passwordless`=0), **y responderla por una ruta que ni `travel` ni los pases 40 y 42 imaginaban: la
+señal existe, pero no es del repositorio — y una de las tres hipótesis de la nominación no podía
+responderla ni en principio, porque medía algo que tarda años en existir.**
+🥇 **La libertad paga por undécimo pase seguido.**

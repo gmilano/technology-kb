@@ -4977,3 +4977,126 @@ federales**, no a empresas. Lo que obliga a un remitente masivo son **políticas
 
 🔴 **Aplicar `p=reject` automáticamente desde un agente.** Un remitente legítimo sin alinear deja
 de entregar. **El agente redacta e inventaría; el humano aprueba.**
+
+## Receta 97 — **Migrar una dependencia Go archivada cuando el sucesor comparte su historia** *(nueva, pase 43 — las cuatro regiones)*
+
+**Problema real y con denominador:** **97 ficheros `go.mod` dependen todavía de
+`github.com/duo-labs/webauthn`, archivado el 2022-12-05 (1.471 días)**, cuyo propio último commit se
+titula *«Emphasize deprecated status»*. El sucesor `github.com/go-webauthn/webauthn` tiene **2.944**.
+
+**Por qué esta migración es barata y se puede prometer en una propuesta — los tres hechos,
+medidos:**
+1. **Misma historia.** Los dos repositorios comparten el **primer commit byte por byte**:
+   `795027627813b8ea4d16fef9da3be7fb224b821c` (2017-10-26, Nick Steele). No es un *fork* paralelo:
+   **es el mismo proyecto cambiado de dueño.**
+2. **Misma licencia.** Las dos BSD-3 miden **1.501 B** y difieren **sólo** en la línea de
+   titularidad (`Duo Security, Inc.` → `github.com/go-webauthn/webauthn authors`).
+3. **Entrega sancionada, no hostil.** `duosecurity.com` firma **98 commits dentro del sucesor**.
+
+**Receta:**
+```bash
+# 1. Censar la exposición real (unidad: ficheros go.mod, canal: search/code)
+gh api -X GET search/code -f q='duo-labs/webauthn filename:go.mod' --jq '.total_count'
+
+# 2. Comprobar que la historia es compartida ANTES de prometer nada (obligacion 18)
+git clone --filter=blob:none --no-checkout https://github.com/duo-labs/webauthn /tmp/a
+git clone --filter=blob:none --no-checkout https://github.com/go-webauthn/webauthn /tmp/b
+diff <(git -C /tmp/a log --reverse --format=%H | head -1) \
+     <(git -C /tmp/b log --reverse --format=%H | head -1)   # debe estar VACIO
+
+# 3. Comprobar que la licencia no cambia de familia (canal: bytes, NUNCA la API)
+for r in /tmp/a /tmp/b; do git -C $r cat-file -p HEAD:LICENSE.txt 2>/dev/null \
+  || git -C $r cat-file -p HEAD:LICENSE; done | sha256sum
+
+# 4. Migrar
+go mod edit -replace github.com/duo-labs/webauthn=github.com/go-webauthn/webauthn@latest
+go mod tidy && go build ./... && go test ./...
+```
+⚠️ **Paso 2 no es ceremonia: si las raíces NO coinciden, es un *fork* divergente y la API puede
+haber cambiado.** La receta sólo es barata cuando el `diff` del paso 2 sale vacío.
+
+## Receta 98 — **Auditar si su proveedor le está diciendo gratis qué repositorios sostiene** *(nueva, pase 43 — las cuatro regiones)*
+
+**La ley del pase 43:** la señal ex ante no es una propiedad del repositorio, **es el espacio de
+nombres en que su dueño lo archiva.** Medido: `Yubico/*` mediana **7 días** desde el último commit;
+`YubicoLabs/*` mediana **344,5 días**. **49,2×, misma empresa, misma gente (`yubico.com` firma los
+dos lados).**
+
+```bash
+# 1. ¿Tiene el proveedor un espacio secundario declarado? (legible el dia 1, gratis)
+gh api -X GET search/users -f q='<proveedor> in:login' --jq '.items[]|"\(.login) \(.type)"'
+
+# 2. Mediana de dias desde el ultimo commit, POR ESPACIO, canal git (NUNCA pushed_at)
+for r in <lista de repos del espacio>; do
+  git clone -q --filter=blob:none --no-checkout "https://github.com/$r" /tmp/m_$$ 2>/dev/null
+  git -C /tmp/m_$$ log -1 --format=%ad --date=short; rm -rf /tmp/m_$$
+done | sort
+
+# 3. EXCLUIR el confundido «son equipos distintos» por correo de committer
+git -C <repo_operado>  log --format=%ae | sed 's/.*@//' | sort | uniq -c | sort -rn | head -3
+git -C <repo_publicado> log --format=%ae | sed 's/.*@//' | sort | uniq -c | sort -rn | head -3
+# si el dominio dominante COINCIDE, no son equipos distintos: es politica de archivo
+
+# 4. La puerta lo comprueba como codigo
+python3 -I compose/pase43_espacio_de_nombres_gate.py
+python3 -I compose/pase43_espacio_de_nombres_gate_test.py
+```
+🔴 **Lo que esta receta NO autoriza a decir:** que un espacio secundario garantice abandono. **La
+homogeneidad prueba que la unidad es el espacio de nombres; no prueba por qué**, y un proveedor sin
+ese hábito **no emite señal alguna** — es justo la fracción que se nomina para `education`.
+⚠️ **Y hay un contraejemplo vivo dentro de la propia medición:**
+`YubicoLabs/fido-openssh-workshop` lleva **9 días**, menos que 5 de los 7 repos del espacio operado.
+
+## Receta 99 — **Verificar la licencia de una pieza de autenticación cuando ninguna fuente de metadatos es fiable** *(nueva, pase 43 — las cuatro regiones)*
+
+**En este plano fallaron, medidos, LOS TRES canales de metadatos:** la API de GitHub afirma
+`BSD-3-Clause` sobre `duo-labs/webauthn.io`, **cuyo árbol no contiene fichero de licencia alguno**;
+devuelve `NOASSERTION` sobre `Yubico/libfido2`, **cuya primera línea es
+`SPDX-License-Identifier: BSD-2-Clause`**; y un directorio de terceros lista **Keycloak como ISC**
+cuando es Apache-2.0.
+
+```bash
+# UNICO canal admisible: el fichero, por bytes, sin ejecutar nada ajeno
+git clone -q --filter=blob:none --no-checkout https://github.com/<owner>/<repo> /tmp/lic
+git -C /tmp/lic ls-tree --name-only HEAD | grep -iE '^(LICEN[CS]E|COPYING|UNLICENSE)'
+git -C /tmp/lic cat-file -p HEAD:LICENSE | wc -c                 # declare el canal
+git -C /tmp/lic cat-file -p HEAD:LICENSE | sha256sum | cut -c1-12
+# y clasifique en ESTE orden (el titulo el ULTIMO):
+#   1. expresion SPDX   -> `solokeys/solo1` son 18 B: "Apache-2.0 OR MIT"
+#   2. clausula de concesion ("Permission is hereby granted")
+#   3. clausula de redistribucion ("Redistribution and use in source and binary")
+#   4. clausula de reserva ("All rights reserved")  <- NUNCA sola: la BSD-3 la lleva
+#   5. titulo                                       <- hay MIT sin titulo y BSD con titulo SPDX
+```
+🔧 **Y si el árbol no tiene fichero: no es «licencia desconocida», es SIN CONCESIÓN EXPRESA**, y el
+derecho por defecto es «todos los derechos reservados». **5 de 32 repositorios de esta cohorte están
+así, y uno de ellos PERDIÓ la licencia que tenía el día 1.**
+
+## Method notes added 2026-12-15 (pase 43)
+
+- **La señal vive en el mismo nivel que el desenlace.** Si el desenlace se decide en el dueño
+  (pase 42), buscar la señal en el repositorio es buscar en la unidad equivocada. **Mire el espacio
+  de nombres.**
+- **Antes de proponer una señal «legible el día 1», compruebe que la magnitud EXISTE el día 1.** Una
+  dependencia entrante la escriben terceros durante años: vale **cero** para todo repositorio nuevo.
+- **Declare caja, límite de palabra y número de todo censo de token.** `SCA`: 845 contra 6 (**141×**)
+  según las banderas. `passkey`/`passkeys`: **1.193 repos de diferencia**.
+- **Ninguna longitud medida a través de una variable de shell.** La sustitución de comandos come el
+  salto final: creí medir 1.500 B donde había 1.501.
+- **Lea ramas, no sólo etiquetas.** `w3c/webauthn` no tiene etiqueta posterior a 2021 y sin embargo
+  `L3-REC` está fusionada y `L4-FPWD` abierta.
+
+## Anti-patterns added 2026-12-15 (pase 43)
+
+- 🔴 **Censar una región por token de idioma.** `webauthn brasil`=0, `webauthn autenticacion`=12 con
+  techo de 0★ — y el productor real de la región (**Cedarcode, Uruguay, 784★, la gema Ruby
+  canónica**) no aparece en ninguno, porque publica en inglés con marca sin país.
+- 🔴 **Usar ` OR ` en un censo de `search/repositories`.** Devuelve la población **sin restringir**:
+  `webauthn chile OR argentina OR colombia` = **4.741** = el censo entero de `webauthn`.
+- 🔴 **Fechar un repositorio por `pushed_at`.** Error medido de **1.113 días** en
+  `fido-alliance/webauthn-demo`.
+- 🔴 **Prometer *passkeys* a un agente.** El gesto de usuario de WebAuthn está aislado por el
+  sistema operativo: **no hay forma de que un agente en servidor lo dispare.** Delegue con OAuth
+  acotado y dígalo en la propuesta.
+- 🔴 **Vender un compromiso en Australia con la cifra agregada de APAC.** La prensa del sector
+  titula «APAC — **except for Australia**». **Tampoco se promedia DENTRO de una región.**

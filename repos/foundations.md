@@ -3124,3 +3124,45 @@ en plano** (`DANet`, `Danet`, `daneden.me` —el sitio personal de una persona l
 `autoDANE`), de modo que **la capacidad puede existir y ser ILOCALIZABLE por su nombre**.
 **Unidad: repositorios; denominador: 9.537; canal: `search/repositories` con `sort=stars`,
 cabeza de 6.**
+
+## Pase 43 (2026-12-15) — **los cimientos del autenticador registrado: diez piezas reales, nueve permisivas, y la especificación NO es software libre**
+
+**Cohorte medida por canal `git` (nacimiento y último commit por `git log`, licencia por
+`git cat-file -p | wc -c`, NUNCA por la API), hoy = 2026-12-15. 32 repositorios clonados,
+50/50 URLs verificadas vivas por `git ls-remote`.**
+
+| Pieza | Repo | Licencia (canal: bytes) | Nacimiento (git) | Último commit | Commits | Nota |
+|---|---|---|---|---|---|---|
+| SimpleWebAuthn | `github.com/MasterKale/SimpleWebAuthn` | **MIT** (1.071 B / `bd9e3f456964`) | 2020-05-17 | **hace 1 d** | 2.600 | La pieza TS/JS de referencia; droppable en producto cerrado |
+| go-webauthn | `github.com/go-webauthn/webauthn` | **BSD-3** (1.501 B / `5e0435d30b06`) | 2017-10-26 | **hace 1 d** | 862 | **12.960 ficheros la importan**; sucesor de `duo-labs/webauthn` |
+| webauthn4j | `github.com/webauthn4j/webauthn4j` | **Apache-2.0** (11.358 B / `cfc7749b96f6`) | 2018-03-10 | **hace 1 d** | 3.467 | La pieza Java; origen APAC |
+| python-fido2 | `github.com/Yubico/python-fido2` | **BSD-2** (1.304 B / `3f32bbc57de1`) | 2018-03-02 | hace 7 d | 928 | Cliente y servidor FIDO2 en Python |
+| libfido2 | `github.com/Yubico/libfido2` | **BSD-2** (1.361 B / `4aad6cad5e57`) | 2018-04-19 | hace 4 d | 2.168 | C; 🔴 la API dice `NOASSERTION` sobre un SPDX en la línea 1 |
+| webauthn-ruby | `github.com/cedarcode/webauthn-ruby` | **MIT** (1.074 B / `323d7fd50b81`) | 2018-05-09 | hace 14 d | 1.121 | 🥇 **mantenida desde Uruguay** (`cedarcode.com`, 183 commits) |
+| py_webauthn | `github.com/duo-labs/py_webauthn` | **BSD-3** (1.506 B / `5922ad23a214`) | 2017-11-10 | hace 6 d | 666 | La pieza Python del lado RP |
+| webauthn-rs | `github.com/kanidm/webauthn-rs` | **MPL-2.0** (16.725 B / `c76f740d1521`) | 2019-04-10 | hace 3 d | 475 | Rust; copyleft POR FICHERO, no por producto |
+| fido2-net-lib | `github.com/passwordless-lib/fido2-net-lib` | **MIT** (1.104 B / `4193122fd733`) | 2018-05-31 | hace 34 d | 723 | La pieza .NET |
+| OpenSK | `github.com/google/OpenSK` | **Apache-2.0** (11.358 B / `cfc7749b96f6`) | 2020-01-28 | hace 4 d | 1.397 | Firmware de llave de seguridad en Rust |
+
+### 🔴 La pieza que NO es software libre, y es la especificación
+
+`w3c/webauthn` — **2.919 commits, último hace 4 días, vivísima** — lleva un `LICENSE.md` de
+**152 B** (`sha256₁₂ 6bb0235e84e1`) que **no contiene texto de licencia alguno**: es un enlace, **en
+HTTP plano**, a la *W3C Document License*, **que prohíbe modificar el documento.**
+⇒ 🔧 **Un cliente puede IMPLEMENTAR la especificación; no puede publicar una obra derivada de su
+texto.** Denominador: **1 de 1** repositorios de estándar del plano.
+🥇 **Y el `git` dio aquí lo que ninguna fuente web tenía:** las etiquetas se detienen en
+**`PR-L2-2021-04-08`** (quien lea etiquetas creerá que el estándar está parado desde 2021, **y es
+falso**), mientras que las **ramas** dicen `L3-CR`, **`L3-REC` (fusionada 2026-09-09)** y
+**`L4-FPWD`** ⇒ **Level 4 ya está en borrador.** 🔧 **Leer ramas, no sólo etiquetas.**
+
+### ⚠️ No importar — y el motivo exacto, medido
+
+- `duo-labs/webauthn` — **archivado 2022-12-05**, 1.471 días sin commit. **Pero 97 ficheros
+  `go.mod` siguen dependiendo de él.** Su propio último commit se titula *«Emphasize deprecated
+  status»*. **Migración: misma historia (raíz compartida `795027627813`), misma licencia salvo la
+  línea de titularidad, misma API.**
+- `duo-labs/webauthn.io` — **sin fichero de licencia en todo el árbol** (lo tenía el día 1).
+- `solokeys/solo1` (1.742 d) · `fido-alliance/webauthn-demo` (2.128 d) ·
+  `google/CTAP2-test-tool` (1.253 d, archivado) · `Yubico/webauthn-recovery-extension` (1.117 d,
+  sin licencia) — **todos muertos y así etiquetados.**
