@@ -2248,3 +2248,48 @@ exactamente `.github` y `README.md`: NO HAY FICHERO DE LICENCIA.** `inclavare-co
 (51★) — **sin fichero**, y es la pieza de TLS-con-atestación que más se cita del brazo APAC.
 `occlum/occlum` (1.533★, **el repositorio más estrellado de TODO el plano**) — **`NOASSERTION`**.
 **Se citan, se piden por escrito, no se importan.**
+
+## 🛰️ La capa agéntica de la RAN abierta — **pase 47 (2026-12-15): los «agentes» de este plano se llaman `xApp` y `rApp`, y la mitad dice «sin licencia» mientras concede Apache-2.0 en sus propios bytes**
+
+**Diez filas reales, todas verificadas con `git ls-remote` ANTES de escribirse.** 🔴 **La columna
+«último commit» NO es `pushed_at`**: este pase midió que `pushed_at` sobrevalora la vida hasta
+**2.534 días** en esta misma organización (§329), así que **la fecha sale de
+`git log -1 --format=%cI` sobre historia completa**, y la etiqueta de licencia de la API se
+publica **sólo como contraste**, nunca como dato.
+
+Un xApp es un agente de lazo cerrado que actúa sobre la radio en **10 ms–1 s** a través de la
+interfaz E2; un rApp actúa en **> 1 s** sobre la A1/O1. **Es literalmente la definición de agente
+—observa, decide, actúa sobre un sistema físico— con un SLA de milisegundos encima.**
+
+| Agente (repo) | Licencia POR BYTES | Etiqueta API | Commits · último commit (`git`) | Qué hace |
+|---|---|---|---|---|
+| [`o-ran-sc/nonrtric-plt-rappmanager`](https://github.com/o-ran-sc/nonrtric-plt-rappmanager) | **Apache-2.0** (11.358 B / `d0ec83212b0f`) | Apache-2.0 ✅ | **284** · 2026-10-21 | Ciclo de vida de rApps: instala, compone y retira agentes sobre el Non-RT RIC |
+| [`o-ran-sc/aiml-fw-aimlfw-dep`](https://github.com/o-ran-sc/aiml-fw-aimlfw-dep) | **Apache-2.0** (1.415 B) | 🔴 `None` | **250** · 2026-10-21 | Despliegue del marco de entrenamiento/servicio de modelos para xApps y rApps |
+| [`o-ran-sc/nonrtric-plt-sme`](https://github.com/o-ran-sc/nonrtric-plt-sme) | **Apache-2.0** (11.358 B / `d0ec83212b0f`) | Apache-2.0 ✅ | **188** · 2026-10-21 | Exposición de servicios (CAPIF): cómo un rApp descubre y consume APIs |
+| [`o-ran-sc/ric-plt-xapp-frame`](https://github.com/o-ran-sc/ric-plt-xapp-frame) | **Apache-2.0** (1.348 B) | 🔴 `None` | **156** · 2026-10-21 | SDK en Go: el esqueleto sobre el que se escribe un xApp |
+| [`o-ran-sc/nonrtric-plt-a1policymanagementservice`](https://github.com/o-ran-sc/nonrtric-plt-a1policymanagementservice) | **Apache-2.0** (11.358 B / `d0ec83212b0f`) | Apache-2.0 ✅ | **140** · 2026-10-21 | Gestión de políticas A1: el canal por el que un rApp manda intención al RIC |
+| [`o-ran-sc/ric-plt-xapp-frame-py`](https://github.com/o-ran-sc/ric-plt-xapp-frame-py) | **Apache-2.0** (1.372 B / `a1a480279ce9`) | 🔴 `NOASSERTION` | **108** · 2026-10-21 | SDK en Python: la vía de entrada real para un equipo de datos |
+| [`o-ran-sc/ric-app-ad-cell`](https://github.com/o-ran-sc/ric-app-ad-cell) | **Apache-2.0** (1.372 B / `a1a480279ce9`) | 🔴 `NOASSERTION` | **70** · 2026-10-21 | Detección de anomalías **a nivel de celda** |
+| [`o-ran-sc/ric-app-ts`](https://github.com/o-ran-sc/ric-app-ts) | **Apache-2.0** (1.450 B) | 🔴 `NOASSERTION` | **61** · 2026-10-21 | *Traffic steering*: reasigna UEs entre celdas según política A1 |
+| [`o-ran-sc/ric-app-ad`](https://github.com/o-ran-sc/ric-app-ad) | **Apache-2.0** (1.372 B / `a1a480279ce9`) | 🔴 `NOASSERTION` | **29** · 2026-10-14 | Detección de anomalías sobre KPI de UE, en Python |
+| [`o-ran-sc/ric-app-qp`](https://github.com/o-ran-sc/ric-app-qp) | **Apache-2.0** (1.372 B / `a1a480279ce9`) | 🔴 `NOASSERTION` | **26** · 2026-10-14 | Predictor de calidad de experiencia que alimenta al de *traffic steering* |
+
+### 🔴 Fila de NO IMPORTAR, que es la que justifica abrir los bytes
+
+| Repo | Licencia POR BYTES | Etiqueta API | Commits · último commit | Por qué no |
+|---|---|---|---|---|
+| [`o-ran-sc/ric-app-kpimon-go`](https://github.com/o-ran-sc/ric-app-kpimon-go) | **NINGUNA — no hay fichero** | `None` | 18 · 2026-10-21 | `git ls-tree -r HEAD` no devuelve ni `LICENSE` ni `LICENCE` ni `COPYING`. **Aquí la etiqueta `None` de la API es CORRECTA**, y por eso el único modo de distinguirla de las ocho filas de arriba —donde `None`/`NOASSERTION` es FALSO— es **leer el árbol**. Monitor de KPI por E2: la pieza más copiada del plano y la que no se puede cerrar. |
+
+### 🥇 El hallazgo comercial de este tier, en una línea
+
+**De los 20 repositorios de la cohorte con fichero de licencia, 10 —exactamente la mitad— están
+mal etiquetados por la API de GitHub, y los 10 en la MISMA dirección: dicen `None` o
+`NOASSERTION` sobre una concesión Apache-2.0 perfectamente válida.** Cero casos en la dirección
+contraria. 🥇 **La causa, medida por bytes y no supuesta: O-RAN SC no publica el texto canónico de
+11.357 B, publica el FORMULARIO CORTO de 1.348–1.638 B** («*Unless otherwise specified, all
+software contained herein is licensed under the Apache License, Version 2.0*»), **que concede
+igual y que el emparejador de plantillas de GitHub no reconoce.**
+
+> **Consecuencia que va en la propuesta: un comprador que filtre «licencia permisiva» por el
+> campo de la API DESCARTA LA MITAD DE UN CORPUS PERMISIVO, y se queda sin el `nonrtric` de 1.316
+> commits. El filtro no es conservador: es simplemente falso, y su error tiene signo conocido.**

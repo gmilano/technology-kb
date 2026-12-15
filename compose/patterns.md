@@ -5435,3 +5435,80 @@ sirven NI PARA MEDIR LA MUERTE NI PARA PREDECIR EL DESENLACE.** La primera marca
 monorepo sano; la segunda da **0,0 % de ceguera y 1.054 días de muerte** en `AMDESE/sev-guest` y
 **96,3 % de ceguera con 13 días** en `Fraunhofer-AISEC/cmc`. **Lo que sí sirve es la raíz, los
 bytes de la licencia y la rama por defecto — tres comandos, cero suscripciones.**
+
+## Receta 110 — **Agente de lazo cerrado sobre RAN abierta: xApp de anomalía → política A1 → *traffic steering*, todo con piezas verificadas por bytes**
+
+**Para qué:** el encargo típico de un operador — «detectad degradación de celda y actuad sola».
+**Las tres piezas ya existen, son Apache-2.0 por bytes y están en el mismo consorcio**, así que
+el trabajo de Globant es la composición y el modelo, no la plataforma.
+
+| Paso | Pieza | Licencia POR BYTES | Qué aporta |
+|---|---|---|---|
+| 1. Plataforma near-RT | [`o-ran-sc/ric-plt-ric-dep`](https://github.com/o-ran-sc/ric-plt-ric-dep) | Apache-2.0 (1.603 B) | Levanta el RIC que ejecutará los xApps (Helm) |
+| 2. Esqueleto del agente | [`o-ran-sc/ric-plt-xapp-frame-py`](https://github.com/o-ran-sc/ric-plt-xapp-frame-py) | Apache-2.0 (1.372 B) | SDK Python: suscripción E2, RMR, ciclo de vida |
+| 3. Detección | [`o-ran-sc/ric-app-ad`](https://github.com/o-ran-sc/ric-app-ad) + [`-ad-cell`](https://github.com/o-ran-sc/ric-app-ad-cell) | Apache-2.0 (1.372 B) | Anomalía por UE y por celda: punto de partida, no producto |
+| 4. Predicción | [`o-ran-sc/ric-app-qp`](https://github.com/o-ran-sc/ric-app-qp) | Apache-2.0 (1.372 B) | Predictor de QoE que alimenta la decisión |
+| 5. Actuación | [`o-ran-sc/ric-app-ts`](https://github.com/o-ran-sc/ric-app-ts) | Apache-2.0 (1.450 B) | *Traffic steering*: el que de verdad mueve UEs |
+| 6. Intención | [`o-ran-sc/nonrtric-plt-a1policymanagementservice`](https://github.com/o-ran-sc/nonrtric-plt-a1policymanagementservice) | Apache-2.0 (11.358 B) | La política A1 que gobierna al xApp desde el no-tiempo-real |
+| 7. Entrenamiento | [`o-ran-sc/aiml-fw-aimlfw-dep`](https://github.com/o-ran-sc/aiml-fw-aimlfw-dep) | Apache-2.0 (1.415 B) | Marco de entrenamiento/servicio de modelos |
+
+**Cableado:** `ric-app-ad` y `-qp` publican su veredicto por **RMR** al `ric-app-ts`, que ejecuta
+el cambio; el **rApp** define la política por **A1** contra el
+`a1policymanagementservice`; el modelo se entrena y se sirve desde el `aiml-fw`.
+🔴 **Lo que NO se puede meter en el lazo:** `ric-app-kpimon-go` **no tiene fichero de licencia**;
+si hace falta monitorización de KPI, **se reimplementa sobre `xapp-frame` o se pide concesión
+expresa.** Y el simulador [`o-ran-sc/sim-ns3-o-ran-e2`](https://github.com/o-ran-sc/sim-ns3-o-ran-e2)
+es **GPL-2.0**: vale para el banco de pruebas, **no se enlaza con el entregable**.
+
+## Receta 111 — **La auditoría de licencias que hay que correr ANTES de prometer un inventario permisivo (y que habría cambiado la mitad de este plano)**
+
+Tres comandos, cero suscripciones, y **contradicen al campo `license` de la API en el 50 % de los
+repositorios con fichero**:
+
+```bash
+# 1. ¿Existe siquiera un fichero? (el arbol ENTERO, no la raiz)
+git clone --filter=blob:none --no-checkout https://github.com/<owner>/<repo> r && cd r
+git ls-tree -r --name-only HEAD | grep -iE '(^|/)(LICEN[CS]E|COPYING)'
+
+# 2. Los BYTES, no la etiqueta: longitud y hash
+git cat-file -p HEAD:LICENSE.txt | wc -c
+git cat-file -p HEAD:LICENSE.txt | sha256sum | cut -c1-12
+
+# 3. La rama por defecto REAL (siete repos de este plano abren en una release congelada)
+git ls-remote --symref https://github.com/<owner>/<repo> HEAD
+```
+
+**Y la clasificación, que es donde se pierde el dinero:** `compose/pase47_relacion_de_conjuntos_gate.py`
+clasifica **por PRECEDENCIA DE CLÁUSULA y con LÍMITE DE PALABRA**. 🔴 **La alternación ingenua
+`grep -oiE '(MIT|Apache|BSD|GPL|…)'` devuelve «mit» —dentro de «perMITted»— sobre el `LICENSE`
+GPL-2.0 de `sim-ns3-o-ran-e2`, es decir, declara permisivo lo que es copyleft fuerte.** La puerta
+afirma ese caso como control **antes** de tocar ningún corpus, junto con el formulario corto de
+Apache (1.348–1.638 B), el MIT sin línea de título y el BSD-3 sin la cadena «BSD».
+
+## Receta 112 — **Publicar cualquier cifra de esta KB como lo que es: una cota con signo conocido**
+
+**La ley de §329 se usa así, el día cero, sin datos:** antes de medir, escribe si la regla del
+instrumento es **⊆**, **⊇** o **∩** respecto de la verdad.
+
+| Si tu regla es… | Entonces tu número es… | Cómo se escribe en la propuesta |
+|---|---|---|
+| **⊆ subconjunto** (filtro por etiqueta, cabeza de N, `--depth`, patrón exacto) | una **COTA INFERIOR** | «*al menos* 124 de 263 son permisivos» — nunca «124 son» |
+| **⊇ superconjunto** (`pushed_at`, cualquier «última actividad») | una **COTA SUPERIOR** | «*como muy tarde* se tocó el 2026-10-21; el commit real puede ser 2.534 días anterior» |
+| **∩ parcial** (`grep` sin límite de palabra, estrellas como proxy) | **nada acotado** | **no se publica como medida**; se usa sólo para generar candidatos que otro instrumento confirma |
+
+**Aplicado a este plano, con los números del pase:** «*al menos* **124 de 263** repositorios son
+Apache-2.0 (cota inferior por etiqueta); abriendo los bytes de 20, **10 más** lo eran y la
+etiqueta mentía, **siempre hacia abajo**. El corpus permisivo real está **entre 124 y 263**, y el
+único modo de estrecharlo es abrir árboles, no cambiar de proveedor de metadatos.»
+
+## Receta 113 — **El cuadro de dependencias que hay que pasar ANTES de prometer nada en este plano**
+
+| Pregunta | Comando que la responde | Respuesta medida en el pase 47 |
+|---|---|---|
+| ¿El repositorio existe? | `git ls-remote --symref <url> HEAD` | 44/44 vivas; 2/2 inventadas muertas |
+| ¿Está vivo? | `git log -1 --format=%cI` (**jamás `pushed_at`**) | 5 repos con > 1.700 días de sobrevaloración |
+| ¿Qué rama es la buena? | `git ls-remote --symref` | **7 repos abren en `Amber`/`cherry`/`dawn`/`e-release`/`f-release`** |
+| ¿Puedo cerrarlo? | `ls-tree` + `cat-file` + precedencia de cláusula | 10 de 20 mal etiquetados, **todos hacia abajo** |
+| ¿Dónde se envía una corrección? | la descripción del repo | **«Mirror of the … repo»: al Gerrit del proyecto. Un PR al espejo no lo lee nadie** |
+| ¿Quién lo mantiene de verdad? | `git log --format=%ce` sobre historia completa | `est.tech` **1.157** de 4.549 commits — **Ericsson, no «la comunidad»** |
+| ¿Qué fracción no puedo atribuir? | descomposición por mecanismo | **22,8 %**, de la que **17,8 % es `noreply` de plataforma, NO GitHub Inc.** |

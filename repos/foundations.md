@@ -3330,3 +3330,56 @@ valores, no dos.** `main` en el gremio normativo (veraison ×7, confidential-con
 enarx, kata, constellation), `master` en el gremio de sistemas en C/Rust (occlum,
 inclavare-containers, gramine, keylime, marblerun, ego) **y `unionfs` en `occlum/sefs`.**
 **Quien asuma dos valores lee mal un repositorio de cada veinte de los que medí.**
+
+## 🧱 Fundacionales de la RAN abierta y la nube de telco — **pase 47 (2026-12-15): el repositorio que más trabaja del plano es invisible al censo de nombre, y el único MIT está en el puesto 102**
+
+**Censo declarado ANTES de contar** (obligación (f)): organizaciones `o-ran-sc` (**151
+repositorios**), `tmforum-apis` (**96**) y `nephio-project` (**16**) = **263 repositorios,
+unidad REPOSITORIOS**, recogidos con `search/repositories -f q="user:<org>" sort=stars`.
+Cohorte medida por canal `git`: **25 clones de historia COMPLETA, 4.549 commits**
+(🔴 `--depth` **prohibido como fuente**, obligación 33). **Todas las URL verificadas con
+`git ls-remote` antes de escribirse: 44 vivas / 44; 2 controles inventados, 2 muertos.**
+
+| Repo | Licencia POR BYTES | Commits | Último commit (`git`) | Para qué sirve |
+|---|---|---|---|---|
+| [`o-ran-sc/nonrtric`](https://github.com/o-ran-sc/nonrtric) | **Apache-2.0** (11.358 B / `d0ec83212b0f`) | **1.316** | 2026-10-21 | El RIC no-tiempo-real completo: donde viven los rApps. **El repo que más trabaja de todo el plano** |
+| [`o-ran-sc/o-du-l2`](https://github.com/o-ran-sc/o-du-l2) | **Apache-2.0** (1.363 B) 🔴 API dice `None` | **746** | 2026-10-21 | La capa 2 de la unidad distribuida: MAC, RLC y la pila que habla F1 con la CU |
+| [`o-ran-sc/it-dep`](https://github.com/o-ran-sc/it-dep) | **Apache-2.0** (1.364 B) 🔴 API dice `None` | **647** | 2026-10-21 | El despliegue de referencia (Helm/Kubernetes) de la plataforma entera, SMO incluido |
+| [`nephio-project/nephio`](https://github.com/nephio-project/nephio) | **Apache-2.0** (11.357 B / `c71d239df917`) | **486** | 2026-09-17 | Automatización GitOps nativa de Kubernetes para funciones de red; **185★, el más estrellado** |
+| [`nephio-project/docs`](https://github.com/nephio-project/docs) | **CC-BY-4.0** (18.657 B) | **344** | 2026-09-10 | ⚠️ Documentación bajo licencia de CONTENIDO, no de software: **no es sustrato de producto** |
+| [`o-ran-sc/ric-plt-ric-dep`](https://github.com/o-ran-sc/ric-plt-ric-dep) | **Apache-2.0** (1.603 B) 🔴 API dice `NOASSERTION` | **260** | 2026-10-21 | Despliegue del RIC de tiempo casi real (near-RT), que es quien ejecuta los xApps |
+| [`nephio-project/api`](https://github.com/nephio-project/api) | **Apache-2.0** (11.357 B / `c71d239df917`) | **114** | 2026-09-10 | Los CRD: el contrato de datos que hace componible todo lo de Nephio |
+| [`o-ran-sc/o-du-phy`](https://github.com/o-ran-sc/o-du-phy) | **Apache-2.0** (1.383 B) 🔴 API dice `None` | **45** | 2026-10-21 | Capa física y la biblioteca de *fronthaul* (O-RAN 7.2x). Fichero `Licenses.txt`, **con minúscula** |
+| [`tmforum-apis/TMF620_ProductCatalog`](https://github.com/tmforum-apis/TMF620_ProductCatalog) | **Apache-2.0** (11.663 B) | **16** | 2026-08-07 | El catálogo de producto de TM Forum: la API de BSS que todo operador pide primero |
+| [`tmforum-apis/TMF641_ServiceOrder`](https://github.com/tmforum-apis/TMF641_ServiceOrder) | **Apache-2.0** (11.667 B) | **20** | 2026-08-15 | Pedido de servicio: el otro extremo del contrato, el que dispara el aprovisionamiento |
+
+### 🔴 Las dos piezas que PARECEN cimiento y no lo son — y ambas se descubren por el árbol
+
+| Repo | Qué dice la portada | Qué dicen los bytes |
+|---|---|---|
+| [`tmforum-apis/Open_Api_And_Data_Model`](https://github.com/tmforum-apis/Open_Api_And_Data_Model) | **85★, el 2.º más estrellado del plano**, el repositorio «Open API and Data Model» del TM Forum | 🔴 **NO TIENE LICENCIA DE SOFTWARE.** El único fichero con forma de licencia es `schemas/Common/License.schema.json`, **376 B**, que es **un esquema JSON para un campo «licencia» de producto, no una licencia**. Y **28 commits, el último el 2023-04-28**: tres años y medio parado, mientras la API lo anuncia como `pushed_at 2024-03-14` |
+| [`o-ran-sc/test`](https://github.com/o-ran-sc/test) | existe, aparece en el censo, tiene `pushed_at 2020-10-07` | **0 commits y 0 KB.** No es un repositorio muerto: **es un repositorio VACÍO**, y el error de cualquier instrumento sobre él no es cero, **es indefinido** |
+
+### 🥇 `R47-2` — **la pregunta de EXISTENCIA que ninguna cabeza contesta**
+
+Pregunta de cliente: *«¿hay en este plano algo con licencia MIT, que es la que puedo cerrar sin
+discusión?»*. Medido sobre las 263 filas ordenadas por estrellas:
+
+| Cabeza leída | Repos MIT encontrados |
+|---|---|
+| 10 | **0** |
+| 20 | **0** |
+| 30 | **0** |
+| 50 | **0** |
+| 100 | **0** |
+| **263 (población exhausta)** | **1** |
+
+🔴 **El único MIT del plano es [`tmforum-apis/APITestEngineStaticCTK`](https://github.com/tmforum-apis/APITestEngineStaticCTK)
+(MIT por bytes, 1.075 B), y ocupa el puesto #102 de 263 con 2★.** Una cabeza de 100 —cuatro veces
+la que esta flota usa por defecto— responde **«no hay MIT en este plano»**, y es **FALSO**.
+⚠️ **Y la honestidad que acompaña al hallazgo: ese MIT tiene 8 commits y su último commit es del
+2021-09-06. Existe, es permisivo y está muerto.** Las dos cosas hay que decirlas juntas.
+
+> **Obligación 4 de `travel`, reproducida en otra industria y endurecida: una cabeza fija no puede
+> responder una pregunta de EXISTENCIA, y el precio de creerla aquí habría sido afirmar un cero
+> sobre la única clase de licencia que el cliente pregunta por su nombre.**

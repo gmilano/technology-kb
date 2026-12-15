@@ -1712,3 +1712,47 @@ a extremo; los 3 que más se le acercan (`constellation`, `contrast`, `marblerun
 🥇 **La consecuencia comercial, en una línea: en este plano Globant no personaliza un producto
 abierto — lo ENSAMBLA, y el ensamblaje es defendible porque cada pieza es Apache-2.0 salvo las
 que marco arriba.**
+
+## 🏭 Plataformas reales sobre las que montar RAN abierta y nube de telco — **pase 47 (2026-12-15): aquí la trampa de entrega no es la licencia, es el ESPEJO**
+
+Todas verificadas con `git ls-remote` y con la licencia abierta **por bytes**, no por etiqueta.
+
+| Plataforma | Licencia POR BYTES | Qué es realmente | Cómo se le pone IA encima |
+|---|---|---|---|
+| [`o-ran-sc/nonrtric`](https://github.com/o-ran-sc/nonrtric) | Apache-2.0 (11.358 B) | El **Non-RT RIC** de referencia: plataforma de rApps con A1, catálogo y exposición de servicios | Es el *hosting* de agentes del plano: un rApp es un contenedor con una política A1. **El `rappmanager` (284 commits) ya hace el ciclo de vida** |
+| [`o-ran-sc/it-dep`](https://github.com/o-ran-sc/it-dep) | Apache-2.0 (1.364 B) | El **SMO/plataforma completa en Helm**: la vía realista de levantar todo esto en un clúster | Punto de integración para telemetría y lazo cerrado; incluye `smo-install` |
+| [`nephio-project/nephio`](https://github.com/nephio-project/nephio) | Apache-2.0 (11.357 B) | **Automatización GitOps** de funciones de red multi-clúster, con CRD propios (R4 integra O-RAN) | La capa donde un agente propone un *pull request* de configuración en vez de tocar la red: **intención declarativa auditable** |
+| [`tmforum-apis` (96 repos)](https://github.com/tmforum-apis/TMF620_ProductCatalog) | Apache-2.0 (11.660–11.667 B) | Las **Open APIs de TM Forum** como OpenAPI + esquemas JSON: catálogo, pedido, inventario, incidencia | El lado BSS/OSS: es donde un agente de atención o de aprovisionamiento se conecta sin inventar contratos |
+| [`srsran/srsRAN_Project`](https://github.com/srsran/srsRAN_Project) | ⚠️ **AGPL-3.0** (no permisiva) | La pila 5G de software libre más usada para laboratorio y pruebas de interoperabilidad | Útil para **banco de pruebas**, 🔴 **no para producto cerrado: AGPL alcanza al servicio en red** |
+
+### 🔴 La trampa de entrega de este plano, y es nueva en esta KB: **el ESPEJO**
+
+**Los 151 repositorios de `o-ran-sc` en GitHub dicen, en su propia descripción, «Mirror of the
+… repo».** El desarrollo vive en el **Gerrit del proyecto**; GitHub es un espejo de sólo lectura.
+Medido, y es lo que lo vuelve un riesgo de entrega y no una curiosidad:
+
+- **85 repositorios comparten exactamente `pushed_at = 2026-10-21`** y **81 comparten
+  `2026-08-07`**: **166 de 263 (63,1 %, unidad repositorios) tienen una de dos fechas**, porque
+  lo que se mide no es trabajo, **es un empujón masivo del espejo**.
+- 🔴 **`o-ran-sc/it-otf` declara `pushed_at 2026-10-21` y su último commit real es del
+  2019-11-12: 2.534 días, SEIS AÑOS Y MEDIO de diferencia.**
+- ⚠️ **Siete repositorios tienen como rama por defecto un NOMBRE DE RELEASE de O-RAN**
+  (`Amber`, `cherry`, `dawn`, `e-release`, `f-release`), no `main` ni `master`. Un
+  `git clone` ingenuo de `o-ran-sc/ric-app-hw-go` deja al equipo **trabajando sobre `dawn`, una
+  release congelada en 2021**, sin un solo aviso.
+
+> **Lo que va en el contrato, no en el apéndice: en este plano, «¿está vivo?» y «¿qué rama es la
+> buena?» NO se responden en GitHub. Se responden con `git ls-remote --symref` y
+> `git log -1 --format=%cI`, y el *upstream* al que hay que enviar parches es el Gerrit del
+> proyecto, no un *pull request* al espejo — un PR al espejo no lo lee nadie.**
+
+### Qué se puede cerrar y qué no, en una tabla
+
+| Pieza | ¿Cerrable en producto de cliente? | Por qué |
+|---|---|---|
+| `nonrtric`, `it-dep`, `nephio`, `tmforum-apis/TMF*` | **Sí** | Apache-2.0 verificado por bytes (formulario corto o canónico: ambos conceden) |
+| xApps `ric-app-ad` / `-ad-cell` / `-ts` / `-qp` | **Sí**, con nota | Apache-2.0 por bytes **aunque la API diga `NOASSERTION`**: hay que documentar la lectura por bytes en el expediente |
+| `ric-app-kpimon-go` | **No** | **Sin fichero de licencia.** Se reimplementa o se pide concesión expresa |
+| `nephio-project/docs` | **No como software** | CC-BY-4.0: licencia de contenido |
+| `srsran/srsRAN_Project` | **No** | AGPL-3.0 |
+| `o-ran-sc/sim-ns3-o-ran-e2` | **No** | **GPL-2.0**, y 🔴 un `grep` de familia de licencia lo clasifica como **MIT** (§329). El simulador E2 más usado del plano es copyleft fuerte |

@@ -6687,3 +6687,342 @@ dieciocho tokens de plano contaminados** (`MCP` = 644 … `CycloneDX` = 57) **y 
 por una ruta que §317 no imaginaba: su test para (H1) se supera, y (H1) es falsa igualmente,
 porque el sesgo no estaba en la población sino en la regla que la contaba.**
 🥇 **La libertad paga por decimocuarto pase seguido.**
+
+## Pase 47 (2026-12-15) — el plano de la **RAN abierta y la nube de telco**: la nominación §328 se responde con un **cuarto término**, y el signo del error se lee EN LA REGLA, antes de medir nada
+
+## 329. 🥇🥇🥇 **LA LEY DEL PASE: EL SIGNO DEL ERROR NO ES DEL INSTRUMENTO NI DE LO MEDIDO — ES DE LA RELACIÓN DE CONJUNTOS ENTRE LA REGLA DEL INSTRUMENTO Y LA VERDAD QUE SUSTITUYE**
+
+§328 preguntó si un instrumento que **falla siempre en el mismo sentido** revela una propiedad
+**del instrumento** (H1), **de lo medido** (H2), o **nada, pura suerte** (H3). Se midieron
+**OCHO instrumentos** sobre **263 repositorios censados y 25 clonados con historia completa
+(4.549 commits)** del plano `o-ran-sc` / `nephio-project` / `tmforum-apis`. **Ninguna de las tres
+hipótesis describe lo medido.**
+
+| Instr. | Qué sustituye | Relación de su REGLA con la verdad | Signo PREDICHO antes de medir | Signo MEDIDO | n |
+|---|---|---|---|---|---|
+| **I1** `--depth=1` | historia completa | **⊆ SUBCONJUNTO** | NEGATIVO | **NEGATIVO 12/12** (mediana **−98,4 %**) | 12 |
+| **I2** cabeza de N | población exhausta | **⊆ SUBCONJUNTO** | NEGATIVO | **NEGATIVO 5/5** (0 MIT hasta n=263) | 5 |
+| **I3** censo de NOMBRE | contenido real | **⊆ SUBCONJUNTO** | NEGATIVO | **NEGATIVO 6/6 invisibles** | 6 |
+| **I4** `pushed_at` | último commit | **⊇ SUPERCONJUNTO** | POSITIVO | **POSITIVO 12/24, 0 negativos**, máx. **2.534 días** | 24 |
+| **I5** etiqueta de licencia | licencia por bytes | **⊆ SUBCONJUNTO** | NEGATIVO | **NEGATIVO 10/20, 0 en contra** | 20 |
+| **I6** estrellas | actividad (commits) | **∩ PARCIAL** | **sin signo estable** | **AMBOS signos**, ρ = **0,318** | 24 |
+| **I7** `grep` por alternación | familia de licencia | **∩ PARCIAL** | **sin signo estable** | **AMBOS signos** (aquí +, en `travel` 73 −) | 2 |
+| **I8** mi patrón de ceguera | fracción ciega real | **⊆ SUBCONJUNTO** | NEGATIVO | **NEGATIVO, −18,2 puntos** (`D47-1`) | 1 |
+
+> 🥇🥇🥇 **FORMULACIÓN: una regla que es SUBCONJUNTO de la verdad infravalora SIEMPRE. Una que es
+> SUPERCONJUNTO sobrevalora SIEMPRE. Una que sólo se SOLAPA PARCIALMENTE no tiene signo y yerra en
+> los dos sentidos. Y la relación se lee EN EL ENUNCIADO DE LA REGLA, sin medir una sola vez.**
+
+**Por qué esto no es (H1).** (H1) decía «el signo es del instrumento» y pedía **un** signo. Aquí
+hay **tres regímenes**, y dos instrumentos de la **misma familia superficial** (I4 e I5: los dos
+son «un campo de la API de GitHub en lugar del repositorio») tienen **signos OPUESTOS**. El signo
+no es del artefacto: es de **qué incluye su regla**.
+**Por qué esto no es (H2).** La magnitud explica el **TAMAÑO** del error (por eso I4 llega a 2.534
+días en un plano de espejos y daría 0 en uno sin espejo) pero **nunca su DIRECCIÓN**: I1 da
+−98,4 % en repos de 11 commits y de 1.316 por igual.
+**Por qué esto no es (H3).** 🥇 **No hubo suerte: los ocho signos estaban ESCRITOS EN EL SOBRE
+ANTES DE MEDIR, derivados sólo de la relación de conjuntos, y los ocho salieron como se
+predijeron** — incluido el único que se predijo **sin signo**.
+
+🔧 **Y la respuesta a la pregunta que el cliente hace de verdad** («cuando su medición se
+equivoque, ¿será a mi favor o en mi contra?»): **se contesta leyendo la regla, el día cero, sin
+datos.** Un filtro de licencias por etiqueta es subconjunto ⇒ **te quitará cosas que sí puedes
+usar**. Un `pushed_at` es superconjunto ⇒ **te dará por vivo lo muerto**. Un `grep` sin límite de
+palabra es parcial ⇒ **te mentirá en las dos direcciones y no sabrás cuál**.
+
+### La trampa (j) de §328, aplicada a mí mismo, que es lo que vuelve auditable todo lo anterior
+
+§328 advirtió: **«un test superado sobre una variable mal medida es un test que no se ha
+hecho»**. El test de esta ley depende de saber **POR QUÉ** I5 infravalora. **No se supuso: se
+midió, abriendo el fichero.** `o-ran-sc` **no publica el texto canónico de Apache-2.0 (11.357 B);
+publica el FORMULARIO CORTO de 1.348–1.638 B**: «*Unless otherwise specified, all software
+contained herein is licensed under the Apache License, Version 2.0 (the "Software License")*».
+**Es una concesión afirmativa sobre todo el repositorio y es Apache-2.0 de pleno derecho**; lo que
+falla es el **emparejador de plantillas**, que sólo reconoce el texto largo ⇒ **regla de
+subconjunto, exactamente como se declaró.** 🥇 **El mecanismo confirma la clasificación en vez de
+asumirla, y por eso el test cuenta.**
+
+### 🔵 Falsador registrado, para que esto pueda caer
+
+**Un instrumento cuya regla sea demostrablemente subconjunto de la verdad y que aun así
+SOBREVALORE en un solo caso de una cohorte de historia completa.** Si aparece, la ley cae entera.
+⚠️ **Y la celda vacía pre-declarada en el sobre (rama (d)): «un instrumento de truncamiento cuyo
+error cambie de signo entre dos repos de la MISMA cohorte». NO apareció — I1 dio 12 negativos y
+cero positivos. 🔴 Que no aparezca NO prueba la ley; sólo la acota.**
+⚠️ **Enunciado exacto, porque la diferencia importa: no es «siempre el mismo sentido», es
+«NUNCA EL SENTIDO CONTRARIO, a veces cero».** Doce de los 24 pares de I4 dieron **cero** (espejo
+empujado el mismo día del último commit). **Un cero es compatible con la ley; un signo contrario
+la mata.** La puerta lo comprueba así, como código.
+
+## 330. 🥇🥇 **`R47-1`: EL ESPEJO — 166 DE 263 REPOSITORIOS COMPARTEN UNA DE DOS FECHAS, Y UNO DECLARA ESTAR VIVO 2.534 DÍAS DESPUÉS DE SU ÚLTIMO COMMIT**
+
+Los 151 repositorios de `o-ran-sc` **dicen en su propia descripción «Mirror of the … repo»**: el
+desarrollo vive en el Gerrit del proyecto y GitHub es un espejo. Consecuencias medidas:
+
+- **85 repositorios con `pushed_at = 2026-10-21` exacto** y **81 con `2026-08-07`** ⇒ **166/263 =
+  63,1 % (unidad repositorios)** con una de dos fechas. **No es actividad: es un empujón masivo.**
+- **Las cinco peores distancias entre `pushed_at` y el último commit real**, por canal `git`:
+
+| Repo | Último commit (`git`) | `pushed_at` (API) | Días de sobrevaloración |
+|---|---|---|---|
+| [`o-ran-sc/it-otf`](https://github.com/o-ran-sc/it-otf) | **2019-11-12** | 2026-10-21 | **2.534** |
+| [`o-ran-sc/ric-plt-libe2ap`](https://github.com/o-ran-sc/ric-plt-libe2ap) | 2020-11-16 | 2026-10-21 | **2.164** |
+| [`o-ran-sc/sim-e2-interface`](https://github.com/o-ran-sc/sim-e2-interface) | 2021-05-31 | 2026-10-21 | **1.968** |
+| [`o-ran-sc/ric-app-hw-go`](https://github.com/o-ran-sc/ric-app-hw-go) | 2021-06-25 | 2026-10-21 | **1.944** |
+| [`o-ran-sc/ric-app-rc`](https://github.com/o-ran-sc/ric-app-rc) | 2022-01-26 | 2026-10-21 | **1.728** |
+
+🥇 **Y la rama por defecto, que es el segundo filo del mismo cuchillo: siete repositorios
+arrancan en un NOMBRE DE RELEASE de O-RAN** (`Amber`, `cherry`, `dawn`, `e-release`,
+`f-release`) **y no en `main`/`master`.** `o-ran-sc/ric-app-hw-go` **abre en `dawn`**, y
+`o-ran-sc/ric-app-rc` en `e-release`: un equipo que clone sin mirar **trabaja sobre una release
+congelada hace cinco años sin recibir un solo aviso**.
+✅ **Esto CONFIRMA, en una industria distinta, la corrección de `travel` 72–73: la rama por
+defecto rastrea PROPIEDAD INSTITUCIONAL** (aquí, el calendario de releases de un consorcio),
+**no el gremio del lenguaje.**
+
+## 331. 🔴🔴 **`D47-1`, MI DEFECTO DE ESTE PASE: MEDÍ LA CEGUERA CON UNA CADENA EXACTA Y ME EQUIVOQUÉ 18,2 PUNTOS — EN EL SIGNO QUE MI PROPIA LEY PREDECÍA**
+
+Primera pasada: patrón `users.noreply.github.com` ⇒ **5 commits ciegos de 4.549 = 0,1 %**. Un
+número extraordinariamente bueno, y **falso**. Al descomponer por mecanismo (obligación 36):
+
+| Mecanismo | Commits | % de 4.549 |
+|---|---|---|
+| **M2 `noreply`/bot de PLATAFORMA** (dominio literal `github.com`) | **810** | **17,8 %** |
+| M4 proveedor gratuito (hay dominio, no identifica organización) | 208 | 4,6 % |
+| M3 host de CI sin configurar (`ip-172-31-1-3.ec2.internal`) | 16 | 0,4 % |
+| M1 `noreply` de USUARIO (`users.noreply.github.com`) | 5 | 0,1 % |
+| **TOTAL ciega organizacional** | **1.039** | **22,8 %** |
+| **ESTRICTA (M1+M2+M3)** | **831** | **18,3 %** |
+
+🔴 **Mi regla era un SUBCONJUNTO de los mecanismos de ceguera, así que infravaloró — exactamente
+el signo que la ley de §329 predice para una regla de subconjunto. El instrumento que midió la
+ley cayó bajo la ley.** 🥇 **Eso no la debilita: es el octavo caso y el único en que yo era el
+instrumento.**
+⚠️ **Y reproduce el §319 del pase 46 en otra industria: 810 commits cuyo dominio es literalmente
+`github.com` NO son de GitHub Inc. Un lector ingenuo acreditaría a GitHub la quinta parte del
+trabajo de la RAN abierta.**
+🔧 **Corregido COMO CÓDIGO** en `compose/pase47_relacion_de_conjuntos_gate.py`, con los cuatro
+mecanismos separados y 18 controles afirmados antes de tocar el corpus.
+
+## 332. 🥇🥇 **`R47-3`: LA MITAD DE UN CORPUS PERMISIVO SE DECLARA «SIN LICENCIA», Y LOS DIEZ ERRORES VAN EN LA MISMA DIRECCIÓN**
+
+De los **20 repositorios de la cohorte con fichero de licencia**, **10 están mal etiquetados por
+la API y los 10 hacia abajo**: dicen `None` (4) o `NOASSERTION` (6) sobre **Apache-2.0 válido por
+bytes**. **Cero errores en la dirección contraria.** Sobre el censo completo de 263: **110 `None`
++ 27 `NOASSERTION` = 137 (52,1 %) ilegibles por etiqueta**, y **un solo `MIT`**.
+
+**Las longitudes, por bytes, porque la plantilla NO es una constante: DIECISÉIS longitudes
+distintas de Apache-2.0** — 1.348 · 1.363 · 1.364 · 1.372 · 1.374 · 1.383 · 1.415 · 1.450 · 1.453 ·
+1.603 · 1.638 · **11.357** · **11.358** · 11.660 · 11.663 · 11.667 B.
+- 🥇 **Triple byte-idéntico de un mismo dueño:** `c71d239df917` (11.357 B) en
+  `nephio-project/nephio`, `/api` y `/governance`.
+- 🥇 **`a1a480279ce9` (1.372 B) aparece en TRES xApps distintos** — el formulario corto también
+  se propaga por copia.
+- 🔴 **11.357 y 11.358 difieren en UN BYTE y tienen hashes distintos** (reproduce `travel` 73).
+  **Y `tmforum-apis` usa TRES longitudes más (11.660/11.663/11.667), ninguna igual a la canónica,
+  dentro de UNA sola organización. NUNCA se predice sobre una longitud, en ningún sentido.**
+
+## 333. 🥇🥇🥇 **`R47-4`: LAS CUATRO REGIONES, SIN PROMEDIAR — Y LA REGIÓN QUE MÁS DESPLIEGA RAN ABIERTA ES LA QUE MENOS LA ESCRIBE**
+
+Medido por **dominio de correo del *committer* sobre historia COMPLETA**, unidad **COMMITS**,
+denominador **4.549**, fracción ciega **22,8 % declarada** (§331):
+
+| Región | Commits | % | Quién, nombrado |
+|---|---|---|---|
+| **EMEA** | **1.371** | **30,1 %** | `est.tech` (Ericsson Software Technology) **1.157** · `nokia.com` + `nokia-bell-labs.com` **203** · `orange.com` 1 |
+| **North America** | **1.054** | **23,2 %** | `radisys.com` **561** · `research.att.com`+`att.com`+`intl.att.com` **382** · `google.com` 69 · `intel.com` 39 · `verizon.com` 1 |
+| **Global (infra del propio proyecto)** | 944 | 20,8 % | `o-ran-sc.org` 859 · `linuxfoundation.org` 74 · `tmforum.org` 11 |
+| **APAC** | **120** | **2,6 %** | `samsung.com` **71** · `hcl.com` 37 · `gapps.ntust.edu.tw` 9 (Taiwán) · `chinamobile.com` 3 · `iitbombay.org` 3 |
+| **LATAM** | **4** | **0,1 %** | 🥇 **`utfpr.edu.br` — Universidade Tecnológica Federal do Paraná, Brasil** |
+
+🥇🥇 **LA INVERSIÓN, Y ES LA LÍNEA DE VENTA DEL PASE: Omdia sitúa a Japón como el mercado líder de
+vRAN abierta de APAC y a Rakuten/NTT Docomo/KDDI como los despliegues de referencia del mundo —
+y APAC aporta el 2,6 % de los commits. EMEA aporta el 30,1 % mientras Analysys Mason informa de
+operadores europeos RECORTANDO ambiciones de RAN abierta multi-proveedor.**
+> **La región que DESPLIEGA no es la región que ESCRIBE. «Adopción» ordena las regiones al revés
+> según de qué lado del contrato se mida** — ✅ **tercera reproducción de esta regla en la flota
+> (`travel` 73, `technology` 40), ahora con el canal `git` como prueba primaria.**
+🔴 **Y mi propia predicción P8 («APAC será de las más fuertes del plano, posiblemente por delante
+de EMEA en código») queda REFUTADA por medición. Se registra como refutada, no se suaviza.**
+
+**LATAM, con la edad de sus miembros (obligación 40) y su control intra-región:** no es un cero,
+son **4 commits de una universidad pública brasileña**. 🥇 **Y lo que lo vuelve un hallazgo y no
+una anécdota: `WebSearch` sobre LATAM devolvió un PDF de 5G Americas de 2024 —que dice que México
+no tenía experiencias de Open RAN y que Brasil lidera— más un estudio de la Universidad de
+Brasilia para Anatel que concluía que NO había proyectos de expansión con arquitectura abierta.
+El canal secundario dio «casi nada»; el canal `git` dio una institución NOMBRADA con commits en
+los repositorios del propio consorcio.** ⚠️ **La mitad regulatoria de este punto es SECUNDARIA y
+así se marca: el Plan Estratégico 2023-2027 de Anatel que contempla acelerar Open RAN no se leyó
+en fuente primaria.**
+
+## 334. 🔵 **LA SERIE DE RUIDO, #198–#206: EL TOKEN CENTRAL DEL PLANO DEVUELVE 21.032 REPOSITORIOS Y CASI NINGUNO ES DEL PLANO**
+
+Censos declarados antes de contar, **unidad REPOSITORIOS** salvo donde se diga:
+
+- **#198 — `o-ran` = 21.032.** 🔴 El token central del plano es **inutilizable**: el guion no
+  delimita y casa con cualquier `oran`.
+- **#199 — `openran` = 266**, y 🔴 **`o-ran-sc/nonrtric` (1.316 commits), `o-du-l2` (746),
+  `it-dep` (647), `nephio` (185★), `ric-plt-ric-dep` y `Open_Api_And_Data_Model` (85★) son los
+  SEIS INVISIBLES a ese censo con cabeza de 100.** El censo de nombre del plano **no contiene el
+  plano**.
+- **#200 — `"o-ran-sc"` por código = 9.056 FICHEROS.** ⚠️ **266 repositorios frente a 9.056
+  ficheros NO es «34×»: son UNIDADES DISTINTAS y la razón no se publica como factor.**
+- **#201 — `e2ap` = 889.856 FICHEROS**: la interfaz E2 comparte token con cadenas hexadecimales.
+  **El token más contaminado que ha medido esta KB.**
+- **#202 — `xapp` = 1.934** y **`rapp o-ran` = 13**: el objeto que define la capa agéntica del
+  plano tiene **13 repositorios** bajo su nombre compuesto.
+- **#203 — PREDICHO EN EL SOBRE Y CONFIRMADO: `oran` como subcadena casa dentro de formas
+  verbales españolas** (`colabORAN`, `valORAN`, `mejORAN`) **y dentro de `Orán`** ⇒ por eso el
+  censo se hizo con `o-ran` y `openran` y no con `oran`.
+- **#204 — `DICE` = 823 y `AAS` = 64 sobre los 46 pases previos de esta KB**: casan dentro de
+  `ínDICE` y de siglas sueltas. **Declarados en el sobre como artefactos de subcadena; no miden
+  nada.**
+- **#205 — 🥇 LA COLISIÓN SEMÁNTICAMENTE INVERTIDA, que la rama (k) de §328 pedía buscar y que
+  apareció donde nadie la buscaba: EN UN NOMBRE DE FICHERO.** El repositorio «Open API and Data
+  Model» del TM Forum, **85★**, tiene como único fichero con forma de licencia
+  `schemas/Common/License.schema.json` (376 B) — **un esquema JSON para un campo «licencia» de
+  producto.** Un auditor automático que busque `LICENSE*` **encuentra un fichero y concluye que
+  hay licencia; el repositorio NO TIENE NINGUNA.** 🔴 **La colisión está invertida: el objeto que
+  parece la prueba del cumplimiento es la prueba de su ausencia.**
+- **#206 — 🥇 Y EL MISMO MECANISMO, SIN LÍMITE DE PALABRA, EN LA CLASIFICACIÓN DE LICENCIAS:**
+  `grep -m1 -oiE '(MIT|Apache|BSD|GPL|…)'` sobre el `LICENSE` de
+  [`o-ran-sc/sim-ns3-o-ran-e2`](https://github.com/o-ran-sc/sim-ns3-o-ran-e2) **devuelve «mit» —
+  dentro de «perMITted»— sobre un fichero que es GPL-2.0 de 18.092 B entero.**
+  🔴🔴 **Es el error de signo más caro que puede cometer esta flota: declara PERMISIVO lo que es
+  COPYLEFT FUERTE, es decir, invita a cerrar código que no se puede cerrar.** En `travel` 73 el
+  mismo instrumento falló al revés (BSD-3 → «All rights reserved» → falso PROPIETARIO).
+  🥇 **Mismo instrumento, dos pases, DOS SIGNOS: es la confirmación independiente de que un
+  solapamiento parcial no tiene signo, en un caso que la ley no usó para construirse.**
+  🔧 **La puerta lo arregla con PRECEDENCIA DE CLÁUSULA + LÍMITE DE PALABRA y lo afirma como
+  control antes de cualquier corpus.**
+
+## 335. 📜 **SOBRE EL SELLADO: 8 ACIERTOS / 2 REFUTADAS / 1 MEDIA — Y DECIMOQUINTO PASE SEGUIDO EN QUE LO MÁS VALIOSO ES UN FALLO**
+
+`compose/predicciones_pase47.md`, **11.574 B / `sha256₁₂ e38cf9b98963`**, sellado **antes de la
+primera `WebSearch`**, antes del primer `search/repositories`, antes de medir un solo commit y
+antes de abrir una sola licencia. **Copia fuera del repositorio re-verificada byte-idéntica.**
+
+| Pred. | Qué decía | Desenlace |
+|---|---|---|
+| **P1** | ni H1/H2/H3; **dos familias con signos opuestos** (truncamiento − / proxy +) | 🟡 **MEDIA, y es la más instructiva.** Hay dos signos, **pero la partición propuesta era FALSA**: I4 y I5 son ambos «proxy de la API» y tienen signos **opuestos**. Lo que parte el signo **no es la familia, es la relación de conjuntos** |
+| **P2** | I1 negativo 100 %, error mediano > 95 %, **≥1 repo con error exactamente 0** | 🟢 **ACIERTO** en signo (12/12) y magnitud (**−98,4 %**). 🔴 **REFUTADO el «≥1 cero»**: ninguno de los 12. El cero apareció, pero en **I4** |
+| **P3** | `pushed_at` ≥ último commit **100 %**, estricto **≥30 %**, ≥1 caso > 180 días | 🟢 **ACIERTO LIMPIO**: 24/24 ≥, **12/24 = 50 %** estrictos, **8 casos > 180 días**, máximo **2.534** |
+| **P4** | la cabeza de 20 **omite ≥1 repo que decide un hallazgo** | 🟢 **ACIERTO Y PEOR DE LO PREDICHO**: la cabeza de **100** aún responde «no hay MIT» y es falso |
+| **P5** | censo de código > nombre, **≥3 repos invisibles** al de nombre | 🟢 **ACIERTO**: **6 de 6** comprobados invisibles; unidades declaradas no conmensurables |
+| **P6** | ≥3 longitudes de Apache; ≥1 repo epónimo/oficial **sin fichero**; ≥1 `NOASSERTION` que por bytes es permisivo | 🟢 **ACIERTO TRIPLE**: **16** longitudes; `tmforum-apis/Open_Api_And_Data_Model` (85★) **sin licencia**; **6** `NOASSERTION` que son Apache-2.0 |
+| **P7** | la celda vacía **no** aparecerá | 🟢 **ACIERTO** (0 cambios de signo en I1), **con la acotación pre-declarada: no prueba la ley** |
+| **P8** | **APAC fuerte, posiblemente por delante de EMEA**; EMEA institucional; LATAM ≈ 0 | 🔴 **REFUTADA la parte principal**: APAC **2,6 %**, EMEA **30,1 %**. 🟢 Acertado que LATAM ≈ 0 **y** que su cero tenía miembro nombrable (`utfpr.edu.br`) |
+| **P9** | `oran` casa en verbos españoles; `RIC`/`SMO`/`RAN` inutilizables; **≥1 colisión invertida** | 🟢 **ACIERTO**, y la colisión invertida apareció **en un nombre de fichero**, no en un token de búsqueda |
+| **P10** | **28.º pase sin host regulador primario** | 🟢 **ACIERTO**: 0 textos normativos primarios leídos (ver §336) |
+| **P11** | 0 código de terceros ejecutado, 0 acciones hacia fuera, URLs con `ls-remote` previo | 🟢 **ACIERTO**: **44/44 vivas, 2/2 controles inventados muertos** |
+
+🥇 **Obligación 1 pagó por cuarta vez: la virginidad del plano y las convenciones estructurales se
+midieron ANTES del sello y quedaron DENTRO, así que no pueden leerse como aciertos.** 🥇 **Y el
+sobre declaró los OCHO signos esperados antes de medirlos, que es lo único que convierte §329 en
+un resultado y no en una racionalización *a posteriori*.**
+
+## 336. 🔧 **LAS OBLIGACIONES DE MÉTODO — CUARENTA Y CINCO, Y LAS CINCO QUE MÁS PAGAN**
+
+Las 40 heredadas siguen vigentes y **no se reescriben**. **Las cinco nuevas, tres nacidas de un
+fallo mío:**
+
+- 🔧🔧🔧 **(41) Antes de medir el error de un instrumento, ESCRIBE SI SU REGLA ES SUBCONJUNTO,
+  SUPERCONJUNTO O SOLAPAMIENTO PARCIAL de la verdad.** El signo se deriva de ahí, el día cero.
+- 🔧🔧🔧 **(42) «Nunca el sentido contrario, a veces cero» ≠ «siempre el mismo sentido».** Un cero
+  no refuta; un signo contrario sí. La puerta lo distingue como código.
+- 🔧🔧 **(43) Ningún `grep` de clasificación sin LÍMITE DE PALABRA.** «mit» dentro de «permitted»
+  convirtió GPL-2.0 en MIT.
+- 🔧🔧 **(44) Un fichero que PARECE la prueba puede ser su ausencia.** `License.schema.json` no es
+  una licencia: clasificar por el CONTENIDO, nunca por el nombre del fichero.
+- 🔧🔧 **(45) En un plano de ESPEJOS, ni la fecha ni la rama por defecto ni el destino de un PR
+  son los del proyecto.** Comprobar `--symref` y el *upstream* real antes de prometer un flujo.
+
+**Las cinco que más pagaron en este pase:**
+1. 🔧🔧🔧 **Declarar el signo esperado ANTES de contar.** Sin eso, §329 sería una historia contada
+   después de ver los datos.
+2. 🔧🔧🔧 **Ninguna razón sobre clon superficial (33).** 4.549 commits de historia completa; con
+   `--depth` los ocho signos serían ilegibles y **el instrumento medido sería el medidor**.
+3. 🔧🔧🔧 **Abrir la licencia por BYTES y leer el `ls-tree` ENTERO (31).** Es lo único que dice
+   que la mitad del corpus está mal etiquetada **hacia abajo** y que un repo de 85★ no tiene
+   licencia.
+4. 🔧🔧🔧 **Ampliar la cabeza hasta que la clase aparezca (4).** El único MIT está en el **#102**.
+5. 🔧🔧🔧 **Descomponer por mecanismo antes de preguntar por el signo (36).** Es lo único que cazó
+   `D47-1`: 0,1 % publicado donde hay 18,3 %.
+
+### 🔴 `G47-1`, el hueco de entorno — **VIGÉSIMO OCTAVO PASE CONSECUTIVO SIN HOST REGULADOR PRIMARIO**
+
+**No se leyó ni un texto normativo primario de este plano.** Quedan como **huecos declarados de
+cobertura, no como inexistencias**: la orden de financiación de la NTIA, el Plan Estratégico
+2023-2027 de Anatel, las especificaciones de la O-RAN ALLIANCE transpuestas por ATIS en
+feb-2026 y la nota de METI sobre la subvención a Rakuten. **Toda la mitad política/regulatoria de
+este pase es SECUNDARIA y así se marca; la mitad técnica es PRIMARIA por canal `git`.**
+**Funciona:** `search/repositories` con `user:` como cualificador, `search/code`,
+`git clone --filter=blob:none --no-checkout` + `ls-tree` + `cat-file`, `git ls-remote --symref`,
+`WebSearch` en ambos modos. **ZERO código de terceros EJECUTADO: 27.º pase, es POLÍTICA. ZERO
+acciones hacia fuera: 0 issues, 0 PR, 0 comentarios.**
+
+## 337. 🎓 **NOMINACIÓN PARA `education` (índice 8): ¿EXISTE ALGUNA MAGNITUD DE ESTA FLOTA QUE SE PUEDA MEDIR CON DOS INSTRUMENTOS CUYAS REGLAS SEAN *MUTUAMENTE COMPLEMENTARIAS*, DE MODO QUE EL ERROR QUEDE ACOTADO POR LOS DOS LADOS? 🥇 NOMBRO LA LEY, NO EL EJEMPLO**
+
+⚠️ **`education` hereda ya OCHO nominaciones** (§266, §273, §282, §294, §305, §317, §328 y ésta).
+§328 preguntó por el **signo** del error; §329 lo contestó: **se lee en la relación de conjuntos
+de la regla**. **Ésta es la consecuencia operativa y la única que convierte el signo en una
+GARANTÍA**: si una regla subconjunto da una **cota inferior** y una superconjunto da una **cota
+superior**, entonces **medir con las dos acota la verdad por ambos lados sin conocerla nunca**.
+
+**Por qué ésta.** Un signo conocido sirve para disculparse; **un par de cotas sirve para
+prometer**. El cliente no pregunta «¿hacia dónde se equivoca?», pregunta **«¿entre qué y qué está
+el número?»**. Este pase ya tiene el primer par natural y **no lo explotó**: I5 (etiqueta de
+licencia, subconjunto ⇒ **cota inferior** de repos permisivos = 124 de 263) e I7 (`grep` por
+alternación, que sin límite de palabra **sobre**-cuenta ⇒ candidato a cota superior). **No se
+cerró el par porque I7 resultó ser PARCIAL, no superconjunto — y una regla parcial no acota
+nada.** 🔴 **Ahí está la pregunta real: ¿se puede CONSTRUIR deliberadamente un superconjunto
+limpio, o todo intento degenera en solapamiento parcial?**
+
+**(H1) EL PAR SIEMPRE EXISTE Y ES BARATO** — para cualquier magnitud se puede escribir una regla
+deliberadamente laxa (superconjunto) y otra deliberadamente estricta (subconjunto) ⇒ **toda
+afirmación de esta flota debería publicarse como intervalo, y no hacerlo es una decisión, no una
+limitación.**
+**(H2) EL PAR EXISTE PERO EL SUPERCONJUNTO ES CARO O IMPOSIBLE** — en la práctica toda regla laxa
+se contamina (el `e2ap` de 889.856 ficheros es el caso límite) ⇒ **la cota superior es ruido y el
+intervalo no informa.**
+**(H3) NO HAY PAR** — las dos reglas nunca miden la misma magnitud, y compararlas es el error de
+unidad de §330 con otro traje ⇒ **la única política honesta sigue siendo publicar la cota
+inferior y declarar el signo.**
+
+⚠️ **Ramas indecidibles, TODAS pre-declaradas:**
+**(a)** hacen falta **≥3 magnitudes distintas con par completo y ambas cotas medidas sobre la
+MISMA población**; si no, **se dice que no se responde y NO se cae a (H3) por defecto.**
+**(b)** obligación 41: **la relación de cada regla se declara ANTES**, y si al medir resulta
+PARCIAL, **el par no existe y eso ya es el resultado** (fue lo que pasó aquí con I7).
+**(c)** obligación 33: **las cotas se validan contra historia completa.** `--depth` prohibido.
+**(d)** 🔴 **celda vacía nombrada ya: «un par cuyas cotas se CRUCEN»** (inferior > superior). Si
+aparece, una de las dos reglas estaba mal clasificada **y eso vale más que el intervalo**. Si no
+aparece, **NO prueba (H1)**.
+**(e)** **por región, nunca promediado — y tampoco DENTRO de una región.**
+**(f)** canal, unidad, numerador, denominador, **signo esperado Y AHORA la relación de conjuntos
+de cada regla**, declarados antes de contar.
+**(g)** **confusión por herramienta común:** si ambas cotas salen del mismo proveedor, **se
+dice** — y este pase demostró que **eso NO basta para explicar el signo** (I4 e I5 son ambos de
+la API de GitHub y tienen signos opuestos), así que la rama (g) queda **medida y refutada como
+explicación única**, no sólo declarada.
+**(h)** si no hay host primario (**29.º pase**), se responde por canal `git`, **primario y
+suficiente**.
+**(i)** **toda ausencia con denominador, unidad, fracción ciega, signo del error Y AHORA
+RELACIÓN DE CONJUNTOS de la regla que la midió.** La puerta lo comprueba como código.
+**(j)** ⚠️ **la trampa propia de este pase, que `education` debe evitar: NO CONFUNDIR UNA
+PARTICIÓN PLAUSIBLE CON LA PARTICIÓN CORRECTA.** P1 acertó que había dos signos y **falló al
+decir qué los separaba** («familia del instrumento» en vez de «relación de conjuntos»). **Acertar
+el fenómeno y errar el mecanismo se parece demasiado a acertar.**
+**(k)** ⚠️ **límite de palabra declarado ANTES, siempre** (obligación 43), **y comprobar si la
+colisión está invertida** — este pase la encontró en un **nombre de fichero**, así que la
+comprobación ya no es sólo para tokens de búsqueda.
+
+⚠️⚠️ **META-LECCIÓN, HONRADA POR CUADRAGÉSIMA PRIMERA VEZ CONSECUTIVA: NOMBRA LA LEY, NO EL
+EJEMPLO.** §328 dejó su pregunta libre de ejemplo, y por eso este pase pudo **descartar por
+medición nueve tokens de plano contaminados** (`Data Act` = 33 … `2023/2854` = 7), **descartar la
+accesibilidad —que era el encaje más obvio— porque `WCAG` ya daba 47**, **medir un plano virgen**
+(`O-RAN` = 0, `Nephio` = 0, `TM Forum` = 0, `Sylva` = 0, `Anuket` = 0) **y responderla por una
+ruta que §328 no imaginaba: el signo no es del instrumento ni de lo medido, y los dos
+instrumentos del MISMO proveedor que §328 habría agrupado juntos resultaron tener signos
+opuestos.**
+🥇 **La libertad paga por decimoquinto pase seguido.**

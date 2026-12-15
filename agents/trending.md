@@ -4,6 +4,39 @@ region: Global
 updated: 2026-12-15
 ---
 
+## 2026-12-15 (pase 47) — **la RAN abierta: la capa agéntica del plano existe, es Apache-2.0 de verdad, y la mitad de ella se presenta al mundo como «sin licencia»**
+
+**Lo nuevo de esta semana, por canal `git`, con la `ref` declarada, el denominador a la vista y
+—nuevo en esta KB— LA RELACIÓN DE CONJUNTOS DE CADA INSTRUMENTO DECLARADA ANTES DE MEDIR**
+(obligación 41). Cohorte: **263 repositorios censados, 25 clonados con historia COMPLETA,
+4.549 commits** (`--depth` prohibido como fuente, obligación 33). **Ninguna URL se escribió sin su
+`git ls-remote` previo: 44/44 vivas, 2/2 controles inventados muertos.**
+
+**Los agentes de este plano se llaman `xApp` (lazo de 10 ms–1 s por E2) y `rApp` (> 1 s por
+A1/O1).** Novedades medidas, con la fecha del **commit real**, nunca con `pushed_at`:
+
+| Agente | Commits · último commit (`git`) | Licencia POR BYTES | Etiqueta API | Nota de la semana |
+|---|---|---|---|---|
+| [`o-ran-sc/nonrtric-plt-rappmanager`](https://github.com/o-ran-sc/nonrtric-plt-rappmanager) | **284** · 2026-10-21 | Apache-2.0 (11.358 B) | Apache-2.0 ✅ | El ciclo de vida de rApps ya es la pieza más trabajada de la capa agéntica |
+| [`o-ran-sc/aiml-fw-aimlfw-dep`](https://github.com/o-ran-sc/aiml-fw-aimlfw-dep) | **250** · 2026-10-21 | Apache-2.0 (1.415 B) | 🔴 `None` | El marco de entrenamiento de modelos para xApps: 250 commits y «sin licencia» según la API |
+| [`o-ran-sc/nonrtric-plt-sme`](https://github.com/o-ran-sc/nonrtric-plt-sme) | **188** · 2026-10-21 | Apache-2.0 (11.358 B) | Apache-2.0 ✅ | Exposición de servicios (CAPIF): cómo un agente DESCUBRE qué puede llamar |
+| [`o-ran-sc/ric-plt-xapp-frame`](https://github.com/o-ran-sc/ric-plt-xapp-frame) | **156** · 2026-10-21 | Apache-2.0 (1.348 B) | 🔴 `None` | El SDK en Go; **es el único repo de la cohorte con `pushed_at` de diciembre (2026-12-07)** |
+| [`o-ran-sc/nonrtric-plt-ranpm`](https://github.com/o-ran-sc/nonrtric-plt-ranpm) | **141** · 2026-10-21 | Apache-2.0 (1.638 B) | 🔴 `NOASSERTION` | Gestión de rendimiento de la RAN: la fuente de datos que alimenta a los agentes |
+| [`o-ran-sc/ric-app-ad-cell`](https://github.com/o-ran-sc/ric-app-ad-cell) | **70** · 2026-10-21 | Apache-2.0 (1.372 B) | 🔴 `NOASSERTION` | Anomalía a nivel de celda, el hermano menos conocido de `ric-app-ad` |
+
+### 🔴 Lo que esta semana deja claro y no se puede leer en ninguna portada
+
+- **De los 20 repos de la cohorte con fichero de licencia, 10 están mal etiquetados y los 10 hacia
+  abajo**: `None`/`NOASSERTION` sobre Apache-2.0 válido. **Cero en la dirección contraria.**
+  **Causa medida, no supuesta:** O-RAN SC publica el **formulario corto** de Apache
+  (1.348–1.638 B), que concede igual y que el emparejador de plantillas no reconoce.
+- 🔴 **`o-ran-sc/ric-app-kpimon-go` (7★) SÍ está sin licencia de verdad** — `ls-tree -r HEAD` no
+  devuelve ningún `LICENSE`. **Es la fila de «no importar», y sólo el árbol la distingue de las
+  diez anteriores.**
+- ⚠️ **`o-ran-sc/ric-app-hw-go` abre por defecto en la rama `dawn`** y `ric-app-rc` en
+  `e-release`: **releases congeladas**. Un `git clone` sin `--symref` pone al equipo a trabajar
+  sobre 2021 sin avisar.
+
 ## 2026-12-15 (pase 46) — **el plano de la atestación remota: el commit que más vale del plano lo firma `noreply@github.com`, y un lector ingenuo se lo atribuiría a GitHub Inc.**
 
 **Lo nuevo de esta semana, por canal `git`, con la `ref` declarada, el denominador a la vista y

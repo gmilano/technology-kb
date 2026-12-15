@@ -1660,6 +1660,37 @@ completa, nunca por `pushed_at`** (obligación 29).
 `kata-containers/kata-containers` (Apache-2.0) + `confidential-containers/trustee` (Apache-2.0
 11.357 B) + `enarx/enarx` para la parte agnóstica de fabricante — **y NO construir sobre
 `AMDESE/sev-guest`, que lleva tres años parado aunque lo firme el fabricante del silicio.**
+
+### Actualización del pase 47 (2026-12-15) — **North America en el plano de la RAN abierta: la región aporta el 23,2 % de los commits, y el dinero público YA SE MUDÓ de «Open RAN» a «AI-RAN»**
+
+**Medido por canal `git`, unidad COMMITS, denominador 4.549, fracción ciega 22,8 % declarada:**
+**1.054 commits (23,2 %)**, con dueños nombrados: `radisys.com` **561**,
+`research.att.com` + `att.com` + `intl.att.com` **382**, `google.com` 69, `intel.com` 39,
+`parallelwireless.com` 3, `verizon.com` 1, `casa-systems.com` 1, `windriver.com` 1.
+🥇 **AT&T aparece con 382 commits bajo tres dominios distintos, y su dominio de INVESTIGACIÓN
+(`research.att.com`, 217) pesa más que el corporativo (132): quien escribe RAN abierta dentro del
+operador es el laboratorio, no la red.**
+
+**Lo que vende aquí, y la advertencia que va con ello:**
+- La **NTIA** financió con **42,3 M USD** la iniciativa de pruebas liderada por AT&T y Verizon
+  (adjudicación de 2024), y en **marzo de 2026 movió el foco de sus ayudas de Open RAN a
+  **AI-RAN**, anunciando una convocatoria para una pila 6G nativa de IA. ⚠️ **Fuente SECUNDARIA:
+  no se leyó la orden primaria de la NTIA (`G47-1`, 28.º pase sin host regulador).**
+- **ATIS y la O-RAN ALLIANCE completaron en feb-2026 la transposición de un primer conjunto de
+  especificaciones O-RAN a normas ATIS**, lo que las hace citables en pliegos norteamericanos.
+- AT&T declaró en marzo de 2026 que **el 50 % de su tráfico corre sobre hardware «open-ready»**,
+  con objetivo del 70 % a finales de 2026. ⚠️ **El objetivo del 70 % procede de una única fuente
+  secundaria: dar el 50 % y nombrar la fuente, no el 70 % a secas.**
+- 🔴 **Y la tensión que hay que poner en la propuesta, no esconder:** Analysys Mason (índice de
+  redes abiertas, jul-2026, 50 operadores Tier 1) informa de que **los operadores han recortado
+  sus ambiciones de Open RAN MULTI-PROVEEDOR** y de que lo que se despliega es
+  **predominantemente de un solo proveedor**. **Vender «multi-vendor» aquí es vender contra el
+  dato público.**
+
+**La oportunidad concreta:** el giro a **AI-RAN** es exactamente la capa donde este plano ya tiene
+sustrato Apache-2.0 verificado (`aiml-fw-*`, `ric-app-ad/-qp/-ts`, `nonrtric-plt-rappmanager`),
+mientras la pila de radio sigue siendo de proveedor. **El entregable defendible es el AGENTE sobre
+RIC, no la radio.**
 ### EMEA
 
 > **Actualización del pase 10 (2026-11-23).**
@@ -3479,6 +3510,40 @@ estatal francesa), **Nokia**, **Infineon**, **Integritee** (Suiza), **Edgeless S
 `veraison/rust-ear` para un verificador propio y auditable ante regulador, sobre
 `kata-containers`. **Y dos frases que hay que decir antes de firmar: `veraison/go-cose` es
 MPL-2.0 (16.725 B), y el repo epónimo del proyecto no tiene licencia en el árbol.**
+
+### Actualización del pase 47 (2026-12-15) — **EMEA en el plano de la RAN abierta: es la región que MÁS ESCRIBE (30,1 %) mientras sus operadores recortan ambiciones, y un solo proveedor firma el 25 % del plano**
+
+**Medido por canal `git`, unidad COMMITS, denominador 4.549:** **1.371 commits (30,1 %)**, la
+región líder **en código**. 🥇 **Y la concentración es el hallazgo: `est.tech` —Ericsson Software
+Technology— firma 1.157 commits, el 25,4 % de TODO el plano, él solo.** Le siguen `nokia.com` +
+`nokia-bell-labs.com` **203**, `orange.com` 1, `capgemini.com` 1, `highstreet-technologies.com` 11.
+
+> 🥇 **La línea para un comité europeo, con el byte detrás: «la plataforma Non-RT RIC de referencia
+> que usted llamaría "comunitaria" tiene un cuarto de sus commits firmados por un único
+> proveedor, y se demuestra con `git log --format=%ce`, no con un informe de analista.»**
+> **Es el mismo mecanismo que el pase 45 midió en OCSF (AWS lo anuncia, Splunk lo escribe) y la
+> tercera reproducción en esta KB: el dueño de la marca del consorcio no es el dueño del trabajo.**
+
+**El sustrato institucional europeo y su hueco declarado:**
+- **Project Sylva** (Linux Foundation Europe), marco de nube de telco europeo, con Deutsche
+  Telekom y Vodafone entre los participantes; SUSE presentó en **MWC 2026** una demostración de
+  5G Cloud RAN sobre Sylva. 🔴 **HUECO DE COBERTURA DECLARADO, NO INEXISTENCIA: Sylva NO está en
+  GitHub —vive en GitLab— y por tanto es INVISIBLE al canal medido en este pase.** Se predijo en
+  el sobre y se confirma. **Cualquier cifra de este pase sobre EMEA es, por tanto, una COTA
+  INFERIOR** (obligación 41: regla de subconjunto ⇒ signo negativo).
+- **Deutsche Telekom** mantiene abierto su concurso europeo «por componentes» de **30.000
+  emplazamientos** para 2026. **Vodafone** eligió a Samsung como proveedor estratégico de Open RAN
+  a escala europea, con Alemania como primer mercado y el primer emplazamiento activo en Hannover,
+  sobre una base declarada de **~55.000 emplazamientos en Europa** (excluyendo Reino Unido y
+  Turquía).
+- ⚠️ **No se leyó ni un texto regulatorio primario** (5G Toolbox de la UE incluido): la mitad
+  política de este punto es **SECUNDARIA** y así se marca.
+
+**La oportunidad concreta:** EMEA es donde está el **código** y donde el cliente pregunta por
+**soberanía**. El entregable que encaja es **integración sobre `nonrtric` + `nephio` con expediente
+de licencia por bytes** — y ese expediente importa aquí más que en ninguna región, porque
+**el 52,1 % del censo (137 de 263 repos) es ilegible por etiqueta y un comité de compras europeo
+pedirá justificar cada pieza.**
 ### APAC
 
 > **Actualización del pase 10 (2026-11-23) — el mapa regulatorio, por país y con fechas.**
@@ -5072,6 +5137,36 @@ Rust) + `confidential-containers/trustee` + `kata-containers` — **todo Apache-
 dependa de `occlum` ni de `rats-tls`.** 🥇 **Y el argumento que convence a un comité técnico
 local: el servicio de atestación que van a desplegar lo mantiene mayoritariamente un equipo de
 su propia región, y eso se demuestra con `git log --format=%ce`, no con un informe.**
+
+### Actualización del pase 47 (2026-12-15) — **APAC en el plano de la RAN abierta: la región que MÁS DESPLIEGA del mundo aporta el 2,6 % del código, y es la inversión más limpia que ha medido esta KB**
+
+**Medido por canal `git`, unidad COMMITS, denominador 4.549:** **120 commits (2,6 %)** —
+`samsung.com` + `partner.samsung.com` **71**, `hcl.com` 37, `gapps.ntust.edu.tw` 9 (Taiwán),
+`chinamobile.com` 3, `iitbombay.org` 3.
+
+**Y lo que dice el canal secundario sobre la MISMA región, que es lo contrario:**
+- **Omdia sitúa a Japón como el mercado líder de vRAN abierta de APAC** (feb-2026). **Rakuten
+  Mobile** es el pionero de O-RAN plenamente virtualizado; **NTT Docomo** ha adoptado O-RAN de
+  forma amplia y puso en **operación comercial** la estación base open RAN multiproveedor de Nokia
+  (sep-2026); **KDDI** despliega vRAN abierta y **SoftBank** muestra interés.
+- **Rakuten Symphony fue seleccionada en abr-2026 para una subvención de METI** para
+  demostraciones de Open RAN y RIC en **siete países del Sur Global**.
+- **India, Indonesia, Corea del Sur y Vietnam están en fase de PRUEBAS**, con pocos despliegues
+  comerciales a gran escala. **Omdia señala madurez e interoperabilidad como las barreras.**
+
+> 🥇🥇 **LA INVERSIÓN, Y ES LA LÍNEA DE VENTA DEL PASE: la región que despliega la RAN abierta del
+> mundo es la que menos la escribe. Japón —Rakuten, Docomo, KDDI— no aparece con un solo dominio
+> corporativo en 4.549 commits de historia completa. El mayor operador de O-RAN del planeta
+> consume el open source del consorcio y no lo commitea.**
+> **Consecuencia operativa: en APAC el encargo NO es «contribuid upstream», es INTEGRACIÓN Y
+> OPERACIÓN. Quien compra aquí compra horas de integración, y el dato lo demuestra.**
+
+🔴 **Y la honestidad obligatoria: mi propia predicción sellada (P8) decía que APAC sería de las
+regiones más fuertes del plano, posiblemente por delante de EMEA en código. Queda REFUTADA por
+medición: 2,6 % frente a 30,1 %.** Se registra como refutada, no se suaviza.
+⚠️ **Fracción ciega 22,8 % declarada**, de la que **17,8 % son `noreply` de plataforma**: una parte
+del trabajo japonés podría estar ahí y ser invisible. **Por eso el 2,6 % es una COTA INFERIOR y se
+publica como tal** (obligación 41), **no como «APAC no contribuye».**
 ### LATAM
 
 > **Actualización del pase 10 (2026-11-23) — el estado legislativo, corregido por país.**
@@ -6915,6 +7010,41 @@ abre puerta en un ministerio o un banco: la agenda de «nube soberana» de Brasi
 exactamente la propiedad que este plano entrega —demostrar que el operador de la nube no pudo
 leer el dato—, y hoy no hay NI UN SOLO artefacto regional importable que la implemente. Tres
 repositorios académicos de 2026, sin licencia, son la medida exacta del hueco.**
+
+### Actualización del pase 47 (2026-12-15) — **LATAM en el plano de la RAN abierta: 4 commits de una universidad pública brasileña, y es MÁS de lo que encontró el canal secundario entero**
+
+**Medido por canal `git`, unidad COMMITS, denominador 4.549, fracción ciega 22,8 % declarada:**
+**4 commits (0,1 %)**, de **un solo dominio nombrable: `utfpr.edu.br` — Universidade Tecnológica
+Federal do Paraná, Brasil.** 🔧 **Obligación 40: un cero regional se publica con la EDAD y el
+NOMBRE de sus miembros, no como una ausencia.** Aquí hay miembro, tiene nombre y es público.
+
+🥇 **Y el contraste que convierte esto en un hallazgo de método y no en una anécdota:**
+- **`WebSearch` sobre LATAM devolvió**: un PDF de **5G Americas de 2024** (que dice que Brasil
+  tiene los mayores despliegues de Open RAN de la región y que **México no tenía experiencias**),
+  un estudio de la **Universidad de Brasilia encargado por Anatel** que concluía que **no había
+  proyectos de expansión de operadores con arquitectura abierta**, y la agenda de un congreso.
+  ⚠️ **Más tres fuentes DESCARTADAS por no verificables y una con fecha incoherente con su
+  metadato. Se dice, porque el silencio se parece demasiado a la cobertura.**
+- **El canal `git` devolvió una institución NOMBRADA con commits dentro de los repositorios del
+  propio consorcio.** 🥇 **El canal primario encontró en LATAM algo que el secundario no tenía:
+  es la segunda vez en la flota (tras `travel` 73) que el `git` gana al informe EN LA REGIÓN MÁS
+  POBRE DEL PLANO, y el patrón empieza a ser regla.**
+
+**Control intra-región, para probar que la escasez es del PLANO y no de la región:** el **Plan
+Estratégico 2023-2027 de Anatel contempla acelerar la implantación de Open RAN** (⚠️ **fuente
+secundaria, texto primario NO leído**), y Anatel legisló en 2026 sobre conectividad satelital
+directa al dispositivo exigiendo alianza con operador con espectro — **es decir, el regulador
+brasileño legisla con detalle técnico cuando quiere.** ⇒ 🥇 **La ausencia de LATAM en este plano
+NO es incapacidad regulatoria ni técnica: es que el trabajo que la región hace en RAN abierta es
+de DESPLIEGUE y PRUEBA, no de autoría de la plataforma — exactamente el mismo perfil que APAC, y
+con dos órdenes de magnitud menos de volumen.**
+
+**La oportunidad concreta, sin inflar:** en LATAM el plano **no** se vende como contribución
+*upstream* ni como soberanía. Se vende como **integración y operación sobre sustrato Apache-2.0
+verificado**, y el diferencial de Globant es precisamente el **expediente de licencia por bytes**
+(§329): en una región donde el comprador no tiene equipo para auditar 263 repositorios,
+**llevar hecho el trabajo de decir cuáles de los 137 «sin licencia» sí se pueden usar es el
+entregable.**
 ## Posicionamiento Globant
 
 | Palanca | Por qué es defendible |
@@ -8752,3 +8882,84 @@ organizaciones** (§313 y rama (e) de §317).
   *fetch* perezoso por árbol; lo maté a los 120 s). ✅ **Sustituido por `rev-parse HEAD:<ruta>` +
   `cat-file -s` por ruta, que lee la licencia por bytes sin traerse el repositorio entero.**
   **Registrado para que el pase 47 no repita el gasto.**
+
+## Market size — addendum del pase 47 (2026-12-15): **el plano tiene categoría de informe y aun así NO publico una cifra de mercado — porque la única fuente independiente que la toca dice que la demanda está BAJANDO**
+
+**Lo que existe y se puede nombrar sin inventar un número:**
+- **Analysys Mason, *Open Network Index*, julio de 2026, 50 operadores Tier 1** — el instrumento
+  más independiente que alcancé en este plano, ⚠️ **parcialmente patrocinado por Dell, y así se
+  declara.** Sus dos conclusiones utilizables: **(a)** el Cloud RAN «está siendo adoptado
+  gradualmente por los operadores más avanzados»; **(b)** 🔴 **«muchos operadores han REBAJADO sus
+  ambiciones, como evidencia el interés DECRECIENTE en Open RAN»**, y lo que se despliega es
+  **predominantemente de un solo proveedor**.
+- **Encuesta de NVIDIA sobre IA en telecomunicaciones, 2026**: **89 % de las telcos planean
+  aumentar el gasto en IA en 2026** (frente al 65 % el año anterior) y **77 % esperan un despliegue
+  mucho más rápido de inalámbrico nativo de IA**. ⚠️ **Encuesta PATROCINADA POR UN PROVEEDOR: se
+  cita como señal de intención de gasto, NUNCA como tamaño de mercado.**
+
+🔴 **POR QUÉ NO DOY UNA CIFRA, y es la cuarta vez que esta KB lo hace: las dos únicas fuentes con
+número son de analista o de proveedor, ninguna verificable en su host primario (`G47-1`), y
+apuntan en DIRECCIONES OPUESTAS** (gasto en IA ↑ 89 %, interés en Open RAN ↓). **Publicar un
+tamaño de «mercado de Open RAN» aquí sería promediar dos sesgos conocidos y presentarlos como un
+hecho.**
+
+> 🥇 **Lo que SÍ es un número duro y es mío: 263 repositorios, 4.549 commits de historia completa,
+> y el reparto por dueño nombrado. `est.tech` firma el 25,4 % del plano él solo. Ese dato no
+> depende de ningún analista, se recomputa con `git log --format=%ce` en diez minutos, y responde
+> la pregunta que de verdad decide una propuesta: QUIÉN SOSTIENE ESTO.**
+
+**El único «tamaño» defendible para una propuesta, y con su unidad:** el plano open source
+utilizable por Globant es de **124 repositorios Apache-2.0 por etiqueta (COTA INFERIOR)** sobre
+**263 censados**, y la lectura por bytes de 20 de ellos subió la cuenta en **10 más**, siempre en
+la misma dirección ⇒ **el corpus permisivo real está ENTRE 124 Y 263 repositorios**, y estrecharlo
+es trabajo de árbol, no de proveedor de metadatos (§329, obligación 41).
+
+## Regional-insert pointer — pase 47
+
+Los cuatro insertos regionales de este pase viven **DENTRO** del ancla única
+`^## Opportunities by region$`, uno al final de cada región, y **se verificaron caminando HACIA
+ARRIBA** hasta su `### <región>` y hasta su `## ` contenedor:
+
+| Región | Línea del inserto (tras aplicar) | Verificación |
+|---|---|---|
+| North America | **1664** | `### North America` → `## Opportunities by region` ✅ |
+| EMEA | **3514** | `### EMEA` → `## Opportunities by region` ✅ |
+| APAC | **5141** | `### APAC` → `## Opportunities by region` ✅ |
+| LATAM | **7014** | `### LATAM` → `## Opportunities by region` ✅ |
+
+⚠️ **Se insertaron de ABAJO ARRIBA (LATAM → APAC → EMEA → North America)** para que los números de
+línea de los insertos anteriores siguieran siendo válidos.
+🔴 **Y el aviso heredado de `travel` 73, que aquí vuelve a aplicar: el ancla exacta
+`^## Opportunities by region$` aparece UNA sola vez, pero la subcadena suelta
+`Opportunities by region` aparece **21 veces** en este fichero.** Anclar por subcadena habría
+corrompido el fichero. **Se ancló por línea completa, siempre.**
+
+## Citability & gaps — addendum del pase 47 (2026-12-15): **4 brechas, `G47-1..G47-4`, contiguas**
+
+- **`G47-1` — VIGÉSIMO OCTAVO PASE SIN HOST REGULADOR PRIMARIO.** No se leyó ni un texto normativo
+  primario: ni la orden de financiación de la **NTIA** (ni la de 2024 ni el giro a AI-RAN de
+  marzo de 2026), ni el **Plan Estratégico 2023-2027 de Anatel**, ni las especificaciones de la
+  **O-RAN ALLIANCE transpuestas por ATIS** en feb-2026, ni la nota de **METI** sobre la subvención
+  a Rakuten. **Toda la mitad política de este pase es SECUNDARIA y así está marcada en los cuatro
+  insertos regionales.** **Un solo host en la lista permitida lo invertiría.**
+- **`G47-2` — SYLVA ESTÁ FUERA DEL CANAL MEDIDO.** Project Sylva (Linux Foundation Europe), el
+  marco de nube de telco europeo, **vive en GitLab, no en GitHub**, y por tanto no aparece en
+  ninguno de los censos de este pase. 🔴 **Es un HUECO DE COBERTURA DECLARADO, NO UNA
+  INEXISTENCIA**, y hace que **toda cifra de EMEA de este pase sea una COTA INFERIOR.**
+- **`G47-3` — EL GERRIT DEL PROYECTO NO SE LEYÓ.** Los 151 repos de `o-ran-sc` en GitHub son
+  **espejos declarados**; el *upstream* real es el Gerrit del proyecto. **No se accedió**, así que
+  **las fechas de commit son las del espejo** — que para `git log` coinciden con las reales, pero
+  **cualquier conteo de revisiones, autores de revisión o parches rechazados es inaccesible desde
+  aquí y no se afirma nada sobre ellos.**
+- **`G47-4` — NO CITABLE / MARCADO PARA RE-CHEQUEO:**
+  - **El objetivo del 70 % de tráfico «open-ready» de AT&T para finales de 2026**: fuente
+    secundaria única. **Dar el 50 % de marzo de 2026, que tiene dos fuentes, y nombrarlas.**
+  - **«Verizon opera ~60.000 emplazamientos vRAN, todos de Samsung»**: blog secundario en japonés,
+    **no corroborado. NO CITAR.** Otra fuente dice «casi la mitad de la red» a mediados de 2026,
+    que es una afirmación distinta.
+  - **«Sólo 13 actores grandes de Open RAN en Europa frente a 57 en el resto del mundo»**: cifra
+    de la era **2023**. **Obsoleta; no usar sin re-fechar.**
+  - **La fecha del evento Telco Transformation LATAM 2026** y la fecha de un artículo de
+    Telesemana **no coinciden con sus metadatos**. **No citar fecha.**
+  - **México en Open RAN**: la única fuente alcanzada es el PDF de **5G Americas de 2024**.
+    **No afirmar el estado actual de México en 2026.**

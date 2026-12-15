@@ -4,6 +4,57 @@ region: Global
 updated: 2026-12-15
 ---
 
+## 2026-12-15 (pase 47) — **el token central del plano devuelve 21.032 repositorios, y el repositorio que más trabaja del plano no está en ninguno de ellos**
+
+**Censo declarado antes de contar** (obligación (f) + rama (k), **límite de palabra declarado
+ANTES**, obligación 43):
+
+| Censo | Caja | Unidad | `total_count` | Cabeza leída |
+|---|---|---|---|---|
+| Token central | `q=o-ran` | **REPOSITORIOS** | **21.032** | — (inutilizable) |
+| Token compuesto | `q=openran` | **REPOSITORIOS** | **266** | 100 |
+| Organizaciones del plano | `q=user:o-ran-sc` / `user:tmforum-apis` / `user:nephio-project` | **REPOSITORIOS** | **151 / 96 / 16 = 263** | 263 (exhausta) |
+| Censo de código | `q="o-ran-sc"` | **FICHEROS** | **9.056** | — |
+| Interfaz E2 | `q=e2ap` | **FICHEROS** | **889.856** | — |
+
+⚠️ **266 repositorios frente a 9.056 ficheros NO es «34×»: son UNIDADES DISTINTAS y la razón no se
+publica como factor de escala** (obligación heredada de `travel` 73).
+
+### 🔴 Lo que el censo de NOMBRE no ve, y es exactamente el plano
+
+Comprobado uno a uno contra la cabeza de 100 de `q=openran`:
+
+| Repo | Commits (historia completa) | ¿Visible a `q=openran`? |
+|---|---|---|
+| [`o-ran-sc/nonrtric`](https://github.com/o-ran-sc/nonrtric) | **1.316** | 🔴 **INVISIBLE** |
+| [`o-ran-sc/o-du-l2`](https://github.com/o-ran-sc/o-du-l2) | **746** | 🔴 **INVISIBLE** |
+| [`o-ran-sc/it-dep`](https://github.com/o-ran-sc/it-dep) | **647** | 🔴 **INVISIBLE** |
+| [`nephio-project/nephio`](https://github.com/nephio-project/nephio) | **486** (185★) | 🔴 **INVISIBLE** |
+| [`o-ran-sc/ric-plt-ric-dep`](https://github.com/o-ran-sc/ric-plt-ric-dep) | **260** | 🔴 **INVISIBLE** |
+| [`tmforum-apis/Open_Api_And_Data_Model`](https://github.com/tmforum-apis/Open_Api_And_Data_Model) | 28 (**85★**) | 🔴 **INVISIBLE** |
+
+**Seis de seis.** 🥇 **Un comprador que entre por el nombre del plano no encuentra ni uno de los
+seis repositorios que lo deciden.**
+
+### 🥇 Y la pregunta de existencia que ninguna cabeza contesta
+
+*«¿Hay algo MIT aquí?»* — cabezas de **10 · 20 · 30 · 50 · 100** por estrellas: **0 MIT**.
+Población exhausta de **263**: **1**, en el puesto **#102**, con **2★** —
+[`tmforum-apis/APITestEngineStaticCTK`](https://github.com/tmforum-apis/APITestEngineStaticCTK),
+MIT por bytes (1.075 B). ⚠️ **8 commits y último commit 2021-09-06: existe, es permisivo y está
+muerto. Las dos cosas van juntas o la fila miente.**
+
+### 🔵 Patologías de token de la semana
+
+- **`o-ran` = 21.032**: el guion no delimita; casa con cualquier `oran`. **Predicho en el sobre:**
+  `oran` también casa dentro de formas verbales españolas (`colabORAN`, `valORAN`, `mejORAN`).
+- **`e2ap` = 889.856 FICHEROS**: la interfaz E2 comparte token con cadenas hexadecimales. **El
+  token más contaminado medido por esta KB.**
+- 🥇 **La colisión SEMÁNTICAMENTE INVERTIDA apareció en un NOMBRE DE FICHERO, no en un token:**
+  `schemas/Common/License.schema.json` (376 B) en el repo de 85★ del TM Forum **es un esquema
+  JSON para un campo «licencia» de producto**. Un auditor que busque `LICENSE*` **encuentra un
+  fichero y concluye que hay licencia; el repositorio no tiene ninguna.**
+
 ## 2026-12-15 (pase 46) — **el token central del plano es limpio y aun así es una palabra de VITICULTURA: `veraison` es la fase de envero de la uva, y ése es el significado ORIGINAL**
 
 **Censo declarado antes de contar** (obligación (f) + rama (k) de §317, **límite de palabra

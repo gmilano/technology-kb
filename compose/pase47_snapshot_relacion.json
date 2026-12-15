@@ -1,0 +1,312 @@
+{
+ "pase": 47,
+ "industria": "technology",
+ "fecha": "2026-12-15",
+ "nominacion": "§328 — ¿el signo del error es del instrumento o de lo medido?",
+ "respuesta": "Ninguna de H1/H2/H3: el signo es de la RELACION DE CONJUNTOS entre la regla del instrumento y la verdad.",
+ "cohorte": {
+  "repos_clonados": 25,
+  "repos_censados": 263,
+  "commits_historia_completa": 4549,
+  "clon_superficial_usado_como_fuente": false,
+  "orgs": {
+   "o-ran-sc": 151,
+   "tmforum-apis": 96,
+   "nephio-project": 16
+  }
+ },
+ "censo_nombre": {
+  "q": "openran",
+  "n": 266,
+  "unidad": "repositorios",
+  "cabeza_leida": 100
+ },
+ "censo_codigo": {
+  "q": "\"o-ran-sc\"",
+  "n": 9056,
+  "unidad": "ficheros"
+ },
+ "instrumentos": {
+  "I1 --depth=1": {
+   "relacion": "SUBCONJUNTO",
+   "signos_medidos": [
+    "NEGATIVO",
+    "NEGATIVO",
+    "NEGATIVO",
+    "NEGATIVO",
+    "NEGATIVO",
+    "NEGATIVO",
+    "NEGATIVO",
+    "NEGATIVO",
+    "NEGATIVO",
+    "NEGATIVO",
+    "NEGATIVO",
+    "NEGATIVO"
+   ],
+   "error_relativo_mediano_pct": -98.4,
+   "n": 12
+  },
+  "I2 cabeza de N": {
+   "relacion": "SUBCONJUNTO",
+   "signos_medidos": [
+    "NEGATIVO",
+    "NEGATIVO",
+    "NEGATIVO",
+    "NEGATIVO",
+    "NEGATIVO"
+   ],
+   "nota": "cabezas de 10/20/30/50/100 dan 0 MIT; la poblacion de 263 da 1 (posicion #102)"
+  },
+  "I3 censo de NOMBRE": {
+   "relacion": "SUBCONJUNTO",
+   "signos_medidos": [
+    "NEGATIVO",
+    "NEGATIVO",
+    "NEGATIVO",
+    "NEGATIVO",
+    "NEGATIVO",
+    "NEGATIVO"
+   ],
+   "nota": "6 de 6 repos clave INVISIBLES a q=openran con cabeza de 100"
+  },
+  "I4 pushed_at": {
+   "relacion": "SUPERCONJUNTO",
+   "signos_medidos": [
+    "POSITIVO",
+    "POSITIVO",
+    "POSITIVO",
+    "POSITIVO",
+    "POSITIVO",
+    "POSITIVO",
+    "POSITIVO",
+    "POSITIVO",
+    "POSITIVO",
+    "POSITIVO",
+    "POSITIVO",
+    "POSITIVO",
+    "SIN SIGNO ESTABLE",
+    "SIN SIGNO ESTABLE",
+    "SIN SIGNO ESTABLE",
+    "SIN SIGNO ESTABLE",
+    "SIN SIGNO ESTABLE",
+    "SIN SIGNO ESTABLE",
+    "SIN SIGNO ESTABLE",
+    "SIN SIGNO ESTABLE",
+    "SIN SIGNO ESTABLE",
+    "SIN SIGNO ESTABLE",
+    "SIN SIGNO ESTABLE",
+    "SIN SIGNO ESTABLE"
+   ],
+   "max_dias": 2534,
+   "n_estrictamente_positivos": 12,
+   "n": 24
+  },
+  "I5 etiqueta de licencia": {
+   "relacion": "SUBCONJUNTO",
+   "signos_medidos": [
+    "NEGATIVO",
+    "NEGATIVO",
+    "NEGATIVO",
+    "NEGATIVO",
+    "NEGATIVO",
+    "NEGATIVO",
+    "NEGATIVO",
+    "NEGATIVO",
+    "NEGATIVO",
+    "NEGATIVO"
+   ],
+   "nota": "10 de 20 con fichero: API dice None/NOASSERTION y los bytes son Apache-2.0 valido"
+  },
+  "I6 estrellas": {
+   "relacion": "PARCIAL",
+   "signos_medidos": [
+    "POSITIVO",
+    "NEGATIVO"
+   ],
+   "rho": 0.318,
+   "nota": "nephio 185*/486 commits frente a nonrtric 19*/1316 commits"
+  },
+  "I7 grep por alternacion": {
+   "relacion": "PARCIAL",
+   "signos_medidos": [
+    "POSITIVO",
+    "NEGATIVO"
+   ],
+   "nota": "POSITIVO aqui (mit dentro de permitted sobre GPL-2.0); NEGATIVO en travel 73 (BSD-3 -> propietaria)"
+  },
+  "I8 patron de ceguera propio": {
+   "relacion": "SUBCONJUNTO",
+   "signos_medidos": [
+    "NEGATIVO"
+   ],
+   "error_puntos": -18.2,
+   "nota": "D47-1: 0,1 % medido frente a 18,3 % real"
+  }
+ },
+ "pares_crudos_I1": [
+  {
+   "repo": "nephio-project/nephio",
+   "instrumento": 1,
+   "verdad": 486,
+   "signo": "NEGATIVO"
+  },
+  {
+   "repo": "tmforum-apis/Open_Api_And_Data_Model",
+   "instrumento": 1,
+   "verdad": 28,
+   "signo": "NEGATIVO"
+  },
+  {
+   "repo": "o-ran-sc/sim-ns3-o-ran-e2",
+   "instrumento": 1,
+   "verdad": 11,
+   "signo": "NEGATIVO"
+  },
+  {
+   "repo": "tmforum-apis/TMF620_ProductCatalog",
+   "instrumento": 1,
+   "verdad": 16,
+   "signo": "NEGATIVO"
+  },
+  {
+   "repo": "o-ran-sc/o-du-l2",
+   "instrumento": 1,
+   "verdad": 746,
+   "signo": "NEGATIVO"
+  },
+  {
+   "repo": "o-ran-sc/o-du-phy",
+   "instrumento": 1,
+   "verdad": 45,
+   "signo": "NEGATIVO"
+  },
+  {
+   "repo": "o-ran-sc/nonrtric",
+   "instrumento": 1,
+   "verdad": 1316,
+   "signo": "NEGATIVO"
+  },
+  {
+   "repo": "tmforum-apis/TMF641_ServiceOrder",
+   "instrumento": 1,
+   "verdad": 20,
+   "signo": "NEGATIVO"
+  },
+  {
+   "repo": "o-ran-sc/ric-app-hw-python",
+   "instrumento": 1,
+   "verdad": 24,
+   "signo": "NEGATIVO"
+  },
+  {
+   "repo": "nephio-project/docs",
+   "instrumento": 1,
+   "verdad": 344,
+   "signo": "NEGATIVO"
+  },
+  {
+   "repo": "nephio-project/governance",
+   "instrumento": 1,
+   "verdad": 184,
+   "signo": "NEGATIVO"
+  },
+  {
+   "repo": "o-ran-sc/ric-plt-xapp-frame-py",
+   "instrumento": 1,
+   "verdad": 108,
+   "signo": "NEGATIVO"
+  }
+ ],
+ "fraccion_ciega": {
+  "unidad": "commits",
+  "denominador": 4549,
+  "total_organizacional_pct": 22.8,
+  "estricta_pct": 18.3,
+  "mecanismos": {
+   "M1 noreply de USUARIO": 5,
+   "M2 noreply/bot de PLATAFORMA (NO es GitHub Inc.)": 810,
+   "M3 host de CI sin configurar": 16,
+   "M4 proveedor gratuito": 208
+  }
+ },
+ "regiones_por_commits": {
+  "EMEA": 1371,
+  "North America": 1054,
+  "Global (infra del propio proyecto)": 944,
+  "APAC": 120,
+  "LATAM": 4,
+  "SIN MAPEAR": 17
+ },
+ "apache_longitudes": [
+  1348,
+  1363,
+  1364,
+  1372,
+  1374,
+  1383,
+  1415,
+  1450,
+  1453,
+  1603,
+  1638,
+  11357,
+  11358,
+  11660,
+  11663,
+  11667
+ ],
+ "apache_formulario_corto": {
+  "bytes": 1372,
+  "texto": "Unless otherwise specified, all software contained herein is licensed under the Apache License, Version 2.0 (the \"Software License\"); you may not use this software except in compliance with the Software License."
+ },
+ "licencias": [
+  {
+   "repo": "o-ran-sc/sim-ns3-o-ran-e2",
+   "familia": "GPL-2.0",
+   "texto_control": "GNU GENERAL PUBLIC LICENSE Version 2, June 1991 ... permitted ...",
+   "grep_roto_devuelve": "mit"
+  },
+  {
+   "repo": "tmforum-apis/Open_Api_And_Data_Model",
+   "familia": "SIN-CLASIFICAR",
+   "texto_control": "{\"$schema\":\"http://json-schema.org/draft-07/schema\",\"title\":\"License\"}",
+   "nota": "colision SEMANTICAMENTE INVERTIDA en un NOMBRE DE FICHERO: License.schema.json no es una licencia"
+  }
+ ],
+ "ausencias": [
+  {
+   "afirmacion": "LATAM casi no escribe codigo de este plano",
+   "numerador": 4,
+   "denominador": 4549,
+   "unidad": "commits",
+   "fraccion_ciega_pct": 22.8,
+   "signo_del_error": "NEGATIVO",
+   "edad_de_los_miembros": [
+    "utfpr.edu.br: 4 commits"
+   ]
+  },
+  {
+   "afirmacion": "solo hay UN repositorio MIT en el plano",
+   "numerador": 1,
+   "denominador": 263,
+   "unidad": "repositorios",
+   "fraccion_ciega_pct": 0.0,
+   "signo_del_error": "NEGATIVO",
+   "edad_de_los_miembros": [
+    "tmforum-apis/APITestEngineStaticCTK: ultimo commit 2021-09-06"
+   ]
+  },
+  {
+   "afirmacion": "ningun repositorio del plano declara licencia en la cabeza de 100 por estrellas",
+   "numerador": 0,
+   "denominador": 100,
+   "unidad": "repositorios",
+   "fraccion_ciega_pct": 0.0,
+   "signo_del_error": "NEGATIVO",
+   "edad_de_los_miembros": [
+    "cabeza de 100: 0 MIT, medido 2026-12-15"
+   ]
+  }
+ ],
+ "n_controles": 51
+}
