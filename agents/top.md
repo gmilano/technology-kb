@@ -1,7 +1,7 @@
 ---
 industry: technology
 region: Global
-updated: 2026-12-14
+updated: 2026-12-15
 ---
 
 # 🎯 Agentes AI — Technology
@@ -1996,3 +1996,49 @@ actual ni su licencia**, y `curl` contra `github.com` devuelve **HTTP 403** en e
 🥇 **La lectura comercial, en una línea.** De los tres instrumentadores mayores, **los tres emiten
 el NOMBRE** (`gen_ai.system`: 29 · 31 · 12 ficheros) y **uno solo fija la DIRECCIÓN nueva**.
 Para un cliente eso significa: **instrumentar hoy es seguro; pinchar el `schema_url` nuevo, no.**
+
+## Pase 42 (2026-12-15) — **el plano del REMITENTE AUTENTICADO: 3 filas reales de capa agéntica, CERO bucles de decisión, y el techo del plano es un analizador de informes de 1.327★**
+
+**Qué se buscó, para que la ausencia sea auditable:** `dmarc agent ai` (**54 repositorios**),
+`email authentication llm agent` (**13**), `dmarc copilot` (**5**), y por canal de código
+`"dmarc" "langchain"` (**3.399 ficheros**) y `"dmarc" "llm" language:python` (**5.984 ficheros**).
+⚠️ **Los dos canales NO son conmensurables: el primero cuenta REPOSITORIOS, el segundo FICHEROS.**
+
+**Las 3 filas reales de capa agéntica. Son tres porque hay tres, no porque el mínimo sea cinco.**
+
+| Nº | Agente / servidor | Repo | ★ | Licencia | Canal de lectura | Deber | ¿Decide? |
+|---|---|---|---|---|---|---|---|
+| 1 | bv-mcp | [`MadaBurns/bv-mcp`](https://github.com/MadaBurns/bv-mcp) | 9 | NOASSERTION (API, sin abrir) | `search/repositories` | Escaneo DNS + autenticación de correo + TLS expuesto por MCP | **NO** |
+| 2 | DNS Doctor | [`dnsdoctor/claude-plugin`](https://github.com/dnsdoctor/claude-plugin) | 3 | Apache-2.0 (API) | `search/repositories` | Servidor MCP y plugin: escanea y **propone** arreglos de registros | **NO** |
+| 3 | Sentio | [`truespar/sentio`](https://github.com/truespar/sentio) | 295 | NOASSERTION (API, sin abrir) | `search/repositories` | Bandeja de entrada como API **para agentes** | **NO** (otro deber) |
+
+🔴 **CERO de 3 cierran el bucle.** Ninguno cambia una política publicada: escanean, informan y,
+como mucho, **proponen**. **La decisión `p=none` → `p=quarantine` → `p=reject` es humana en el
+100 % del plano medido** (denominador: los 54 + 13 repositorios de las dos consultas de nombre).
+
+🥇 **Y el techo del plano NO es un agente: es
+[`domainaware/parsedmarc`](https://github.com/domainaware/parsedmarc), 1.327★, Apache-2.0,
+empujado el 2026-12-07** — un **analizador de informes**. **Quinto pase consecutivo en que el
+artefacto más adoptado del plano es una herramienta sin inteligencia.**
+
+**Dónde está, entonces, el trabajo embarcable para un estudio.** El plano entero produce
+**informes XML agregados (RUA)** que nadie lee: ésa es exactamente la superficie donde un agente
+aporta. **Las piezas permisivas sobre las que construirlo, todas verificadas por `ls-remote`:**
+
+| Pieza | Repo | ★ | Licencia | Por qué es la base |
+|---|---|---|---|---|
+| Parseo de RUA/RUF | [`domainaware/parsedmarc`](https://github.com/domainaware/parsedmarc) | 1.327 | Apache-2.0 | Normaliza el XML agregado a estructuras consultables |
+| Validación de registros | [`domainaware/checkdmarc`](https://github.com/domainaware/checkdmarc) | 331 | Apache-2.0 | Lee y valida SPF y DMARC desde DNS |
+| Verificación de firma | [`stalwartlabs/mail-auth`](https://github.com/stalwartlabs/mail-auth) | 131 | **Apache-2.0 OR MIT** (canal `git`, `LICENSES/`) | DKIM/SPF/DMARC en Rust, embarcable en binario cerrado |
+| Verificación de firma (Go) | [`emersion/go-msgauth`](https://github.com/emersion/go-msgauth) | 231 | MIT | DKIM/DMARC/Authentication-Results en Go |
+| Escaneo de postura | [`globalcyberalliance/domain-security-scanner`](https://github.com/globalcyberalliance/domain-security-scanner) | 186 | Apache-2.0 | BIMI+DKIM+DMARC+SPF en una sola pasada |
+| Comprobador de CERT | [`CERT-Polska/mailgoose`](https://github.com/CERT-Polska/mailgoose) | 212 | BSD-3-Clause | Lo publica un **CERT nacional**: el deber está validado por un operador real |
+
+🔧 **Las seis son permisivas (Apache-2.0 · MIT · BSD-3) ⇒ las seis son embarcables en un producto
+cerrado de cliente.** 🔴 **Lo que NO lo es:** el sustrato de servidor —
+[`mailcow/mailcow-dockerized`](https://github.com/mailcow/mailcow-dockerized) (13.934★, GPL-3.0),
+[`foxcpp/maddy`](https://github.com/foxcpp/maddy) (6.149★, GPL-3.0) y
+[`stalwartlabs/stalwart`](https://github.com/stalwartlabs/stalwart) (16.926★, **AGPL-3.0 +
+Apache-2.0 + `LicenseRef-SEL`**) —. **La frontera de licencia de este plano cae EXACTAMENTE entre
+la biblioteca (permisiva) y el servidor (copyleft), y es la misma frontera que el pase 39 midió
+entre lo que EJECUTA y lo que ACREDITA.**

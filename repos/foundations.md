@@ -1,7 +1,7 @@
 ---
 industry: technology
 region: Global
-updated: 2026-12-14
+updated: 2026-12-15
 ---
 
 # 🏗️ Repos fundacionales — Technology
@@ -3082,3 +3082,45 @@ fichero cuando tiene el mismo**.
 🔧 **Obligación nueva (17), en su forma fuerte: al publicar la longitud O EL HASH de un fichero,
 declarar POR QUÉ CANAL se midió — un hash sin canal no es verificable.** La puerta lo comprueba
 como código (`bytes_concordantes()`), y por eso este pase publica **los dos pares**.
+
+## Pase 42 (2026-12-15) — **los cimientos del plano del remitente autenticado: la biblioteca es permisiva, el servidor es copyleft, y la API miente sobre ambos**
+
+**8 fundacionales, todas con URL verificada por `git ls-remote` y licencia leída por BYTES
+(canal `git cat-file`, declarado según la obligación 17 — nunca por HTTP, nunca por la API).**
+
+| Nº | Repo | ★ | Licencia por BYTES | Long. / `sha256₁₂` | Qué sostiene |
+|---|---|---|---|---|---|
+| 1 | [`trusteddomainproject/OpenDMARC`](https://github.com/trusteddomainproject/OpenDMARC) | 139 | **BSD-style** (concesión «Redistribution and use in source») | 2.238 B / `fe8cfca2e2e1` | La implementación de referencia del protocolo DMARC; 1.332 commits |
+| 2 | [`trusteddomainproject/OpenDKIM`](https://github.com/trusteddomainproject/OpenDKIM) | — | **BSD-style**, **BYTE-IDÉNTICA a la anterior** | 2.238 B / `fe8cfca2e2e1` | El firmador/verificador DKIM histórico; 3.970 commits, **muerto desde 2018-02-25** |
+| 3 | [`domainaware/parsedmarc`](https://github.com/domainaware/parsedmarc) | 1.327 | Apache-2.0 | — | El techo de adopción del plano: convierte el informe RUA en datos |
+| 4 | [`stalwartlabs/mail-auth`](https://github.com/stalwartlabs/mail-auth) | 131 | **Apache-2.0 OR MIT** (`LICENSES/`, REUSE) | 10.847 B / `a60eea817514` | Verificación DKIM/SPF/DMARC en Rust, sin runtime |
+| 5 | [`emersion/go-msgauth`](https://github.com/emersion/go-msgauth) | 231 | MIT | — | La capa DKIM/DMARC de Go; **absorbió a `go-dkim`** |
+| 6 | [`fastmail/authentication_milter`](https://github.com/fastmail/authentication_milter) | 144 | **GPL** (concesión «GNU General Public») | 19.655 B / `552d3be9cbea` | El milter que **un operador real (Fastmail) ejecuta** en producción |
+| 7 | [`internetstandards/Internet.nl`](https://github.com/internetstandards/Internet.nl) | 249 | **Apache-2.0 + CC-BY-4.0 + `LICENSE.spdx`** | 10.987 B / `2bd0c79ba5f6` | El banco de pruebas que **opera** el Estado neerlandés |
+| 8 | [`CERT-Polska/mailgoose`](https://github.com/CERT-Polska/mailgoose) | 212 | BSD-3-Clause | — | El comprobador de un **CERT nacional** de la UE |
+
+🥇 **LA CONSTANTE, replicada en un plano nuevo: `OpenDMARC` y `OpenDKIM` comparten licencia
+BYTE-IDÉNTICA (2.238 B, `sha256₁₂ fe8cfca2e2e1`) entre dos repositorios distintos del mismo
+dueño.** Y `cisagov` lo hace **por triplicado**: `trustymail`, `trustymail_reporter` y
+`cyhy-mailer` llevan la MISMA **CC0-1.0 de 6.555 B / `sha256₁₂ 36ffd9dc085d`**.
+🔧 **Confirma la regla del pase 73 de `travel`: una plantilla es HASHEABLE si y sólo si su texto
+canónico no contiene NINGÚN campo por proyecto.** CC0 y la BSD de Sendmail no lo tienen ⇒
+constantes. 🔴 **Y la contraparte, medida DENTRO DE UN SOLO DUEÑO: en `EFForg` la misma familia
+NO es constante — GPL de 35.368 B y 35.377 B (9 bytes de diferencia, hashes distintos) y Apache
+de 10.789 B y 10.363 B (426 bytes).** **Nunca se predice sobre una longitud, ni siquiera dentro
+de un mismo dueño.**
+
+🥇🥇 **EL CIMIENTO QUE LA API NO VE.** De 6 repositorios que la API informa como `NONE` o
+`NOASSERTION`, **6 de 6 resultan licencias libres identificables al abrir el fichero**, y **3 de
+los 6 lo son por ser MÁS cuidadosos que la media**: llevan un directorio `LICENSES/` conforme a
+**REUSE/SPDX** porque son multilicencia. **La API no sabe leer un directorio de licencias.**
+⚠️ **Por eso `license=NONE` NO es un filtro de riesgo: en este plano es un filtro de calidad
+invertido.** Instrumentado en `pase42_unidad_del_destino_gate.py::licencia_plural()`, con control
+asertado antes del corpus.
+
+🔴 **G42: lo que falta y no voy a inventar.** **Cero** de los 8 cimientos implementa **DANE para
+SMTP** como pieza aislada y embarcable; `dane` como token devuelve **9.537 repositorios con 2/6
+en plano** (`DANet`, `Danet`, `daneden.me` —el sitio personal de una persona llamada Dan Eden—,
+`autoDANE`), de modo que **la capacidad puede existir y ser ILOCALIZABLE por su nombre**.
+**Unidad: repositorios; denominador: 9.537; canal: `search/repositories` con `sort=stars`,
+cabeza de 6.**

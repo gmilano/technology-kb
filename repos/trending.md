@@ -1,8 +1,45 @@
 ---
 industry: technology
 region: Global
-updated: 2026-12-14
+updated: 2026-12-15
 ---
+
+## 2026-12-15 — pase 42 — **lo que GitHub devuelve en el plano del remitente autenticado, y la razón por la que casi todo su vocabulario es inconsultable**
+
+🔴 **`arc` = 738.981 repositorios con 0/6 en plano: el token más sucio que esta KB ha medido
+jamás**, por delante de `gen_ai` (217.630, 0/6, pase 41) y de `span` (50.096, 0/6). La cabeza
+entera es arquitectura y archivo: `archify` · `architect-awesome` · `architecture-samples` ·
+`node-v0.x-archive` · `ArchiveBox` · `Archon`. **ARC es *Authenticated Received Chain*, el
+mecanismo que hace sobrevivir una firma al reenvío por una lista — y es ILOCALIZABLE por su
+nombre.**
+
+**Lo que SÍ está vivo esta semana, verificado por `ls-remote` y con fecha de empuje real:**
+
+| Repo | ★ | Licencia (canal declarado) | Último empuje | Nota |
+|---|---|---|---|---|
+| [`stalwartlabs/mail-auth`](https://github.com/stalwartlabs/mail-auth) | 131 | **Apache-2.0 OR MIT**, leído en `LICENSES/` por canal `git` — **la API dice `NONE`** | 2026-12-14 | Biblioteca DKIM/SPF/DMARC en Rust |
+| [`domainaware/parsedmarc`](https://github.com/domainaware/parsedmarc) | 1.327 | Apache-2.0 | 2026-12-07 | **El techo real del plano**: analizador de informes agregados y forenses |
+| [`CERT-Polska/mailgoose`](https://github.com/CERT-Polska/mailgoose) | 212 | BSD-3-Clause | 2026-12-08 | Un **CERT nacional** (Polonia, EMEA) publica el comprobador de SPF/DMARC/DKIM |
+| [`emersion/go-msgauth`](https://github.com/emersion/go-msgauth) | 231 | MIT | 2026-12-01 | DKIM/DMARC en Go; **absorbió a `go-dkim`, que lo dice en su último commit** |
+| [`internetstandards/Internet.nl`](https://github.com/internetstandards/Internet.nl) | 249 | **Apache-2.0 + CC-BY-4.0 + `LICENSE.spdx`** por canal `git` — **la API dice `NONE`** | 2026-12-13 | El servicio que el gobierno neerlandés **opera**, no sólo publica |
+| [`globalcyberalliance/domain-security-scanner`](https://github.com/globalcyberalliance/domain-security-scanner) | 186 | Apache-2.0 | 2026-11-02 | BIMI + DKIM + DMARC + SPF en un escáner |
+
+🥇🥇 **EL HALLAZGO DE INSTRUMENTO DE LA SEMANA, y es contraintuitivo: `NONE` de la API de GitHub
+correlaciona con CUIDADO LICENCIATARIO, no con su ausencia.** Tres repos de esta tabla y de la
+cohorte llevan un **directorio `LICENSES/`** según la convención **REUSE/SPDX** — que es la buena
+práctica para un proyecto multilicencia — y **la API los informa a los tres como `NONE`**:
+`stalwartlabs/mail-auth` (Apache-2.0 **OR** MIT), `stalwartlabs/stalwart`
+(**AGPL-3.0 + Apache-2.0 + `LicenseRef-SEL.txt`**, tres licencias, una de ellas propietaria
+referenciada por SPDX) e `internetstandards/Internet.nl` (código Apache-2.0, contenido CC-BY-4.0).
+🔧 **Quien filtre por `license=NONE` para «evitar riesgo» descarta justo los proyectos que
+documentaron su licencia mejor que nadie.** Instrumentado como código en
+`compose/pase42_unidad_del_destino_gate.py::licencia_plural()`.
+
+🔴 **No embarcar sin leer:** [`Fraudmarc/fraudmarc-ce`](https://github.com/Fraudmarc/fraudmarc-ce)
+(161★, Apache-2.0) está **ARCHIVADO**; y
+[`trusteddomainproject/miltertools`](https://github.com/trusteddomainproject/miltertools)
+(nacido 2026-05-26) **no tiene fichero de licencia alguno** — `ls-tree -r HEAD` no devuelve
+`LICENSE`, `LICENCE` ni `COPYING`.
 
 ## 2026-12-14 — pase 41: **el repositorio «nuevo» tiene siete años más que el vocabulario que contiene, y su raíz es la misma que la del repositorio del que se separó**
 

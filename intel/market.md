@@ -1,7 +1,7 @@
 ---
 industry: technology
 region: Global
-updated: 2026-12-14
+updated: 2026-12-15
 ---
 
 # 🗺️ Mapa de mercado — Technology
@@ -1509,6 +1509,43 @@ agentes corre sin monitorizar** (New Relic, Observability Forecast 2026) y **8 d
 organizaciones planean desplegar observabilidad de aplicaciones de IA en 12 meses**.
 
 
+
+#### Pase 42 (2026-12-15) — **el remitente autenticado: el regulador publica en CC0 y su propio código es la mejor prueba de que la señal ex ante no existe**
+
+**Quién manda y con qué instrumento.** El mandato de este plano en Norteamérica **no es una ley de
+correo**: son (a) la **BOD 18-01 de CISA** para la rama civil federal y (b) los **requisitos de
+remitente masivo** de Google y Yahoo (febrero de 2024) y de **Microsoft (5 de mayo de 2025)** —es
+decir, **política de plataforma privada, no regulación**. ⚠️ **Secundario: ninguno de esos textos
+se descargó de su host primario en este pase (ver `G42-1`).** En 2026 CISA emitió además la
+**BOD 26-04** bajo la orden ejecutiva de junio de 2026, y dos informes independientes discrepan
+sobre su plantilla (≈2.300-2.400 empleados frente a 888 activos durante el cierre de febrero de
+2026): **la discrepancia se publica, no se promedia.**
+
+**🥇 La oportunidad que sólo existe aquí: el código del regulador es CC0-1.0 y es embarcable sin
+condición alguna.** Verificado por bytes, canal `git`:
+
+| Repo | ★/commits | Licencia por BYTES | Estado |
+|---|---|---|---|
+| [`cisagov/trustymail`](https://github.com/cisagov/trustymail) | 1.697 commits | **CC0-1.0**, 6.555 B / `sha256₁₂ 36ffd9dc085d` | **VIVO** (2026-10-22) |
+| [`cisagov/trustymail_reporter`](https://github.com/cisagov/trustymail_reporter) | 1.974 commits | **CC0-1.0**, byte-idéntica | **VIVO (2026-12-14)** |
+| [`cisagov/cyhy-mailer`](https://github.com/cisagov/cyhy-mailer) | 559 commits | **CC0-1.0**, byte-idéntica | **VIVO** (2026-12-01) |
+
+**CC0 = dominio público: se incorpora a un producto cerrado sin atribución ni condición.** Es la
+misma figura que `usdot-jpo-ode/wzdx` en `travel`, y **confirma que en Norteamérica el artefacto
+oficial es el que MENOS fricción jurídica tiene de todo el plano.**
+
+🔴 **Y aquí está el control que vale dinero, porque es intra-región e intra-época.** Dos programas
+norteamericanos comparables, nacidos con meses de diferencia:
+**`EFForg` (San Francisco, sociedad civil) está 4/4 MUERTO**; sus dos repos centrales murieron el
+**2020-06-01 con 34 minutos de diferencia**, y el asunto del último commit dice
+**«STARTTLS Sunset»**. **`cisagov` (Washington, agencia federal) está 3/3 VIVO** y commiteó
+**ayer**. 🥇 **En 2018 el programa de EFF traía MÁS aparato en su primer commit (tres ficheros de
+prueba) que el de CISA (un `README.md`).** **Frase para una propuesta: «el que traía las pruebas
+está muerto; el que traía sólo el README commiteó ayer — y eso es `git log`, no una opinión».**
+
+**Oportunidad concreta y acotada:** montar el lazo **RUA → `parsedmarc` → almacén → informe** sobre
+`cisagov/trustymail` (CC0) para clientes con exposición federal. 🔴 **Lo que NO se puede prometer:
+que la postura DMARC del cliente «cumpla» una norma — la BOD obliga a agencias, no a empresas.**
 ### EMEA
 
 > **Actualización del pase 10 (2026-11-23).**
@@ -3164,6 +3201,47 @@ es**. Para un comité europeo de arquitectura, **«¿Langfuse es MIT?» no tiene
 demostrarlo por bytes es un entregable facturable.**
 
 
+
+#### Pase 42 (2026-12-15) — **el remitente autenticado: el único texto que fija SPF/DKIM/DMARC como estado del arte es alemán, y el mejor par controlado de la flota es neerlandés**
+
+**Quién manda.** 🔴 **NIS2 NO regula el correo directamente**: lo alcanza por sus principios
+(gestión de riesgo, autenticación) y por la supervisión, y **DORA** lo somete en el sector
+financiero. **El único instrumento que nombra la pila completa es la alemana
+`BSI TR-03182`**, que trata **SPF, DKIM y DMARC como estado del arte y fija `quarantine` o
+`reject` como objetivo**. ⚠️ **Fuente secundaria (blog de proveedor); no se descargó de BSI —ver
+`G42-1`.** La ventana de registro tardío de NIS2 del BSI se cerró el **30 de septiembre de 2026**
+con **20.373 registros** (misma cautela de fuente).
+
+🥇🥇 **EMEA aporta el PAR CONTROLADO MÁS LIMPIO DE LOS 20 REPOSITORIOS DEL PASE, y refuta mi
+predicción sellada `P42-3`** (que decía que sólo Norteamérica tendría uno):
+**`internetstandards` (Países Bajos) tiene tres repositorios del mismo programa, los tres VIVOS,
+con sus últimos commits el 2026-12-10, 11 y 11 — una VENTANA DE SINCRONÍA DE UN DÍA, siete años
+después de nacer.**
+
+| Repo | Nace (canal `git`) | Último commit | Licencia |
+|---|---|---|---|
+| [`internetstandards/Internet.nl`](https://github.com/internetstandards/Internet.nl) | 2015-10-13 | 2026-12-13 | **Apache-2.0 + CC-BY-4.0 + `LICENSE.spdx`** (la API dice `NONE`) |
+| [`internetstandards/Internet.nl-dashboard`](https://github.com/internetstandards/Internet.nl-dashboard) | 2019-03-15 | 2026-12-11 | Apache-2.0 |
+| [`internetstandards/Internet.nl-dashboard-server`](https://github.com/internetstandards/Internet.nl-dashboard-server) | 2019-06-10 | 2026-12-10 | Apache-2.0 |
+
+🥇 **Y es el caso que más se parece al mecanismo que `travel` midió en Fintraffic: el repositorio
+ES el servicio que su dueño opera** (`internet.nl` es el banco de pruebas público neerlandés), y
+por eso lleva siete años vivo. **Contra `EFForg`, cuyos repos eran el servicio de un programa que
+se apagó.**
+
+**El resto del aparato EMEA, verificado:** [`CERT-Polska/mailgoose`](https://github.com/CERT-Polska/mailgoose)
+(212★, **BSD-3-Clause**) — **un CERT nacional de la UE publica el comprobador**, permisivo y
+embarcable; [`stalwartlabs/mail-auth`](https://github.com/stalwartlabs/mail-auth) (131★,
+**Apache-2.0 OR MIT**) y [`emersion/go-msgauth`](https://github.com/emersion/go-msgauth) (231★,
+MIT, Francia). 🔴 **Pero el servidor insignia de la región,
+[`stalwartlabs/stalwart`](https://github.com/stalwartlabs/stalwart) (16.926★), lleva
+`LICENSES/LicenseRef-SEL.txt` junto a AGPL-3.0 y Apache-2.0: hay función de pago y la concesión
+libre NO cubre el repositorio entero.** **Leer qué directorio cubre cada licencia antes de
+presupuestar.**
+
+**Oportunidad concreta:** cliente europeo bajo NIS2/DORA que necesita **evidencia** y no política
+escrita ⇒ `mailgoose` (BSD-3) + `parsedmarc` (Apache-2.0) + el criterio de `BSI TR-03182` como
+rúbrica. **Las dos piezas son permisivas: el entregable puede ser cerrado.**
 ### APAC
 
 > **Actualización del pase 10 (2026-11-23) — el mapa regulatorio, por país y con fechas.**
@@ -4598,6 +4676,42 @@ despliegue **eBPF sin tocar el código del agente**
 **Y con la pila `loongsuite` Apache-2.0 como base regional, no como competencia.**
 
 
+
+#### Pase 42 (2026-12-15) — **el remitente autenticado: la región con la MAYOR tasa de `p=reject` del mundo y, a la vez, el denominador más engañoso**
+
+**Quién manda, y es el contraste más fuerte del plano.** **Australia lidera la aplicación mundial**
+y **Japón es el rezagado que más se mueve**: la **Agencia Nacional de Policía** japonesa señala
+DMARC como control contra el correo fraudulento y empuja hacia `p=reject`; el **METI** implanta un
+sistema de calificación en **5 niveles desde el ejercicio 2025** cuyo tramo alto exigirá
+autenticación aplicada. 🥇 **Y el motivo que el propio MIC pone por escrito es de IA: la IA
+generativa ya redacta japonés natural en volumen, así que «la redacción torpe» dejó de delatar al
+phishing.** ⚠️ **Todo secundario (blogs de proveedor y resúmenes); ni MIC, ni NPA, ni METI se
+descargaron de su host primario.**
+
+| País | `p=reject` | Unidad y denominador **declarados** | Fuente |
+|---|---|---|---|
+| **Australia** | **71 %** | `p=reject` sobre **Forbes Global 2000**, no sobre los dominios del país | Proofpoint |
+| **Singapur** | **46,2 %** | `p=reject`, mismo subconjunto; **23,1 % sin registro DMARC alguno** | Proofpoint |
+| **Japón / Corea / Tailandia** | «rezagados» | mismo subconjunto, sin cifra publicada por país | Proofpoint |
+
+🔴🔴 **ADVERTENCIA DE CITA, y es la que más veces se incumple en este mercado: el 71 % de Australia
+NO es comparable con el 20,7 % de Brasil.** Uno mide **las mayores empresas del mundo radicadas en
+el país**; el otro, **los dominios del país**. **Cambiar el denominador cambia el número más que
+cualquier política.** ⚠️ **Y las cifras de Proofpoint son de principios de 2025 sobre datos de
+2024: se publican con su fecha, no como estado actual.**
+
+**El aparato APAC del plano, y aquí hay una asimetría medida:** el repositorio APAC con más peso es
+[`fastmail/authentication_milter`](https://github.com/fastmail/authentication_milter) (144★,
+Australia) — **y es el caso puro de «el dueño lo OPERA»: Fastmail es un proveedor de correo real y
+ese milter es lo que ejecuta.** 🔴 **Su licencia, leída por bytes (19.655 B /
+`sha256₁₂ 552d3be9cbea`), es GPL, no permisiva** ⇒ **no embarcable en producto cerrado**, aunque la
+API lo informe como `NOASSERTION`.
+
+🥇 **La oportunidad regional, y es de mandato en construcción, no de tecnología:** Japón tiene la
+mayor brecha entre **obligación anunciada** (METI, 5 niveles) y **aplicación medida** (rezagado en
+`p=reject`). **El trabajo es llevar dominios de `p=none` a `p=reject` sin romper el correo
+legítimo** — que es exactamente el lazo RUA → `parsedmarc` → informe de la receta 95, y es donde
+un agente aporta, porque el 100 % del plano deja esa decisión en manos humanas.
 ### LATAM
 
 > **Actualización del pase 10 (2026-11-23) — el estado legislativo, corregido por país.**
@@ -6257,6 +6371,47 @@ agentes defendible ante un requerimiento de la ANPD en diez días hábiles**, mo
 referencia**, que es justo lo que exige una respuesta a un regulador de datos personales.
 
 
+
+#### Pase 42 (2026-12-15) — **el remitente autenticado: la región donde «adopción» se lee 8,9 % o 59,3 % el mismo año, y donde el instrumento es el hallazgo**
+
+🔴 **Mandato: NO HAY.** No se encontró evidencia de obligación vinculante de autenticación de
+correo en Brasil ni en México. **Unidad y denominador: 0 instrumentos vinculantes localizados
+sobre 2 países consultados, canal `WebSearch` modo extendido, sin host primario de regulador.**
+⚠️ **Una ausencia consultada no es una ausencia probada: es una ausencia DECLARADA, y aquí la
+declaro.**
+
+🥇🥇 **Y LATAM aporta el hallazgo metodológico más vendible de todo el pase, que no es regional
+sino universal: el mismo país mide 8,9 % y 59,3 % de «adopción de DMARC» en el mismo año, sin que
+nadie mienta.**
+
+| País | Cifra | **Qué mide en realidad** | Fuente |
+|---|---|---|---|
+| **Brasil** | **59,3 %** | tiene **algún** registro DMARC publicado | Red Sift |
+| **Brasil** | **20,7 %** | política en **`p=reject`** | PowerDMARC (informe LATAM 2026) |
+| **Brasil** | **8,9 %** | «protección completa» | DmarcDkim (sept. 2026) |
+| **México** | 47,4 % · **16,2 %** · ~9,7 % | las mismas tres unidades, en el mismo orden | las mismas tres fuentes |
+
+**Dispersión: 6,7× sobre el mismo país y el mismo año.** 🔧 **Las tres cifras son correctas; lo que
+falta en las tres es la unidad.** **Ninguna propuesta de Globant debe citar «adopción de DMARC»
+sin decir cuál de las tres es.**
+
+🥇 **El dato que sí ordena la región y que nadie suele contar: México tiene la MAYOR precisión de
+configuración SPF de LATAM (96,2 %) y a la vez el ÚLTIMO puesto regional en aplicación DMARC
+(16,2 % `p=reject`).** 🔧 **Eso no es contradictorio: es el perfil exacto de un mercado que ya hizo
+la parte técnica barata (publicar un registro) y no ha hecho la cara (pasar a `reject` sin romper
+el correo legítimo). Es, literalmente, trabajo de consultoría pendiente y medido.**
+
+🔴 **Control intra-región, para que la ausencia no se confunda con incapacidad:** de los 20
+repositorios de la cohorte de este pase, **0 tienen dueño latinoamericano** —
+**denominador 20, unidad REPOSITORIOS** — y los dos controles inventados
+(`globant/dmarc-latam-control`, `CERT-Polska/dmarc-nonexistent-control`) dan `ls-remote` fallido,
+como debe ser. **Pero la región sí publica en planos vecinos** (esta KB lo midió en pases
+anteriores), **así que la ausencia aquí es de ESTE plano y de este corpus, no de la región.**
+
+**Oportunidad concreta:** el perfil mexicano (SPF correcto, DMARC sin aplicar) es un **encargo
+acotado y repetible**: inventario de remitentes legítimos desde los informes RUA, y migración
+`none → quarantine → reject` por fases. **Las piezas son permisivas (`parsedmarc` Apache-2.0,
+`checkdmarc` Apache-2.0) ⇒ el entregable puede ser cerrado y revendible.**
 ## Posicionamiento Globant
 
 | Palanca | Por qué es defendible |
@@ -7748,3 +7903,61 @@ alcance.**
 | `G41-6` | **`block/goose` sin licencia verificada ⇒ SIN FILA** | Responde a `git ls-remote` pero **no aparece en `search/repositories`**; una fuente secundaria dice que fue donado a la **Agentic AI Foundation** de la Linux Foundation, y `org:agentic-ai-foundation` devuelve vacío. 🔴 **`curl` contra `github.com` da HTTP 403 en esta sesión**, así que no pude seguir el redirect. **Una fila sin licencia verificada es peor que una fila ausente** |
 | `G41-7` | **Cero código de terceros EJECUTADO, vigésimo octavo pase consecutivo** | **Es POLÍTICA de la sesión, no olvido.** Los clones son `--filter=blob:none --no-checkout`; las licencias se leyeron por `git cat-file` y por `raw.githubusercontent.com`. **Ni un fichero de terceros se ejecutó.** No la rodeo ni la re-nomino sin permiso explícito |
 | `G41-8` | **`gh api repos/*/*` y `users/*` siguen 403** | Sin cambio desde la pasada 73 de `travel` ni desde el pase 40. **Sustitutos registrados que SÍ funcionan: `search/repositories` con `repo:`/`user:`, `search/code` con `repo:`, `git ls-remote --symref`, y `raw.githubusercontent.com` para leer un fichero de texto por bytes** |
+
+## Market size — addendum del pase 42 (2026-12-15): **la categoría SÍ tiene cifra autónoma, y su dispersión es 6,8× — casi exactamente la misma que la de la «adopción» (6,7×)**
+
+**`P42-9` acertada: a diferencia del pase 40, esta categoría tiene cifra propia y no sólo una
+categoría madre.** Pero publicarla como número único sería mentir, así que publico el **rango con
+el alcance de cada fuente**, que es lo citable.
+
+| Alcance declarado | 2025 | 2026 | Horizonte | Fuente (consultora comercial) |
+|---|---|---|---|---|
+| **DMARC** (autenticación) | 450 M$ | **520 M$** | 1.200 M$ (2034) | informe de mercado DMARC |
+| **DMARC** (autenticación) | **1.240 M$** | — | 3.200 M$ (2035) | segundo informe |
+| **Gestión DMARC** (servicio) | **1.800 M$** | — | 6.200 M$ (2034), CAGR 14,2 % | tercer informe |
+| **Software DMARC** | **265 M$** | — | 608 M$ (2032) | cuarto informe |
+| **Autenticación de correo** (SPF+DKIM+DMARC) | 1.500 M$ – 2.100 M$ | — | 5.800 M$ (2034) | quinto y sexto informe |
+| **Seguridad del correo** (categoría MADRE) | 5.820 M$ | **6.600 M$** | 23.210 M$ (2036) | séptimo informe |
+
+🔴 **Dispersión del valor 2025 de la MISMA categoría nominal: 265 M$ ↔ 1.800 M$ = 6,8×.**
+🥇🥇 **Y el paralelismo estructural, que es el hallazgo y no una curiosidad: la «adopción de DMARC»
+en Brasil se dispersa 6,7× (8,9 % ↔ 59,3 %) y el «mercado DMARC» se dispersa 6,8×. Las dos
+dispersiones tienen la MISMA causa: nadie declara el alcance.** 🔧 **Por eso esta KB publica el
+rango con su alcance y JAMÁS una cifra suelta: el número que elijas decide el tamaño del negocio
+por un factor de siete.**
+
+⚠️ **Todas son consultoras comerciales con método opaco. Ninguna es host primario. Son
+DIRECCIONALES.** La cifra defendible en una propuesta es: **«la categoría DMARC vale en 2026 entre
+0,5 y 1,2 mil millones de dólares según el alcance; la seguridad del correo que la contiene, unos
+6,6 mil millones»** — con el rango explícito, nunca el punto medio.
+
+## Regional-insert pointer — pase 42
+
+Las cuatro inserciones regionales de este pase viven **DENTRO** del único
+`^## Opportunities by region$` (línea 204), al final de cada región, y se verificaron **caminando
+hacia arriba** hasta su `###` propio: **North America** (1.513) · **EMEA** (3.205) ·
+**APAC** (4.680) · **LATAM** (6.375). **4/4 dentro del ancla, 0 fuera.**
+🔴 **Recordatorio heredado de `travel`: la cadena `Opportunities by region` aparece como subcadena
+suelta 10 veces en este fichero y el ancla exacta UNA. Anclar con `^...$`, nunca por subcadena.**
+
+## Citability & gaps — addendum del pase 42 (2026-12-15): **6 brechas, `G42-1..G42-6`, contiguas**
+
+- **`G42-1` — DECIMOSÉPTIMO PASE CONSECUTIVO SIN HOST PRIMARIO DE REGULADOR.** 🔴 **No se descargó
+  ni el texto de la BOD 18-01 ni el de la BOD 26-04 de CISA, ni `BSI TR-03182`, ni los requisitos
+  de remitente masivo de Google/Yahoo/Microsoft, ni documento alguno de MIC, NPA o METI.**
+  ⇒ **La mitad LEGAL de este pase es SECUNDARIA (blogs de proveedor y resúmenes), y sólo la mitad
+  TÉCNICA es primaria.** **Las 20 fechas de nacimiento, los 20 desenlaces y las 17 licencias salen
+  de `git log` y `git cat-file`, que son primarios.** **UN host permitido invertiría esto.**
+- **`G42-2` — la adopción de DMARC no es citable sin unidad NI denominador.** Dispersión medida
+  6,7× en Brasil (tres unidades) y cambio de denominador en Australia (Forbes Global 2000 ≠
+  dominios del país). **Unidad: puntos porcentuales; denominadores: incompatibles entre sí.**
+- **`G42-3` — el mercado no es citable como punto.** Dispersión 6,8× (265 M$ ↔ 1.800 M$ para 2025).
+  **Se publica el rango con el alcance de cada informe.**
+- **`G42-4` — 0 de 20 repositorios de la cohorte tienen dueño latinoamericano.** **Unidad:
+  REPOSITORIOS; denominador: 20.** ⚠️ **Es una ausencia de ESTE corpus, no de la región.**
+- **`G42-5` — `ARC` (*Authenticated Received Chain*) es inconsultable por su nombre.** 738.981
+  repositorios, **0/6 en plano** con `sort=stars`, cabeza de 6. **El mecanismo que sostiene el
+  reenvío autenticado no se puede inventariar por token, y esta KB no sabe su tamaño real.**
+- **`G42-6` — la plantilla de licencia no es predecible por longitud ni dentro de un mismo dueño.**
+  En `EFForg`: GPL de 35.368 B y 35.377 B (hashes distintos), Apache de 10.789 B y 10.363 B.
+  **Nunca inferir familia ni versión desde el tamaño; abrir el fichero y declarar el canal.**

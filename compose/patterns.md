@@ -1,7 +1,7 @@
 ---
 industry: technology
 region: Global
-updated: 2026-12-14
+updated: 2026-12-15
 ---
 
 # 🧩 Patrones de composición — Technology
@@ -4867,3 +4867,113 @@ un proveedor de dependencias, es un documento en obras.»**
 - 🔴 **Usar la fecha del primer commit como edad** sin comprobar si la raíz es heredada.
 - 🔴 **Escribir una fila con licencia sin verificar para llegar al mínimo de cinco.** `block/goose`
   se quedó fuera por eso. **Menos filas reales siempre ganan.**
+
+## Receta 95 — **El lazo RUA→política: cerrar el único bucle que el plano entero deja abierto** *(nueva, pase 42 — las cuatro regiones)*
+
+**Por qué existe.** Medido en este pase: de **54 + 13 repositorios** que se autodeclaran agentes de
+correo, **CERO cambian una política publicada**. Todos escanean e informan. **La decisión
+`p=none → p=quarantine → p=reject` es humana en el 100 % del plano**, y es exactamente la decisión
+que da miedo porque **mal hecha corta correo legítimo**.
+
+**Las piezas, todas verificadas por `ls-remote` y todas PERMISIVAS ⇒ el entregable puede ser
+cerrado:**
+
+| Paso | Pieza | Licencia (canal) | Qué aporta |
+|---|---|---|---|
+| 1. Ingesta | [`domainaware/parsedmarc`](https://github.com/domainaware/parsedmarc) 1.327★ | Apache-2.0 | Normaliza los informes RUA/RUF (XML) a registros consultables |
+| 2. Estado actual | [`domainaware/checkdmarc`](https://github.com/domainaware/checkdmarc) 331★ | Apache-2.0 | Lee SPF y DMARC publicados ahora mismo en DNS |
+| 3. Postura | [`globalcyberalliance/domain-security-scanner`](https://github.com/globalcyberalliance/domain-security-scanner) 186★ | Apache-2.0 | BIMI+DKIM+DMARC+SPF en una pasada |
+| 4. Verificación | [`stalwartlabs/mail-auth`](https://github.com/stalwartlabs/mail-auth) 131★ | **Apache-2.0 OR MIT** (`LICENSES/`) | Verificar firmas en Rust, sin runtime externo |
+| 5. Transporte | [`Snawoot/postfix-mta-sts-resolver`](https://github.com/Snawoot/postfix-mta-sts-resolver) 127★ | MIT | Política MTA-STS para Postfix vía socketmap |
+
+**Cómo se cablea, en concreto:**
+1. Se apunta el `rua=mailto:` del cliente a un buzón propio. **No se toca su MTA** — por eso la
+   frontera GPL/MIT del sustrato deja de importar.
+2. `parsedmarc` vuelca a Elasticsearch/OpenSearch. **Cada informe trae remitente, IP, alineación
+   SPF y alineación DKIM.**
+3. **El agente entra aquí y sólo aquí:** sobre la tabla de remitentes, agrupa por servicio
+   (facturación, marketing, CRM), marca los que **ya alinean**, y redacta la lista de los que
+   romperían si se pasa a `reject`.
+4. **La salida es un diff de registro DNS propuesto + el inventario de remitentes que lo
+   justifica.** ✅ **Un humano aprueba.** 🔴 **No se aplica automáticamente: aplicar `p=reject` con
+   un remitente legítimo sin alinear corta facturación.**
+5. `checkdmarc` se ejecuta después como verificación independiente del cambio.
+
+🥇 **Dónde se vende, con el dato detrás:** **México** — 96,2 % de precisión SPF y **16,2 %** de
+`p=reject`, el último puesto de LATAM ⇒ **la parte barata está hecha y la cara no**. **Japón** —
+rezagado en `p=reject` con el METI subiendo la exigencia por niveles. **EMEA** — NIS2/DORA piden
+**evidencia**, y este lazo la produce con fecha.
+
+## Receta 96 — **Auditar la licencia de una dependencia cuando la API dice `NONE` (y por qué `NONE` suele ser buena señal)** *(nueva, pase 42 — las cuatro regiones)*
+
+**El defecto que la motiva, medido:** de **6 repositorios de este plano que la API de GitHub informa
+como `NONE`/`NOASSERTION`, 6 de 6 tienen licencia libre identificable**, y **3 de los 6 son
+`NONE` precisamente por ser MÁS cuidadosos**: llevan un directorio `LICENSES/` conforme a
+**REUSE/SPDX** porque son multilicencia, y la API sabe leer un fichero pero no un directorio.
+
+**El procedimiento, sin ejecutar código de terceros y sin descargar el repositorio entero:**
+```sh
+git clone --filter=blob:none --no-checkout https://github.com/<dueño>/<repo> /tmp/x
+git -C /tmp/x ls-tree -r --name-only HEAD | grep -iE '^(LICENSE|LICENCE|COPYING|LICENSES/)'
+git -C /tmp/x cat-file -s HEAD:<fichero>          # longitud EN BYTES
+git -C /tmp/x cat-file blob HEAD:<fichero> | sha256sum
+```
+**Reglas de lectura, cada una nacida de un error medido en esta flota:**
+- 🔧 **Clasificar por la CLÁUSULA DE CONCESIÓN, nunca por el título.** La BSD-3 canónica contiene
+  «All rights reserved.» y **no** contiene la cadena «BSD»; una alternancia de `grep` publica
+  **PROPIETARIO** sobre una licencia libre (defecto sellado en `travel`, pasada 73).
+- 🔧 **Contar los ficheros antes de concluir.** `LICENSES/` con 2-3 ficheros ⇒ **multilicencia**;
+  si uno es `LicenseRef-*`, **hay una propietaria referenciada** (`stalwartlabs/stalwart`:
+  AGPL-3.0 + Apache-2.0 + `LicenseRef-SEL.txt`).
+- 🔧 **Devolver (familia, ALCANCE, PLURALIDAD), nunca familia sola** — la concesión puede estar
+  recortada por directorio y **ninguna API lo dice**.
+- 🔴 **Nunca inferir por longitud.** Dentro de **un solo dueño** (`EFForg`): GPL de 35.368 B y
+  35.377 B con hashes distintos, Apache de 10.789 B y 10.363 B.
+- 🔧 **Declarar el CANAL de toda longitud y todo hash** (`git cat-file` ≠ HTTP: la sustitución de
+  comandos de la shell se come el salto de línea final y cambia el hash).
+
+**Lo que sí es constante y sirve de ancla:** **CC0-1.0 = 6.555 B / `sha256₁₂ 36ffd9dc085d`**
+(idéntica en los 3 repos de `cisagov`) y la **BSD de Sendmail = 2.238 B / `sha256₁₂ fe8cfca2e2e1`**
+(idéntica en `OpenDKIM` y `OpenDMARC`). 🥇 **Una plantilla es hasheable si y sólo si su texto
+canónico no contiene ningún campo por proyecto.**
+
+## Method notes added 2026-12-15 (pase 42)
+
+🔧 **Antes de buscar una señal *ex ante* de un desenlace, comprobar a qué NIVEL de la jerarquía
+ocurre el desenlace.** Procedimiento: listar los repositorios hermanos del mismo dueño, medir la
+**ventana de sincronía** entre sus últimos commits y comprobar si el dueño es homogéneo. **Si los
+hermanos cambian de suerte en bloque (aquí: 1, 53 y 83 días), la señal buscada en el repositorio
+es de la unidad equivocada.** Código ejecutable y heredable:
+`compose/pase42_unidad_del_destino_gate.py::unidad_del_desenlace()`.
+
+🔧 **El nacimiento se lee por canal `git`, nunca por `created_at` de la API.** Discrepancia máxima
+medida en esta cohorte: **8 años y 2 meses** (`OpenDKIM`: API 2017-09-14, raíz `git` 2009-07-16).
+**Un par «del mismo día» según la API puede no existir.**
+
+🔧 **Distinguir señal AUSENTE de señal INDEFINIDA.** Si el árbol del primer commit es una
+importación (`CVSROOT/`, `trunk/`), no hay nacimiento que leer. **1 de 20 aquí.** Contarlo como
+«sin aparato» fabrica correlación.
+
+🔧 **Declarar el ORDEN de la consulta, no sólo el canal.** `dkim` da **6/6 limpio** con
+`sort=stars` y **menos** por relevancia. Una precisión de token sin su `sort` no es reproducible.
+
+## Anti-patterns added 2026-12-15 (pase 42)
+
+🔴 **Comprar una dependencia por la «calidad de su primer commit».** Medido: en 2018
+`EFForg/starttls-policy-cli` nació con **tres ficheros de prueba** y `cisagov/trustymail` con **un
+`README.md`**. **El de las pruebas está 100 % muerto; el del README commiteó en octubre de 2026.**
+
+🔴 **Filtrar dependencias por `license=NONE` «para evitar riesgo».** En este plano descarta los
+**3** proyectos que mejor documentaron su licencia (convención REUSE) y conserva los que tienen un
+`LICENSE` suelto sin pensar.
+
+🔴 **Citar «adopción de DMARC» sin unidad ni denominador.** Brasil se lee **8,9 % / 20,7 % /
+59,3 %** el mismo año, y Australia cambia el denominador a Forbes Global 2000. **Dispersión 6,7×
+sin que nadie mienta.**
+
+🔴 **Prometer a un cliente privado que «cumplirá» la BOD de CISA.** Las BOD **obligan a agencias
+federales**, no a empresas. Lo que obliga a un remitente masivo son **políticas de plataforma**
+(Google/Yahoo 2024, Microsoft 2025-05-05), que no son regulación.
+
+🔴 **Aplicar `p=reject` automáticamente desde un agente.** Un remitente legítimo sin alinear deja
+de entregar. **El agente redacta e inventaría; el humano aprueba.**

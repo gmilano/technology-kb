@@ -1,0 +1,270 @@
+{
+ "pase": 42,
+ "fecha": "2026-12-15",
+ "plano": "autenticacion del remitente de correo (SPF/DKIM/DMARC/ARC/MTA-STS/TLS-RPT/DANE/BIMI)",
+ "nominacion": "replica independiente de la nominacion de travel pasada 73, ya respondida por el pase 40 sobre RPKI",
+ "unidades_declaradas": {
+  "cohorte": "REPOSITORIOS",
+  "ventana_sincronia": "DIAS",
+  "vivo": "commit en los ultimos 365 dias",
+  "censo_de_nombres": "REPOSITORIOS (search/repositories total_count)",
+  "acreditacion": "COMMITS con correo de committer atribuible a organizacion",
+  "longitudes_y_hashes": "BYTES por canal git (cat-file), NUNCA por HTTP",
+  "no_conmensurables": [
+   "REPOSITORIOS",
+   "COMMITS",
+   "FICHEROS"
+  ]
+ },
+ "N_declarado": "arbol del PRIMER commit; tercer commit como secundario",
+ "canal_nacimiento": "git log --reverse (la API created_at queda RECHAZADA, D42-1)",
+ "cohorte": [
+  {
+   "dueno": "EFForg",
+   "nombre": "starttls-backend",
+   "raiz": "2018-02-26",
+   "ultimo": "2020-06-01",
+   "commits": 373,
+   "vivo": false,
+   "aparato": false,
+   "aparato_rutas": [],
+   "arbol_importado": false,
+   "n_ficheros_raiz": 2
+  },
+  {
+   "dueno": "EFForg",
+   "nombre": "starttls-everywhere",
+   "raiz": "2014-06-04",
+   "ultimo": "2020-05-20",
+   "commits": 288,
+   "vivo": false,
+   "aparato": false,
+   "aparato_rutas": [],
+   "arbol_importado": false,
+   "n_ficheros_raiz": 2
+  },
+  {
+   "dueno": "EFForg",
+   "nombre": "starttls-frontend",
+   "raiz": "2018-04-30",
+   "ultimo": "2020-06-01",
+   "commits": 670,
+   "vivo": false,
+   "aparato": false,
+   "aparato_rutas": [],
+   "arbol_importado": false,
+   "n_ficheros_raiz": 5
+  },
+  {
+   "dueno": "EFForg",
+   "nombre": "starttls-policy-cli",
+   "raiz": "2018-03-06",
+   "ultimo": "2019-06-14",
+   "commits": 58,
+   "vivo": false,
+   "aparato": false,
+   "aparato_rutas": [],
+   "arbol_importado": false,
+   "n_ficheros_raiz": 8
+  },
+  {
+   "dueno": "cisagov",
+   "nombre": "cyhy-mailer",
+   "raiz": "2017-11-24",
+   "ultimo": "2026-12-01",
+   "commits": 559,
+   "vivo": true,
+   "aparato": false,
+   "aparato_rutas": [],
+   "arbol_importado": false,
+   "n_ficheros_raiz": 2
+  },
+  {
+   "dueno": "cisagov",
+   "nombre": "trustymail",
+   "raiz": "2017-06-27",
+   "ultimo": "2026-10-22",
+   "commits": 1697,
+   "vivo": true,
+   "aparato": false,
+   "aparato_rutas": [],
+   "arbol_importado": false,
+   "n_ficheros_raiz": 1
+  },
+  {
+   "dueno": "cisagov",
+   "nombre": "trustymail_reporter",
+   "raiz": "2018-01-09",
+   "ultimo": "2026-12-14",
+   "commits": 1974,
+   "vivo": true,
+   "aparato": true,
+   "aparato_rutas": [
+    "Dockerfile"
+   ],
+   "arbol_importado": false,
+   "n_ficheros_raiz": 32
+  },
+  {
+   "dueno": "trusteddomainproject",
+   "nombre": "OpenARC",
+   "raiz": "2016-02-11",
+   "ultimo": "2018-09-21",
+   "commits": 132,
+   "vivo": false,
+   "aparato": false,
+   "aparato_rutas": [],
+   "arbol_importado": false,
+   "n_ficheros_raiz": 2
+  },
+  {
+   "dueno": "trusteddomainproject",
+   "nombre": "OpenDKIM",
+   "raiz": "2009-07-16",
+   "ultimo": "2018-02-25",
+   "commits": 3970,
+   "vivo": false,
+   "aparato": false,
+   "aparato_rutas": [],
+   "arbol_importado": true,
+   "n_ficheros_raiz": 9
+  },
+  {
+   "dueno": "trusteddomainproject",
+   "nombre": "OpenDMARC",
+   "raiz": "2012-02-25",
+   "ultimo": "2026-05-26",
+   "commits": 1332,
+   "vivo": true,
+   "aparato": false,
+   "aparato_rutas": [],
+   "arbol_importado": false,
+   "n_ficheros_raiz": 1
+  },
+  {
+   "dueno": "trusteddomainproject",
+   "nombre": "miltertools",
+   "raiz": "2026-05-26",
+   "ultimo": "2026-05-27",
+   "commits": 8,
+   "vivo": true,
+   "aparato": false,
+   "aparato_rutas": [],
+   "arbol_importado": false,
+   "n_ficheros_raiz": 6
+  },
+  {
+   "dueno": "domainaware",
+   "nombre": "checkdmarc-web-backend",
+   "raiz": "2025-09-13",
+   "ultimo": "2026-04-04",
+   "commits": 31,
+   "vivo": true,
+   "aparato": false,
+   "aparato_rutas": [],
+   "arbol_importado": false,
+   "n_ficheros_raiz": 3
+  },
+  {
+   "dueno": "domainaware",
+   "nombre": "checkdmarc-web-frontend",
+   "raiz": "2025-09-13",
+   "ultimo": "2026-06-26",
+   "commits": 158,
+   "vivo": true,
+   "aparato": false,
+   "aparato_rutas": [],
+   "arbol_importado": false,
+   "n_ficheros_raiz": 3
+  },
+  {
+   "dueno": "emersion",
+   "nombre": "go-dkim",
+   "raiz": "2017-01-29",
+   "ultimo": "2019-04-14",
+   "commits": 74,
+   "vivo": false,
+   "aparato": false,
+   "aparato_rutas": [],
+   "arbol_importado": false,
+   "n_ficheros_raiz": 3
+  },
+  {
+   "dueno": "emersion",
+   "nombre": "go-msgauth",
+   "raiz": "2017-01-29",
+   "ultimo": "2026-12-01",
+   "commits": 181,
+   "vivo": true,
+   "aparato": false,
+   "aparato_rutas": [],
+   "arbol_importado": false,
+   "n_ficheros_raiz": 3
+  },
+  {
+   "dueno": "internetstandards",
+   "nombre": "Internet.nl-dashboard",
+   "raiz": "2019-03-15",
+   "ultimo": "2026-12-11",
+   "commits": 1534,
+   "vivo": true,
+   "aparato": false,
+   "aparato_rutas": [],
+   "arbol_importado": false,
+   "n_ficheros_raiz": 1
+  },
+  {
+   "dueno": "internetstandards",
+   "nombre": "Internet.nl-dashboard-frontend",
+   "raiz": "2020-11-05",
+   "ultimo": "2026-12-11",
+   "commits": 493,
+   "vivo": true,
+   "aparato": true,
+   "aparato_rutas": [
+    ".travis.yml",
+    "Dockerfile"
+   ],
+   "arbol_importado": false,
+   "n_ficheros_raiz": 177
+  },
+  {
+   "dueno": "internetstandards",
+   "nombre": "Internet.nl-dashboard-server",
+   "raiz": "2019-06-10",
+   "ultimo": "2026-12-10",
+   "commits": 192,
+   "vivo": true,
+   "aparato": true,
+   "aparato_rutas": [
+    "site-modules/dashboard/files/docker-compose.yaml"
+   ],
+   "arbol_importado": false,
+   "n_ficheros_raiz": 20
+  },
+  {
+   "dueno": "stalwartlabs",
+   "nombre": "smtp-proto",
+   "raiz": "2022-12-02",
+   "ultimo": "2026-10-01",
+   "commits": 52,
+   "vivo": true,
+   "aparato": false,
+   "aparato_rutas": [],
+   "arbol_importado": false,
+   "n_ficheros_raiz": 3
+  },
+  {
+   "dueno": "stalwartlabs",
+   "nombre": "smtp-server",
+   "raiz": "2022-12-06",
+   "ultimo": "2024-10-08",
+   "commits": 97,
+   "vivo": false,
+   "aparato": false,
+   "aparato_rutas": [],
+   "arbol_importado": false,
+   "n_ficheros_raiz": 3
+  }
+ ]
+}

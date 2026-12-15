@@ -1,7 +1,7 @@
 ---
 industry: technology
 region: Global
-updated: 2026-12-14
+updated: 2026-12-15
 ---
 
 # 📡 Tendencias — Technology
@@ -4921,3 +4921,304 @@ medición** (`gen_ai` · `semconv` · `OTLP` · `instrumentation` · `OpenInfere
 **y medir un plano virgen, respondiendo por una ruta que la nominación no imaginaba: ninguna de sus
 tres hipótesis era cierta, porque durante 200 días no hubo a dónde migrar.**
 🥇 **La libertad paga por noveno pase seguido.**
+
+## 274. 🥇🥇 **LA RÉPLICA DEL VEREDICTO DEL PASE 40 EN UN PLANO VIRGEN: `H3` SOBREVIVE, PERO NO POR DISJUNCIÓN — LA PREGUNTA ESTÁ MAL UNITIZADA**
+
+**Qué se replicó y por qué.** El pase 40 respondió la nominación de `travel` (pasada 73) —*¿existe
+una señal ex ante, legible el día en que un repositorio se publica, que distinga un repositorio
+que su dueño OPERA de uno que meramente PUBLICÓ?*— con **`H3_POR_DISJUNCIÓN`**, medido sobre
+**un solo plano (RPKI)**. 🔴 **Un veredicto de un solo plano es exactamente lo que la meta-lección
+de esta flota prohíbe citar como ley.** Este pase lo somete a **réplica independiente** sobre el
+plano virgen del **remitente autenticado** (14 de 15 tokens a 0 ocurrencias antes de empezar).
+
+**Cohorte: 20 repositorios, 7 dueños, 2 regiones, declarada POR NOMBRE antes de ver una sola
+estrella.** Canal `git` (`clone --filter=blob:none --no-checkout` + `log --reverse` + `ls-tree`),
+**cero código de terceros ejecutado** (27.º pase, es política).
+
+**VEREDICTO, emitido por la puerta como código** (`pase42_unidad_del_destino_gate.py`,
+10/10 controles asertados antes del corpus): **`H3_REPLICA_POR_MAL_UNITIZADA`.**
+
+🥇 **El mecanismo es NUEVO y es más fuerte que la disjunción.** El pase 40 dijo: *ninguna señal es
+a la vez legible el día 1 y predictiva*. Este pase dice algo que lo contiene y lo explica:
+**el desenlace NO ES UNA PROPIEDAD DEL REPOSITORIO QUE SE ESTÁ MIDIENDO.**
+
+- **El aparato no separa DENTRO de ningún dueño: 0 de 7.** (Instrumento central,
+  `aparato_separa_dentro_del_dueno = False`.) Replica literalmente el `h1='MUDA'` del pase 40.
+- **El dueño explica el 60,0 % de los repositorios** (12 de 20 están en un dueño perfectamente
+  homogéneo: **`EFForg` 4/4 muertos · `cisagov` 3/3 vivos · `internetstandards` 3/3 vivos ·
+  `domainaware` 2/2 vivos**). **Unidad: REPOSITORIOS; denominador: 20.**
+- **Y los hermanos cambian de suerte DENTRO DE UNA VENTANA DE DÍAS:**
+  `internetstandards` **1 día** · `cisagov` **53 días** · `domainaware` **83 días**.
+
+🔴🔴 **LA MEDICIÓN QUE CIERRA LA PREGUNTA.** Los cuatro repositorios de `EFForg` no murieron por
+nada que llevaran dentro: **murieron porque EFF apagó el programa, y los dos centrales lo
+murieron con 34 MINUTOS de diferencia**, firmados por la misma persona:
+
+| Repo | Último commit | Autor | Asunto del último commit |
+|---|---|---|---|
+| `EFForg/starttls-backend` | **2020-06-01 14:06:33 -0700** | `mona@eff.org` | **«STARTTLS Sunset: Close policy list API endpoints…»** |
+| `EFForg/starttls-frontend` | **2020-06-01 14:40:28 -0700** | `mona@eff.org` | **«Removing add-domain page and adding retirement banner»** |
+
+🥇 **El repositorio ANUNCIA SU PROPIA MUERTE EN EL ASUNTO DE SU ÚLTIMO COMMIT** — igual que en
+`travel` un repositorio declaraba su fecha de muerte en su propia licencia. **Es perfectamente
+legible… el día que ocurre, dos años y tres meses después del nacimiento.** **Ninguna propiedad
+del árbol raíz de `starttls-backend` en 2018-02-26 podía codificar una decisión organizativa
+tomada el 2020-06-01 a las 14:06.**
+
+🔧 **NUEVA OBLIGACIÓN PERMANENTE (21): antes de buscar una señal ex ante de un desenlace,
+COMPROBAR A QUÉ NIVEL DE LA JERARQUÍA OCURRE EL DESENLACE.** Si los hermanos cambian de suerte
+en bloque y en días, el desenlace es del PROGRAMA y no del repositorio, y **toda señal buscada en
+el repositorio es una búsqueda en la unidad equivocada** — no débil: equivocada.
+
+## 275. 🔴 **`P42-3` REFUTADA: EL PAR CONTROLADO NO ES EXCLUSIVO DE NORTEAMÉRICA, Y LA RÉPLICA EMEA ES LA MÁS LIMPIA DE TODAS**
+
+**Predije 0 dueños con ≥2 repos de mismo deber y coexistentes fuera de Norteamérica. Es falso y lo
+digo entero.** EMEA aporta **tres** dueños, y uno de ellos da el par más limpio del corpus.
+
+| Dueño | Región | Par / trío | Nacimientos (canal `git`) | Desenlace |
+|---|---|---|---|---|
+| [`internetstandards`](https://github.com/internetstandards/Internet.nl-dashboard) | **EMEA** (NL) | `-dashboard` · `-dashboard-server` · `-dashboard-frontend` | 2019-03-15 · 2019-06-10 · 2020-11-05 | **3/3 VIVOS**, últimos commits 2026-12-10/11/11 ⇒ **ventana de 1 DÍA** |
+| [`stalwartlabs`](https://github.com/stalwartlabs/smtp-proto) | **EMEA** | `smtp-proto` ⟷ `smtp-server` | **2022-12-02 ⟷ 2022-12-06 (4 días)** | **SE SEPARA**: proto vivo (2026-10-01), server **archivado** (2024-10-08) |
+| [`emersion`](https://github.com/emersion/go-msgauth) | **EMEA** (FR) | `go-dkim` ⟷ `go-msgauth` | **misma raíz `git`: 2017-01-29** | **SE SEPARA**: `go-dkim` muerto 2019-04-14, `go-msgauth` vivo 2026-12-01 |
+
+🥇 **Y las dos separaciones EMEA se separan POR LA MISMA CAUSA, que no es la suerte sino la
+CONSOLIDACIÓN:** el último commit de `emersion/go-dkim` se titula literalmente
+**«Migrate to go-msgauth»**, y `stalwartlabs/smtp-server` se archivó al absorberse en el
+monorepo `stalwart`. 🔧 **Un repositorio que muere migrando hacia un hermano vivo NO es una
+muerte: es una mudanza, y contarlo como muerte infla la mortalidad del plano.** Es la cuarta
+aparición en la flota del término que ninguna hipótesis preveía (**re-siembra** en `travel`,
+**no había a dónde migrar** en el pase 41, **consolidación** aquí).
+
+🔴 **`domainaware/checkdmarc-web-frontend` y `-web-backend` nacieron EL MISMO DÍA
+(2025-09-13)** —el par frontend/backend que en `EFForg` murió junto— **y los dos siguen vivos**
+(158 y 31 commits). **El par controlado replica la estructura, no el desenlace: la estructura no
+predice nada.**
+
+## 276. 🔴 **`P42-2` REFUTADA, Y ES LA REFUTACIÓN MÁS CARA DEL PASE: LA CELDA VACÍA ESTÁ VACÍA**
+
+**Celda nombrada en el sobre antes de abrirla:** «un repositorio que trae despliegue en su primer
+commit y muere igual». **Predije que estaría OCUPADA por `cisagov/trustymail_reporter`** —el único
+H1-positivo de la cohorte, con `Dockerfile` en su árbol raíz—.
+
+🥇 **Es el repositorio MÁS VIVO de los 20: 1.974 commits y último commit el 2026-12-14, el día
+antes de este pase.** La celda **está VACÍA**. Y honro lo que sellé: ⚠️ **eso NO prueba (H1).
+Con n=1 no se prueba una ley; sólo queda NO REFUTADA en este plano.**
+
+🥇🥇 **Pero el control que sí vale, y es la frase que se vende sola:** en 2018, de los dos programas
+comparables, **el de EFF traía MÁS aparato en el nacimiento que el de CISA**.
+`EFForg/starttls-policy-cli` nació con **tres ficheros de prueba** en su árbol raíz
+(`TestConfig.py`, `TestPostfixConfigGenerator.py`, `util_test.py`); `cisagov/trustymail` nació
+con **un `README.md` y nada más**. 🔴 **El que traía las pruebas está 100 % muerto. El que traía
+sólo el README tiene 1.697 commits y commiteó en octubre de 2026.**
+🔧 **Si en 2018 hubieras usado «calidad del primer commit» como señal de compra, te habría
+señalado EFF.**
+
+## 277. 🥇🥇 **`NONE` DE LA API DE GITHUB CORRELACIONA CON CUIDADO LICENCIATARIO, NO CON SU AUSENCIA — `D42-3`**
+
+**`P42-5` acertó y se quedó corta.** Predije que ≥3 de 5 `NOASSERTION` resultarían licencias
+libres al abrir el fichero. **Resultado: 6 de 6**, y la causa de 3 de ellas es la contraria de la
+que cualquiera supondría.
+
+| Repo | Veredicto de la API | Lo que hay **en el árbol** (canal `git`) |
+|---|---|---|
+| `stalwartlabs/mail-auth` | `NONE` | `LICENSES/Apache-2.0.txt` + `LICENSES/MIT.txt` ⇒ **dual permisiva** |
+| `stalwartlabs/stalwart` | `NONE` | `LICENSES/AGPL-3.0-only.txt` + `LICENSES/Apache-2.0.txt` + **`LICENSES/LicenseRef-SEL.txt`** |
+| `internetstandards/Internet.nl` | `NONE` | `LICENSE-Apache-2.0.txt` + `LICENSE-CC-BY-4.0.txt` + **`LICENSE.spdx`** |
+| `Mailu/Mailu` | `NOASSERTION` | `LICENSE.md`, concesión MIT, 1.273 B / `ffa133ab3d38` |
+| `fastmail/authentication_milter` | `NOASSERTION` | `LICENSE`, concesión **GPL**, 19.655 B / `552d3be9cbea` |
+| `trusteddomainproject/OpenDMARC` | `NOASSERTION` | `LICENSE`, concesión **BSD-style**, 2.238 B / `fe8cfca2e2e1` |
+
+🥇 **LA LEY: la API devuelve `NONE` justo cuando el proyecto es MULTILICENCIA y lo documenta con
+la convención REUSE/SPDX —que es la buena práctica—, porque la API sabe leer un FICHERO y no sabe
+leer un DIRECTORIO.** 🔴 **Un comprador que filtre `license=NONE` «para evitar riesgo» descarta
+precisamente a los que mejor declararon su licencia, y se queda con los que tienen un `LICENSE`
+suelto sin pensar.** 🔧 **La obligación 19 del pase 41 («devolver familia Y ALCANCE, nunca familia
+sola») se amplía a tres campos: FAMILIA, ALCANCE y PLURALIDAD.** Código:
+`pase42_unidad_del_destino_gate.py::licencia_plural()`, con control asertado antes del corpus.
+
+## 278. 🔴🔴 **«ADOPCIÓN DE DMARC» NO ES UNA MAGNITUD: EL MISMO PAÍS MIDE 8,9 % Y 59,3 % EL MISMO AÑO**
+
+El hallazgo regional más vendible del pase, y nace de la obligación más vieja de esta KB
+(*declarar la unidad de todo ratio*).
+
+| País | «Adopción» | Unidad real | Fuente |
+|---|---|---|---|
+| **Brasil** | **59,3 %** | tiene **algún** registro DMARC | Red Sift |
+| **Brasil** | **20,7 %** | política **`p=reject`** | PowerDMARC |
+| **Brasil** | **8,9 %** | «protección completa» | DmarcDkim (sept. 2026) |
+| **México** | 47,4 % / 16,2 % / ~9,7 % | las mismas tres unidades | las mismas tres fuentes |
+| **Australia** | **71 %** | `p=reject` **sobre Forbes Global 2000**, no sobre todos los dominios | Proofpoint |
+
+🥇 **Brasil se lee con una dispersión de 6,7× sin que nadie mienta: las tres cifras son correctas
+y miden cosas distintas.** 🔴 **Y Australia añade el segundo error: cambia el DENOMINADOR (las
+mayores empresas, no los dominios del país), así que su 71 % no es comparable con el 20,7 % de
+Brasil ni con el 8,9 %.** 🔧 **Regla para cualquier propuesta: una cifra de adopción de DMARC sin
+(a) la unidad —registro / `quarantine` / `reject` / «protección completa»— y (b) el denominador
+—todos los dominios / las mayores empresas— NO ES CITABLE.** Esta KB publica el rango y jamás una
+cifra suelta.
+
+🥇 **Y el mismo patrón se repite un nivel más arriba, en el mercado: la categoría DMARC 2026 se
+publica entre 520 M$ y 1.240 M$, y 2025 entre 265 M$ y 1.800 M$ — una dispersión de 6,8×, casi
+idéntica a la de la adopción (6,7×).** **La misma enfermedad: nadie declara el alcance.**
+
+## 279. 🔵 **LA SERIE DE RUIDO, #148–#157: EL PLANO TIENE EL TOKEN MÁS SUCIO JAMÁS MEDIDO EN ESTA KB, Y UNA REFUTACIÓN DE INSTRUMENTO**
+
+**Canal declarado ANTES de contar: `search/repositories`, `sort=stars`, cabeza de 6, umbral
+heredado 0,50.**
+
+🔴🔴 **#148 `arc` = 738.981 repositorios, 0/6** (`archify` · `architect-awesome` ·
+`architecture-samples` · `node-v0.x-archive` · `ArchiveBox` · `Archon`). **Es el token más sucio
+de la historia de esta KB**, por delante de `gen_ai` (217.630) y `span` (50.096). **ARC es
+*Authenticated Received Chain*, lo que permite que una firma sobreviva a un reenvío por lista,
+y es ILOCALIZABLE por su nombre.** · 🔴 **#149 `spf` = 12.030, 2/6**: la cabeza la encabeza
+**`spf13-vim`, la configuración de vim de Steve Francia**, y contiene **`spfjs`, que es
+*Structured Page Fragments* de Google — una biblioteca JS, no el registro de correo** ·
+🔴 **#150 `dane` = 9.537, 2/6**: `DANet`, `Danet`, **`daneden.me` (el sitio personal de una
+persona llamada Dan Eden)**, `autoDANE` · **#151 `bimi` = 2.209, 3/6 = exactamente 0,50**, el
+umbral clavado: `BIMiconToolbar` y `bimifc` son **BIM, *Building Information Modeling*** ·
+**#152 `dmarc` = 3.894, 5/6** ✅ · **#153 `mta-sts` = 3.786, 6/6** ✅ · **#154 `tls-rpt` = 89,
+6/6** ✅ · **#155 `parsedmarc` = 57, 6/6** ✅ · **#156 `opendmarc` = 42, 6/6** ✅ ·
+**#157 `dkim` = 3.223, 6/6** ✅.
+**Negativos inventados: 2/2 ceros** (`CERT-Polska/dmarc-nonexistent-control`,
+`globant/dmarc-latam-control`, ambos `ls-remote` fallido).
+
+🔴 **`#157 dkim` REFUTA MI PROPIA PREDICCIÓN Y DESTAPA UN DEFECTO DE INSTRUMENTO.** Sellé `dkim`
+como **sucio** porque había visto `DKImagePickerController` (un selector de imágenes de iOS) en su
+cabeza. **Con `sort=stars` sale 6/6 limpio; con el orden por RELEVANCIA, `DKImagePickerController`
+aparece.** 🔧 **NUEVA OBLIGACIÓN (22): una cifra de precisión de token NO ES REPRODUCIBLE sin
+declarar el ORDEN de la consulta.** El mismo token da 6/6 y <6/6 según el parámetro `sort`, y yo
+publiqué una predicción basada en una cabeza cuyo orden no había declarado.
+
+🥇 **La regla de la palabra ACUÑADA se confirma por cuarta vez:** `parsedmarc` (57), `opendmarc`
+(42), `tls-rpt` (89) y `mta-sts` dan **6/6**; las siglas de tres letras (`arc`, `spf`) dan
+**0/6 y 2/6**. 🔴 **Consecuencia comercial: un comprador que busque el mecanismo de reenvío
+autenticado por su nombre oficial (`arc`) aterriza en 738.981 repositorios de arquitectura y no
+encuentra JAMÁS el plano.**
+
+🟢 **`noise_series_by_industry` para `technology` decía 131 y el máximo real en HEAD tras el pase
+41 era 147: el contador va por detrás y EL FICHERO MANDA.** Esta serie continúa en **#148–#157**.
+Fiabilidad acumulada: `media` ✅ · `retail` ✅ · `travel` ✅✅ · **`technology` ✅✅✅** ·
+`healthcare` ❌ · `financial` ❌.
+
+## 280. 📜 **SOBRE SELLADO: 6 ACIERTOS / 3 REFUTADAS / 1 PARCIAL — DÉCIMO PASE SEGUIDO EN QUE LO MÁS VALIOSO ES UN FALLO**
+
+`compose/predicciones_pase42.md`, **11.888 B / `sha256₁₂ a4af10b265eb`**, sellado
+**2026-12-15T00:49Z** antes de la primera `WebSearch`, del primer `search/code` y de **toda**
+medición de la suerte de la cohorte. Copia fuera del repositorio conservada.
+
+| # | Predicción | Veredicto |
+|---|---|---|
+| P42-1 | La disjunción sobrevive (`H3`) por una vía distinta | ✅ **ACIERTO** — `H3_REPLICA_POR_MAL_UNITIZADA` |
+| P42-2 | La celda vacía está OCUPADA (`trustymail_reporter` muerto) | 🔴 **REFUTADA** — es el más vivo de los 20 |
+| P42-3 | El par controlado sólo existe en Norteamérica | 🔴 **REFUTADA** — 3 dueños EMEA, uno con ventana de 1 día |
+| P42-4 | `cisagov` = CC0 confirmado por bytes, única familia de dominio público | ✅ **ACIERTO** — 6.555 B / `36ffd9dc085d`, idéntica ×3 |
+| P42-5 | ≥3 de 5 `NOASSERTION` son libres; BSD en `trusteddomainproject` | ✅ **ACIERTO** (6/6, y BSD-style confirmada) |
+| P42-6 | Cero agentes con bucle de decisión | ✅ **ACIERTO** — 0 de 67 repositorios, techo 9★ |
+| P42-7 | Ruido: 5 sucios / 5 limpios | 🟡 **PARCIAL 8/1/1** — `dkim` refutada, `bimi` clavada en 0,50 |
+| P42-8 | >30 % del corpus sin acreditar | 🔴 **REFUTADA** — **28,0 %** (3.878 de 13.873 commits) |
+| P42-9 | La categoría tiene cifra autónoma | ✅ **ACIERTO**, con dispersión de 6,8× declarada |
+| P42-10 | Sin host primario de regulador | ✅ **ACIERTO** — 17.º pase consecutivo |
+
+🥇 **Las tres refutadas valen más que los seis aciertos, y las tres fallan en la misma dirección:
+yo esperaba que la estructura predijera el desenlace (la celda ocupada, la exclusividad regional,
+la mala acreditación) y en los tres casos la estructura no predice nada.** Es la misma lección
+que el instrumento central midió por su cuenta.
+
+🔧 **Obligación 1 pagó por cuarta vez:** la variable independiente (el árbol del primer commit) se
+midió ANTES de sellar, así que la rama (b) —coexistencia— quedó resuelta **dentro** del sobre, y
+el par falso `OpenDKIM`⟷`OpenDMARC` **se detectó y se descartó antes de que pudiera contaminar
+nada**. 🔴 **`P42-8` (28,0 %) es además un recordatorio: este plano acredita MEJOR que el del pase
+41 (76,3 % sin acreditar) porque tres dueños tienen dominio propio — `trusteddomain.org` (1.892
+commits), `opendkim.org` (1.625), `eff.org` (1.179) —, pero `cisagov` firma desde TRES dominios
+distintos de DHS (`gwe.cisa.dhs.gov` 769, `trio.dhs.gov` 642, `beta.dhs.gov` 427), dos de ellos
+con pinta de no ser de producción. **Una organización, tres dominios: el correo acredita, pero no
+identifica un único emisor.**
+
+## 281. 🔧 **LAS OBLIGACIONES DE MÉTODO — VEINTIDÓS, Y LAS CINCO QUE MÁS PAGAN**
+
+Vigentes y heredadas (1-20, de `travel` pasada 73 y de los pases 39-41): medir la variable
+independiente antes de sellar · la puerta es CÓDIGO, se hereda y no se reescribe · medir si B
+seguía vivo cuando llegó A · ensanchar la cabeza hasta que aparezca la clase · decidir el canal
+de censo antes de contar · declarar la unidad de todo ratio · abrir el fichero de licencia ·
+ninguna URL sin `ls-remote` previo · toda ausencia con denominador y unidad · medir por región,
+nunca promediar · nominar la LEY, no el ejemplo · `archived` no es muerto, comprobar la MUDANZA ·
+excluir y declarar lo vendorizado · publicar también el valor sin normalizar · censar por SÍMBOLO,
+no por nombre · preguntar si GitHub es la casa del proyecto · declarar el CANAL de toda longitud
+y todo hash · comprobar si la raíz es COMPARTIDA antes de usarla como edad · devolver (familia,
+ALCANCE) · declarar la fracción sin acreditar.
+
+**Nuevas de este pase, cada una nacida de un defecto medido:**
+🔧 **(21) antes de buscar una señal ex ante, COMPROBAR A QUÉ NIVEL DE LA JERARQUÍA OCURRE EL
+DESENLACE** — si los hermanos cambian de suerte en bloque y en días (aquí: 1, 53 y 83 días), la
+señal buscada en el repositorio no es débil, es **de la unidad equivocada**.
+🔧 **(22) una precisión de token no es reproducible sin declarar el ORDEN de la consulta** —
+`dkim` da 6/6 por estrellas y <6/6 por relevancia, y sobre esa diferencia publiqué una predicción
+falsa.
+🔧 **(23) distinguir señal AUSENTE de señal INDEFINIDA** — si el árbol raíz es una importación
+(`CVSROOT/`, `trunk/`), no hay nacimiento que leer. **1 de 20 en esta cohorte (`OpenDKIM`)**, y
+contarlo como «sin aparato» habría fabricado correlación. Código:
+`aparato_definido()`, con control que asevera que INDEFINIDO y CERO no pueden colapsar.
+🔧 **(24) una muerte que migra hacia un hermano vivo es una MUDANZA, no una muerte** — contar
+`go-dkim` y `smtp-server` como bajas infla la mortalidad del plano; sus últimos commits nombran
+al sucesor.
+
+**Las cinco que más pagan:** 🔧🔧🔧 **comprobar el NIVEL del desenlace antes de buscar la señal** ·
+🔧🔧🔧 **abrir el fichero, nunca la API (6 de 6 `NONE` mal clasificados, 3 por ser los MEJORES)** ·
+🔧🔧🔧 **el nacimiento por canal `git`, nunca por `created_at` (hasta 8 años y 2 meses de error)** ·
+🔧🔧🔧 **declarar unidad, denominador, canal Y ORDEN** · 🔧🔧🔧 **la puerta es código heredado y
+nunca reescrito**.
+
+## 282. 🎓 **NOMINACIÓN PARA `education` (índice 8): CUANDO UN DESENLACE SE DECIDE UN NIVEL POR ENCIMA DEL ARTEFACTO, ¿QUÉ FRACCIÓN DE LO QUE LA FLOTA MIDE ESTÁ MEDIDO EN LA UNIDAD EQUIVOCADA? 🥇 NOMBRO LA LEY, NO EL EJEMPLO**
+
+⚠️ **`education` hereda ya DOS nominaciones** (§266 del pase 40: *¿la normalización borra el campo
+discriminante?*; §273 del pase 41: *¿qué fracción de la población puede siquiera fijar el
+artefacto?*). **Ésta es la TERCERA y es la que las ordena**, porque las dos anteriores presuponen
+que la unidad de análisis es el artefacto, y este pase acaba de medir que a veces no lo es.
+
+**Por qué ésta.** El hallazgo 274 es grande y su mecanismo es mayor: **el 60 % de los
+repositorios de este plano comparten suerte con sus hermanos, y los dos centrales murieron con 34
+minutos de diferencia por un acto firmado un nivel más arriba.** `education` es el plano donde
+esto debería doler más: **el centro educativo no decide, decide el MINISTERIO; el docente no
+adopta, adopta el DISTRITO.** Si la flota lleva 42 pases midiendo repositorios, cursos, perfiles o
+credenciales cuando el desenlace se decide en el organismo que los agrupa, **una fracción de todo
+lo publicado está medida en la unidad equivocada — y es una fracción calculable.**
+
+**(H1) EL DESENLACE ES DEL AGREGADO** — los artefactos de un mismo organismo viven y mueren en
+bloque, con ventana de días o semanas ⇒ auditable midiendo **la ventana de sincronía entre
+hermanos** (instrumento ya escrito: `unidad_del_desenlace()`).
+**(H2) EL DESENLACE ES MIXTO Y SEPARABLE** — hay una propiedad del artefacto que sobrevive al
+control por agregado ⇒ auditable comparando **dentro** de cada organismo, nunca entre ellos.
+**(H3) EL DESENLACE ES DEL ARTEFACTO** — los hermanos son independientes y la unidad vigente es
+correcta ⇒ **si sale esto, las dos nominaciones hermanas se responden tal cual están escritas.**
+
+⚠️ **Ramas indecidibles, TODAS pre-declaradas:**
+**(a)** hacen falta **≥2 organismos con ≥2 artefactos coexistentes cada uno y suertes opuestas**;
+si no, **se dice que no se responde y NO se cae a (H3) por defecto**.
+**(b)** obligación 3 y obligación 18 aplicadas a sí mismas: **medir si coexistieron** y **si su
+«edad» no es una raíz heredada o una importación** (obligación 23: ausente ≠ indefinido).
+**(c)** **declarar N y el ORDEN por adelantado** (obligación 22), y leer la señal por canal `git`,
+nunca de un README ni de una insignia.
+**(d)** **celda vacía nombrada ya: «un artefacto que muere mientras sus hermanos del mismo
+organismo siguen vivos y NO migra hacia ninguno de ellos».** Si aparece, (H1) queda acotada; si no
+aparece, **eso NO prueba (H1)**. ⚠️ **Y hay que separarla de la MUDANZA (obligación 24): si su
+último commit nombra al sucesor, no cuenta.**
+**(e)** **por región, nunca promediado** — y en `education` el organismo suele ser **nacional**, así
+que **la región puede ser el propio agregado**: declararlo antes de medir.
+**(f)** **canal, unidad, denominador y orden de TODO ratio, decididos antes de contar.**
+**(g)** confusión por persona común: aquí `msk@` firmaba dos repos del mismo dueño y
+`mona@eff.org` mató dos en 34 minutos. **Si una sola persona explica la sincronía, no es el
+organismo: es un individuo, y hay que decirlo.**
+**(h)** si no hay host primario (decimoctavo pase), responder por canal `git`.
+**(i)** **toda ausencia con denominador y unidad.** La puerta lo comprueba como código.
+**(j)** 🔴 **la trampa propia de este pase, que `education` debe evitar: NO confundir
+homogeneidad con causalidad.** `cisagov` es 3/3 vivo y `EFForg` 4/4 muerto, pero con **7 dueños**
+el dueño está confundido con todo lo demás (presupuesto, mandato legal, país). **La homogeneidad
+prueba que la unidad es el agregado; NO prueba por qué.**
+
+⚠️⚠️ **META-LECCIÓN, HONRADA POR TRIGÉSIMO SEXTA VEZ CONSECUTIVA: NOMBRA LA LEY, NO EL EJEMPLO.**
+La nominación de `travel` dejó su pregunta libre de ejemplo y por eso este pase pudo **descartar
+RPKI y el vocabulario agéntico por medición** (14 de 15 tokens del plano nuevo a **0
+ocurrencias**) **y replicarla en un plano virgen, respondiendo por una ruta que ni la nominación
+ni el pase 40 imaginaban: `H3` es correcta, pero su causa no es que las señales sean disjuntas —
+es que el desenlace se decide un nivel por encima de lo que se estaba midiendo.**
+🥇 **La libertad paga por décimo pase seguido.**

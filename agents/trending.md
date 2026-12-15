@@ -1,8 +1,42 @@
 ---
 industry: technology
 region: Global
-updated: 2026-12-14
+updated: 2026-12-15
 ---
+
+## 2026-12-15 — pase 42 — **el plano de la AUTENTICACIÓN DEL REMITENTE DE CORREO: la capa agéntica existe por primera vez en este plano, y su techo es 9 ESTRELLAS contra un sustrato de 17.037**
+
+**Plano nuevo y virgen** (14 de 15 tokens a **0 ocurrencias** en esta KB antes de este pase:
+`DMARC` · `DKIM` · `SPF` · `BIMI` · `DANE` · `MTA-STS` · `TLS-RPT` · `parsedmarc` · `opendmarc` ·
+`rspamd` · `postfix` · `ARC-Seal` · `bulk sender` · `p=reject`).
+
+🥇 **LO NUEVO DE ESTA SEMANA, Y ES UNA PRIMERA VEZ: este plano YA TIENE capa agéntica.** Los
+cuatro pases anteriores de esta KB publicaron **CERO agentes**. Aquí hay algo, y lo que hay es
+**MCP**, no agentes: servidores que **exponen el escaneo a un asistente**, sin bucle de decisión.
+
+| Repo | ★ | Licencia (canal) | Qué hace | Bucle de decisión |
+|---|---|---|---|---|
+| [`MadaBurns/bv-mcp`](https://github.com/MadaBurns/bv-mcp) | 9 | NOASSERTION (API) | Escaneo de DNS, autenticación de correo, TLS y exposición **para agentes** | **NO** — escanea e informa |
+| [`dnsdoctor/claude-plugin`](https://github.com/dnsdoctor/claude-plugin) | 3 | Apache-2.0 | Servidor MCP + plugin de Claude Code: «scan, fix» sobre registros DNS | **NO** — propone, no aplica |
+| [`truespar/sentio`](https://github.com/truespar/sentio) | 295 | NOASSERTION (API) | API de bandeja de entrada **para agentes de IA** (una bandeja por agente) | **NO** — es transporte, otro deber |
+
+🔴 **El techo de la capa que de verdad toca la política del plano es 9★** (`bv-mcp`); `sentio`
+tiene 295★ pero **es otro deber** (dar buzón a un agente, no decidir una política de correo).
+🥇🥇 **Contra el sustrato sobre el que se montaría —
+[`postalserver/postal`](https://github.com/postalserver/postal) **17.037★** — la razón es
+**1.893×, tres órdenes de magnitud y media.** ⚠️ **Unidad declarada: ESTRELLAS; y estrellas de
+repositorios de DEBERES DISTINTOS no son conmensurables, por eso doy la razón y no un ranking.**
+Esto **REPLICA en plano virgen** el hallazgo del pase 34 («el despliegue va de tres a cinco
+órdenes de magnitud por delante de su capa agéntica»).
+
+🔧 **Y la ausencia, con denominador y unidad (obligación 9):** de **54 repositorios** que
+devuelve `dmarc agent ai` y **13** que devuelve `email authentication llm agent`,
+**CERO contienen un bucle que cambie `p=none` → `p=reject`.** Lo que existe son
+**analizadores de informes** y **escáneres**. La decisión sigue siendo humana en el 100 % del
+plano medido. **Unidad: repositorios con bucle de decisión; denominador: 54 y 13.**
+
+⚠️ **Dos de los tres de la tabla llevan `NOASSERTION`, que en este pase ha demostrado NO significar
+«sin licencia» — ver §277. No los descarto por eso, pero tampoco los embarco sin abrir el fichero.**
 
 ## 2026-12-14 — pase 41: **la nominación se responde con un CUARTO término que ninguna de sus tres hipótesis podía expresar: nadie decidió la migración, porque durante 200 días no había a dónde migrar**
 

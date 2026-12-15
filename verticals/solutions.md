@@ -1,7 +1,7 @@
 ---
 industry: technology
 region: Global
-updated: 2026-12-14
+updated: 2026-12-15
 ---
 
 # 🏭 Verticales de partida — Technology
@@ -1485,3 +1485,37 @@ y **para quien importe `ee/` esa respuesta es FALSA**.
   sobre código, **sin concesión de patentes**) y `langgenius/dify` (**Apache-2.0 modificada con
   condiciones añadidas**). Ambos con decenas de miles de estrellas, ambos citados a diario como
   «open source» sin matiz.
+
+## Pase 42 (2026-12-15) — **las plataformas reales del correo autenticado: el sustrato pesa 54.000★ y es COPYLEFT casi entero, con UNA excepción MIT de 17.037★**
+
+**Verticales reales, al estilo Odoo/OpenMRS/Moodle: sistemas que un cliente ya opera y sobre los
+que un estudio monta la capa de IA. Todas verificadas por `ls-remote`.**
+
+| Plataforma | Repo | ★ | Licencia | Alcance | ¿Se puede cerrar encima? |
+|---|---|---|---|---|---|
+| **mailcow** | [`mailcow/mailcow-dockerized`](https://github.com/mailcow/mailcow-dockerized) | 13.934 | GPL-3.0 | Suite completa (SOGo: webmail, calendario, contactos) | 🔴 **No sin abrir** |
+| **Stalwart** | [`stalwartlabs/stalwart`](https://github.com/stalwartlabs/stalwart) | 16.926 | **AGPL-3.0 + Apache-2.0 + `LicenseRef-SEL`** | Servidor todo-en-uno; **parte de la función es de pago** | 🔴 **No: alcance recortado** |
+| **Postal** | [`postalserver/postal`](https://github.com/postalserver/postal) | 17.037 | **MIT** | **Sólo envío** (alternativa a Mailgun/SendGrid): sin buzones ni webmail | ✅ **Sí** |
+| **Mailu** | [`Mailu/Mailu`](https://github.com/Mailu/Mailu) | 7.661 | **MIT** (1.273 B / `ffa133ab3d38`, canal `git`) | Servidor como imágenes Docker, con Roundcube/SnappyMail | ✅ **Sí** |
+| **maddy** | [`foxcpp/maddy`](https://github.com/foxcpp/maddy) | 6.149 | GPL-3.0 | Servidor componible en un solo binario | 🔴 **No sin abrir** |
+| **Internet.nl** | [`internetstandards/Internet.nl`](https://github.com/internetstandards/Internet.nl) | 249 | Apache-2.0 + CC-BY-4.0 | Banco de pruebas de conformidad **operado por el Estado (NL)** | ✅ **Sí (código)** |
+
+🥇 **LA FRONTERA DE LICENCIA DEL PLANO, dibujada por bytes y no por opinión: los dos sustratos
+MÁS grandes se reparten los dos lados.** `postalserver/postal` (17.037★) es **MIT** y
+`stalwartlabs/stalwart` (16.926★) es **AGPL + una referencia propietaria SPDX** — **111 estrellas
+de diferencia y dos mundos jurídicos distintos.** 🔧 **La consecuencia comercial es directa: para
+un producto cerrado de cliente, el sustrato por defecto de este plano es `postal`, no el más
+estrellado por relevancia.**
+
+🔴 **`stalwart` merece la advertencia completa, porque es el caso que la obligación 19 del pase 41
+predijo:** su directorio `LICENSES/` contiene **tres** ficheros —`AGPL-3.0-only.txt`,
+`Apache-2.0.txt` y **`LicenseRef-SEL.txt`** (Stalwart Enterprise License)—. **Una concesión libre
+que convive con una propietaria referenciada por SPDX no es una licencia: es un MAPA de
+licencias, y hay que leer QUÉ DIRECTORIO cubre cada una antes de embarcar.** La API de GitHub
+devuelve `NONE` para este repositorio.
+
+🔧 **La receta de vertical que de verdad se vende**, y es la única que no exige tocar el servidor:
+el cliente **no cambia de MTA**. Se le deja mailcow/Stalwart/Exchange donde está y se monta al
+lado el lazo **RUA → `parsedmarc` → almacén → agente que redacta el cambio de política**. ✅
+**Nada de eso toca código GPL, así que la frontera de licencia deja de importar.** Desarrollada
+como receta 95 en `compose/patterns.md`.
