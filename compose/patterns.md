@@ -4745,3 +4745,125 @@ obligadas, la métrica barata mide a la parte a la que le sale barato cumplir.**
 va al 72,8 % global y la validación se queda en el 26,6 %: **publicar un ROA es un formulario;
 filtrar es arriesgarse a cortarle el servicio a un cliente.**
 
+
+## Receta 92 — **La decisión de `schema_url` del día uno: emitir el nombre, NO fijar la dirección** *(nueva, pase 41 — las cuatro regiones)*
+
+**Problema que resuelve.** Un cliente quiere observabilidad de agentes y pregunta si adoptar «las
+convenciones de OpenTelemetry». La respuesta correcta tiene dos mitades y **casi nadie separa las
+dos**, porque el nombre del atributo es idéntico a los dos lados de la mudanza del 2026-05-05.
+
+**Qué se monta, con repos y licencias reales:**
+
+1. **Emite los nombres** — `gen_ai.system`, `gen_ai.operation.name`, `gen_ai.invoke_agent`,
+   `gen_ai.evaluation.result`. Son estables **como cadenas** y los tres instrumentadores mayores ya
+   los emiten (**31 · 29 · 12 ficheros**).
+   - Python/genérico: `github.com/traceloop/openllmetry` (Apache-2.0, 11.356 B / `43070e2d4e53`)
+   - Python/evaluación: `github.com/Arize-ai/openinference` (Apache-2.0, mismo hash)
+   - Sin tocar el código del agente: `github.com/open-telemetry/opentelemetry-ebpf-instrumentation`
+     (Apache-2.0, 652★)
+   - Pasarela: `github.com/agentgateway/agentgateway` (Apache-2.0, 11.309 B / `e404eaa16805`)
+2. 🔴 **NO fijes todavía el `schema_url` nuevo.** La dirección destino manda fijar
+   `https://opentelemetry.io/schemas/semconv-genai-dev/0.2.0-unreleased`: **`-dev` en la ruta y
+   `-unreleased` en la versión**, con **1 sola etiqueta** (`v0.1.0`, 2026-11-21) y
+   **`stability: development` en 279 de 279** atributos del modelo.
+3. **Deja el punto de cambio aislado en UNA constante.** Una sola línea en un módulo de
+   configuración, no esparcida por cada instrumentación. Cuando el destino publique una identidad
+   sin `-dev`, el cambio es de un carácter.
+4. **Genera, no escribas a mano.** `github.com/open-telemetry/weaver` (Apache-2.0, 555★) convierte
+   el modelo YAML en código y documentación: cuando el modelo se mueva, se regenera.
+
+**Cómo se cablea, en una frase:** el agente emite atributos `gen_ai.*` vía `openllmetry` o
+`openinference`; el colector los recibe por OTLP; **el `schema_url` queda en una constante propia
+del cliente, apuntando hoy a la versión del repositorio de ORIGEN**, y la migración es un cambio de
+configuración el día que el destino deje de marcarse a sí mismo como provisional.
+
+**Por qué es defendible ante un comité:** no es una opinión. **279 de 279 atributos declaran
+`development`** y la propia URL de esquema contiene su provisionalidad. **Se puede leer en treinta
+segundos con `git grep`.**
+
+🔴 **Antipatrón concreto, y se ve en el censo:** pinchar el `schema_url` nuevo «para ir por
+delante». De **51 ficheros** que lo fijan en todo GitHub, **3 de los 4 ocupantes con código son de
+`open-telemetry` mismo**. **Ir por delante aquí significa ir acompañado sólo por el autor del
+estándar.**
+
+## Receta 93 — **La auditoría de licencia POR DIRECTORIO, que ninguna API puede hacer por ti** *(nueva, pase 41 — las cuatro regiones)*
+
+**Problema que resuelve.** «¿Podemos embarcar esto?» respondido con el `spdx_id` de la API de
+GitHub. Este pase midió **3 de 3** casos en que ese campo está mal, **en ambas direcciones**.
+
+**El procedimiento, cuatro pasos, sin ejecutar nada de terceros:**
+
+1. **Existe** → `git ls-remote --symref https://github.com/<owner>/<repo> HEAD`.
+   (🔴 `curl` contra `github.com` da **HTTP 403** en esta sesión; `gh api repos/*/*` da **403**.)
+2. **Clona sin traer código** → `git clone --filter=blob:none --no-checkout`.
+3. **Abre el fichero** → `git cat-file -p HEAD:LICENSE`, o
+   `raw.githubusercontent.com/<owner>/<repo>/<rama>/LICENSE` si el blob tarda.
+   **Publica longitud Y `sha256₁₂` juntos, y di por qué canal mediste** (los dos canales discrepan
+   en 1 byte por el salto de línea final).
+4. **Clasifica por CLÁUSULA y por ALCANCE, no por título ni por API:**
+   - **Familia** = la concesión («Permission is hereby granted» → MIT; «Apache License» →
+     Apache-2.0; «Permission to use» → ISC). **Nunca el título**: hay MIT sin la línea «MIT
+     License», y BSD-3 contiene «All rights reserved» sin contener «BSD».
+   - 🥇 **Alcance** = ¿el texto dice «Portions of this software are licensed as follows» o «All
+     content that resides under …»? **Si reparte por directorio, la familia sola es una respuesta
+     FALSA.**
+
+**Ejecutable, heredado y probado:** `compose/pase41_alcance_licencia_gate.py` (hereda
+`familia_licencia()` del pase 40 **sin reescribirla**) + `..._test.py` (**30 aserciones**).
+`python3 -I compose/pase41_alcance_licencia_gate.py compose/pase41_snapshot_mudanza.json`.
+
+**Los cuatro casos reales que justifican la receta:**
+
+| Repo | API | Fichero | Veredicto de embarque |
+|---|---|---|---|
+| `NousResearch/hermes-agent` | `NOASSERTION` | MIT (1.539 B) | ✅ **Embarcable** — la API lo infravalora |
+| `langfuse/langfuse` | `NOASSERTION` | MIT **fuera de `ee/`** (1.645 B / `22c28d0d0bb1`) | ⚠️ **Desplegable, NO embarcable sin leer `ee/LICENSE`** |
+| `langgenius/dify` | `NOASSERTION` | Apache-2.0 **modificada** (1.800 B) | 🔴 **No tratar como Apache-2.0** |
+| `microsoft/autogen` | `CC-BY-4.0` | *Attribution 4.0 International* (18.649 B) | 🔴 **Licencia de contenido sobre código: sin concesión de patentes** |
+
+## Receta 94 — **Fechar una dependencia por lo que PUBLICA, no por lo que APARENTA** *(nueva, pase 41 — las cuatro regiones)*
+
+**Problema que resuelve.** Elegir dependencia por «lleva años, es maduro». Este pase midió un
+repositorio que **aparenta 7 años y 7 meses** y cuyo contenido lleva **7 meses** en esa dirección:
+`open-telemetry/semantic-conventions-genai` tiene raíz **2019-05-01 `8d5beeab` `ys@uber.com`**,
+**la misma raíz que el repositorio del que se separó**.
+
+**Las tres preguntas, por orden de rentabilidad, todas por canal `git`:**
+
+1. 🥇 **¿Cuántas veces ha publicado?** `git ls-remote --tags <url> | grep -c refs/tags`.
+   **Destino = 1. Origen = 28.** Es la señal más barata y la más informativa de todo el pase.
+2. **¿Su raíz es compartida?** `git log --format='%H %ad %ae' --date=short | tail -1` en los dos
+   repositorios. **Si el SHA coincide, la «edad» es heredada y no significa nada.**
+3. **¿Su identificador se marca a sí mismo?**
+   `git grep -oE 'https?://[^ ]*schemas?/[^ ]*' HEAD`. **Si contiene `-dev`, `draft` o
+   `unreleased`, el propio artefacto te está diciendo que no lo pinches.**
+
+**Regla para la propuesta, en una línea que un cliente entiende:** **«No preguntes cuándo nació el
+repositorio; pregunta cuántas veces ha publicado. Éste tiene 802 commits y una sola etiqueta: no es
+un proveedor de dependencias, es un documento en obras.»**
+
+## Method notes added 2026-12-14 (pase 41)
+
+- **Unidades declaradas ANTES de contar:** censo de código = **FICHEROS**; censo de nombres =
+  **REPOSITORIOS**; estrellas = **ESTRELLAS**; atribución = **COMMITS atribuibles**. 🔴 **FICHEROS y
+  REPOSITORIOS no son conmensurables y ningún ratio los mezcla en este pase.** El único ratio
+  publicado (**166×**, 8.480 → 51) es **FICHEROS contra FICHEROS**.
+- **Toda ausencia con denominador y unidad:** «0 de 190 commits atribuibles», «0 de 279
+  declaraciones de estabilidad», «0 de 3 del par excluyente». La puerta lo comprueba como código.
+- **El canal de toda longitud, declarado** (obligación 17): `git ls-tree --long` y `curl | wc -c`
+  difieren en **1 byte** por el salto de línea final que se come la shell.
+- **Cero código de terceros ejecutado**, vigésimo octavo pase consecutivo: clones
+  `--filter=blob:none --no-checkout`, lectura por `git cat-file` y por `raw.githubusercontent.com`.
+
+## Anti-patterns added 2026-12-14 (pase 41)
+
+- 🔴 **Censar una mudanza por el nombre del atributo.** `gen_ai.system` es la misma cadena a los dos
+  lados: el censo por nombre es **ciego por construcción**. Censa el `schema_url`.
+- 🔴 **Leer `total_count` como adopción.** 8.480 ficheros resultaron ser, en su cabeza, archivos de
+  *trending scrapers*, notas y READMEs.
+- 🔴 **Creer al `spdx_id`.** 3 de 3 `NOASSERTION` abiertos estaban mal clasificados.
+- 🔴 **Publicar una longitud de licencia sin su hash.** Apache-2.0 lleva ya **cuatro longitudes
+  distintas** medidas por esta flota (11.965 · 11.357/11.356 · 11.358 · 11.309 B).
+- 🔴 **Usar la fecha del primer commit como edad** sin comprobar si la raíz es heredada.
+- 🔴 **Escribir una fila con licencia sin verificar para llegar al mínimo de cinco.** `block/goose`
+  se quedó fuera por eso. **Menos filas reales siempre ganan.**

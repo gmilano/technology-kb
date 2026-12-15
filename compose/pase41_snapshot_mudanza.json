@@ -1,0 +1,120 @@
+{
+  "pase": 41,
+  "fecha": "2026-12-14",
+  "plano": "mudanza de direccion de un vocabulario de observabilidad agentica (gen_ai.*)",
+  "unidades_declaradas": {
+    "censo_de_codigo": "FICHEROS (search/code total_count)",
+    "censo_de_nombres": "REPOSITORIOS (search/repositories total_count)",
+    "estrellas": "ESTRELLAS",
+    "atribucion": "COMMITS con correo de committer atribuible a organizacion",
+    "no_conmensurables": ["FICHEROS", "REPOSITORIOS"]
+  },
+  "mudanza": {
+    "vocabulario_nace": "2024-04-16",
+    "commit_nacimiento": "1c93c94ce6f1",
+    "fecha_mudanza": "2026-05-05",
+    "commit_mudanza": "c9e48b1d1af5",
+    "release_que_la_publica": "v1.42.0 (2026-06-12)",
+    "origen": "open-telemetry/semantic-conventions",
+    "destino": "open-telemetry/semantic-conventions-genai",
+    "releases_en_destino": 1,
+    "primera_release_destino": "v0.1.0 (2026-11-21)",
+    "dias_desde_mudanza": 223,
+    "dias_desde_primera_release": 23,
+    "dias_sin_release_tras_mudanza": 200,
+    "schema_url_destino": "https://opentelemetry.io/schemas/semconv-genai-dev/0.2.0-unreleased",
+    "estabilidad_declarada": {"development": 279, "stable": 0, "denominador": 279},
+    "raiz_del_repositorio_destino": "2019-05-01 (8d5beeab, ys@uber.com) — LA MISMA que el origen",
+    "envoltura_en_origen": "model/gen-ai/deprecated/* (17 rutas gen-ai siguen en HEAD)"
+  },
+  "censo_codigo_ficheros": {
+    "semantic-conventions-genai": 8480,
+    "gen_ai.system": 41408,
+    "gen_ai.operation.name": 67456,
+    "gen_ai.invoke_agent": 3432,
+    "gen_ai.evaluation.result": 3512,
+    "opentelemetry.io/schemas": 17024,
+    "semconv-genai-dev": 55,
+    "opentelemetry.io/schemas/semconv-genai-dev": 51
+  },
+  "par_excluyente_P41_2": {
+    "unidad": "FICHEROS",
+    "traceloop/openllmetry": {"direccion_nueva": 0, "atributo_gen_ai.system": 29},
+    "Arize-ai/openinference": {"direccion_nueva": 14, "atributo_gen_ai.system": 31},
+    "open-telemetry/opentelemetry-python-contrib": {"direccion_nueva": 0, "atributo_gen_ai.system": 12},
+    "veredicto": "EXACTAMENTE UNO de los tres. Prediccion ACERTADA."
+  },
+  "coexistencia_obligacion_3": {
+    "traceloop/openllmetry": {"primer": "2023-09-02", "ultimo": "2026-12-14", "commits_antes_mudanza": 1376, "commits_despues": 105},
+    "Arize-ai/openinference": {"primer": "2023-12-26", "ultimo": "2026-12-14", "commits_antes_mudanza": 1806, "commits_despues": 932},
+    "veredicto": "AMBOS VIVOS el 2026-05-05 — la pregunta causal SI tiene respuesta, al reves que la pasada 73 de travel"
+  },
+  "atribucion_vocabulario": {
+    "commits_totales": 802,
+    "correos_distintos": 140,
+    "inatribuibles": {"gmail.com": 345, "users.noreply.github.com": 246, "outlook.com": 18, "yahoo.de": 3, "total": 612},
+    "atribuibles": 190,
+    "por_organizacion": {"microsoft.com": 81, "google.com": 46, "dynatrace.com": 13, "grafana.com": 11,
+                         "ibm.com": 7, "splunk.com": 4, "datadoghq.com": 3, "alibaba-inc.com": 3,
+                         "drewby.com": 3, "snowflake.com": 2, "uber.com": 1, "oracle.com": 1,
+                         "pomsora.com": 1, "namsang.co": 1, "iredelmeier": 0}
+  },
+  "licencias": [
+    {"repo": "open-telemetry/semantic-conventions-genai", "familia_api": "Apache-2.0",
+     "bytes_http": 11356, "bytes_git": 11357, "sha256_12": "43070e2d4e53",
+     "texto_resumen": "Apache License Version 2.0, January 2004"},
+    {"repo": "traceloop/openllmetry", "familia_api": "Apache-2.0",
+     "bytes_http": 11356, "sha256_12": "43070e2d4e53",
+     "texto_resumen": "Apache License Version 2.0, January 2004"},
+    {"repo": "Arize-ai/openinference", "familia_api": "Apache-2.0",
+     "bytes_http": 11356, "sha256_12": "43070e2d4e53",
+     "texto_resumen": "Apache License Version 2.0, January 2004"},
+    {"repo": "alibaba/loongsuite-semantic-conventions-genai", "familia_api": "Apache-2.0",
+     "bytes_http": 11356, "sha256_12": "43070e2d4e53",
+     "texto_resumen": "Apache License Version 2.0, January 2004"},
+    {"repo": "open-telemetry/weaver", "familia_api": "Apache-2.0",
+     "bytes_http": 11356, "sha256_12": "43070e2d4e53",
+     "texto_resumen": "Apache License Version 2.0, January 2004"},
+    {"repo": "agentgateway/agentgateway", "familia_api": "Apache-2.0",
+     "bytes_http": 11309, "sha256_12": "e404eaa16805",
+     "texto_resumen": "Apache License Version 2.0, January 2004"},
+    {"repo": "Siddhant-K-code/agent-trace", "familia_api": "MIT",
+     "bytes_http": 1070, "sha256_12": "6d915805b7b3",
+     "texto_resumen": "MIT License Copyright (c) 2026 Permission is hereby granted, free of charge"},
+    {"repo": "langfuse/langfuse", "familia_api": "NOASSERTION",
+     "bytes_http": 1645, "sha256_12": "22c28d0d0bb1",
+     "texto_resumen": "Copyright (c) 2023-2026 ClickHouse, Inc. Portions of this software are licensed as follows: - All content that resides under the \"ee/\", \"web/src/ee/\", \"worker/src/ee/\" directories of this repository is licensed under the license defined in \"ee/LICENSE\". - Content outside of the above mentioned directories is available under the MIT license as defined below. MIT License Permission is hereby granted, free of charge"},
+    {"repo": "NousResearch/hermes-agent", "familia_api": "NOASSERTION",
+     "bytes_http": 1539, "sha256_12": null,
+     "texto_resumen": "MIT License Copyright (c) 2025 Nous Research Permission is hereby granted, free of charge"},
+    {"repo": "langgenius/dify", "familia_api": "NOASSERTION",
+     "bytes_http": 1800, "sha256_12": null,
+     "texto_resumen": "Open Source License Dify is licensed under a modified version of the Apache License 2.0, with the following additional conditions"},
+    {"repo": "microsoft/autogen", "familia_api": "CC-BY-4.0",
+     "bytes_http": 18649, "sha256_12": null,
+     "texto_resumen": "Attribution 4.0 International"}
+  ],
+  "serie_de_ruido_140_147": [
+    {"n": 140, "token": "gen_ai", "total": 217630, "aciertos": 0, "cabeza": 6},
+    {"n": 141, "token": "semconv", "total": 95, "aciertos": 6, "cabeza": 6},
+    {"n": 142, "token": "span", "total": 50096, "aciertos": 0, "cabeza": 6},
+    {"n": 143, "token": "weaver", "total": 10371, "aciertos": 0, "cabeza": 6},
+    {"n": 144, "token": "trace", "total": 154680, "aciertos": 0, "cabeza": 6},
+    {"n": 145, "token": "otel", "total": 15120, "aciertos": 3, "cabeza": 6},
+    {"n": 146, "token": "loongsuite", "total": 17, "aciertos": 6, "cabeza": 6},
+    {"n": 147, "token": "openllmetry", "total": 56, "aciertos": 6, "cabeza": 6}
+  ],
+  "controles_negativos_inventados": {
+    "genai-semconv-latam": 0, "agentobservability-brasil": 0, "semconv-genai-mexico": 0
+  },
+  "control_intrarregional_latam": {
+    "observabilidad agentes": {"repos": 48, "cabeza": ["renatogroffe/observabilidade-foundry-build-localhost-sp-2026 (18*)", "platzi/platzi-store-agent (8*)", "IsilmeL/observabilidade (2*)"]},
+    "observabilidad IA": {"repos": 138, "cabeza": ["platzi/platzi-store-agent (8*)", "renatogroffe/observabilidade-stack-grafana_tech-summit-2026-08 (5*)", "renatogroffe/ia-observabilidade-testes-mcps-grafana-k6_devpira-grafana-day-2026-10 (4*)"]},
+    "llm observability brasil": {"repos": 0}
+  },
+  "ausencias": [
+    {"n": 0, "denominador": 190, "unidad": "commits atribuibles", "afirmacion": "LATAM no firma ni un commit del vocabulario"},
+    {"n": 0, "denominador": 279, "unidad": "declaraciones de estabilidad", "afirmacion": "ningun atributo gen_ai.* es stable"},
+    {"n": 0, "denominador": 3, "unidad": "repositorios del par excluyente", "afirmacion": "openllmetry y opentelemetry-python-contrib no fijan la direccion nueva"}
+  ]
+}

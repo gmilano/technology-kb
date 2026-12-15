@@ -3028,3 +3028,57 @@ demonio GPL; **lo permisivo es todo lo que le dice QUÉ rechazar.**
 plano es inconsultable** (cae dentro de *broad*, *road*, *provider*, *approval*).
 🔴 `ASPA` **3.301 / 1 de 8**, con cinco sentidos distintos en la cabeza.
 
+
+## Pase 41 (2026-12-14) — **los cimientos del plano de la observabilidad agéntica, con la frontera de dirección dibujada**
+
+Siete repositorios fundacionales, **todos verificados con `git ls-remote` antes de escribirse** y
+con la licencia leída **por bytes** (obligación 7). La columna que importa no es la estrella: es
+**a qué lado de la mudanza del 2026-05-05 vive cada uno**.
+
+| Repo | Licencia (bytes / `sha256₁₂`) | ★ | Commits | Papel fundacional |
+|---|---|---|---|---|
+| `github.com/open-telemetry/semantic-conventions-genai` | Apache-2.0 **11.356 B / `43070e2d4e53`** | 609 | 802 | 🥇 **La dirección NUEVA del vocabulario `gen_ai.*`.** 1 sola etiqueta: `v0.1.0` (2026-11-21) |
+| `github.com/open-telemetry/semantic-conventions` | Apache-2.0 **11.356 B / `43070e2d4e53`** | 704 | — | La dirección VIEJA. **28 etiquetas.** Conserva 17 rutas `gen-ai`, el modelo sólo bajo `deprecated/` |
+| `github.com/open-telemetry/weaver` | Apache-2.0 **11.356 B / `43070e2d4e53`** | 555 | — | El **generador** que convierte el modelo YAML en código y documentación. Rust |
+| `github.com/open-telemetry/opentelemetry-python-contrib` | Apache-2.0 | 1.136 | — | Instrumentación Python de la propia fundación. Emite `gen_ai.system` en **12 ficheros** |
+| `github.com/open-telemetry/opentelemetry-js-contrib` | Apache-2.0 | 951 | — | Instrumentación JS. **Fija la dirección nueva** en `packages/genai-util/src/semconv.ts` |
+| `github.com/open-telemetry/opentelemetry-ebpf-instrumentation` | Apache-2.0 | 652 | — | Instrumentación **sin tocar el código del agente** (eBPF). Fija la dirección nueva en `schemas/obi/manifest.yaml` |
+| `github.com/agentgateway/agentgateway` | Apache-2.0 **11.309 B / `e404eaa16805`** | 6.826 | — | 🥇 **El único productor INDEPENDIENTE que fija la dirección nueva.** Rust, pasarela de agentes |
+
+**Son 7 filas, las 7 reales.** Ninguna cabecera como dato, ningún ejemplo.
+
+### La constante que SÍ se sostiene, y la que no
+
+🥇 **Apache-2.0 a 11.356 B / `sha256₁₂ 43070e2d4e53` aparece BYTE-IDÉNTICA en CINCO dueños
+distintos**: `open-telemetry` (×3 repos), `traceloop`, `Arize-ai`, `alibaba` y de nuevo
+`open-telemetry`. **Cinco organizaciones, tres países, un solo hash.** Confirma la regla heredada
+del pase 73 de `travel`: *una plantilla es hashable si y sólo si su texto canónico no contiene
+ningún campo por proyecto* — y Apache-2.0, a diferencia de MIT, **no lleva el nombre del titular
+en el cuerpo**.
+
+🔴 **Pero Apache-2.0 NO es una constante de flota.** `agentgateway` la trae a **11.309 B** con
+**otro hash** (`e404eaa16805`): **47 bytes de diferencia** sobre la misma familia. Sumado a lo que
+ya midió `travel` (11.965 · 11.357 · 11.358 B), van **cuatro longitudes distintas** de Apache-2.0.
+**Nunca predecir sobre una longitud, en ninguna dirección** — y por eso este pase publica
+**hash y longitud juntos**, nunca la longitud sola.
+
+### 🔴 Y el defecto de instrumento que esto destapó: **dos canales primarios discrepan en UN BYTE**
+
+El mismo fichero `LICENSE` de `semantic-conventions-genai` mide **11.357 B por `git ls-tree
+--long`** y **11.356 B por `curl | wc -c`**. **No son dos ficheros: es el salto de línea final**,
+que la sustitución de comandos de la shell elimina antes de contar.
+
+🔴🔴 **Y lo que de verdad muerde: NO SÓLO DISCREPA LA LONGITUD, DISCREPA EL HASH.** Medido por los
+dos canales sobre los mismos ficheros:
+
+| Canal | Longitud | `sha256₁₂` | ¿Constante entre dueños? |
+|---|---|---|---|
+| `git cat-file -p HEAD:LICENSE` | **11.357 B** | **`c71d239df917`** | **Sí**, idéntico en los 3 medidos por este canal |
+| `curl raw.githubusercontent.com \| sha256sum` | **11.356 B** | **`43070e2d4e53`** | **Sí**, idéntico en los 5 medidos por este canal |
+
+🥇 **La constante es REAL y es DEPENDIENTE DEL CANAL.** Las dos filas son correctas y mutuamente
+inconsistentes, y un lector que compare el hash de esta KB con el suyo **concluirá que tiene otro
+fichero cuando tiene el mismo**.
+🔧 **Obligación nueva (17), en su forma fuerte: al publicar la longitud O EL HASH de un fichero,
+declarar POR QUÉ CANAL se midió — un hash sin canal no es verificable.** La puerta lo comprueba
+como código (`bytes_concordantes()`), y por eso este pase publica **los dos pares**.

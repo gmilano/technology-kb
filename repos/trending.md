@@ -4,6 +4,79 @@ region: Global
 updated: 2026-12-14
 ---
 
+## 2026-12-14 — pase 41: **el repositorio «nuevo» tiene siete años más que el vocabulario que contiene, y su raíz es la misma que la del repositorio del que se separó**
+
+**Plano:** la mudanza de dirección del vocabulario `gen_ai.*`. Todo lo de fechas, licencias y
+árboles de este bloque es **grado A**: bytes leídos por canal `git` y `raw`, **sin ejecutar nada
+de terceros**.
+
+### 🥇🥇🥇 La trampa de datación: **`git log --reverse` fecha el repositorio «nuevo» en 2019**
+
+`open-telemetry/semantic-conventions-genai` se creó para alojar un vocabulario **nacido el
+2024-04-16** y **mudado el 2026-05-05**. Su primer commit, sin embargo, es:
+
+```
+8d5beeab  2019-05-01  ys@uber.com  "First commit"
+```
+
+🔴 **Y es EXACTAMENTE la misma raíz que la del repositorio de origen**,
+`open-telemetry/semantic-conventions` (verificado: mismo SHA `8d5beeab`, mismo autor, misma
+fecha). La separación **heredó la historia completa**, así que el repositorio destino aparenta
+**7 años y 7 meses** de vida cuando su contenido tiene **7 meses** en esa dirección.
+
+🥇 **Ley, no ejemplo: LA EDAD DE UN REPOSITORIO NO ES LA EDAD DE SU DIRECCIÓN.** Cualquier señal
+*ex ante* basada en «antigüedad del repositorio» —la ley que esta misma KB midió en el pase 40—
+**es falsificable por una separación con herencia de historia**, y la separación es exactamente lo
+que hacen los estándares cuando crecen.
+🔧 **Obligación nueva (18): antes de usar la fecha del primer commit como edad, comprobar si la
+raíz es COMPARTIDA con otro repositorio.** Cuesta un `git log | tail -1` en los dos.
+
+### Lo que SÍ fecha la dirección, y es más barato
+
+| Señal | Origen | Destino | Lectura |
+|---|---|---|---|
+| **Etiquetas de versión** | **28** | **1** (`v0.1.0`) | 🥇 **La señal más limpia: el destino versiona 28 veces menos** |
+| Primera etiqueta | — | **2026-11-21** | 23 días antes del cierre de este pase |
+| Commits en el mes de la mudanza | — | **78 (2026-05)**, el pico del año | La mudanza se ve en el histograma |
+| `stability:` en el modelo | — | **development 279 / stable 0** | Denominador declarado: **279** |
+
+🥇 **Para un comprador: NO preguntes cuándo nació el repositorio, pregunta cuántas veces ha
+publicado.** Un repositorio con 802 commits y **una sola etiqueta** no es un proveedor de
+dependencias; es un documento en obras.
+
+### 🔴 El censo que casi publico mal: **8.480 ficheros que son PROSA, no instrumentación**
+
+`search/code "semantic-conventions-genai"` devuelve **8.480 FICHEROS** y eso parecía adopción.
+Abierta la cabeza de 30 (obligación 4, ensanchar hasta que aparezca la clase), el reparto real es:
+
+- 🔴 **Archivos de *trending scrapers*** — `bonfy/github-trending` (`2026-07-18.md`),
+  `larsbijl/trending_archive` (×2), `henson/Scraper` (`2026/07/2026-07-18.md`): el repositorio
+  **salió en trending un día de julio** y quedó espejado en archivos automáticos.
+- **Notas, docs y READMEs**: `Kuangcp/Note`, `jackulau/coding.sh` (×3 rondas de research),
+  `DrHazemAli/enterprise-system-design`, `ombharatiya/AI-Engineer-Interview-Questions`.
+- **Código de verdad, minoría**: `alibaba/loongsuite-go` (`util-genai/semconv.go`),
+  `voocel/litellm` (`otel/semconv.go`), `pipelab-org/pipelock`
+  (`internal/emit/otlp_agent_threat.go`), `framerslab/agentos` (`src/api/observability.ts`),
+  `genkit-ai/genkit-dart`, `cirolini/prometheus-curso-monitoring` (`labs/llm-app/metrics.py`).
+
+🥇 **Censado por el SÍMBOLO que de verdad decide —el `schema_url`— el número cae de 8.480 a 51
+ficheros**, y **tres de los cuatro ocupantes con código son de `open-telemetry` mismo**
+(`opentelemetry-demo`, `opentelemetry-js-contrib`, `opentelemetry-ebpf-instrumentation`).
+**El único productor independiente que fija la dirección nueva en un manifiesto es
+`agentgateway/agentgateway`** (6.826★, Apache-2.0).
+🥇 **Dicho de una vez: a día de hoy el que se está mudando es, sobre todo, el propio dueño del
+vocabulario.** Confirma la obligación 15 heredada («censa por símbolo, no por nombre») con un
+factor medido de **166×** entre el censo por cadena y el censo por símbolo — **ambos en FICHEROS,
+unidad declarada y conmensurable**.
+
+### El espejo de APAC, que sólo aparece en el censo de código
+
+`alibaba/loongsuite-semantic-conventions-genai` — **18★, Apache-2.0 byte-idéntica
+(11.356 B / `43070e2d4e53`), último push 2026-08-13**, lenguaje declarado *Open Policy Agent*.
+**Es el único espejo/fork regional del vocabulario en todo el censo**, y es chino. Acompañado de
+la pila `alibaba/loongsuite-*`: `-go` (911★), `-pilot` (287★), `-python` (145★), `-java` (91★),
+`-js` (26★). 🥇 **APAC no discute el vocabulario: lo copia y lo instrumenta en cinco lenguajes.**
+
 ## 2026-12-14 — pase 40: **el repositorio muerto declara su propia fecha de muerte en el fichero de licencia, nueve años antes de que lo archiven — y la normalización que la flota usa para comparar licencias BORRA justo esa línea**
 
 **Plano:** seguridad del origen de ruta (RPKI · ROV · ASPA · BGP). Todo lo de licencias y fechas de

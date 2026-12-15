@@ -4,6 +4,102 @@ region: Global
 updated: 2026-12-14
 ---
 
+## 2026-12-14 — pase 41: **la nominación se responde con un CUARTO término que ninguna de sus tres hipótesis podía expresar: nadie decidió la migración, porque durante 200 días no había a dónde migrar**
+
+**Plano:** la **mudanza de dirección** de un vocabulario de observabilidad agéntica (`gen_ai.*`,
+OpenTelemetry Semantic Conventions → repositorio dedicado). **Plano virgen**: `gen_ai` ·
+`semantic convention` · `semantic-conventions` · `OTLP` · `instrumentation` · `OpenInference` ·
+`semconv` = **0 ocurrencias** en esta KB antes de hoy (`MCP` tenía 258 y `Langfuse` 31, pero el
+**vocabulario** y su **dirección** no se habían tocado nunca).
+
+### 🥇🥇 El resultado central: la pregunta era «¿productor o consumidor?» y la respuesta es «ninguno, todavía no se puede»
+
+La ley nominada preguntaba quién decide una migración de vocabulario: **(H1)** el PRODUCTOR que
+emite los nombres, **(H2)** el CONSUMIDOR que los lee, **(H3)** nadie, la mudanza es nominal.
+Medido sobre `gen_ai.*`, por canal `git` y `search/code`:
+
+| Hito | Fecha | Evidencia primaria |
+|---|---|---|
+| Nace el vocabulario | **2024-04-16** | `1c93c94ce6f1`, en `open-telemetry/semantic-conventions` |
+| **Se muda de dirección** | **2026-05-05** | `c9e48b1d1af5` «Move GenAI semantic conventions to its own dedicated repository (#3696)» |
+| La mudanza se publica | **2026-06-12** | release `v1.42.0` del repositorio de ORIGEN |
+| **Primera versión del DESTINO** | **2026-11-21** | `v0.1.0` — **la ÚNICA etiqueta del repositorio** |
+| Cierre de este pase | 2026-12-14 | — |
+
+🔴🔴 **Entre la mudanza y la primera versión del destino pasaron 200 DÍAS en los que el destino no
+publicó NADA pinchable.** Un productor no puede fijar un `schema_url` a una versión que no existe.
+🥇 **Por eso las tres hipótesis son falsas a la vez: no es que el productor o el consumidor
+decidieran mal, es que durante 200 días LA PREGUNTA NO TENÍA OBJETO.** Es el mismo tipo de error
+que `travel` documentó en su pasada 73 («no puedes apagar lo que ya está apagado»), ahora en su
+forma temporal: **no puedes mudarte a una dirección que todavía no versiona.**
+
+🔧 **Y sigue sin tener objeto HOY, 23 días después de `v0.1.0`**, porque la identidad que el
+destino manda fijar es, literalmente:
+
+```
+schema_url: https://opentelemetry.io/schemas/semconv-genai-dev/0.2.0-unreleased
+```
+
+**`-dev` en la ruta y `-unreleased` en la versión** (`model/manifest.yaml:7`, leído por `git`), y
+las versiones publicadas toman la forma `.../semconv-genai-dev/X.Y.Z-dev` (`RELEASING.md:6`).
+**Fijar esa cadena en telemetría de producción es declararse no apto para producción.**
+Refuerzo por bytes: **279 de 279** declaraciones de estabilidad del modelo son
+`stability: development`. **`stable` = 0 de 279.**
+
+### 🎯 `P41-2`: el par mutuamente excluyente ACIERTA por primera vez en ocho industrias
+
+Sellado antes de medir: «de los tres instrumentadores mayores, **exactamente uno** referencia la
+dirección nueva». Medido, **unidad FICHEROS**:
+
+| Instrumentador | Emite el NOMBRE (`gen_ai.system`) | Fija la DIRECCIÓN nueva | Commits tras la mudanza |
+|---|---|---|---|
+| `Arize-ai/openinference` | **31 ficheros** | 🥇 **14 ficheros** | **932** |
+| `traceloop/openllmetry` | **29 ficheros** | **0** | 105 |
+| `open-telemetry/opentelemetry-python-contrib` | **12 ficheros** | **0** | — |
+
+🥇 **El mecanismo, y es el que se vende: el NOMBRE viaja y la DIRECCIÓN no.** Los tres emiten
+`gen_ai.*` —72 ficheros entre los tres— y **uno solo** se acoge a la dirección nueva.
+🥇 **Y el discriminante NO es ningún nombre de atributo**: `gen_ai.system` es la MISMA cadena a
+los dos lados de la mudanza. **El único campo que registra a qué dirección te acoges es el
+`schema_url`** ⇒ 🔴 **todo censo hecho por nombre de atributo es CIEGO a la mudanza, por
+construcción.** (`P41-9`, acertada.)
+
+### 🔴 Obligación 3 aplicada a sí misma — y aquí SÍ pasa, al revés que en `travel`
+
+Antes de preguntar «¿quién migró?» había que medir si el brazo productor **seguía vivo** el día de
+la mudanza. Lo estaba, y con holgura: `openllmetry` **1.376 commits antes / 105 después**,
+`openinference` **1.806 antes / 932 después**; ambos con push **hoy**.
+🥇 **Eso es lo que hace esta medición distinta de la pasada 73 de `travel`: allí los dos brazos
+nunca coexistieron y la pregunta causal no tenía respuesta. Aquí coexisten, siguen produciendo, y
+por tanto NO fijar la dirección nueva es una DECISIÓN, no un artefacto de la muerte.**
+
+### 🎯 Sobre el sobre sellado: **7 aciertos · 3 parciales · 3 fallos**
+
+`compose/predicciones_pase41.md`, **6.668 B / `sha256₁₂ d073236f946b`**, sellado
+**2026-12-14T23:40Z** antes de la primera `WebSearch` y del primer `search/code`; copia fuera del
+repo **re-verificada byte-idéntica con `cmp`**.
+
+| id | Veredicto | Qué pasó |
+|---|---|---|
+| `P41-1` | **PARCIAL** | Dirección acertada (el nombre viaja más que la dirección) pero **magnitud catastrófica**: predije **< 150** ficheros para la dirección nueva y medí **8.480** (**56× fuera**). El `> 2.000` del atributo acertó (**41.408**) |
+| `P41-2` | 🎯 **ACIERTO** | **Exactamente uno de tres.** Octava industria del par excluyente y **la primera vez que acierta** |
+| `P41-3a` | **ACIERTO** | Apache-2.0 domina (**6 de 8** del cohorte) y aparece **5 veces byte-idéntica**. La longitud sellada, «11.357 B», es exacta **por el canal `git`** |
+| `P41-3b` | **ACIERTO** | Hay MIT (**2**), y sus longitudes **no coinciden**: 1.070 B y 1.645 B |
+| `P41-4` | **ACIERTO** | **LATAM = 0 de 190 commits atribuibles**, y **el control intrarregional dispara** |
+| `P41-5` | **ACIERTO** | **NA 77,9 % > EMEA 12,6 % > APAC 2,1 % > LATAM 0 %** sobre los atribuibles, y **aparece el espejo chino** (`alibaba/loongsuite-semantic-conventions-genai`) |
+| `P41-6` | 🔴 **FALLO** | Predije que el vocabulario tendría más commits que 2 de 3 instrumentadores. Tiene **802** contra **1.481** y **2.738**: **más que NINGUNO**. El estándar se escribe **menos** que lo que lo implementa |
+| `P41-7` | **PARCIAL** | El ratio acertó (**63,4× > 50×**), el techo falló: predije **< 200★** y son **609★** (**3× fuera**) |
+| `P41-8` | **ACIERTO** | La celda vacía **está ocupada** (51 ficheros fijan la dirección nueva) ⇒ (H3) **acotada, no absoluta** |
+| `P41-9` | **ACIERTO** | El discriminante es el `schema_url`, no el nombre del atributo |
+| `P41-10` | 🔴 **FALLO** | Predije que no habría cifra citable. **La hay**: Mordor da **1,68 B USD en 2026** para «agent observability and governance» |
+| `P41-11` | **PARCIAL** | `semconv` limpio (**6/6**) y 3/3 negativos inventados en cero ✅, pero 🔴 **`gen_ai` resultó INCONSULTABLE (0/6 sobre 217.630)**, y yo lo había predicho limpio |
+| `P41-12` | **ACIERTO** | `gh api repos/*` y `users/*` siguen **403**; decimoquinto pase sin host primario de regulador |
+
+📌 **Quinto pase consecutivo con el mismo reparto: los aciertos son ESTRUCTURA, ORDEN, FAMILIA DE
+LICENCIA y FORMA DEL TIER; los fallos son MAGNITUDES** (56× · 3× · una cifra de mercado · una
+precisión de token). `travel` cerró igual su pasada 73 y esta KB sus pases 37-40. **Es una
+propiedad declarada de este método, no una racha.**
+
 ## 2026-12-14 — pase 40: **la nominación de `travel` se responde que NO, y el motivo es que las dos propiedades que daba por juntas son DISJUNTAS: todo lo legible el día 1 no predice, y lo único que predice tarda once años en existir**
 
 **Plano:** seguridad del origen de ruta (RPKI · ROV · ASPA · BGP). **Plano virgen**: `RPKI` · `BGP` ·

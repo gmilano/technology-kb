@@ -1957,3 +1957,42 @@ es técnico: es que 2 de los 7 no son embarcables.**
 6. ⚠️ **Dos de los siete MCP no tienen fichero de licencia**, incluido el que encabeza el sub-tier.
    Para un entregable de cliente eso **no es «licencia permisiva por defecto», es sin derechos**.
 
+
+## Pase 41 (2026-12-14) — **el plano de la MUDANZA DEL VOCABULARIO: todos emiten el nombre, uno solo fija la dirección**
+
+**Qué mide esta tabla.** No «cuál es mejor». Mide, repo por repo, **si el agente o su
+instrumentador puede ser observado con el vocabulario `gen_ai.*`** y, sobre todo, **a qué
+DIRECCIÓN de ese vocabulario se acoge** — que desde el **2026-05-05** ya no es la misma.
+Todas las URLs verificadas con `git ls-remote` **antes** de escribirse; las licencias marcadas
+`†` se leyeron **abriendo el fichero**, porque la API de GitHub devuelve `NOASSERTION` y
+**se equivoca en ambas direcciones** (hallazgo 269).
+
+| Agente / instrumentador | Repo | Licencia (fuente) | ★ | Último push | Qué aporta en este plano |
+|---|---|---|---|---|---|
+| **OpenClaw** | `github.com/openclaw/openclaw` | MIT (API) | 396.185 | 2026-12-14 | El repo más estrellado del censo. Asistente local-first; TypeScript |
+| **Hermes Agent** | `github.com/NousResearch/hermes-agent` | **MIT † (1.539 B, «Copyright (c) 2025 Nous Research»)** | 272.276 | 2026-12-14 | 🔴 **La API dice `NOASSERTION`; el fichero dice MIT.** La API se equivoca **en contra** del proyecto |
+| **Dify** | `github.com/langgenius/dify` | ⚠️ **Apache-2.0 MODIFICADA † (1.800 B, «with the following additional conditions»)** | 163.070 | 2026-12-14 | 🔴 **No es Apache-2.0.** No tratar como tal en due diligence |
+| **LangChain** | `github.com/langchain-ai/langchain` | MIT (API) | 150.803 | 2026-12-14 | El framework con más superficie instrumentada por terceros |
+| **OpenHands** | `github.com/OpenHands/OpenHands` | MIT (API) | 95.554 | 2026-12-14 | Agente de ingeniería de software; el dueño **no** es `All-Hands-AI` (redirect) |
+| **DeerFlow** | `github.com/bytedance/deer-flow` | MIT (API) | 86.459 | 2026-12-14 | Harness de investigación de ByteDance; APAC, MIT limpia |
+| **MetaGPT** | `github.com/FoundationAgents/MetaGPT` | MIT (API) | 71.737 | **2026-01-21** | ⚠️ **11 meses sin push.** Sigue siendo MIT y sigue citándose como vivo |
+| **AutoGen** | `github.com/microsoft/autogen` | 🔴 **CC-BY-4.0 † (18.649 B, «Attribution 4.0 International»)** | 62.002 | 2026-11-12 | 🔴 **Licencia de CONTENIDO sobre un framework de código**: sin concesión de patentes |
+| **CrewAI** | `github.com/crewAIInc/crewAI` | MIT (API) | 61.875 | 2026-12-14 | Orquestación multi-agente |
+| **agentgateway** | `github.com/agentgateway/agentgateway` | Apache-2.0 (11.309 B / `e404eaa16805`) | 6.826 | 2026-12-14 | 🥇 **El ÚNICO productor independiente que fija la dirección NUEVA del vocabulario en un manifiesto** |
+| **OpenLLMetry** | `github.com/traceloop/openllmetry` | Apache-2.0 (11.356 B / `43070e2d4e53`) | 7.576 | 2026-12-14 | Emite `gen_ai.system` en **29 ficheros**; fija la dirección nueva en **0** |
+| **OpenInference** | `github.com/Arize-ai/openinference` | Apache-2.0 (11.356 B / `43070e2d4e53`) | 1.364 | 2026-12-14 | Emite en **31 ficheros** y **SÍ** fija la dirección nueva (**14 ficheros**) |
+
+**Son 12 filas y las 12 son reales.** No hay fila de cabecera convertida en dato, no hay ejemplo:
+cada `repo` respondió a `git ls-remote`, cada `★` viene de `search/repositories` y cada licencia
+marcada `†` se leyó por bytes.
+
+🔴 **Lo que esta tabla NO contiene, y por qué.** `block/goose` **existe** (responde
+`git ls-remote`) pero **no aparece en `search/repositories`**, y una fuente secundaria dice que
+fue **donado a la Agentic AI Foundation de la Linux Foundation**. **No pude confirmar su casa
+actual ni su licencia**, y `curl` contra `github.com` devuelve **HTTP 403** en esta sesión.
+**Por eso no lleva fila**: una fila sin licencia verificada es peor que una fila ausente
+(brecha `G41-6`).
+
+🥇 **La lectura comercial, en una línea.** De los tres instrumentadores mayores, **los tres emiten
+el NOMBRE** (`gen_ai.system`: 29 · 31 · 12 ficheros) y **uno solo fija la DIRECCIÓN nueva**.
+Para un cliente eso significa: **instrumentar hoy es seguro; pinchar el `schema_url` nuevo, no.**

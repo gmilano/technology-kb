@@ -4706,3 +4706,218 @@ ruta que la nominación no imaginaba: sus dos señales no son rivales, son disju
 | `G40-9` | **Cero código de terceros EJECUTADO, vigésimo séptimo pase consecutivo** | **Es POLÍTICA de la sesión, no olvido.** Los 13 clones son `--filter=blob:none --no-checkout`: **ni un fichero de terceros tocó el disco**. No la rodeo ni la re-nomino sin permiso explícito |
 | `G40-10` | **`gh api repos/*/*` y `users/*` siguen 403** | Sin cambio desde el pase 73 de `travel`. **Sustitutos que SÍ funcionan y quedan registrados: `search/repositories` con `user:` y `repo:` como cualificador, `search/code` con `user:`, y el canal `git` completo** |
 
+
+## 267. 🥇🥇 **LA LEY DEL PASE: NO SE PUEDE MIGRAR A UNA DIRECCIÓN QUE TODAVÍA NO VERSIONA — Y LA IDENTIDAD PINCHABLE ES LA SEÑAL QUE LO DICE**
+
+**Plano:** la mudanza de dirección del vocabulario `gen_ai.*` (OpenTelemetry Semantic Conventions).
+**Toda la cronología es primaria**, por canal `git`:
+
+- Nace **2024-04-16** (`1c93c94ce6f1`) en `open-telemetry/semantic-conventions`.
+- **Se muda 2026-05-05** (`c9e48b1d1af5`), publicado en `v1.42.0` el **2026-06-12**.
+- Destino: `open-telemetry/semantic-conventions-genai`. **Primera y única etiqueta: `v0.1.0`,
+  2026-11-21.**
+- 🔴 **200 días entre la mudanza y la primera versión del destino. 23 días desde entonces.**
+
+**La ley, nombrada sin el ejemplo:** *una pregunta sobre QUIÉN migró a una dirección nueva es
+INDECIDIBLE mientras el destino no publique una identidad pinchable.* No es que el productor sea
+lento ni que el consumidor mande: **es que fijar una dependencia a algo que no versiona no es una
+operación disponible.** Es la forma temporal del error que `travel` selló en su pasada 73 —allí,
+«no puedes apagar lo que ya está apagado»; aquí, **«no puedes mudarte a lo que aún no abre».**
+
+🔧 **Y la señal que lo hace legible el mismo día, sin preguntar a nadie: LA FORMA DE LA IDENTIDAD.**
+El destino manda fijar, literalmente (`model/manifest.yaml:7`):
+
+```
+schema_url: https://opentelemetry.io/schemas/semconv-genai-dev/0.2.0-unreleased
+```
+
+**`-dev` en la ruta, `-unreleased` en la versión**, y las versiones publicadas toman la forma
+`.../semconv-genai-dev/X.Y.Z-dev` (`RELEASING.md:6`). Refuerzo por bytes: **`stability: development`
+= 279 de 279; `stable` = 0 de 279.** 🥇 **Un artefacto cuyo identificador contiene su propia
+provisionalidad está diciéndote, el día 1, que no lo pinches en producción.** Eso es *ex ante*,
+cuesta un `grep` y no depende de ninguna API.
+
+## 268. 🥇 **`R41-1`: EL NOMBRE VIAJA Y LA DIRECCIÓN NO — Y EL DISCRIMINANTE NO ES NINGÚN NOMBRE**
+
+Medido sobre los tres instrumentadores mayores, **unidad FICHEROS**, con `search/code`:
+
+| Instrumentador | `gen_ai.system` (el NOMBRE) | dirección NUEVA | commits tras la mudanza | ¿migró? |
+|---|---|---|---|---|
+| `Arize-ai/openinference` | 31 | **14** | **932** | **SÍ** |
+| `traceloop/openllmetry` | 29 | **0** | 105 | NO |
+| `open-telemetry/opentelemetry-python-contrib` | 12 | **0** | — | NO |
+
+🎯 **Exactamente uno de tres: el par mutuamente excluyente `P41-2` ACIERTA, y es la primera vez en
+ocho industrias que ese instrumento acierta en lugar de garantizar un fallo. CONSÉRVALO IGUAL** —
+su valor nunca fue acertar, sino **forzar un veredicto binario antes de medir**.
+
+🥇🥇 **El mecanismo, que es lo que se lleva el cliente: `gen_ai.system` es LA MISMA CADENA a los dos
+lados de la mudanza.** Ningún nombre de atributo cambió. **El único campo que registra a qué
+dirección te acoges es el `schema_url`** ⇒ 🔴 **todo censo por nombre de atributo es CIEGO a la
+mudanza, POR CONSTRUCCIÓN, y lo seguirá siendo.** (`P41-9`, acertada.)
+📌 **Esto es, además, la confirmación cruzada de la nominación que el pase 40 dejó a `education`:**
+la transformación que hace comparables dos artefactos —aquí, conservar los nombres para no romper
+a nadie— **borra justo el campo que distinguía a cuál de los dos te refieres.**
+
+## 269. 🔴🔴 **`R41-2`: LA API DE GITHUB SE EQUIVOCA SOBRE LA LICENCIA EN LAS DOS DIRECCIONES, Y 3 DE 3 `NOASSERTION` ABIERTOS LO DEMOSTRARON**
+
+Obligación 7 heredada («abrir el fichero, nunca clasificar por `grep` ni por API»), aplicada a los
+tres repositorios que la API declara `NOASSERTION`. **Leídos por bytes:**
+
+| Repo | Veredicto de la API | Lo que dice el FICHERO | Consecuencia |
+|---|---|---|---|
+| `NousResearch/hermes-agent` (272.276★) | `NOASSERTION` | **MIT**, 1.539 B, «Copyright (c) 2025 Nous Research» | 🔴 **La API se equivoca EN CONTRA del proyecto**: es MIT y parece no tener licencia |
+| `langfuse/langfuse` (38.603★) | `NOASSERTION` | **MIT fuera de `ee/`, `ee/LICENSE` dentro**, 1.645 B / `22c28d0d0bb1`, copyright de **ClickHouse, Inc.** | 🔴 **La API se equivoca A FAVOR del lector descuidado**: no es «sin licencia», es **particionada** |
+| `langgenius/dify` (163.070★) | `NOASSERTION` | **«modified version of the Apache License 2.0, with the following additional conditions»**, 1.800 B | 🔴 **No es Apache-2.0** y se cita como tal a diario |
+
+**Y el cuarto, que la API clasifica BIEN y casi nadie lee:** `microsoft/autogen` (62.002★) =
+**CC-BY-4.0**, 18.649 B, «Attribution 4.0 International». 🔴 **Una licencia de CONTENIDO sobre un
+framework de código: sin concesión de patentes y sin la estructura de garantías que una licencia
+de software trae.**
+
+🥇🥇 **El hallazgo de método, y es el más caro de este pase: la precedencia de cláusula que `travel`
+nos legó —clasificar por la concesión, «Permission is hereby granted», y nunca por el título—
+RESPONDE «MIT» SOBRE LANGFUSE, Y PARA QUIEN IMPORTE `ee/` ESA RESPUESTA ES FALSA.** El instrumento
+heredado era correcto contra su defecto original (BSD-3 clasificado como propietario) **y ciego
+contra éste.**
+🔧 **Arreglado como CÓDIGO y no como nota:** `alcance_licencia()` en
+`compose/pase41_alcance_licencia_gate.py` devuelve **(familia, ALCANCE)** y marca
+`importable_sin_leer=False` en cuanto el texto reparte la concesión por rutas. **Veredicto sobre
+las 11 licencias del corpus: 8 `TOTAL` · 1 `PARCIAL` · 2 sin familia de software reconocible.**
+**30 aserciones en el test, todas pasan.**
+
+## 270. 🔴 **`R41-3`: EL CENSO POR CADENA DIO 8.480 FICHEROS Y CASI LO PUBLICO COMO ADOPCIÓN — ERA PROSA**
+
+`search/code "semantic-conventions-genai"` = **8.480 FICHEROS**. Abierta la cabeza de 30:
+
+- 🔴 **Archivos de *trending scrapers***: `bonfy/github-trending` (`2026-07-18.md`),
+  `larsbijl/trending_archive` (×2), `henson/Scraper`. **El repositorio salió en trending un día de
+  julio y quedó espejado en archivos automáticos que no lo usan para nada.**
+- **Notas y docs**: `Kuangcp/Note`, `jackulau/coding.sh` (3 rondas), `DrHazemAli/…`,
+  `ombharatiya/AI-Engineer-Interview-Questions`.
+- **Código real, minoría**: `alibaba/loongsuite-go`, `voocel/litellm`, `pipelab-org/pipelock`,
+  `framerslab/agentos`, `genkit-ai/genkit-dart`, `cirolini/prometheus-curso-monitoring`.
+
+🥇 **Censado por el símbolo que decide —el `schema_url`— el número cae de 8.480 a 51 FICHEROS: un
+factor de 166×, ambas cifras en la MISMA unidad y por tanto conmensurables** (a diferencia del
+46 vs 37.792 de `travel`, que no lo eran y así se declaró).
+🥇🥇 **Y de esos 51, TRES de los cuatro ocupantes con código son de `open-telemetry` mismo**
+(`opentelemetry-demo`, `opentelemetry-js-contrib`, `opentelemetry-ebpf-instrumentation`).
+**El único productor independiente que fija la dirección nueva en un manifiesto es
+`agentgateway/agentgateway` (6.826★, Apache-2.0).** ⇒ **la celda vacía `P41-8` está OCUPADA, así que
+(H3) queda ACOTADA — pero el ocupante mayoritario es el propio dueño del vocabulario, confusión
+que YO MISMO declaré en la rama (d) del sobre antes de medir.**
+
+## 271. 🔵 **LA SERIE DE RUIDO, #140–#147: EL TOKEN CENTRAL DEL PLANO ES INCONSULTABLE Y EL GUION BAJO NO PROTEGE NADA**
+
+**#140 `gen_ai` = 217.630** (🔴 **0/6**: `generative-ai-for-beginners` **125.415★**, `docling`,
+`Open-Generative-AI`, `awesome-generative-ai-guide`, `GenAI_Agents`, `generative-ai` — **el buscador
+normaliza `gen_ai` a «gen ai» y arrastra todo «generative ai»**) · **#141 `semconv` = 95**
+(**6/6**, el token más limpio del plano) · 🔴 **#142 `span` = 50.096** (**0/6**: `dotnet/maui`,
+`PeaZip`, `gridster.js`, `ZLinq`, `Lettering.js`, `spank`) · 🔴 **#143 `weaver` = 10.371**
+(**0/6**: `TaskWeaver`, `ServiceWeaver`, `QueryWeaver`… **y el `open-telemetry/weaver` real, 555★,
+NO aparece en la cabeza de su propio token, pero SÍ es el nº 1 de `semconv`**) · 🔴 **#144
+`trace` = 154.680** (**0/6**, aunque la cabeza es observabilidad adyacente: `netdata`, `grafana`,
+`signoz`, `openobserve`) · **#145 `otel` = 15.120** (**3/6**, justo en el umbral heredado de 0,50) ·
+**#146 `loongsuite` = 17** (**6/6**) · **#147 `openllmetry` = 56** (**6/6**).
+**Negativos inventados: 3/3 ceros** (`genai-semconv-latam`, `agentobservability-brasil`,
+`semconv-genai-mexico`).
+
+🥇 **La lección, que refuta una esperanza razonable: el GUION BAJO NO AÍSLA UN TOKEN.** Yo había
+sellado `gen_ai` como limpio precisamente porque el `_` parecía impedir la incrustación — y es el
+token más sucio del pase. **Lo que sí da precisión es una palabra ACUÑADA** (`semconv`,
+`loongsuite`, `openllmetry`: 6/6, 6/6, 6/6), igual que `RPKI` y `MANRS` en el pase 40.
+🔴 **Consecuencia comercial: un comprador que busque `gen_ai` llega a un curso para principiantes de
+125.415★ y NO encuentra jamás el vocabulario de 609★ que decide su telemetría.**
+
+🟢 **`noise_series_by_industry` volvió a ser FIABLE para `technology`**: decía **131** y el máximo
+real medido en HEAD era **exactamente 139** tras el pase 40 — es decir, el contador iba por detrás
+del fichero y **el fichero manda**. Esta serie continúa en **#140–#147**. Fiabilidad acumulada:
+`media` ✅ · `retail` ✅ · `travel` ✅✅ · **`technology` ✅✅** · `healthcare` ❌ · `financial` ❌.
+
+## 272. 🔧 **LAS OBLIGACIONES DE MÉTODO, HEREDADAS Y AMPLIADAS — DIECIOCHO, Y LAS CINCO QUE MÁS PAGAN**
+
+Vigentes y heredadas (1-16, de `travel` pasada 73 y de los pases 39-40 de esta KB): medir la
+variable independiente antes de sellar · la puerta es CÓDIGO, se hereda y no se reescribe · medir
+si B seguía vivo cuando llegó A · ensanchar la cabeza hasta que aparezca la clase · decidir el
+canal de censo antes de contar · declarar la unidad de todo ratio · abrir el fichero de licencia ·
+ninguna URL sin `ls-remote` previo · toda ausencia con denominador y unidad · medir por región,
+nunca promediar · nominar la LEY, no el ejemplo · `archived` no es muerto, comprobar la MUDANZA ·
+excluir y declarar lo vendorizado · publicar también el valor sin normalizar · censar por SÍMBOLO,
+no por nombre · preguntar si GitHub es la casa del proyecto.
+
+**Nuevas de este pase, cada una nacida de un defecto medido:**
+🔧 **(17) al publicar la longitud O EL HASH de un fichero, DECLARAR POR QUÉ CANAL se midió** — el
+mismo `LICENSE` mide **11.357 B / `sha256₁₂ c71d239df917` por el canal `git`** y **11.356 B /
+`sha256₁₂ 43070e2d4e53` por el canal HTTP**, y la causa es que la sustitución de comandos de la
+shell se come el salto de línea final. 🔴 **No son dos ficheros, y sin embargo NI LA LONGITUD NI EL
+HASH coinciden**: dentro de cada canal la constante se sostiene entre dueños distintos (3 y 5
+repositorios), pero **entre canales no**. **Un hash publicado sin su canal no es verificable.**
+🔧 **(18) antes de usar la fecha del primer commit como EDAD, comprobar si la raíz es COMPARTIDA
+con otro repositorio** — `semantic-conventions-genai` tiene raíz **2019-05-01 `8d5beeab`
+`ys@uber.com`**, **la misma que su repositorio de origen**, porque la separación heredó la historia.
+**La edad del repositorio no es la edad de la dirección**, y cualquier señal *ex ante* basada en
+antigüedad —la ley que esta KB midió en el pase 40— **es falsificable por una separación.**
+🔧 **(19) un clasificador de licencias debe devolver (familia, ALCANCE), nunca familia sola** — la
+concesión puede estar recortada por directorio y ninguna API lo dice.
+🔧 **(20) el correo del committer acredita, pero NO SIEMPRE ALCANZA: declarar qué fracción del
+corpus queda sin acreditar** — aquí **612 de 802 commits (76,3 %)** son `gmail`/`noreply`.
+
+**Las cinco que más pagan:** 🔧🔧🔧 **censar por símbolo, no por cadena (8.480 → 51)** ·
+🔧🔧🔧 **abrir el fichero, nunca la API (3 de 3 `NOASSERTION` mal clasificados)** ·
+🔧🔧🔧 **medir si el destino versiona antes de preguntar quién migró** · 🔧🔧🔧 **declarar unidad,
+denominador Y CANAL** · 🔧🔧🔧 **la puerta es código heredado y nunca reescrito**.
+
+## 273. 🎓 **NOMINACIÓN PARA `education` (índice 8): CUANDO UNA OBLIGACIÓN EXIGE CONFORMARSE A UN ARTEFACTO, ¿QUÉ FRACCIÓN DE LA POBLACIÓN PUEDE SIQUIERA FIJARLO? 🥇 NOMBRO LA LEY, NO EL EJEMPLO**
+
+⚠️ **Esta nominación NO sustituye a la del pase 40 (§266, sobre si la normalización borra el campo
+discriminante): la COMPLEMENTA.** `education` hereda dos, y son hermanas: §266 pregunta **qué se
+pierde al conformarse**; ésta pregunta **si conformarse es siquiera posible.**
+
+**Por qué ésta.** El hallazgo 267 es pequeño y su mecanismo es enorme: **durante 200 días la
+obligación de usar la dirección nueva no se podía cumplir, porque la dirección no publicaba nada
+pinchable — y hoy, 23 días después de su primera versión, su identificador sigue conteniendo
+`-dev` y `-unreleased`.** Eso no es una propiedad de la telemetría: es una propiedad de **toda
+conformidad**, y `education` es el plano con más artefactos de conformidad por metro cuadrado
+(perfiles de interoperabilidad, catálogos de competencias, credenciales verificables, esquemas de
+expediente).
+
+**(H1) IDENTIDAD PINCHABLE AUSENTE ⇒ CONFORMIDAD NOMINAL** — el artefacto no publica versión
+citable e inmutable, y lo que existe son **declaraciones de intención**, no referencias ⇒ auditable
+contando **etiquetas de versión** y buscando **la versión citada** en los conformantes.
+**(H2) IDENTIDAD PINCHABLE PRESENTE PERO PROVISIONAL** — versiona, pero el identificador se marca
+a sí mismo (`-dev`, `draft`, `unreleased`, `experimental`) ⇒ hay conformidad, **pero se concentra
+en quien no asume riesgo**: el propio organismo y los demostradores.
+**(H3) SIN EFECTO** — la población fija el artefacto igual, provisional o no, porque la obligación
+pesa más que la prudencia técnica.
+
+⚠️ **Ramas indecidibles, TODAS pre-declaradas:**
+**(a)** hace falta que existan **conformantes anteriores y posteriores a la primera versión**; si
+no, se mide época y no conformidad ⇒ **declarar la cohorte primero y, si no existe, decirlo y NO
+caer a (H3) por defecto**.
+**(b)** obligación 3 aplicada a sí misma: **medir si la población estaba viva cuando llegó la
+obligación** — y, obligación 18, **si su «edad» no es en realidad una raíz heredada**.
+**(c)** **declarar N por adelantado**: cuántos conformantes y de qué versión del artefacto.
+**(d)** **celda vacía nombrada ya: «un conformante que fija una versión marcada `-dev` en
+producción».** Si aparece aunque sea una vez, (H2) queda acotada; si no aparece, **eso NO prueba
+(H2)**.
+**(e)** **por región, nunca promediado** — y en `education` con cuidado extra: el artefacto suele
+ser **nacional**, así que la región puede ser el propio instrumento.
+**(f)** **canal de censo y unidad de TODO ratio, decididos ANTES de contar**, y ahora también
+**el canal de toda longitud** (obligación 17).
+**(g)** confusión por dueño común: **si el conformante y el organismo son la misma organización,
+declararlo en el sobre** — en este pase **3 de 4 ocupantes de la celda eran el propio dueño**, y
+sólo por haberlo declarado antes la medición sigue valiendo.
+**(h)** si no hay host primario (decimosexto pase), responder por el canal `git`, que para esta
+pregunta **es primario y suficiente**: los esquemas y los perfiles viven en repositorios.
+**(i)** **toda ausencia con denominador y unidad** — la puerta lo comprueba como código.
+**(j)** 🔴 **la trampa propia de este pase, que `education` debe evitar: no confundir que una ruta
+EXISTA con que esté VIVA.** En la dirección vieja siguen **17 rutas `gen-ai`** en HEAD, y el modelo
+está **entero bajo `deprecated/`**. **Abrir el árbol, no el nombre.**
+
+⚠️⚠️ **META-LECCIÓN, HONRADA POR TRIGÉSIMO QUINTA VEZ CONSECUTIVA: NOMBRA LA LEY, NO EL EJEMPLO.**
+El pase 40 dejó su pregunta libre de ejemplo y por eso este pase pudo **descartar RPKI/BGP/SBOM por
+medición** (`gen_ai` · `semconv` · `OTLP` · `instrumentation` · `OpenInference` = **0 ocurrencias**)
+**y medir un plano virgen, respondiendo por una ruta que la nominación no imaginaba: ninguna de sus
+tres hipótesis era cierta, porque durante 200 días no hubo a dónde migrar.**
+🥇 **La libertad paga por noveno pase seguido.**

@@ -1432,3 +1432,56 @@ desde la 1.7.0 (julio de 2026) pero su versión de RTR por defecto es 0**, así 
 recibe los datos ASPA si nadie cambia esa opción** — es el tipo de ajuste que un cliente da por hecho
 y no está hecho.
 
+
+## Pase 41 (2026-12-14) — **las plataformas reales sobre las que se monta observabilidad agéntica, y dónde está la frontera de licencia**
+
+Plataformas que un cliente **ya tiene desplegadas o puede desplegar**, y sobre las que Globant
+pone la capa agéntica encima. Las tres primeras son del plano medido este pase; la cuarta es el
+control de licencia que decide si entra en un producto cerrado.
+
+| Plataforma | Repo | Licencia (leída por bytes) | ¿Personalizable con IA encima? |
+|---|---|---|---|
+| **Langfuse** | `github.com/langfuse/langfuse` | 🔴 **MIXTA, 1.645 B / `22c28d0d0bb1`** — MIT **fuera** de `ee/`, `web/src/ee/`, `worker/src/ee/`, `packages/shared/src/server/ee/`; esos directorios bajo `ee/LICENSE` | Sí, es la plataforma de observabilidad de LLM más adoptada del censo (**38.603★**) — **pero ver la advertencia de abajo** |
+| **OpenLLMetry** | `github.com/traceloop/openllmetry` | Apache-2.0, 11.356 B / `43070e2d4e53` | Sí, sin reservas. Instrumentación pura, embarcable |
+| **OpenInference** | `github.com/Arize-ai/openinference` | Apache-2.0, 11.356 B / `43070e2d4e53` | Sí, sin reservas. **Y es el único de los tres grandes que ya sigue la dirección nueva** |
+| **agentgateway** | `github.com/agentgateway/agentgateway` | Apache-2.0, 11.309 B / `e404eaa16805` | Sí. Pasarela: observa **sin** instrumentar el agente |
+| **loongsuite (Alibaba)** | `github.com/alibaba/loongsuite-go` · `.../loongsuite-python` | Apache-2.0 | Sí. **La pila de observabilidad agéntica de APAC**, Go y Python |
+
+**Son 5 filas y las 5 son reales.**
+
+### 🔴🔴 La advertencia que vale una due diligence: **«¿Langfuse es MIT?» NO TIENE RESPUESTA ÚNICA**
+
+Esto es lo más vendible de este pase para un comité de arquitectura, y está medido por bytes:
+
+1. La API de GitHub clasifica `langfuse/langfuse` como **`NOASSERTION`**: **no sabe decir qué
+   licencia es.**
+2. El fichero, abierto, empieza por **`Copyright (c) 2023-2026 ClickHouse, Inc.`** — no por el
+   nombre del proyecto.
+3. El texto dice **«Portions of this software are licensed as follows»** y reparte la concesión
+   **POR DIRECTORIO**: MIT fuera de `ee/`, y `ee/LICENSE` dentro.
+
+🥇 **Mecanismo general, que es lo que de verdad se lleva el cliente: la licencia no se decide por
+proyecto ni por repositorio, sino POR DIRECTORIO — y ninguna API lo dice.** El pase 40 de esta KB
+ya había publicado «la licencia **por repo**, no por proyecto»; este pase lo baja un nivel más:
+**por ruta dentro del repo.**
+
+🔴 **Y el defecto que esto encontró en nuestro propio instrumento heredado.** La clasificación por
+**precedencia de cláusula** que `travel` nos legó en su pasada 73 (clasificar por la concesión,
+«Permission is hereby granted», y nunca por el título) responde **«MIT»** sobre este fichero —
+y **para quien importe `ee/` esa respuesta es FALSA**.
+🔧 **Arreglado como CÓDIGO, no como nota:** `alcance_licencia()` en
+`compose/pase41_alcance_licencia_gate.py` devuelve **(familia, ALCANCE)** y marca
+`importable_sin_leer=False` en cuanto el texto reparte la concesión por rutas.
+**Veredicto de la puerta sobre las 11 licencias del corpus: 8 `TOTAL`, 1 `PARCIAL` (Langfuse),
+2 sin familia de software reconocible (Dify y AutoGen).**
+
+### Lo que esto cambia en una propuesta
+
+- **Para embarcar en producto cerrado:** `openllmetry`, `openinference`, `agentgateway`,
+  `weaver`, `loongsuite` — Apache-2.0 de alcance total, con hash publicado.
+- **Para desplegar como servicio del cliente:** Langfuse, **leyendo `ee/LICENSE` antes**, y
+  dejando por escrito en la propuesta **qué directorios se tocan**.
+- 🔴 **Para no embarcar sin abogado:** `microsoft/autogen` (**CC-BY-4.0**, licencia de contenido
+  sobre código, **sin concesión de patentes**) y `langgenius/dify` (**Apache-2.0 modificada con
+  condiciones añadidas**). Ambos con decenas de miles de estrellas, ambos citados a diario como
+  «open source» sin matiz.

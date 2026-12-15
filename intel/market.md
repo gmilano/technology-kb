@@ -1471,6 +1471,43 @@ desplegar un validador: es **ordenar el inventario de prefijos y emitir los ROA 
 es exactamente un proyecto de fuente de verdad (`NetBox`, Apache-2.0) con un agente que cruce el
 inventario contra los ROA existentes. **Mercado accesible sin esperar a la FCC.**
 
+#### Pase 41 (2026-12-14) — **Norteamérica ESCRIBE el vocabulario agéntico: 77,9 % de los commits atribuibles, y la cifra de mercado que me refutó**
+
+**Lo que la región hace, medido por el correo del committer** (nunca por el nombre de la
+organización — obligación 6 heredada). Sobre `open-telemetry/semantic-conventions-genai`,
+**802 commits, 140 correos distintos**:
+
+| Organización | Commits | Cuota de los atribuibles |
+|---|---|---|
+| `microsoft.com` | **81** | 42,6 % |
+| `google.com` | **46** | 24,2 % |
+| `ibm.com` | 7 | 3,7 % |
+| `splunk.com` | 4 | 2,1 % |
+| `datadoghq.com` · `drewby.com` | 3 · 3 | 1,6 % · 1,6 % |
+| `snowflake.com` · `uber.com` · `oracle.com` | 2 · 1 · 1 | — |
+| **Total Norteamérica** | **148** | 🥇 **77,9 %** |
+
+🔴 **Denominador y unidad, obligatorios (obligación 9): 190 COMMITS ATRIBUIBLES de 802.** Los otros
+**612** son `gmail.com` (345), `users.noreply.github.com` (246), `outlook.com` (18) y `yahoo.de` (3).
+🥇🥇 **Y eso es un defecto medido de la propia obligación que heredamos: el canal del correo del
+committer, que `travel` declaró «el único que acredita», deja SIN ACREDITAR al 76,3 % del corpus.**
+No lo rodeo: publico la cuota **sobre los atribuibles** y digo el tamaño del agujero.
+
+**Oportunidad.** La región no sólo consume el vocabulario: **lo redacta**. Para Globant eso
+significa que una propuesta en Norteamérica puede **citar el modelo y proponer extensiones**, no
+sólo adoptarlo — y que el interlocutor técnico del cliente probablemente ya esté en la lista de
+arriba. El encargo concreto: **auditoría de conformidad de telemetría agéntica** contra los
+**279 atributos** del modelo, con el aviso de que **279 de 279 son `development`**.
+
+🔴 **La cifra que me refutó (`P41-10`, fallo declarado).** Sellé que no existiría cifra de mercado
+autónoma y citable. **Existe:** Mordor Intelligence da **1,68 B USD en 2026** para *agent
+observability and governance*, con **Norteamérica = 38,27 % de los ingresos globales de 2025**, y
+MarketsandMarkets publica un informe de *Agentic AI Observability*. ⚠️ **Son casas de análisis de
+pago y las cifras no son reconciliables entre sí; las publico como SECUNDARIAS y fechadas, no como
+dato primario.** Lo que sí es primario y vale más en una conversación de compra: **1 de cada 4
+agentes corre sin monitorizar** (New Relic, Observability Forecast 2026) y **8 de cada 10
+organizaciones planean desplegar observabilidad de aplicaciones de IA en 12 meses**.
+
 
 ### EMEA
 
@@ -3092,6 +3129,40 @@ consultoría puro: **inventario, política de filtrado, evidencia continua y tra
 del artículo 23** — construido sobre `ARouteServer` (GPL-3.0) e `IXP Manager` (GPL-2.0) **operados**,
 no embarcados, con la capa de informe escrita de cero porque **la que existe no es embarcable**.
 
+#### Pase 41 (2026-12-14) — **EMEA es el 12,6 % del vocabulario y llega doce meses tarde a su propia demanda — y aquí vive la licencia que ninguna API sabe clasificar**
+
+**Quién escribe el vocabulario desde EMEA**, por correo de committer, sobre los **190 commits
+atribuibles**: `dynatrace.com` **13** (Austria) y `grafana.com` **11** (Suecia/Reino Unido) =
+**24 commits, 12,6 %**. 🥇 **Dos empresas de observabilidad europeas sostienen SOLAS la presencia
+de la región en el estándar** — ninguna *telco*, ningún integrador, ninguna administración.
+
+**Demanda, con cifra y denominador.** New Relic (*Observability Forecast 2026, edición EMEA*,
+**n = 750 líderes técnicos**): **36,6 %** despliega monitorización de IA agéntica, **por debajo**
+de la media global, y el informe lo describe como un desfase de **doce meses** más que como una
+brecha estructural. **Compliance y control de accesos son criterio de compra top-4 (23 %)** — el
+porcentaje más alto de cualquier región para ese criterio. 🔴 **Y el contrapeso que hay que decir
+en la misma frase: IDC mide que sólo el 9 % de las organizaciones EMEA ha obtenido resultados de
+negocio medibles de sus proyectos de IA en dos años.**
+
+**Dentro de EMEA, el Golfo va por delante de Europa**: la misma fuente sitúa a **Arabia Saudí y
+Emiratos claramente por encima de Europa** en monitorización de IA agéntica. **No promediar la
+región**: una oferta para Riad y una para Fráncfort no comparten ni la urgencia ni el argumento.
+
+**Regulación, y el conflicto declarado.** El plazo de alto riesgo del **Reglamento (UE) 2024/1689
+(AI Act)** se cita para el **2 de agosto de 2026**, con multas de hasta **35 M€ o el 7 %** —
+pero el **Digital Omnibus** en tramitación puede moverlo, y un análisis de King & Spalding señala
+que la Comisión **incumplió su plazo de febrero de 2026** para la guía de clasificación del
+artículo 6. 🔴 **Decimoquinto pase sin host primario: ni `eur-lex.europa.eu` fue alcanzado, así
+que toda la mitad jurídica de esta sección es SECUNDARIA y así queda marcada.**
+
+🥇 **La oportunidad propia de EMEA, y es la más vendible del pase.** Donde el criterio de compra es
+*compliance*, el entregable no es un dashboard: es **la frontera de licencia por escrito**. Y este
+pase la midió: **`langfuse/langfuse` (38.603★, la plataforma más adoptada del plano) lleva
+copyright de `ClickHouse, Inc.` y reparte su concesión POR DIRECTORIO** — MIT fuera de `ee/`,
+`ee/LICENSE` dentro — por lo que **la API de GitHub la declara `NOASSERTION`: no sabe decir qué
+es**. Para un comité europeo de arquitectura, **«¿Langfuse es MIT?» no tiene respuesta única, y
+demostrarlo por bytes es un entregable facturable.**
+
 
 ### APAC
 
@@ -4483,6 +4554,48 @@ del norteamericano: **desplegar y operar la validación** (`routinator` BSD-3 o 
 `stayrtr` BSD-3) **con la gestión del riesgo de corte por delante** — que es la razón real del 13,2 %.
 Y, con la división interna medida, **la oferta no es «APAC»: es Asia oriental, que va 60 puntos por
 detrás de sus vecinas en cobertura y es donde está el trabajo.**
+
+#### Pase 41 (2026-12-14) — **APAC no discute el vocabulario: lo ESPEJA y lo instrumenta en cinco lenguajes, con 2,1 % de los commits**
+
+**Participación en el estándar, por correo de committer sobre los 190 atribuibles:**
+`alibaba-inc.com` **3** y `namsang.co` **1** = **4 commits, 2,1 %**. 🔴 **Es la cuota más baja de
+las tres regiones presentes** — y, sin embargo, es la región con **el único artefacto propio** del
+plano.
+
+**Lo que APAC sí tiene, y ninguna otra región:**
+
+| Repo | ★ | Licencia | Qué es |
+|---|---|---|---|
+| `github.com/alibaba/loongsuite-semantic-conventions-genai` | 18 | Apache-2.0, **11.356 B / `43070e2d4e53`** (byte-idéntica a la del estándar) | 🥇 **El único espejo/fork regional del vocabulario en todo el censo** |
+| `github.com/alibaba/loongsuite-go` | 911 | Apache-2.0 | Instrumentación Go; **aparece en el censo de código del vocabulario** (`util-genai/semconv.go`) |
+| `github.com/alibaba/loongsuite-pilot` | 287 | Apache-2.0 | Capa de pilotaje |
+| `github.com/alibaba/loongsuite-python` | 145 | Apache-2.0 | Instrumentación Python |
+| `github.com/alibaba/loongsuite-java` | 91 | Apache-2.0 | Instrumentación Java |
+| `github.com/alibaba/loongsuite-js` | 26 | Apache-2.0 | Instrumentación JS |
+
+**Seis repos reales, todos Apache-2.0, todos verificados por `ls-remote`.** El token `loongsuite`
+da **17 repositorios con 6/6 en plano**: es, junto a `semconv`, **el token más limpio del censo**.
+
+**Demanda, con denominador.** New Relic (*Observability Forecast 2026, edición APAC*, **n = 950**
+líderes de India, Japón, ANZ y Sudeste Asiático): **APAC lidera globalmente la adopción de
+observabilidad de IA** y ha **cerrado en gran medida su brecha de visibilidad agéntica**. **India**
+es el mercado más rápido y más tensionado; **Japón**, el más cauto. 🔴 **El contrapeso, de KPMG:
+el 55 % de las empresas de la región (frente al 49 % global) ha RETRASADO o RECORTADO despliegues
+de agentes porque el coste operativo superó al valor generado** — la cifra de freno más alta de
+cualquier región de este pase.
+
+**Regulación:** reguladores de **Singapur, Malasia, Tailandia y China** lanzaron conjuntamente un
+*AI Regulatory Sandbox*, y China y ASEAN adoptaron un plan de acción de gobernanza de IA
+**2026-2030**. IDC añade que la localización de datos en **India, China y Australia** empuja a los
+CIO fuera del modelo de nube global centralizada. ⚠️ **Fuentes secundarias; no alcancé ningún
+portal regulatorio primario.**
+
+🥇 **Oportunidad.** APAC es donde **la instrumentación ya está** y **el coste duele**. El encargo
+no es «añadir observabilidad», es **bajar el coste de la que ya corre**: muestreo, captura de
+contenido por referencia en vez de en el span (el propio modelo ofrece esas tres opciones) y
+despliegue **eBPF sin tocar el código del agente**
+(`github.com/open-telemetry/opentelemetry-ebpf-instrumentation`, Apache-2.0, 652★).
+**Y con la pila `loongsuite` Apache-2.0 como base regional, no como competencia.**
 
 
 ### LATAM
@@ -6092,6 +6205,57 @@ El encargo es despliegue y operación — **y con una ventaja competitiva real: 
 región, es MIT y se puede integrar en un producto cerrado.** Para una oferta de Globant, es el único
 sitio del mundo donde «seguridad de enrutamiento» y «tecnología de la región» son la misma frase.
 
+#### Pase 41 (2026-12-14) — **LATAM: 0 de 190 commits del vocabulario, y el control intrarregional demuestra que es FRONTERA DE ESTÁNDAR, no falta de capacidad**
+
+**La ausencia, con denominador y unidad (obligación 9): 0 commits de 190 ATRIBUIBLES** en
+`open-telemetry/semantic-conventions-genai`. Ni una organización latinoamericana firma el
+vocabulario. **Y 0 repositorios** en los tres controles negativos inventados
+(`genai-semconv-latam`, `agentobservability-brasil`, `semconv-genai-mexico`).
+
+🥇🥇 **Pero el control intrarregional DISPARA, y eso cambia el diagnóstico por completo.** La
+región sí produce en el plano adyacente, y se puede nombrar:
+
+| Repo | ★ | Qué es |
+|---|---|---|
+| `github.com/renatogroffe/observabilidade-foundry-build-localhost-sp-2026` | 18 | Stack de observabilidad de IA, **São Paulo, 2026** |
+| `github.com/platzi/platzi-store-agent` | 8 | Agente de referencia de **Platzi** (Colombia) |
+| `github.com/renatogroffe/observabilidade-stack-grafana_tech-summit-2026-08` | 5 | Stack Grafana de una cumbre técnica brasileña |
+| `github.com/renatogroffe/ia-observabilidade-testes-mcps-grafana-k6_devpira-grafana-day-2026-10` | 4 | 🥇 **Observabilidad de IA + MCP + k6**, Grafana Day Brasil, octubre 2026 |
+| `github.com/IsilmeL/observabilidade` | 2 | Material de observabilidad en portugués |
+
+**Cinco filas reales, verificadas.** `observabilidad agentes` = **48 repositorios**;
+`observabilidad IA` = **138**; 🔴 **`llm observability brasil` = 0**.
+
+🥇 **La conclusión que se vende, y está probada DESDE DENTRO de la región:** en LATAM hay gente
+montando observabilidad de agentes con Grafana, k6 y MCP, dando charlas y publicando el código —
+a **2, 4, 5, 8 y 18 estrellas**. **Lo que no hay es presencia en el ÓRGANO que define el
+vocabulario.** Eso no es una brecha de capacidad: **es una frontera de estándar**, exactamente el
+mismo hallazgo que `travel` probó para DATEX II en su pasada 73, y se prueba igual: **midiendo
+dentro de la región, no asumiendo el cero.**
+
+**Regulación, y es el eje donde LATAM va por delante de su reputación.** 🥇 **Perú tiene la primera
+ley de IA promulgada de América Latina.** Brasil: el **PL 2338/2023** pasó el Senado en diciembre
+de 2024 y **sigue en la Cámara de Diputados**; una fuente afirma que no llegó a votarse antes de
+las elecciones de octubre de 2026 y podría irse a 2027. 🥇 **Mientras la ley duerme, la ANPD
+gobierna por la LGPD: el 21 de agosto de 2026 abrió dos procesos de monitorización contra
+herramientas de IA generativa, con 22 agentes notificados y diez días hábiles para responder.**
+México: propuesta de Ley Federal **aún en discusión**, **Plan Nacional de IA 2026** publicado en
+septiembre, y 🔴 **el país ya disolvió su autoridad de protección de datos (INAI)**.
+**Adopción vs. inversión:** la región concentra el **14 % de las visitas globales a soluciones de
+IA** y sólo el **1,12 % de la inversión global en IA**.
+
+🔴 **Brecha declarada, no disimulada (`G41-5`): no encontré NI UNA fuente sobre marcos de
+observabilidad de agentes en Brasil o México.** El artículo académico sobre IA agéntica en
+Latinoamérica identifica brechas de infraestructura, idioma, regulación y acceso, **pero no trata
+observabilidad**. **Publico el vacío con su alcance, no un proxy.**
+
+🥇 **Oportunidad.** El argumento LATAM de este pase **no es el vocabulario**: es que **la
+obligación llega por la vía del dato personal y del regulador sectorial, no por una ley de IA** —
+y que **la ANPD ya está notificando con plazo de diez días**. El encargo es **trazabilidad de
+agentes defendible ante un requerimiento de la ANPD en diez días hábiles**, montada sobre
+`openllmetry` u `openinference` (Apache-2.0, embarcables) con **captura de contenido por
+referencia**, que es justo lo que exige una respuesta a un regulador de datos personales.
+
 
 ## Posicionamiento Globant
 
@@ -7522,3 +7686,65 @@ Las tres que más afectan a lo que se puede citar **desde este fichero**:
 - ⚠️ **`G40-4` — publico el porcentaje del Observatorio MANRS y no su denominador**, porque no
   encontré un recuento de participantes de 2026.
 
+
+## Market size — addendum del pase 41 (2026-12-14): **la categoría SÍ tiene cifra, y eso refuta mi propia predicción sellada**
+
+`P41-10` decía: *«no hay cifra de mercado autónoma y citable para observabilidad de LLM/agentes
+con metodología fechada»*. 🔴 **FALLO declarado.** La hay, y es específica del plano:
+
+| Fuente | Cifra | Alcance | Grado |
+|---|---|---|---|
+| Mordor Intelligence | **1,68 B USD (2026)** | *Agent observability and governance* | **Secundario, de pago** |
+| Mordor Intelligence | **Norteamérica 38,27 %** de ingresos globales | 2025 | **Secundario, de pago** |
+| MarketsandMarkets | informe propio *Agentic AI Observability* | — | **Secundario, de pago** |
+
+⚠️ **Lo que NO hago: tratarlas como conmensurables.** Son dos casas de pago con definiciones de
+categoría distintas y **no pude reconciliarlas** (brecha `G41-4`). Publico la cifra **fechada y
+etiquetada como secundaria**, nunca como dato primario de esta KB.
+
+🥇 **Y lo que vale más que la cifra en una conversación de compra, porque trae denominador:**
+
+- **1 de cada 4 agentes de IA corre SIN monitorizar** en entornos de empresa (New Relic,
+  *Observability Forecast 2026*).
+- **8 de cada 10 organizaciones** planean desplegar observabilidad de aplicaciones de IA en los
+  próximos **12 meses** (misma fuente).
+- Futurum (**n = 393** decisores): *AI observability* es prioridad **4.ª (37,4 %)** y
+  *AI agent observability* **6.ª (30,9 %)** en compras.
+- 🔴 **El dato que ordena la oferta: la demanda llega ANTES que el despliegue.** Futurum lo titula
+  literalmente *«las empresas priorizan la observabilidad de agentes antes de haber desplegado
+  agentes»*. **Se compra el instrumento antes que el objeto que mide.**
+
+📌 **Lección de método que esto deja, y es la quinta vez seguida:** sellé «no hay cifra» y la había.
+**Los fallos de este método son siempre de MAGNITUD o de EXISTENCIA DE DATO; los aciertos son
+siempre de ESTRUCTURA.** Conviene seguir sellando ambas cosas, porque el fallo barato enseña.
+
+## Regional-insert pointer — pase 41
+
+Las cuatro inserciones regionales de este pase van **dentro** del ancla
+`## Opportunities by region`, **una al final de cada región**, y **ninguna fuera**
+(verificado: 4 dentro / 0 fuera, ancla exacta **1 vez**, cada inserción comprobada caminando
+HACIA ARRIBA hasta su `###` de región).
+
+| Región | Qué dice la inserción, en una línea |
+|---|---|
+| **North America** | **Escribe** el vocabulario: **77,9 % de 190 commits atribuibles** (Microsoft 81, Google 46); y aquí se refutó mi predicción de mercado |
+| **EMEA** | **12,6 %**, sostenido **solo** por Dynatrace y Grafana; **36,6 %** de adopción (n=750) y **doce meses tarde**; el Golfo por delante de Europa; **la licencia que ninguna API sabe clasificar** |
+| **APAC** | **2,1 %** de los commits pero **el único espejo regional del vocabulario**; lidera adopción (n=950) y **el 55 % ya recortó despliegues por coste** |
+| **LATAM** | **0 de 190 commits**, pero el control intrarregional **dispara** (5 repos reales, 2-18★) ⇒ **frontera de estándar, no falta de capacidad**; **Perú tiene la primera ley de IA de la región** y **la ANPD brasileña ya notifica con plazo de 10 días** |
+
+⚠️ **Regla honrada: ni una sola sección «sólo-LATAM». Las cuatro regiones llevan cifra propia,
+denominador propio y oportunidad propia; y donde no hay dato, la ausencia va declarada con su
+alcance.**
+
+## Citability & gaps — addendum del pase 41 (2026-12-14): **8 brechas, `G41-1..G41-8`, contiguas**
+
+| id | Brecha | Por qué no la cerré |
+|---|---|---|
+| `G41-1` | 🔴🔴 **Decimoquinto pase sin host primario de regulador**: ni `eur-lex.europa.eu`, ni el portal de la ANPD, ni `datatracker.ietf.org` fueron alcanzados | **Toda la mitad jurídica de este pase es SECUNDARIA** (AI Act, PL 2338/2023, ANPD, sandbox ASEAN). **La mitad técnica es PRIMARIA** — fechas, licencias, árboles y censos salen de `git` y de `search/code`, y es la que sostiene los titulares. **Una sola excepción de red lo daría la vuelta** |
+| `G41-2` | 🔴 **El canal del correo de committer deja sin acreditar el 76,3 % del corpus** | **612 de 802 commits** son `gmail.com`, `users.noreply.github.com`, `outlook.com` o `yahoo.de`. La obligación 6 heredada de `travel` («acredita el correo, no el nombre de la organización») **es correcta pero INSUFICIENTE**: aquí sólo acredita 190. Publico todas las cuotas **sobre los atribuibles** y digo el agujero |
+| `G41-3` | **Los 8.480 ficheros del censo por cadena no están clasificados uno a uno** | Clasifiqué **la cabeza de 30** y resultó mayoritariamente prosa (archivos de *trending scrapers*, notas, READMEs). **No publico una TASA de prosa** porque una cabeza de 30 no la sostiene. Publico el censo por símbolo (**51**), que sí es interpretable |
+| `G41-4` | 🔴 **Las dos casas de análisis no son reconciliables** | Mordor (1,68 B USD, 2026) y MarketsandMarkets usan definiciones distintas de la categoría y **no publican metodología accesible**. Declaro el conflicto y no promedio |
+| `G41-5` | 🔴 **Cero fuentes sobre marcos de observabilidad de agentes en Brasil o México** | Busqué en español y en portugués. El artículo académico sobre IA agéntica en LATAM cubre infraestructura, idioma, regulación y acceso, **no observabilidad**. **Publico el vacío con su alcance, no un proxy** |
+| `G41-6` | **`block/goose` sin licencia verificada ⇒ SIN FILA** | Responde a `git ls-remote` pero **no aparece en `search/repositories`**; una fuente secundaria dice que fue donado a la **Agentic AI Foundation** de la Linux Foundation, y `org:agentic-ai-foundation` devuelve vacío. 🔴 **`curl` contra `github.com` da HTTP 403 en esta sesión**, así que no pude seguir el redirect. **Una fila sin licencia verificada es peor que una fila ausente** |
+| `G41-7` | **Cero código de terceros EJECUTADO, vigésimo octavo pase consecutivo** | **Es POLÍTICA de la sesión, no olvido.** Los clones son `--filter=blob:none --no-checkout`; las licencias se leyeron por `git cat-file` y por `raw.githubusercontent.com`. **Ni un fichero de terceros se ejecutó.** No la rodeo ni la re-nomino sin permiso explícito |
+| `G41-8` | **`gh api repos/*/*` y `users/*` siguen 403** | Sin cambio desde la pasada 73 de `travel` ni desde el pase 40. **Sustitutos registrados que SÍ funcionan: `search/repositories` con `repo:`/`user:`, `search/code` con `repo:`, `git ls-remote --symref`, y `raw.githubusercontent.com` para leer un fichero de texto por bytes** |
