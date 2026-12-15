@@ -1681,3 +1681,34 @@ Los textos reales son **otros cuatro ficheros** bajo `licenses/`:
 en vez de conceder, se sigue el puntero.** **Efecto medido de mi fallo: cero datos malos
 publicados**, porque la celda ya estaba marcada «revisar» y el cuadro obligó a abrirla. **Pero la
 causa de que no publicara mal fue la marca de duda, no el instrumento.**
+
+## 🏭 Plataformas reales sobre las que montar atestación — **pase 46 (2026-12-15)**
+
+**Criterio:** sistemas que una cuenta puede desplegar y personalizar, con IA encima, **no
+librerías**. Cada uno con su licencia leída por bytes o por API declarada como tal.
+
+| Plataforma | Repo | Licencia | Qué sustituye / dónde encaja | Riesgo declarado |
+|---|---|---|---|---|
+| Kata Containers | `github.com/kata-containers/kata-containers` | Apache-2.0 | El runtime: contenedores en microVM con aislamiento de hardware | Ninguno de licencia; **operativo alto**, toca el *kernel* del nodo |
+| Confidential Containers (operador + CRDs) | `github.com/confidential-containers/operator` | Apache-2.0 | Instala y gobierna todo el plano sobre Kubernetes | Proyecto **sandbox de CNCF**; API aún en movimiento |
+| Trustee + Trustee Operator | `github.com/confidential-containers/trustee-operator` | Apache-2.0 | El KBS: entrega secretos **sólo** a cargas cuya evidencia aprueba | Depende de `trustee`; 17★, superficie pequeña |
+| Veraison services | `github.com/veraison/services` | Apache-2.0 11.371 B | El verificador multi-formato; **Oracle Cloud lo embarca en su *shape* de VM confidencial** | 54★: **madurez de proyecto, no de producto** |
+| Keylime | `github.com/keylime/keylime` | Apache-2.0 | Atestación continua por TPM de una flota entera de nodos | `master`, Python + Rust; **el más veterano (2016) y el más desplegado** |
+| Constellation | `github.com/edgelesssys/constellation` | 🔴 `NOASSERTION` | Kubernetes confidencial llave en mano (Alemania) | **Licencia NO resuelta por la API: pedir por escrito antes de proponerla** |
+| Gramine | `github.com/gramineproject/gramine` | **LGPL-3.0** | Correr un binario sin modificar dentro de SGX | ⚠️ **Copyleft débil: enlazado dinámico sí; embeber en binario cerrado exige análisis legal** |
+| Enarx | `github.com/enarx/enarx` | Apache-2.0 | WebAssembly en TEE **sin atarse a un fabricante** | 1.430★ y vivo, pero el ecosistema de *runtimes* Wasm en TEE es fino |
+| Cloud API Adaptor (peer pods) | `github.com/confidential-containers/cloud-api-adaptor` | Apache-2.0 | Levanta la VM confidencial en el *cloud* sin anidar virtualización | La pieza con más dependencia de proveedor del plano |
+| ISLET | `github.com/islet-project/islet` | Apache-2.0 | Arm CCA / Realms en Rust, para el borde y el móvil | Arm CCA en silicio es **aún escaso**: evaluar disponibilidad antes de prometer |
+
+🔴 **LO QUE ESTE PLANO NO TIENE, Y HAY QUE DECIRLO EN LA PROPUESTA: NO HAY UN «ODOO DE LA
+ATESTACIÓN».** No existe una plataforma vertical lista para configurar: lo que hay es **un
+runtime (Kata), un verificador (Veraison), un entregador de secretos (Trustee) y un operador que
+los pega**. **La integración es el entregable**, y por eso este plano se vende como servicio de
+ingeniería y no como personalización de un producto. ⚠️ **Dicho con su denominador:** de los 20
+repositorios que medí con historia completa, **cero** son una plataforma configurable de extremo
+a extremo; los 3 que más se le acercan (`constellation`, `contrast`, `marblerun`) **son los tres
+`NOASSERTION` del mismo dueño.**
+
+🥇 **La consecuencia comercial, en una línea: en este plano Globant no personaliza un producto
+abierto — lo ENSAMBLA, y el ensamblaje es defendible porque cada pieza es Apache-2.0 salvo las
+que marco arriba.**

@@ -4,6 +4,60 @@ region: Global
 updated: 2026-12-15
 ---
 
+## 2026-12-15 (pase 46) — **el token central del plano es limpio y aun así es una palabra de VITICULTURA: `veraison` es la fase de envero de la uva, y ése es el significado ORIGINAL**
+
+**Censo declarado antes de contar** (obligación (f) + rama (k) de §317, **límite de palabra
+declarado ANTES**): caja `search/repositories q="remote attestation" sort=stars order=desc`,
+**unidad = REPOSITORIOS**, `total_count = 301`, cabeza clasificada de **30**. Censo del token
+central: `q=veraison`, **unidad = REPOSITORIOS**, `total_count = 44`, cabeza de **30**.
+⚠️ **Las dos unidades son conmensurables entre sí (ambas REPOSITORIOS) y así se declara.**
+Todas las URL verificadas por `git ls-remote --symref` **después** de escribirlas, **y
+re-verificadas desde el propio diff al cierre**.
+
+| Repo | ★ | Licencia real (bytes) | Último commit (rama por defecto) | Qué es |
+|---|---|---|---|---|
+| `kata-containers/kata-containers` | 9.335 | Apache-2.0 (bytes) | 2026-12-14 (`main`) | El runtime de VM ligera sobre el que se monta casi todo el plano |
+| `enarx/enarx` | 1.430 | Apache-2.0 (bytes) | 2026-12-03 (`main`) | Despliegue de WebAssembly en TEE, agnóstico de fabricante |
+| `occlum/occlum` | 1.533 | 🔴 **`NOASSERTION`** | 2026-02-05 (`master`) | LibOS para SGX; **el repo MÁS estrellado de todo el plano, y su licencia no la resuelve la API** |
+| `edgelesssys/constellation` | 1.090 | 🔴 **`NOASSERTION`** | 2026-01-22 (`main`) | Kubernetes confidencial de extremo a extremo (Alemania) |
+| `gramineproject/gramine` | 777 | **LGPL-3.0** | 2026-12-15 (`master`) | LibOS para SGX; ⚠️ **copyleft débil, NO permisiva** |
+| `inclavare-containers/inclavare-containers` | 638 | Apache-2.0 | 🔴 2023-04-18 (`master`) | Runtime de contenedores en enclave; **1.337 días parado** |
+| `edgelesssys/ego` | 601 | MPL-2.0 | 2026-11-16 (`master`) | SDK Go para enclaves SGX |
+| `keylime/keylime` | 581 | Apache-2.0 | 2026-12-12 (`master`) | Atestación remota por TPM a escala de flota (CNCF) |
+| `confidential-containers/confidential-containers` | 423 | Apache-2.0 11.357 B / `261eeb9e9f8b` | 2026-11-25 (`main`) | El paraguas CNCF; **2 raíces** |
+| `edgelesssys/marblerun` | 286 | 🔴 **`NOASSERTION`** | 2026-12-14 (`master`) | Malla de servicios para enclaves |
+| `confidential-containers/trustee` | 210 | Apache-2.0 11.357 B / `261eeb9e9f8b` | 2026-12-14 (`main`) | El servicio de atestación; `linux.alibaba.com` ×1.025 de 2.134 |
+| `GrapheneOS/AttestationServer` | 176 | MIT 1.058 B / `297b203c6b4a` | 2026-12-14 (`main`) | Atestación de dispositivo Android; 2.280 commits |
+| `ANSSI-FR/ultrablue` | 175 | Apache-2.0 11.358 B / `d64569567334` | 🔴 2023-01-25 (`main`) | Atestación por TPM desde el móvil, de la agencia francesa; **muerto** |
+| `confidential-containers/guest-components` | 143 | Apache-2.0 11.357 B / `261eeb9e9f8b` | 2026-12-14 (`main`) | **3 raíces**; absorbió a `attestation-agent` |
+| `islet-project/islet` | 142 | Apache-2.0 | 2026-11-25 (`main`) | Arm CCA en Rust (Samsung Research, Corea) |
+| `confidential-containers/td-shim` | 131 | `NOASSERTION` | 2026-12-14 (`main`) | Firmware mínimo para Intel TDX |
+| `veraison/go-cose` | 69 | **MPL-2.0 16.725 B / `a612ad9813b0`** | 2026-12-08 (`main`) | COSE en Go; ⚠️ **la única pieza NO permisiva del núcleo de Veraison** |
+| `veraison/services` | 54 | Apache-2.0 11.371 B / `1f29a643c7b6` | 2026-12-10 (`main`) | El verificador; `arm.com` ×197 de 668 |
+| `veraison/veraison` | 53 | 🔴 **SIN FICHERO** (`ls-tree` del raíz = `.github` + `README.md`) | 🔴 2024-01-16 (`main`) | Repo epónimo del proyecto; **la API dice `Apache-2.0` y en el árbol NO HAY NADA** |
+| `inclavare-containers/rats-tls` | 51 | 🔴 **SIN FICHERO** | 2025-10-13 (`master`) | TLS con atestación incorporada |
+| `veraison/corim` | 28 | Apache-2.0 11.374 B / `636580f77fa2` | 2026-12-14 (`main`) | CoRIM/CoMID; dominio modal `gmail.com` ×104 de 383 |
+| `bpradipt/awesome-confidential-computing` | 38 | Apache-2.0 | 2026-12-11 (`main`) | El índice vivo del plano; útil como punto de partida |
+| `tyche-institute/aep-veraison-freshness` | 0 | CC BY 4.0 (declarada) | 2026 (`main`) | Artefacto de reproducibilidad agéntico; **su hallazgo SÍ aterrizó en `veraison/services`** |
+
+🔴 **EL RUIDO, Y ES DE UN TIPO QUE ESTA FLOTA NO HABÍA VISTO: 3 de 30 en la cabeza de `veraison`
+(10,0 %) son VITICULTURA, y la viticultura es el significado ORIGINAL de la palabra.**
+`Broms7/veraison-demo` («Véraison : démo fictive Kaïro, site 3D d'une cuvée de Pomerol») y
+`PietroD/veraison-clusters` («clustering of RNA-Seq data for grapevine veraison time») **no son
+homografías accidentales: `véraison` es el término francés del envero, el momento en que la uva
+cambia de color.** 🥇 **El verificador de atestación de referencia del Confidential Computing
+Consortium lleva el nombre de una fase de maduración de la uva, y el censo lo demuestra.**
+⚠️ **Y un artefacto de subcadena aparte, separado del significado por obligación 35:**
+`taehunkang301/veraisonworks-homepage` entra **sólo porque el buscador casa subcadenas.**
+⇒ **`P46-11` (predije > 25 % de ruido) queda REFUTADA: el token es limpio al 90 %.**
+
+🥇 **LA RAMA POR DEFECTO VUELVE A ORDENAR POR GREMIO, Y CONFIRMA EL PASE 72 DE `travel` POR
+TERCERA VEZ.** `main`: veraison (×7), confidential-containers (×6), islet, enarx, constellation,
+kata, GrapheneOS, ANSSI-FR. `master`: occlum, inclavare-containers, gramine, keylime, marblerun,
+ego. ⚠️ **Y una tercera cosa que no es ninguna de las dos: `occlum/sefs` tiene por rama por
+defecto `unionfs`** — **ni `main` ni `master`**. Un lector automático que asuma dos valores
+posibles **lee mal un repositorio de cada veinte.**
+
 ## 2026-12-15 (pase 45) — **la cabeza más limpia que ha medido esta flota: 2 de 30 fuera de plano, y una de las dos no es una homografía sino un ARTEFACTO DE SUBCADENA**
 
 **Censo declarado antes de contar:** caja `search/repositories q=ocsf sort=stars order=desc`,

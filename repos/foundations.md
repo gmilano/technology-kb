@@ -3283,3 +3283,50 @@ confirmación independiente de la regla que dejó `travel`, en un plano que no l
 = **926 B** (MIT-0). **La diferencia, ~130–150 B, ES LA CLÁUSULA DE ATRIBUCIÓN.** La obligación de
 entrega se puede medir en bytes. ⚠️ **Y MIT-0 tampoco es constante: 926 contra 947, 21 B de
 diferencia entre dos repos del MISMO dueño `aws-samples`.**
+
+## 🧱 Fundacionales del plano de la atestación remota — **pase 46 (2026-12-15)**
+
+**Qué es «fundacional» aquí:** la pieza sobre la que se montan las demás, no la más estrellada.
+Todas las URL verificadas por `git ls-remote --symref` y **con su rama por defecto escrita**,
+porque en este plano **la rama por defecto separa gremios y hay un tercer valor** (abajo).
+
+| Repo | ★ | Licencia real | Rama por defecto | Nacimiento | Último commit | Por qué es fundacional |
+|---|---|---|---|---|---|---|
+| `github.com/kata-containers/kata-containers` | 9.335 | Apache-2.0 | `main` | 2017-12-07 | 2026-12-14 | La VM ligera sobre la que corre el contenedor confidencial; **sin esto no hay plano** |
+| `github.com/enarx/enarx` | 1.430 | Apache-2.0 | `main` | 2019-09-04 | 2026-12-03 | Despliegue de WebAssembly en TEE **agnóstico de fabricante**: la única pieza que abstrae SGX/SEV/TDX a la vez |
+| `github.com/occlum/occlum` | 1.533 | 🔴 `NOASSERTION` | `master` | 2018-11-13 | 2026-02-05 | LibOS para SGX; **el más estrellado del plano entero** y el de mayor riesgo de licencia |
+| `github.com/gramineproject/gramine` | 777 | **LGPL-3.0** | `master` | 2021-09-04 | 2026-12-15 | LibOS de referencia para SGX; ⚠️ **copyleft débil: enlazar sí, embeber en binario cerrado NO sin análisis** |
+| `github.com/keylime/keylime` | 581 | Apache-2.0 | `master` | 2016-10-19 | 2026-12-12 | Atestación continua por TPM a escala de flota; **el más veterano del plano, 10 años** |
+| `github.com/confidential-containers/trustee` | 210 | Apache-2.0 11.357 B / `261eeb9e9f8b` | `main` | 2022-04-25 | 2026-12-14 | El servicio de atestación y entrega de secretos; 2.134 commits |
+| `github.com/veraison/services` | 54 | Apache-2.0 11.371 B / `1f29a643c7b6` | `main` | 2022-07-21 | 2026-12-10 | El verificador de referencia del CCC; **lo que Oracle Cloud embarca en su *shape* de VM confidencial** |
+| `github.com/veraison/corim` | 28 | Apache-2.0 11.374 B / `636580f77fa2` | `main` | 2021-07-05 | 2026-12-14 | CoRIM/CoMID: el formato en que se expresan los **valores de referencia**; sin él la evidencia no se puede comparar con nada |
+| `github.com/islet-project/islet` | 142 | Apache-2.0 | `main` | 2022-06-22 | 2026-11-25 | Arm CCA en Rust (Samsung Research): **la única implementación abierta de Realms** |
+| `github.com/bpradipt/awesome-confidential-computing` | 38 | Apache-2.0 | `main` | 2022-08-08 | 2026-12-11 | El índice vivo; **el punto de entrada barato antes de gastar un clon** |
+
+🔴🔴 **EL AGUJERO DE LICENCIA DE ESTE PLANO ES GRANDE Y ESTÁ EN LA CABEZA, NO EN LA COLA.** Los
+dos repositorios **más estrellados del brazo de producto** son `occlum/occlum` (**1.533★**) y
+`edgelesssys/constellation` (**1.090★**), **y los dos son `NOASSERTION`**. El mismo dueño alemán
+`edgelesssys` suma **tres**: `constellation` (1.090★), `contrast` (330★) y `marblerun` (286★),
+**`NOASSERTION` los tres**, contra **`ego` (601★) que sí es MPL-2.0.** 🥇 **Una sola empresa
+concentra 1.706★ sin licencia resuelta por la API en un plano cuyo argumento de venta es la
+CONFIANZA VERIFICABLE.** **Para una propuesta: estas piezas se citan, se piden por escrito y no
+entran en un entregable cerrado hasta que alguien lea los bytes.**
+
+🥇 **Y LA MEDIDA QUE VENDE, OTRA VEZ EN BYTES: Apache-2.0 NO ES UNA CONSTANTE, Y EN ESTA COHORTE
+TIENE SIETE LONGITUDES DISTINTAS.** `11.356` (`integritee-node`) · **`11.357`** (el canónico,
+`261eeb9e9f8b`) · `11.358` (`ANSSI-FR/ultrablue`) · `11.359` (`Fraunhofer-AISEC/cmc`) · `11.371`
+(`veraison/services`) · `11.374` (`veraison/corim`) · `11.495` (`trusted-connector/examples`).
+⚠️ **`11.356` contra `11.357` es UN BYTE de diferencia con hash distinto. NUNCA se predice sobre
+una longitud, en ningún sentido** — y `P46-7` (predije ≥ 3 longitudes) **sale acertada por más
+del doble**.
+🥇🥇 **Y la contrapartida, que es la regla de la plantilla hashable confirmada por cuarta vez:
+`261eeb9e9f8b` / 11.357 B es BYTE-IDÉNTICO en SIETE repositorios de CUATRO dueños distintos** —
+AMD, el proyecto CNCF (×4), una persona física (`salrashid123`) y Fraunhofer. **Una plantilla es
+hashable si y sólo si su texto canónico no lleva ningún campo por proyecto; Apache-2.0 no lo
+lleva en el cuerpo, y las siete longitudes de arriba son APÉNDICES, no el texto.**
+
+🔵 **Un detalle para cualquier lector automático: la rama por defecto de este plano tiene TRES
+valores, no dos.** `main` en el gremio normativo (veraison ×7, confidential-containers ×6, islet,
+enarx, kata, constellation), `master` en el gremio de sistemas en C/Rust (occlum,
+inclavare-containers, gramine, keylime, marblerun, ego) **y `unionfs` en `occlum/sefs`.**
+**Quien asuma dos valores lee mal un repositorio de cada veinte de los que medí.**

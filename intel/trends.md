@@ -6260,3 +6260,430 @@ una ruta que §305 no imaginaba: el sufijo separa perfectamente la población y 
 de modo que `H1` y `H2` son ciertas A LA VEZ en niveles distintos, y la nominación no fijaba el
 nivel.**
 🥇 **La libertad paga por decimotercer pase seguido.**
+
+## 318. 🥇🥇🥇 **LA LEY DEL PASE: EL TEST QUE §317 ASIGNA A (H1) SE SUPERA, Y AUN ASÍ (H1) ES FALSA — PORQUE EL SESGO NO ESTABA EN QUÉ ARTEFACTOS SE OCULTAN SINO EN QUÉ OCULTAMIENTO VE EL INSTRUMENTO**
+
+**La nominación §317 preguntaba:** cuando una señal sólo se puede leer en una fracción de la
+población, ¿esa fracción legible es representativa **(H1)**, está sesgada con un mecanismo
+datable **(H2)**, o está sesgada por la propia variable **(H3)**?
+
+**Medido sobre 20 repositorios del plano de la atestación remota, 14.112 commits, HISTORIA
+COMPLETA** (`--depth` prohibido por obligación 33 y rama (c)), **por ρ de Spearman, implementado
+y probado en `compose/pase46_descomposicion_ceguera_gate.py`:**
+
+| Par medido | ρ | Qué dice |
+|---|---|---|
+| ceguera estricta ↔ nacimiento | **0,104** | **no** crece con la juventud |
+| ceguera organizacional ↔ nacimiento | **−0,095** | **no** crece con la juventud, y el signo cambia |
+| ceguera estricta ↔ desenlace (días sin commit) | **0,242** | **no** predice el desenlace |
+| ceguera organizacional ↔ desenlace | **0,046** | **no** predice el desenlace, prácticamente cero |
+| ceguera estricta ↔ ceguera organizacional | **0,337** | 🔴 **las dos definiciones casi no se ordenan igual** |
+
+**El test auditable que §317 escribió para (H1) es literalmente: «dentro de una cohorte,
+comprobar si la fracción ciega NO correlaciona con el desenlace ni con la fecha de nacimiento».**
+🥇 **Las cuatro correlaciones salen entre −0,095 y 0,242. El test SE SUPERA. (H1) pasa su propia
+prueba, y con ella caen (H2) —que exigía un mecanismo datable en la juventud— y (H3) —que exigía
+que quien oculta lo haga por la misma razón por la que su desenlace difiere.**
+
+🔴🔴🔴 **Y SIN EMBARGO LA CONCLUSIÓN DE (H1) —«la fracción legible describe a la población»— ES
+FALSA EN ESTE PASE, POR UNA RAZÓN QUE NINGUNA DE LAS TRES HIPÓTESIS PODÍA EXPRESAR: la fracción
+ciega que medí NO ERA LA FRACCIÓN CIEGA. Mi patrón sellado infravaloró la ceguera en 17 DE LOS 20
+REPOSITORIOS, hasta 59,1 puntos en uno solo, y SIEMPRE EN EL MISMO SENTIDO** (§320).
+
+🥇🥇🥇 **EL CUARTO TÉRMINO, Y ES LA LEY QUE ESTE PASE APORTA A LA FLOTA: antes de preguntar si la
+parte visible de una población es representativa, hay que preguntar SI «VISIBLE» ES UNA SOLA
+COSA. En este plano no lo es: son TRES MECANISMOS con tres dueños distintos** —
+**(1) correo de privacidad** `…@users.noreply.github.com`, decisión **por persona**, datable;
+**(2) commit de plataforma** `noreply@github.com`, decisión **por flujo de trabajo del
+proyecto**; **(3) proveedor gratuito** (`gmail`, `qq`, …), decisión **por cultura de gremio** —
+**y ρ entre las dos agregaciones más obvias es 0,337.** **El sesgo que §317 temía existía, pero
+no vivía en el mundo: vivía en mi regla.**
+
+🔧 **Obligación nueva (36), y es la más transferible que ha producido esta KB: UNA «FRACCIÓN
+CIEGA» NO ES UN NÚMERO, ES UNA DESCOMPOSICIÓN. Publicarla como escalar es publicar un homógrafo.**
+La puerta lo impone como código: `descompone_ceguera()` **lanza `ValueError` si se le pide un
+escalar** y **exige que los mecanismos sean disjuntos**.
+
+**Para un cliente, en una línea que se puede decir en una reunión:** «cuando alguien le enseñe el
+porcentaje de datos que le faltan, pregunte **cuántas maneras distintas de faltar** ha contado.
+En nuestra medición eran tres, se ordenaban distinto, y la regla que las contaba estaba mal en 17
+de 20 casos **en la misma dirección**.»
+
+## 319. 🥇🥇🥇 **`R46-1`: UN REPOSITORIO CON 1.271 DÍAS SIN COMMIT QUE NO ESTÁ MUERTO — LA PRIMERA ABSORCIÓN QUE ESTA FLOTA MIDE POR LA RAÍZ**
+
+`confidential-containers/attestation-agent` (39★, Apache-2.0 11.357 B / `261eeb9e9f8b`, 226
+commits, nacido 2021-06-25) **lleva sin commit desde 2023-06-23: 1.271 días.** Cualquier panel de
+diligencia debida lo marca **abandonado**, y es **el agente de atestación del proyecto CNCF de
+contenedores confidenciales** — exactamente la pieza que un cliente preguntaría si puede usar.
+
+🥇 **No está abandonado. Está ABSORBIDO, y se demuestra con dos comandos:**
+`git rev-list --max-parents=0 HEAD` sobre `confidential-containers/guest-components` devuelve
+**TRES raíces** (obligación 30), y una de ellas es
+**`d5c88dbb00437ae541c7d2208ff1069449a6c4ad`, que es exactamente la raíz de
+`attestation-agent`** — `git cat-file -e` lo confirma dentro de `guest-components`. Las tres
+raíces, con su fecha y su asunto literal:
+`95312295260b` (2021-05-17, «first commit») · `d5c88dbb0043` (2021-06-25,
+«attestation-agent: Initial commit») · `9ac8900fad16` (2021-10-25, «Initial commit»).
+**El monorepo se comió tres repositorios y conserva su historia entera.**
+
+🔧 **Obligación nueva (38): ANTES DE PUBLICAR UNA MUERTE SE COMPRUEBA LA RAÍZ EN LOS HERMANOS DEL
+MISMO DUEÑO.** La puerta lo impone: `muerte_o_absorcion()` **lanza `ValueError` si se le pasa
+`None`** en el parámetro de absorción, de modo que **no se puede publicar una muerte sin haber
+mirado**.
+
+⚠️ **Y la generalización, que es lo que hace esto valioso más allá del plano:** la flota ya sabía
+por `travel` 73 que **hay que medir si B seguía vivo cuando llegó A** (obligación 3) y por el
+pase 41 que **un vocabulario puede MUDARSE**. 🥇 **Esto es la tercera cara de lo mismo: la unidad
+«repositorio» no sobrevive a un monorepo. Medir vida por repositorio es medir el envase.**
+
+## 320. 🔴🔴🔴 **`D46-1`, MI DEFECTO MÁS CARO Y EL MÁS ÚTIL: UN PATRÓN DE CEGUERA SE VALIDA CONTRA LOS DOMINIOS OBSERVADOS, NUNCA CONTRA UNA LISTA ESCRITA DE MEMORIA**
+
+**Qué sellé** (`predicciones_pase46.md`, 7.697 B / `sha256₁₂ 3eb55ea8bcf6`): ceguera ESTRICTA =
+`%ce` **termina en `users.noreply.github.com`**, o vacío, o `@localhost`, o `(none)`.
+
+🔴 **Qué omití: `noreply@github.com` A SECAS**, que es el committer con que GitHub firma los
+*merge* y *squash* hechos desde la web. **No termina en `users.noreply.github.com`** — es otra
+cadena, de otro mecanismo y de otro dueño — **y mi patrón la dejaba pasar como si fuera un dominio
+legible.**
+
+**Efecto medido, repo a repo, sobre historia completa. 17 de 20 infravalorados, y el signo es
+SIEMPRE el mismo:**
+
+| Repo | estricta SELLADA | estricta REAL | error |
+|---|---|---|---|
+| `integritee-network/integritee-node` | 2,6 % | **61,7 %** | **+59,1 pts** |
+| `veraison/go-cose` | 0,9 % | **40,7 %** | +39,8 pts |
+| `veraison/veraison` | 0,0 % | **34,0 %** | +34,0 pts |
+| `nokia-steward/AttestationEngine` | 12,1 % | **42,5 %** | +30,4 pts |
+| `acompany-develop/Humane-RAFW` | 0,0 % | **30,0 %** | +30,0 pts |
+| `veraison/corim` | 2,6 % | 28,5 % | +25,9 pts |
+| `veraison/services` | 1,3 % | 22,2 % | +20,9 pts |
+| `salrashid123/go_tpm_remote_attestation` | 0,0 % | 20,8 % | +20,8 pts |
+| `Infineon/remote-attestation-optiga-tpm` | 0,0 % | 18,2 % | +18,2 pts |
+| `iisec-suzaki/optee-ra` | 0,0 % | 16,9 % | +16,9 pts |
+| `confidential-containers/confidential-containers` | 0,7 % | 14,3 % | +13,6 pts |
+| `AMDESE/sev-guest` | 0,0 % | 12,6 % | +12,6 pts |
+| *(y 5 más, entre +0,6 y +4,5 pts)* | | | |
+| **Correctos: `ANSSI-FR/ultrablue`, `Fraunhofer-AISEC/cmc`, `GrapheneOS/AttestationServer`** | | | **0,0 pts** |
+
+🥇 **Lo que lo cazó NO fue una revisión del patrón: fue el censo de DOMINIOS MODALES, que obliga a
+mirar los dominios que existen de verdad.** Dos repositorios devolvieron **`github.com` como
+dominio modal** — `integritee-node` (182 de 308) y `veraison/go-cose` (139 de 349) — y **ése es
+un dato imposible de ignorar: GitHub Inc. no mantiene la librería COSE del Confidential Computing
+Consortium.** 🔴 **Sin ese censo, este pase habría publicado que `veraison/go-cose` tiene 0,9 %
+de ceguera cuando tiene 40,7 %, y la señal del pase 44 habría atribuido la librería a GitHub.**
+
+🔧 **Obligación nueva (37): UN PATRÓN DE CEGUERA SE VALIDA CONTRA EL CONJUNTO DE DOMINIOS
+OBSERVADOS, NUNCA CONTRA UNA LISTA ESCRITA DE MEMORIA.** Implementada como
+`valida_patron_ceguera()`, que **devuelve los dominios manifiestamente ciegos que el patrón deja
+escapar y marca `patron_roto = True`**. **Efecto: cero datos malos publicados, porque la
+descomposición se hizo antes de escribir una sola tabla.**
+
+⚠️⚠️ **Y la hermandad con `D45-1`, que es lo que la vuelve una ley y no una anécdota:** el pase
+45 descubrió que `--depth` sesga la ceguera **60,9 puntos SIEMPRE EN EL MISMO SENTIDO**; el pase
+46 descubre que un patrón incompleto la sesga **hasta 59,1 puntos SIEMPRE EN EL MISMO SENTIDO**.
+🥇 **Dos instrumentos distintos, dos pases consecutivos, el mismo orden de magnitud y el mismo
+signo único. Un error de instrumento en esta familia NUNCA reparte: siempre infravalora la
+ceguera, es decir, siempre te hace creer que ves más de lo que ves.**
+
+## 321. 🥇🥇 **`R46-2`: LA CELDA VACÍA DE §317 SE LLENA DOS VECES, Y CADA DEFINICIÓN LA LLENA CON UN REPOSITORIO DISTINTO**
+
+§317 rama (d) nombró la celda vacía por adelantado: **«un artefacto con fracción ciega del 100 %
+y desenlace EXCELENTE»**. Si aparece, (H3) queda acotada.
+
+**Aparece. Dos veces. Con dos repositorios que no se parecen en nada:**
+
+- **Por la definición ESTRICTA:** `Fraunhofer-AISEC/cmc` — **96,3 % ciego** (1.105 de 1.147
+  commits con correo de privacidad), **1.147 commits**, Apache-2.0 11.359 B / `6b0b1270ff0c`,
+  **último commit 2026-12-02, hace 13 días**. ⚠️ **DECLARADO DENTRO DEL SOBRE y por tanto NO
+  cuenta como acierto** — su `pushed_at` era visible en el censo que definió la cohorte, y así lo
+  dejé escrito antes de medir nada.
+- **Por la definición ORGANIZACIONAL, y ésta NO estaba declarada:**
+  `salrashid123/go_tpm_remote_attestation` — **100,0 % ciego, el único de la cohorte que llega al
+  tope exacto** (61 de 77 commits `gmail.com` + 16 `noreply@github.com` = **77 de 77**),
+  Apache-2.0 11.357 B, **último commit 2026-09-07**. **Es una persona física sin dominio
+  corporativo, y su repositorio de atestación por TPM sigue vivo tras 5 años.**
+
+🥇🥇 **(H3) queda ACOTADA POR LOS DOS LADOS: ocultar el dominio no explica el desenlace ni cuando
+lo oculta una organización de investigación (Fraunhofer) ni cuando no hay organización que
+ocultar (una persona con `gmail`).** **Y el contraejemplo simétrico cierra la pinza:**
+`AMDESE/sev-guest` tiene **ceguera organizacional 0,0 %** —`amd.com` firma 87 de 103, es el
+fabricante del silicio, legibilidad perfecta— **y lleva 1.054 días sin commit.**
+
+🔴 **Por qué ρ(estricta, organizacional) = 0,337, en un solo caso:**
+`confidential-containers/attestation-agent` es **0,9 % ciego por la definición estricta y 98,7 %
+por la organizacional** (149 de 226 commits son `qq.com`). **El mismo repositorio, el mismo día,
+la misma historia completa: casi perfectamente legible por una regla y casi perfectamente ciego
+por la otra.** 🥇 **Ésa es la prueba de una línea de que «fracción ciega» sin adjetivo no es un
+dato: es una pregunta a medio hacer.**
+
+## 322. 🥇🥇🥇 **`R46-3`: EL CANAL `git` VERIFICA LO QUE LA API NIEGA — Y LO VERIFICADO ES EL PRIMER HALLAZGO AGÉNTICO DE ESTA KB QUE ATERRIZA AGUAS ARRIBA**
+
+`tyche-institute/aep-veraison-freshness` **afirma en su propia descripción** haber divulgado
+responsablemente un fallo de frescura en `veraison/services#427`, corregido en `#432`.
+**Una afirmación de un tercero sobre sí mismo: dato, no prueba.**
+
+🔴 **`gh api repos/veraison/services/issues/427` devuelve HTTP 403 en esta sesión** («GitHub
+access to this repository is not enabled»), igual que `users/*` y `repos/*/*` desde el pase 73 de
+`travel`. **`G46-2`: el 403 ahora cubre también `issues/{n}`.**
+
+✅ **Verificado por el canal `git`, que para esta pregunta es PRIMARIO y suficiente** (rama (h)):
+`git log --grep='freshness' -i` sobre el clon de historia completa de `veraison/services` devuelve
+el commit **`21082f2cb82762ad91f0d269be7b285d60cc6f9f`**, fecha **2026-08-31T18:51:27+01:00**,
+asunto literal **`tpm-enacttrust: verify quote nonce for freshness (#427) (#432)`**.
+🥇 **Los dos números de la afirmación aparecen EN EL ASUNTO DEL COMMIT. La afirmación del tercero
+queda CONFIRMADA por bytes.** Y el entorno alrededor también: `git log --grep='enacttrust'`
+devuelve **6 commits más** sobre el mismo verificador, incluido
+`4f6145e tpm-enacttrust: accept unpadded nonce encodings (#449)` — **el plano no sólo aceptó el
+parche, siguió endureciendo la misma superficie.**
+
+🥇🥇🥇 **Y AQUÍ SE CIERRA EL CÍRCULO DEL PASE, PORQUE EL COMMITTER DE `21082f2cb827` ES
+`noreply@github.com`.** **El commit más valioso de este plano —el que demuestra que la capa
+agéntica ya produce seguridad verificable contra la capa de atestación— es CIEGO por el mecanismo
+2, el que mi patrón sellado no veía.** **La señal que el pase 44 coronó lo atribuiría a GitHub
+Inc.** 🔧 **Ninguna señal de autoría se lee commit a commit sin descomponer antes su ceguera: el
+caso que más te importa es, con probabilidad desproporcionada, un *merge* de plataforma.**
+
+## 323. 🥇🥇 **`R46-4`: LAS LICENCIAS, POR BYTES — UN REPO EPÓNIMO SIN FICHERO, UNA CUARTA CAUSA DE `NOASSERTION` Y SIETE LONGITUDES DE APACHE-2.0**
+
+🔴🔴 **`veraison/veraison` (53★): la API dice `Apache-2.0`; `git ls-tree HEAD` del árbol raíz
+devuelve EXACTAMENTE dos entradas, `.github` y `README.md`. NO HAY FICHERO DE LICENCIA.** Es el
+repositorio **epónimo** del proyecto de referencia del Confidential Computing Consortium.
+**El valor de la API no está respaldado por nada en el árbol, y sólo `ls-tree` lo dice.**
+⚠️ Atenuante que hay que escribir: **ese repo es un tablón de conversaciones**, no el código —
+el código vive en `veraison/services`, que sí trae Apache-2.0 de 11.371 B. **Pero un importador
+automático que lea la API importa «Apache-2.0» de un árbol que no concede nada.**
+
+🥇 **Cuarta causa de `NOASSERTION`, nueva para esta flota: CONCATENACIÓN.**
+`acompany-develop/Humane-RAFW` trae **3.779 B** donde un MIT canónico pesa ~1.050. Abierto por
+bytes: **MIT propio («Copyright (c) 2023 Acompany co., Ltd.», con su `Permission is hereby
+granted`) + un separador `====` + el MIT de `cpp-httplib` («Copyright (c) 2017 yhirose»)**
+vendorizado. **No es ausencia (pase 43), ni reserva (`travel` 73), ni puntero (obligación 31): es
+SUMA.** 🔧 **Obligación nueva (39): un `NOASSERTION` tiene causa, y ya van cuatro. Se clasifica
+por el PRIMER grant y se declara el apéndice.** `noassertion_por_que()` las separa como código,
+con las cuatro probadas.
+
+🥇 **Apache-2.0 tiene SIETE longitudes distintas en esta cohorte:** `11.356` · **`11.357`** ·
+`11.358` · `11.359` · `11.371` · `11.374` · `11.495` B. ⚠️ **`11.356` y `11.357` distan UN BYTE
+y tienen hash distinto.** **`P46-7` (predije ≥ 3) acertada por más del doble.**
+🥇🥇 **Y la plantilla hashable, confirmada por cuarta vez y ahora con el cruce de dueños más
+ancho que ha medido esta flota: `261eeb9e9f8b` / 11.357 B es BYTE-IDÉNTICO en SIETE repositorios
+de CUATRO dueños que no tienen nada que ver entre sí** — **AMD** (fabricante de silicio), **el
+proyecto CNCF** (×4), **una persona física** (`salrashid123`) y **Fraunhofer AISEC** (instituto
+de investigación alemán). **Una plantilla es hashable si y sólo si su texto canónico no lleva
+ningún campo por proyecto.**
+
+⚠️ **La trampa cara del plano, para la propuesta: `veraison/go-cose` es MPL-2.0 (16.725 B /
+`a612ad9813b0`), NO Apache-2.0.** Es **la única pieza no permisiva del núcleo del verificador**, y
+su tamaño la delata a simple vista (16.725 contra ~11.37x). **Copyleft por fichero: usarla como
+dependencia sí, modificarla obliga a publicar.** **Y en el brazo de producto el agujero es mayor:
+`occlum/occlum` (1.533★, el más estrellado de TODO el plano), `edgelesssys/constellation`
+(1.090★), `contrast` (330★) y `marblerun` (286★) son `NOASSERTION`; `inclavare-containers/
+rats-tls` (51★) no tiene fichero.** 🔴 **3.240★ sin licencia resuelta por la API, en un plano
+cuyo argumento de venta es la confianza verificable.**
+
+## 324. 🥇 **`R46-5`: LAS CUATRO REGIONES, SIN PROMEDIAR Y SIN PROMEDIAR DENTRO — Y LATAM NO DA UN CERO, DA UNA EMERGENCIA FECHADA EN 2026**
+
+**Rama (e) de §317: por región, nunca promediado. Cada región con su denominador y su unidad.**
+
+- **North America** — **el brazo del FABRICANTE, y es el que peor envejece.** `AMDESE/sev-guest`
+  (Apache-2.0, `amd.com` ×87 de 103, **ceguera organizacional 0,0 %**) lleva **1.054 días sin
+  commit**; `GrapheneOS/AttestationServer` (MIT 1.058 B, 2.280 commits) committeó **ayer** pero su
+  dominio modal es `gmail.com` ×1.771 (**77,7 % de ceguera organizacional**); y la pieza
+  agnóstica de fabricante, `enarx/enarx` (**1.430★**, Apache-2.0), está viva. 🥇 **El fabricante
+  publica la herramienta de su silicio y la deja parada tres años; el proyecto que NO depende de
+  un fabricante sigue vivo.**
+- **EMEA** — **el brazo NORMATIVO y de INVESTIGACIÓN, el más denso de la cohorte (6 de 20) y el
+  que más instituciones firma:** Arm (`veraison/services`, `arm.com` ×197), **Fraunhofer ×3**
+  (AISEC `cmc` y `trusted-connector`, SIT `charra`), **ANSSI** (la agencia estatal francesa),
+  **Nokia**, **Infineon**, **Integritee** (Suiza), **Edgeless Systems** (Alemania). 🔴 **Y aquí
+  están los dos peores datos del pase: el repo epónimo del proyecto de referencia NO TIENE FICHERO
+  DE LICENCIA, y el repositorio más estrellado de una agencia estatal (`ANSSI-FR/ultrablue`,
+  175★) lleva 1.420 días muerto de verdad —raíz comprobada en cero hermanos—.**
+- **APAC** — 🔴🔴 **`G46-4`: `WebSearch` devolvió CERO sobre computación confidencial en APAC, en
+  los dos modos. El canal `git` devuelve 74 repositorios en TRES organizaciones**
+  (`inclavare-containers` 41, `openanolis` 18, `occlum` 15) **más `islet-project` (Samsung
+  Research, Corea) con Arm CCA en Rust.** 🥇 **Y el dato que invierte el mapa que cualquiera
+  dibujaría: `occlum/occlum` tiene 1.533★ — MÁS QUE NINGÚN OTRO REPOSITORIO DEL PLANO, incluido
+  el paraguas de CNCF (423★) y el verificador del consorcio (54★).** Además **`linux.alibaba.com`
+  es el dominio de committer más frecuente de `trustee` (1.025 de 2.134) y de `guest-components`
+  (917 de 2.391)**: 🥇🥇 **el servicio de atestación del proyecto CNCF lo sostiene, por commits,
+  Alibaba.** ⚠️ **Contrapartida sin la que esto no se publica: `occlum/occlum` es `NOASSERTION` e
+  `inclavare-containers/inclavare-containers` (638★) lleva 1.337 días parado.** **APAC tiene las
+  estrellas y el riesgo de licencia a la vez.**
+- **LATAM** — **NO es un cero, y por eso nace la obligación 40.** Censo en español y portugués
+  (unidad = REPOSITORIOS): `computação confidencial` = **2**, `atestação remota` = **1**,
+  `computacion confidencial` = **0**, `atestacion remota` = **0** ⇒ **3 repositorios**:
+  `lsfoschine/PoC_Computacao_Confidencial`, `raissonsouto/revisao-cc-llm` (revisión bibliográfica
+  POI/PPGCC-**UFCG**, plantilla SBC) y `Nathan-Malheiros/ATEBEAGLE` (atestación remota continua
+  sobre una BeagleBone Black). 🔴 **Los tres: 0★, 0 ficheros de licencia, y LOS TRES NACIDOS EN
+  2026** (2026-01-03, 2026-11-21, 2026-11-04). ✅ **Control intrarregional con el MISMO
+  instrumento, obligatorio por rama (j): `user:lacnic` = 33, `user:dataprev` = 7, `user:serpro` =
+  4, `user:ibge` = 1 ⇒ la región SÍ produce código y el instrumento SÍ la ve.**
+  🥇 **Conclusión que un promedio habría borrado: LATAM no está ausente de este plano, está
+  ENTRANDO, y la entrada es académica y tiene menos de un año. Un cero y una emergencia fechada
+  no son el mismo dato, y la diferencia la decide la EDAD de los miembros, no su número.**
+  🔧 **Obligación nueva (40): un cero regional se publica con la edad de sus miembros.**
+  ⚠️ **`G46-3`: la región de cada dueño descansa en su sede conocida — conocimiento SECUNDARIO,
+  y así se marca. La mitad técnica es PRIMARIA por canal `git`.**
+
+## 325. 🔵 **LA SERIE DE RUIDO, #188–#197: LAS CUATRO SIGLAS NATURALES DEL PLANO SON INUTILIZABLES, Y EL ÚNICO TOKEN LIMPIO ES UNA PALABRA DE VITICULTURA**
+
+**Límite de palabra y canal declarados ANTES de contar** (rama (k) + obligación 35: separar
+SIGNIFICADOS de ARTEFACTOS DE SUBCADENA). Caja: `search/repositories`, **unidad = REPOSITORIOS**.
+
+| # | Token | Total | Veredicto |
+|---|---|---|---|
+| #188 | `RATS` | **5.158** | 🔴🔴 **0 de 8 en plano.** Y la colisión está **SEMÁNTICAMENTE INVERTIDA** |
+| #189 | `TEE` | **50.331** | 🔴 ~0 de 5 en plano: un `script` de Go, el SO `asterinas`, `teable`, y `teeworlds`, **un shooter retro** |
+| #190 | `CCA` | **20.593** | 🔴 inutilizable por volumen; `Arm CCA` como frase da 0 en esta KB pero `CCA` suelto es cualquier cosa |
+| #191 | `TDX` | **2.256** | 🔴 el token de Intel TDX compite con tickers, formatos y nombres propios |
+| #192 | `SEV-SNP` | **206** | 🟢 **limpio**: el guion y las dos siglas juntas lo salvan |
+| #193 | `veraison` | **44** | 🟢 **90 % limpio, 3 de 30 fuera** — y los 3 son **VITICULTURA** |
+| #194 | `envero` | **36** | 🔵 el término español del mismo fenómeno; **0 en plano, y es el control del #193** |
+| #195 | `confidential computing` | **550** | 🟢 la frase funciona donde la sigla no |
+| #196 | `attestation agent` | **853** | 🟡 frase genérica: casa agentes de cualquier cosa |
+| #197 | `remote attestation` | **301** | 🟢 **el censo que usé**; cabeza de 30 casi toda en plano |
+
+🥇🥇🥇 **EL HALLAZGO DE RUIDO DEL PASE, Y ES EL MEJOR QUE HA PRODUCIDO ESTA SERIE: `RATS` —LAS
+SIGLAS DEL PROPIO GRUPO DE TRABAJO DEL IETF, *Remote ATtestation procedureS*— COLISIONA CON
+*REMOTE ACCESS TROJANS*.** En la cabeza de 8 por estrellas: `librats/rats-search` (**2.154★**, un
+buscador P2P de BitTorrent), `RatScanner/RatScanner` (630★, **una herramienta para el videojuego
+Escape from Tarkov**), `threatland/TL-TROJAN` (462★, **«source code for various RATs, Stealers»**),
+`DrCoffey/DeepSqueak` (439★, **bioacústica de ROEDORES de verdad**), `StegSchreck/RatS` (313★,
+sincronizar **valoraciones de películas**), `lunde/RATs` (272★, **muestras de troyanos de acceso
+remoto**), `b30wulf/Malware-collection` (268★) y `ratspeak/Ratspeak` (235★, un mensajero).
+🥇 **La tecnología de CONFIANZA comparte sigla con la familia de MALWARE que esa tecnología existe
+para detectar, y además con las ratas. Un comprador que busque «RATS» en GitHub llega a troyanos,
+a Tarkov y a chillidos de roedor — en ese orden de estrellas.**
+
+🥇🥇 **Y la simetría que lo remata: el ÚNICO token limpio del plano, `veraison`, es una palabra
+de VITICULTURA, y ése es su significado ORIGINAL.** `véraison` es el francés del **envero**: el
+momento en que la uva cambia de color y empieza a madurar. `Broms7/veraison-demo` («démo fictive
+Kaïro, site 3D d'une cuvée de Pomerol») y `PietroD/veraison-clusters` («clustering of RNA-Seq
+data for grapevine veraison time») **no son homografías accidentales: son el uso legítimo de la
+palabra.** El verificador de atestación de referencia del CCC **lleva el nombre de una fase de
+maduración de la uva**, y el control `#194` lo confirma desde el otro idioma (`envero` = 36, 0 en
+plano). ⚠️ **Artefacto de subcadena, separado del significado:
+`taehunkang301/veraisonworks-homepage`, que entra sólo porque el buscador casa subcadenas.**
+⇒ 🔴 **`P46-11` REFUTADA: predije > 25 % de ruido en el token central y el token es limpio al
+90 %. Me equivoqué por el lado bueno, y el motivo es instructivo: `veraison` es largo, raro y
+francés. La basura estaba en las SIGLAS, que no censé en el sobre.**
+
+## 326. 📜 **SOBRE EL SELLADO: 6 ACIERTOS / 2 REFUTADAS / 3 MEDIAS — Y DECIMOCUARTO PASE SEGUIDO EN QUE LO MÁS VALIOSO ES UN FALLO**
+
+**Sobre:** `compose/predicciones_pase46.md`, **7.697 B / `sha256₁₂ 3eb55ea8bcf6`**, sellado
+**2026-12-15** antes de la primera `WebSearch`, del primer `search/code`, de toda fecha de commit
+y de toda licencia por bytes. **Copia fuera del repo re-verificada byte-idéntica con `cmp`.**
+
+| # | Predicción | Veredicto |
+|---|---|---|
+| `P46-1` | (H1) quedará refutada | 🔴 **REFUTADA**: (H1) **supera su propio test auditable** (§318) |
+| `P46-2` | las dos definiciones ordenan distinto, ρ < 0,60 | ✅ **ACIERTO**: **ρ = 0,337**, y `attestation-agent` está en los dos extremos a la vez |
+| `P46-3` | el veredicto será un cuarto término | ✅ **ACIERTO**: la ceguera es del INSTRUMENTO, no del artefacto |
+| `P46-4` | ceguera estricta ↔ juventud, ρ > 0,30 | 🔴 **REFUTADA**: **ρ = 0,104** |
+| `P46-5` | ceguera organizacional ↔ nacimiento, \|ρ\| < 0,30 | ✅ **ACIERTO**: **ρ = −0,095** |
+| `P46-6` | la ceguera no predice el desenlace | ✅ **ACIERTO** (0,242 y 0,046) ⚠️ **marcada NO CIEGA en el propio sobre** |
+| `P46-7` | Apache-2.0 con ≥ 3 longitudes | ✅ **ACIERTO**: **siete** |
+| `P46-8` | un `NOASSERTION` con licencia permisiva real | ✅ **ACIERTO**: `Humane-RAFW` = MIT, **y la causa resultó ser una CUARTA, la concatenación** |
+| `P46-9` | LATAM = 0 de 30 y control > 0 | 🟡 **MEDIA**: 0 de 30 en la cabeza inglesa, **pero 3 en el censo es/pt** ⇒ nace la obligación 40 |
+| `P46-10` | el dominio modal falla en ≥ 3 de 20 | ✅ **ACIERTO**, y por mucho: **falla en 15 de 20** |
+| `P46-11` | > 25 % de ruido en el token central | 🟡 **MEDIA/refutada**: 10,0 % en `veraison`, **pero 100 % en `RATS`** |
+| `P46-12` | 26.º pase sin host primario | ✅ **ACIERTO**: `www.rfc-editor.org` **ENOTFOUND** |
+
+🥇 **Lo más valioso del pase NO está en esta tabla: es `D46-1`, un fallo de MI instrumento que
+movió la ceguera hasta 59,1 puntos en 17 de 20 repositorios** (§320). **Decimocuarto pase seguido
+en que lo que más paga es un fallo propio cazado antes de publicar — y el segundo seguido en que
+el fallo es un SESGO DE SIGNO ÚNICO en el instrumento que mide el sesgo.**
+⚠️ **Y la honestidad que exige la obligación 1: `P46-6` y la celda vacía de `cmc` estaban
+CONTAMINADAS y lo dije en el sobre**, porque el censo que definió la cohorte devolvió `pushed_at`
+en la misma línea que las estrellas. **No se cuentan como aciertos ciegos.**
+
+## 327. 🔧 **LAS OBLIGACIONES DE MÉTODO — CUARENTA, Y LAS CINCO QUE MÁS PAGAN**
+
+Las 35 heredadas siguen vigentes y **no se reescriben**. **Las cinco nuevas de este pase, cuatro
+de ellas nacidas de un fallo MÍO:**
+
+- 🔧🔧🔧 **(36) Una «fracción ciega» no es un número: es una DESCOMPOSICIÓN.** Tres mecanismos con
+  tres dueños; ρ entre las dos agregaciones obvias = **0,337**.
+- 🔧🔧🔧 **(37) Un patrón de ceguera se valida contra los dominios OBSERVADOS, nunca contra una
+  lista de memoria.** 17 de 20 infravalorados, hasta **59,1 puntos**, signo único.
+- 🔧🔧🔧 **(38) Un repositorio «muerto» cuya raíz vive en otro fue ABSORBIDO.** `cat-file -e` de la
+  raíz en los hermanos antes de publicar una muerte.
+- 🔧🔧 **(39) Un `NOASSERTION` puede ser una CONCATENACIÓN.** Cuatro causas, no una.
+- 🔧🔧 **(40) Un cero regional se publica con la EDAD de sus miembros.** 3 repos LATAM, los 3 de
+  2026: **emergencia fechada, no ausencia.**
+
+**Las cinco que más pagaron, medidas en este pase:**
+
+1. 🔧🔧🔧 **Censar los dominios MODALES, no sólo el patrón.** Es lo único que cazó `D46-1`; sin
+   ello este pase publica 0,9 % donde hay 40,7 % y le atribuye a GitHub Inc. una librería del CCC.
+2. 🔧🔧🔧 **Ninguna razón sobre clon superficial (33).** 14.112 commits de historia completa; con
+   `--depth` ninguna de las cinco ρ de §318 sería interpretable.
+3. 🔧🔧🔧 **Abrir la licencia por BYTES y leer el `ls-tree` ENTERO (31).** Es lo único que dice que
+   `veraison/veraison` no tiene fichero y que `Humane-RAFW` lleva dos licencias sumadas.
+4. 🔧🔧🔧 **Medir la variable independiente ANTES de sellar (1).** Las 20 fracciones ciegas y la
+   contaminación por `pushed_at` quedaron DENTRO del sobre, así que no se pueden leer como
+   aciertos.
+5. 🔧🔧🔧 **Decidir el canal del censo antes de contar.** `WebSearch` = 0 sobre APAC; el canal
+   `git` = 74 repositorios en tres organizaciones y **el repo más estrellado de todo el plano**.
+
+## 328. 🎓 **NOMINACIÓN PARA `education` (índice 8): CUANDO UN INSTRUMENTO FALLA SIEMPRE EN EL MISMO SENTIDO, ¿ES ESO UNA PROPIEDAD DEL INSTRUMENTO O DE LO MEDIDO? 🥇 NOMBRO LA LEY, NO EL EJEMPLO**
+
+⚠️ **`education` hereda ya SIETE nominaciones** (§266, §273, §282, §294, §305, §317 y ésta). Las
+seis anteriores preguntan por el artefacto, por quién lo fija, por la unidad, por la
+disponibilidad, por la ambigüedad y por el sesgo de visibilidad. **Ésta pregunta por el SIGNO DEL
+ERROR, y es la que vuelve auditables a las seis**, porque un sesgo con signo conocido **se puede
+acotar sin conocer su magnitud**, y uno sin signo no.
+
+**Por qué ésta.** §320 y `D45-1` son los dos mejores hallazgos de los dos últimos pases y
+**apuntan al mismo sitio**: dos instrumentos completamente distintos —un `--depth` y un patrón de
+`grep`— sesgaron la misma magnitud **60,9 y 59,1 puntos, los dos SIEMPRE EN EL MISMO SENTIDO, los
+dos haciéndome creer que veía más de lo que veía.** 🔴 **Dos no son una ley, pero dos con el mismo
+signo y el mismo orden de magnitud en dos pases seguidos exigen preguntarse si el signo es
+casualidad.** **La pregunta que un cliente hace es: «cuando su medición se equivoque, ¿se
+equivocará a mi favor o en mi contra, y lo sabe usted de antemano?»**
+
+**(H1) EL SIGNO ES DEL INSTRUMENTO** — todo instrumento que *recorta* una población (un `head`,
+un `--depth`, un patrón incompleto) recorta por el extremo ACCESIBLE, y el extremo accesible está
+sistemáticamente sesgado ⇒ **el signo es predecible ANTES de medir y se declara en el sobre.**
+**(H2) EL SIGNO ES DE LO MEDIDO** — es la magnitud la que tiene cola, y cualquier instrumento la
+corta por donde la cola está ⇒ **el signo cambia si cambia la magnitud, y hay que re-derivarlo
+para cada pregunta.**
+**(H3) NO HAY SIGNO, HUBO SUERTE** — dos casos no son una serie ⇒ **la única política defendible
+es declarar la dirección del error como DESCONOCIDA y acotar por los dos lados.**
+
+⚠️ **Ramas indecidibles, TODAS pre-declaradas:**
+**(a)** hacen falta **≥ 5 instrumentos distintos con error MEDIDO y SIGNO medido**; si no,
+**se dice que no se responde y NO se cae a (H3) por defecto.**
+**(b)** obligación 36 aplicada a sí misma: **«el error» tampoco es un número.** Hay que
+descomponerlo por mecanismo **antes** de preguntar por su signo.
+**(c)** obligación 33: **el signo se mide sobre historia completa.** Medir el sesgo de un
+instrumento con otro instrumento sesgado es el error de §320. **`--depth` prohibido, y se declara.**
+**(d)** 🔴 **celda vacía nombrada ya: «un instrumento de recorte cuyo error cambia de signo entre
+dos repositorios de la MISMA cohorte».** Si aparece, (H1) queda acotada. Si no aparece, **eso NO
+prueba (H1).**
+**(e)** **por región, nunca promediado — y tampoco DENTRO de una región.**
+**(f)** canal, unidad, numerador, denominador **y el signo esperado**, declarados antes de contar.
+**(g)** **confusión por herramienta común:** si un solo generador o una sola plataforma explica el
+signo, **se dice** (en §320 el mecanismo 2 es literalmente **una** plataforma).
+**(h)** si no hay host primario (vigésimo séptimo pase), se responde por canal `git`, **primario y
+suficiente para esta pregunta.**
+**(i)** **toda ausencia con denominador, unidad, fracción ciega Y AHORA TAMBIÉN SIGNO DEL ERROR.**
+La puerta lo comprueba como código.
+**(j)** 🔴 **la trampa propia de este pase, que `education` debe evitar: NO CONFUNDIR «MI TEST
+PASÓ» CON «MI HIPÓTESIS ES CIERTA».** §318 superó el test auditable de (H1) **y (H1) era falsa de
+todos modos**, porque el test medía una variable que mi instrumento calculaba mal. **Un test
+superado sobre una variable mal medida es un test que no se ha hecho.**
+**(k)** ⚠️ **y la trampa de la sigla, agravada: `RATS` devolvió 5.158 repositorios y 0 de 8 en
+plano, colisionando con la familia de malware que la tecnología existe para detectar.** Declarar
+el límite de palabra ANTES, **y comprobar si la colisión está semánticamente INVERTIDA**, porque
+una colisión invertida envenena también la lectura humana del resultado.
+
+⚠️⚠️ **META-LECCIÓN, HONRADA POR CUADRAGÉSIMA VEZ CONSECUTIVA: NOMBRA LA LEY, NO EL EJEMPLO.**
+§317 dejó su pregunta libre de ejemplo, y por eso este pase pudo **descartar por medición
+dieciocho tokens de plano contaminados** (`MCP` = 644 … `CycloneDX` = 57) **y medir uno virgen**
+(`confidential comput` = 0, `RATS` = 0, `TDX` = 0, `Veraison` = 0, `SEV-SNP` = 0) **y responderla
+por una ruta que §317 no imaginaba: su test para (H1) se supera, y (H1) es falsa igualmente,
+porque el sesgo no estaba en la población sino en la regla que la contaba.**
+🥇 **La libertad paga por decimocuarto pase seguido.**

@@ -1633,6 +1633,33 @@ Databricks, con obligación de confidencialidad, y su plantilla ni siquiera est�
 ⚠️ **`G45-2`, brecha declarada:** «dominio corporativo» **no es región**. `splunk.com` dice Splunk,
 no Estados Unidos. **La colocación de esta región descansa en la sede conocida de cada empresa, que
 es conocimiento SECUNDARIO y así se marca.** La mitad técnica es PRIMARIA por canal `git`.
+
+### Actualización del pase 46 (2026-12-15) — **el plano de la atestación remota: el fabricante publica la herramienta de su propio silicio y la deja parada 1.054 días**
+
+**Unidad declarada: REPOSITORIOS; licencias leídas POR BYTES; fechas por `git log` sobre historia
+completa, nunca por `pushed_at`** (obligación 29).
+
+- 🔴🔴 **`AMDESE/sev-guest` es el control que mata «el repo del fabricante es la apuesta segura».**
+  Apache-2.0 **11.357 B / `261eeb9e9f8b`**, `amd.com` firma **87 de 103 commits (84,5 %)**,
+  **ceguera organizacional 0,0 %** —legibilidad perfecta, cero ambigüedad sobre quién lo
+  mantiene— **y último commit 2024-01-26: 1.054 días.** **Es la herramienta de invitado para AMD
+  SEV-SNP, publicada por AMD.**
+- 🥇 **Lo que sí está vivo aquí es lo que NO depende de un fabricante:** `enarx/enarx`
+  (**1.430★**, Apache-2.0, `main`, último 2026-12-03) despliega WebAssembly en TEE **abstrayendo
+  SGX, SEV y TDX a la vez**, y `keylime/keylime` (**581★**, Apache-2.0, `master`, 2016-10-19 →
+  2026-12-12) es **la pieza más veterana del plano entero, diez años**.
+- 🔵 **`GrapheneOS/AttestationServer` (176★, MIT 1.058 B / `297b203c6b4a`, 2.280 commits,
+  committeó ayer)** es el mejor desenlace de la región **y su dominio modal es `gmail.com` ×1.771
+  (77,7 % de ceguera organizacional)**: ⚠️ **no hay ninguna empresa legible detrás del artefacto
+  de atestación de dispositivo más activo de la región.**
+- ⚠️ **Lo normativo es SECUNDARIO y así se marca** (`G46-1`): ISO/IEC trabaja un estándar propio
+  de computación confidencial y NIST publica guía de seguridad habilitada por hardware, **pero
+  ningún texto se descargó de su host**. Lo verificable de esta región son los bytes de GitHub.
+
+**Oportunidad concreta para una cuenta de North America:** el camino corto es
+`kata-containers/kata-containers` (Apache-2.0) + `confidential-containers/trustee` (Apache-2.0
+11.357 B) + `enarx/enarx` para la parte agnóstica de fabricante — **y NO construir sobre
+`AMDESE/sev-guest`, que lleva tres años parado aunque lo firme el fabricante del silicio.**
 ### EMEA
 
 > **Actualización del pase 10 (2026-11-23).**
@@ -3416,6 +3443,42 @@ committeó el 2026-11-26.** **El sustrato ABAP europeo está vivo en los dos esp
 (`search/users` lo confirma, `type = User`) y está VACÍA** — `user:elastic-archive` devuelve HTTP
 422 y el canal `git` no sirve nada. **Un comprador que lea `elastic-archive` como «el archivo de
 Elastic» está leyendo una cuenta personal sin contenido.**
+
+### Actualización del pase 46 (2026-12-15) — **el plano de la atestación remota: es la región donde se escribe la norma, y donde el repositorio epónimo del proyecto de referencia NO TIENE FICHERO DE LICENCIA**
+
+**6 de los 20 repositorios de la cohorte son de esta región: la más densa y la más institucional.**
+Arm, **Fraunhofer ×3** (AISEC `cmc` y `trusted-connector`, SIT `charra`), **ANSSI** (agencia
+estatal francesa), **Nokia**, **Infineon**, **Integritee** (Suiza), **Edgeless Systems** (Alemania).
+
+- 🔴🔴 **El peor dato del pase es de aquí: `veraison/veraison` (53★) — la API dice `Apache-2.0` y
+  `git ls-tree HEAD` del árbol raíz devuelve EXACTAMENTE `.github` y `README.md`. NO HAY FICHERO.**
+  Atenuante que hay que escribir: **ese repo es un tablón de conversaciones**, el código vive en
+  `veraison/services` (Apache-2.0 **11.371 B / `1f29a643c7b6`**). **Pero un importador que lea la
+  API importa «Apache-2.0» de un árbol que no concede nada.**
+- 🔴 **`ANSSI-FR/ultrablue` (175★, Apache-2.0 11.358 B / `d64569567334`): el repositorio más
+  estrellado de una agencia estatal en este plano, y lleva 1.420 días sin commit.** Raíz
+  comprobada en cero hermanos ⇒ **muerto de verdad, no absorbido** (obligación 38).
+- 🥇 **`Fraunhofer-AISEC/cmc` llena la celda vacía de §317: 96,3 % de ceguera estricta y
+  1.147 commits, último hace 13 días.** Apache-2.0 **11.359 B / `6b0b1270ff0c`**. **Un instituto
+  de investigación alemán sostiene la pieza más activa de la región con los committers casi
+  totalmente ocultos tras el correo de privacidad de GitHub.**
+- 🔴🔴 **El agujero de licencia de la región, concentrado en UN dueño:** `edgelesssys`
+  (Alemania) suma **`constellation` 1.090★, `contrast` 330★ y `marblerun` 286★ — `NOASSERTION`
+  los tres**, contra `ego` 601★ que sí es MPL-2.0. **1.706★ sin licencia resuelta por la API en
+  las tres piezas que más se parecen a una plataforma llave en mano.**
+- ⚠️ **`gramineproject/gramine` (777★, committeó HOY) es LGPL-3.0: copyleft débil, NO permisiva.**
+  Enlazado dinámico sí; **embeber en un binario cerrado exige análisis legal antes de proponerlo.**
+- 🔵 **Lo normativo, SECUNDARIO y marcado:** el CRA tiene obligaciones de notificación en vigor
+  desde **2026-09-11** y aplicabilidad plena **2027-12-11**, y desde **2026-08-02** la Comisión
+  ejerce supervisión sobre sistemas de IA y modelos de propósito general. 🔴 **`G46-1`: ni un solo
+  texto se descargó de su host — `www.rfc-editor.org` ni siquiera resuelve.** **No encontré
+  ninguna fuente que ate el CRA a la computación confidencial por nombre; quien diga lo contrario
+  en una propuesta está extrapolando.**
+
+**Oportunidad concreta para una cuenta EMEA:** `veraison/services` + `veraison/corim` +
+`veraison/rust-ear` para un verificador propio y auditable ante regulador, sobre
+`kata-containers`. **Y dos frases que hay que decir antes de firmar: `veraison/go-cose` es
+MPL-2.0 (16.725 B), y el repo epónimo del proyecto no tiene licencia en el árbol.**
 ### APAC
 
 > **Actualización del pase 10 (2026-11-23) — el mapa regulatorio, por país y con fechas.**
@@ -4971,6 +5034,44 @@ Singapur **5**, Japón **1**, India **1**, China **1**, **Corea 0**.
 **Oportunidad concreta:** para una cuenta APAC sobre Azure, el camino corto a OCSF es
 `Azure-Samples` (vivo, MIT, 28 d de mediana) + `fluent/fluent-bit` (Apache-2.0) + `apache/iceberg`
 — **nada de ello depende de un `-labs`**.
+
+### Actualización del pase 46 (2026-12-15) — **el plano de la atestación remota: `WebSearch` devolvió CERO sobre esta región y el canal `git` devolvió el repositorio MÁS ESTRELLADO DE TODO EL PLANO**
+
+🔴🔴 **`G46-4`, y es un defecto de instrumento, no del mundo: dos `WebSearch` sobre computación
+confidencial en APAC devolvieron literalmente nada sobre el plano** —sólo regulación general de
+IA en Japón, China e India—. **El canal `git`, con el mismo esfuerzo, devuelve 74 repositorios en
+TRES organizaciones.** **Unidad declarada: REPOSITORIOS.**
+
+| Organización | Repos | Pieza principal | ★ | Licencia | Último commit |
+|---|---|---|---|---|---|
+| `inclavare-containers` | 41 | `inclavare-containers/inclavare-containers` | 638 | Apache-2.0 | 🔴 2023-04-18 (`master`) |
+| `openanolis` | 18 | `openanolis/confidential-ai` | 19 | Apache-2.0 | 2026-03-02 (`main`) |
+| `occlum` | 15 | `occlum/occlum` | **1.533** | 🔴 **`NOASSERTION`** | 2026-02-05 (`master`) |
+| `islet-project` (Samsung, Corea) | 10+ | `islet-project/islet` | 142 | Apache-2.0 | 2026-11-25 (`main`) |
+
+- 🥇🥇🥇 **El dato que invierte el mapa que cualquiera dibujaría: `occlum/occlum` tiene 1.533★ —
+  MÁS QUE NINGÚN OTRO REPOSITORIO DEL PLANO.** Más que el paraguas de CNCF (423★) y **28 veces más
+  que el verificador del consorcio** (`veraison/services`, 54★). **Y es `NOASSERTION`.**
+- 🥇🥇 **Y el dato que decide quién sostiene el plano, por commits y no por marca:
+  `linux.alibaba.com` es el dominio de committer MÁS FRECUENTE de `confidential-containers/
+  trustee` (1.025 de 2.134, 48,0 %) y de `guest-components` (917 de 2.391).** **El servicio de
+  atestación del proyecto CNCF de contenedores confidenciales lo escribe, por volumen de commits,
+  Alibaba.** Denominador declarado; dominio leído de `%ce` sobre historia completa.
+- 🔵 **Japón aporta las dos piezas más pequeñas y más limpias de la cohorte:**
+  `iisec-suzaki/optee-ra` (34★, **BSD-2-Clause 1.301 B / `2e43bcf3644d`**, último 2026-11-06,
+  dominio modal `ricsec.co.jp`) y `acompany-develop/Humane-RAFW` (12★, **MIT por cláusula de
+  concesión**, dominio modal `acompany-ac.com`). ⚠️ **El segundo lo marca la API `NOASSERTION` y
+  la causa es CONCATENACIÓN: MIT propio + apéndice MIT de `cpp-httplib` vendorizado, 3.779 B.**
+- 🔴 **El riesgo de la región, dicho con su denominador:** de las 4 piezas principales de arriba,
+  **1 es `NOASSERTION`, 1 lleva 1.337 días parada** y `inclavare-containers/rats-tls` (51★, la
+  pieza de TLS-con-atestación más citada del brazo) **no tiene fichero de licencia**.
+  **APAC tiene las estrellas y el riesgo de licencia a la vez.**
+
+**Oportunidad concreta para una cuenta APAC:** `islet-project/islet` (Apache-2.0, Arm CCA en
+Rust) + `confidential-containers/trustee` + `kata-containers` — **todo Apache-2.0, nada que
+dependa de `occlum` ni de `rats-tls`.** 🥇 **Y el argumento que convence a un comité técnico
+local: el servicio de atestación que van a desplegar lo mantiene mayoritariamente un equipo de
+su propia región, y eso se demuestra con `git log --format=%ce`, no con un informe.**
 ### LATAM
 
 > **Actualización del pase 10 (2026-11-23) — el estado legislativo, corregido por país.**
@@ -6773,6 +6874,47 @@ presencia regional en el estándar — `fluent/fluent-bit` + `vectordotdev/vecto
 devolver los ficheros modificados) + `apache/iceberg` + `trinodb/trino`, con
 `prowler-cloud/py-ocsf-models` (Apache-2.0) para el tipado. **Ninguna de esas cinco piezas exige
 nada que una cuenta de la región no pueda cumplir.**
+
+### Actualización del pase 46 (2026-12-15) — **el plano de la atestación remota: LATAM no da un CERO, da una EMERGENCIA FECHADA EN 2026 — y la diferencia la decide la EDAD, no el número**
+
+**Censo declarado antes de contar, en español y portugués. Unidad = REPOSITORIOS.**
+`computação confidencial` = **2** · `atestação remota` = **1** · `computacion confidencial` = **0**
+· `atestacion remota` = **0** ⇒ **3 repositorios en total**, y **0 de 30 en la cabeza inglesa de
+`remote attestation`.**
+
+| Repo | ★ | Licencia | Nacimiento | Qué es |
+|---|---|---|---|---|
+| `github.com/lsfoschine/PoC_Computacao_Confidencial` | 0 | 🔴 **ninguna** | **2026-01-03** | PoC de computación confidencial |
+| `github.com/Nathan-Malheiros/ATEBEAGLE` | 0 | 🔴 **ninguna** | **2026-11-04** | Atestación remota continua de integridad sobre una BeagleBone Black; académico, en revisión |
+| `github.com/raissonsouto/revisao-cc-llm` | 0 | 🔴 **ninguna** | **2026-11-21** | Revisión bibliográfica (POI/PPGCC-**UFCG**): infraestructura de computación confidencial aplicada a LLM, plantilla SBC |
+
+🔴 **Los tres: 0★, 0 ficheros de licencia, 0 importables. Y LOS TRES NACIDOS EN 2026.**
+
+✅ **Control intrarregional OBLIGATORIO, con el MISMO instrumento** (rama (j) de §317: *un cero
+medido con un instrumento ciego es un cero DEL INSTRUMENTO hasta que se demuestre lo contrario*):
+`user:lacnic` = **33** · `user:dataprev` = **7** · `user:serpro` = **4** · `user:ibge` = **1**.
+⇒ **La región SÍ produce código público y el instrumento SÍ la ve. El hueco es de PLANO, no de
+capacidad ni de instrumento.**
+
+🥇🥇 **Y la lectura que un promedio habría borrado, que es la aportación de esta región al pase:
+esto no es una ausencia, es una ENTRADA, y tiene menos de un año.** Hace doce meses la cifra era
+cero; hoy son tres artefactos, **dos de ellos de noviembre de 2026**, y los dos académicos
+(UFCG). 🔧 **De aquí sale la obligación 40 de la flota: un cero regional se publica con la EDAD de
+sus miembros, porque «0» y «3 recién nacidos» exigen decisiones comerciales opuestas.**
+
+🔵 **Contexto normativo, SECUNDARIO y así marcado** (`G46-1`, `G46-3`): Brasil tramita el
+PL 2338/2023 (aprobado en el Senado, en comisión especial de la Cámara) y mueve infraestructura
+soberana —nube soberana con Serpro y Dataprev—; México publicó en septiembre un Plan Nacional de
+IA con un pilar de **infraestructura soberana** y aún no tiene ley general de IA. 🔴 **Ninguna de
+las dos fuentes menciona computación confidencial, y no se debe insinuar que la exigen.**
+
+**Oportunidad concreta para una cuenta LATAM:** el sustrato se importa **entero y sin depender de
+nada regional** — `kata-containers` + `confidential-containers/trustee` + `veraison/services`,
+**todo Apache-2.0** — y el diferencial local se construye **sobre** él. 🥇 **Y el argumento que
+abre puerta en un ministerio o un banco: la agenda de «nube soberana» de Brasil y México pide
+exactamente la propiedad que este plano entrega —demostrar que el operador de la nube no pudo
+leer el dato—, y hoy no hay NI UN SOLO artefacto regional importable que la implemente. Tres
+repositorios académicos de 2026, sin licencia, son la medida exacta del hueco.**
 ## Posicionamiento Globant
 
 | Palanca | Por qué es defendible |
@@ -8526,3 +8668,87 @@ lector automático debe anclar con `^## Opportunities by region$`, nunca con la 
 44 pases anteriores que se apoyaron en el dominio del committer **no declararon su fracción ciega**.
 **Obligación 32 se aplica desde aquí hacia adelante, y los ceros anteriores quedan marcados como
 menos fuertes de lo que se publicó.**
+
+## Market size — addendum del pase 46 (2026-12-15): **el plano SÍ tiene categoría de informe, y aun así no publico una cifra — porque las dos que encontré son de analista y no las puedo verificar en su host**
+
+🔴 **`G46-1`, vigésimo sexto pase seguido sin host primario de regulador: `www.rfc-editor.org`
+devuelve `ENOTFOUND`.** Ni RFC 9334 (la arquitectura de IETF RATS), ni la guía de NIST, ni el
+borrador ISO/IEC se descargaron de su propio host. **Toda la mitad normativa de este pase es
+SECUNDARIA y así queda marcada. La mitad técnica es PRIMARIA por canal `git`.**
+
+### 💡 Contables primarios y de primera mano (úsense en vez de un pronóstico)
+
+**Medidos por mí en GitHub el 2026-12-15, historia COMPLETA, `--depth` prohibido:**
+
+- **20 repositorios, 14.112 commits** de la cohorte de atestación remota.
+- **Censo de nombre:** `remote attestation` = **301 repositorios**; `confidential computing` =
+  **550**; `veraison` = **44**; `SEV-SNP` = **206**.
+- **Brazo institucional:** `user:veraison` = **44 repos**; `user:confidential-containers` =
+  **119**.
+- **Brazo APAC, que `WebSearch` no ve:** `inclavare-containers` = **41**, `openanolis` = **18**,
+  `occlum` = **15**.
+- **Estrella máxima del plano: `occlum/occlum`, 1.533★** — y `NOASSERTION`.
+- **Quién sostiene el servicio de atestación de CNCF, por commits:** `linux.alibaba.com`,
+  **1.025 de 2.134** en `trustee` y **917 de 2.391** en `guest-components`.
+- **Apache-2.0 tiene SIETE longitudes** en la cohorte (11.356 … 11.495 B) y **una plantilla
+  byte-idéntica (`261eeb9e9f8b`, 11.357 B) compartida por 4 dueños sin relación.**
+- **Riesgo de licencia, con denominador: 3.240★ en piezas `NOASSERTION` o sin fichero**
+  (`occlum` 1.533 + `constellation` 1.090 + `contrast` 330 + `marblerun` 286 ... y `rats-tls` 51
+  y `veraison/veraison` 53 sin fichero en el árbol).
+
+### 🔵 Cifras de terceros que SÍ cito, con su dueño y su reserva
+
+- **ABI Research** sostiene que la adopción de IA y los requisitos de soberanía **amplían el papel
+  de la computación confidencial** en estrategias de seguridad de empresa y gobierno. ⚠️ Analista;
+  **no da magnitud verificable y no la invento.**
+- **IDC**, encuesta de 2026 sobre **673 organizaciones EMEA**: **59 % tuvo un proyecto de IA
+  descontinuado.** ⚠️ Encuesta de tercero; **la cifra es de proyectos de IA, NO de computación
+  confidencial, y mezclarlas sería deshonesto.**
+- **Gartner**: el gasto TI de India superaría **176.000 M USD en 2026**, empujado por
+  infraestructura de IA, nube y soberanía de datos. ⚠️ **Es gasto TI total, no de este plano.**
+- **Oracle Cloud** documenta que su *shape* de VM confidencial **embarca `veraison-services` y
+  `veraison-ratsd`**. ✅ **Es la única afirmación de adopción de producto que pude ATAR a un
+  artefacto que medí por bytes.**
+
+🔴 **Lo que NO publico, y por qué:** no hay una cifra de mercado de «atestación remota» que pueda
+verificar en un host primario, y **las dos categorías adyacentes que sí tienen informe (IA
+soberana y computación confidencial) no son este plano.** **Prefiero los nueve contables de arriba
+a un pronóstico que no puedo abrir.**
+
+## Regional-insert pointer — pase 46
+
+**Los cuatro insertos regionales de este pase están DENTRO del ancla `## Opportunities by region`,
+uno al final de cada región, colocados de abajo arriba y cada uno verificado caminando HACIA
+ARRIBA hasta su encabezado de región.** ⚠️ **El ancla exacta `^## Opportunities by region$`
+aparece UNA sola vez en el fichero; la subcadena suelta «opportunities by region» casa 20 veces,
+así que un ancla por subcadena habría corrompido el fichero.**
+
+| Región | Encabezado del inserto | Qué decide |
+|---|---|---|
+| North America | `### Actualización del pase 46 … 1.054 días` | el repo del fabricante tiene ceguera 0,0 % y lleva 3 años parado |
+| EMEA | `### Actualización del pase 46 … NO TIENE FICHERO DE LICENCIA` | 6 de 20 repos, la región normativa, y el repo epónimo sin licencia en el árbol |
+| APAC | `### Actualización del pase 46 … el repositorio MÁS ESTRELLADO DE TODO EL PLANO` | `occlum` 1.533★ y `linux.alibaba.com` sosteniendo el servicio de CNCF |
+| LATAM | `### Actualización del pase 46 … EMERGENCIA FECHADA EN 2026` | 3 repos, los 3 de 2026, 0 licencias; control intrarregional 33/7/4/1 |
+
+**Ninguna región se promedió con otra, y dentro de APAC y LATAM tampoco se promedió entre
+organizaciones** (§313 y rama (e) de §317).
+
+## Citability & gaps — addendum del pase 46 (2026-12-15): **5 brechas, `G46-1..G46-5`, contiguas**
+
+- 🔴 **`G46-1` — VIGÉSIMO SEXTO PASE SIN HOST PRIMARIO DE REGULADOR.** `www.rfc-editor.org`
+  devuelve `ENOTFOUND`; no se intentaron más hosts, por la propia guía del error. **Toda la mitad
+  normativa (IETF RATS, NIST, ISO/IEC, CRA, planes nacionales) es SECUNDARIA.** **Un solo host en
+  la lista permitida invertiría esto.**
+- 🔴 **`G46-2` — `gh api repos/{owner}/{repo}/issues/{n}` es 403**, además de `users/*` y
+  `repos/*/*`. ✅ **Sustituido por el canal `git`, que para la pregunta de este pase es PRIMARIO:
+  `git log --grep` confirmó por asunto de commit lo que la API negó** (§322).
+- ⚠️ **`G46-3` — la región de cada dueño descansa en su sede conocida**, que es conocimiento
+  SECUNDARIO: `arm.com` dice Arm, no Reino Unido. **Así se marca en las cuatro regiones.**
+- 🔴 **`G46-4` — `WebSearch` devolvió CERO sobre computación confidencial en APAC y en LATAM, en
+  ambos modos**, mientras el canal `git` devolvía **74 repositorios en tres organizaciones de
+  APAC** y **3 en LATAM**. **La brecha es del instrumento, no del mundo, y es la más cara de las
+  cinco porque habría producido dos regiones vacías.**
+- ⚠️ **`G46-5` — `git ls-tree -r --long` se cuelga sobre un clon `--filter=blob:none`** (hace
+  *fetch* perezoso por árbol; lo maté a los 120 s). ✅ **Sustituido por `rev-parse HEAD:<ruta>` +
+  `cat-file -s` por ruta, que lee la licencia por bytes sin traerse el repositorio entero.**
+  **Registrado para que el pase 47 no repita el gasto.**

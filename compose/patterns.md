@@ -5320,3 +5320,118 @@ viva del plano puede no tener empresa detrás.
 
 **El agente normaliza, tipa y propone reglas; la conformidad la firma `ocsf-validator` y la
 responsabilidad de la licencia NO la puede firmar un agente: la decide quien lee los bytes.**
+
+## Receta 106 — **Entrega de secretos condicionada a atestación, sobre Kubernetes, sin pieza propietaria**
+
+**Problema de cliente:** «quiero correr un modelo sobre datos regulados en una nube que no
+controlo, y poder demostrar a un auditor que ni el operador de esa nube pudo leerlos».
+
+**Piezas, todas verificadas por `git ls-remote` y con licencia leída por bytes:**
+
+1. `github.com/kata-containers/kata-containers` (Apache-2.0, `main`, 9.335★) — la microVM.
+2. `github.com/confidential-containers/operator` (Apache-2.0, `main`) — instala el plano y
+   registra los `RuntimeClass` confidenciales.
+3. `github.com/confidential-containers/cloud-api-adaptor` (Apache-2.0, `main`) — *peer pods*:
+   levanta la VM confidencial en la nube sin virtualización anidada.
+4. `github.com/confidential-containers/trustee` (Apache-2.0 **11.357 B / `261eeb9e9f8b`**) — el
+   KBS: **no entrega la clave hasta que la evidencia aprueba**.
+5. `github.com/confidential-containers/guest-components` (Apache-2.0, **3 raíces**) — el agente
+   dentro del invitado que recoge la evidencia. ⚠️ **Aquí es donde vive el antiguo
+   `attestation-agent`: no se añade como dependencia aparte, está ABSORBIDO** (ver §319).
+6. `github.com/veraison/corim` (Apache-2.0 11.374 B) — para expresar los **valores de
+   referencia** del *firmware* que se va a exigir.
+
+**Cableado:** el operador marca el *namespace* con el `RuntimeClass` de Kata-CC → el pod arranca
+en VM confidencial → `guest-components` pide la clave a `trustee` presentando la evidencia de
+SEV-SNP o TDX → `trustee` la compara con los valores de referencia en CoRIM → **sólo entonces**
+monta el volumen descifrado. **El modelo y los datos nunca existen en claro fuera de la VM.**
+
+🔧 **Lo que NO hay que hacer, y es el error que este pase midió:** no añadas
+`confidential-containers/attestation-agent` al `go.mod`. **Lleva 1.271 días sin commit porque su
+raíz `d5c88dbb0043` vive dentro de `guest-components`.** Un panel de dependencias lo marcará
+«abandonado»; **lo correcto es depender del monorepo, no revivir el repo absorbido.**
+
+## Receta 107 — **Verificador propio multi-formato, para una cuenta que no quiere depender del verificador de su proveedor de nube**
+
+**Problema de cliente:** «cada nube verifica con su propio servicio; quiero UN veredicto,
+comparable entre AWS, Azure y on-prem, y quiero poder enseñárselo a un regulador».
+
+**Piezas:**
+
+1. `github.com/veraison/services` (Apache-2.0 11.371 B / `1f29a643c7b6`, `main`) — el
+   verificador. **Es el que Oracle Cloud embarca en su *shape* de VM confidencial**, así que no
+   es un experimento de laboratorio.
+2. `github.com/veraison/ratsd` (Apache-2.0, `main`) — el recolector de evidencia del lado del
+   atestador.
+3. `github.com/veraison/corim` + `github.com/veraison/cocli` (Apache-2.0) — crear y firmar los
+   CoRIM con los valores de referencia del parque real del cliente.
+4. `github.com/veraison/rust-ear` (Apache-2.0) — el **EAR**: el resultado de la valoración en un
+   formato que un tercero puede volver a verificar.
+5. `github.com/veraison/rust-ccatoken` + `github.com/islet-project/islet` (Apache-2.0) — la rama
+   Arm CCA, para el borde.
+
+⚠️ **Dos avisos que hay que poner en la propuesta, los dos medidos:**
+🔴 **`veraison/go-cose` es MPL-2.0 (16.725 B / `a612ad9813b0`), NO Apache-2.0.** Es la única pieza
+no permisiva del núcleo: **copyleft por fichero.** Modificar ese fichero obliga a publicarlo;
+usarlo como dependencia, no. **Hay que decirlo antes de firmar, no después.**
+🔴 **`veraison/veraison` (53★) NO tiene fichero de licencia** — la API dice `Apache-2.0` y
+`git ls-tree HEAD` del raíz devuelve `.github` y `README.md`. **No se importa. El código vive en
+`veraison/services`; el repo epónimo es un tablón de conversaciones.**
+
+## Receta 108 — **Atestación de la EVIDENCIA DE ACCIÓN de un agente de IA, que es el borde real de este plano en 2026**
+
+**Problema de cliente:** «mi agente ejecuta acciones con consecuencias. ¿Cómo demuestro, meses
+después, qué ejecutó de verdad, en qué máquina y con qué política, sin fiarme de mi propio log?»
+
+**Esto ya no es hipotético, y es el hallazgo que justifica el pase:**
+`github.com/tyche-institute/aep-veraison-freshness` compone **IETF RATS con paquetes de evidencia
+de acción (AEP)** y, al hacerlo, **encontró y divulgó responsablemente un fallo de frescura en el
+verificador oficial**. 🥇 **Lo verifiqué por el canal `git`, no por su palabra** (`gh api
+repos/*/issues/*` es 403 aquí): el commit **`21082f2cb827`** de `veraison/services`, con fecha
+**2026-08-31**, se titula `tpm-enacttrust: verify quote nonce for freshness (#427) (#432)`.
+**El arreglo existe y está fechado.**
+
+**Cableado propuesto:**
+
+1. El agente corre dentro de Kata-CC (receta 106) ⇒ su **entorno** es atestable.
+2. Cada acción con consecuencia emite un **AEP** firmado con la clave sellada al TEE.
+3. `veraison/services` valora evidencia **+** AEP contra los CoRIM del parque, **con nonce**
+   (que es exactamente lo que `21082f2cb827` arregla).
+4. `veraison/rust-ear` empaqueta el veredicto para que un tercero lo re-verifique.
+
+🥇🥇 **El argumento de venta, y lleva el byte detrás:** «la trazabilidad de su agente no descansa
+en su log de aplicación, sino en una raíz de confianza de hardware; y el verificador que lo
+comprueba **ya recibió un parche de frescura en agosto de 2026 a raíz de una divulgación
+responsable**, lo que significa que el ecosistema está vivo y se audita a sí mismo».
+⚠️ **Y la ironía que hay que contar en la misma reunión, porque es la lección del pase:** el
+committer de ese commit es **`noreply@github.com`**. **El commit más importante de este plano es
+ILEGIBLE para la señal que el pase 44 coronó, y atribuirlo a «GitHub Inc.» sería el resultado
+natural de leerla sin descomponerla.**
+
+## Receta 109 — **El cuadro de dependencias que hay que pasar ANTES de prometer nada en este plano**
+
+**No es una arquitectura: es la puerta.** Cinco comprobaciones, todas por canal `git`, todas
+baratas, todas nacidas de un fallo medido en este pase. **Está implementada como código en
+`compose/pase46_descomposicion_ceguera_gate.py` (28 pruebas en `..._gate_test.py`).**
+
+1. **¿Está muerto o ABSORBIDO?** `git rev-list --max-parents=0 HEAD` en el candidato y
+   `git cat-file -e <raíz>` en sus hermanos del mismo dueño. **Si la raíz vive en otro, no está
+   muerto: se mudó.** (`attestation-agent` → `guest-components`.)
+2. **¿La licencia existe EN EL ÁRBOL?** `git ls-tree -r HEAD` **entero**, nunca `head -1`, y
+   `cat-file -s` por ruta. **La API dice `Apache-2.0` de `veraison/veraison` y en el árbol no hay
+   fichero.** ⚠️ En clon *blobless*, `ls-tree -r --long` se cuelga por *fetch* perezoso: usa
+   `rev-parse HEAD:<ruta>` + `cat-file -s`.
+3. **¿Qué significa su `NOASSERTION`?** Cuatro causas distintas y **sólo los bytes las separan**:
+   ausencia · puntero · reserva · **CONCATENACIÓN** (`Humane-RAFW` = MIT propio + apéndice MIT de
+   `cpp-httplib` vendorizado, 3.779 B).
+4. **¿Quién lo mantiene de verdad?** `git log --format=%ce` sobre **historia completa**, y
+   **descompuesto en los tres mecanismos de ceguera**. 🔴 **Jamás con `--depth`.**
+5. **¿La rama por defecto es la que crees?** `git ls-remote --symref`. **En este plano hay tres
+   valores: `main`, `master` y `unionfs`.**
+
+🥇 **Y la regla de oro que sale de este pase, para cualquier panel que un cliente te enseñe:
+«días sin commit» y «dominio del committer» son dos métricas que suenan a diligencia debida y no
+sirven NI PARA MEDIR LA MUERTE NI PARA PREDECIR EL DESENLACE.** La primera marca abandonado un
+monorepo sano; la segunda da **0,0 % de ceguera y 1.054 días de muerte** en `AMDESE/sev-guest` y
+**96,3 % de ceguera con 13 días** en `Fraunhofer-AISEC/cmc`. **Lo que sí sirve es la raíz, los
+bytes de la licencia y la rama por defecto — tres comandos, cero suscripciones.**

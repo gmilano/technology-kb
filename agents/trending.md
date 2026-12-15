@@ -4,6 +4,59 @@ region: Global
 updated: 2026-12-15
 ---
 
+## 2026-12-15 (pase 46) — **el plano de la atestación remota: el commit que más vale del plano lo firma `noreply@github.com`, y un lector ingenuo se lo atribuiría a GitHub Inc.**
+
+**Lo nuevo de esta semana, por canal `git`, con la `ref` declarada, el denominador a la vista y
+—nuevo en esta KB— LA FRACCIÓN CIEGA DESCOMPUESTA EN SUS TRES MECANISMOS** (obligación 36).
+Cohorte de **20 repositorios, 14.112 commits, historia COMPLETA** (`--depth` prohibido por
+obligación 33). **Ninguna URL se escribió sin su `git ls-remote` previo.**
+
+- 🥇🥇🥇 **`tyche-institute/aep-veraison-freshness` — el primer artefacto de esta KB donde un
+  AGENTE DE IA produce un hallazgo de seguridad contra la capa de atestación y el arreglo
+  ATERRIZA AGUAS ARRIBA.** Afirma haber divulgado responsablemente un fallo de frescura en
+  `veraison/services#427`, corregido en `#432`. 🔴 **`gh api repos/{owner}/{repo}/issues/{n}`
+  devuelve 403 en esta sesión, así que lo verifiqué por el canal `git`, que es primario:**
+  el commit **`21082f2cb827`**, `2026-08-31`, existe y se titula literalmente
+  `tpm-enacttrust: verify quote nonce for freshness (#427) (#432)`. **La afirmación de un
+  tercero quedó CONFIRMADA por bytes, no por su palabra.**
+  🥇🥇 **Y aquí está la ironía que resume el pase: el committer de ese commit es
+  `noreply@github.com`.** El commit más importante del plano **es CIEGO**, y la «señal ganadora
+  del pase 44» (el dominio de correo del committer) lo atribuiría a **GitHub Inc.**
+- 🥇🥇 **`confidential-containers/trustee` — 210★, 2.134 commits, último 2026-12-14 (`main`),
+  Apache-2.0 11.357 B / `261eeb9e9f8b`.** Su dominio de committer más frecuente es
+  **`linux.alibaba.com` con 1.025 commits (48,0 % de 2.134)**. En `guest-components`,
+  **`linux.alibaba.com` firma 917 de 2.391**. 🥇 **El servicio de atestación del proyecto CNCF
+  de contenedores confidenciales lo sostiene, por commits, Alibaba** — no AWS, no Microsoft, no
+  Red Hat. Denominador declarado: 20 repositorios, dominio leído de `%ce` sobre historia
+  completa, nunca de un README.
+- 🔴🔴 **`confidential-containers/attestation-agent` lleva 1.271 días sin commit — Y NO ESTÁ
+  MUERTO.** Su raíz **`d5c88dbb0043`** está PRESENTE dentro de `guest-components`
+  (`cat-file -e` lo confirma), que tiene **3 raíces**. **Fue ABSORBIDO, no abandonado.**
+  🔧 **Obligación nueva (38): antes de publicar una muerte se comprueba la raíz en los hermanos
+  del mismo dueño.** Un comprador que lea «1.271 días» en un panel concluirá que el agente de
+  atestación de CNCF está abandonado, **y se equivocará por completo**.
+- 🥇 **`Fraunhofer-AISEC/cmc` — 1.147 commits, último 2026-12-02, Apache-2.0 11.359 B, y
+  96,3 % DE CEGUERA ESTRICTA.** Es **la celda vacía de §317 rama (d) llena**: fracción ciega
+  casi total y desenlace excelente. ⚠️ **Declarado DENTRO del sobre, así que no cuenta como
+  acierto** — pero sí acota (H3): **ocultar el dominio no explica el desenlace.**
+- 🔴 **`ANSSI-FR/ultrablue` — 175★, la agencia nacional de ciberseguridad francesa, Apache-2.0
+  11.358 B, 49,3 % ciega y MUERTA de verdad: 1.420 días sin commit, raíz en ningún hermano.**
+  **El repositorio más estrellado de una agencia estatal en este plano es el más muerto.**
+- 🔵 **`AMDESE/sev-guest` — el caso de control perfecto: `amd.com` firma 87 de 103 commits
+  (84,5 %), ceguera organizacional 0,0 %… y 1.054 días sin commit.** 🥇 **Legibilidad total y
+  desenlace malo: la prueba de una sola línea de que la señal del pase 44 NO predice nada.**
+- 🔵 **`iisec-suzaki/optee-ra` (Japón, BSD-2-Clause 1.301 B, último 2026-11-06) y
+  `acompany-develop/Humane-RAFW` (Japón, MIT por cláusula de concesión).** El segundo lo marca
+  la API como **`NOASSERTION`** y 🔧 **la causa es NUEVA para esta flota: CONCATENACIÓN** —
+  3.779 B que son MIT propio **más un apéndice MIT de `cpp-httplib` vendorizado.** No es
+  ausencia, ni reserva, ni puntero: **es suma** (obligación 39).
+
+⚠️ **Lo que NO se movió y hay que decirlo:** `confidential-containers/attestation-service` lleva
+sin commit desde **2023-11-20** y `confidential-containers/documentation` desde **2023-07-20**;
+`inclavare-containers/inclavare-containers` (**638★**, el segundo más estrellado de APAC) desde
+**2023-04-18**. **La documentación del proyecto lleva 3 años y 5 meses parada mientras su código
+committea a diario.**
+
 ## 2026-12-15 (pase 45) — **el plano OCSF: el esquema lo anuncia AWS y lo ESCRIBEN los committers de Splunk, 1.255 commits contra 4**
 
 **Lo nuevo de esta semana, por canal `git`, con la `ref` declarada y el denominador a la vista:**

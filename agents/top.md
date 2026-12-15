@@ -2200,3 +2200,51 @@ abiertos por bytes.** Ninguna de las cuatro se tabula arriba como importable.
 🔧 **El mismo valor de la API separó «permisivo con preámbulo» de «sin licencia». Sólo los bytes lo
 dicen** — y esta vez el canal no fue `grep`, fue `git ls-tree`, porque **la ausencia de fichero no se
 puede medir leyendo ficheros**.
+
+## 🔐 El plano de la atestación remota — **pase 46 (2026-12-15): los «agentes» de este plano se llaman literalmente *attestation agent*, y el que más vale está ABSORBIDO, no muerto**
+
+**Censo declarado antes de contar:** `search/repositories q="remote attestation" sort=stars`,
+**unidad = REPOSITORIOS**, `total_count = 301`, cabeza de **30**; más el brazo institucional por
+`user:veraison` (44) y `user:confidential-containers` (119). **Cohorte medida: 20 repositorios,
+14.112 commits, HISTORIA COMPLETA.** 🔴 **`--depth` prohibido por obligación 33 y rama (c) de
+§317: medir una fracción ciega sobre un clon superficial es medir el sesgo con el sesgo.**
+**Cada fila lleva su licencia leída POR BYTES y su fracción ciega DESCOMPUESTA** (obligación 36).
+
+| Agente / verificador | Repo | ★ | Licencia real (bytes) | Último commit | Ciega estricta / organizacional | Qué hace |
+|---|---|---|---|---|---|---|
+| Trustee (KBS + AS) | `github.com/confidential-containers/trustee` | 210 | Apache-2.0 11.357 B / `261eeb9e9f8b` | 2026-12-14 | 3,9 % / 32,6 % | Servicio de atestación y entrega de secretos del proyecto CNCF; 2.134 commits, `linux.alibaba.com` ×1.025 |
+| Guest components (incl. el *attestation agent*) | `github.com/confidential-containers/guest-components` | 143 | Apache-2.0 11.357 B / `261eeb9e9f8b` | 2026-12-14 | 1,2 % / 33,6 % | El agente dentro del invitado; **3 raíces**, 2.391 commits |
+| Veraison services | `github.com/veraison/services` | 54 | Apache-2.0 11.371 B / `1f29a643c7b6` | 2026-12-10 | 22,2 % / 43,6 % | El verificador de referencia del Confidential Computing Consortium; `arm.com` ×197 de 668 |
+| CMC (Connector Measurement Component) | `github.com/Fraunhofer-AISEC/cmc` | 29 | Apache-2.0 11.359 B / `6b0b1270ff0c` | 2026-12-02 | **96,3 % / 96,3 %** | Atestación remota para IoT industrial; **1.147 commits y casi ciego del todo, y aun así vivo** |
+| Keylime | `github.com/keylime/keylime` | 581 | Apache-2.0 (bytes) | 2026-12-12 | — (fuera de cohorte medida) | Atestación continua por TPM a escala de flota; el más maduro del plano por despliegue |
+| CHARRA (CHAllenge-Response Remote Attestation) | `github.com/Fraunhofer-SIT/charra` | 44 | BSD-3-Clause 1.546 B / `0dec5ac1fd87` | 2026-11-13 | 81,6 % / 81,6 % | Implementación de referencia del reto-respuesta de IETF RATS sobre TPM 2.0 |
+| Attestation Engine | `github.com/nokia-steward/AttestationEngine` | 30 | BSD-3-Clause-Clear 1.677 B / `fc75cb4eb2c0` | 🔴 2024-01-24 | 42,5 % / 84,7 % | Motor de atestación de Nokia; 678 commits, **1.056 días parado** |
+| Ultrablue | `github.com/ANSSI-FR/ultrablue` | 175 | Apache-2.0 11.358 B / `d64569567334` | 🔴 2023-01-25 | 49,3 % / 49,3 % | Atestación por TPM desde el móvil, de la agencia estatal francesa; **muerto, 1.420 días** |
+| AttestationServer | `github.com/GrapheneOS/AttestationServer` | 176 | MIT 1.058 B / `297b203c6b4a` | 2026-12-14 | **0,0 % / 77,7 %** | Atestación de integridad de dispositivo Android; 2.280 commits, `gmail.com` ×1.771 |
+| sev-guest | `github.com/AMDESE/sev-guest` | 59 | Apache-2.0 11.357 B / `261eeb9e9f8b` | 🔴 2024-01-26 | **12,6 % / 12,6 %** | Herramientas de invitado para AMD SEV-SNP, del propio fabricante; `amd.com` ×87 de 103 |
+| AEP / Veraison freshness | `github.com/tyche-institute/aep-veraison-freshness` | 0 | CC BY 4.0 (declarada en descripción) | 2026 | — | 🥇 **Artefacto de reproducibilidad AGÉNTICO: atestación RATS de evidencia de acción de un agente de IA, y un hallazgo de frescura que SÍ aterrizó aguas arriba** |
+
+🥇🥇🥇 **LA FILA QUE DECIDE EL PASE, Y ES LA QUE UN PANEL MARCARÍA COMO BASURA:
+`confidential-containers/attestation-agent` (39★, Apache-2.0 11.357 B, 226 commits) lleva 1.271
+DÍAS SIN COMMIT Y NO ESTÁ MUERTO.** Su raíz **`d5c88dbb00437ae541c7d2208ff1069449a6c4ad`** está
+dentro de `guest-components` — `git cat-file -e` lo confirma, y `guest-components` devuelve
+**3 raíces** a `rev-list --max-parents=0`. **El agente de atestación de CNCF no se abandonó: se
+mudó a un monorepo.** 🔧 **Obligación nueva (38): antes de publicar una muerte, se comprueba la
+raíz en los hermanos del mismo dueño.** **Para un cliente: «el agente de atestación de CNCF está
+abandonado desde 2023» es FALSO, y lo desmiente un solo comando.**
+
+🥇🥇 **Y LA FILA QUE MATA «DOMINIO LEGIBLE = APUESTA SEGURA», que es la señal que el pase 44
+coronó.** `AMDESE/sev-guest` tiene **ceguera organizacional 0,0 %**: `amd.com` firma **87 de 103
+commits (84,5 %)**, es el propio fabricante del silicio, no hay ambigüedad posible sobre quién lo
+mantiene… **y lleva 1.054 días sin un commit.** En el otro extremo, `Fraunhofer-AISEC/cmc` es
+**96,3 % ciego** y committeó hace **13 días** con **1.147 commits**. 🥇 **Legibilidad perfecta con
+desenlace muerto, y ceguera casi total con desenlace excelente, en la misma cohorte y el mismo
+día. La señal del pase 44 identifica AL DUEÑO; no predice NADA sobre el desenlace, y ésta es la
+tabla que lo prueba fila a fila.**
+
+⚠️ **Tres filas que NO se importan, y por qué, cada una con su canal:**
+`veraison/veraison` (53★) — **la API dice `Apache-2.0` y `git ls-tree HEAD` del raíz devuelve
+exactamente `.github` y `README.md`: NO HAY FICHERO DE LICENCIA.** `inclavare-containers/rats-tls`
+(51★) — **sin fichero**, y es la pieza de TLS-con-atestación que más se cita del brazo APAC.
+`occlum/occlum` (1.533★, **el repositorio más estrellado de TODO el plano**) — **`NOASSERTION`**.
+**Se citan, se piden por escrito, no se importan.**
