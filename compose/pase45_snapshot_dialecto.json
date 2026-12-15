@@ -1,0 +1,616 @@
+{
+ "pase": 45,
+ "industria": "technology",
+ "plano": "OCSF — Open Cybersecurity Schema Framework",
+ "fecha_referencia": "2026-12-15",
+ "nominacion": "§305 — ¿cuántos dialectos hay y se pueden distinguir sin preguntarle al dueño?",
+ "veredicto": "H2 — pocos y NO separables: el sufijo separa la POBLACIÓN y no separa NINGÚN CASO",
+ "canal": "git clone --filter=blob:none --no-checkout --depth 1 + git log -1 --format=%cI",
+ "ref_declarada": "rama por defecto resuelta con git ls-remote --symref",
+ "unidad": "días desde el último commit",
+ "estadistico": "mediana",
+ "N_declarado": "5 primeros por estrellas por espacio",
+ "repos_medidos": 50,
+ "sello": {
+  "fichero": "compose/predicciones_pase45.md",
+  "bytes": 8406,
+  "sha256_12": "9a2c48e0c87b"
+ },
+ "cascaras_vacias": {
+  "azure-labs": 0,
+  "oracle-labs": 0,
+  "elastic-archive": 0,
+  "nota": "search/users confirma que la cuenta existe; user:/org: devuelven HTTP 422; git no sirve nada"
+ },
+ "cuentas_user_con_nombre_de_marca": {
+  "google-labs": "1 repo, 0 estrellas, vacío — NO es Google",
+  "elastic-archive": "0 repos"
+ },
+ "medianas_por_sufijo_unidad_repos": {
+  "-samples": 93,
+  "-labs": 1005,
+  "-archive": 2388
+ },
+ "medianas_por_espacio": {
+  "aws-samples": 965,
+  "SAP-samples": 189,
+  "Azure-Samples": 28,
+  "oracle-samples": 69,
+  "awslabs": 3,
+  "mongodb-labs": 2790,
+  "google-labs": 1557,
+  "SAP-archive": 498,
+  "docker-archive": 2378,
+  "googlearchive": 2583,
+  "microsoftarchive": 2398
+ },
+ "inversion": {
+  "mas_muerto": "aws-samples",
+  "dias": 965,
+  "mas_vivo": "SAP-archive",
+  "dias_b": 498,
+  "ratio": 1.94
+ },
+ "dispersion_intra_sufijo": {
+  "-labs": 930.0,
+  "-archive": 5.2,
+  "-samples": 34.5
+ },
+ "celda_vacia_llena": [
+  {
+   "repo": "SAP-archive/teched2025-XP263",
+   "archivado": true,
+   "ultimo_commit": "2026-10-12",
+   "dias": 64
+  },
+  {
+   "repo": "SAP-archive/task-explorer",
+   "archivado": true,
+   "ultimo_commit": "2026-10-15",
+   "dias": 61
+  }
+ ],
+ "divergencia_pushed_at_vs_commit": {
+  "divergentes": 21,
+  "de": 50,
+  "maximo_dias": 2020,
+  "peor": "mongodb-labs/socialite"
+ },
+ "fraccion_ciega_committer_pct": {
+  "minimo": 14.3,
+  "maximo": 100.0,
+  "mediana": 67.3,
+  "media": 58.2,
+  "n": 14
+ },
+ "defecto_propio_D45_1": {
+  "instrumento": "--depth 200",
+  "error_fecha_dias": 1559,
+  "error_ceguera_puntos": 60.9,
+  "efecto": "cero datos malos publicados"
+ },
+ "espacios": {
+  "aws-samples": [
+   {
+    "repo": "aws-samples/aws-cdk-examples",
+    "estrellas": 5666,
+    "licencia_api": "Apache-2.0",
+    "archivado": false,
+    "pushed_at": "2026-12-14",
+    "ultimo_commit": "2026-12-14",
+    "dias": 1,
+    "ref": "refs/heads/main"
+   },
+   {
+    "repo": "aws-samples/aws-serverless-workshops",
+    "estrellas": 4248,
+    "licencia_api": "Apache-2.0",
+    "archivado": true,
+    "pushed_at": "2024-07-29",
+    "ultimo_commit": "2024-02-01",
+    "dias": 1048,
+    "ref": "refs/heads/master"
+   },
+   {
+    "repo": "aws-samples/aws-workshop-for-kubernetes",
+    "estrellas": 2700,
+    "licencia_api": "Apache-2.0",
+    "archivado": true,
+    "pushed_at": "2024-04-25",
+    "ultimo_commit": "2024-04-24",
+    "dias": 965,
+    "ref": "refs/heads/master"
+   },
+   {
+    "repo": "aws-samples/aws-machine-learning-university-accelerated-nlp",
+    "estrellas": 2434,
+    "licencia_api": "NOASSERTION",
+    "archivado": true,
+    "pushed_at": "2026-12-07",
+    "ultimo_commit": "2026-12-07",
+    "dias": 8,
+    "ref": "refs/heads/main"
+   },
+   {
+    "repo": "aws-samples/aws-serverless-airline-booking",
+    "estrellas": 2341,
+    "licencia_api": "MIT-0",
+    "archivado": false,
+    "pushed_at": "2024-08-09",
+    "ultimo_commit": "2023-06-14",
+    "dias": 1280,
+    "ref": "refs/heads/main"
+   }
+  ],
+  "SAP-samples": [
+   {
+    "repo": "SAP-samples/abap-cheat-sheets",
+    "estrellas": 1870,
+    "licencia_api": "Apache-2.0",
+    "archivado": false,
+    "pushed_at": "2026-11-26",
+    "ultimo_commit": "2026-11-26",
+    "dias": 19,
+    "ref": "refs/heads/main"
+   },
+   {
+    "repo": "SAP-samples/abap-platform-rap-opensap",
+    "estrellas": 611,
+    "licencia_api": "Apache-2.0",
+    "archivado": false,
+    "pushed_at": "2026-06-03",
+    "ultimo_commit": "2026-06-03",
+    "dias": 195,
+    "ref": "refs/heads/main"
+   },
+   {
+    "repo": "SAP-samples/abap-platform-refscen-flight",
+    "estrellas": 358,
+    "licencia_api": "Apache-2.0",
+    "archivado": false,
+    "pushed_at": "2026-10-07",
+    "ultimo_commit": "2026-06-08",
+    "dias": 190,
+    "ref": "refs/heads/main"
+   },
+   {
+    "repo": "SAP-samples/abap-platform-rap-workshops",
+    "estrellas": 352,
+    "licencia_api": "Apache-2.0",
+    "archivado": false,
+    "pushed_at": "2026-12-14",
+    "ultimo_commit": "2026-12-14",
+    "dias": 1,
+    "ref": "refs/heads/main"
+   },
+   {
+    "repo": "SAP-samples/fiori-elements-feature-showcase",
+    "estrellas": 338,
+    "licencia_api": "Apache-2.0",
+    "archivado": false,
+    "pushed_at": "2026-07-21",
+    "ultimo_commit": "2026-06-09",
+    "dias": 189,
+    "ref": "refs/heads/main"
+   }
+  ],
+  "Azure-Samples": [
+   {
+    "repo": "Azure-Samples/azure-search-openai-demo",
+    "estrellas": 7817,
+    "licencia_api": "MIT",
+    "archivado": false,
+    "pushed_at": "2026-12-03",
+    "ultimo_commit": "2026-11-23",
+    "dias": 22,
+    "ref": "refs/heads/main"
+   },
+   {
+    "repo": "Azure-Samples/cognitive-services-speech-sdk",
+    "estrellas": 3461,
+    "licencia_api": "MIT",
+    "archivado": false,
+    "pushed_at": "2026-11-17",
+    "ultimo_commit": "2026-11-17",
+    "dias": 28,
+    "ref": "refs/heads/master"
+   },
+   {
+    "repo": "Azure-Samples/graphrag-accelerator",
+    "estrellas": 2405,
+    "licencia_api": "MIT",
+    "archivado": true,
+    "pushed_at": "2025-05-27",
+    "ultimo_commit": "2025-05-27",
+    "dias": 567,
+    "ref": "refs/heads/main"
+   },
+   {
+    "repo": "Azure-Samples/active-directory-aspnetcore-webapp-openidconnect-v2",
+    "estrellas": 1437,
+    "licencia_api": "MIT",
+    "archivado": false,
+    "pushed_at": "2026-12-10",
+    "ultimo_commit": "2026-12-10",
+    "dias": 5,
+    "ref": "refs/heads/master"
+   },
+   {
+    "repo": "Azure-Samples/openai",
+    "estrellas": 1362,
+    "licencia_api": "MIT",
+    "archivado": false,
+    "pushed_at": "2026-08-20",
+    "ultimo_commit": "2026-08-20",
+    "dias": 117,
+    "ref": "refs/heads/main"
+   }
+  ],
+  "oracle-samples": [
+   {
+    "repo": "oracle-samples/oracle-db-examples",
+    "estrellas": 1445,
+    "licencia_api": "NOASSERTION",
+    "archivado": false,
+    "pushed_at": "2026-12-07",
+    "ultimo_commit": "2026-12-07",
+    "dias": 8,
+    "ref": "refs/heads/main"
+   },
+   {
+    "repo": "oracle-samples/clara-rules",
+    "estrellas": 1236,
+    "licencia_api": "Apache-2.0",
+    "archivado": false,
+    "pushed_at": "2026-04-27",
+    "ultimo_commit": "2026-04-27",
+    "dias": 232,
+    "ref": "refs/heads/main"
+   },
+   {
+    "repo": "oracle-samples/db-sample-schemas",
+    "estrellas": 980,
+    "licencia_api": "MIT",
+    "archivado": false,
+    "pushed_at": "2025-06-25",
+    "ultimo_commit": "2025-06-25",
+    "dias": 538,
+    "ref": "refs/heads/main"
+   },
+   {
+    "repo": "oracle-samples/oci-data-science-ai-samples",
+    "estrellas": 306,
+    "licencia_api": "UPL-1.0",
+    "archivado": false,
+    "pushed_at": "2026-10-08",
+    "ultimo_commit": "2026-10-07",
+    "dias": 69,
+    "ref": "refs/heads/main"
+   },
+   {
+    "repo": "oracle-samples/netsuite-suitecloud-samples",
+    "estrellas": 173,
+    "licencia_api": "UPL-1.0",
+    "archivado": false,
+    "pushed_at": "2026-10-23",
+    "ultimo_commit": "2026-10-23",
+    "dias": 53,
+    "ref": "refs/heads/main"
+   }
+  ],
+  "awslabs": [
+   {
+    "repo": "awslabs/git-secrets",
+    "estrellas": 13460,
+    "licencia_api": "Apache-2.0",
+    "archivado": false,
+    "pushed_at": "2025-09-17",
+    "ultimo_commit": "2025-09-17",
+    "dias": 454,
+    "ref": "refs/heads/master"
+   },
+   {
+    "repo": "awslabs/mcp",
+    "estrellas": 10026,
+    "licencia_api": "Apache-2.0",
+    "archivado": false,
+    "pushed_at": "2026-12-15",
+    "ultimo_commit": "2026-12-12",
+    "dias": 3,
+    "ref": "refs/heads/main"
+   },
+   {
+    "repo": "awslabs/llrt",
+    "estrellas": 8873,
+    "licencia_api": "Apache-2.0",
+    "archivado": false,
+    "pushed_at": "2026-12-14",
+    "ultimo_commit": "2026-12-14",
+    "dias": 1,
+    "ref": "refs/heads/main"
+   },
+   {
+    "repo": "awslabs/aws-shell",
+    "estrellas": 7330,
+    "licencia_api": "Apache-2.0",
+    "archivado": false,
+    "pushed_at": "2024-12-16",
+    "ultimo_commit": "2020-10-06",
+    "dias": 2261,
+    "ref": "refs/heads/master"
+   },
+   {
+    "repo": "awslabs/aidlc-workflows",
+    "estrellas": 6564,
+    "licencia_api": "MIT-0",
+    "archivado": false,
+    "pushed_at": "2026-12-15",
+    "ultimo_commit": "2026-12-14",
+    "dias": 1,
+    "ref": "refs/heads/main"
+   }
+  ],
+  "mongodb-labs": [
+   {
+    "repo": "mongodb-labs/flask-pymongo",
+    "estrellas": 723,
+    "licencia_api": "BSD-2-Clause",
+    "archivado": false,
+    "pushed_at": "2026-12-07",
+    "ultimo_commit": "2026-11-02",
+    "dias": 43,
+    "ref": "refs/heads/main"
+   },
+   {
+    "repo": "mongodb-labs/sleepy.mongoose",
+    "estrellas": 383,
+    "licencia_api": "NOASSERTION",
+    "archivado": true,
+    "pushed_at": "2018-04-14",
+    "ultimo_commit": "2014-11-25",
+    "dias": 4403,
+    "ref": "refs/heads/master"
+   },
+   {
+    "repo": "mongodb-labs/mongo-rust-driver-prototype",
+    "estrellas": 369,
+    "licencia_api": "Apache-2.0",
+    "archivado": true,
+    "pushed_at": "2019-12-19",
+    "ultimo_commit": "2019-12-19",
+    "dias": 2553,
+    "ref": "refs/heads/master"
+   },
+   {
+    "repo": "mongodb-labs/socialite",
+    "estrellas": 309,
+    "licencia_api": "Apache-2.0",
+    "archivado": true,
+    "pushed_at": "2024-03-12",
+    "ultimo_commit": "2018-08-31",
+    "dias": 3028,
+    "ref": "refs/heads/master"
+   }
+  ],
+  "google-labs": [
+   {
+    "repo": "google-labs/google-labs.github.io",
+    "estrellas": 0,
+    "licencia_api": "NOASSERTION",
+    "archivado": false,
+    "pushed_at": "2022-09-10",
+    "ultimo_commit": "2022-09-10",
+    "dias": 1557,
+    "ref": "refs/heads/main"
+   }
+  ],
+  "SAP-archive": [
+   {
+    "repo": "SAP-archive/PyRFC",
+    "estrellas": 574,
+    "licencia_api": "Apache-2.0",
+    "archivado": true,
+    "pushed_at": "2025-03-12",
+    "ultimo_commit": "2025-03-12",
+    "dias": 643,
+    "ref": "refs/heads/main"
+   },
+   {
+    "repo": "SAP-archive/cloud-cap-samples",
+    "estrellas": 568,
+    "licencia_api": "Apache-2.0",
+    "archivado": true,
+    "pushed_at": "2025-08-29",
+    "ultimo_commit": "2025-08-29",
+    "dias": 473,
+    "ref": "refs/heads/main"
+   },
+   {
+    "repo": "SAP-archive/openSAP-ui5-course",
+    "estrellas": 429,
+    "licencia_api": "Apache-2.0",
+    "archivado": true,
+    "pushed_at": "2026-05-29",
+    "ultimo_commit": "2026-05-29",
+    "dias": 200,
+    "ref": "refs/heads/master"
+   },
+   {
+    "repo": "SAP-archive/machine-learning-diff-private-federated-learning",
+    "estrellas": 393,
+    "licencia_api": "Apache-2.0",
+    "archivado": true,
+    "pushed_at": "2025-03-07",
+    "ultimo_commit": "2024-08-02",
+    "dias": 865,
+    "ref": "refs/heads/main"
+   },
+   {
+    "repo": "SAP-archive/credential-digger",
+    "estrellas": 361,
+    "licencia_api": "Apache-2.0",
+    "archivado": true,
+    "pushed_at": "2026-03-16",
+    "ultimo_commit": "2025-08-04",
+    "dias": 498,
+    "ref": "refs/heads/main"
+   }
+  ],
+  "docker-archive": [
+   {
+    "repo": "docker-archive/docker-ce",
+    "estrellas": 5721,
+    "licencia_api": "Apache-2.0",
+    "archivado": true,
+    "pushed_at": "2022-11-06",
+    "ultimo_commit": "2021-12-10",
+    "dias": 1831,
+    "ref": "refs/heads/master"
+   },
+   {
+    "repo": "docker-archive/classicswarm",
+    "estrellas": 5713,
+    "licencia_api": "Apache-2.0",
+    "archivado": true,
+    "pushed_at": "2020-06-11",
+    "ultimo_commit": "2020-06-11",
+    "dias": 2378,
+    "ref": "refs/heads/master"
+   },
+   {
+    "repo": "docker-archive/toolbox",
+    "estrellas": 3232,
+    "licencia_api": "NOASSERTION",
+    "archivado": true,
+    "pushed_at": "2020-10-20",
+    "ultimo_commit": "2020-10-20",
+    "dias": 2247,
+    "ref": "refs/heads/master"
+   },
+   {
+    "repo": "docker-archive/docker-registry",
+    "estrellas": 2874,
+    "licencia_api": "Apache-2.0",
+    "archivado": true,
+    "pushed_at": "2015-07-29",
+    "ultimo_commit": "2015-06-08",
+    "dias": 4208,
+    "ref": "refs/heads/master"
+   },
+   {
+    "repo": "docker-archive/deploykit",
+    "estrellas": 2252,
+    "licencia_api": "Apache-2.0",
+    "archivado": true,
+    "pushed_at": "2018-11-22",
+    "ultimo_commit": "2018-11-22",
+    "dias": 2945,
+    "ref": "refs/heads/master"
+   }
+  ],
+  "googlearchive": [
+   {
+    "repo": "googlearchive/code-prettify",
+    "estrellas": 5743,
+    "licencia_api": "Apache-2.0",
+    "archivado": true,
+    "pushed_at": "2020-04-21",
+    "ultimo_commit": "2020-04-21",
+    "dias": 2429,
+    "ref": "refs/heads/master"
+   },
+   {
+    "repo": "googlearchive/chromedeveditor",
+    "estrellas": 2899,
+    "licencia_api": "BSD-3-Clause",
+    "archivado": true,
+    "pushed_at": "2016-06-16",
+    "ultimo_commit": "2016-05-31",
+    "dias": 3850,
+    "ref": "refs/heads/master"
+   },
+   {
+    "repo": "googlearchive/android-Camera2Basic",
+    "estrellas": 2885,
+    "licencia_api": "Apache-2.0",
+    "archivado": true,
+    "pushed_at": "2019-09-19",
+    "ultimo_commit": "2019-09-19",
+    "dias": 2644,
+    "ref": "refs/heads/master"
+   },
+   {
+    "repo": "googlearchive/android-ConstraintLayoutExamples",
+    "estrellas": 2524,
+    "licencia_api": "Apache-2.0",
+    "archivado": true,
+    "pushed_at": "2019-11-19",
+    "ultimo_commit": "2019-11-19",
+    "dias": 2583,
+    "ref": "refs/heads/master"
+   },
+   {
+    "repo": "googlearchive/firebase-jobdispatcher-android",
+    "estrellas": 1773,
+    "licencia_api": "Apache-2.0",
+    "archivado": true,
+    "pushed_at": "2020-04-07",
+    "ultimo_commit": "2020-04-07",
+    "dias": 2443,
+    "ref": "refs/heads/master"
+   }
+  ],
+  "microsoftarchive": [
+   {
+    "repo": "microsoftarchive/promptbench",
+    "estrellas": 2817,
+    "licencia_api": "MIT",
+    "archivado": true,
+    "pushed_at": "2026-02-20",
+    "ultimo_commit": "2024-09-12",
+    "dias": 824,
+    "ref": "refs/heads/main"
+   },
+   {
+    "repo": "microsoftarchive/cqrs-journey",
+    "estrellas": 1393,
+    "licencia_api": "NOASSERTION",
+    "archivado": true,
+    "pushed_at": "2020-07-28",
+    "ultimo_commit": "2016-09-27",
+    "dias": 3731,
+    "ref": "refs/heads/master"
+   },
+   {
+    "repo": "microsoftarchive/android-sliding-layer-lib",
+    "estrellas": 920,
+    "licencia_api": "Apache-2.0",
+    "archivado": true,
+    "pushed_at": "2020-09-09",
+    "ultimo_commit": "2016-07-11",
+    "dias": 3809,
+    "ref": "refs/heads/master"
+   },
+   {
+    "repo": "microsoftarchive/msdn-code-gallery-microsoft",
+    "estrellas": 804,
+    "licencia_api": "MIT",
+    "archivado": true,
+    "pushed_at": "2020-05-22",
+    "ultimo_commit": "2020-05-22",
+    "dias": 2398,
+    "ref": "refs/heads/master"
+   },
+   {
+    "repo": "microsoftarchive/New-KrbtgtKeys.ps1",
+    "estrellas": 468,
+    "licencia_api": "MIT",
+    "archivado": true,
+    "pushed_at": "2024-03-07",
+    "ultimo_commit": "2024-03-07",
+    "dias": 1013,
+    "ref": "refs/heads/master"
+   }
+  ]
+ }
+}

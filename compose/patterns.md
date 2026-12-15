@@ -5206,3 +5206,117 @@ una no existe.**
 
 **El agente propone el mapeo de controles y redacta la narrativa; el humano firma el SSP.** La
 autorización la concede un organismo, y ningún organismo de este plano acepta una firma de agente.
+
+## Receta 103 — **Decidir si se puede importar una dependencia cuando la API dice `NOASSERTION`, sabiendo que esconde TRES realidades** *(nueva, pase 45 — las cuatro regiones)*
+
+**Problema real:** `NOASSERTION` aparece en la cabeza de cualquier plano abierto y un estudio lo lee
+como «seguramente permisiva, ya lo miraremos». **En el plano OCSF esconde tres cosas, y una de ellas
+es una obligación de confidencialidad.**
+
+**Cableado concreto, sólo canal `git`, sin ejecutar nada de terceros:**
+
+```bash
+# 1) Clon sin blobs y sin checkout: no se ejecuta NADA del repositorio.
+git clone --filter=blob:none --no-checkout --depth 1 https://github.com/<owner>/<repo> /tmp/aud
+
+# 2) ls-tree ENTERO — nunca `head -1` (obligación 31: el primer LICENSE puede ser un PUNTERO).
+git -C /tmp/aud ls-tree -r --name-only HEAD | grep -iE '^(LICEN[CS]E|COPYING)'
+
+# 3) Cada fichero, por BYTES, con su hash. La ausencia sólo se ve aquí: lista vacía = sin licencia.
+for f in $(git -C /tmp/aud ls-tree -r --name-only HEAD | grep -iE '^(LICEN[CS]E|COPYING)'); do
+  b=$(git -C /tmp/aud rev-parse "HEAD:$f")
+  echo "$f $(git -C /tmp/aud cat-file -s $b) B $(git -C /tmp/aud cat-file blob $b | sha256sum | cut -c1-12)"
+  git -C /tmp/aud cat-file blob "$b" | head -20
+done
+```
+
+**Cómo se clasifica el resultado — por PRECEDENCIA DE CLÁUSULA, nunca por el título ni por una
+frase suelta** (ya es código en `compose/pase45_dialecto_sufijo_gate.py`):
+
+| Lo que devuelve `ls-tree` | Lectura | Qué hacer |
+|---|---|---|
+| **Lista vacía** | 🔴 Sin licencia | No importar. Pedir licencia por escrito. (`ocsf/examples`, `okta/okta-ocsf-syslog`) |
+| Fichero que **concede** («Permission is hereby granted») | MIT/MIT-0/BSD | Importable. **Medir bytes: ~1.066 B = MIT; ~926-947 B = MIT-0, sin atribución** |
+| Fichero con **«Apache License»** | Apache-2.0 | Importable. **No predecir por longitud: 9 longitudes distintas en un plano** |
+| Fichero que **apunta** («covered by … triple licence») | 🔴 Puntero | **Seguir el puntero.** (`elastic/elasticsearch`: 669 B y 4 ficheros reales) |
+| Fichero con **«may not be used except in connection with»** o **«# DB license»** | 🔴🔴 Propietaria de plataforma | **No importar.** Es confidencialidad contractual (`databricks-industry-solutions/*`) |
+| Fichero que concede **y restringe uso** (ELv2) | 🔴 Concede y NO es libre | Revisar con legal |
+
+**Piezas para armar el entregable, todas verificadas por bytes en este pase:**
+`apache/iceberg` (Apache-2.0, 16.738 B) + `trinodb/trino` (Apache-2.0, 11.358 B) +
+`fluent/fluent-bit` (Apache-2.0, 10.174 B) + `prowler-cloud/py-ocsf-models` (Apache-2.0, 11.345 B).
+⚠️ Si entra `vectordotdev/vector` (MPL-2.0, 15.922 B), **hay que devolver los ficheros modificados**
+y eso se escribe en la propuesta, no se descubre en la auditoría.
+
+## Receta 104 — **Leer un espacio de nombres sufijado (`-labs`, `-samples`, `-archive`) sin que el nombre decida por ti** *(nueva, pase 45 — las cuatro regiones)*
+
+**Problema real:** un estudio descarta `<marca>-archive` por muerto y confía en `<marca>-labs` por
+vivo. **Este pase midió que eso es exactamente al revés en al menos un caso, y que tres de esos
+espacios están vacíos.**
+
+**Procedimiento, con la unidad declarada ANTES de contar:**
+
+```bash
+# 1) ¿La cuenta existe Y es de quien parece? Son DOS preguntas (obligación 34).
+gh api -X GET search/users -f q='<login> in:login' --jq '.items[]|[.login,.type]|@tsv'
+#    type = User sobre un nombre de marca  ⇒  🔴 sospechar: `google-labs` NO es Google.
+
+# 2) ¿Tiene contenido? HTTP 422 con search/users en positivo = CÁSCARA VACÍA, no error.
+gh api -X GET search/repositories -f q='user:<login>' -f per_page=1 --jq '.total_count'
+
+# 3) Vitalidad por canal git, con la ref declarada. NUNCA pushed_at (21 de 50 divergen aquí,
+#    hasta 2.020 días en `mongodb-labs/socialite`).
+git ls-remote --symref https://github.com/<owner>/<repo> HEAD   # la rama
+git clone --filter=blob:none --no-checkout --depth 1 ... && git -C . log -1 --format=%cI
+```
+
+**La tabla de decisión que sale de la medición de este pase (medianas de días desde el último
+commit, N = 5 primeros por estrellas, ref 2026-12-15):**
+
+| Si el espacio es… | Mediana medida | Lectura correcta |
+|---|---|---|
+| `awslabs` | **3 d** | Vivo. Dependible. |
+| `Azure-Samples` / `oracle-samples` / `SAP-samples` | 28 / 69 / 189 d | Vivos. |
+| **`SAP-archive`** | **498 d** | 🥇 **«Evento terminado», NO cementerio.** Contiene commits de hace 61 días. |
+| `aws-samples` | **965 d** | 🔴 **Más parado que `SAP-archive`, pese a decir «samples».** |
+| `googlearchive` / `microsoftarchive` / `docker-archive` | 2.583 / 2.398 / 2.378 d | Cementerios reales. Citar, no importar. |
+| **`mongodb-labs`** | **2.790 d** | 🔴 **«labs» y lleva 7,6 años parado. 930× peor que `awslabs`.** |
+| `azure-labs` / `oracle-labs` / `elastic-archive` | — | 🔴 **VACÍOS.** La cuenta existe, el código no. |
+| `google-labs` | 1.557 d | 🔴 **`type = User`. No es Google.** 1 repo, 0★, vacío. |
+
+🔧 **Regla de una línea para la propuesta: «el sufijo se lee para priorizar la búsqueda, nunca para
+decidir la dependencia; la decisión la da `git log -1` con la `ref` declarada».**
+
+## Receta 105 — **Montar un lago de seguridad OCSF por región sin depender de ningún espacio sufijado** *(nueva, pase 45 — las cuatro regiones)*
+
+**Qué se arma, con licencia leída por bytes en este pase:**
+
+1. **Recolección en el borde** → `fluent/fluent-bit` (Apache-2.0, 10.174 B / `0d542e0c8804`).
+2. **Normalización a OCSF** → `crowdalert/ocsf-vrl` (MIT, 1.067 B / `222ebe670318`) sobre
+   `vectordotdev/vector` (⚠️ MPL-2.0, 15.922 B — deber de devolución).
+3. **Tipado y validación** → `prowler-cloud/py-ocsf-models` (Apache-2.0, 11.345 B) +
+   `ocsf/ocsf-validator` (Apache-2.0, 10.173 B) como puerta de conformidad.
+4. **Almacén** → `apache/iceberg` (Apache-2.0, 16.738 B). **Consulta** → `trinodb/trino`
+   (Apache-2.0, 11.358 B).
+5. **Conectores a productos existentes** → `opencybersecurityalliance/stix-shifter`
+   (OASIS Open Project, 12.786 B / `b2c18428c556` — permisiva con preámbulo, **importable**).
+6. **Reglas de detección** → `SigmaHQ/pySigma-pipeline-ocsf` (MIT, 1.064 B / `6f9dda61ffb4`,
+   ⚠️ **sin línea de título: se clasifica por la concesión**).
+7. **Evidencia de agentes** → `supermhel/fengarde` (Apache-2.0, 11.357 B), que trata al agente como
+   **sujeto auditado**.
+
+🔴 **Lo que NO se mete, y por qué, con el byte detrás:** `databricks-industry-solutions/ocsf`
+(propietaria de plataforma + confidencialidad), `okta/okta-ocsf-syslog` (sin fichero de licencia),
+`elixir-ocsf/ocsf` y `yaleman/ocsf-rs` (sin fichero), `ocsf/examples` (sin fichero, y es del
+organismo).
+
+**Por región, sin promediar:** las siete piezas son idénticas en las cuatro regiones **porque ninguna
+exige presencia regional**. Lo que cambia es el riesgo de atajo: **North America** es donde vive la
+trampa de Databricks (está en la cabeza de 30); **EMEA** es donde `SAP-archive` esconde material
+vivo que un filtro por nombre tiraría; **APAC** es donde los dos `-labs` que un comprador buscaría
+(`azure-labs`, `oracle-labs`) están **vacíos**; **LATAM** es donde el sustrato se importa entero sin
+depender de ningún espacio sufijado — y donde `lopes/lantana` (MIT, 1.066 B) demuestra que una pieza
+viva del plano puede no tener empresa detrás.
+
+**El agente normaliza, tipa y propone reglas; la conformidad la firma `ocsf-validator` y la
+responsabilidad de la licencia NO la puede firmar un agente: la decide quien lee los bytes.**

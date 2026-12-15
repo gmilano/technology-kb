@@ -1605,3 +1605,79 @@ API porque el fichero se llama `LICENSE-AGPL.txt`. La única grande y permisiva 
   control intrarregional descarta que sea falta de capacidad: `lgpd compliance` = **280 repositorios**.
 
 ➡️ Las recetas concretas para montar esto están en `compose/patterns.md` como **recetas 100, 101 y 102**.
+
+## Pase 45 (2026-12-15) — **las plataformas reales del plano OCSF: el sustrato es permisivo y abundante, pero la trampa de entrega NO está en una licencia rara: está en un ESPACIO DE NOMBRES que parece abierto y no lo es**
+
+**Qué se puede montar de verdad sobre OCSF, con la licencia leída por bytes:**
+
+| Plataforma | Repo | Licencia (bytes) | ¿Se puede cerrar para un cliente? | Papel en la vertical |
+|---|---|---|---|---|
+| Lago de tabla | `github.com/apache/iceberg` | Apache-2.0, 16.738 B | **Sí** | Almacén particionado de eventos OCSF |
+| Motor de consulta | `github.com/trinodb/trino` | Apache-2.0, 11.358 B | **Sí** | SQL federado sobre el lago |
+| Transporte | `github.com/fluent/fluent-bit` | Apache-2.0, 10.174 B | **Sí** | Recolección en el borde |
+| Normalización | `github.com/vectordotdev/vector` | **MPL-2.0**, 15.922 B | **Sí, con deber** | Transformar a OCSF; devolver ficheros modificados |
+| Búsqueda/analítica | `github.com/elastic/elasticsearch` | ⚠️ **`LICENSE.txt` = 669 B de PUNTERO**; el texto real está en 3 ficheros (AGPL-3.0+SSPL-1.0+ELv2 = 66.836 B / `d8d2c319e595`) | **Sólo bajo la rama Apache; ELv2 y SSPL NO** | Índice de eventos normalizados |
+| Conectores de fuente | `github.com/opencybersecurityalliance/stix-shifter` | OASIS Open Project, 12.786 B | **Sí** | 1.450 commits; traduce consultas a ~30 productos |
+| Colector agéntico | `github.com/olegzhr/altprobe` | Apache-2.0, 11.357 B | **Sí** | Colector para entornos con agentes |
+| NMS + analítica | `github.com/carverauto/serviceradar` | Apache-2.0, 11.359 B | **Sí** | 24.158 commits, **2 raíces**; el más estrellado del plano |
+| Evidencia TI/OT/agentes | `github.com/supermhel/fengarde` | Apache-2.0, 11.357 B | **Sí** | Trata al agente como sujeto auditado |
+
+**Son NUEVE filas reales y están contadas.**
+
+### 🔴🔴 `R45-3`: el espacio de nombres que dice «solutions», está en la cabeza de un estándar abierto, y es PROPIETARIO
+
+**`databricks-industry-solutions/ocsf`** aparece en el puesto **25 de la cabeza de 30** del censo de
+nombre de un estándar abierto, es público, y ofrece exactamente lo que un estudio quiere: mapeos
+SQL/PySpark para normalizar a OCSF. La API de GitHub dice **`NOASSERTION` / «Other»**.
+
+🔴 **Por bytes, su `LICENSE` (3.432 B / `add559c71eba`) dice:** *«This library (the "Software") may
+not be used except in connection with the Licensee's use of the Databricks Platform Services»* y
+*«the Software constitutes Databricks Confidential Information»*. **No es software libre: es un
+anexo contractual de una plataforma de pago, con obligación de confidencialidad.**
+
+⚠️ **Y su plantilla ni siquiera está rellena: el fichero empieza por el marcador `[Project Name]`
+sin sustituir.**
+
+**Lo medí en el espacio entero, con denominador declarado — `search/repositories user:` devuelve
+239 repositorios; abrí los 5 primeros por estrellas:**
+
+| Repo | `LICENSE` (bytes / `sha256₁₂`) | Qué es realmente |
+|---|---|---|
+| `databricks-industry-solutions/ocsf` | 3.432 B / `add559c71eba` | DB license + `[Project Name]` sin rellenar |
+| `databricks-industry-solutions/pixels` | 3.411 B / `ae9f3bef3ce2` | «# DB license», atada a la MCSA |
+| `databricks-industry-solutions/lakehouse-industry-data-models` | 3.399 B / `dde5a48bcf8c` | DB license |
+| `databricks-industry-solutions/security-analysis-tool` | 3.369 B / `4c68688449f5` | DB license |
+| `databricks-industry-solutions/many-model-forecasting` | 3.368 B / `8fd77997ca7d` | DB license |
+| `databricks-industry-solutions/esg-scoring` | 3.417 B / `0e3dec686799` | DB license, generación antigua |
+
+⇒ 🥇🥇 **6 de 6 abiertos son propietarios de Databricks, con SEIS hashes distintos en un rango de
+49 bytes.** Denominador: 6 de 239, **unidad = repositorios**; **no afirmo nada sobre los otros 233**.
+
+🔧 **Y mi propio fallo, cazado antes de publicar (`D45-3`):** conté «atado a plataforma» con un
+`grep` de UNA frase (*«may not be used except in connection»*) y me salió **1 de 5**. Al abrir los
+ficheros, **5 de 5** son DB license: **la frase cambió entre generaciones de la plantilla**. **Una
+licencia no se clasifica con una frase, igual que no se clasifica con un título.**
+
+**Regla de entrega para el estudio, en una línea:** en este plano **el sustrato abierto sobra** —
+Iceberg, Trino, Fluent Bit y stix-shifter cubren el lago entero y los cuatro son permisivos. **Lo
+que hay que auditar no es si existe alternativa abierta, sino si la pieza más cómoda de copiar
+—los mapeos ya escritos— vive en un espacio de nombres cuyo nombre promete apertura.**
+
+### 🔴🔴 `D45-4`, mi cuarto instrumento roto, cazado por este mismo cuadro: **un `LICENSE` puede ser un PUNTERO, y mi barrido leía sólo el primero**
+
+Mi escáner de licencias hacía `ls-tree -r | grep -iE '^(LICEN[CS]E|COPYING)' | head -1`. En
+`elastic/elasticsearch` eso devuelve **`LICENSE.txt`, 669 B / `09979a6b0701`**, cuyo texto es
+*«Source code in this repository is covered by (i) a triple licence…»*: **no concede nada, apunta.**
+Los textos reales son **otros cuatro ficheros** bajo `licenses/`:
+
+| Fichero | Bytes / `sha256₁₂` | Qué es |
+|---|---|---|
+| `LICENSE.txt` | 669 B / `09979a6b0701` | 🔴 **Puntero, no licencia** |
+| `licenses/AGPL-3.0+SSPL-1.0+ELASTIC-LICENSE-2.0.txt` | 66.836 B / `d8d2c319e595` | Triple licencia; **dos de las tres NO son libres** |
+| `licenses/APACHE-LICENSE-2.0.txt` | 11.355 B / `4c0d170ba033` | **Octava longitud distinta de Apache-2.0 del pase** |
+| `licenses/ELASTIC-LICENSE-2.0.txt` | 3.860 B / `48255018b41f` | ELv2: concede y **no es libre** |
+
+🔧 **Obligación nueva (31): `ls-tree` se lee ENTERO, nunca `head -1`, y si el primer fichero APUNTA
+en vez de conceder, se sigue el puntero.** **Efecto medido de mi fallo: cero datos malos
+publicados**, porque la celda ya estaba marcada «revisar» y el cuadro obligó a abrirla. **Pero la
+causa de que no publicara mal fue la marca de duda, no el instrumento.**

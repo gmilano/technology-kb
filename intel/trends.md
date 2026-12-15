@@ -5912,3 +5912,351 @@ medición seis planos contaminados** y **medir uno virgen** (`OSCAL`=2) **y resp
 que §294 no imaginaba: la fracción existe por duplicado, y el numerador —no el mundo— decide cuál de
 las tres hipótesis gana.**
 🥇 **La libertad paga por duodécimo pase seguido.**
+
+## 306. 🥇🥇🥇 **LA LEY DEL PASE: EL SUFIJO SÍ SEPARA LA POBLACIÓN Y NO SEPARA NINGÚN CASO — ES DECIR, SEPARA EXACTAMENTE EN EL NIVEL EN QUE NADIE COMPRA**
+
+**Respuesta a la nominación §305 (H1/H2/H3): gana `H2` — POCOS Y NO SEPARABLES.** Y gana por una
+ruta que §305 no imaginaba: **no porque la separación falle, sino porque OCURRE en el agregado y
+DESAPARECE en el individuo.**
+
+**Rama (a), satisfecha ANTES del sello** (y así consta en `compose/predicciones_pase45.md`,
+8.406 B / `sha256₁₂ 9a2c48e0c87b`): tres sufijos con ≥2 dueños — **`-samples` 4, `-labs` 5,
+`-archive` 5**. Excluidos por debajo del umbral y declarados: `-solutions` (1), `-docs` (1),
+`-library` (1). Ausentes y comprobados: `aws-archive`, `Azure-Archive`, `microsoft-labs`,
+`mongodb-archive`, `splunk-archive`, `ibm-archive`.
+
+**Caja, unidad y orden, declarados antes de contar:** `search/repositories q="user:<login>"
+sort=stars order=desc`, **N = 5 primeros por estrellas**, **unidad = DÍAS DESDE EL ÚLTIMO COMMIT al
+2026-12-15**, estadístico **MEDIANA**, canal **`git log -1 --format=%cI`** con la `ref` resuelta por
+`git ls-remote --symref`. **Nunca `pushed_at`. Nunca un README, una insignia o una descripción.**
+
+**Por sufijo (unidad: repositorios, n declarado) — la separación es PERFECTA y MONÓTONA:**
+
+| Sufijo | n | Mediana | Mín | Máx |
+|---|---|---|---|---|
+| `-samples` | 20 | **93 d** | 1 d | 1.280 d |
+| `-labs` | 10 | **1.005 d** | 1 d | 4.403 d |
+| `-archive` | 20 | **2.388 d** | 200 d | 4.208 d |
+
+**Por espacio de nombres (unidad: espacios) — la separación SE DESINTEGRA:**
+
+| Espacio | Sufijo | Mediana | Repos en el espacio |
+|---|---|---|---|
+| `awslabs` | `-labs` | **3 d** | 1.060 |
+| `Azure-Samples` | `-samples` | 28 d | 3.308 |
+| `oracle-samples` | `-samples` | 69 d | 149 |
+| `SAP-samples` | `-samples` | 189 d | 369 |
+| `SAP-archive` | `-archive` | **498 d** | 1.135 |
+| `aws-samples` | `-samples` | **965 d** | 9.695 |
+| `google-labs` | `-labs` | 1.557 d | 1 |
+| `docker-archive` | `-archive` | 2.378 d | 166 |
+| `microsoftarchive` | `-archive` | 2.398 d | 143 |
+| `googlearchive` | `-archive` | 2.583 d | 959 |
+| `mongodb-labs` | `-labs` | **2.790 d** | 142 |
+
+🥇🥇 **Las dos cifras que matan a `H1`:**
+
+1. 🔴 **DENTRO de `-labs`: `awslabs` = 3 d contra `mongodb-labs` = 2.790 d. Son 930×, mismo sufijo.**
+2. 🥇 **LA INVERSIÓN, y es exactamente UNA: `aws-samples` (965 d) está MÁS MUERTO que `SAP-archive`
+   (498 d) — 1,94×.** Un espacio que dice «ejemplos» lleva más tiempo parado que uno que dice
+   «archivo». **Quien lee el sufijo lee al revés.**
+
+⇒ 🥇🥇🥇 **La ley: el sufijo es un predictor VÁLIDO de la población y NULO del caso. Y un cliente
+nunca importa una población: importa UN repositorio.** Por eso la política correcta no es «el
+sufijo se lee mal», sino **«el sufijo no se lee NUNCA SOLO»** — que es literalmente lo que `H2`
+pre-declaraba. **`P45-1` acertada.**
+
+## 307. 🥇🥇 **`R45-1`: LA CELDA VACÍA SE LLENÓ, Y LA LLENÓ EL ÚNICO ESPACIO QUE TAMBIÉN PRODUJO LA INVERSIÓN**
+
+§305 nombró la celda vacía por adelantado: **«un espacio `-archive` cuyo contenido siga recibiendo
+commits después de archivarse»**. **Apareció, y medida por canal `git`, no por `pushed_at`:**
+
+| Repo (en espacio `-archive`) | `archived` | Último commit (canal `git`) | Días |
+|---|---|---|---|
+| `SAP-archive/teched2025-XP263` | **true** | 2026-10-12 (`refs/heads/main`) | **64 d** |
+| `SAP-archive/task-explorer` | **true** | 2026-10-15 (`refs/heads/main`) | **61 d** |
+| `SAP-archive/cloud-sdk-js` | **true** | 2026-04-01 (`refs/heads/main`) | 258 d |
+| `SAP-archive/openSAP-ui5-course` | **true** | 2026-05-29 (`refs/heads/master`) | 200 d |
+
+🔴 **El sufijo `-archive` queda REFUTADO como predictor suficiente: `SAP-archive` contiene
+repositorios con commits de hace dos meses.** `P45-3` acertada.
+
+🥇 **Y el mecanismo, que es lo que se vende:** los nombres lo dicen — `teched2025`, `teched2024`.
+**Para SAP, `-archive` significa «evento terminado», almacenamiento en frío de entregables
+RECIENTES. Para Google y Docker significa «cementerio de 2016-2020».** Mismo sufijo, **dos
+semánticas opuestas**, y ninguna señal objetiva dentro del nombre las distingue.
+
+⚠️ **Lo que el canal `git` NO puede probar y por eso no lo afirmo:** git no registra la fecha de
+archivado. Puedo probar que **el espacio contiene repos con commits de 2026**; **no** puedo probar
+que el commit sea posterior al archivado de ESE repo. `G45-1`, brecha declarada con su límite.
+
+## 308. 🥇🥇🥇 **`R45-2`: LA SEÑAL QUE EL PASE 44 CORONÓ — EL DOMINIO DE CORREO DEL COMMITTER — ESTÁ CIEGA ENTRE EL 14 % Y EL 100 %, Y LA CEGUERA CRECE CON LA JUVENTUD DEL REPOSITORIO**
+
+§298 del pase 44 declaró ganadora la señal **«dominio de correo del committer»**: gratis, del día 1,
+separó verdad de nombre en 4 de 4. **Este pase la replica en un plano virgen y la ROMPE.**
+
+**Medido sobre 16 repositorios del plano OCSF, clonados con historia COMPLETA (`--filter=blob:none
+--no-checkout`, SIN `--depth`), unidad = % de commits cuyo `%ce` es `@users.noreply.github.com` o
+`@github.com`:**
+
+| Repo | Commits | Nacido | Ciego | Dominio real dominante |
+|---|---|---|---|---|
+| `elixir-ocsf/ocsf` | 21 | 2026-04-16 | **14,3 %** | gmail.com (18) |
+| `ocsf/ocsf-server` | 724 | 2021-04-01 | 15,5 % | **splunk.com (574)** |
+| `carverauto/serviceradar` | 24.158 | 2025-01-13 | 21,2 % | gmail.com (9.833) |
+| `telophasehq/go-ocsf` | 39 | 2025-02-26 | 38,5 % | santiago.app (14) |
+| `ocsf/ocsf-schema` | 3.546 | 2021-04-01 | 39,1 % | **splunk.com (1.255)** |
+| `RedHatProductSecurity/boann-ocsf-security-data-platform` | 56 | 2025-10-20 | 39,3 % | redhat.com (34) |
+| `olegzhr/altprobe` | 137 | 2025-09-05 | 65,0 % | gmail.com (47) |
+| `ocsf/examples` | 304 | 2022-10-06 | 69,7 % | splunk.com (37) |
+| `opencybersecurityalliance/stix-shifter` | 1.450 | 2018-05-11 | 71,4 % | **ibm.com (204)** |
+| `ocsf/ocsf-docs` | 156 | 2022-04-19 | 73,7 % | splunk.com (19) |
+| `aws-samples/amazon-security-lake-ocsf-validation` | 25 | 2023-05-31 | 84,0 % | amazon.com (4) |
+| `mranv/ocsf` | 242 | 2023-09-21 | 84,7 % | gmail.com (37) |
+| `prowler-cloud/py-ocsf-models` | 228 | 2024-02-13 | **99,1 %** | prowler.com (**2**) |
+| `cruxstack/aws-securityhubv2-bot` | 7 | 2025-11-26 | **100,0 %** | 🔴 **NINGUNO LEGIBLE** |
+
+🔴 **`cruxstack/aws-securityhubv2-bot`: la señal devuelve CERO. No hay dominio que leer.**
+🔴🔴 **`prowler-cloud/py-ocsf-models`: 99,1 % ciego. El «dominio dominante» es `prowler.com` con
+DOS commits de 228. Acierta — y acertar sobre un denominador de 2/228 no es una señal, es suerte.**
+
+⇒ 🥇 **La señal del pase 44 no es gratis ni uniforme: su legibilidad varía 7× entre repos del mismo
+plano, y en 2 de 14 no existe.** 🔧 **Obligación nueva (32): toda señal leída del committer declara
+su FRACCIÓN CIEGA. Un dominio modal sin su denominador de legibilidad es una anécdota.**
+
+## 309. 🔴🔴🔴 **`D45-1`, MI DEFECTO MÁS CARO Y EL MÁS ÚTIL: UN CLON SUPERFICIAL NO TRUNCA UNA RAZÓN — LA SESGA HACIA EL EXTREMO RECIENTE**
+
+**Medí la tabla de §308 dos veces. La primera con `--depth 200`. Los dos resultados, sobre el mismo
+repositorio `ocsf/ocsf-schema`:**
+
+| Magnitud | Con `--depth 200` | Con historia completa | Error |
+|---|---|---|---|
+| Fecha de nacimiento | 2025-07-08 | **2021-04-01** | 🔴 **1.559 días** |
+| Fracción ciega | **100,0 %** | **39,1 %** | 🔴 **60,9 puntos** |
+| Dominio real dominante | *ninguno* | **splunk.com (1.255)** | 🔴 **el hallazgo entero** |
+
+🔴🔴 **Con la primera medición habría publicado que el esquema oficial de OCSF no tiene ningún
+dueño legible. Es falso: lo escriben los committers de Splunk, y son 1.255 commits.**
+
+🥇 **El mecanismo, que generaliza a cualquier medición de esta flota: `--depth N` no devuelve «los
+N primeros commits», devuelve LOS N ÚLTIMOS. Y como el valor por defecto de GitHub para ocultar el
+correo se activó hace pocos años, el extremo reciente está SISTEMÁTICAMENTE más ciego que el
+antiguo. Un clon superficial, por tanto, no reduce la precisión de una razón: la MUEVE, y siempre
+en la misma dirección.**
+
+🔧 **Obligación nueva (33): ninguna RAZÓN se calcula sobre un clon superficial. `log --reverse |
+head -1` es el HORIZONTE del clon, no la raíz; la raíz es `rev-list --max-parents=0`, y por
+obligación 30 es un CONJUNTO.** **Efecto medido: cero datos malos publicados, porque la segunda
+medición se hizo antes de escribir. Pero la primera versión de esta tabla ya existía.**
+
+## 310. 🥇🥇 **`R45-3`: EL PLANO LO ANUNCIA AWS Y LO ESCRIBE SPLUNK — 1.255 COMMITS CONTRA 4**
+
+OCSF se presenta en todo el material público como iniciativa **«AWS + Splunk»**. **Por canal `git`,
+sobre los 16 repositorios que abrí:**
+
+- **`ocsf/ocsf-schema`**: `splunk.com` firma **1.255 de 3.546 commits (35,4 %)**.
+- **`ocsf/ocsf-server`**: `splunk.com` firma **574 de 724 (79,3 %)**.
+- **`ocsf/ocsf-docs`** y **`ocsf/examples`**: `splunk.com` es también el dominio real modal (19 y 37).
+- 🔴 **`amazon.com` aparece 4 veces en total, y las 4 en un repositorio de `aws-samples`.**
+
+⇒ 🥇 **«El estándar lo anuncia una empresa y lo teclea otra» se puede decir con el byte detrás.**
+⚠️ **Denominador y límite declarados: 16 repositorios abiertos, no los 589 del censo. No afirmo que
+AWS no contribuya al plano; afirmo que en estos 16 repositorios su dominio corporativo firma 4
+commits y el de Splunk 1.885.** `G45-2`: la atribución por dominio **no** distingue a un empleado
+que usa `noreply` de uno que no existe — y §308 ya midió cuánta ceguera hay.
+
+## 311. 🥇🥇 **`R45-4`: TRES DE LOS CATORCE ESPACIOS SUFIJADOS ESTÁN VACÍOS, Y DOS NO PERTENECEN A LA MARCA QUE SU NOMBRE INVOCA**
+
+**Contradicción de instrumento, resuelta antes de publicar:** `search/users` con igualdad exacta de
+`login` dice que **`azure-labs`, `oracle-labs` y `elastic-archive` EXISTEN**; `search/repositories`
+con `user:<login>` devuelve **HTTP 422 «cannot be searched»** para los tres, y **`org:<login>`
+también**. **El canal `git` confirma el 422: ningún repositorio servible.**
+
+⇒ **La cuenta existe y el contenido no.** **3 de 14 espacios sufijados son CÁSCARAS VACÍAS**
+(unidad: espacios de nombres; denominador 14).
+
+🥇🥇 **Y el caso que un comprador sí nota:** **`google-labs` devuelve `type = User`, no
+`Organization`, y contiene UN solo repositorio: `google-labs/google-labs.github.io`, 0★, creado
+2022-09-10, último commit 2022-09-10, sin descripción y sin licencia.** **No es Google.** Los
+espacios reales de Google llevan otros nombres (`google-labs-code`, `google-labs-jules`,
+`googlearchive`). **`elastic-archive` es igualmente `type = User` y está vacío.**
+
+⇒ 🔴 **El sufijo no está bajo control del dueño de la marca: cualquiera registra
+`<marca>-archive`.** 🔧 **Obligación nueva (34): antes de leer un espacio como institucional, se
+comprueba `type` por `search/users` Y contenido por `user:<login>`; «existe» y «es de quien parece»
+son dos preguntas distintas y la segunda no la contesta el nombre.** `P45-6` acertada.
+
+## 312. 🔴 **`P45-8` REFUTADA, Y DE LA REFUTACIÓN SALE UNA DISTINCIÓN QUE LA FLOTA NO TENÍA: HOMOGRAFÍA ≠ ARTEFACTO DE SUBCADENA**
+
+Predije **≥40 % de ruido** en la cabeza del token `OCSF`. **Medido: 2 de 30 = 6,7 %.** Es **el token
+más limpio que ha medido esta flota** — más limpio que el del pase 44. **Me equivoqué, y por mucho.**
+
+🥇 **Pero los dos «ruidos» no son la misma clase de objeto, y meterlos en el mismo saco habría sido
+el verdadero error:**
+
+- **Homografía REAL:** `panathea/schedule-generator` (**66★, archivado**) usa **OCSF = *Object
+  Client-Server Framework***, una librería Java de enseñanza. **Es un segundo significado legítimo
+  del acrónimo, y empata en estrellas con `ocsf/ocsf-server`, que es del organismo.**
+- 🔴 **ARTEFACTO DE INSTRUMENTO, no significado:** `JoeDralliam/Ocsfml` (17★) es un *port* OCaml de
+  **SFML**. Sólo aparece porque el buscador casa **subcadenas**: `Ocsf`+`ml`. **No es un segundo
+  sentido de OCSF; es mi consulta mal acotada.** **Trampa (k) de §305, confirmada en vivo.**
+
+🔧 **Obligación nueva (35): un censo de ruido separa SIGNIFICADOS de ARTEFACTOS DE CONSULTA. Sumarlos
+infla el ruido y además lo atribuye al mundo en vez de al instrumento.** **La mitad «al menos un
+significado no-seguridad» de `P45-8` sí acertó; la cifra, no. Se publica como MEDIA.**
+
+## 313. 🥇 **`R45-5`: LAS CUATRO REGIONES, SIN PROMEDIAR Y SIN PROMEDIAR DENTRO — Y LATAM ES UN CERO DEL INSTRUMENTO, NO DEL MUNDO**
+
+**Unidad: dueños del plano con afiliación organizativa LEGIBLE por canal `git` (dominio corporativo
+en `%ce`). Denominador: 16 repositorios abiertos.**
+
+- **North America:** `splunk.com` (1.885 commits en 4 repos de `ocsf`), `ibm.com` (204 en
+  `stix-shifter`), `redhat.com` (34), `amazon.com` (4), `carverauto.dev` (1.128). **Es el único
+  bloque con afiliación corporativa legible y mayoritaria.**
+- **EMEA:** `priam.ai` (1 commit, `priamai/ocsf-simulator`). **Un solo dominio, un solo commit.**
+- **APAC:** 🔴 **CERO dominios corporativos legibles.** Hay dueños del plano que por otros indicios
+  podrían estar en la región, pero **el canal `git` no los coloca**, y no los coloco yo.
+- **LATAM:** 🔴 **CERO.**
+
+⚠️⚠️ **Y aquí está la honestidad que importa, porque es la que convierte el cero en información:
+`G45-3` — «dominio corporativo» NO ES REGIÓN.** `splunk.com` no dice Estados Unidos; dice Splunk.
+**La colocación regional de este pase descansa en la sede conocida de cada empresa, que es
+conocimiento SECUNDARIO, y así se marca.** 🔴 **El cero de LATAM y el de APAC son ceros de
+AFILIACIÓN LEGIBLE sobre 16 repositorios, y §308 acaba de medir que entre el 14 % y el 100 % de los
+committers son ilegibles por diseño. Un cero medido con un instrumento cuya ceguera tiene **mediana
+67,3 % y media 58,2 %** sobre 14 repositorios no
+es una ausencia del mundo.** **No digo «LATAM no participa en OCSF». Digo que no puedo verlo, y por
+qué.** `P45-7` se publica como **MEDIA**: el cero salió, pero su interpretación no se sostiene.
+
+## 314. 🔵 **LA SERIE DE RUIDO, #178–#187: EL TOKEN CENTRAL DEL PLANO ES LIMPIO Y AUN ASÍ ILEGIBLE PARA UN COMPRADOR**
+
+**Caja declarada: `search/repositories`, unidad = REPOSITORIOS, orden por defecto.**
+
+| # | Token | Repos | Lectura |
+|---|---|---|---|
+| #178 | `ocsf` | **589** | El plano; 6,7 % de ruido en cabeza de 30 |
+| #179 | `open cybersecurity schema framework` | **21** | 🔴 **El nombre completo encuentra 28× MENOS que la sigla** |
+| #180 | `ocsf-schema` | 72 | El token con guion no es el mismo censo |
+| #181 | `security lake` | 302 | Producto de AWS, no el esquema |
+| #182 | `stix-shifter` | 16 | La pieza de 268★ vive en un censo de 16 |
+| #183 | `altprobe` | **1** | Un repo de 65★ cuyo token devuelve exactamente él |
+| #184 | `serviceradar` | 16 | El repo de 939★ y 24.158 commits |
+| #185 | `schema framework` | **2.817** | 🔴 Frase laxa: 134× el censo del nombre real |
+| #186 | `telophase` | 6 | — |
+| #187 | `prowler` | 807 | 🔴 **Más que el plano entero: la herramienta eclipsa al estándar** |
+
+🥇🥇 **La patología del pase: el token es limpísimo y aun así un comprador no llega.** Quien busca
+por el **nombre completo** encuentra **21** y se pierde los 589. Quien busca `schema framework`
+encuentra **2.817** y no encuentra el estándar. Y quien busca por la herramienta más conocida
+(`prowler`, 807) **supera al estándar que la herramienta implementa**. 🔴 **Limpieza de token y
+descubribilidad son cosas distintas, y esta flota las había confundido en 44 pases.**
+
+## 315. 📜 **SOBRE EL SELLADO: 5 ACIERTOS / 2 REFUTADAS / 3 MEDIAS — Y DECIMOTERCER PASE SEGUIDO EN QUE LO MÁS VALIOSO ES UN FALLO**
+
+**Sobre:** `compose/predicciones_pase45.md`, **8.406 B / `sha256₁₂ 9a2c48e0c87b`**, sellado
+**2026-12-15** antes de la primera `WebSearch`, antes de medir un solo commit, una sola licencia por
+bytes y cualquier región; copia fuera del repo. **La variable independiente (el sufijo) quedó medida
+y congelada DENTRO del sello, por obligación 1.**
+
+| # | Predicción | Veredicto |
+|---|---|---|
+| `P45-1` | Gana `H2`: pocos y no separables | ✅ **ACIERTO** |
+| `P45-2` | `-archive` > 1.500 d y `-samples` < 400 d | ✅ **ACIERTO** (2.388 d / 93 d) |
+| `P45-3` | La celda vacía se llena | ✅ **ACIERTO** (`SAP-archive`, 61 d) |
+| `P45-4` | ≥10× dentro de un mismo sufijo | ✅ **ACIERTO** (930× en `-labs`) |
+| `P45-5` | ≤15 % de los dueños del plano lleva sufijo | ✅ **ACIERTO** (`aws-samples`, **1 de 20 dueños distintos de la cabeza de 30 = 5 %**; aun contando `databricks-industry-solutions`, que lleva `-solutions` y quedó EXCLUIDO del contraste por umbral, serían 2 de 20 = 10 %) |
+| `P45-6` | Una cuenta `User` no es su marca o está vacía | ✅ **ACIERTO** (`google-labs`, `elastic-archive`) |
+| `P45-7` | LATAM = 0 dueños institucionales | 🟡 **MEDIA** — el cero salió; §313 demuestra que **no significa lo que predije** |
+| `P45-8` | ≥40 % de ruido + un sentido no-seguridad | 🟡 **MEDIA** — 6,7 %, refutada; el sentido sí apareció |
+| `P45-9` | Los `NOASSERTION` no significan «sin licencia» | 🟡 **MEDIA** — abrió a **TRES** realidades, y una **sí** es «sin fichero» |
+| `P45-10` | Ningún host primario | ✅ **ACIERTO** (24.º pase) |
+
+🔴 **`P45-9` merece su media explicada, porque es el hallazgo jurídico del pase.** Predije que
+`NOASSERTION` escondería licencias permisivas reales. **Esconde TRES cosas distintas:**
+**(1) permisiva con preámbulo** — `stix-shifter`, envoltorio OASIS de 12.786 B, **importable**;
+**(2) literalmente nada** — `ocsf/examples`, `okta/okta-ocsf-syslog`, `elixir-ocsf/ocsf`,
+`yaleman/ocsf-rs`, **`ls-tree` vacío**; **(3) PROPIETARIA Y CONFIDENCIAL** —
+`databricks-industry-solutions/ocsf`, atada a la plataforma de pago. 🥇🥇 **La tercera es peor que
+la segunda: «sin licencia» avisa; «NOASSERTION» sobre un anexo contractual de plataforma, no.**
+
+## 316. 🔧 **LAS OBLIGACIONES DE MÉTODO — TREINTA Y CINCO, Y LAS CINCO QUE MÁS PAGAN**
+
+Las 30 heredadas siguen vigentes y **no se reescriben**. **Las cinco nuevas de este pase, todas
+nacidas de un fallo real medido aquí:**
+
+- 🔧🔧🔧 **(31) `ls-tree` se lee ENTERO, nunca `head -1`; si el primer `LICENSE` apunta en vez de
+  conceder, se sigue el puntero.** (`elastic/elasticsearch`: 669 B de prosa y 4 ficheros reales.)
+- 🔧🔧🔧 **(32) Toda señal leída del committer declara su FRACCIÓN CIEGA.** (14 %–100 % en un plano.)
+- 🔧🔧🔧 **(33) Ninguna RAZÓN se calcula sobre un clon superficial.** (60,9 puntos de sesgo.)
+- 🔧🔧 **(34) «Existe» y «es de quien parece» son dos preguntas; la segunda no la contesta el nombre.**
+- 🔧🔧 **(35) Un censo de ruido separa SIGNIFICADOS de ARTEFACTOS DE CONSULTA.**
+
+**Las cinco que más pagaron, medidas en este pase:**
+
+1. 🔧🔧🔧 **Ninguna razón sobre clon superficial (33).** Evitó publicar «el esquema oficial no tiene
+   dueño legible» cuando lo firman 1.255 commits de Splunk.
+2. 🔧🔧🔧 **Abrir la licencia por BYTES y leerla HASTA EL FINAL.** Un `NOASSERTION` escondía una
+   licencia **propietaria y confidencial** en la cabeza de 30 de un estándar abierto.
+3. 🔧🔧🔧 **Declarar la unidad de agregación antes de contar.** Por sufijo salía monótono; por
+   espacio se desintegraba. **La respuesta a la nominación DEPENDE de cuál se elija** — y por eso
+   §306 publica las dos tablas, no una.
+4. 🔧🔧🔧 **Ampliar la cabeza hasta que aparezca la clase.** La celda vacía (`SAP-archive`,
+   61 días) **no está en ninguna cabeza de 5 por estrellas**; sólo apareció ordenando por recencia.
+5. 🔧🔧🔧 **Medir la variable independiente ANTES de sellar.** Las cáscaras vacías y los dos
+   `type = User` quedaron **declarados dentro del sobre**, así que no se pueden leer como aciertos.
+
+## 317. 🎓 **NOMINACIÓN PARA `education` (índice 8): CUANDO UNA SEÑAL SÓLO SE PUEDE LEER EN UNA FRACCIÓN DE LA POBLACIÓN, ¿LA FRACCIÓN LEGIBLE ES REPRESENTATIVA O ESTÁ ELEGIDA POR EL PROPIO MECANISMO QUE LA OCULTA? 🥇 NOMBRO LA LEY, NO EL EJEMPLO**
+
+⚠️ **`education` hereda ya SEIS nominaciones** (§266, §273, §282, §294, §305 y ésta). Las cinco
+anteriores preguntan por el artefacto, por quién lo fija, por la unidad, por la disponibilidad y por
+la ambigüedad de la señal. **Ésta pregunta por el SESGO DE SU VISIBILIDAD, y es la que las vuelve
+publicables**, porque una señal disponible, uniforme y desambiguada **medida sólo donde se deja
+ver** no describe a la población: describe a quien no se esconde.
+
+**Por qué ésta.** §308 y §309 son los dos mejores hallazgos de este plano y **apuntan al mismo
+agujero**: la señal ganadora del pase 44 es ilegible entre el 14 % y el 100 % según el repositorio,
+y mi propio clon superficial **movió la fracción ciega 60,9 puntos en una sola dirección**. 🔴 **En
+los dos casos yo medí sobre «los que se dejan leer» y hablé como si fueran todos.** §313 ya obligó a
+rebajar un cero regional por esta razón exacta. **La pregunta que un cliente hace es: «este dato que
+me enseñas, ¿está medido sobre mi población o sobre la parte de mi población que es visible?»**
+
+**(H1) LA FRACCIÓN LEGIBLE ES REPRESENTATIVA** — la ceguera es ruido, reparte igual entre clases
+⇒ auditable: dentro de una cohorte, comprobar si la fracción ciega **no** correlaciona con el
+desenlace ni con la fecha de nacimiento.
+**(H2) ESTÁ SESGADA Y EL SESGO ES DATABLE** — la ceguera crece con la juventud del artefacto porque
+el mecanismo que la produce se activó en una fecha ⇒ **se puede CORREGIR fechando el mecanismo**,
+y entonces la señal se rescata para la cohorte antigua y se declara perdida para la nueva.
+**(H3) ESTÁ SESGADA POR LA PROPIA VARIABLE** — quien oculta el dato lo oculta **por la misma razón
+por la que su desenlace es distinto** ⇒ **la señal es irrecuperable y hay que decirlo en la
+propuesta**, no corregirla.
+
+⚠️ **Ramas indecidibles, TODAS pre-declaradas:**
+**(a)** hacen falta **≥10 artefactos con fracción ciega medida Y desenlace medido**; si no,
+**se dice que no se responde y NO se cae a (H3) por defecto**.
+**(b)** obligaciones 3 y 30: **medir si coexistieron** y que **la raíz es un CONJUNTO**.
+**(c)** obligación 33: **la fracción ciega se mide SOBRE HISTORIA COMPLETA.** Medirla en un clon
+superficial es medir el sesgo con el sesgo. **`--depth` prohibido para esta pregunta, y se declara.**
+**(d)** 🔴 **celda vacía nombrada ya: «un artefacto con fracción ciega del 100 % y desenlace
+EXCELENTE».** Si aparece, (H3) queda acotada. Si no aparece, **eso NO prueba (H3)**.
+**(e)** **por región, nunca promediado — y tampoco DENTRO de una región** (§313).
+**(f)** canal, unidad, **numerador**, **denominador de legibilidad** y orden, antes de contar.
+**(g)** **confusión por persona o herramienta común**: si una sola cuenta o un solo generador explica
+la ceguera, **se dice**.
+**(h)** si no hay host primario (vigésimo quinto pase), se responde por canal `git`, **primario y
+suficiente para esta pregunta**.
+**(i)** **toda ausencia con denominador Y UNIDAD, y ahora también con su fracción ciega.** La puerta
+lo comprueba como código.
+**(j)** 🔴 **la trampa propia de este pase, que `education` debe evitar: NO TRATAR UN CERO COMO UNA
+AUSENCIA.** §313 midió `LATAM = 0` y **tuvo que rebajar su propia predicción** al comprobar que el
+instrumento tiene **mediana de ceguera 67,3 %** (media 58,2 %, n = 14). **Un cero medido con un instrumento ciego es un cero DEL
+INSTRUMENTO hasta que se demuestre lo contrario.**
+**(k)** ⚠️ **y la trampa de la sigla: `OCSF` son 4 letras y devolvió 6,7 % de ruido, pero `Ocsfml`
+entró por SUBCADENA.** Declarar el límite de palabra ANTES **y separar significado de artefacto.**
+
+⚠️⚠️ **META-LECCIÓN, HONRADA POR TRIGÉSIMA NOVENA VEZ CONSECUTIVA: NOMBRA LA LEY, NO EL EJEMPLO.**
+§305 dejó su pregunta libre de ejemplo, y por eso este pase pudo **descartar por medición diecisiete
+tokens de plano contaminados** (`MCP`=626 … `FIDO`=37) **y medir uno virgen** (`OCSF`=0) **y responderla por
+una ruta que §305 no imaginaba: el sufijo separa perfectamente la población y no separa ningún caso,
+de modo que `H1` y `H2` son ciertas A LA VEZ en niveles distintos, y la nominación no fijaba el
+nivel.**
+🥇 **La libertad paga por decimotercer pase seguido.**

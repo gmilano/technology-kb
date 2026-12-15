@@ -3218,3 +3218,68 @@ es:** raíz `53c5871cfffd` contra `59e4db084e169`, **conjuntos disjuntos**. 27 c
 🥇 **Y el espejo exacto, en la misma pasada: `GoComply/oscalkit` NO parece pariente de
 `docker-archive/oscalkit` y comparte raíz `da53371e3482` byte por byte.**
 ⇒ 🔧 **El nombre afirma linajes que no existen y calla los que sí. Sólo el hash decide.**
+
+## Pase 45 (2026-12-15) — **los cimientos del plano OCSF: once piezas reales, y la licencia Apache-2.0 tiene SIETE longitudes distintas — cuatro de ellas DENTRO DE UNA MISMA ORGANIZACIÓN**
+
+**Todo medido por bytes** (`git cat-file blob | wc -c` sobre el blob resuelto con
+`git rev-parse HEAD:<fichero>`), **nunca por la API**. Fechas = último commit en la rama por
+defecto resuelta con `git ls-remote --symref`.
+
+| Pieza | Repo | Licencia (bytes + `sha256₁₂`) | Último commit | Para qué sirve de cimiento |
+|---|---|---|---|---|
+| Esquema normativo | `github.com/ocsf/ocsf-schema` | Apache-2.0, 10.174 B / `0d542e0c8804` | 2026-12-14 | El vocabulario; 3.546 commits desde 2021-04-01 |
+| Documentación | `github.com/ocsf/ocsf-docs` | Apache-2.0, 11.357 B / `c71d239df917` | 2026-10-22 | Semántica de clases y perfiles |
+| Servidor/navegador | `github.com/ocsf/ocsf-server` | Apache-2.0, 10.173 B / `0cec06e0e55f` | 2026-11-03 | Explorar y validar el esquema |
+| Validador | `github.com/ocsf/ocsf-validator` | Apache-2.0, 10.173 B / `0cec06e0e55f` | 2026-11-02 | Puerta de conformidad de extensiones |
+| Compilador | `github.com/ocsf/ocsf-schema-compiler` | Apache-2.0, 11.358 B / `cfc7749b96f6` | 2026-09-08 | Derivar artefactos del esquema |
+| Herramientas Java | `github.com/ocsf/ocsf-java-tools` | Apache-2.0, 10.173 B / `0cec06e0e55f` | 2026-04-23 | Puerto JVM |
+| Conectores a fuentes | `github.com/opencybersecurityalliance/stix-shifter` | OASIS Open Project, 12.786 B / `b2c18428c556` | 2026-10-16 | 1.450 commits; `ibm.com` ×204 |
+| Almacén de tabla | `github.com/apache/iceberg` | Apache-2.0, 16.738 B / `d1294cc8a1bb` | 2026-12-14 | Capa de tabla del lago de seguridad |
+| Motor de consulta | `github.com/trinodb/trino` | Apache-2.0, 11.358 B / `cfc7749b96f6` | 2026-12-14 | Consulta federada sobre el lago |
+| Transporte de telemetría | `github.com/fluent/fluent-bit` | Apache-2.0, 10.174 B / `0d542e0c8804` | 2026-12-14 | Recolección y reenvío |
+| Tubería de normalización | `github.com/vectordotdev/vector` | ⚠️ **MPL-2.0**, 15.922 B / `60222c28c1a7` | 2026-12-14 | Transformación a OCSF — **copyleft de fichero, no permisiva** |
+
+**Son ONCE filas reales y están contadas.** 11 de 11 con URL verificada por `git ls-remote`.
+⚠️ **`vector` es la única no permisiva de las once y por eso lleva la marca:** MPL-2.0 obliga a
+devolver los ficheros modificados. **No es un impedimento de entrega, es una obligación que hay que
+escribir en la propuesta.**
+
+### 🥇🥇 `R45-1`: la longitud de Apache-2.0 NO es una constante, y la dispersión es INTRA-ORGANIZACIÓN
+
+Siete longitudes distintas de Apache-2.0 en un solo plano: **10.173 · 10.174 · 11.345 · 11.357 ·
+11.358 · 11.359 · 11.372 B**, más 16.738 B en `apache/iceberg` y 12.786 B del envoltorio OASIS.
+
+🔴 **Y lo que de verdad rompe la intuición: la organización `ocsf` mantiene CUATRO ficheros Apache
+distintos entre sus 7 repositorios licenciados** — `10.173` (×3: `ocsf-server`, `ocsf-validator`,
+`ocsf-java-tools`), `10.174` (×1: `ocsf-schema`), `11.357` (×1: `ocsf-docs`), `11.358` (×1:
+`ocsf-schema-compiler`) — **y un octavo repositorio, `ocsf/examples`, sin fichero ninguno.**
+**Un organismo de estandarización no consigue mantener su propio fichero de licencia estable
+byte a byte entre sus propios repositorios.**
+
+🥇 **Y el espejo: entre dueños SIN relación, el fichero sí es byte-idéntico.**
+- **`10.174 B / 0d542e0c8804`**: `ocsf/ocsf-schema` ⟷ **`fluent/fluent-bit`**.
+- **`11.357 B / c71d239df917`**: `ocsf/ocsf-docs` ⟷ `ocsf/ocsf-lib-py` ⟷ `supermhel/fengarde` ⟷
+  `olegzhr/altprobe` ⟷ `query-ai/query_open_pipeline_for_crowdstrike_falcon_data_replicator`
+  — **cinco dueños sin parentesco, un solo hash.**
+- **`11.358 B / cfc7749b96f6`**: `ocsf/ocsf-schema-compiler` ⟷ **`trinodb/trino`**.
+
+⇒ 🔧 **La identidad de la plantilla NO sigue al dueño ni a la organización: sigue a la HERRAMIENTA
+que generó el fichero.** Por eso un mismo org tiene cuatro, y cinco orgs distintos tienen uno.
+🔴 **Nunca se predice una licencia por su longitud, en ninguna de las dos direcciones** — y este
+pase añade el caso límite: **`crowdalert/ocsf-vrl` (1.067 B / `222ebe670318`) y
+`langchain-ai/langchain` (1.067 B / `4ec67e4ca6e6`) tienen EXACTAMENTE la misma longitud y hashes
+distintos.** La longitud colisiona.
+
+### 🔴🔴 `R45-2`: la plantilla MIT clasificada por el TÍTULO se equivoca en 3 de 10
+
+Tres ficheros MIT de este plano **no contienen la cadena «MIT License»**:
+`SigmaHQ/pySigma-pipeline-ocsf` (1.064 B / `6f9dda61ffb4`), `crewAIInc/crewAI` (1.055 B /
+`28868731966f`) y `aws-samples/ocsf-for-opensearch` (947 B / `7cb750713252`). **Los tres conceden**
+(«Permission is hereby granted»). 🔧 **Se clasifica por la CONCESIÓN, nunca por el título** —
+confirmación independiente de la regla que dejó `travel`, en un plano que no la conocía.
+
+🥇 **Y la medida que vende: MIT contra MIT-0, en bytes.** `telophasehq/go-ocsf` = **1.076 B** (MIT);
+`aws-samples/ocsf-for-opensearch` = **947 B** y `aws-samples/amazon-security-lake-ocsf-validation`
+= **926 B** (MIT-0). **La diferencia, ~130–150 B, ES LA CLÁUSULA DE ATRIBUCIÓN.** La obligación de
+entrega se puede medir en bytes. ⚠️ **Y MIT-0 tampoco es constante: 926 contra 947, 21 B de
+diferencia entre dos repos del MISMO dueño `aws-samples`.**

@@ -2140,3 +2140,63 @@ pase, sobre el mismo plano y el mismo día:**
 🔧 **Regla, ya como código en `compose/pase44_fraccion_emisora_gate.py`:** se clasifica por
 **precedencia de cláusula** y la concesión por sí sola NO basta — **ELv2 concede y no es libre**.
 Nueve controles se afirman antes de tocar el corpus; 17 pruebas en `..._gate_test.py`.
+
+## Pase 45 (2026-12-15) — **el plano OCSF (esquema abierto de telemetría de seguridad): 12 filas reales, TRES sin fichero de licencia, y la que publica una empresa cotizada es una de las tres**
+
+**Plano virgen elegido POR MEDICIÓN, no por gusto:** censo de virginidad sobre todo el repo antes
+de elegirlo — `OCSF` = **0**, `Open Cybersecurity` = **0**, `ocsf-schema` = **0**. Descartados por
+contaminación: `MCP` = 626, `OSCAL` = 205, `RPKI` = 170, `SBOM` = 168, `C2PA` = 133, `SPDX` = 128,
+`WebAuthn` = 120, `Keycloak` = 88, `CSAF` = 63, `PQC` = 58, `DMARC` = 55, `WCAG` = 40, `FIDO` = 37.
+
+**Canal y unidad declarados:** censo de nombre `search/repositories q=ocsf sort=stars order=desc`,
+**unidad = REPOSITORIOS**, `total_count = 589`, cabeza leída de **300**. ⚠️ **NO conmensurable** con
+el censo de código (`ocsf.io/schema` = **639 FICHEROS**, `ocsf_schema` = **564 FICHEROS**).
+**Toda licencia está leída POR BYTES** (`git cat-file blob`), nunca por la API; **toda fecha es el
+último commit en la rama por defecto**, con la `ref` resuelta por `git ls-remote --symref`, **nunca
+`pushed_at`** (obligación 29).
+
+| Agente / herramienta | Repo | Licencia real (bytes + `sha256₁₂`) | Último commit (rama) | Qué hace |
+|---|---|---|---|---|
+| Esquema OCSF (normativo de facto) | `github.com/ocsf/ocsf-schema` | **Apache-2.0**, 10.174 B / `0d542e0c8804` | 2026-12-14 (`refs/heads/main`) | El esquema en sí: 3.546 commits, nacido **2021-04-01**, 926★ |
+| Servidor de esquema | `github.com/ocsf/ocsf-server` | **Apache-2.0**, 10.173 B / `0cec06e0e55f` | 2026-11-03 (`refs/heads/main`) | Navegador/validador web del esquema, 724 commits |
+| Validador de esquema | `github.com/ocsf/ocsf-validator` | **Apache-2.0**, 10.173 B / `0cec06e0e55f` | 2026-11-02 (`refs/heads/main`) | Valida extensiones y perfiles contra el esquema |
+| Librería Python núcleo | `github.com/ocsf/ocsf-lib-py` | **Apache-2.0**, 11.357 B / `c71d239df917` | 2025-07-07 (`refs/heads/main`) | Utilidades núcleo para trabajar OCSF en Python |
+| Compilador de esquema | `github.com/ocsf/ocsf-schema-compiler` | **Apache-2.0**, 11.358 B / `cfc7749b96f6` | 2026-09-08 (`refs/heads/main`) | Compila el esquema a artefactos derivados |
+| Modelos Pydantic | `github.com/prowler-cloud/py-ocsf-models` | **Apache-2.0**, 11.345 B / `8678b7affde4` | 2026-11-30 (`refs/heads/main`) | Tipado OCSF en Python, 228 commits, 39★ |
+| Tipos Go | `github.com/telophasehq/go-ocsf` | **MIT**, 1.076 B / `ed05579c5a9a` | 2025-10-18 (`refs/heads/main`) | Structs Go del esquema, 39 commits, 80★ |
+| Normalizador a OCSF (Vector) | `github.com/crowdalert/ocsf-vrl` | **MIT**, 1.067 B / `222ebe670318` | 2025-04-08 (`refs/heads/main`) | Transformaciones VRL que normalizan a OCSF |
+| Tubería Sigma → OCSF | `github.com/SigmaHQ/pySigma-pipeline-ocsf` | **MIT**, 1.064 B / `6f9dda61ffb4` — ⚠️ **SIN LÍNEA DE TÍTULO** | 2026-12-10 (`refs/heads/main`) | Traduce reglas Sigma al campo OCSF |
+| Plataforma de datos de seguridad | `github.com/RedHatProductSecurity/boann-ocsf-security-data-platform` | **MIT**, 1.093 B / `16b499964552` | 2026-01-16 (`refs/heads/main`) | 56 commits, `redhat.com` en 34 de ellos |
+| Colector agéntico | `github.com/olegzhr/altprobe` | **Apache-2.0**, 11.357 B / `c71d239df917` | 2026-12-14 (`refs/heads/main`) | Colector de observabilidad de seguridad, 137 commits, 65★ |
+| Validación Security Lake | `github.com/aws-samples/amazon-security-lake-ocsf-validation` | **MIT-0**, 926 B / `6e7fcf9caeca` | 2025-02-27 (`refs/heads/main`) | ⚠️ Su primera línea es «**All Rights Reserved**» y **aun así es permisiva** |
+
+**Son DOCE filas reales y están contadas: 12 de 12 con URL verificada por `git ls-remote` DESPUÉS de
+escribirla y extraída del propio diff.** No hay fila de ejemplo, no hay cabecera como dato.
+
+### 🔴 Las TRES piezas del plano que NO SE PUEDEN ENTREGAR, y por qué no se ven
+
+Leídas por bytes con `git ls-tree -r HEAD | grep -iE '^(LICEN[CS]E|COPYING)'`:
+
+- 🔴🔴 **`github.com/okta/okta-ocsf-syslog` — 14★, SIN NINGÚN FICHERO DE LICENCIA.** Lo publica
+  **Okta, empresa cotizada**, y convierte su propio System Log a OCSF. **Es la pieza que un cliente
+  de identidad querría exactamente, y es la que no puede importar.**
+- 🔴 **`github.com/elixir-ocsf/ocsf` — SIN FICHERO DE LICENCIA**, 21 commits, nacido 2026-04-16.
+- 🔴 **`github.com/yaleman/ocsf-rs` — SIN FICHERO DE LICENCIA**, implementación Rust del esquema.
+- 🔴 **`github.com/ocsf/examples` — 71★, SIN FICHERO DE LICENCIA, y es del ORGANISMO mismo.**
+  La API devuelve `NOASSERTION`; los bytes devuelven **nada**. `git ls-tree` da la lista vacía.
+
+⇒ 🥇 **Cuatro de las dieciséis piezas medidas de este plano no tienen fichero de licencia, y una es
+del propio organismo y otra de una empresa cotizada. Denominador declarado: 16 repositorios
+abiertos por bytes.** Ninguna de las cuatro se tabula arriba como importable.
+
+### 🥇 `NOASSERTION` abierto por bytes: dos valores iguales, dos realidades opuestas
+
+- **`opencybersecurityalliance/stix-shifter`** (268★, 1.450 commits, nacido 2018-05-11):
+  `LICENSE.md` de **12.786 B / `b2c18428c556`**, que **empieza por «This Open Project operates under
+  the license below.»** — es el envoltorio de **OASIS Open Project** sobre texto permisivo. La API
+  no lo clasifica porque **el fichero no empieza por el texto canónico**. **Es importable.**
+- **`ocsf/examples`**: el mismo `NOASSERTION`, y por bytes **no hay fichero**. **No es importable.**
+
+🔧 **El mismo valor de la API separó «permisivo con preámbulo» de «sin licencia». Sólo los bytes lo
+dicen** — y esta vez el canal no fue `grep`, fue `git ls-tree`, porque **la ausencia de fichero no se
+puede medir leyendo ficheros**.

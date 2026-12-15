@@ -4,6 +4,36 @@ region: Global
 updated: 2026-12-15
 ---
 
+## 2026-12-15 (pase 45) — **el plano OCSF: el esquema lo anuncia AWS y lo ESCRIBEN los committers de Splunk, 1.255 commits contra 4**
+
+**Lo nuevo de esta semana, por canal `git`, con la `ref` declarada y el denominador a la vista:**
+
+- 🥇🥇 **`ocsf/ocsf-schema` — 926★, 3.546 commits, nacido 2021-04-01, último 2026-12-14 en
+  `refs/heads/main`.** El dominio de committer más frecuente es **`splunk.com` con 1.255 commits
+  (35,4 % de 3.546)**. En `ocsf/ocsf-server`, `splunk.com` firma **574 de 724 (79,3 %)**.
+  🔴 **`amazon.com` aparece 4 veces en los 16 repositorios que abrí, y las 4 en un repo de
+  `aws-samples`.** El plano se presenta como «AWS + Splunk»; **los commits dicen que lo sostiene
+  Splunk.** Denominador declarado: 16 repositorios, dominio leído de `%ce`, nunca de un README.
+- 🥇 **`carverauto/serviceradar` — 939★, el repo MÁS ESTRELLADO del censo de nombre, por delante del
+  esquema oficial.** **24.158 commits** y **DOS raíces** (`rev-list --max-parents=0` devuelve 2,
+  obligación 30). Nacido 2025-01-13, último 2026-12-14. Su dominio dominante es
+  **`gmail.com` (9.833)** y luego `carverauto.dev` — **una empresa diminuta tiene 6,8× los commits
+  del organismo.** Apache-2.0, 11.359 B / `16c09884faa8`.
+- 🔴 **`okta/okta-ocsf-syslog` — 14★ y CERO ficheros de licencia.** Lo publica una empresa cotizada.
+  No se importa; se cita y se pide por escrito.
+- 🥇 **`supermhel/fengarde` — 22★, Apache-2.0 11.357 B / `c71d239df917`, último commit 2026-12-11.**
+  Tubería de evidencia de seguridad para TI, OT **y agentes de IA**: es la primera pieza del plano
+  que trata al agente como **sujeto auditado**, no como herramienta.
+- 🥇 **`RedHatProductSecurity/boann-ocsf-security-data-platform` — MIT 1.093 B / `16b499964552`.**
+  56 commits, **34 con `redhat.com`**: el único repo del plano donde el dominio del committer
+  identifica a su dueño sin ambigüedad. Nacido 2025-10-20.
+- 🔵 **`elixir-ocsf/ocsf` y `yaleman/ocsf-rs`: implementaciones en Elixir y en Rust, ambas SIN
+  licencia.** El plano tiene puertos a cuatro lenguajes y **tres de ellos no son entregables**.
+
+⚠️ **Lo que NO se movió y hay que decirlo:** `ocsf/ocsf-lib-py` lleva sin commit desde **2025-07-07**
+(526 días) y `valllabh/ocsf-tool` desde **2024-07-03**. **La librería Python núcleo del organismo
+está más parada que seis implementaciones de terceros.**
+
 ## 2026-12-15 (pase 44) — **la capa agéntica del plano OSCAL: lo más estrellado del plano es un juego de *plugins* de Claude Code, y su licencia parte en dos**
 
 **Lo nuevo de esta semana, por canal `git` y con la `ref` declarada:**

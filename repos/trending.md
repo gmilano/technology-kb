@@ -4,6 +4,41 @@ region: Global
 updated: 2026-12-15
 ---
 
+## 2026-12-15 (pase 45) — **la cabeza más limpia que ha medido esta flota: 2 de 30 fuera de plano, y una de las dos no es una homografía sino un ARTEFACTO DE SUBCADENA**
+
+**Censo declarado antes de contar:** caja `search/repositories q=ocsf sort=stars order=desc`,
+**unidad = REPOSITORIOS**, `total_count = 589`, cabeza clasificada de **30** (ampliada de 10 a 30 por
+obligación 4). Todas las URL verificadas por `git ls-remote` **después** de escribirlas.
+
+| Repo | ★ | Licencia real (bytes) | Último commit (rama por defecto) | Qué es |
+|---|---|---|---|---|
+| `carverauto/serviceradar` | 939 | Apache-2.0, 11.359 B / `16c09884faa8` | 2026-12-14 (`main`) | NMS/observabilidad + analítica de seguridad; 24.158 commits, **2 raíces** |
+| `ocsf/ocsf-schema` | 926 | Apache-2.0, 10.174 B / `0d542e0c8804` | 2026-12-14 (`main`) | El esquema; 3.546 commits desde 2021-04-01 |
+| `opencybersecurityalliance/stix-shifter` | 268 | OASIS Open Project, 12.786 B / `b2c18428c556` | 2026-10-16 (`main`) | Conectores a repositorios de datos; 1.450 commits, `ibm.com` ×204 |
+| `ocsf/ocsf-docs` | 172 | Apache-2.0 (bytes) | 2026-10-22 (`main`) | Documentación normativa del esquema |
+| `telophasehq/go-ocsf` | 80 | MIT, 1.076 B / `ed05579c5a9a` | 2025-10-18 (`main`) | Tipos Go |
+| `ocsf/examples` | 71 | 🔴 **SIN FICHERO** (`ls-tree` vacío) | 2026-06-22 (`main`) | Ejemplos crudos → traducciones OCSF |
+| `ocsf/ocsf-server` | 66 | Apache-2.0, 10.173 B / `0cec06e0e55f` | 2026-11-03 (`main`) | Servidor web del esquema |
+| `olegzhr/altprobe` | 65 | Apache-2.0, 11.357 B / `c71d239df917` | 2026-12-14 (`main`) | Colector agéntico |
+| `prowler-cloud/py-ocsf-models` | 39 | Apache-2.0, 11.345 B / `8678b7affde4` | 2026-11-30 (`main`) | Modelos Pydantic |
+| `aws-samples/ocsf-for-opensearch` | 13 | MIT-0, 947 B / `7cb750713252` | 2025-06-05 (`main`) | Mapeos de ingesta para OpenSearch |
+| `databricks-industry-solutions/ocsf` | 9 | ⚠️ **licencia propia, 3.432 B / `add559c71eba`** | 2024-05-28 (`main`) | Mapeos SQL/PySpark — **NO es Apache ni MIT, revisar antes de entregar** |
+
+**Son ONCE filas reales y están contadas.** Ninguna cabecera, ninguna fila de ejemplo.
+
+### 🔴 El ruido, y la distinción que casi publico mal
+
+Fuera de plano en la cabeza de 30: **2 de 30 = 6,7 %**, el token más limpio medido por esta flota.
+🥇 **Pero los dos «ruidos» no son la misma clase de cosa, y confundirlos habría sido un error:**
+
+- **Homografía real:** `panathea/schedule-generator` (**66★, archivado**) usa **OCSF = *Object
+  Client-Server Framework***, una librería Java de enseñanza universitaria. **Empata en estrellas con
+  `ocsf/ocsf-server`, que es del organismo.** Es un segundo significado legítimo del acrónimo.
+- 🔴 **Artefacto de instrumento, NO homografía:** `JoeDralliam/Ocsfml` (17★) es un *port* OCaml de
+  **SFML**. `Ocsf` + `ml` sólo coincide porque **el buscador casa SUBCADENAS**. No significa nada:
+  es mi instrumento el que lo trajo. **Trampa (k) de la nominación, confirmada: un token de 4 letras
+  no se censa sin declarar el límite de palabra ANTES.**
+
 ## 2026-12-15 (pase 44) — **el plano OSCAL: la plataforma GRC más estrellada del mercado abierto tiene 4.763★ y su licencia es INVISIBLE a la API por el NOMBRE DEL FICHERO**
 
 **Repositorios que se mueven esta semana, todos verificados por `git` con la `ref` declarada:**

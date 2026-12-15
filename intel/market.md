@@ -1602,6 +1602,37 @@ medible.
 > de consultoría que probablemente repiten un único origen**. **`G44-1`: ningún host regulador
 > primario se descargó este pase** — `data.consilium.europa.eu` **no resuelve** en esta sesión —,
 > así que **la mitad jurídica es SECUNDARIA y la técnica es PRIMARIA por canal `git`.**
+
+### Actualización del pase 45 (2026-12-15) — **el plano OCSF: la región donde el estándar se escribe, y la única con afiliación corporativa LEGIBLE**
+
+**Qué hay aquí, por canal `git` y con el denominador a la vista (16 repositorios del plano abiertos
+con historia completa):**
+
+- 🥇 **North America es el único bloque donde el dominio del committer identifica a una empresa de
+  forma mayoritaria.** `splunk.com` firma **1.255 de 3.546 commits** de `ocsf/ocsf-schema` y **574 de
+  724** de `ocsf/ocsf-server`; `ibm.com` firma **204 de 1.450** de
+  `opencybersecurityalliance/stix-shifter`; `redhat.com`, **34 de 56** de
+  `RedHatProductSecurity/boann-ocsf-security-data-platform`.
+- 🔴 **Y el contraste que vende: `amazon.com` aparece 4 veces en los 16 repositorios, las 4 en un
+  repo de `aws-samples`.** El plano se anuncia como «AWS + Splunk»; **los commits dicen Splunk**.
+- 🥇 **El repositorio más estrellado del censo NO es del organismo ni de un gigante:
+  `carverauto/serviceradar`, 939★, Apache-2.0 (11.359 B / `16c09884faa8`), 24.158 commits y DOS
+  raíces, último commit 2026-12-14.** Supera al esquema oficial (926★).
+
+**Oportunidad concreta, con la pieza y su licencia:** el sustrato del lago de seguridad está entero
+y es permisivo — `apache/iceberg` (Apache-2.0, 16.738 B), `trinodb/trino` (Apache-2.0, 11.358 B),
+`fluent/fluent-bit` (Apache-2.0, 10.174 B). **Un cliente norteamericano puede montar ingesta,
+normalización a OCSF y consulta federada sin una sola licencia que impida cerrar el entregable.**
+
+🔴 **Y el riesgo que hay que auditar ANTES de copiar, porque aquí es donde está:**
+`databricks-industry-solutions/ocsf` está en el puesto 25 de la cabeza de 30 y la API lo marca
+`NOASSERTION`/«Other». **Por bytes es una licencia propietaria atada a la plataforma de pago de
+Databricks, con obligación de confidencialidad, y su plantilla ni siquiera está rellena
+(`[Project Name]`).** Abrí 6 repos de ese espacio: **6 de 6 son DB license** (denominador 6 de 239).
+
+⚠️ **`G45-2`, brecha declarada:** «dominio corporativo» **no es región**. `splunk.com` dice Splunk,
+no Estados Unidos. **La colocación de esta región descansa en la sede conocida de cada empresa, que
+es conocimiento SECUNDARIO y así se marca.** La mitad técnica es PRIMARIA por canal `git`.
 ### EMEA
 
 > **Actualización del pase 10 (2026-11-23).**
@@ -3358,6 +3389,33 @@ propuesta, no sólo su anexo legal.**
 > del Consejo NO se pudo descargar: el host no resuelve en esta sesión (`G44-1`).** España publica
 > **14 repositorios** bajo `ENS esquema nacional seguridad` y **0** con OSCAL: brecha declarada, no
 > medida de capacidad.
+
+### Actualización del pase 45 (2026-12-15) — **EMEA en el plano OCSF: UN dominio, UN commit — y el dato europeo del pase no está en OCSF sino en `SAP-archive`**
+
+- 🔴 **Afiliación corporativa legible en EMEA sobre el plano OCSF: `priam.ai`, con UN commit**
+  (`priamai/ocsf-simulator`, 2 commits en total, último 2023-05-12). **Es el bloque con la señal más
+  débil de los cuatro que tienen algo.** Denominador: 16 repositorios abiertos.
+- ⚠️ **Y lo digo explícitamente porque un silencio parecería cobertura: no encontré ninguna agencia,
+  organismo ni empresa europea publicando esquema o adaptador OCSF en la cabeza de 300 del censo de
+  nombre.** `G45-4`, brecha con denominador y unidad.
+
+🥇🥇 **El hallazgo europeo de este pase viene por la otra mitad del trabajo, y es vendible:
+`SAP-archive` — 1.135 repositorios — es el ÚNICO espacio `-archive` del mundo medido que sigue
+recibiendo contenido.** Mediana de días desde el último commit **498 d**, contra 2.378 d de
+`docker-archive`, 2.398 d de `microsoftarchive` y 2.583 d de `googlearchive`. Y contiene
+`SAP-archive/teched2025-XP263` con commit del **2026-10-12** (64 días) y
+`SAP-archive/task-explorer` del **2026-10-15** (61 días).
+
+⇒ 🥇 **Lectura de negocio para una cuenta EMEA con SAP: en este dueño, `-archive` NO significa
+«muerto», significa «evento terminado» — almacenamiento en frío de entregables recientes.** Un
+estudio que descarte `SAP-archive` por el nombre **tira material de hace dos meses**. Y el espejo
+exacto: **`SAP-samples` (369 repos) tiene mediana de 189 d y su `abap-cheat-sheets` (1.870★)
+committeó el 2026-11-26.** **El sustrato ABAP europeo está vivo en los dos espacios.**
+
+🔴 **El contraejemplo europeo que cierra el argumento: `elastic-archive` EXISTE como cuenta
+(`search/users` lo confirma, `type = User`) y está VACÍA** — `user:elastic-archive` devuelve HTTP
+422 y el canal `git` no sirve nada. **Un comprador que lea `elastic-archive` como «el archivo de
+Elastic» está leyendo una cuenta personal sin contenido.**
 ### APAC
 
 > **Actualización del pase 10 (2026-11-23) — el mapa regulatorio, por país y con fechas.**
@@ -4888,6 +4946,31 @@ Singapur **5**, Japón **1**, India **1**, China **1**, **Corea 0**.
 > canal web — la búsqueda regional lo declara explícitamente. **`G44-2`: es una brecha declarada, no
 > una ausencia.** El dato de que la seguridad sea barrera en Australia para el **86 %** frente al
 > **43 %** global procede de **una encuesta de proveedor** y así se marca.
+
+### Actualización del pase 45 (2026-12-15) — **APAC en el plano OCSF: CERO afiliación corporativa legible, y es un cero del INSTRUMENTO, no del mundo**
+
+- 🔴 **Dominios corporativos legibles en `%ce` atribuibles a APAC sobre los 16 repositorios abiertos
+  con historia completa: CERO.** Unidad = dominios corporativos; denominador = 16 repositorios.
+- ⚠️⚠️ **Y aquí no paro en el cero, porque pararme sería el error que §313 nombra.** La misma
+  medición demuestra que el instrumento es ciego: la fracción de commits con dirección
+  `@users.noreply.github.com` tiene **mediana 67,3 % y media 58,2 %** sobre 14 repositorios, llega al
+  **99,1 %** en `prowler-cloud/py-ocsf-models` y al **100 %** en `cruxstack/aws-securityhubv2-bot`.
+  🔴 **Un cero obtenido con un instrumento que no ve dos tercios de los committers es un cero del
+  instrumento.** **No digo «APAC no participa en OCSF». Digo que el canal `git` no lo coloca, y
+  cuánto no ve.** `G45-5`.
+- 🥇 **Lo que sí está medido en APAC, y sirve: los espacios sufijados de los proveedores con más
+  presencia regional están VIVOS.** `Azure-Samples` (3.308 repos) tiene la **mejor mediana de todo el
+  estudio: 28 días**, con `azure-search-openai-demo` (7.817★, MIT) committeado el 2026-11-23.
+  `oracle-samples` (149 repos) va en **69 días**.
+- 🔴 **Y los dos espacios que un comprador de la región buscaría primero NO EXISTEN con contenido:
+  `azure-labs` y `oracle-labs` devuelven HTTP 422 en `user:` Y en `org:`, con `search/users`
+  confirmando que la cuenta existe.** **Son cáscaras vacías: 2 de las 3 que encontré en todo el
+  estudio.** Quien construya una política de dependencias sobre «el laboratorio del proveedor»
+  descubrirá que, para Azure y Oracle, ese laboratorio no tiene código.
+
+**Oportunidad concreta:** para una cuenta APAC sobre Azure, el camino corto a OCSF es
+`Azure-Samples` (vivo, MIT, 28 d de mediana) + `fluent/fluent-bit` (Apache-2.0) + `apache/iceberg`
+— **nada de ello depende de un `-labs`**.
 ### LATAM
 
 > **Actualización del pase 10 (2026-11-23) — el estado legislativo, corregido por país.**
@@ -6655,6 +6738,41 @@ existe ninguno.** Las piezas del mapeo están en `compose/patterns.md`, receta 1
 > votación anunciada para **febrero de 2026** y estado **sin confirmar** en las fuentes consultadas—
 > viene de **prensa y comentario jurídico, no del texto primario**. **México y Chile: la búsqueda
 > regional no devolvió NADA sobre adopción ni sobre nube pública. `G44-3`, brecha declarada.**
+
+### Actualización del pase 45 (2026-12-15) — **LATAM en el plano OCSF: CERO, y por primera vez en esta KB REBAJO MI PROPIA PREDICCIÓN en vez de vender el cero**
+
+- 🔴 **Dueños del plano OCSF con afiliación corporativa legible atribuible a LATAM: CERO.**
+  Unidad = dominios corporativos en `%ce`; denominador = 16 repositorios abiertos con historia
+  completa; cabeza de nombre leída = 300 de 589.
+- ⚠️⚠️ **Sellé `P45-7` prediciendo este cero y lo publico como MEDIA, no como acierto.** El cero
+  salió; **su interpretación no se sostiene**, y la razón está medida en este mismo pase:
+  🔴 **la ceguera del instrumento tiene mediana 67,3 % y media 58,2 % sobre 14 repositorios.**
+  **Un cero medido con un instrumento que no ve dos tercios de los committers no distingue «no hay»
+  de «no veo».** `G45-6`.
+
+🥇🥇 **Y esto es, en sí, el resultado LATAM más honesto que ha producido esta KB en 45 pases.** Las
+pasadas anteriores han vendido ceros regionales como «frontera de estándar» apoyándose en controles
+intrarregionales. **Aquí el control que falta no es regional: es de visibilidad.** 🔧 **Obligación
+32 nació de esto y se aplica hacia atrás: los censos regionales de los 44 pases anteriores que se
+apoyaron en el dominio del committer NO declararon su fracción ciega, y por tanto sus ceros valen
+menos de lo que se dijo.** Queda escrito.
+
+**Lo que sí se puede afirmar sin instrumento ciego, porque se mide por otro canal:**
+
+- 🔵 **El censo de nombre es un canal independiente y no depende del correo de nadie.** En la cabeza
+  de 300 de `q=ocsf` no aparece ningún dueño que se identifique como institución latinoamericana.
+  **Eso es una ausencia en el canal NOMBRE, unidad = repositorios, denominador = 300**, y es una
+  afirmación mucho más débil que «LATAM no participa» — pero es la que puedo sostener.
+- 🥇 **Hay una pieza del plano con autor identificable y sin empresa detrás que conviene conocer:**
+  `lopes/lantana` (MIT, 1.066 B / `7acaef062be6`, último commit 2026-11-23), *honeypot as code* que
+  emite eventos normalizados. **Permisiva, viva y pequeña: es exactamente el tipo de pieza sobre la
+  que un estudio puede construir sin pedir permiso a nadie.**
+
+**Oportunidad concreta para una cuenta LATAM:** el sustrato es íntegramente importable y no requiere
+presencia regional en el estándar — `fluent/fluent-bit` + `vectordotdev/vector` (⚠️ MPL-2.0: hay que
+devolver los ficheros modificados) + `apache/iceberg` + `trinodb/trino`, con
+`prowler-cloud/py-ocsf-models` (Apache-2.0) para el tipado. **Ninguna de esas cinco piezas exige
+nada que una cuenta de la región no pueda cumplir.**
 ## Posicionamiento Globant
 
 | Palanca | Por qué es defendible |
@@ -8340,3 +8458,66 @@ y las cifras de adopción.
   instrumento: `user:<org>` devuelve HTTP 422 «cannot be searched» cuando la organización existe pero
   no tiene repositorios indexados — eso es un CERO, no un error** (`gocomplyai`,
   `ComplianceAsCodePOC`, `ComplianceAsCodeV2`, `metaschema`).
+
+## Market size — addendum del pase 45 (2026-12-15)
+
+**Todo lo de esta sección es SECUNDARIO y de proveedor/consultora, y así se marca.** No se descargó
+ningún host primario (ni `ocsf.io`, ni `schema.ocsf.io`, ni `itu.int`: los tres devolvieron
+`connect_rejected` por política de red). **`G45-7`: vigésimo cuarto pase consecutivo sin host
+primario de organismo.**
+
+- **Norteamérica, mercado de IA:** ~**254,86 mil millones USD en 2026**, proyectado a ~**1,36
+  billones USD en 2031** (~27 % anual). **Es una PROYECCIÓN de consultora, no una medición.**
+- **Adopción empresarial EE. UU.:** **17 %–20 %** de las empresas declararon usar IA entre dic-2025 y
+  may-2026, y **37 %** entre las de ≥250 empleados. ⚠️ **Fuente y alcance distintos del dato
+  anterior: NO son comparables entre sí.**
+- **Inversión privada:** **226 mil millones USD** levantados por empresas de IA sólo en **Q1 2026**.
+- **EMEA:** la fecha de alto riesgo del Reglamento de IA es el **2 de agosto de 2026**, con retrasos
+  en discusión que podrían llevar la aplicación a **finales de 2027**. **27 %** de las entidades
+  financieras EMEA ya usan IA para cumplimiento o vigilancia.
+- **APAC:** **49 %** de las empresas citan infraestructura insuficiente para datos en tiempo real
+  como barrera. Forrester proyecta que **la soberanía decidirá la infraestructura de IA en la mitad
+  de las firmas** de la región.
+- **LATAM:** la adopción podría elevar la productividad regional **1,9 %–2,3 % anual**; **más de dos
+  tercios** de los adoptantes actuales planean escalar en 12 meses, y **menos de 1 de cada 5**
+  organizaciones tiene un marco formal de gobierno de IA.
+- **Plano OCSF:** OCSF entró en la **Linux Foundation en noviembre de 2024** y estaba previsto
+  ratificarse como norma **ITU** hacia **junio de 2026**. 🔴 **No pude confirmar la ratificación: el
+  host de la ITU está bloqueado por la política de red de esta sesión.** Un analista de 451 Research
+  describe la adopción como **creciente pero todavía temprana**.
+
+⚠️ **Unidades NO conmensurables, declarado:** el censo de nombre del plano son **589 REPOSITORIOS**;
+el censo de código son **639 FICHEROS** (`ocsf.io/schema`) y **564 FICHEROS** (`ocsf_schema`).
+**No se divide uno por otro.**
+
+## Regional-insert pointer — pase 45
+
+Las cuatro actualizaciones regionales de este pase están **dentro** del único
+`^## Opportunities by region$` del fichero, una al final de cada región:
+**North America**, **EMEA**, **APAC** y **LATAM**. 🔴 **La subcadena laxa
+`Opportunities by region` casa 18 veces en este fichero (recuento de OCURRENCIAS,
+sensible a mayúsculas, hecho DESPUÉS de insertar este pase); el anclaje exacto
+`^## Opportunities by region$` casa UNA.** Cualquier
+lector automático debe anclar con `^## Opportunities by region$`, nunca con la subcadena.
+
+## Citability & gaps — addendum del pase 45 (2026-12-15): **7 brechas, `G45-1..G45-7`, contiguas**
+
+- **`G45-1`** — `git` no registra la fecha de archivado. Puedo probar que `SAP-archive` contiene
+  repositorios con commits de 2026; **no** que el commit sea posterior al archivado de ese repo.
+- **`G45-2`** — «dominio corporativo de committer» **no es región**. La colocación regional de este
+  pase es SECUNDARIA (sede conocida de la empresa).
+- **`G45-3`** — la atribución por dominio no distingue a un empleado que usa `noreply` de uno
+  inexistente.
+- **`G45-4`** — EMEA: cero agencias/empresas europeas publicando esquema o adaptador OCSF en la
+  cabeza de 300 del censo de nombre. Unidad: repositorios; denominador: 300.
+- **`G45-5`** — APAC: cero dominios corporativos legibles sobre 16 repositorios, **con ceguera de
+  mediana 67,3 %**. Cero del instrumento.
+- **`G45-6`** — LATAM: ídem, y **`P45-7` se publica como MEDIA por esta razón**.
+- **`G45-7`** — **vigésimo cuarto pase sin host primario**: `ocsf.io`, `schema.ocsf.io` e `itu.int`
+  rechazados por la política de red. **La mitad normativa de este pase es SECUNDARIA; la técnica es
+  PRIMARIA por canal `git`.**
+
+🔧 **Y la consecuencia retroactiva que este pase se obliga a escribir:** los censos regionales de los
+44 pases anteriores que se apoyaron en el dominio del committer **no declararon su fracción ciega**.
+**Obligación 32 se aplica desde aquí hacia adelante, y los ceros anteriores quedan marcados como
+menos fuertes de lo que se publicó.**
