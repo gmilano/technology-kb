@@ -1691,6 +1691,48 @@ operador es el laboratorio, no la red.**
 sustrato Apache-2.0 verificado (`aiml-fw-*`, `ric-app-ad/-qp/-ts`, `nonrtric-plt-rappmanager`),
 mientras la pila de radio sigue siendo de proveedor. **El entregable defendible es el AGENTE sobre
 RIC, no la radio.**
+
+### Actualización del pase 48 (2026-12-15) — **North America en el plano del silicio abierto: pone el dinero, el *tooling* y el mayor dominio del plano entero, y aun así NO es la región que más escribe**
+
+**Cota inferior, canal dominio de correo: 17 de 30 repositorios · 43.243★ · 3 exclusivos**
+(`black-parrot`, `cvw`, `chipyard`). **Fracción ciega 47,9 %, regla SUBCONJUNTO, signo
+NEGATIVO.** Por husos, `−07:00` + `−08:00` = **29,05 % de los 202.028 commits del plano**: la
+costa oeste de Estados Unidos es el mayor bloque horario del silicio abierto.
+
+**Quién escribe, medido por `git log --format=%ce` sobre historia COMPLETA:**
+
+| Dominio | Commits | Dónde |
+|---|---|---|
+| `precisioninno.com` | **13.114** | OpenROAD — **el mayor dominio de todo el plano** |
+| `wsnyder.org` | 7.179 | Verilator — **un solo autor** |
+| `google.com` | 5.945 | OpenTitan |
+| `hmc.edu` (Harvey Mudd) | 4.616 | `cvw` |
+| Berkeley (`eecs.` + `cs.` + `berkeley.edu`) | 4.245 | `rocket-chip`, `chipyard` |
+| `sifive.com` | 3.108 + 1.016 | `rocket-chip`, `riscv-isa-manual` |
+| `cs.washington.edu` | 1.980 | `black-parrot` |
+| `parallaxsw.com` | 2.637 | OpenROAD |
+
+**Qué se vende aquí.** La región tiene **el flujo** (OpenROAD, BSD-3, 48.448 commits, commit de
+hoy), **el simulador** (Verilator) y **la integración** (Chipyard). Un *engagement* de
+North America empieza por **envolver el flujo con una capa agéntica de barrido de parámetros**
+(`compose/patterns.md`, receta 114) y no por elegir núcleo.
+
+🔴 **Dos riesgos concretos, con la cifra delante.** **(a) `verilator` es LGPL-3.0** (42.098 B /
+`513d1c01fe5b`): el simulador RTL más usado del plano **no se mete en un producto cerrado sin
+mirar la licencia**, y es el único copyleft de la cohorte. **(b) `efabless/caravel`** —la vía
+estándar al *tape-out* abierto— **lleva sin commits desde 2024-11-04**. No apoyar un compromiso
+de entrega sobre esa plataforma sin verificar antes el estado de su patrocinador.
+
+⚠️ **Y el aviso de instrumento para esta región, porque cambia los números de cualquiera que
+repita el ejercicio: `riscv.org` NO es North America.** RISC-V International trasladó su
+incorporación a **Suiza** en 2020. Sus **1.517 commits** se declaran **ciegos**, no
+estadounidenses. **Un censo que mapee `riscv.org`→NA está mal por 1.517 observaciones.**
+
+**Regulación, SECUNDARIA y marcada como tal** (`G48-1`): Estados Unidos no tiene ley federal
+unificada de IA y los estados han pasado a ser los legisladores principales; el plan federal de
+julio de 2025 favorece la adopción sobre la restricción. **Nada de eso toca a RISC-V
+directamente**, y se dice: **el vector regulatorio relevante para este plano es el control de
+exportación, no la ley de IA.**
 ### EMEA
 
 > **Actualización del pase 10 (2026-11-23).**
@@ -3544,6 +3586,54 @@ Technology— firma 1.157 commits, el 25,4 % de TODO el plano, él solo.** Le si
 de licencia por bytes** — y ese expediente importa aquí más que en ninguna región, porque
 **el 52,1 % del censo (137 de 263 repos) es ilegible por etiqueta y un comité de compras europeo
 pedirá justificar cada pieza.**
+
+### Actualización del pase 48 (2026-12-15) — **EMEA en el plano del silicio abierto: es la región que MÁS ESCRIBE, la que más estrellas acumula y la única que redactó SU PROPIA LICENCIA PERMISIVA — y eso refuta mi predicción sellada**
+
+**Cota inferior, canal dominio de correo: 20 de 30 repositorios · 47.583★ · 8 exclusivos** —
+**la mayor de las cuatro regiones en las dos magnitudes.** 🔴 **Mi predicción P6 decía que APAC
+daría la mayor cota inferior y North America la mayor masa de estrellas: las dos mitades están
+REFUTADAS, y la ganadora es EMEA en ambas.**
+
+**Quién escribe:**
+
+| Dominio | Commits | Dónde |
+|---|---|---|
+| `lowrisc.org` (Cambridge) | 7.267 + 756 | OpenTitan, Ibex |
+| `clifford.at` (Claire Wolf) | 3.824 + 443 | yosys, picorv32 |
+| `iis.ee.ethz.ch` (ETH Zürich) | 1.064 + 1.788 + 211 + 88 | CVA6, `ara`, `cvfpu`, pulpino |
+| `thalesgroup.com` | 871 | CVA6 |
+| `dolphin.fr` | 379 | cv32e40p |
+| Cambridge + Edimburgo (`cam.ac.uk`, `cl.cam.ac.uk`, `ed.ac.uk`) | 282 | **`sail-riscv`**, el modelo formal normativo |
+| `ehu.eus` (Universidad del País Vasco) | 179 | NEORV32 |
+| `aucegypt.edu` (American University in Cairo, **Egipto**) | 2.522 | OpenROAD, Caravel |
+
+🥇🥇 **El hallazgo propio de esta región: EMEA no sólo escribe el código, ESCRIBIÓ LA LICENCIA.**
+Las **seis licencias Solderpad** de la cohorte son todas europeas (OpenHW Group, ETH Zürich,
+Syntacore), y **cinco de las seis la API de GitHub las etiqueta `NOASSERTION`**. ⚠️ **Detalle
+que decide un contrato: cinco llevan SHL v0.51, cuyo propio texto declara que NO está aprobada
+por OSI ni por la FSF — y lo que hace el plano embarcable es la opción explícita de tratar la
+obra bajo Apache-2.0, que está en el párrafo 3 del fichero y en ninguna etiqueta.**
+
+🔴 **Y el contraejemplo de instrumento más caro del pase vive aquí: la regla «`.edu` ⇒ North
+America», que es la más natural que existe, está mal por 2.522 observaciones**, porque
+`aucegypt.edu` está en El Cairo. **El error no es una infravaloración: es una MISATRIBUCIÓN que
+mueve commits de EMEA a NA** ⇒ relación **PARCIAL** ⇒ **sin signo estable**.
+
+**Dinero público, SECUNDARIO y con las fuentes en contradicción declarada.** El proyecto
+**DARE** (*Digital Autonomy with RISC-V in Europe*), primera fase **DARE SGA1**, lo lidera el
+**Barcelona Supercomputing Center** con **38 socios**. 🔴 **Las cifras no concuerdan y publico
+el rango, no un número: €240 M de presupuesto total según la prensa técnica, frente a “hasta
+€120 M” de la EuroHPC JU más cofinanciación de los estados participantes según el anuncio de la
+propia *Joint Undertaking*.** Acuerdo marco (FPA) a **seis años, hasta 2030**. Chiplets
+previstos: acelerador vectorial de **OpenChip**, inferencia de **Axelera AI**, propósito general
+de **Codasip**. ⚠️ **Ninguna de las dos cifras se verificó en host primario** (`G48-1`); un
+análisis de Bruegel de mayo de 2026 concluye además que la Chips Act «ha infracumplido» en
+escala de financiación movilizada, y **DARE se financia por la EuroHPC JU, no por la Chips JU**.
+
+🥇 **La frase para una propuesta europea:** *«El único proyecto agéntico vivo, licenciado
+Apache-2.0 y con dueño institucional legible de todo este plano es `HPAI-BSC/TuRTLe`, y su dueño
+es el mismo centro que lidera DARE. En silicio abierto, Europa no es el comprador: es el
+redactor.»*
 ### APAC
 
 > **Actualización del pase 10 (2026-11-23) — el mapa regulatorio, por país y con fechas.**
@@ -5167,6 +5257,49 @@ medición: 2,6 % frente a 30,1 %.** Se registra como refutada, no se suaviza.
 ⚠️ **Fracción ciega 22,8 % declarada**, de la que **17,8 % son `noreply` de plataforma**: una parte
 del trabajo japonés podría estar ahí y ser invisible. **Por eso el 2,6 % es una COTA INFERIOR y se
 publica como tal** (obligación 41), **no como «APAC no contribuye».**
+
+### Actualización del pase 48 (2026-12-15) — **APAC en el plano del silicio abierto: la región que menos repositorios toca y más valor concentra por repositorio — y su contribución más portante la sitúa el HUSO HORARIO, no el correo**
+
+**Cota inferior, canal dominio de correo: 6 de 30 repositorios · 18.417★ · 3 exclusivos**
+(`XiangShan`, `NutShell`, `riscv-aosp`). **Por huso, macro-región Asia/Pacífico: 22–25 de 30
+(ancho 10,0 %).** 🥇 **La diferencia entre «6» y «22–25» es exactamente el valor del par de
+canales de §338: el dominio de correo no ve a la mayor parte de APAC.**
+
+**Lo que el canal del correo SÍ ve:** `ict.ac.cn` + `mails.ucas.ac.cn` = **2.425 commits** del
+Instituto de Tecnología Computacional de la Academia China de Ciencias, repartidos entre
+`OpenXiangShan/XiangShan` (**7.470★ — el repositorio más estrellado de toda la cohorte**, 12.690
+commits, **99,1 % en `+08:00`**, commit de hoy) y `OSCPU/NutShell` (1.569★).
+
+🥇🥇 **Lo que el canal del correo NO ve, y es lo más importante de la región:
+`riscv-software-src/opensbi` — el firmware supervisor por el que arranca TODO Linux sobre
+RISC-V — tiene 2.256 de sus 2.343 commits (96,3 %) firmados por `anup@brainfault.org`, un `.org`
+personal que ninguna regla de dominio puede situar. Los 2.256 están en `+05:30`, el único
+desfase de media hora de uso masivo del planeta, que sólo usan India y Sri Lanka.** Y `+05:30`
+aparece en **11 de los 30 repositorios** (337 commits en OpenROAD, 37 en CVA6, 22 en yosys, 10 en
+Verilator…): **la contribución india está repartida por todo el plano y es invisible a un censo
+de dominios.**
+🔴 **Riesgo de bus declarado: la pieza por la que arranca todo RISC-V es 96,3 % una sola
+persona.**
+
+🔴 **La anomalía que hay que decirle a un cliente: `XUANTIE-RV/riscv-aosp`, el puerto de AOSP de
+la división XuanTie de Alibaba, tiene 482★ y CUATRO commits en total**, con 3 *committers*,
+entre 2023-07-27 y 2026-08-13. **Es una publicación, no un sistema** — exactamente el patrón que
+el pase 73 de `travel` nombró: *lo que mantiene vivo un repositorio no es la firma, es que el
+repositorio SEA el sistema que su dueño ejecuta*. 🥇 **Y el contraste está en la misma región:
+la rama por defecto de XiangShan es `kunminghu-v3`, el nombre de una generación de silicio
+(昆明湖). Una rama bautizada con el nombre del chip es, por sí sola, la señal *ex ante* de que el
+repositorio ES el sistema.**
+
+**Política, SECUNDARIA y marcada** (`G48-1`): el desarrollo de chips RISC-V figura como pilar del
+**15.º Plan Quinquenal** chino para electrónica y TI (documento de septiembre, vía prensa); una
+guía nacional redactada por **ocho organismos** para fomentar la adopción de RISC-V se reportó en
+2025; **Zhejiang** publicó en enero de 2026 objetivos de producción doméstica que incluyen
+«quinta generación de arquitectura RISC-V». 🔴 **Un supuesto mandato MIIT/CAC de “todo chip IoT
+doméstico en RISC-V para 2027” aparece en UNA sola fuente secundaria y NO se pudo confirmar
+contra documento oficial: se marca como NO VERIFICADO y no se cita como hecho.**
+⚠️ **Una cifra de MCU que circula —“unos 800 millones de unidades RISC-V acumuladas hasta
+principios de 2026” entre GigaDevice, Nuclei y otros— está peor sostenida que las de unidades de
+SoC y se publica sólo como tal.**
 ### LATAM
 
 > **Actualización del pase 10 (2026-11-23) — el estado legislativo, corregido por país.**
@@ -7045,6 +7178,57 @@ verificado**, y el diferencial de Globant es precisamente el **expediente de lic
 (§329): en una región donde el comprador no tiene equipo para auditar 263 repositorios,
 **llevar hecho el trabajo de decir cuáles de los 137 «sin licencia» sí se pueden usar es el
 entregable.**
+
+### Actualización del pase 48 (2026-12-15) — **LATAM en el plano del silicio abierto: NO es un cero, es `n = 1` con nombre y apellidos — y la mala noticia no es la ausencia, es la DISCONTINUIDAD**
+
+🔴 **Mi predicción sellada P7 decía «LATAM, cota inferior = 0». ES FALSA.** Pero el modo en que
+es falsa no mejora la foto, la precisa.
+
+**Cota inferior, canal dominio de correo: 1 de 30 repositorios · 3.393★ · 0 exclusivos**
+(denominador 30, unidad repositorios, **fracción ciega 47,9 %**, regla **SUBCONJUNTO**, signo
+**NEGATIVO**, canal dominio de correo). **Por huso, la macro-región Américas da 27–28 de 30,
+pero `−04:00` es a la vez Nueva York en verano y Santiago de Chile: el huso NO separa North
+America de LATAM, y se declara.**
+
+🥇 **Toda la presencia LATAM demostrable por dominio en 30 repositorios y 202.028 commits es
+`inf.ufrgs.br` — Universidade Federal do Rio Grande do Sul, Porto Alegre — con 2.431 commits
+dentro de `The-OpenROAD-Project/OpenROAD`, el quinto dominio de ese repositorio.**
+🔴 **Y al abrirlo, los 2.431 commits son UNA SOLA PERSONA: Eder Monteiro, bajo cuatro grafías
+distintas de `%cn` (`eder-matheus` 1.202 · `Eder Monteiro` 1.084 · `eder_matheus` 141 ·
+`Eder Matheus Rodrigues Monteiro` 4) con UN SOLO correo.** Un censo por **nombre** la parte en
+cuatro; uno por **correo** la une. **Su último commit es del 2024-04-01: lleva 2 años y 8 meses
+parada.** Rango completo: 2019-12-02 → 2024-04-01, siempre con desfase `−03:00`.
+
+🥇🥇 **El segundo repositorio LATAM del plano sólo aparece al añadir el canal del huso, y es el
+caso que justifica toda la receta 116.** `darklife/darkriscv` — **BSD-3-Clause por bytes**
+(`LICENSE`, 1.517 B / `7ef702159481`, «Copyright (c) 2018, **Marcelo Samsoniuk**»), **2.652★**,
+494 commits, 25 *committers*, **commit del 2026-12-09** — es puntuado por la regla de dominio
+como **EMEA y sólo EMEA**, porque sus únicos dominios con geografía demostrable son
+`zmeiresearch.bg` (Bulgaria) y `zylin.com` (Noruega). **El huso dice otra cosa: 409 de 494
+commits (82,8 %) en `−03:00`.**
+🔴 **Y las 52 observaciones que NINGÚN canal de dominio puede leer —porque la dirección es
+literalmente `marcelo at darklife.org`, con la arroba escrita con la palabra «at»— son 52 de 52
+en husos brasileños: 33 en `−03:00` y 19 en `−02:00`.** ⚠️ El `−02:00` es el horario de verano
+brasileño, **abolido por decreto en 2019**, así que debería ser anterior a esa fecha: **lo es en
+16 de 21 commits; los otros 5 son de 2021 y la huella fechada se publica como 16/21, no 21/21.
+Un reloj no es un calendario.**
+
+🥇🥇🥇 **LA FRASE QUE HAY QUE LLEVAR A UNA PROPUESTA LATINOAMERICANA, con el byte detrás:**
+*«El repositorio brasileño VIVO de este plano —2.652 estrellas, BSD-3-Clause, commit de la semana
+pasada— lo mantiene un individuo y lo firma con una dirección que escribe la arroba con letras.
+El aporte brasileño INSTITUCIONAL —2.431 commits dentro del flujo físico abierto de referencia—
+lo hizo una universidad federal y lleva 32 meses detenido. La región no tiene un problema de
+capacidad: tiene un problema de CONTINUIDAD INSTITUCIONAL, y eso se demuestra con `git log`, no
+con un informe de analista.»*
+
+🔴 **Y el hueco de canal, con su denominador:** las cuatro búsquedas secundarias sobre IA en
+LATAM (BID, WEF, UBS, Baker McKenzie) **no mencionan RISC-V ni silicio ni una sola vez**. El BID
+midió que el **85 %** de las *startups* latinoamericanas cuyo negocio central no es tecnología ya
+usa IA generativa; Chile lanzó **Latam-GPT** en febrero de 2026; Perú es el país más avanzado en
+regulación (reglamento de la Ley 31814, septiembre de 2025) y México acumula **más de 60**
+propuestas legislativas sin aprobar desde 2020. **Nada de eso toca este plano.**
+🥇 **Por tercer pase consecutivo, el canal `git` encuentra en LATAM más que `WebSearch`: dos
+repositorios con nombre y apellidos frente a cero menciones.**
 ## Posicionamiento Globant
 
 | Palanca | Por qué es defendible |
@@ -8963,3 +9147,70 @@ corrompido el fichero. **Se ancló por línea completa, siempre.**
     Telesemana **no coinciden con sus metadatos**. **No citar fecha.**
   - **México en Open RAN**: la única fuente alcanzada es el PDF de **5G Americas de 2024**.
     **No afirmar el estado actual de México en 2026.**
+
+## Market size — addendum del pase 48 (2026-12-15): **el plano SÍ tiene categoría de informe, y la cifra que más circula es la que peor se sostiene — así que publico unidades, no porcentajes**
+
+**El silicio abierto es, por primera vez en varios pases, un plano con categoría de informe
+propia. Y aun así la cifra que todo el mundo repite es la menos defendible.**
+
+| Cifra | Fuente | Grado | Qué vale |
+|---|---|---|---|
+| **«RISC-V alcanza el ~25 % de cuota del mercado de procesadores»** | agregadores y notas promocionales de enero de 2026 | 🔴 **TERCERO, promocional** | **No la publico como hecho.** La propia RISC-V International hizo notar que no está claro si el 25 % cubre todos los microprocesadores o sólo los mercados donde RISC-V ya tiene tracción. **Un porcentaje sin denominador declarado no es una cuota, es un titular** |
+| **~6.900 millones de SoC con RISC-V embarcados en 2025, +37,1 % interanual** | **The SHD Group**, informe de abril de 2026 | ⚠️ **analista, no verificable en host primario** | **La mejor cifra del plano, porque su unidad es UNIDADES, no cuota** |
+| **35.900 millones de unidades proyectadas a 2031** | The SHD Group | ⚠️ analista | proyección, se cita como tal |
+| **31,6 % de penetración en el mercado de SoC a 2031** | The SHD Group | ⚠️ analista | **proyección a cinco años: no es la cuota de hoy** |
+| Automoción: **2,2 % (2026) → 3,9 % (2031)** | The SHD Group | ⚠️ analista | 🥇 **la cifra que mejor calibra las expectativas: en el vertical del que más se habla, la cuota real es de un dígito bajo** |
+| **€240 M** (presupuesto total) **vs «hasta €120 M»** (aportación EuroHPC JU) para **DARE SGA1** | prensa técnica vs anuncio de la EuroHPC JU | ⚠️ **secundarias y EN CONTRADICCIÓN** | **Publico el rango, no un número** |
+
+🔴 **Y por eso no doy una cifra de mercado propia:** la única magnitud sólida es un **contador de
+unidades de un analista que no pude verificar en su host**, y la única magnitud que sí es
+primaria es la mía: **30 repositorios, 202.028 commits de historia completa, 69.050 estrellas,
+16–29 de 30 con licencia permisiva.** **Eso sí lo puedo defender byte a byte; el 25 % no.**
+
+🥇 **La asimetría que hay que llevar a una reunión:** *en este plano el dato de ADOPCIÓN está
+cuantificado en unidades por un analista mayor, y el dato de OFERTA ABIERTA lo cuantifico yo por
+`git`. Los dos números no se tocan, y decirlo es más útil que fingir que se multiplican.*
+
+## Regional-insert pointer — pase 48
+
+**Las cuatro inserciones regionales de este pase viven DENTRO del ancla única
+`## Opportunities by region`, una por región, cada una al FINAL de su bloque:**
+
+| Región | Sección | Cota inferior (dominio) | Cota (huso, macro-región) | Estrellas |
+|---|---|---|---|---|
+| North America | `### Actualización del pase 48` dentro de `### North America` | **17 / 30** | Américas **27–28 / 30** | 43.243 |
+| EMEA | ídem dentro de `### EMEA` | **20 / 30** ← la mayor | Europa/África **27–28 / 30** | **47.583** ← la mayor |
+| APAC | ídem dentro de `### APAC` | **6 / 30** | Asia/Pacífico **22–25 / 30** | 18.417 |
+| LATAM | ídem dentro de `### LATAM` | **1 / 30** | *(el huso no separa NA de LATAM)* | 3.393 |
+
+⚠️ **Las dos columnas de cotas NO son comparables entre sí: la del dominio resuelve cuatro
+regiones con 47,9 % de fracción ciega; la del huso resuelve TRES macro-regiones con 16,0 %.**
+**Se publican juntas o no se publica ninguna** (receta 116).
+🔴 **Un repositorio multi-región cuenta en cada región, y por eso las columnas NO suman 30. Se
+declara.** `0` secciones regionales fuera del ancla; `1` sola aparición del ancla, verificada.
+
+## Citability & gaps — addendum del pase 48 (2026-12-15): **5 brechas, `G48-1..G48-5`, contiguas**
+
+- 🔴 **`G48-1` — VIGÉSIMO NOVENO PASE CONSECUTIVO SIN HOST NORMATIVO PRIMARIO.** `riscv.org`,
+  `drive.google.com` (donde RISC-V International aloja los PDF ratificados) y
+  `lf-riscv.atlassian.net` devuelven **403 `connect_rejected`**. **No se leyó ni una
+  especificación ratificada.** Quedan como huecos de cobertura, **no como inexistencias**: el
+  texto ratificado de la ISA, el anuncio oficial de la EuroHPC JU sobre el presupuesto de DARE,
+  el documento del 15.º Plan Quinquenal chino y la supuesta guía MIIT/CAC. **Toda la mitad
+  política/normativa de este pase es SECUNDARIA; la técnica es PRIMARIA por canal `git`.**
+- 🔴 **`G48-2` — la cuota de mercado del plano no es citable.** El «~25 %» procede de
+  agregadores promocionales y la propia organización del estándar lo matizó. **Denominador
+  desconocido ⇒ no se publica como hecho.** Lo citable son **unidades** (The SHD Group), y aun
+  así sin verificación en host primario.
+- 🔴 **`G48-3` — el mandato chino de 2027 NO está confirmado.** «Todo chip IoT doméstico en
+  RISC-V para 2027» aparece en **una sola fuente secundaria**; no se localizó documento MIIT/CAC.
+  **Se marca NO VERIFICADO y no se cita como hecho** (denominador: 1 fuente, 0 documentos
+  primarios).
+- 🔴 **`G48-4` — el presupuesto de DARE tiene dos cifras incompatibles** (€240 M total vs «hasta
+  €120 M» de la EuroHPC JU más cofinanciación nacional). **Publico el rango. Una sola llamada a
+  un host de la EuroHPC JU lo cerraría.**
+- 🔴 **`G48-5` — la atribución NA/LATAM no tiene canal que la resuelva.** El dominio de correo
+  la resuelve con **47,9 % de fracción ciega**; el desfase UTC **no la resuelve en absoluto**,
+  porque `−04:00` es simultáneamente Nueva York en verano y Santiago de Chile. **Las dos regiones
+  del continente americano son, en este corpus, la única frontera que el par de canales de §338
+  NO puede acotar — y se dice en lugar de promediar.**

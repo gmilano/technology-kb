@@ -4,6 +4,101 @@ region: Global
 updated: 2026-12-15
 ---
 
+## 2026-12-15 (pase 48) — **el token central del plano devuelve 34.402 repositorios y el más limpio devuelve 29 — y el orden está invertido respecto a la importancia**
+
+**Censo declarado antes de contar** (obligación (f) + límite de palabra declarado ANTES,
+obligación 43 + 🆕 **cadena del censo de código fijada en el sello**, obligación 49):
+
+| Censo | Caja | Unidad | `total_count` | Cabeza leída |
+|---|---|---|---|---|
+| nombre, plano entero | `search/repositories q=risc-v` | **repositorios** | **34.402** | 150 (3 páginas, orden `stars`) |
+| nombre, variante | `q=riscv` | repositorios | 22.522 | — |
+| nombre, restringido | `q="risc-v in:name"` | repositorios | 16.926 | — |
+| etiqueta | `q=topic:riscv` | repositorios | 2.119 | — |
+| código | `search/code "__riscv_zicsr"` | **FICHEROS** | **617** | — |
+| código | `search/code "Solderpad"` | FICHEROS | **174.848** | — |
+| código | `search/code "CERN-OHL"` | FICHEROS | 67.584 | — |
+| código | `search/code "mcause"` | FICHEROS | 226.816 | — |
+
+⚠️ **UNIDADES NO CONMENSURABLES: repositorios contra FICHEROS.** 🔴 **Y el censo de código **no
+es un número, es una familia que abarca 368×** según qué cadena elija el observador — por eso
+este pase registra su propia P9 como **REFUTADA por defecto de formulación**, y por eso nace la
+obligación 49.
+
+**Lo que entró esta semana en el corpus, 30 repositorios con historia COMPLETA (202.028
+commits), todos verificados por `git ls-remote --symref` ANTES de escribir su URL:**
+
+| Repo | ★ | Licencia **por bytes** (fichero · tamaño · `blob₁₂`) | Commits | Último commit | Rama por defecto |
+|---|---|---|---|---|---|
+| `github.com/OpenXiangShan/XiangShan` | **7.470** | **Mulan PSL v2** · `LICENSE` 9.617 B · `f167963277e8` | 12.690 | **2026-12-15** | 🔴 **`kunminghu-v3`** |
+| `github.com/YosysHQ/yosys` | 4.983 | **ISC** · `COPYING` 777 B · `a3ca45b42e35` | 18.801 | 2026-12-14 | `main` |
+| `github.com/riscv/riscv-isa-manual` | 4.920 | **CC-BY-4.0** · 18.653 B · `2d196534c03e` | 4.756 | 2026-12-14 | `main` |
+| `github.com/YosysHQ/picorv32` | 4.397 | **ISC** · `COPYING` **777 B** · `3027e19c5c11` | 614 | 2026-09-07 | `main` ⚠️ archivado |
+| `github.com/verilator/verilator` | 4.173 | 🔴 **LGPL-3.0** · 42.098 B · `513d1c01fe5b` | 11.497 | 2026-12-14 | `master` |
+| `github.com/chipsalliance/rocket-chip` | 3.925 | **BSD-3 + Apache-2.0 + chisel-jtag**, 3 ficheros, **ninguno `LICENSE`** | 9.100 | 2026-11-24 | `master` |
+| `github.com/lowRISC/opentitan` | 3.852 | **Apache-2.0** · 11.358 B · `d64569567334` | **33.648** | **2026-12-15** | `master` |
+| `github.com/The-OpenROAD-Project/OpenROAD` | 3.393 | **BSD-3-Clause** · 1.542 B · `6a5783c72834` | **48.448** | **2026-12-15** | `master` |
+| `github.com/SpinalHDL/VexRiscv` | 3.321 | **MIT** · 1.079 B · `0675e4424ff9` | 1.645 | 2026-09-24 | `master` |
+| `github.com/openhwfoundation/cva6` | 3.247 | **Solderpad SHL v0.51** · 10.397 B · `3a2b87e2d69e` | 8.247 | 2026-12-14 | `main` |
+| `github.com/darklife/darkriscv` | 2.652 | **BSD-3-Clause** · 1.517 B · `7ef702159481` | 494 | 2026-12-09 | `master` |
+| `github.com/ucb-bar/chipyard` | 2.496 | **BSD-3-Clause** · 1.566 B · `251d54f64481` | 5.688 | 2026-11-10 | `main` |
+| `github.com/stnolting/neorv32` | 2.335 | **BSD-3-Clause** · 1.565 B · `c3b08050705c` | 11.257 | 2026-12-14 | `main` |
+| `github.com/lowRISC/ibex` | 2.229 | **Apache-2.0** · 11.358 B · `d64569567334` | 3.083 | 2026-12-14 | `master` |
+| `github.com/olofk/serv` | 1.943 | **ISC** · 740 B · `8572ea025a82` | 493 | 2026-08-25 | `main` |
+| `github.com/riscv-software-src/opensbi` | 1.578 | **BSD-2-Clause** · `COPYING.BSD` 1.396 B · `26972c8a46f0` | 2.343 | 2026-12-14 | `master` |
+| `github.com/OSCPU/NutShell` | 1.569 | **Mulan PSL v2** · 9.726 B · `8d52bfbe7fcf` | 1.527 | 2026-09-22 | `master` |
+| `github.com/chipsalliance/riscv-dv` | 1.392 | **Apache-2.0** · `LICENSE.txt` 11.356 B | 1.157 | 2026-10-28 | — |
+| `github.com/openhwfoundation/cv32e40p` | 1.344 | **Solderpad SHL v0.51** · 10.329 B · `18e4f67692a9` | 2.415 | 2026-10-12 | `master` |
+| `github.com/Wren6991/Hazard3` | 1.150 | **Apache-2.0** · 11.357 B · `261eeb9e9f8b` | 815 | 2026-03-12 | 🔴 **`stable`** |
+| `github.com/pulp-platform/pulpino` | 1.080 | **Solderpad SHL v0.51** · 10.397 B · `3a2b87e2d69e` | 801 | 🔴 **2019-05-29** | `master` |
+| `github.com/syntacore/scr1` | 1.020 | **Solderpad SHL v2.0** («Licence») · 2.754 B · `0d753adcbcb2` | 68 | 2026-11-26 | `master` |
+| `github.com/chipsalliance/Cores-VeeR-EH1` | 985 | **Apache-2.0** · 9.119 B · `4b24f09c7c75` | 130 | 2026-07-16 | `main` |
+| `github.com/black-parrot/black-parrot` | 858 | **BSD-3-Clause** · 1.527 B · `2e256a9aa253` | 4.067 | 2026-12-10 | `master` |
+| `github.com/riscv/sail-riscv` | 829 | **BSD-2-Clause** · 🔴 fichero **`LICENCE`** 3.363 B · `9e69defbd704` | 2.220 | 2026-12-11 | `master` |
+| `github.com/openhwfoundation/cvw` | 684 | **`Apache-2.0 WITH SHL-2.1`** en un comentario `//` · **741 B** · `1e90cebf366e` | 12.769 | 2026-12-10 | `main` |
+| `github.com/openhwfoundation/cvfpu` | 664 | **Solderpad SHL v0.51** · 10.396 B · `5ca76ba6b9ba` | 338 | 2026-12-10 | 🔴 **`develop`** |
+| `github.com/pulp-platform/ara` | 583 | **Solderpad SHL v0.51** · 10.234 B · `c4080d7f7ea8` | 1.865 | 2026-12-04 | `main` |
+| `github.com/XUANTIE-RV/riscv-aosp` | 482 | **Apache-2.0** · 11.541 B · `30a9c02a798f` | 🔴 **4** | 2026-08-13 | `main` |
+| `github.com/RoaLogic/RV12` | 462 | 🔴🔴 **«Non-Commercial License Agreement»** · `LICENSE.md` 7.162 B · `052025a4705c` | 598 | 2025-06-24 | `master` |
+| `github.com/efabless/caravel` | 426 | **Apache-2.0** · 11.357 B · `261eeb9e9f8b` | 1.607 | 🔴 **2024-11-04** | `main` |
+
+🔴🔴🔴 **LA FILA QUE HAY QUE LEER DOS VECES: `RoaLogic/RV12` está en la cabeza del censo
+«RISC-V», la API lo etiqueta `NOASSERTION`, y su fichero de licencia dice literalmente
+`# Non-Commercial License Agreement`. NO es software libre.** Un comprador que lo importe
+confiando en «núcleo RISC-V open source» mete una cláusula no comercial en un producto
+comercial.
+
+🔴 **`pulp-platform/pulpino`: la API dice `pushed_at = 2024-02-06`; el último commit REAL es de
+2019-05-29. Cuatro años y ocho meses de vitalidad fantasma** — obligación 29 confirmada por
+enésima vez: **nunca `pushed_at`, siempre `git log`.**
+
+🥇 **PLANTILLAS POR BYTES, y la demostración más limpia que ha dado esta KB de que la longitud
+NO identifica una licencia, EN NINGUNA DIRECCIÓN:**
+**(a)** `YosysHQ/picorv32` y `YosysHQ/yosys` llevan sendos `COPYING` de **exactamente 777 B** con
+**hashes DISTINTOS** (`3027e19c5c11` vs `a3ca45b42e35`): la única diferencia es el rango de años
+del copyright — **«2015 - 2021» y «2012 - 2026» ocupan los mismos caracteres**. 🥇 **Misma
+longitud, mismo dueño, mismo texto legal, bytes distintos.**
+**(b)** `261eeb9e9f8b` / **11.357 B** aparece byte-idéntico en **`Wren6991/Hazard3`**,
+**`efabless/caravel`** y **`openhwfoundation/cvfpu`** (`LICENSE.apache`) — **tres dueños
+distintos**.
+**(c)** `d64569567334` / **11.358 B** en `lowRISC/ibex` y `lowRISC/opentitan` — **mismo dueño, UN
+BYTE más largo que la canónica**.
+**(d)** `7e709337548a` / **11.348 B** (plantilla SiFive) byte-idéntica en `rocket-chip`, `cva6` y
+`chipyard` — **tres dueños**.
+**(e)** `3a2b87e2d69e` / **10.397 B** (Solderpad 0.51) byte-idéntica en `cva6` y `pulpino`.
+⇒ **Apache-2.0 presenta en esta cohorte al menos cuatro longitudes (11.348 · 11.357 · 11.358 ·
+11.541 B) y Solderpad 0.51 tres (10.234 · 10.329 · 10.396/10.397 B). NUNCA predecir sobre una
+longitud.**
+
+⚠️ **Variantes de nombre de fichero que romperían a cualquier lector automático, todas medidas:**
+`riscv/sail-riscv` usa **`LICENCE`** (ortografía británica); `riscv-software-src/opensbi` usa
+**`COPYING.BSD`**; `chipsalliance/rocket-chip` y `openhwfoundation/cvfpu` **no tienen ningún
+fichero llamado `LICENSE`**; `efabless/openlane2` usa **`License`**; y
+`The-OpenROAD-Project/OpenROAD-flow-scripts` usa **`LICENSE_BUILD_RUN_SCRIPTS`**, con una
+licencia **acotada por ámbito** que cubre sólo los *scripts*. 🔧 **Clasificar por el CONTENIDO,
+jamás por el nombre del fichero — y leer el `ls-tree` ENTERO, porque un fichero que NO parece la
+prueba puede serlo** (§340).
+
 ## 2026-12-15 (pase 47) — **el token central del plano devuelve 21.032 repositorios, y el repositorio que más trabaja del plano no está en ninguno de ellos**
 
 **Censo declarado antes de contar** (obligación (f) + rama (k), **límite de palabra declarado

@@ -5512,3 +5512,125 @@ etiqueta mentía, **siempre hacia abajo**. El corpus permisivo real está **entr
 | ¿Dónde se envía una corrección? | la descripción del repo | **«Mirror of the … repo»: al Gerrit del proyecto. Un PR al espejo no lo lee nadie** |
 | ¿Quién lo mantiene de verdad? | `git log --format=%ce` sobre historia completa | `est.tech` **1.157** de 4.549 commits — **Ericsson, no «la comunidad»** |
 | ¿Qué fracción no puedo atribuir? | descomposición por mecanismo | **22,8 %**, de la que **17,8 % es `noreply` de plataforma, NO GitHub Inc.** |
+
+## Receta 114 — **Explorador agéntico del espacio de parámetros de un *tape-out*, con piezas verificadas por bytes**
+
+**Problema real:** un equipo de hardware tiene un RTL y necesita cerrar *timing* y área. El
+barrido de parámetros físicos (*floorplan*, utilización, periodo de reloj, estrategia de
+*placement*) lo hace hoy una persona a mano, y cada iteración tarda horas.
+
+**Piezas, todas con licencia leída del fichero el 2026-12-15:**
+
+| Pieza | Repo | Licencia por bytes | Papel |
+|---|---|---|---|
+| motor físico RTL→GDS | `github.com/The-OpenROAD-Project/OpenROAD` | **BSD-3-Clause** (1.542 B / `6a5783c72834`) | ejecuta el flujo. **No se sustituye por un LLM** |
+| flujo y *recipes* | `github.com/The-OpenROAD-Project/OpenROAD-flow-scripts` | **BSD-3-Clause**, en `LICENSE_BUILD_RUN_SCRIPTS`, **acotada por ámbito** | define los *targets* y las plataformas |
+| RTL de prueba | `github.com/lowRISC/ibex` | **Apache-2.0** (11.358 B / `d64569567334`) | el diseño que se barre |
+| capa agéntica | tu *harness* (ver `agents/top.md`) sobre la API de Claude | — | **propone** configuraciones, **lee** los informes, **decide** la siguiente |
+
+**Cómo se cablea, en concreto:**
+1. El agente **NO llama a OpenROAD directamente**: escribe un fichero de configuración del
+   *target* de ORFS (`DESIGN_CONFIG`) y lanza el flujo como proceso aparte.
+2. Lee de vuelta los informes de ORFS (`logs/` y `reports/`), que son **texto**: *worst negative
+   slack*, área, utilización, DRC.
+3. Cierra el lazo con una regla de parada **numérica**, no conversacional: *n* iteraciones o
+   WNS ≥ 0.
+4. **Cada corrida queda trazada**: configuración → *commit* del RTL → métricas.
+
+🔴 **Lo que NO hay que prometer.** (a) Que el agente «diseña el chip»: elige parámetros de un
+flujo que ya funcionaba. (b) Que el resultado es *tape-out*-ready sin un PDK real y sin
+*signoff*. (c) **Y sobre todo: que las licencias son homogéneas.** ORFS trae diseños
+vendorizados con licencia propia — hay un `XiangShan-MulanPSL-2.0.txt` dentro del árbol — así que
+**la lista de materiales de licencias es un entregable del *discovery*, no una nota al pie**.
+
+## Receta 115 — **Acotar cualquier cifra de un censo con DOS CANALES, no con dos reglas — la receta que sale de §338**
+
+**Problema real:** el cliente pregunta «¿cuántos de estos repositorios puedo embarcar?» y la
+respuesta honesta es un rango. Hasta ahora esta KB publicaba **una cota inferior y el signo del
+error**. Esta receta publica **un intervalo**, y dice cuándo el intervalo no sirve.
+
+**El procedimiento, en cinco pasos, y los cinco son medibles antes de estimar nada:**
+
+1. **Escribe la regla estricta de la clase objetivo.** Ej.: «`license.spdx_id` ∈
+   {MIT, Apache-2.0, BSD-2/3, ISC, …}». Relación: **SUBCONJUNTO** ⇒ signo **NEGATIVO** ⇒
+   **cota INFERIOR**.
+2. **Escribe la regla estricta de la clase COMPLEMENTARIA** y comprueba que la partición es
+   **exhaustiva** (obligación 46). 🔴 **El complemento de «copyleft» NO es «permisiva»: hay una
+   tercera clase, y en licencias es la peligrosa.** Cota superior := `N − |complementaria|`.
+3. **Mide la COBERTURA de cada canal sobre la población** antes de usarlo. No la precisión: la
+   cobertura.
+4. **Comprueba el cuantificador** (obligación 48). Si la regla de complemento dice «**TODOS** los
+   miembros de la unidad…», el canal tiene que decidir **cada** miembro; con uno ciego la unidad
+   deja de ser excluible. **Medido en este plano: 52,1 % por commit → 0,0 % por repositorio.**
+5. **Mide `|ciego(A) ∩ ciego(B)| / N`.** Si se parece a `min(ciego A, ciego B)`, **los dos
+   canales son el mismo y el par no acota nada**. Si se parece a `ciego(A)·ciego(B)`, el par
+   cierra.
+
+**Instanciado y medido sobre 30 repositorios y 202.028 commits:**
+
+| Canal | Cobertura | Fracción ciega | Papel |
+|---|---|---|---|
+| etiqueta `license.spdx_id` de la API | 100 % de repos, **parcial en contenido** | — | cota inferior de M1 |
+| **bytes del fichero de licencia** (`ls-tree -r` + `cat-file`) | 100 % | 0 % | verdad-terreno |
+| dominio de correo del *committer* | 52,1 % de commits | **47,9 %** | cota inferior regional |
+| **desfase UTC de `%cI`** | **100,0 % por construcción** | **16,0 %** | **cota superior regional** |
+| **los dos a la vez** | — | **6,2 %** | **poder decisorio conjunto 93,8 %** |
+
+**Qué se entrega al cliente, literalmente:**
+> *«De estos 30 repositorios, entre 16 y 29 llevan licencia permisiva. La cota inferior sale de
+> la etiqueta de GitHub, que nunca inventa permisos pero dejó de ver 12. La cota superior sale de
+> leer los bytes de cada fichero y restar los de copyleft. Entre la verdad y esa cota superior
+> hay un repositorio de 462 estrellas con una licencia no comercial: **ésa es exactamente la clase
+> de cosa que una cota superior floja esconde**.»*
+
+🔴 **Cuándo NO publicar el intervalo: cuando la cota superior es igual a `N`.** Eso pasó en 5 de
+los 9 pares medidos. **«Entre 1 y 30» es formalmente válido y comercialmente deshonesto.** La
+puerta lo marca como `VALIDO Y VACIO` y **ese estado no se publica como promesa**.
+
+## Receta 116 — **Atribuir región a un corpus de código cuando la mitad de los correos es anónima**
+
+**Problema real:** un *engagement* necesita saber quién sostiene de verdad una dependencia, y el
+47,9 % de los commits viene de `gmail.com`, `users.noreply.github.com` o `noreply@github.com`.
+
+**Cómo se hace, con lo que se midió en §341:**
+1. **Canal 1 — dominio del *committer* (`%ce`).** Mapa **declarado y justificado entrada a
+   entrada**, sólo dominios **organizacionales o con TLD de país**. Todo lo demás, **ciego a
+   propósito**, para que la regla sea subconjunto limpio.
+   🔴 **Contraejemplos obligatorios, medidos: `aucegypt.edu` es EGIPTO** (2.522 commits: la regla
+   «`.edu` ⇒ North America» está mal y **misatribuye**, no infravalora); **`riscv.org` es SUIZA**,
+   no Estados Unidos (1.517 commits).
+2. **Canal 2 — desfase UTC de `%cI`.** Está en **el 100 % de los commits por construcción**.
+   Resuelve el eje **grueso** (Américas / Europa-África / Asia-Pacífico) con **3,3 %–10,0 % de
+   ancho**, y **no puede** separar North America de LATAM, porque `−04:00` es a la vez Nueva York
+   en verano y Santiago de Chile. **Decláralo.**
+3. **Antes de partir por `@`, cuenta cuántas direcciones no lo tienen** (obligación 50). En esta
+   cohorte eran 63, y una de ellas —**`marcelo at darklife.org`, con la arroba escrita con
+   letras**— era **toda la autoría brasileña del plano**.
+4. **Unifica por CORREO, nunca por NOMBRE.** Medido: una sola persona de la UFRGS aparece bajo
+   **cuatro grafías** de `%cn` con **un solo** `%ce`. Un censo por nombre la parte en cuatro.
+5. **Cuando los dos canales discrepan, abre un tercero.** `darkriscv` sale «EMEA y sólo EMEA» por
+   dominio y **82,8 % Américas** por huso; **los bytes del fichero de licencia** («Copyright (c)
+   2018, Marcelo Samsoniuk») desempatan. 🥇 **Un canal solo no puede equivocarse visiblemente;
+   un par discrepa, y una discrepancia es una coordenada.**
+
+**Resultado entregable, con su unidad y su denominador:** *North America ≥17/30 · EMEA ≥20/30 ·
+APAC ≥6/30 · LATAM ≥1/30 por dominio (fracción ciega 47,9 %, signo negativo); Américas 27–28/30 ·
+Europa-África 27–28/30 · Asia-Pacífico 22–25/30 por huso.* **Las dos filas se publican juntas o
+no se publica ninguna.**
+
+## Receta 117 — **El cuadro de dependencias que hay que pasar ANTES de prometer nada en el plano del silicio abierto**
+
+| Pregunta | Cómo se contesta (comando, no opinión) | Qué la respuesta descarta |
+|---|---|---|
+| ¿La licencia es la que dice el badge? | `git ls-tree -r HEAD \| grep -iE '^(licen[cs]e\|copying)'` y `git cat-file -p` de **cada** resultado | **12 de 30 estaban mal etiquetadas hacia abajo**; una de ellas no es libre |
+| ¿Hay fichero de licencia siquiera? | `ls-tree -r` **ENTERO**, no sólo la raíz | `OpenROAD-flow-scripts` lo tiene con **nombre no estándar**; `RTL-Coder` **no lo tiene** |
+| ¿La licencia cubre todo el repo? | leer la **primera línea** del fichero | La de ORFS cubre **sólo los scripts** |
+| ¿Está vivo? | `git log -1 --format=%cI` sobre **historia completa** | `pulpino` declara `pushed_at` 2024 y su último commit es de **2019** |
+| ¿Cuánta gente lo sostiene? | `git log --format=%ce \| sort -u \| wc -l` | **OpenSBI es 96,3 % una sola persona** |
+| ¿De dónde es? | `%ce` **y** desfase de `%cI`, los dos | El dominio se equivoca de región; el huso no separa NA de LATAM |
+| ¿Cuál es la rama por defecto? | `git ls-remote --symref <url> HEAD` | **`kunminghu-v3`**, `develop`, `stable` — **ni `main` ni `master`** en 3 de 30 |
+| ¿Es historia humana? | `git log --format=%cI \| cut -c1-7 \| uniq -c` | **5.119 commits en un mes con 5 personas** no lo es |
+
+🥇 **Ocho comandos, cero suscripciones, cero código de terceros ejecutado.** Es el mismo cuadro
+que las recetas 109 y 113, **extendido con las dos filas que este plano obligó a añadir**: el
+ámbito de la licencia y la forma de la historia.

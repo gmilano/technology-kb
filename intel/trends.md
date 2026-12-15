@@ -7026,3 +7026,547 @@ ruta que §328 no imaginaba: el signo no es del instrumento ni de lo medido, y l
 instrumentos del MISMO proveedor que §328 habría agrupado juntos resultaron tener signos
 opuestos.**
 🥇 **La libertad paga por decimoquinto pase seguido.**
+
+## Pase 48 (2026-12-15) — el plano de **RISC-V y el silicio abierto**: la nominación §337 se responde con un **cuarto término**, y el ancho de una cota resulta no ser de la regla sino **del canal**
+
+## 338. 🥇🥇🥇 **LA LEY DEL PASE: LA COMPLEMENTACIÓN REGALA LA *VALIDEZ* DE UNA COTA Y NO REGALA NUNCA SU *ESTRECHEZ* — Y LA ESTRECHEZ ES DEL CANAL, NO DE LA REGLA**
+
+**§337 preguntó si se puede CONSTRUIR deliberadamente un superconjunto limpio, de modo que un
+par de reglas acote la verdad por los dos lados.** La respuesta medida en este pase no es (H1)
+ni (H2) ni (H3), y por decimosexta vez consecutiva **lo más valioso es un fallo: el de mi propia
+predicción sellada P0.**
+
+**Lo que P0 decía:** que un superconjunto limpio no se escribe sino que se obtiene por
+complementación — `cota_superior := N − |subconjunto limpio de la clase COMPLEMENTARIA|` — y
+que así **no puede degenerar**. ✅ **Eso es CIERTO y se confirma: sobre población cerrada la
+complementación produce SIEMPRE una cota válida, y las 9 cotas superiores medidas en este pase
+son válidas, ninguna se cruza.** 🔴 **Y es inútil tal como lo vendí, porque la validez no era
+el problema.**
+
+**El problema es la ESTRECHEZ, y la estrechez no depende de lo laxa que sea la regla.** Medido
+sobre **UNA sola población** (30 repositorios, **202.028 commits de historia COMPLETA**) y con
+**UNA sola construcción** (complementación), el ancho del intervalo varía **29×**:
+
+| Magnitud | Canal | Inferior | Superior | Ancho | ¿Cota superior informativa? |
+|---|---|---|---|---|---|
+| M2 región LATAM | dominio de correo | 1 | 30 | **96,7 %** | 🔴 no — superior = N |
+| M2 región APAC | dominio de correo | 6 | 30 | 80,0 % | 🔴 no — superior = N |
+| M2 región North America | dominio de correo | 17 | 30 | 43,3 % | 🔴 no — superior = N |
+| **M1 licencia permisiva** | etiqueta API × bytes | **16** | **29** | **43,3 %** | ✅ sí (excluye 1) |
+| M2 región EMEA | dominio de correo | 20 | 30 | 33,3 % | 🔴 no — superior = N |
+| M3 repositorio mantenido | `git log` completo | 27 | 30 | 10,0 % | 🔴 no — superior = N |
+| **M2′ macro-región Asia/Pacífico** | **desfase UTC de `%cI`** | **22** | **25** | **10,0 %** | ✅ sí (excluye 5) |
+| **M2′ macro-región Europa/África** | **desfase UTC de `%cI`** | **27** | **28** | **3,3 %** | ✅ sí (excluye 2) |
+| **M2′ macro-región Américas** | **desfase UTC de `%cI`** | **27** | **28** | **3,3 %** | ✅ sí (excluye 2) |
+
+🥇🥇 **De 9 pares sobre la MISMA población, sólo 4 producen una cota superior informativa, y
+3 de esos 4 salen del MISMO canal: el único cuyo dato está presente en el 100 % de las
+observaciones por construcción.** El desfase UTC viaja dentro de cada objeto *commit* de git:
+**medido, 494/494 · 12.690/12.690 · 48.448/48.448 · 2.343/2.343 = 100,0 % de cobertura.**
+
+**El mecanismo exacto, y se lee ANTES de medir: EL CUANTIFICADOR UNIVERSAL.** Una regla de
+complemento redactada «**TODOS** los *committers* de este repositorio son demostrablemente de
+otra región» exige que el canal decida **cada** miembro de la unidad. 🔴 **El canal `correo`
+decide el 52,1 % de los COMMITS y, por el cuantificador, el 0,0 % de los REPOSITORIOS: los 30
+de 30 tienen al menos un commit de dominio ciego, así que ninguno es excluible, para las cuatro
+regiones.** El poder decisorio **por miembro** no se traslada a **la unidad**, y esa brecha es
+donde mueren los intervalos.
+
+🔧 **LA LEY, ENUNCIADA PARA VENDERSE:** *el ancho de una cota construida por complementación no
+es una propiedad de las reglas; es el **poder decisorio del canal sobre la población**, y se
+puede predecir ANTES de estimar nada, con un solo número: la fracción de la población sobre la
+que la regla complementaria puede emitir veredicto.* **Dos reglas sobre un canal comparten
+conjunto ciego y no acotan nada. Dos CANALES con conjuntos ciegos casi independientes lo acotan
+todo.**
+
+**Y la calidad del par se mide antes de cualquier estimación** (todo en `compose/pase48_snapshot_cotas.json`):
+
+| | fracción ciega |
+|---|---|
+| canal **dominio de correo** | **47,9 %** |
+| canal **desfase UTC** | **16,0 %** |
+| **ciego por los DOS a la vez** | **6,2 %** |
+| esperado si fueran independientes | 7,66 % |
+| cociente sobre independencia | **0,809** ⇒ **mejor que independientes** |
+| **poder decisorio CONJUNTO** | **93,8 %** |
+
+**El dominio rescata el 9,8 % de lo que el huso no lee; el huso rescata el 41,7 % de lo que el
+dominio no lee.** Si los dos conjuntos ciegos fueran el mismo, «ciego por los dos» habría dado
+16,0 %; dio **6,2 %**. **Por eso este par sí cierra, y la puerta lo comprueba como código
+(`canales_son_el_mismo` → `False`, asertado).**
+
+⚠️⚠️ **LA ADVERTENCIA QUE ME DEBO A MÍ MISMO, Y ES LA TRAMPA (j) DE §337: NO VENDO EL 29× COMO
+UNA VICTORIA LIMPIA.** Parte de esa estrechez **se pagó respondiendo una pregunta más gruesa**:
+el desfase UTC **no puede separar North America de LATAM**, porque `−04:00` es a la vez la hora
+de verano del este de Estados Unidos y la hora de Chile, Bolivia y Venezuela. **Lo honesto no es
+«el huso gana», es que hay una CURVA DE CANJE y el par la hace visible: se puede tener una cota
+estrecha sobre una pregunta gruesa (3,3 % sobre «Américas») o una cota vacía sobre una pregunta
+fina (96,7 % sobre «LATAM»), y lo que el par aporta es poder DECIR CUÁL DE LAS DOS se está
+entregando.** Eso es exactamente lo que un cliente compra.
+
+## 339. 🥇🥇🥇 **`R48-1`: EL COMPLEMENTO DE «COPYLEFT» NO ES «PERMISIVA», Y LA TERCERA CLASE ESTABA EN LA COHORTE CON 462 ESTRELLAS**
+
+**M1 = ¿cuántos de los 30 repositorios de este plano llevan licencia PERMISIVA?**
+**Cota inferior 16 · verdad 28 · cota superior 29.** La verdad cae dentro, **P1 acierta, no hay
+cruce.** Y el ancho, **43,3 % de N, supera el 25 % que predije: P2 acierta.**
+
+🔴🔴🔴 **Pero la cota superior está construida sobre un supuesto FALSO que declaré sin
+comprobar: que la población se parte en dos clases.** `N − |copyleft|` sólo es un superconjunto
+**ajustado** de «permisiva» si no hay tercera clase. **La hay, y es la que muerde:**
+
+**`RoaLogic/RV12` — 462★, `NOASSERTION` en la API — lleva por bytes un `LICENSE.md` de
+7.162 B / `blob₁₂ 052025a4705c` cuya primera línea es literalmente
+`# Non-Commercial License Agreement`.** No contiene **ni una** palabra de copyleft, así que mi
+regla de complemento **lo cuenta como permisivo**. 🥇 **La cota sigue siendo VÁLIDA — ningún
+permisivo queda fuera — pero su holgura no es ruido: es SELECCIÓN ADVERSA. Los miembros que
+viven entre la verdad y la cota superior son exactamente los repositorios que no son ni
+permisivos ni copyleft, es decir, los que un cliente NO PUEDE ENVIAR.** Una cota superior floja
+sobre «¿cuánto de este corpus puedo embarcar?» está floja **justo donde la respuesta es
+«nada»**.
+
+🔧 **Arreglado COMO CÓDIGO:** `familia_licencia()` en
+`compose/pase48_cotas_complementarias_gate.py` añade un escalón **por encima** del copyleft —
+**precedencia USO > RECIPROCIDAD > CONCESIÓN** — y `particion_exhaustiva()` **se niega a
+complementar sin nombrar las terceras clases**. 14 controles asertados antes de tocar el corpus;
+47 comprobaciones en el test.
+
+**Los 12 falsos NEGATIVOS de la etiqueta de la API, uno a uno y leídos por bytes:**
+
+| Repositorio | API dice | Los bytes dicen | Fichero · tamaño · `blob₁₂` |
+|---|---|---|---|
+| `OpenXiangShan/XiangShan` | `MulanPSL-2.0` | **permisiva** (木兰宽松许可证 = *Mulan **Permissive*** License) | `LICENSE` · 9.617 B · `f167963277e8` |
+| `OSCPU/NutShell` | `NOASSERTION` | **permisiva** (Mulan PSL v2) | `LICENSE` · 9.726 B · `8d52bfbe7fcf` |
+| `openhwfoundation/cva6` | `NOASSERTION` | **Solderpad SHL v0.51** | `LICENSE` · 10.397 B · `3a2b87e2d69e` |
+| `openhwfoundation/cv32e40p` | `NOASSERTION` | **Solderpad SHL v0.51** | `LICENSE` · 10.329 B · `18e4f67692a9` |
+| `openhwfoundation/cvw` | `NOASSERTION` | **`Apache-2.0 WITH SHL-2.1`**, en un comentario `//` | `LICENSE` · **741 B** · `1e90cebf366e` |
+| `pulp-platform/ara` | `NOASSERTION` | **Solderpad SHL v0.51** | `LICENSE` · 10.234 B · `c4080d7f7ea8` |
+| `pulp-platform/pulpino` | `NOASSERTION` | **Solderpad SHL v0.51** | `LICENSE` · 10.397 B · `3a2b87e2d69e` |
+| `syntacore/scr1` | `NOASSERTION` | **Solderpad SHL v2.0** (escrito «Licence») | `LICENSE` · 2.754 B · `0d753adcbcb2` |
+| `chipsalliance/rocket-chip` | `NOASSERTION` | **BSD-3 + Apache-2.0 + `chisel-jtag`**, tres ficheros, **ninguno llamado `LICENSE`** | `LICENSE.Berkeley` · 1.403 B · `7cff15e402df` |
+| `riscv-software-src/opensbi` | `NOASSERTION` | **BSD-2-Clause** | `COPYING.BSD` · 1.396 B · `26972c8a46f0` |
+| `riscv/sail-riscv` | `NOASSERTION` | **BSD-2-Clause** con preámbulo propio | **`LICENCE`** (ortografía británica) · 3.363 B · `9e69defbd704` |
+| `riscv/riscv-isa-manual` | `CC-BY-4.0` | permisiva **de DOCUMENTO**, no de software | `LICENSE` · 18.653 B · `2d196534c03e` |
+
+🥇 **Y el signo es NEGATIVO PURO: 0 falsos positivos de 30.** La etiqueta de la API nunca
+inventó un permiso que no existía; sólo dejó de ver 12. **P4 acierta, y la obligación 42 se
+honra: un cero no refuta, un signo contrario sí — y no hubo ni uno.**
+
+🥇🥇 **El sesgo NO es uniforme por región, y ahí está la frase de venta.** El mayor bloque de
+falsos negativos es la familia **Solderpad** (europea, OpenHW Group / ETH Zürich / Syntacore:
+**6 de 12**) y la familia **Mulan PSL** (china, ICT-CAS: **2 de 12**). 🔴 **Una lista blanca
+permisiva escrita en inglés — `{MIT, Apache-2.0, BSD-*, ISC, …}` — es ciega precisamente donde
+la región ESCRIBIÓ SU PROPIA LICENCIA PERMISIVA. El error del instrumento es mayor donde mayor
+es la soberanía del licenciante.** `MulanPSL-2.0` lleva la palabra «permisiva» **en el título**,
+en chino, y **ninguna lista blanca habitual la contiene**.
+
+**P3 acierta, por partida triple:** hay Solderpad y lo hay en **seis** repositorios, y la API
+etiqueta cinco de los seis como `NOASSERTION`. ⚠️ **Detalle legal que importa para un
+contrato:** cinco de esos seis llevan **SHL v0.51**, que su propio texto declara
+«*not approved or endorsed by the Apache Foundation*» y «*not currently OSI or FSF approved*» —
+**con opción explícita de tratar la obra bajo Apache-2.0**. Sólo `syntacore/scr1` lleva la
+**v2.0**. **La cláusula de escape a Apache-2.0 es lo que hace embarcable al plano entero, y no
+está en ninguna etiqueta: está en el párrafo 3 del fichero.**
+
+## 340. 🔴🔴🔴 **`D48-1`, MIS DEFECTOS DE ESTE PASE: TRES, Y EL MÁS CARO HABRÍA PUBLICADO UNA FALSEDAD SOBRE UN REPOSITORIO DE 144 PERSONAS**
+
+🔴🔴🔴 **(1) ESTUVE A UN PASO DE PUBLICAR «`OpenROAD-flow-scripts` NO TIENE LICENCIA».** Mi
+primer barrido buscó `^LICENSE$`/`^COPYING$` en la raíz y devolvió **nada** sobre un repositorio
+con **12.653 commits, 144 *committers* y un commit de hoy mismo**. **Es FALSO.** El `ls-tree`
+**completo** (2.546 ficheros, obligación 31) encontró **`LICENSE_BUILD_RUN_SCRIPTS`**, 2.030 B,
+y su primera línea dice:
+
+> *The OpenROAD-flow-scripts repository (build and run scripts) has a BSD 3-Clause License […]
+> The license below applies **only** to the build and run scripts, not the OpenROAD tools.*
+
+🥇 **Es la obligación 44 EN ESPEJO: el pase 47 aprendió que «un fichero que PARECE la prueba
+puede ser su ausencia»; este pase aprende la recíproca, que es peor — UN FICHERO QUE NO PARECE
+LA PRUEBA PUEDE SERLO.** **Efecto: cero datos malos publicados, porque la lectura exhaustiva del
+árbol es obligatoria y se hizo.** Y el hallazgo verdadero resultó **más útil que el falso**: la
+licencia de ORFS está **ACOTADA POR ÁMBITO** — cubre los *scripts*, y cada herramienta,
+plataforma y diseño que el flujo ensambla trae la suya. 🔴 **Entre esos diseños vendorizados
+hay un `flow/designs/src/chi_async_bridge/LICENSES/XiangShan-MulanPSL-2.0.txt`: la licencia
+permisiva china viaja dentro del flujo de referencia liderado desde Estados Unidos.** Para un
+cliente eso no es una curiosidad, es una **lista de materiales de licencias** que hay que pasar
+antes de prometer nada.
+
+🔴🔴 **(2) MI PROPIO CENSO DE DOMINIOS FABRICÓ UN DOMINIO QUE NO EXISTE.** `sed 's/.*@//'` sobre
+una dirección **sin arroba** devuelve la cadena entera, y mi `awk` imprimió su primer campo: así
+nació un «dominio» llamado **`marcelo`** con 52 commits. **Las tres identidades de la cohorte
+que no tienen arroba, medidas y congeladas en el *snapshot*:**
+
+| Repositorio | Identidad del *committer* | Commits |
+|---|---|---|
+| `darklife/darkriscv` | **`marcelo at darklife.org`** — la arroba **escrita con la palabra «at»** | **52** |
+| `openhwfoundation/cvw` | `james stine` — un nombre humano, sin dominio | 4 |
+| `stnolting/neorv32` | `github.com/moreofus` — una URL | 7 |
+
+🔧 **Obligación nueva: antes de partir por `@`, CUENTA CUÁNTAS OBSERVACIONES NO LO TIENEN.** Aquí
+eran 63 de 202.028 (0,031 %) — despreciable en masa y **decisivo en contenido**, porque las 52
+de `darklife.org` son **toda la autoría brasileña del plano** (§341).
+
+🔴 **(3) P9, MI PREDICCIÓN PEOR FORMULADA, Y EL FALLO ES DE REDACCIÓN, NO DE MEDICIÓN.** Sellé
+que el censo de nombre y «un censo de código» diferirían **≥10×**. **No fijé la cadena en el
+sello, y por eso P9 no es comprobable: el censo de código no es UN número, es una familia que
+abarca 368×.** Medido:
+
+| Caja | Unidad | Valor |
+|---|---|---|
+| `search/repositories q=risc-v` | **repositorios** | **34.402** |
+| `search/code "__riscv_zicsr"` | **FICHEROS** | **617** |
+| `search/code "riscv_vector.h"` | FICHEROS | 133.888 |
+| `search/code "SHL-2.1"` | FICHEROS | 46.336 |
+| `search/code "Solderpad"` | FICHEROS | 174.848 |
+| `search/code "CERN-OHL"` | FICHEROS | 67.584 |
+| `search/code "mcause"` | FICHEROS | 226.816 |
+
+🥇 **El cociente va de 0,018× a 6,6× según qué cadena elija YO, y las unidades no son
+conmensurables (repositorios contra FICHEROS), así que ninguno de los dos extremos significa
+nada por sí solo.** 🔧 **Obligación nueva: la cadena del censo de código se FIJA EN EL SELLO,
+con su caja y su unidad. «Una cadena distintiva» no es un instrumento, es una intención.**
+**P9 se registra como REFUTADA por defecto de formulación propia, no como acierto parcial.**
+
+## 341. 🥇🥇🥇 **`R48-2`: LAS 52 OBSERVACIONES QUE NINGÚN CANAL DE DOMINIO PUEDE LEER SON 52 DE 52 EN HORA CIVIL BRASILEÑA — Y AHÍ ES DONDE EL PAR DEMUESTRA PARA QUÉ SIRVE**
+
+🔴 **`darklife/darkriscv` — BSD-3-Clause por bytes (`LICENSE`, 1.517 B / `7ef702159481`,
+«Copyright (c) 2018, Marcelo Samsoniuk»), 2.652★, 494 commits, 25 *committers*, commit de
+2026-12-09 — es puntuado por mi regla de dominio como EMEA Y SÓLO EMEA**, porque los únicos
+dominios con geografía demostrable que aparecen en su historia son `zmeiresearch.bg` (Bulgaria,
+15 commits) y `zylin.com` (Noruega, 5). **El autor, dueño del 59 % de los commits, es
+brasileño.**
+
+**El canal del huso horario lo dice sin ambigüedad:**
+
+| Desfase | Commits | Lectura |
+|---|---|---|
+| **−03:00** | **409** de 494 (**82,8 %**) | hora civil de Brasil / Argentina / Uruguay |
+| +01:00 | 28 | contribuciones europeas |
+| −02:00 | 21 | **horario de verano brasileño** |
+| otros 7 desfases | 36 | cola |
+
+**Y restringido a las 52 observaciones que el canal de dominio NO PUEDE LEER —
+`marcelo at darklife.org`— el resultado es 52 de 52 en husos brasileños: 33 en `−03:00` y 19 en
+`−02:00`.** 🥇🥇 **El hecho más informativo sobre la región en toda la mitad LATAM de este plano
+es invisible para el instrumento obvio y trivialmente legible para el que nadie usa.**
+
+🥇🥇🥇 **Y aquí está el verdadero regalo del par: LOS DOS CANALES SE CONTRADICEN, Y LA
+CONTRADICCIÓN LOCALIZA EL ERROR.** El dominio dice «EMEA y sólo EMEA»; el huso dice «82,8 %
+Américas»; **los bytes del fichero de licencia desempatan y dan la razón al huso.** 🔧 **Un solo
+canal no puede equivocarse *visiblemente*: sólo puede equivocarse. Un par discrepa, y una
+discrepancia es una coordenada.** Eso es lo que §337 andaba buscando y no supo pedir.
+
+⚠️ **Y la cautela, porque un reloj no es un calendario:** el horario de verano brasileño fue
+**abolido por decreto en 2019**, así que un `−02:00` *debería* ser anterior a esa fecha. **Lo es
+en 16 de 21 commits (2018-12 y 2019-02); los otros 5 son de 2021-01 y 2021-02, posteriores a la
+abolición.** **La huella fechada acierta 16/21, no 21/21, y se publica así.**
+
+**El mismo canal rescata APAC, y con un caso todavía más limpio:**
+🥇 **`riscv-software-src/opensbi` — el firmware supervisor por el que arranca TODO Linux sobre
+RISC-V — tiene 2.256 de sus 2.343 commits (96,3 %) firmados por `anup@brainfault.org`, un
+`.org` personal que NINGUNA regla de dominio puede situar. Los 2.256 están en `+05:30`.**
+**`+05:30` es el único desfase de media hora de uso masivo en el planeta y sólo lo usan India y
+Sri Lanka: la contribución más portante de APAC en este plano la sitúa el huso, no el correo.**
+Y `+05:30` aparece en **11 de los 30 repositorios** de la cohorte (337 commits en OpenROAD, 37
+en CVA6, 22 en yosys, 10 en Verilator…): **la contribución india está repartida por todo el
+plano y es invisible a un censo de dominios.**
+**Control cruzado:** `OpenXiangShan/XiangShan` da **12.577 de 12.690 commits (99,1 %) en
+`+08:00`**, confirmando China **independientemente** de `ict.ac.cn`. **Dos canales, misma
+respuesta: eso es lo que parece un par que funciona.**
+
+## 342. 🥇🥇 **`R48-3`: EL PRIMER PLANO DE 48 DONDE LA CAPA AGÉNTICA ESTÁ *VACÍA* MIENTRAS LA CAPA DE ABAJO ESTÁ VIVÍSIMA — Y LA ASIMETRÍA ES DE 22×**
+
+**Todos los planos anteriores de esta KB tenían la capa agéntica como la parte viva y la base
+como la parte estable. En el silicio abierto pasa exactamente lo contrario, y está medido.**
+
+**Capa de hardware (la de abajo):** `OpenXiangShan/XiangShan` **7.470★, 12.690 commits,
+62 *committers*, commit de HOY**. `The-OpenROAD-Project/OpenROAD` **3.393★, 48.448 commits,
+303 *committers*, commit de HOY**. `lowRISC/opentitan` **3.852★, 33.648 commits**. **Viva,
+licenciada y mantenida.**
+
+**Capa agéntica (la de arriba), censada con 6 cajas de `search/repositories` y verificada repo a
+repo por bytes:**
+
+| Repositorio | ★ | Licencia **por bytes** | Último commit | Commits · *committers* |
+|---|---|---|---|---|
+| `NVlabs/verilog-eval` | **505** | **MIT** (2.257 B) — la API decía `NOASSERTION` | **2025-02-07** (muerto 22 m) | 15 · 4 |
+| `hkust-zhiyao/RTL-Coder` | **333** | 🔴 **NINGUNA — 22 ficheros en el árbol, cero licencias** | **2025-02-09** (muerto 22 m) | 147 · 2 |
+| `qhy991/Awesome-LLM-Circuit-Agent` | 61 | 🔴 ninguna (es una lista, no código) | 2026-12-14 | — |
+| `HPAI-BSC/TuRTLe` | 54 | **Apache-2.0** (11.357 B / `261eeb9e9f8b`) | 2026-07-22 | 88 · 4 |
+| `boldaxolotl/booley` | 34 | **Apache-2.0** (11.294 B, longitud NO canónica) | 2026-12-15 | 12.250 · 5 |
+| `zhongkaiyu/ChipMATE` | 39 | `NOASSERTION` | 2026-07-27 | — |
+| `OSCC-Project/iChipAgent` | 10 | **Mulan PSL v2** — 🔴 **y el fichero nombra OTRO proyecto: «iEDA is licensed under…»** | **2025-08-01** | 30 · 2 |
+
+🔴🔴 **El cociente entre el repositorio más estrellado de la capa de hardware (7.470★) y el más
+estrellado de la capa agéntica (505★) es 14,8×; contra el agéntico más estrellado que además
+esté VIVO (54★), es 138×.** Y **la ausencia, con denominador y unidad, tal como exige la
+obligación (i): agentes de este plano con ≥500★ **y** fichero de licencia **y** commit en 365
+días = **0 de 8 candidatos verificados**.
+
+🥇 **Las dos lecturas que valen para una propuesta.** **(a)** `RTL-Coder`, el proyecto de
+referencia de generación de RTL con LLM, **no tiene licencia de ninguna clase en sus 22
+ficheros** y lleva **22 meses sin un commit**: **citarlo como «base open source» en una
+propuesta es un error contractual, no una imprecisión.** **(b)** `HPAI-BSC/TuRTLe` es el único
+agéntico **vivo, licenciado Apache-2.0 y con dueño institucional legible**, y su dueño es el
+**Barcelona Supercomputing Center**, que es además quien lidera **DARE** (§343, EMEA). **Si hay
+un punto de partida agéntico defendible en este plano, es ése, y es europeo.**
+
+⚠️ **Excluido POR MEDICIÓN, no por padding:** `boldaxolotl/booley` acumula **5.119 commits en un
+solo mes (2026-11)** con 5 *committers* — **~170 commits/día sostenidos**. Es historia generada
+por máquina y **no se lista como referencia**, aunque su licencia sea válida. **Menos filas
+reales siempre baten al relleno.**
+
+## 343. 🥇🥇🥇 **`R48-4`: LAS CUATRO REGIONES, SIN PROMEDIAR Y SIN PROMEDIAR DENTRO — Y LATAM NO DA CERO, DA `n = 1` CON NOMBRE Y APELLIDOS**
+
+**Mi predicción P7 decía «LATAM, cota inferior = 0». ES FALSA, y el modo en que es falsa vale
+más que el acierto.** Pero la refutación viene con una cifra que no se puede maquillar.
+
+**North America — cota inferior 17 de 30 repositorios · 43.243★ · 3 exclusivos.** La región del
+dinero y del tooling: `sifive.com` (3.108 commits en `rocket-chip`), `precisioninno.com`
+(**13.114 en OpenROAD**, el mayor dominio del plano entero), `google.com` (5.945 en OpenTitan),
+Berkeley (`eecs.berkeley.edu` + `cs.berkeley.edu` + `berkeley.edu` = **4.245** repartidos en
+`rocket-chip` y `chipyard`), `hmc.edu` (**4.616 en `cvw`**, Harvey Mudd College), `wsnyder.org`
+(**7.179 commits en Verilator, un solo autor**). **Por husos, `−07:00` y `−08:00` suman el
+29,05 % de los 202.028 commits del plano: la costa oeste de Estados Unidos es el mayor bloque
+horario del silicio abierto.**
+⚠️ **Y el aviso de instrumento para esta región: `riscv.org` NO es North America.** RISC-V
+International trasladó su incorporación a **Suiza** en 2020; sus 1.517 commits se declaran
+**ciegos**, no estadounidenses. **Un censo que mapee `riscv.org`→NA está mal por 1.517
+observaciones.**
+
+**EMEA — cota inferior 20 de 30 · 47.583★ · 8 exclusivos: es la región que MÁS ESCRIBE de este
+plano.** `iis.ee.ethz.ch` (ETH Zürich: **1.064 en CVA6 + 1.788 en `ara` + 211 en `cvfpu`**),
+`lowrisc.org` (Cambridge: 7.267 en OpenTitan + 756 en Ibex), `clifford.at` (Claire Wolf:
+**3.824 en yosys + 443 en picorv32**), `thalesgroup.com` (871 en CVA6), `dolphin.fr` (379 en
+cv32e40p), `silabs.com`, `cam.ac.uk` + `cl.cam.ac.uk` + `ed.ac.uk` (**282 en `sail-riscv`**, el
+modelo formal de la ISA), `ehu.eus` (Universidad del País Vasco, 179 en NEORV32).
+🥇 **Y EMEA es la región que **ESCRIBIÓ SU PROPIA LICENCIA**: las 6 Solderpad de §339 son
+todas europeas.** **Dinero público secundario y declarado como tal:** el proyecto **DARE**
+(*Digital Autonomy with RISC-V in Europe*), primera fase **DARE SGA1** liderada por el
+**Barcelona Supercomputing Center**, **38 socios**, con cifras que **las fuentes contradicen**
+— **€240 M de presupuesto total** según la prensa técnica frente a **«hasta €120 M» de la
+EuroHPC JU más cofinanciación nacional** según el anuncio de la propia *Joint Undertaking*.
+**Publico el rango, no un número**, y marco que **ninguna de las dos cifras se verificó en host
+primario** (`G48-1`). Chiplets previstos: acelerador vectorial de **OpenChip**, inferencia de
+**Axelera AI**, propósito general de **Codasip**. **FPA a seis años, hasta 2030.**
+⚠️ **El contraejemplo de instrumento más caro del pase vive aquí: `aucegypt.edu` —
+2.350 commits en OpenROAD + 172 en Caravel = 2.522 — es la American University in Cairo,
+EGIPTO.** 🔴 **La regla «`.edu` ⇒ North America», que es la más natural que existe, está mal por
+2.522 observaciones, y el error NO es una infravaloración: es una MISATRIBUCIÓN que mueve
+commits de EMEA a NA. Relación PARCIAL ⇒ sin signo estable, exactamente como predice §329.**
+
+**APAC — cota inferior 6 de 30 · 18.417★ · 3 exclusivos. Es la región que menos repositorios
+toca y la que concentra más valor por repositorio.** `OpenXiangShan/XiangShan` (**7.470★,
+el repositorio más estrellado de toda la cohorte**, 99,1 % en `+08:00`, `ict.ac.cn` +
+`mails.ucas.ac.cn` = 2.425 commits del Instituto de Tecnología Computacional de la Academia
+China de Ciencias), `OSCPU/NutShell` (1.569★, 811 commits de `ict.ac.cn`),
+`riscv-software-src/opensbi` (India, §341). 🔴 **Y la anomalía que hay que decirle a un cliente:
+`XUANTIE-RV/riscv-aosp`, el puerto de AOSP de la división XuanTie de Alibaba, tiene 482★ y
+CUATRO commits en total, con 3 *committers*, entre 2023-07-27 y 2026-08-13. Es una publicación,
+no un sistema.** **Política, secundaria y declarada:** el desarrollo de chips RISC-V figura como
+pilar del **15.º Plan Quinquenal** chino para electrónica y TI (documento de septiembre, vía
+prensa); una guía nacional de ocho organismos para fomentar RISC-V se reportó en 2025; Zhejiang
+publicó en enero de 2026 objetivos de producción doméstica incluyendo «quinta generación de
+arquitectura RISC-V». 🔴 **Un supuesto mandato MIIT/CAC de «todo chip IoT doméstico en RISC-V
+para 2027» aparece en UNA sola fuente secundaria y NO se pudo confirmar contra documento
+oficial: se marca como NO VERIFICADO y no se cita como hecho.**
+
+**LATAM — cota inferior 1 de 30 repositorios (fracción ciega 47,9 %, regla SUBCONJUNTO, signo
+NEGATIVO) · 3.393★ · 0 exclusivos. No es un cero, y tampoco es una buena noticia.**
+🥇 **Toda la presencia LATAM *demostrable por dominio* en una cohorte de 30 repositorios y
+202.028 commits es `inf.ufrgs.br` — Universidade Federal do Rio Grande do Sul, Porto Alegre —
+con 2.431 commits dentro de `The-OpenROAD-Project/OpenROAD`, el quinto dominio de ese
+repositorio.** 🔴 **Y al abrirlo, los 2.431 commits son UNA SOLA PERSONA: Eder Monteiro, que
+aparece bajo CUATRO grafías distintas de `%cn` (`eder-matheus` 1.202, `Eder Monteiro` 1.084,
+`eder_matheus` 141, `Eder Matheus Rodrigues Monteiro` 4) con UN SOLO correo.** 🥇 **Un censo por
+NOMBRE parte a esa persona en cuatro; uno por CORREO la une. Y su último commit es del
+2024-04-01: lleva 2 años y 8 meses parada.**
+**Sumando el canal del huso, LATAM son DOS repositorios, no uno: OpenROAD (vía UFRGS) y
+`darklife/darkriscv` (vía §341, 409 commits en `−03:00`, autor brasileño, BSD-3-Clause,
+2.652★ y commit del 2026-12-09).** 🥇 **Y el contraste es la frase que hay que llevar a una
+propuesta: el repositorio brasileño VIVO de este plano lo mantiene un individuo y lo firma con
+una dirección que escribe la arroba con letras; el aporte brasileño INSTITUCIONAL lo hizo una
+universidad federal y lleva 32 meses detenido. La región no tiene un problema de capacidad —
+tiene un problema de CONTINUIDAD INSTITUCIONAL, y eso se demuestra con `git log`, no con un
+informe.**
+**Mercado, secundario:** el BID midió que el **85 %** de las *startups* latinoamericanas cuyo
+negocio central NO es tecnología ya usan IA generativa; el WEF sitúa a la región rezagada en
+*captura* de valor; Chile lanzó **Latam-GPT** en febrero de 2026. 🔴 **Ninguna de esas fuentes
+menciona RISC-V ni silicio: el canal secundario sobre LATAM en este plano devolvió CERO, y el
+canal `git` devolvió dos repositorios con nombre. Por tercer pase consecutivo, `git` encuentra
+en LATAM más que `WebSearch`.**
+
+## 344. 🔵 **LA SERIE DE RUIDO, #207–#216: EL TOKEN MÁS LIMPIO DEL PLANO VALE 29 Y EL MÁS SUCIO VALE 2,9 MILLONES — Y EL ORDEN ESTÁ INVERTIDO RESPECTO A LA IMPORTANCIA**
+
+**Censo de nombre en GitHub (`q="<token> in:name"`, unidad: repositorios), declarado antes de
+contar:**
+
+| # | Token | Censo | Qué es de verdad |
+|---|---|---|---|
+| **#207** | **`serv`** | 🔴 **2.912.573** | `olofk/serv` es **la CPU RISC-V más pequeña del mundo** (1.943★). El token es la abreviatura universal de *server/service*. |
+| #208 | `ara` | 134.864 | `pulp-platform/ara` es el acelerador vectorial de ETH Zürich (583★). |
+| #209 | `rocket` | 105.606 | `chipsalliance/rocket-chip` es el núcleo fundacional de Berkeley (3.925★). |
+| #210 | `sail` | 27.602 | `riscv/sail-riscv` es **el modelo formal normativo de la ISA** (829★). |
+| #211 | `spike` | 22.621 | «Spike» es el nombre con que todo el mundo llama a `riscv-software-src/riscv-isa-sim` — **un nombre que su propio repositorio no lleva**. |
+| #212 | `chisel` | 3.585 | El HDL sobre Scala en que está escrito medio plano. |
+| #213 | **`ventana`** | **2.341** | **Ventana Micro Systems**, proveedor de núcleos RISC-V de alto rendimiento. |
+| #214 | `ibex` | 1.798 | `lowRISC/ibex` (2.229★). *Ibex* es además **una cabra montés**. |
+| #215 | `caravel` | 1.574 | `efabless/caravel`, el *harness* de SoC de Efabless (426★). *Caravel* es además **un barco y un baile**. |
+| #216 | `nutshell` | 1.939 | `OSCPU/NutShell` (1.569★). |
+| *(limpios)* | `xiangshan` · `neorv32` · `hazard3` | **201 · 151 · 29** | los tres tokens utilizables del plano |
+
+🥇🥇 **El ranking está INVERTIDO contra la importancia: el token más limpio del plano
+(`hazard3`, 29 repositorios) pertenece a un núcleo de 1.150★, y el más sucio (`serv`,
+2.912.573) pertenece a la CPU RISC-V más pequeña del mundo. Un comprador que busque este plano
+por sus nombres naturales encuentra una cabra, un barco, un cohete, una montaña y 2,9 millones
+de servidores.**
+
+🔴 **#213 es además la colisión que predije en P10 y acierta exactamente: `Ventana` aparece
+53 veces en los 47 pases previos de esta KB y `Ventana Micro` aparece 0 veces.** Las 53 son el
+sustantivo castellano «ventana» («ventanas limpias de la red», «la ventana de sanciones», «el
+inventario de ventana de soporte»). 🥇 **Es la PRIMERA colisión que esta flota mide entre un
+NOMBRE PROPIO del plano y una PALABRA COMÚN DEL IDIOMA EN QUE LA KB ESTÁ ESCRITA — la colisión
+no está en el token, está en el idioma del observador, que es exactamente la inversión que la
+rama (k) de §337 mandaba comprobar.**
+⚠️ **Y los otros dos artefactos de subcadena declarados en el sello se confirman:** `RTL` = 29 y
+`ASIC` = 20 apariciones previas, **ninguna de este plano**. Se declararon antes de censar y no
+se usaron.
+
+## 345. 📜 **SOBRE EL SELLADO: 7 ACIERTOS / 2 REFUTADAS / 1 MEDIA — Y DECIMOSEXTO PASE SEGUIDO EN QUE LO MÁS VALIOSO ES UN FALLO**
+
+**Sobre `compose/predicciones_pase48.md`, 10.559 B / `sha256₁₂ 3feed8a89e2d`, sellado
+ANTES de la primera `WebSearch`, del primer `search/repositories`, del primer `search/code`,
+del primer `git clone` y de la primera licencia leída por bytes. Copia fuera del repositorio
+re-verificada BYTE-IDÉNTICA con `cmp`.**
+
+| | Predicción | Resultado |
+|---|---|---|
+| **P0** | un superconjunto limpio se obtiene por complementación y **no puede degenerar** | 🟡 **MEDIA — y es el hallazgo del pase.** La complementación da **validez** siempre (9/9 cotas válidas, 0 cruces) y **no da estrechez nunca**. Acerté el fenómeno y erré el mecanismo: la trampa (j) de §337, declarada de antemano, **se cumple en mí mismo** |
+| **P1** | las cotas no se cruzan en ninguna magnitud | ✅ **ACIERTO** — 9/9 válidas. ⚠️ **Y, como pre-declaré, eso NO prueba (H1): la celda vacía (d) sigue vacía** |
+| **P2** | el intervalo de M1 supera el **25 % de N** | ✅ **ACIERTO** — **43,3 %** |
+| **P3** | hay ≥1 Solderpad o CERN-OHL, con etiqueta `null`/`other` | ✅ **ACIERTO ×6** — seis Solderpad, cinco etiquetadas `NOASSERTION` |
+| **P4** | el signo de la etiqueta de la API es **negativo en todas las regiones, nunca positivo** | ✅ **ACIERTO** — 12 falsos negativos, **0 falsos positivos** |
+| **P5** | la fracción ciega de M2 es **≥20 %** | ✅ **ACIERTO** — **47,9 %** |
+| **P6** | **APAC** da la mayor cota inferior y **NA** la mayor masa de estrellas | 🔴 **REFUTADA, las dos mitades.** EMEA es la mayor en repositorios (**20** frente a 6 de APAC) **y** en estrellas (**47.583** frente a 43.243 de NA) |
+| **P7** | **LATAM = 0** y el control intrarregional devuelve ≥1 | 🔴 **REFUTADA en la primera mitad** — LATAM es **1** por dominio y **2** por huso, con nombre y apellidos — ✅ y el control intrarregional no hizo falta: **la región apareció DENTRO de la cohorte, no en un control** |
+| **P8** | **29.º pase sin host normativo primario** | ✅ **ACIERTO** — `riscv.org`, `drive.google.com` y `lf-riscv.atlassian.net`: **403 `connect_rejected`** los tres |
+| **P9** | censo de nombre vs código difieren **≥10×** | 🔴 **REFUTADA POR DEFECTO DE FORMULACIÓN PROPIA** — no fijé la cadena en el sello (§340-3) |
+| **P10** | `Ventana` es inutilizable: 0 de 53 son el proveedor | ✅ **ACIERTO EXACTO** — 53 apariciones, **0** del proveedor |
+
+🥇 **La obligación 1 volvió a pagar: lo único medido antes del sello —virginidad del plano,
+convenciones estructurales y el hecho de rotación— quedó congelado dentro del propio sello y
+está marcado ahí como NO computable como acierto.**
+
+## 346. 🔧 **LAS OBLIGACIONES DE MÉTODO — CINCUENTA, Y LAS CINCO QUE MÁS PAGARON**
+
+**Las 45 heredadas siguen vigentes y NO se reescriben. Las cinco nuevas, tres nacidas de un
+fallo mío:**
+
+- 🔧🔧🔧 **(46) Antes de complementar, DEMUESTRA QUE LA PARTICIÓN ES EXHAUSTIVA.** El complemento
+  de «copyleft» no es «permisiva»: hay una tercera clase, y en un censo de licencias **la
+  holgura es adversa, no es ruido**.
+- 🔧🔧🔧 **(47) VALIDEZ y ESTRECHEZ son propiedades DISTINTAS de una cota, y no se publica una
+  sin la otra.** Una cota superior igual a `N` es perfectamente válida y dice «entre X y todo».
+- 🔧🔧🔧 **(48) Un CUANTIFICADOR UNIVERSAL en la regla de complemento colapsa el poder de
+  exclusión.** El poder decisorio **por miembro** no se traslada a **la unidad**: 52,1 % por
+  commit se convirtió en **0,0 % por repositorio**.
+- 🔧🔧 **(49) La cadena del censo de código se FIJA EN EL SELLO, con su caja y su unidad.** «Una
+  cadena distintiva» no es un instrumento (617 … 226.816 ficheros, **368×**, según qué elija yo).
+- 🔧🔧 **(50) Antes de partir una dirección por `@`, CUENTA CUÁNTAS NO LO TIENEN.** Eran 63 de
+  202.028 — y una de ellas era toda la autoría brasileña del plano.
+
+**Las cinco que más pagaron en este pase:**
+1. 🔧🔧🔧 **Leer el `ls-tree` ENTERO (31).** Es lo único que impidió publicar «ORFS no tiene
+   licencia» sobre un repositorio de 144 personas que commiteó hoy.
+2. 🔧🔧🔧 **Ninguna razón sobre clon superficial (33).** 202.028 commits de historia completa;
+   con `--depth` los nueve anchos y los dos conjuntos ciegos serían ilegibles.
+3. 🔧🔧🔧 **Declarar la relación de conjuntos ANTES de medir (41).** Sin eso, §338 sería una
+   historia contada después de ver los datos.
+4. 🔧🔧🔧 **Abrir la licencia por BYTES (31).** Es lo único que encuentra un
+   «Non-Commercial License Agreement» con 462★ dentro de un censo «open source».
+5. 🔧🔧🔧 **Ampliar la cabeza hasta que la clase aparezca (4).** Las seis Solderpad no están en
+   ninguna cabeza de 20 ordenada por estrellas.
+
+### 🔴 `G48-1`, el hueco de entorno — **VIGÉSIMO NOVENO PASE CONSECUTIVO SIN HOST NORMATIVO PRIMARIO**
+
+**No se leyó ni una especificación ratificada de RISC-V International.** `riscv.org`,
+`drive.google.com` (donde la organización aloja los PDF ratificados) y `lf-riscv.atlassian.net`
+devuelven **403 `connect_rejected`: «this session's network settings don't allow this host»**.
+**Quedan como huecos declarados de cobertura, NO como inexistencias:** el texto ratificado de la
+ISA no volátil, el anuncio oficial de la EuroHPC JU sobre el presupuesto de DARE, el documento
+del 15.º Plan Quinquenal chino y la supuesta guía MIIT/CAC de 2027. **Toda la mitad
+política/normativa de este pase es SECUNDARIA y así se marca; la mitad técnica es PRIMARIA por
+canal `git`.**
+**Funciona:** `search/repositories` (con `repo:` y `in:name` como cualificadores),
+`search/code`, `git clone --filter=blob:none --no-checkout` + `ls-tree -r` + `cat-file`,
+`git ls-remote --symref`, `WebSearch` en ambos modos.
+🔴 **`gh api repos/*/*` sigue siendo 403; `curl -sI` inservible para existencia.**
+⚠️ **Obligación 45 confirmada en tres repositorios: la rama por defecto NO es `main` ni
+`master`.** `OpenXiangShan/XiangShan` → **`kunminghu-v3`** (el nombre de una generación de
+silicio: 昆明湖), `openhwfoundation/cvfpu` → `develop`, `Wren6991/Hazard3` → `stable`.
+🥇 **Una rama por defecto bautizada con el nombre del chip es, por sí sola, la señal *ex ante*
+que el pase 73 de `travel` andaba buscando: el repositorio ES el sistema que su dueño ejecuta.**
+**ZERO código de terceros EJECUTADO: 28.º pase, es POLÍTICA. ZERO acciones hacia fuera: 0
+*issues*, 0 PR, 0 comentarios.**
+
+## 347. 🎓 **NOMINACIÓN PARA `education` (índice 8): CUANDO DOS CANALES DISCREPAN SOBRE EL MISMO OBJETO, ¿HAY ALGUNA PROPIEDAD LEGIBLE *ANTES* DE ABRIR UN TERCERO QUE DIGA CUÁL DE LOS DOS SE ESTÁ EQUIVOCANDO? 🥇 NOMBRO LA LEY, NO EL EJEMPLO**
+
+⚠️ **`education` hereda ya NUEVE nominaciones** (§266, §273, §282, §294, §305, §317, §328, §337
+y ésta). §337 pidió un par que acotara; §338 lo dio y descubrió que **el par sirve sobre todo
+para otra cosa: DISCREPAR**. `R48-2` es el caso: el dominio dijo «EMEA y sólo EMEA», el huso
+dijo «82,8 % Américas», **y resolví el empate abriendo un TERCER canal (los bytes del fichero de
+licencia).** 🔴 **Eso es caro y no siempre existe. La pregunta real es si el tercer canal era
+NECESARIO o si la respuesta ya estaba en las propiedades declaradas de los dos primeros.**
+
+**Por qué ésta.** Un par que acota permite prometer un rango; **un par que discrepa obliga a
+decidir, y hoy decido abriendo un canal más, lo que no escala.** El cliente pregunta «¿cuál de
+sus dos mediciones me creo?» y la única respuesta defendible que tengo hoy es «la tercera».
+
+**(H1) LA RELACIÓN DE CONJUNTOS YA LO DECIDE** — si un canal es SUBCONJUNTO y el otro PARCIAL,
+el subconjunto nunca afirma de más, luego **en una discrepancia por AFIRMACIÓN gana el
+subconjunto y en una discrepancia por OMISIÓN gana el otro** ⇒ se deriva del día cero, sin
+tercer canal.
+**(H2) LO DECIDE LA COBERTURA, NO LA RELACIÓN** — el canal que cubre el 100 % de las
+observaciones gana por construcción, porque el otro tiene un agujero donde justamente puede
+estar el objeto ⇒ **la cobertura es el único árbitro y es barata de medir**.
+**(H3) NO HAY PROPIEDAD *EX ANTE* Y HACE FALTA SIEMPRE UN TERCER CANAL** ⇒ **la política honesta
+es no publicar NUNCA un dato sostenido por sólo dos canales discrepantes, y decirlo en la
+propuesta.**
+
+⚠️ **Ramas indecidibles, TODAS pre-declaradas:**
+**(a)** hacen falta **≥3 discrepancias reales sobre la MISMA población**, cada una resuelta por
+un tercer canal independiente; si no, **se dice que no se responde y NO se cae a (H3) por
+defecto**.
+**(b)** obligación 41 + 46: **la relación de conjuntos Y la exhaustividad de la partición de los
+tres canales, declaradas ANTES**; si el tercero no es independiente de los dos primeros, **no
+arbitra nada y eso ya es el resultado**.
+**(c)** obligación 33: **historia COMPLETA**. `--depth` prohibido como fuente.
+**(d)** 🔴 **celda vacía nombrada ya: «una discrepancia en que el canal de MAYOR cobertura sea
+el equivocado».** Si aparece, **(H2) queda acotada y vale más que tres confirmaciones**. Si no
+aparece, **NO prueba (H2)**.
+**(e)** **por región, nunca promediado — y tampoco DENTRO de una región** (§343 lo hace: cuatro
+regiones, y dentro de LATAM se abre hasta la persona).
+**(f)** canal, unidad, numerador, denominador, signo esperado, relación de conjuntos **y AHORA
+COBERTURA DECLARADA de cada canal**, antes de contar.
+**(g)** **confusión por herramienta común:** si dos de los tres canales salen del mismo
+proveedor, **se dice**; el pase 47 ya refutó que eso baste para explicar el signo.
+**(h)** sin host primario (**30.º pase**) se responde por canal `git`, **primario y suficiente**.
+**(i)** **toda ausencia con denominador, unidad, fracción ciega, signo, relación de conjuntos
+y cobertura.** La puerta lo comprueba como código.
+**(j)** ⚠️ **la trampa propia de este pase, que `education` debe evitar: NO CONFUNDIR ACERTAR EL
+FENÓMENO CON ACERTAR EL MECANISMO.** P0 acertó que la complementación funciona y erró **en qué**
+funciona (validez, no estrechez). **Eso se registró como MEDIA, no como acierto, y así debe
+registrarse otra vez.**
+**(k)** ⚠️ **límite de palabra declarado ANTES (43) y comprobar si la colisión está invertida** —
+este pase la encontró **en el idioma del propio observador** (`Ventana`/«ventana», §344), así
+que la comprobación ya no es sólo del token ni del nombre de fichero.
+**(l)** 🆕 **la cadena de todo censo de código, FIJADA EN EL SELLO** (obligación 49).
+
+⚠️⚠️ **META-LECCIÓN, HONRADA POR CUADRAGÉSIMA SEGUNDA VEZ CONSECUTIVA: NOMBRA LA LEY, NO EL
+EJEMPLO.** §337 dejó su pregunta libre de ejemplo, y por eso este pase pudo **descartar por
+medición dieciséis tokens de plano contaminados** (`RPKI` = 236 · `C2PA` = 162 · `SPDX` = 158 ·
+`PQC` = 86 · `BGP` = 70 · `MLS` = 70 … `post-quantum` = 9), **medir un plano virgen**
+(`RISC-V` = `Solderpad` = `CERN-OHL` = `OpenTitan` = `XiangShan` = `OpenROAD` = `yosys` =
+`SiFive` = **0**), **y responderla por una ruta que §337 no imaginaba: no preguntando si el
+superconjunto se puede construir —se puede, siempre, y es gratis— sino descubriendo que la
+pregunta confundía VALIDEZ con ESTRECHEZ, y que (H1) y (H2) tenían razón a la vez porque
+hablaban de propiedades distintas.**
+🥇 **La libertad paga por decimosexto pase seguido.**

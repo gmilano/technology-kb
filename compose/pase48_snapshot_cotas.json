@@ -1,0 +1,1763 @@
+{
+ "pase": 48,
+ "fecha": "2026-12-15",
+ "plano": "RISC-V y silicio abierto",
+ "nominacion_respondida": "§337",
+ "canal": "git, historia COMPLETA (--depth prohibido como fuente, obligacion 33)",
+ "sello": {
+  "fichero": "compose/predicciones_pase48.md",
+  "bytes": 10559,
+  "sha256_12": "3feed8a89e2d"
+ },
+ "censo": {
+  "nombre": {
+   "caja": "search/repositories q=risc-v",
+   "unidad": "repositorios",
+   "total": 34402
+  },
+  "codigo": {
+   "caja": "search/code",
+   "unidad": "FICHEROS",
+   "valores": {
+    "__riscv_zicsr": 617,
+    "riscv_vector.h": 133888,
+    "SHL-2.1": 46336,
+    "Solderpad": 174848,
+    "CERN-OHL": 67584,
+    "mcause": 226816
+   }
+  },
+  "aviso": "unidades NO conmensurables: repositorios vs FICHEROS"
+ },
+ "fraccion_ciega": {
+  "dominio_pct": 47.9,
+  "huso_pct": 16.0,
+  "ambos_pct": 6.2,
+  "si_fueran_independientes_pct": 7.7,
+  "rescatados_por_huso_pct": 41.7,
+  "rescatados_por_dominio_pct": 9.8
+ },
+ "cohorte": [
+  {
+   "repo": "OSCPU_NutShell",
+   "estrellas": 1569,
+   "api_spdx": "NOASSERTION",
+   "licencia_fichero": "LICENSE",
+   "licencia_bytes": 9726,
+   "licencia_blob12": "8d52bfbe7fcf",
+   "licencia_familia_por_clausula": "MulanPSL-2.0",
+   "clase_verdad": "PERMISIVA",
+   "commits": 1527,
+   "committers": 17,
+   "primer_commit": "2019-02-06",
+   "ultimo_commit": "2026-09-22",
+   "regiones_por_dominio": [
+    "APAC"
+   ],
+   "husos": {
+    "total": 1527,
+    "americas": 12,
+    "europa_africa": 0,
+    "asia_pacifico": 1514,
+    "ciego_utc": 1
+   },
+   "dominios_top": [
+    [
+     "ict.ac.cn",
+     811
+    ],
+    [
+     "outlook.com",
+     423
+    ],
+    [
+     "github.com",
+     167
+    ],
+    [
+     "qq.com",
+     108
+    ],
+    [
+     "mails.ucas.ac.cn",
+     13
+    ],
+    [
+     "gmail.com",
+     2
+    ],
+    [
+     "jiuyang.me",
+     2
+    ],
+    [
+     "mails.ucas.ac.cn”",
+     1
+    ]
+   ],
+   "commits_ciegos_dominio": 700,
+   "commits_no_mapeados_dominio": 3
+  },
+  {
+   "repo": "OpenXiangShan_XiangShan",
+   "estrellas": 7470,
+   "api_spdx": "MulanPSL-2.0",
+   "licencia_fichero": "LICENSE",
+   "licencia_bytes": 9617,
+   "licencia_blob12": "f167963277e8",
+   "licencia_familia_por_clausula": "MulanPSL-2.0",
+   "clase_verdad": "PERMISIVA",
+   "commits": 12690,
+   "committers": 62,
+   "primer_commit": "2019-02-06",
+   "ultimo_commit": "2026-12-15",
+   "regiones_por_dominio": [
+    "APAC"
+   ],
+   "husos": {
+    "total": 12690,
+    "americas": 43,
+    "europa_africa": 15,
+    "asia_pacifico": 12579,
+    "ciego_utc": 53
+   },
+   "dominios_top": [
+    [
+     "github.com",
+     3726
+    ],
+    [
+     "outlook.com",
+     1859
+    ],
+    [
+     "gmail.com",
+     1326
+    ],
+    [
+     "ict.ac.cn",
+     1290
+    ],
+    [
+     "mails.ucas.ac.cn",
+     1135
+    ],
+    [
+     "qq.com",
+     937
+    ],
+    [
+     "users.noreply.github.com",
+     797
+    ],
+    [
+     "bosc.ac.cn",
+     771
+    ]
+   ],
+   "commits_ciegos_dominio": 9299,
+   "commits_no_mapeados_dominio": 966
+  },
+  {
+   "repo": "RoaLogic_RV12",
+   "estrellas": 462,
+   "api_spdx": "NOASSERTION",
+   "licencia_fichero": "LICENSE.md",
+   "licencia_bytes": 7162,
+   "licencia_blob12": "052025a4705c",
+   "licencia_familia_por_clausula": "Non-Commercial License Agreement",
+   "clase_verdad": "NO-COMERCIAL",
+   "commits": 598,
+   "committers": 5,
+   "primer_commit": "2017-01-11",
+   "ultimo_commit": "2025-06-24",
+   "regiones_por_dominio": [],
+   "husos": {
+    "total": 598,
+    "americas": 17,
+    "europa_africa": 581,
+    "asia_pacifico": 0,
+    "ciego_utc": 0
+   },
+   "dominios_top": [
+    [
+     "roalogic.com",
+     524
+    ],
+    [
+     "github.com",
+     41
+    ],
+    [
+     "sphardy.com",
+     31
+    ],
+    [
+     "hotmail.com",
+     2
+    ]
+   ],
+   "commits_ciegos_dominio": 43,
+   "commits_no_mapeados_dominio": 555
+  },
+  {
+   "repo": "SpinalHDL_VexRiscv",
+   "estrellas": 3321,
+   "api_spdx": "MIT",
+   "licencia_fichero": "LICENSE",
+   "licencia_bytes": 1079,
+   "licencia_blob12": "0675e4424ff9",
+   "licencia_familia_por_clausula": "MIT",
+   "clase_verdad": "PERMISIVA",
+   "commits": 1645,
+   "committers": 52,
+   "primer_commit": "2017-03-08",
+   "ultimo_commit": "2026-09-24",
+   "regiones_por_dominio": [
+    "EMEA",
+    "NA"
+   ],
+   "husos": {
+    "total": 1645,
+    "americas": 43,
+    "europa_africa": 1547,
+    "asia_pacifico": 37,
+    "ciego_utc": 18
+   },
+   "dominios_top": [
+    [
+     "gmail.com",
+     1180
+    ],
+    [
+     "hotmail.com",
+     199
+    ],
+    [
+     "github.com",
+     177
+    ],
+    [
+     "xobs.io",
+     8
+    ],
+    [
+     "nimp.co.uk",
+     8
+    ],
+    [
+     "kosagi.com",
+     6
+    ],
+    [
+     "mith.ro",
+     6
+    ],
+    [
+     "antmicro.com",
+     6
+    ]
+   ],
+   "commits_ciegos_dominio": 1562,
+   "commits_no_mapeados_dominio": 67
+  },
+  {
+   "repo": "The-OpenROAD-Project_OpenROAD",
+   "estrellas": 3393,
+   "api_spdx": "BSD-3-Clause",
+   "licencia_fichero": "LICENSE",
+   "licencia_bytes": 1542,
+   "licencia_blob12": "6a5783c72834",
+   "licencia_familia_por_clausula": "BSD-3-Clause",
+   "clase_verdad": "PERMISIVA",
+   "commits": 48448,
+   "committers": 302,
+   "primer_commit": "2019-10-27",
+   "ultimo_commit": "2026-12-15",
+   "regiones_por_dominio": [
+    "APAC",
+    "EMEA",
+    "LATAM",
+    "NA"
+   ],
+   "husos": {
+    "total": 48448,
+    "americas": 27442,
+    "europa_africa": 4758,
+    "asia_pacifico": 1721,
+    "ciego_utc": 14527
+   },
+   "dominios_top": [
+    [
+     "precisioninno.com",
+     13114
+    ],
+    [
+     "github.com",
+     9918
+    ],
+    [
+     "gmail.com",
+     6547
+    ],
+    [
+     "parallaxsw.com",
+     2637
+    ],
+    [
+     "inf.ufrgs.br",
+     2431
+    ],
+    [
+     "aucegypt.edu",
+     2350
+    ],
+    [
+     "eng.ucsd.edu",
+     1269
+    ],
+    [
+     "google.com",
+     1115
+    ]
+   ],
+   "commits_ciegos_dominio": 17400,
+   "commits_no_mapeados_dominio": 7058
+  },
+  {
+   "repo": "Wren6991_Hazard3",
+   "estrellas": 1150,
+   "api_spdx": "Apache-2.0",
+   "licencia_fichero": "LICENSE",
+   "licencia_bytes": 11357,
+   "licencia_blob12": "261eeb9e9f8b",
+   "licencia_familia_por_clausula": "Apache-2.0",
+   "clase_verdad": "PERMISIVA",
+   "commits": 815,
+   "committers": 4,
+   "primer_commit": "2021-05-21",
+   "ultimo_commit": "2026-03-12",
+   "regiones_por_dominio": [
+    "EMEA"
+   ],
+   "husos": {
+    "total": 815,
+    "americas": 22,
+    "europa_africa": 510,
+    "asia_pacifico": 0,
+    "ciego_utc": 283
+   },
+   "dominios_top": [
+    [
+     "gmail.com",
+     799
+    ],
+    [
+     "github.com",
+     9
+    ],
+    [
+     "raspberrypi.org",
+     6
+    ],
+    [
+     "whitequark.org",
+     1
+    ]
+   ],
+   "commits_ciegos_dominio": 808,
+   "commits_no_mapeados_dominio": 1
+  },
+  {
+   "repo": "XUANTIE-RV_riscv-aosp",
+   "estrellas": 482,
+   "api_spdx": "Apache-2.0",
+   "licencia_fichero": "LICENSE",
+   "licencia_bytes": 11541,
+   "licencia_blob12": "30a9c02a798f",
+   "licencia_familia_por_clausula": "Apache-2.0",
+   "clase_verdad": "PERMISIVA",
+   "commits": 4,
+   "committers": 3,
+   "primer_commit": "2023-07-27",
+   "ultimo_commit": "2026-08-13",
+   "regiones_por_dominio": [
+    "APAC"
+   ],
+   "husos": {
+    "total": 4,
+    "americas": 0,
+    "europa_africa": 0,
+    "asia_pacifico": 4,
+    "ciego_utc": 0
+   },
+   "dominios_top": [
+    [
+     "github.com",
+     2
+    ],
+    [
+     "linux.alibaba.com",
+     1
+    ],
+    [
+     "alibaba-inc.com",
+     1
+    ]
+   ],
+   "commits_ciegos_dominio": 2,
+   "commits_no_mapeados_dominio": 0
+  },
+  {
+   "repo": "YosysHQ_picorv32",
+   "estrellas": 4397,
+   "api_spdx": "ISC",
+   "licencia_fichero": "COPYING",
+   "licencia_bytes": 777,
+   "licencia_blob12": "3027e19c5c11",
+   "licencia_familia_por_clausula": "ISC",
+   "clase_verdad": "PERMISIVA",
+   "commits": 614,
+   "committers": 32,
+   "primer_commit": "2015-06-06",
+   "ultimo_commit": "2026-09-07",
+   "regiones_por_dominio": [
+    "EMEA"
+   ],
+   "husos": {
+    "total": 614,
+    "americas": 49,
+    "europa_africa": 546,
+    "asia_pacifico": 12,
+    "ciego_utc": 7
+   },
+   "dominios_top": [
+    [
+     "clifford.at",
+     443
+    ],
+    [
+     "github.com",
+     65
+    ],
+    [
+     "gmail.com",
+     34
+    ],
+    [
+     "yahoo.com",
+     17
+    ],
+    [
+     "pobox.com",
+     14
+    ],
+    [
+     "users.noreply.github.com",
+     7
+    ],
+    [
+     "steffenvogel.de",
+     6
+    ],
+    [
+     "symbioticeda.com",
+     5
+    ]
+   ],
+   "commits_ciegos_dominio": 138,
+   "commits_no_mapeados_dominio": 32
+  },
+  {
+   "repo": "YosysHQ_yosys",
+   "estrellas": 4983,
+   "api_spdx": "ISC",
+   "licencia_fichero": "COPYING",
+   "licencia_bytes": 777,
+   "licencia_blob12": "a3ca45b42e35",
+   "licencia_familia_por_clausula": "ISC",
+   "clase_verdad": "PERMISIVA",
+   "commits": 18801,
+   "committers": 350,
+   "primer_commit": "2013-01-05",
+   "ultimo_commit": "2026-12-14",
+   "regiones_por_dominio": [
+    "EMEA",
+    "NA"
+   ],
+   "husos": {
+    "total": 18801,
+    "americas": 4533,
+    "europa_africa": 10726,
+    "asia_pacifico": 1064,
+    "ciego_utc": 2478
+   },
+   "dominios_top": [
+    [
+     "clifford.at",
+     3824
+    ],
+    [
+     "github.com",
+     3065
+    ],
+    [
+     "fpgeh.com",
+     2812
+    ],
+    [
+     "gmail.com",
+     2422
+    ],
+    [
+     "users.noreply.github.com",
+     1510
+    ],
+    [
+     "tywoniak.eu",
+     843
+    ],
+    [
+     "0x04.net",
+     550
+    ],
+    [
+     "whitequark.org",
+     415
+    ]
+   ],
+   "commits_ciegos_dominio": 7023,
+   "commits_no_mapeados_dominio": 7345
+  },
+  {
+   "repo": "black-parrot_black-parrot",
+   "estrellas": 858,
+   "api_spdx": "BSD-3-Clause",
+   "licencia_fichero": "LICENSE",
+   "licencia_bytes": 1527,
+   "licencia_blob12": "2e256a9aa253",
+   "licencia_familia_por_clausula": "BSD-3-Clause",
+   "clase_verdad": "PERMISIVA",
+   "commits": 4067,
+   "committers": 25,
+   "primer_commit": "2018-09-17",
+   "ultimo_commit": "2026-12-10",
+   "regiones_por_dominio": [
+    "NA"
+   ],
+   "husos": {
+    "total": 4067,
+    "americas": 4048,
+    "europa_africa": 9,
+    "asia_pacifico": 6,
+    "ciego_utc": 4
+   },
+   "dominios_top": [
+    [
+     "cs.washington.edu",
+     1980
+    ],
+    [
+     "gmail.com",
+     1173
+    ],
+    [
+     "github.com",
+     752
+    ],
+    [
+     "uw.edu",
+     101
+    ],
+    [
+     "bu.edu",
+     38
+    ],
+    [
+     "outlook.com",
+     11
+    ],
+    [
+     "users.noreply.github.com",
+     6
+    ],
+    [
+     "mpsharp.com",
+     2
+    ]
+   ],
+   "commits_ciegos_dominio": 1942,
+   "commits_no_mapeados_dominio": 6
+  },
+  {
+   "repo": "chipsalliance_Cores-VeeR-EH1",
+   "estrellas": 985,
+   "api_spdx": "Apache-2.0",
+   "licencia_fichero": "LICENSE",
+   "licencia_bytes": 9119,
+   "licencia_blob12": "4b24f09c7c75",
+   "licencia_familia_por_clausula": "Apache-2.0",
+   "clase_verdad": "PERMISIVA",
+   "commits": 130,
+   "committers": 15,
+   "primer_commit": "2019-06-01",
+   "ultimo_commit": "2026-07-16",
+   "regiones_por_dominio": [
+    "EMEA",
+    "NA"
+   ],
+   "husos": {
+    "total": 130,
+    "americas": 102,
+    "europa_africa": 28,
+    "asia_pacifico": 0,
+    "ciego_utc": 0
+   },
+   "dominios_top": [
+    [
+     "wdc.com",
+     55
+    ],
+    [
+     "github.com",
+     44
+    ],
+    [
+     "antmicro.com",
+     11
+    ],
+    [
+     "gmail.com",
+     9
+    ],
+    [
+     "aldec.com.pl",
+     5
+    ],
+    [
+     "users.noreply.github.com",
+     4
+    ],
+    [
+     "macki.gliwice.aldec.corp",
+     2
+    ]
+   ],
+   "commits_ciegos_dominio": 57,
+   "commits_no_mapeados_dominio": 13
+  },
+  {
+   "repo": "chipsalliance_rocket-chip",
+   "estrellas": 3925,
+   "api_spdx": "NOASSERTION",
+   "licencia_fichero": "LICENSE.Berkeley",
+   "licencia_bytes": 1403,
+   "licencia_blob12": "7cff15e402df",
+   "licencia_familia_por_clausula": "BSD-3-Clause + Apache-2.0 (SiFive) + chisel-jtag",
+   "clase_verdad": "PERMISIVA",
+   "commits": 9100,
+   "committers": 155,
+   "primer_commit": "2011-10-25",
+   "ultimo_commit": "2026-11-24",
+   "regiones_por_dominio": [
+    "APAC",
+    "NA"
+   ],
+   "husos": {
+    "total": 9100,
+    "americas": 8628,
+    "europa_africa": 52,
+    "asia_pacifico": 253,
+    "ciego_utc": 167
+   },
+   "dominios_top": [
+    [
+     "sifive.com",
+     3108
+    ],
+    [
+     "github.com",
+     1886
+    ],
+    [
+     "eecs.berkeley.edu",
+     1195
+    ],
+    [
+     "gmail.com",
+     1049
+    ],
+    [
+     "cs.berkeley.edu",
+     892
+    ],
+    [
+     "berkeley.edu",
+     381
+    ],
+    [
+     "s144.millennium.berkeley.edu",
+     226
+    ],
+    [
+     "jiuyang.me",
+     103
+    ]
+   ],
+   "commits_ciegos_dominio": 3000,
+   "commits_no_mapeados_dominio": 517
+  },
+  {
+   "repo": "darklife_darkriscv",
+   "estrellas": 2652,
+   "api_spdx": "BSD-3-Clause",
+   "licencia_fichero": "LICENSE",
+   "licencia_bytes": 1517,
+   "licencia_blob12": "7ef702159481",
+   "licencia_familia_por_clausula": "BSD-3-Clause",
+   "clase_verdad": "PERMISIVA",
+   "commits": 494,
+   "committers": 25,
+   "primer_commit": "2018-08-19",
+   "ultimo_commit": "2026-12-09",
+   "regiones_por_dominio": [
+    "EMEA"
+   ],
+   "husos": {
+    "total": 494,
+    "americas": 412,
+    "europa_africa": 54,
+    "asia_pacifico": 4,
+    "ciego_utc": 24
+   },
+   "dominios_top": [
+    [
+     "darklife.org",
+     240
+    ],
+    [
+     "github.com",
+     128
+    ],
+    [
+     "gmail.com",
+     34
+    ],
+    [
+     "zmeiresearch.bg",
+     15
+    ],
+    [
+     "zylin.com",
+     5
+    ],
+    [
+     "atos.net",
+     4
+    ],
+    [
+     "dabui.de",
+     4
+    ],
+    [
+     "users.noreply.github.com",
+     3
+    ]
+   ],
+   "commits_ciegos_dominio": 220,
+   "commits_no_mapeados_dominio": 259
+  },
+  {
+   "repo": "efabless_caravel",
+   "estrellas": 426,
+   "api_spdx": "Apache-2.0",
+   "licencia_fichero": "LICENSE",
+   "licencia_bytes": 11357,
+   "licencia_blob12": "261eeb9e9f8b",
+   "licencia_familia_por_clausula": "Apache-2.0",
+   "clase_verdad": "PERMISIVA",
+   "commits": 1607,
+   "committers": 17,
+   "primer_commit": "2021-10-07",
+   "ultimo_commit": "2024-11-04",
+   "regiones_por_dominio": [
+    "EMEA",
+    "NA"
+   ],
+   "husos": {
+    "total": 1607,
+    "americas": 1205,
+    "europa_africa": 283,
+    "asia_pacifico": 4,
+    "ciego_utc": 115
+   },
+   "dominios_top": [
+    [
+     "efabless.com",
+     574
+    ],
+    [
+     "github.com",
+     361
+    ],
+    [
+     "opencircuitdesign.com",
+     212
+    ],
+    [
+     "aucegypt.edu",
+     172
+    ],
+    [
+     "gmail.com",
+     162
+    ],
+    [
+     "example.org",
+     113
+    ],
+    [
+     "ciic.c.catx-ext-efabless.internal",
+     6
+    ],
+    [
+     "donn.website",
+     3
+    ]
+   ],
+   "commits_ciegos_dominio": 636,
+   "commits_no_mapeados_dominio": 13
+  },
+  {
+   "repo": "lowRISC_ibex",
+   "estrellas": 2229,
+   "api_spdx": "Apache-2.0",
+   "licencia_fichero": "LICENSE",
+   "licencia_bytes": 11358,
+   "licencia_blob12": "d64569567334",
+   "licencia_familia_por_clausula": "Apache-2.0",
+   "clase_verdad": "PERMISIVA",
+   "commits": 3083,
+   "committers": 66,
+   "primer_commit": "2015-04-01",
+   "ultimo_commit": "2026-12-14",
+   "regiones_por_dominio": [
+    "EMEA",
+    "NA"
+   ],
+   "husos": {
+    "total": 3083,
+    "americas": 235,
+    "europa_africa": 1930,
+    "asia_pacifico": 0,
+    "ciego_utc": 918
+   },
+   "dominios_top": [
+    [
+     "gmail.com",
+     790
+    ],
+    [
+     "lowrisc.org",
+     756
+    ],
+    [
+     "users.noreply.github.com",
+     399
+    ],
+    [
+     "philipp-wagner.com",
+     328
+    ],
+    [
+     "gregchadwick.co.uk",
+     225
+    ],
+    [
+     "svenstucki.ch",
+     159
+    ],
+    [
+     "github.com",
+     156
+    ],
+    [
+     "maipo.ee.ethz.ch",
+     86
+    ]
+   ],
+   "commits_ciegos_dominio": 1347,
+   "commits_no_mapeados_dominio": 416
+  },
+  {
+   "repo": "lowRISC_opentitan",
+   "estrellas": 3852,
+   "api_spdx": "Apache-2.0",
+   "licencia_fichero": "LICENSE",
+   "licencia_bytes": 11358,
+   "licencia_blob12": "d64569567334",
+   "licencia_familia_por_clausula": "Apache-2.0",
+   "clase_verdad": "PERMISIVA",
+   "commits": 33648,
+   "committers": 89,
+   "primer_commit": "2019-08-31",
+   "ultimo_commit": "2026-12-15",
+   "regiones_por_dominio": [
+    "EMEA",
+    "NA"
+   ],
+   "husos": {
+    "total": 33648,
+    "americas": 15151,
+    "europa_africa": 8898,
+    "asia_pacifico": 39,
+    "ciego_utc": 9560
+   },
+   "dominios_top": [
+    [
+     "gmail.com",
+     8155
+    ],
+    [
+     "users.noreply.github.com",
+     7304
+    ],
+    [
+     "lowrisc.org",
+     7267
+    ],
+    [
+     "google.com",
+     5945
+    ],
+    [
+     "opentitan.org",
+     1302
+    ],
+    [
+     "akurth.net",
+     974
+    ],
+    [
+     "philipp-wagner.com",
+     965
+    ],
+    [
+     "rivosinc.com",
+     362
+    ]
+   ],
+   "commits_ciegos_dominio": 16761,
+   "commits_no_mapeados_dominio": 2955
+  },
+  {
+   "repo": "olofk_serv",
+   "estrellas": 1943,
+   "api_spdx": "ISC",
+   "licencia_fichero": "LICENSE",
+   "licencia_bytes": 740,
+   "licencia_blob12": "8572ea025a82",
+   "licencia_familia_por_clausula": "ISC",
+   "clase_verdad": "PERMISIVA",
+   "commits": 493,
+   "committers": 2,
+   "primer_commit": "2018-10-23",
+   "ultimo_commit": "2026-08-25",
+   "regiones_por_dominio": [],
+   "husos": {
+    "total": 493,
+    "americas": 0,
+    "europa_africa": 469,
+    "asia_pacifico": 0,
+    "ciego_utc": 24
+   },
+   "dominios_top": [
+    [
+     "gmail.com",
+     480
+    ],
+    [
+     "github.com",
+     13
+    ]
+   ],
+   "commits_ciegos_dominio": 493,
+   "commits_no_mapeados_dominio": 0
+  },
+  {
+   "repo": "openhwfoundation_cv32e40p",
+   "estrellas": 1344,
+   "api_spdx": "NOASSERTION",
+   "licencia_fichero": "LICENSE",
+   "licencia_bytes": 10329,
+   "licencia_blob12": "18e4f67692a9",
+   "licencia_familia_por_clausula": "Solderpad SHL v0.51",
+   "clase_verdad": "PERMISIVA",
+   "commits": 2415,
+   "committers": 69,
+   "primer_commit": "2015-04-01",
+   "ultimo_commit": "2026-10-12",
+   "regiones_por_dominio": [
+    "EMEA",
+    "NA"
+   ],
+   "husos": {
+    "total": 2415,
+    "americas": 250,
+    "europa_africa": 1972,
+    "asia_pacifico": 112,
+    "ciego_utc": 81
+   },
+   "dominios_top": [
+    [
+     "github.com",
+     530
+    ],
+    [
+     "dolphin.fr",
+     379
+    ],
+    [
+     "larain6.ee.ethz.ch",
+     235
+    ],
+    [
+     "gmail.com",
+     204
+    ],
+    [
+     "silabs.com",
+     195
+    ],
+    [
+     "svenstucki.ch",
+     159
+    ],
+    [
+     "users.noreply.github.com",
+     153
+    ],
+    [
+     "iis.ee.ethz.ch",
+     152
+    ]
+   ],
+   "commits_ciegos_dominio": 946,
+   "commits_no_mapeados_dominio": 233
+  },
+  {
+   "repo": "openhwfoundation_cva6",
+   "estrellas": 3247,
+   "api_spdx": "NOASSERTION",
+   "licencia_fichero": "LICENSE",
+   "licencia_bytes": 10397,
+   "licencia_blob12": "3a2b87e2d69e",
+   "licencia_familia_por_clausula": "Solderpad SHL v0.51",
+   "clase_verdad": "PERMISIVA",
+   "commits": 8247,
+   "committers": 88,
+   "primer_commit": "2017-03-18",
+   "ultimo_commit": "2026-12-14",
+   "regiones_por_dominio": [
+    "EMEA",
+    "NA"
+   ],
+   "husos": {
+    "total": 8247,
+    "americas": 2756,
+    "europa_africa": 5331,
+    "asia_pacifico": 70,
+    "ciego_utc": 90
+   },
+   "dominios_top": [
+    [
+     "github.com",
+     3043
+    ],
+    [
+     "silabs.com",
+     1262
+    ],
+    [
+     "iis.ee.ethz.ch",
+     1064
+    ],
+    [
+     "thalesgroup.com",
+     871
+    ],
+    [
+     "be4web.net",
+     726
+    ],
+    [
+     "openhwgroup.org",
+     678
+    ],
+    [
+     "external.thalesgroup.com",
+     146
+    ],
+    [
+     "imperas.com",
+     71
+    ]
+   ],
+   "commits_ciegos_dominio": 3767,
+   "commits_no_mapeados_dominio": 1245
+  },
+  {
+   "repo": "openhwfoundation_cvfpu",
+   "estrellas": 664,
+   "api_spdx": "Apache-2.0",
+   "licencia_fichero": "LICENSE.solderpad",
+   "licencia_bytes": 10396,
+   "licencia_blob12": "5ca76ba6b9ba",
+   "licencia_familia_por_clausula": "Solderpad SHL v0.51",
+   "clase_verdad": "PERMISIVA",
+   "commits": 338,
+   "committers": 25,
+   "primer_commit": "2018-04-17",
+   "ultimo_commit": "2026-12-10",
+   "regiones_por_dominio": [
+    "EMEA"
+   ],
+   "husos": {
+    "total": 338,
+    "americas": 16,
+    "europa_africa": 302,
+    "asia_pacifico": 5,
+    "ciego_utc": 15
+   },
+   "dominios_top": [
+    [
+     "iis.ee.ethz.ch",
+     211
+    ],
+    [
+     "github.com",
+     75
+    ],
+    [
+     "eclipse-foundation.org",
+     14
+    ],
+    [
+     "axelera.ai",
+     9
+    ],
+    [
+     "users.noreply.github.com",
+     7
+    ],
+    [
+     "gmail.com",
+     5
+    ],
+    [
+     "greenwaves-technologies.com",
+     3
+    ],
+    [
+     "bsc.es",
+     3
+    ]
+   ],
+   "commits_ciegos_dominio": 101,
+   "commits_no_mapeados_dominio": 23
+  },
+  {
+   "repo": "openhwfoundation_cvw",
+   "estrellas": 684,
+   "api_spdx": "NOASSERTION",
+   "licencia_fichero": "LICENSE",
+   "licencia_bytes": 741,
+   "licencia_blob12": "1e90cebf366e",
+   "licencia_familia_por_clausula": "SPDX stub: Apache-2.0 WITH SHL-2.1",
+   "clase_verdad": "PERMISIVA",
+   "commits": 12769,
+   "committers": 101,
+   "primer_commit": "2021-01-14",
+   "ultimo_commit": "2026-12-10",
+   "regiones_por_dominio": [
+    "NA"
+   ],
+   "husos": {
+    "total": 12769,
+    "americas": 11370,
+    "europa_africa": 68,
+    "asia_pacifico": 28,
+    "ciego_utc": 1303
+   },
+   "dominios_top": [
+    [
+     "hmc.edu",
+     4616
+    ],
+    [
+     "gmail.com",
+     4393
+    ],
+    [
+     "github.com",
+     1906
+    ],
+    [
+     "okstate.edu",
+     334
+    ],
+    [
+     "us.af.mil",
+     300
+    ],
+    [
+     "protonmail.com",
+     270
+    ],
+    [
+     "g.hmc.edu",
+     259
+    ],
+    [
+     "yahoo.com",
+     180
+    ]
+   ],
+   "commits_ciegos_dominio": 6861,
+   "commits_no_mapeados_dominio": 658
+  },
+  {
+   "repo": "pulp-platform_ara",
+   "estrellas": 583,
+   "api_spdx": "NOASSERTION",
+   "licencia_fichero": "LICENSE",
+   "licencia_bytes": 10234,
+   "licencia_blob12": "c4080d7f7ea8",
+   "licencia_familia_por_clausula": "Solderpad SHL v0.51",
+   "clase_verdad": "PERMISIVA",
+   "commits": 1865,
+   "committers": 6,
+   "primer_commit": "2021-03-09",
+   "ultimo_commit": "2026-12-04",
+   "regiones_por_dominio": [
+    "EMEA"
+   ],
+   "husos": {
+    "total": 1865,
+    "americas": 5,
+    "europa_africa": 1860,
+    "asia_pacifico": 0,
+    "ciego_utc": 0
+   },
+   "dominios_top": [
+    [
+     "iis.ee.ethz.ch",
+     1788
+    ],
+    [
+     "github.com",
+     53
+    ],
+    [
+     "users.noreply.github.com",
+     19
+    ],
+    [
+     "gmail.com",
+     5
+    ]
+   ],
+   "commits_ciegos_dominio": 77,
+   "commits_no_mapeados_dominio": 0
+  },
+  {
+   "repo": "pulp-platform_pulpino",
+   "estrellas": 1080,
+   "api_spdx": "NOASSERTION",
+   "licencia_fichero": "LICENSE",
+   "licencia_bytes": 10397,
+   "licencia_blob12": "3a2b87e2d69e",
+   "licencia_familia_por_clausula": "Solderpad SHL v0.51",
+   "clase_verdad": "PERMISIVA",
+   "commits": 801,
+   "committers": 23,
+   "primer_commit": "2015-08-07",
+   "ultimo_commit": "2019-05-29",
+   "regiones_por_dominio": [
+    "EMEA"
+   ],
+   "husos": {
+    "total": 801,
+    "americas": 0,
+    "europa_africa": 801,
+    "asia_pacifico": 0,
+    "ciego_utc": 0
+   },
+   "dominios_top": [
+    [
+     "gmail.com",
+     366
+    ],
+    [
+     "be4web.net",
+     155
+    ],
+    [
+     "maipo.ee.ethz.ch",
+     112
+    ],
+    [
+     "iis.ee.ethz.ch",
+     88
+    ],
+    [
+     "masegn.ee.ethz.ch",
+     28
+    ],
+    [
+     "svenstucki.ch",
+     17
+    ],
+    [
+     "unibo.it",
+     6
+    ],
+    [
+     "iis.ethz.ch",
+     6
+    ]
+   ],
+   "commits_ciegos_dominio": 371,
+   "commits_no_mapeados_dominio": 185
+  },
+  {
+   "repo": "riscv-software-src_opensbi",
+   "estrellas": 1578,
+   "api_spdx": "NOASSERTION",
+   "licencia_fichero": "COPYING.BSD",
+   "licencia_bytes": 1396,
+   "licencia_blob12": "26972c8a46f0",
+   "licencia_familia_por_clausula": "BSD-2-Clause",
+   "clase_verdad": "PERMISIVA",
+   "commits": 2343,
+   "committers": 8,
+   "primer_commit": "2018-12-11",
+   "ultimo_commit": "2026-12-14",
+   "regiones_por_dominio": [
+    "APAC",
+    "NA"
+   ],
+   "husos": {
+    "total": 2343,
+    "americas": 22,
+    "europa_africa": 0,
+    "asia_pacifico": 2321,
+    "ciego_utc": 0
+   },
+   "dominios_top": [
+    [
+     "brainfault.org",
+     2256
+    ],
+    [
+     "wdc.com",
+     69
+    ],
+    [
+     "gmail.com",
+     8
+    ],
+    [
+     "github.com",
+     5
+    ],
+    [
+     "hu-anuppate-blr.qualcomm.com",
+     4
+    ],
+    [
+     "alistair23.me",
+     1
+    ]
+   ],
+   "commits_ciegos_dominio": 13,
+   "commits_no_mapeados_dominio": 2257
+  },
+  {
+   "repo": "riscv_riscv-isa-manual",
+   "estrellas": 4920,
+   "api_spdx": "CC-BY-4.0",
+   "licencia_fichero": "LICENSE",
+   "licencia_bytes": 18653,
+   "licencia_blob12": "2d196534c03e",
+   "licencia_familia_por_clausula": "CC-BY-4.0",
+   "clase_verdad": "PERMISIVA-DOC",
+   "commits": 4756,
+   "committers": 84,
+   "primer_commit": "2017-02-01",
+   "ultimo_commit": "2026-12-14",
+   "regiones_por_dominio": [
+    "EMEA",
+    "NA"
+   ],
+   "husos": {
+    "total": 4756,
+    "americas": 4432,
+    "europa_africa": 79,
+    "asia_pacifico": 58,
+    "ciego_utc": 187
+   },
+   "dominios_top": [
+    [
+     "github.com",
+     1670
+    ],
+    [
+     "riscv.org",
+     1455
+    ],
+    [
+     "sifive.com",
+     1016
+    ],
+    [
+     "gmail.com",
+     242
+    ],
+    [
+     "eecs.berkeley.edu",
+     156
+    ],
+    [
+     "rivosinc.com",
+     39
+    ],
+    [
+     "qti.qualcomm.com",
+     39
+    ],
+    [
+     "nvidia.com",
+     15
+    ]
+   ],
+   "commits_ciegos_dominio": 3381,
+   "commits_no_mapeados_dominio": 132
+  },
+  {
+   "repo": "riscv_sail-riscv",
+   "estrellas": 829,
+   "api_spdx": "NOASSERTION",
+   "licencia_fichero": "LICENCE",
+   "licencia_bytes": 3363,
+   "licencia_blob12": "9e69defbd704",
+   "licencia_familia_por_clausula": "BSD-2-Clause (preambulo propio, fichero 'LICENCE')",
+   "clase_verdad": "PERMISIVA",
+   "commits": 2220,
+   "committers": 43,
+   "primer_commit": "2018-01-19",
+   "ultimo_commit": "2026-12-11",
+   "regiones_por_dominio": [
+    "EMEA",
+    "NA"
+   ],
+   "husos": {
+    "total": 2220,
+    "americas": 685,
+    "europa_africa": 415,
+    "asia_pacifico": 10,
+    "ciego_utc": 1110
+   },
+   "dominios_top": [
+    [
+     "github.com",
+     1102
+    ],
+    [
+     "gmail.com",
+     564
+    ],
+    [
+     "cam.ac.uk",
+     159
+    ],
+    [
+     "cl.cam.ac.uk",
+     123
+    ],
+    [
+     "riscv.org",
+     62
+    ],
+    [
+     "ed.ac.uk",
+     60
+    ],
+    [
+     "vrull.eu",
+     24
+    ],
+    [
+     "codasip.com",
+     24
+    ]
+   ],
+   "commits_ciegos_dominio": 1737,
+   "commits_no_mapeados_dominio": 125
+  },
+  {
+   "repo": "stnolting_neorv32",
+   "estrellas": 2335,
+   "api_spdx": "BSD-3-Clause",
+   "licencia_fichero": "LICENSE",
+   "licencia_bytes": 1565,
+   "licencia_blob12": "c3b08050705c",
+   "licencia_familia_por_clausula": "BSD-3-Clause",
+   "clase_verdad": "PERMISIVA",
+   "commits": 11257,
+   "committers": 75,
+   "primer_commit": "2020-06-23",
+   "ultimo_commit": "2026-12-14",
+   "regiones_por_dominio": [
+    "EMEA"
+   ],
+   "husos": {
+    "total": 11257,
+    "americas": 44,
+    "europa_africa": 11134,
+    "asia_pacifico": 15,
+    "ciego_utc": 64
+   },
+   "dominios_top": [
+    [
+     "gmail.com",
+     6821
+    ],
+    [
+     "users.noreply.github.com",
+     2717
+    ],
+    [
+     "github.com",
+     1290
+    ],
+    [
+     "ehu.eus",
+     179
+    ],
+    [
+     "web.de",
+     56
+    ],
+    [
+     "emb4fun.de",
+     29
+    ],
+    [
+     "pajak.ing",
+     29
+    ],
+    [
+     "skyworksinc.com",
+     18
+    ]
+   ],
+   "commits_ciegos_dominio": 10844,
+   "commits_no_mapeados_dominio": 178
+  },
+  {
+   "repo": "syntacore_scr1",
+   "estrellas": 1020,
+   "api_spdx": "NOASSERTION",
+   "licencia_fichero": "LICENSE",
+   "licencia_bytes": 2754,
+   "licencia_blob12": "0d753adcbcb2",
+   "licencia_familia_por_clausula": "Solderpad SHL v2.0 ('Licence')",
+   "clase_verdad": "PERMISIVA",
+   "commits": 68,
+   "committers": 10,
+   "primer_commit": "2017-05-09",
+   "ultimo_commit": "2026-11-26",
+   "regiones_por_dominio": [
+    "EMEA"
+   ],
+   "husos": {
+    "total": 68,
+    "americas": 1,
+    "europa_africa": 67,
+    "asia_pacifico": 0,
+    "ciego_utc": 0
+   },
+   "dominios_top": [
+    [
+     "syntacore.com",
+     56
+    ],
+    [
+     "github.com",
+     5
+    ],
+    [
+     "milandr.ru",
+     3
+    ],
+    [
+     "ic-design.ru",
+     1
+    ],
+    [
+     "st.com",
+     1
+    ],
+    [
+     "yadro.com",
+     1
+    ],
+    [
+     "wsnyder.org",
+     1
+    ]
+   ],
+   "commits_ciegos_dominio": 5,
+   "commits_no_mapeados_dominio": 62
+  },
+  {
+   "repo": "ucb-bar_chipyard",
+   "estrellas": 2496,
+   "api_spdx": "BSD-3-Clause",
+   "licencia_fichero": "LICENSE",
+   "licencia_bytes": 1566,
+   "licencia_blob12": "251d54f64481",
+   "licencia_familia_por_clausula": "BSD-3-Clause",
+   "clase_verdad": "PERMISIVA",
+   "commits": 5688,
+   "committers": 104,
+   "primer_commit": "2016-10-21",
+   "ultimo_commit": "2026-11-10",
+   "regiones_por_dominio": [
+    "NA"
+   ],
+   "husos": {
+    "total": 5688,
+    "americas": 5259,
+    "europa_africa": 36,
+    "asia_pacifico": 35,
+    "ciego_utc": 358
+   },
+   "dominios_top": [
+    [
+     "berkeley.edu",
+     1803
+    ],
+    [
+     "github.com",
+     1570
+    ],
+    [
+     "gmail.com",
+     1522
+    ],
+    [
+     "eecs.berkeley.edu",
+     357
+    ],
+    [
+     "users.noreply.github.com",
+     100
+    ],
+    [
+     "a6.millennium.berkeley.edu",
+     95
+    ],
+    [
+     "qrhino.com",
+     65
+    ],
+    [
+     "outlook.com",
+     55
+    ]
+   ],
+   "commits_ciegos_dominio": 3251,
+   "commits_no_mapeados_dominio": 169
+  },
+  {
+   "repo": "verilator_verilator",
+   "estrellas": 4173,
+   "api_spdx": "NOASSERTION",
+   "licencia_fichero": "LICENSE",
+   "licencia_bytes": 42098,
+   "licencia_blob12": "513d1c01fe5b",
+   "licencia_familia_por_clausula": "LGPL-3.0",
+   "clase_verdad": "COPYLEFT-DEBIL",
+   "commits": 11497,
+   "committers": 17,
+   "primer_commit": "2006-08-26",
+   "ultimo_commit": "2026-12-14",
+   "regiones_por_dominio": [
+    "EMEA",
+    "NA"
+   ],
+   "husos": {
+    "total": 11497,
+    "americas": 9220,
+    "europa_africa": 1267,
+    "asia_pacifico": 114,
+    "ciego_utc": 896
+   },
+   "dominios_top": [
+    [
+     "wsnyder.org",
+     7179
+    ],
+    [
+     "github.com",
+     3216
+    ],
+    [
+     "gmail.com",
+     550
+    ],
+    [
+     "tenstorrent.com",
+     312
+    ],
+    [
+     "example.com",
+     191
+    ],
+    [
+     "users.noreply.github.com",
+     35
+    ],
+    [
+     "antmicro.com",
+     5
+    ],
+    [
+     "hudson-trading.com",
+     4
+    ]
+   ],
+   "commits_ciegos_dominio": 3992,
+   "commits_no_mapeados_dominio": 7192
+  }
+ ],
+ "identidades_sin_arroba": [
+  {
+   "repo": "darklife_darkriscv",
+   "identidad": "marcelo at darklife.org",
+   "commits": 52
+  },
+  {
+   "repo": "openhwfoundation_cvw",
+   "identidad": "james stine",
+   "commits": 4
+  },
+  {
+   "repo": "stnolting_neorv32",
+   "identidad": "github.com/moreofus",
+   "commits": 7
+  }
+ ]
+}

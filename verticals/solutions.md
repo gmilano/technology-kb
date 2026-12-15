@@ -1756,3 +1756,27 @@ Medido, y es lo que lo vuelve un riesgo de entrega y no una curiosidad:
 | `nephio-project/docs` | **No como software** | CC-BY-4.0: licencia de contenido |
 | `srsran/srsRAN_Project` | **No** | AGPL-3.0 |
 | `o-ran-sc/sim-ns3-o-ran-e2` | **No** | **GPL-2.0**, y 🔴 un `grep` de familia de licencia lo clasifica como **MIT** (§329). El simulador E2 más usado del plano es copyleft fuerte |
+
+## Añadido pase 48 (2026-12-15) — **plataformas verticales de silicio abierto: lo que ya opera un equipo y se puede envolver con una capa agéntica**
+
+> Mismo criterio que el resto del fichero: **plataformas reales y funcionales**, no *frameworks*
+> vacíos. Aquí el equivalente de «Odoo para ERP» es **un flujo RTL-a-GDS que ya hace *tape-out*
+> de verdad**. Todas verificadas el **2026-12-15** por `git ls-remote` + `ls-tree` + `cat-file`.
+
+| Plataforma | Repo | Licencia **por bytes** | ★ | Actividad | Qué opera ya · dónde encaja un agente encima |
+|---|---|---|---|---|---|
+| **OpenROAD** — flujo físico completo RTL→GDSII, sin intervención humana | `github.com/The-OpenROAD-Project/OpenROAD` | **BSD-3-Clause** (1.542 B) | 3.393 | **48.448 commits · 303 *committers* · commit de hoy** | El Odoo de este vertical: **ya hace el trabajo entero**. El agente va en **la exploración del espacio de parámetros** (*floorplan*, *utilization*, *clock period*), no en sustituir el motor |
+| **OpenROAD-flow-scripts (ORFS)** — el flujo de referencia y sus *recipes* | `github.com/The-OpenROAD-Project/OpenROAD-flow-scripts` | **BSD-3-Clause**, 🔴 en `LICENSE_BUILD_RUN_SCRIPTS` (2.030 B) y **ACOTADA POR ÁMBITO** | — | **12.653 commits · 144 *committers* · commit de hoy** | Donde viven los diseños y plataformas de prueba. 🔴 **Lista de materiales de licencias obligatoria antes de prometer nada: trae designs vendorizados con licencia propia, incluido un `XiangShan-MulanPSL-2.0.txt`** |
+| **Chipyard** — integración de SoC: núcleo + periféricos + simulación + FPGA | `github.com/ucb-bar/chipyard` | **BSD-3-Clause** (1.566 B) | 2.496 | 5.688 commits · 104 *committers* | La plataforma de integración real de Berkeley. El agente encaja en **generar y barrer configuraciones**, que es su punto de dolor declarado |
+| **OpenTitan** — raíz de confianza en silicio, con su *toolchain* de verificación | `github.com/lowRISC/opentitan` | **Apache-2.0** (11.358 B) | 3.852 | **33.648 commits**, commit de hoy | Plataforma de seguridad que ya gobiernan equipos reales. Encaje agéntico: **triage de regresiones de verificación**, no diseño |
+| **NEORV32** — SoC embebido completo, de cero a FPGA | `github.com/stnolting/neorv32` | **BSD-3-Clause** (1.565 B) | 2.335 | 11.257 commits · 75 *committers* | El camino más corto a un *target* funcionando. Ideal como **plataforma de demostración en un *discovery*** |
+| **Caravel** — *harness* de SoC para lanzar a fundición (shuttle) | `github.com/efabless/caravel` | **Apache-2.0** (11.357 B / `261eeb9e9f8b`) | 426 | 🔴 **último commit 2024-11-04** | ⚠️ **Se lista con aviso**: fue la vía estándar al *tape-out* abierto, y **lleva más de un año sin commits**. No apoyar un compromiso de entrega sobre él sin verificar el estado de su patrocinador |
+
+🔴 **Y la plataforma que NO se lista como verticalizable, con su razón:** `RoaLogic/RV12` (462★)
+aparece en cualquier censo «RISC-V» y **su licencia es un «Non-Commercial License Agreement»**.
+**No es una plataforma de partida: es un riesgo contractual con 462 estrellas.**
+
+🥇 **El criterio de este vertical, dicho sin adornos:** *en silicio abierto la plataforma de
+partida es el FLUJO, no el núcleo. Hay doce núcleos permisivos listos y un solo flujo que
+realmente cierra de RTL a GDS — y su licencia está acotada por ámbito, así que lo primero de
+cualquier engagement es la lista de materiales de licencias, no la elección de núcleo.*

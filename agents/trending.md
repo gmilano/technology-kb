@@ -4,6 +4,54 @@ region: Global
 updated: 2026-12-15
 ---
 
+## 2026-12-15 (pase 48) — **el silicio abierto: la capa de abajo tiene 7.470★ y commitea hoy; la capa agéntica tiene 505★, lleva 22 meses muerta y su proyecto de referencia no tiene licencia**
+
+**Lo nuevo de esta semana, por canal `git`, con la `ref` declarada, el denominador a la vista,
+la relación de conjuntos de cada instrumento declarada antes de medir (obligación 41) y
+—nuevo en esta KB— **LA COBERTURA DE CADA CANAL DECLARADA Y MEDIDA** (§338). Cohorte:
+**30 repositorios clonados con historia COMPLETA, 202.028 commits** (`--depth` prohibido como
+fuente, obligación 33), más **8 candidatos agénticos verificados uno a uno por bytes**.
+**Ninguna URL se escribió sin su `git ls-remote` previo: 38/38 vivas.**
+
+🔴🔴 **EL HALLAZGO DE LA SEMANA ES UNA INVERSIÓN, Y ES LA PRIMERA EN 48 PASES.** En todos los
+planos anteriores de esta KB la capa agéntica era la parte viva y la base la parte estable. **En
+el silicio abierto es al revés, y está medido:**
+
+| Capa | Repositorio más estrellado | ★ | Commits | Último commit |
+|---|---|---|---|---|
+| **hardware** | `OpenXiangShan/XiangShan` | **7.470** | 12.690 | **2026-12-15 (hoy)** |
+| **hardware** | `The-OpenROAD-Project/OpenROAD` | 3.393 | **48.448** | **2026-12-15 (hoy)** |
+| **agéntica** | `NVlabs/verilog-eval` | **505** | **15** | 🔴 **2025-02-07 (22 meses)** |
+| **agéntica** | `hkust-zhiyao/RTL-Coder` | 333 | 147 | 🔴 **2025-02-09 (22 meses)** |
+
+**La capa agéntica del plano, censada con 6 cajas de `search/repositories` y abierta repo a repo
+por bytes. Siete filas reales; ninguna de ejemplo:**
+
+| Agente / proyecto | Repo | Licencia **leída del fichero** | ★ | Último commit | Veredicto |
+|---|---|---|---|---|---|
+| **TuRTLe** — banco de evaluación de LLM para RTL, del Barcelona Supercomputing Center | `github.com/HPAI-BSC/TuRTLe` | **Apache-2.0** (11.357 B / `261eeb9e9f8b`) | 54 | 2026-07-22 | ✅ **el ÚNICO agéntico vivo, licenciado y con dueño institucional legible** |
+| **VerilogEval** — banco de referencia de generación de Verilog, de NVIDIA Research | `github.com/NVlabs/verilog-eval` | **MIT** (2.257 B) 🔴 **la API dice `NOASSERTION`** | 505 | 2025-02-07 | ⚠️ usable como *benchmark*, **no como base**: 15 commits, 22 meses parado |
+| **riscv-dv** — generador de instrucciones aleatorias restringidas (verificación de núcleos) | `github.com/chipsalliance/riscv-dv` | **Apache-2.0** (`LICENSE.txt`, 11.356 B) | 1.392 | 2026-10-28 | ✅ **vivo, 1.157 commits, 50 *committers*** — la pieza de verificación real del plano |
+| **RTL-Coder** — el proyecto de referencia de generación de RTL con LLM | `github.com/hkust-zhiyao/RTL-Coder` | 🔴 **NINGUNA — 22 ficheros en el árbol, cero ficheros de licencia** | 333 | 2025-02-09 | 🔴 **NO IMPORTAR.** Citarlo como «base open source» es un error contractual |
+| **iChipAgent** — agente de diseño de chips del OSCC chino | `github.com/OSCC-Project/iChipAgent` | **Mulan PSL v2** 🔴 **y el fichero nombra OTRO proyecto: «iEDA is licensed under…»** | 10 | 2025-08-01 | 🔴 muerto; se lista por la anomalía de la licencia vendorizada |
+| **ChipMATE** — asistente de diseño asistido por LLM | `github.com/zhongkaiyu/ChipMATE` | `NOASSERTION` (sin verificar por bytes) | 39 | 2026-07-27 | ⚠️ sólo como señal de actividad |
+| **Awesome-LLM-Circuit-Agent** — índice del campo | `github.com/qhy991/Awesome-LLM-Circuit-Agent` | 🔴 ninguna | 61 | 2026-12-14 | 📚 índice, no código |
+
+🔴 **Y la ausencia, con denominador y unidad (obligación (i)): agentes de este plano con ≥500★
+**y** fichero de licencia **y** commit en 365 días = `0 de 8` candidatos verificados** (fracción
+ciega 0,0 %, regla SUBCONJUNTO, signo NEGATIVO, canal `search/repositories` + `git`).
+
+⚠️ **EXCLUIDO POR MEDICIÓN, NO POR RELLENO:** `boldaxolotl/booley` (Apache-2.0 de **11.294 B**,
+longitud **no canónica**, commit de hoy) acumula **5.119 commits en un solo mes con
+5 *committers*** — ~170 commits/día sostenidos. **Es historia generada por máquina y no se lista
+como referencia.** **Menos filas reales siempre baten al relleno.**
+
+🥇 **La lectura para una propuesta, en una frase:** *en silicio abierto no se compra un agente,
+se compra un núcleo. La capa agéntica de este plano tiene un solo proyecto vivo, licenciado y
+con dueño institucional — `HPAI-BSC/TuRTLe`, 54★, Apache-2.0 — y su dueño es el mismo Barcelona
+Supercomputing Center que lidera DARE. Todo lo demás con tracción está muerto, sin licencia, o
+las dos cosas.*
+
 ## 2026-12-15 (pase 47) — **la RAN abierta: la capa agéntica del plano existe, es Apache-2.0 de verdad, y la mitad de ella se presenta al mundo como «sin licencia»**
 
 **Lo nuevo de esta semana, por canal `git`, con la `ref` declarada, el denominador a la vista y

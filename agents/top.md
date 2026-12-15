@@ -2293,3 +2293,35 @@ igual y que el emparejador de plantillas de GitHub no reconoce.**
 > **Consecuencia que va en la propuesta: un comprador que filtre «licencia permisiva» por el
 > campo de la API DESCARTA LA MITAD DE UN CORPUS PERMISIVO, y se queda sin el `nonrtric` de 1.316
 > commits. El filtro no es conservador: es simplemente falso, y su error tiene signo conocido.**
+
+## Añadido pase 48 (2026-12-15) — **el plano del silicio abierto: 3 filas reales, y la razón por la que no son 5**
+
+> ⚠️ **ESTA SECCIÓN TIENE TRES FILAS, NO CINCO, Y ES UNA MEDICIÓN, NO UN DESCUIDO.** El mínimo
+> de 5 agentes por pase sólo aplica **cuando existen**. En el plano RISC-V / silicio abierto
+> **no existen**: se censó con 6 cajas de `search/repositories` (`verilog LLM agent`,
+> `RTL generation LLM`, `EDA agent LLM chip design`, `hardware design agent LLM`,
+> `verilog-eval`, `chip design AI agent`), se abrieron **8 candidatos** con
+> `git clone --filter=blob:none` y se leyó la licencia **por bytes** de los 8.
+> **Resultado: `0 de 8` cumplen a la vez ≥500★ + fichero de licencia + commit en 365 días**
+> (denominador 8, unidad repositorios, fracción ciega 0,0 %, regla SUBCONJUNTO, signo
+> NEGATIVO, canal `search/repositories` + `git`). **Menos filas reales baten al relleno.**
+
+| Agente / herramienta | Repo | Licencia **leída del fichero, no del badge** | ★ | Commits · *committers* | Último commit | Para qué sirve de verdad |
+|---|---|---|---|---|---|---|
+| **riscv-dv** — generador de instrucciones aleatorias restringidas para verificar núcleos RISC-V | `github.com/chipsalliance/riscv-dv` | **Apache-2.0** (`LICENSE.txt`, 11.356 B) | 1.392 | 1.157 · 50 | 2026-10-28 | **La pieza de verificación real del plano.** Es lo que se envuelve con un agente, no lo que se sustituye por uno |
+| **TuRTLe** — banco de evaluación de LLM para generación de RTL, del Barcelona Supercomputing Center | `github.com/HPAI-BSC/TuRTLe` | **Apache-2.0** (11.357 B / `blob₁₂ 261eeb9e9f8b`, byte-idéntica a la de Hazard3 y Caravel) | 54 | 88 · 4 | 2026-07-22 | **El único agéntico vivo, licenciado y con dueño institucional legible del plano.** Su dueño lidera además DARE (ver `intel/market.md`, EMEA) |
+| **VerilogEval** — banco de referencia de generación de Verilog, de NVIDIA Research | `github.com/NVlabs/verilog-eval` | **MIT** (2.257 B) 🔴 **la API de GitHub dice `NOASSERTION`: falso negativo confirmado por bytes** | 505 | 15 · 4 | 🔴 2025-02-07 | Usable **como métrica**, no como base: 15 commits y 22 meses sin tocar |
+
+🔴🔴 **NO IMPORTAR, y se listan explícitamente para que nadie los proponga:**
+
+| Repo | ★ | Por qué no |
+|---|---|---|
+| `github.com/hkust-zhiyao/RTL-Coder` | 333 | **CERO ficheros de licencia en los 22 que tiene el árbol** (`ls-tree -r` completo), **22 meses sin commit**. Es el proyecto de referencia del campo y **citarlo como «base open source» en una propuesta es un error contractual** |
+| `github.com/OSCC-Project/iChipAgent` | 10 | Muerto desde 2025-08-01; y su `LICENSE` (Mulan PSL v2, 10.693 B) **nombra otro proyecto**: «iEDA is licensed under Mulan PSL v2» — licencia vendorizada sin ajustar |
+| `github.com/boldaxolotl/booley` | 34 | Apache-2.0 válida (11.294 B, longitud **no canónica**) y commit de hoy, pero **5.119 commits en un solo mes con 5 *committers*** (~170/día sostenidos): **historia generada por máquina** |
+| `github.com/RoaLogic/RV12` | 462 | 🔴🔴 **No es software libre.** Aparece en la cabeza del censo «RISC-V» y su `LICENSE.md` (7.162 B / `052025a4705c`) dice `# Non-Commercial License Agreement`. La API lo etiqueta `NOASSERTION` |
+
+🥇 **La frase que hay que llevar a una reunión:** *«En silicio abierto no se compra un agente, se
+compra un núcleo. El repositorio más estrellado de la capa de hardware tiene 7.470 estrellas y
+commiteó hoy; el más estrellado de la capa agéntica tiene 505, quince commits y lleva veintidós
+meses parado. El cociente contra el agéntico vivo más estrellado es 138×.»*

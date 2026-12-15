@@ -3383,3 +3383,38 @@ la que esta flota usa por defecto— responde **«no hay MIT en este plano»**, 
 > **Obligación 4 de `travel`, reproducida en otra industria y endurecida: una cabeza fija no puede
 > responder una pregunta de EXISTENCIA, y el precio de creerla aquí habría sido afirmar un cero
 > sobre la única clase de licencia que el cliente pregunta por su nombre.**
+
+## Añadido pase 48 (2026-12-15) — **la capa de silicio abierto: 12 repos fundacionales, con la licencia leída por BYTES y la trampa de cada uno**
+
+> Base sobre la que construir cuando el encargo toca hardware, aceleradores, verificación RTL o
+> soberanía de cómputo. **Todas las filas con historia COMPLETA clonada** (`--depth` prohibido
+> como fuente, obligación 33) y **licencia leída del fichero, nunca del badge ni del campo de la
+> API**: en esta cohorte **la API dejó de ver 12 licencias permisivas de 30**, y el signo del
+> error fue **NEGATIVO PURO (0 falsos positivos)**.
+
+| # | Repo | Licencia **por bytes** | ★ | Commits · *committers* | Último commit | Capa | Qué resuelve · trampa declarada |
+|---|---|---|---|---|---|---|---|
+| 1 | `github.com/chipsalliance/rocket-chip` | **BSD-3 (Berkeley) + Apache-2.0 (SiFive) + chisel-jtag** | 3.925 | 9.100 · 155 | 2026-11-24 | núcleo | El núcleo fundacional del plano. 🔴 **No tiene ningún fichero llamado `LICENSE`: son tres, y hay que leer los tres** |
+| 2 | `github.com/ucb-bar/chipyard` | **BSD-3-Clause** (1.566 B / `251d54f64481`) | 2.496 | 5.688 · 104 | 2026-11-10 | integración | El *framework* de SoC con el que se compone todo lo de Berkeley. Trae `LICENSE.SiFive` aparte, **byte-idéntica a la de rocket-chip y CVA6** |
+| 3 | `github.com/openhwfoundation/cva6` | **Solderpad SHL v0.51** (10.397 B / `3a2b87e2d69e`) | 3.247 | 8.247 · 89 | 2026-12-14 | núcleo | Núcleo de aplicación de 64 bits, grado industrial. ⚠️ **SHL v0.51 NO está aprobada por OSI ni FSF; lo que lo hace embarcable es la opción explícita de tratarlo bajo Apache-2.0, y eso está en el párrafo 3 del fichero, no en ninguna etiqueta** |
+| 4 | `github.com/lowRISC/ibex` | **Apache-2.0** (11.358 B / `d64569567334`) | 2.229 | 3.083 · 66 | 2026-12-14 | núcleo | Núcleo embebido de 32 bits, verificado de verdad (`core-v-verif`). Licencia limpia: **la mejor relación garantía/fricción legal del plano** |
+| 5 | `github.com/lowRISC/opentitan` | **Apache-2.0** (11.358 B / `d64569567334`, byte-idéntica a Ibex) | 3.852 | **33.648** · 89 | **2026-12-15** | raíz de confianza | *Silicon root of trust* abierto. Es el repositorio de hardware **más activo del plano después de OpenROAD** |
+| 6 | `github.com/OpenXiangShan/XiangShan` | **Mulan PSL v2** (9.617 B / `f167963277e8`) | **7.470** | 12.690 · 62 | **2026-12-15** | núcleo | Núcleo de alto rendimiento *out-of-order*. 🔴 **Es el repo más estrellado de la cohorte y su licencia —permisiva, lo dice en el título, en chino— no está en ninguna lista blanca habitual.** Rama por defecto **`kunminghu-v3`**, el nombre de la generación de silicio |
+| 7 | `github.com/stnolting/neorv32` | **BSD-3-Clause** (1.565 B / `c3b08050705c`) | 2.335 | 11.257 · 75 | 2026-12-14 | SoC embebido | SoC completo en VHDL, documentadísimo. **La vía más corta de cero a FPGA** |
+| 8 | `github.com/SpinalHDL/VexRiscv` | **MIT** (1.079 B / `0675e4424ff9`) | 3.321 | 1.645 · 52 | 2026-09-24 | núcleo | Núcleo configurable en SpinalHDL. **La única MIT pura entre los núcleos** |
+| 9 | `github.com/riscv-software-src/opensbi` | **BSD-2-Clause** (`COPYING.BSD`, 1.396 B) | 1.578 | 2.343 · 8 | 2026-12-14 | firmware | **Todo Linux sobre RISC-V arranca por aquí.** 🔴 **Riesgo de bus: 2.256 de 2.343 commits (96,3 %) son de UNA persona** |
+| 10 | `github.com/riscv/sail-riscv` | **BSD-2-Clause** (3.363 B / `9e69defbd704`) | 829 | 2.220 · 43 | 2026-12-11 | modelo formal | **El modelo formal normativo de la ISA**: lo que dirime qué es conforme. ⚠️ El fichero se llama **`LICENCE`**, no `LICENSE` |
+| 11 | `github.com/YosysHQ/yosys` | **ISC** (`COPYING`, 777 B / `a3ca45b42e35`) | 4.983 | 18.801 · **350** | 2026-12-14 | EDA / síntesis | El sintetizador abierto. **350 *committers*: el repo con más gente de toda la cohorte** |
+| 12 | `github.com/The-OpenROAD-Project/OpenROAD` | **BSD-3-Clause** (1.542 B / `6a5783c72834`) | 3.393 | **48.448** · **303** | **2026-12-15** | EDA / RTL-a-GDS | El flujo físico abierto. **El repositorio que más trabaja del plano.** 🔴 **Su flujo de referencia `OpenROAD-flow-scripts` lleva la licencia en `LICENSE_BUILD_RUN_SCRIPTS` y está ACOTADA POR ÁMBITO: cubre los scripts, no las herramientas ni los diseños que ensambla** |
+
+🔴🔴 **LA FRONTERA DE LICENCIA DE ESTE PLANO NO ES REGIONAL, ES POR CAPA — y es el dato que
+cambia una arquitectura:**
+
+| Capa | Familia dominante | ¿Embarcable en producto cerrado? |
+|---|---|---|
+| **núcleos y RTL** | MIT · BSD-2/3 · Apache-2.0 · **Solderpad SHL** · **Mulan PSL v2** | ✅ **sí**, todas permisivas |
+| **herramientas EDA** | ISC (`yosys`) · BSD-3 (`OpenROAD`) · 🔴 **LGPL-3.0 (`verilator`, 42.098 B)** | ⚠️ **el simulador más usado del plano es COPYLEFT** |
+
+🥇 **La consecuencia práctica, en una frase:** *puedes meter el núcleo en tu chip sin fricción
+legal; no puedes meter Verilator en tu producto sin mirar la LGPL. En este plano se hereda el
+hardware, no las herramientas.*
