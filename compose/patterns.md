@@ -1,7 +1,7 @@
 ---
 industry: technology
 region: Global
-updated: 2026-12-15
+updated: 2026-12-16
 ---
 
 # 🧩 Patrones de composición — Technology
@@ -5634,3 +5634,80 @@ no se publica ninguna.**
 🥇 **Ocho comandos, cero suscripciones, cero código de terceros ejecutado.** Es el mismo cuadro
 que las recetas 109 y 113, **extendido con las dos filas que este plano obligó a añadir**: el
 ámbito de la licencia y la forma de la historia.
+
+## Pase 49 (2026-12-16) — recetas del plano del certificado: **piezas nombradas, licencia por bytes y la razón de cada cable**
+
+Las tres recetas cumplen la misma restricción, que sale de la tabla de licencias y no de una
+preferencia: **la lógica propia va en la capa del OBLIGADO (permisiva, 239.000★), y la CA se
+INTEGRA por su interfaz, nunca se absorbe** (su tier es 73,7 % BUSL-1.1 por masa de ★).
+
+### `P49-1` — Inventario y renovación para una flota heterogénea que ya está fuera de plazo
+
+**Problema del cliente:** desde 2026-03-15 el máximo es 200 días; nadie sabe cuántos certificados
+hay, dónde están ni quién los renueva. **El primer entregable NO es automatizar: es CONTAR.**
+
+**Piezas** (licencias verificadas por bytes):
+- [`certpilot/certpilot-agent`](https://github.com/certpilot/certpilot-agent) — **Apache-2.0** —
+  **inventaría qué sirve cada máquina**, que es exactamente el paso que falta.
+- [`certpilot/certpilot-gateway-acme`](https://github.com/certpilot/certpilot-gateway-acme) —
+  **Apache-2.0** — emisión contra **cualquier** CA RFC 8555.
+- [`go-acme/lego`](https://github.com/go-acme/lego) — **MIT** (1.130 B) — **como BIBLIOTECA**, para
+  el código propio de reconciliación; ~150 proveedores DNS ya resueltos.
+- [`win-acme/win-acme`](https://github.com/win-acme/win-acme) — **Apache-2.0** (11.345 B) — **la
+  silla de IIS/Windows, que es donde está el legado y donde casi nadie mira.**
+
+**Cableado:** agente de host inventaría → publica al núcleo → el núcleo reconcilia contra la
+política (umbral de renovación) → pasarela ACME emite → el agente **instala donde el servicio lo
+lee** y recarga. **El punto de indirección es la pasarela**, así que cambiar de CA es cambiar una
+pieza, no el sistema.
+⚠️ **Lo que NO se promete:** `certpilot` tiene **★1 y 0 forks** y **no se ha ejecutado**. Se propone
+como **arranque auditable de 5.452 KB de Go permisivo**, no como producto probado. Si el cliente
+exige rodaje, la alternativa es `lego` como biblioteca + código propio de inventario, **más caro y
+con dueño claro**.
+
+### `P49-2` — Kubernetes: un solo punto donde cambia el emisor, y ningún secreto de larga vida
+
+**Piezas:** [`cert-manager/cert-manager`](https://github.com/cert-manager/cert-manager)
+(**Apache-2.0**, 11.357 B, push **hoy**) + [`smallstep/certificates`](https://github.com/smallstep/certificates)
+(**Apache-2.0**, 11.351 B) como CA **nativa ACME** + [`acme-dns/acme-dns`](https://github.com/acme-dns/acme-dns)
+(**MIT**, 1.076 B) para el reto `dns-01` **sin entregar la zona entera**.
+
+**Cableado:** `cert-manager` es el **único** sitio donde se declara emisor y perfil; `step-ca` emite
+lo interno y la CA pública lo externo; `acme-dns` recibe **sólo** los `_acme-challenge` delegados
+por `CNAME`. ⇒ **El comodín se obtiene sin dar permiso de escritura sobre el DNS de producción**,
+que es la objeción nº 1 de seguridad a automatizar `dns-01` y **la razón real de que muchos clientes
+sigan renovando a mano.**
+📌 **Y aquí es donde este plano se cruza con el pase 15 (PQC) de esta misma KB:** `cert-manager` y
+`step-ca` **ya estaban censados** por el plano post-cuántico como los sitios donde se cambia el
+**perfil de emisión**. **Son el MISMO punto de indirección para los DOS deberes.** ⇒ **Secuenciar
+«acortar vida útil» y «migrar a ML-DSA» como un solo proyecto cuesta una fracción de hacerlos por
+separado, y hacerlos por separado significa tocar dos veces el mismo controlador.** Ése es el
+argumento de secuenciación que una studio puede defender con la KB en la mano.
+
+### `P49-3` — Donde el cliente exige aprobación humana antes de emitir (banca, sector público)
+
+**La restricción manda y deja una sola puerta permisiva.** De las 6 plataformas del lado emisor,
+**OpenXPKI es la única permisiva con flujo de aprobación** (cuatro ojos, roles, pasos previos).
+
+**Piezas:** [`openxpki/openxpki`](https://github.com/openxpki/openxpki) — **Apache-2.0 por bytes
+(10.762 B; 596 B por debajo del canónico = apéndice ausente, términos intactos)** —
++ [`cloudflare/cfssl`](https://github.com/cloudflare/cfssl) (**BSD-2-Clause**, 1.266 B) para firma
+y utilidades + `cert-manager` como consumidor aguas abajo.
+
+🔴 **Las alternativas y por qué se descartan, con los bytes delante:** `Keyfactor/ejbca-ce` es
+**LGPL-2.1** (26.436 B) — **no es Apache-2.0, lo diga lo que lo diga un listicle de 2026**;
+`dogtagpki/pki` **GPL-2.0** (18.092 B); `freeipa` **GPL-3.0** (35.147 B); y
+**`hashicorp/vault` es BUSL-1.1 (4.942 B): NO ES CÓDIGO ABIERTO** pese a sus 36.644★ y pese a que la
+API dice `NOASSERTION`. ⇒ **Si el encargo incluye redistribuir o ofrecer como servicio gestionado,
+Vault y EJBCA quedan fuera por licencia, no por técnica.** Con Vault ya desplegado en el cliente, la
+vía es [`certpilot/certpilot-gateway-vault`](https://github.com/certpilot/certpilot-gateway-vault)
+(**Apache-2.0**): **se habla con su motor PKI, no se empotra su código.**
+
+### 🔴 El patrón que NO se puede escribir todavía, y se dice con denominador
+
+**Identidad de certificado para agentes autónomos.** El borrador **`draft-sharif-apki-agent-pki`**
+define esquema `agent://`, transparencia al modo CT y **revocación en cascada padre→hijo**, y el
+censo `apki agent pki in:name,description` da **`total_count` = 0**. Lo más cercano que existe y es
+permisivo es [`spiffe/spire`](https://github.com/spiffe/spire) (Apache-2.0, 2.668★), **que autentica
+el *workload*, no al agente, y NO autoriza** — confundirlo es el error de diseño que esta KB ya
+documentó. ⇒ **Se declara como patrón AUSENTE con su denominador, no se inventa una receta.**

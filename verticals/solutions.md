@@ -1,7 +1,7 @@
 ---
 industry: technology
 region: Global
-updated: 2026-12-15
+updated: 2026-12-16
 ---
 
 # 🏭 Verticales de partida — Technology
@@ -1780,3 +1780,32 @@ aparece en cualquier censo «RISC-V» y **su licencia es un «Non-Commercial Lic
 partida es el FLUJO, no el núcleo. Hay doce núcleos permisivos listos y un solo flujo que
 realmente cierra de RTL a GDS — y su licencia está acotada por ámbito, así que lo primero de
 cualquier engagement es la lista de materiales de licencias, no la elección de núcleo.*
+
+## Pase 49 (2026-12-16) — plataformas de CA y ciclo de vida del certificado: **el tier del EMISOR es copyleft o NO ES ABIERTO, y eso decide la arquitectura entera**
+
+**Denominador: 6 plataformas, las 6 con licencia leída POR BYTES.** Esta es la tabla que cambia una
+propuesta, porque **la pieza más estrellada del tier no es software libre**.
+
+| Plataforma | Repo | Licencia (bytes) | ★ | Push | Consecuencia para una agencia |
+|---|---|---|---|---|---|
+| **HashiCorp Vault** | [hashicorp/vault](https://github.com/hashicorp/vault) | 🔴🔴 **BUSL-1.1 — NO ES CÓDIGO ABIERTO** (4.942 B, cabecera de MariaDB) · *la API dice `NOASSERTION`* | **36.644** | 2026-12-08 | **El mayor ★ del tier y el que NO se puede empotrar ni ofrecer como servicio gestionado.** Se integra como sistema del cliente, nunca se absorbe |
+| **EJBCA Community** | [Keyfactor/ejbca-ce](https://github.com/Keyfactor/ejbca-ce) | 🔴 **LGPL-2.1** (26.436 B) | 979 | 2026-12-14 | **La CA empresarial abierta más desplegada.** ⚠️ Un listicle secundario la publica como «Apache-2.0»: **es FALSO y los bytes lo dicen** |
+| **Dogtag PKI** | [dogtagpki/pki](https://github.com/dogtagpki/pki) | **GPL-2.0** (18.092 B) | 518 | 2026-12-15 | Aguas arriba de Red Hat Certificate System y base de FreeIPA; grado administración pública |
+| **FreeIPA** | [freeipa/freeipa](https://github.com/freeipa/freeipa) | **GPL-3.0** (`COPYING`, 35.147 B) | 1.310 | 2026-12-16 | Identidad + CA integradas para flota Linux |
+| **OpenXPKI** | [openxpki/openxpki](https://github.com/openxpki/openxpki) | ✅ **Apache-2.0** (10.762 B — **596 B por debajo del canónico**: apéndice ausente, términos intactos) | 707 | 2026-11-16 | **El ÚNICO permisivo con flujo de aprobación** (cuatro ojos, roles, pasos previos a la emisión). Donde el cliente exige aprobación humana, **es la única puerta permisiva** |
+| **cfssl** | [cloudflare/cfssl](https://github.com/cloudflare/cfssl) | ✅ **BSD-2-Clause** (1.266 B) | 9.542 | 2026-11-19 | Caja de herramientas, no plataforma: se empotra |
+
+🔴 **`OpenVPN/easy-rsa` (4.495★) NO TIENE FICHERO DE LICENCIA** en los 6 nombres probados sobre
+`master`, y la API dice `NOASSERTION`. **No se publica como permisivo ni como propietario: se
+publica como no resuelto**, y para un encargo hay que leer su README antes de tocarlo (lección
+`healthcare` c44: la ausencia de fichero **no es** ausencia de condiciones).
+
+### 📌 La frase que se vende, y sale de la tabla, no de una opinión
+
+**De las 6 plataformas del lado emisor, 2 son permisivas (OpenXPKI Apache-2.0 y cfssl BSD-2), 3 son
+copyleft (LGPL-2.1, GPL-2.0, GPL-3.0) y 1 no es abierta (BUSL-1.1).** Masa de ★ del tier: **49.700**,
+de los cuales **36.644 (73,7 %) son BUSL-1.1**, es decir **no incorporables**. Permisivos:
+**10.249 ★ = 20,6 %**. ⇒ **La arquitectura no se elige, la impone la licencia: el entregable se
+construye sobre la capa del OBLIGADO (Apache-2.0/MIT, 239.000★ largos) y la capa del EMISOR se
+INTEGRA por su interfaz, nunca se absorbe.** Quien proponga lo contrario está proponiendo o una
+reescritura de CA o una violación de licencia.

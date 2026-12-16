@@ -1,8 +1,51 @@
 ---
 industry: technology
 region: Global
-updated: 2026-12-15
+updated: 2026-12-16
 ---
+
+## 2026-12-16 (pase 49) — **el censo de nombre del plano devuelve 31.235 y el de código 57.984, y la comparación que sellé NO SE PUEDE HACER**
+
+**Censo declarado antes de contar** (obligación (f) + límite de palabra declarado ANTES,
+obligación 43 + cadena del censo de código fijada en el sello, obligación 49):
+
+| Censo | Caja | Unidad | `total_count` | Cabeza leída |
+|---|---|---|---|---|
+| nombre, plano entero | `search/repositories q=acme in:name` | **repositorios** | **31.235** | 20 (orden `stars`) |
+| Censo por nombre, limpio | `q=acme client in:name` | repositorios | **260** | — |
+| Censo por nombre, cliente de referencia | `q=certbot in:name` | repositorios | 2.956 | — |
+| **Censo por código** | `search/code q="acme-v02.api.letsencrypt.org"` | **ficheros** | **57.984** | — |
+| Censo por código, URL íntegra | `q="https://acme-v02.api.letsencrypt.org/directory"` | ficheros | 52.992 |— |
+| brazo agéntico | `q=apki agent pki in:name,description` | repositorios | 🔴 **0** | — |
+
+🔴 **P9 FALLA, Y EL FALLO ES DE DISEÑO DEL PAR, NO DE CALIBRACIÓN.** Sellé que nombre y código
+diferirían **≥10×**: dan **57.984 / 31.235 = 1,86×**. Pero **las dos cajas no son conmensurables**
+(ficheros vs repositorios), así que **el cociente no significa nada**. La comparación que sí se
+puede hacer —**cliente real** (260 repos) contra **ficheros que hablan con la CA** (52.992)— da
+**204×**. 📌 **Regla que queda: antes de sellar un cociente, comprobar que numerador y denominador
+comparten UNIDAD. Dos números verdaderos divididos entre sí pueden dar un número falso.**
+
+### Contaminación de `acme in:name` — **medida sobre los 20 primeros por ★, leídos uno a uno**
+
+**3 de 20 fuera de plano = 15,0 % por CUENTA · 6,25 % por MASA DE ★** (6.049 de 96.857★):
+
+| Fuera de plano | ★ | Qué es en realidad |
+|---|---|---|
+| `google-deepmind/acme` | **4.109** | 🔴 **Biblioteca de agentes de aprendizaje por refuerzo** |
+| `juliusmarminge/acme-corp` | 1.173 | El nombre de empresa de relleno canónico del software |
+| `wojtekmach/acme_bank` | 767 | Proyecto de ejemplo en Elixir |
+
+⚠️ **Sellé que «Acme Corp» arrasaría el canal. Es FALSO: el referente dominante de «acme» en GitHub
+es EL PROTOCOLO.** Confirma fuera de muestra el hallazgo de `media` p102: **quien gobierna un canal
+contaminado es el referente cultural dominante, no la etimología.** 🔴 **Y la colisión más cara es
+contra el objeto de esta propia KB:** el cuarto repositorio por ★ del plano de certificados es una
+**biblioteca de agentes de IA**. Primera colisión de esta flota **plano ↔ objeto de la KB**.
+
+### Repos del plano con push HOY (2026-12-16) — 7 de 31
+
+`cert-manager/cert-manager` (14.213★) · `go-acme/lego` (10.099★) ·
+`smallstep/certificates` (9.154★) · `smallstep/cli` (4.390★) · `diafygi/acme-tiny` (4.767★) ·
+`acme-dns/acme-dns` (2.911★) · `freeipa/freeipa` (1.310★). **`letsencrypt/boulder` empujó ayer.**
 
 ## 2026-12-15 (pase 48) — **el token central del plano devuelve 34.402 repositorios y el más limpio devuelve 29 — y el orden está invertido respecto a la importancia**
 

@@ -1,7 +1,7 @@
 ---
 industry: technology
 region: Global
-updated: 2026-12-15
+updated: 2026-12-16
 ---
 
 # 🎯 Agentes AI — Technology
@@ -2325,3 +2325,73 @@ igual y que el emparejador de plantillas de GitHub no reconoce.**
 compra un núcleo. El repositorio más estrellado de la capa de hardware tiene 7.470 estrellas y
 commiteó hoy; el más estrellado de la capa agéntica tiene 505, quince commits y lleva veintidós
 meses parado. El cociente contra el agéntico vivo más estrellado es 138×.»*
+
+## Pase 49 (2026-12-16) — el plano del colapso de la vida útil del certificado TLS: **la capa del OBLIGADO es permisiva y enorme; la capa del EMISOR es copyleft o no es abierta**
+
+**Plano:** la balota **SC-081** del CA/Browser Forum lleva el máximo de validez del certificado
+TLS público de 398 → **200 días (vigente desde 2026-03-15)** → 100 días (2027-03-15) → **47 días
+(2029-03-15)**, y el **Chrome Root Program Policy v1.8** exige que **todo perfil de certificado de
+servidor de una sub-CA de confianza en Chrome pueda emitirse y renovarse por automatización**.
+⇒ **La renovación deja de ser comodidad y pasa a ser requisito de operación.**
+
+🔴 **GRADO DE FUENTE, DECLARADO ANTES DE LA TABLA (obligación de esta KB):** el **calendario
+SC-081 es SECUNDARIO** — coincide en ~10 fuentes independientes pero **no se leyó el texto de la
+balota**. El **mandato de automatización de Chrome es PRIMARIO** (página de política del propio
+programa de raíz); **su fecha de exigibilidad (2027-03-15) es SECUNDARIA.** No se promedia, no se
+redondea y no se pone en un contrato sin contrastar.
+
+### Agentes y clientes del plano — **licencia POR BYTES, no por etiqueta de la API**
+
+**Denominador declarado y NO inflado: 12 filas, las 12 con repositorio real, ★ real y licencia
+leída por bytes en `raw.githubusercontent.com`.** La columna «canal» dice de dónde sale la
+licencia; donde dice `API` es porque los bytes no resolvieron, y se dice.
+
+| Agente / cliente | Repo | Licencia (canal) | ★ | Último push | Qué hace, en una línea |
+|---|---|---|---|---|---|
+| **Caddy** | [caddyserver/caddy](https://github.com/caddyserver/caddy) | **Apache-2.0** (bytes, 11.358 B = canónico exacto) | 80.160 | 2026-12-02 | Servidor web que obtiene y renueva el certificado **sin que se le pida**: el único de la lista donde el cumplimiento es el estado por defecto |
+| **acme.sh** | [acmesh-official/acme.sh](https://github.com/acmesh-official/acme.sh) | 🔴 **GPL-3.0** (bytes, 35.149 B) | **48.052** | 2026-12-14 | Cliente ACME en shell puro, cero dependencias; **la cabeza por ★ del plano y la que una agencia NO puede empotrar** |
+| **Certbot** | [certbot/certbot](https://github.com/certbot/certbot) | **Apache-2.0** (bytes, 11.456 B) 🔴 *la API dice `NOASSERTION`* | 33.388 | 2026-12-15 | El cliente de referencia de la EFF/ISRG; plugins por servidor y por DNS |
+| **cert-manager** | [cert-manager/cert-manager](https://github.com/cert-manager/cert-manager) | **Apache-2.0** (bytes, 11.357 B) | 14.213 | 2026-12-16 | Controlador de Kubernetes: el **punto único** donde se cambia emisor o perfil sin tocar la aplicación |
+| **lego** | [go-acme/lego](https://github.com/go-acme/lego) | **MIT** (bytes, 1.130 B) | 10.099 | 2026-12-16 | Cliente **y biblioteca** ACME en Go con ~150 proveedores DNS; lo que se empotra cuando hay que escribir código propio |
+| **step-ca** | [smallstep/certificates](https://github.com/smallstep/certificates) | **Apache-2.0** (bytes, 11.351 B) | 9.154 | 2026-12-16 | CA privada **nativa ACME**: el puente entre PKI interna y el flujo del plano |
+| **acme-companion** | [nginx-proxy/acme-companion](https://github.com/nginx-proxy/acme-companion) | **MIT** (bytes, 1.124 B) | 7.734 | 2026-12-16 | Compañero de `nginx-proxy`: certificado automático por contenedor Docker |
+| **dehydrated** | [dehydrated-io/dehydrated](https://github.com/dehydrated-io/dehydrated) | **MIT** (bytes, 1.085 B) | 6.267 | **2026-04-30** | Cliente ACME en Bash; ⚠️ **el único de la tabla con push > 7 meses** |
+| **win-acme** | [win-acme/win-acme](https://github.com/win-acme/win-acme) | **Apache-2.0** (bytes, 11.345 B) | 5.858 | 2026-11-10 | El cliente de IIS/Windows: **la silla que casi nadie cubre y donde está el legado del cliente** |
+| **acme-tiny** | [diafygi/acme-tiny](https://github.com/diafygi/acme-tiny) | **MIT** (bytes, 1.082 B) | 4.767 | 2026-12-16 | ~200 líneas de Python auditables de una sentada: el que se usa cuando el cliente exige leer el código entero |
+| **step CLI** | [smallstep/cli](https://github.com/smallstep/cli) | Apache-2.0 (**API**) | 4.390 | 2026-12-16 | Herramienta de línea de órdenes para certificados, JWT y SSH |
+| **acme-dns** | [acme-dns/acme-dns](https://github.com/acme-dns/acme-dns) | **MIT** (bytes, 1.076 B) | 2.911 | 2026-12-16 | Servidor DNS mínimo para el reto `dns-01`: **la pieza que desbloquea el comodín sin dar la zona entera** |
+
+### 🥇 El agente que un censo por ★ NO ENCUENTRA NUNCA — y es el mejor arquitecturado del plano
+
+**[`certpilot/certpilot`](https://github.com/certpilot/certpilot) — Apache-2.0 verificada por bytes
+(10.720 B), ★1, 0 *forks*, 5.452 KB de Go, creado 2026-08-15, push 2026-12-14.** Nueve
+repositorios, **los nueve Apache-2.0**, con una separación que casi ningún proyecto de 0★ tiene:
+
+| Pieza | Repo | ★ | Qué aporta |
+|---|---|---|---|
+| Núcleo | [certpilot/certpilot](https://github.com/certpilot/certpilot) | 1 | Vigila la CA y el inventario; 5.452 KB de Go |
+| Agente de host | [certpilot/certpilot-agent](https://github.com/certpilot/certpilot-agent) | 0 | **Inventaría qué sirve una máquina**, pide el certificado y lo instala donde el servicio lo lee |
+| Pasarela ACME | [certpilot/certpilot-gateway-acme](https://github.com/certpilot/certpilot-gateway-acme) | 0 | Contra **cualquier CA RFC 8555** |
+| Pasarela Vault | [certpilot/certpilot-gateway-vault](https://github.com/certpilot/certpilot-gateway-vault) | 0 | Contra el motor PKI de Vault |
+| Contrato gRPC | [certpilot/certpilot-gateway-sdk](https://github.com/certpilot/certpilot-gateway-sdk) | 0 | El contrato núcleo ↔ CA, que es lo que permite cambiar de emisor sin reescribir |
+
+🔴 **SEGUNDA CONFIRMACIÓN CONSECUTIVA EN ESTA FLOTA DE QUE EL SUELO DE ★ ES UN FILTRO DE MUERTE**
+(`healthcare` c44 lo tituló con `rayc0/iddsi-open` a 0★). **Un censo `sort=stars` con suelo ≥2★
+descarta las nueve piezas.** Se encontró por **búsqueda semántica de función, no por popularidad**.
+⚠️ **Lo que NO se afirma:** que funcione. **No se ejecutó ni una línea** (política, 26.º pase). La
+evidencia de que no es sintético es **tamaño + lenguaje + historia** (5.452 KB de Go, creado hace
+4 meses, empujado hace 2 días), **no** el detector ★:*fork* de `media` p103, que **no aplica aquí
+porque el denominador es 0 *forks*** y se dice en vez de forzarlo.
+
+### 🔴 El brazo agéntico del plano es un BORRADOR SIN UNA SOLA IMPLEMENTACIÓN — brecha declarada con denominador
+
+**APKI (*Agent Public Key Infrastructure*), `draft-sharif-apki-agent-pki`**, propone identidad
+X.509 para agentes autónomos: esquema `agent://`, registros de transparencia al modo de
+Certificate Transparency, y **revocación en cascada del agente hijo cuando se revoca el padre**.
+**Censo: `apki agent pki in:name,description` ⇒ `total_count` = 0 repositorios.** Unidad:
+repositorios. Denominador: el índice entero de GitHub. **Cero implementaciones.**
+Mientras tanto **smallstep posiciona el certificado de vida corta como sustituto de la clave de
+API para agentes y MCP** — es decir, **la convergencia entre este plano y la capa agéntica está
+ENUNCIADA por un proveedor y NORMADA por un borrador individual, y no está CONSTRUIDA por nadie.**
+📌 **Para una studio esto no es una carencia, es el hueco con la fecha puesta:** el mismo mecanismo
+que obliga a renovar cada 47 días es el que hace inviable la clave de API de larga vida del agente.

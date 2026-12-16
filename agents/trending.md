@@ -1,8 +1,42 @@
 ---
 industry: technology
 region: Global
-updated: 2026-12-15
+updated: 2026-12-16
 ---
+
+## 2026-12-16 (pase 49) — **el plano del certificado TLS: 239.000★ permisivos del lado del obligado, 0 implementaciones del lado del agente**
+
+**Lo nuevo de esta semana, con el denominador a la vista y la licencia leída POR BYTES.** Cohorte:
+**31 repositorios verificados uno a uno** (existencia por `search/repositories q=repo:owner/name`,
+licencia por `raw.githubusercontent.com`). **31/31 URLs vivas, re-verificadas DESPUÉS de escribir.**
+
+🔴 **LO QUE CAMBIÓ ESTA SEMANA NO ES UN REPOSITORIO, ES UNA FECHA QUE YA PASÓ.** Desde
+**2026-03-15** el máximo de validez de un certificado TLS público es de **200 días** (SC-081), y el
+**Chrome Root Program Policy v1.8** exige que **toda sub-CA de confianza en Chrome soporte emisión y
+renovación automatizadas**. ⇒ El cliente que todavía renueva a mano **ya está fuera de plazo**, y el
+siguiente escalón (**100 días, 2027-03-15**) está a quince meses.
+
+**Los tres movimientos de la semana, medidos:**
+
+1. 🥇 **`cert-manager` empujó HOY (2026-12-16, 14.213★, Apache-2.0 por bytes, 11.357 B)**, igual que
+   `go-acme/lego` (10.099★, MIT, 1.130 B), `smallstep/certificates` (9.154★), `smallstep/cli`
+   (4.390★), `acme-tiny` (4.767★), `acme-dns` (2.911★) y `freeipa` (1.310★). **Siete piezas del
+   plano con commit el mismo día: el plano no está en mantenimiento, está en obra.**
+2. 🔴 **`certpilot/*` apareció y nadie lo ha visto: 9 repositorios Apache-2.0, 5.452 KB de Go, ★1 y
+   0 forks**, con pasarelas separadas para ACME, Vault y CA local. **Creado hace 4 meses, empujado
+   hace 2 días.** Es el único intento reciente de **gestión de ciclo de vida completa, permisiva y
+   desplegable** del censo, y **un censo por estrellas no lo encuentra**.
+3. ⚠️ **`dehydrated-io/dehydrated` (6.267★, MIT) lleva sin push desde 2026-04-30** — **7,5 meses**,
+   el único de los 12 clientes fuera de la ventana de 7 semanas. **Sigue dentro de 12 meses, así que
+   no se declara muerto; se declara EN OBSERVACIÓN**, que es distinto y es lo que se puede defender.
+
+🔴 **EL HUECO DE LA SEMANA, CON DENOMINADOR:** `apki agent pki in:name,description` ⇒
+**`total_count` = 0**. El borrador IETF **`draft-sharif-apki-agent-pki`** propone identidad X.509
+para agentes autónomos (esquema `agent://`, transparencia al modo CT, **revocación en cascada del
+hijo al revocar el padre**) y **no tiene ni una implementación en GitHub**. Unidad: repositorios.
+Denominador: el índice entero. 📌 **El mismo mecanismo que obliga a renovar cada 47 días es el que
+hace insostenible la clave de API de larga vida de un agente: la convergencia está enunciada por un
+proveedor, normada por un borrador individual y construida por nadie.**
 
 ## 2026-12-15 (pase 48) — **el silicio abierto: la capa de abajo tiene 7.470★ y commitea hoy; la capa agéntica tiene 505★, lleva 22 meses muerta y su proyecto de referencia no tiene licencia**
 

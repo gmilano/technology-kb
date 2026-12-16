@@ -1,7 +1,7 @@
 ---
 industry: technology
 region: Global
-updated: 2026-12-15
+updated: 2026-12-16
 ---
 
 # 🏗️ Repos fundacionales — Technology
@@ -3418,3 +3418,37 @@ cambia una arquitectura:**
 🥇 **La consecuencia práctica, en una frase:** *puedes meter el núcleo en tu chip sin fricción
 legal; no puedes meter Verilator en tu producto sin mirar la LGPL. En este plano se hereda el
 hardware, no las herramientas.*
+
+## Pase 49 (2026-12-16) — fundaciones del plano del certificado: **el sustrato del OBLIGADO, y los dos únicos permisivos del lado EMISOR**
+
+**Denominador declarado: 8 filas fundacionales, las 8 con licencia leída POR BYTES.** La frase que
+ordena la tabla es que **el lado del obligado y el lado del emisor no se parecen en licencia**.
+
+| Repo | Licencia (bytes) | ★ | Push | Por qué es fundacional |
+|---|---|---|---|---|
+| [letsencrypt/boulder](https://github.com/letsencrypt/boulder) | 🔴 **MPL-2.0** (16.770 B) | 5.809 | 2026-12-16 | **El software de CA que emite la mayor parte de los certificados TLS del planeta.** MPL es copyleft **POR FICHERO**, no por obra |
+| [cabforum/servercert](https://github.com/cabforum/servercert) | 🔴 **SIN FICHERO DE LICENCIA** (6 nombres probados en `main`) | 243 | 2026-12-10 | **El texto normativo que crea el deber, como repositorio git** |
+| [ietf-wg-acme/acme](https://github.com/ietf-wg-acme/acme) | (no leída: repo de borrador del WG) | 937 | — | El protocolo **RFC 8555** que todo el plano implementa |
+| [letsencrypt/acme-spec](https://github.com/letsencrypt/acme-spec) | (no leída) | 1.126 | — | La especificación histórica de la que salió RFC 8555 |
+| [smallstep/certificates](https://github.com/smallstep/certificates) | **Apache-2.0** (11.351 B) | 9.154 | 2026-12-16 | CA privada nativa ACME: **uno de los dos únicos permisivos del lado emisor** |
+| [cloudflare/cfssl](https://github.com/cloudflare/cfssl) | **BSD-2-Clause** (1.266 B) | 9.542 | 2026-11-19 | Caja de herramientas de PKI y firma: **el otro permisivo del lado emisor** |
+| [cert-manager/cert-manager](https://github.com/cert-manager/cert-manager) | **Apache-2.0** (11.357 B) | 14.213 | 2026-12-16 | El punto de indirección entre aplicación y emisor en Kubernetes |
+| [spiffe/spire](https://github.com/spiffe/spire) | Apache-2.0 (**API**) | 2.668 | 2026-12-15 | Identidad de *workload*; **ya censado por esta KB en el plano PQC** — se declara el solapamiento |
+
+🔴 **EL SOLAPAMIENTO DE CENSO ESTABA PRE-DECLARADO EN EL SOBRE, ANTES DE BUSCAR, Y SE CUMPLE.**
+`cert-manager` (13 apariciones previas), `SPIFFE` (15), `step-ca` (6) e `ICP-Brasil` (9) **ya
+estaban en esta KB** — censados por el **pase 15 (post-cuántico)** con perfiles de emisión ML-DSA /
+ML-KEM. ⇒ **El plano es virgen y el censo NO LO ES: los mismos repositorios sirven a DOS DEBERES
+DISTINTOS** (migración post-cuántica y colapso de vida útil). 📌 **Y eso es una propiedad vendible,
+no un defecto del censo: la pieza que se toca para una cosa ya está tocada para la otra, así que el
+segundo proyecto cuesta menos que el primero si se secuencian bien — y cuesta el doble si no.**
+
+### 🔴 Tercer estado de licencia, otra vez, y esta vez sin resolver — se publica SIN RESOLVER
+
+**[`shred/acme4j`](https://github.com/shred/acme4j)** (594★, cliente ACME para Java): la **API dice
+`Apache-2.0`**, y **`LICENSE`, `LICENSE.txt`, `LICENSE.md`, `COPYING`, `LICENCE` y `license.txt`
+devuelven 404 en `master`** (que es su rama por defecto, comprobada). ⇒ **No se escribe
+«Apache-2.0» (sería creer a la etiqueta) y no se escribe «sin licencia» (sería la conclusión que
+`healthcare` c44 demostró FALSA con `cerr/CT_SwallowingAndChewing_DeepLabV3`).** Se escribe lo
+medido: **discrepancia etiqueta/ficheros no resuelta; el término estará en un subdirectorio o en el
+`pom.xml`, y para un encargo Java **hay que leerlo antes de empotrarlo**.

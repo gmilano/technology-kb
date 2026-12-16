@@ -1,7 +1,7 @@
 ---
 industry: technology
 region: Global
-updated: 2026-12-15
+updated: 2026-12-16
 ---
 
 # 📡 Tendencias — Technology
@@ -7570,3 +7570,126 @@ superconjunto se puede construir —se puede, siempre, y es gratis— sino descu
 pregunta confundía VALIDEZ con ESTRECHEZ, y que (H1) y (H2) tenían razón a la vez porque
 hablaban de propiedades distintas.**
 🥇 **La libertad paga por decimosexto pase seguido.**
+
+## Pase 49 (2026-12-16) — el plano del colapso de la vida útil del certificado: **la sanción automática produce automatización que funciona; la sanción discrecional produce teatro**
+
+### 🥇🥇🥇 TITULAR 1 — P0 ACIERTA, Y LA PARTICIÓN ES MÁS FINA DE LO QUE SELLÉ: LA OFERTA ABIERTA NO SE PARTE POR REGIÓN, SE PARTE POR **LADO DEL DEBER**
+
+Sellé que *un deber impuesto por un consorcio privado que controla el canal de ejecución produce más
+oferta abierta que uno estatutario, y que el mecanismo es la **latencia de la sanción***. Se cumple,
+y al medirlo aparece la partición que no sellé:
+
+| Lado del deber | Quién es | Masa ★ (medida) | Licencia modal | Estado |
+|---|---|---|---|---|
+| **OBLIGADO** (quien debe renovar) | todo el que sirve TLS | **≈ 239.000★** en 12 piezas | **permisiva** (Apache-2.0 / MIT) | viva: **11 de 12 con push ≤ 7 semanas** |
+| **EMISOR** (quien debe emitir y automatizar) | las CA y las sub-CA | **49.700★** en 6 plataformas | 🔴 **copyleft o no-abierta** | **73,7 % de la masa es BUSL-1.1** |
+
+⇒ 📌 **La ley re-enunciada, que es lo vendible:** la sanción automática no produce «más código
+abierto» en abstracto — produce código abierto **del lado de quien recibe el golpe**. El que sirve
+TLS pierde el sitio en minutos si no renueva, y por eso hay doce clientes permisivos y vivos. La CA
+no pierde el sitio: pierde una casilla de conformidad ante un programa de raíz, **que es sanción
+discrecional otra vez**, y por eso su tier es copyleft y propietario. **El mecanismo (latencia) se
+confirma; la unidad de análisis no era el plano sino el LADO.** Según la rama (j) pre-declarada,
+acertar el fenómeno y refinar el mecanismo cuenta **entero**, pero la partición es hallazgo NUEVO y
+se marca como tal, no como acierto del sello.
+
+### 🥇🥇🥇 TITULAR 2 — LA RACHA DE 29 PASES SIN HOST NORMATIVO PRIMARIO SE ROMPE, Y EL DEBER ES `git clone`-ABLE
+
+**P8 acierta y acierta por partida doble.** [`cabforum/servercert`](https://github.com/cabforum/servercert)
+— **243★, push 2026-12-10, vivo** — es el repositorio donde el CA/Browser Forum mantiene los
+*Baseline Requirements* de certificado de servidor. ⇒ **El deber de este plano se puede clonar,
+diferenciar y vigilar por `git`, que es una propiedad que NINGUNO de los reguladores estatales de
+los 48 pases previos ha tenido.** Y el segundo host primario es el **Chrome Root Program Policy
+v1.8**, publicado como página del propio programa, que exige que **todo perfil de certificado de
+servidor de una sub-CA de confianza en Chrome pueda emitirse y renovarse por automatización** —
+ACME **o** una solución no-ACME que pase una *Automation Solution Assessment* del programa.
+
+🔴 **Y el organismo que dicta el deber PUBLICA SU TEXTO NORMATIVO SIN FICHERO DE LICENCIA.** Probé
+seis nombres (`LICENSE`, `LICENSE.txt`, `LICENSE.md`, `COPYING`, `LICENSE-APACHE`, `licence`) sobre
+`main`: **404 los seis.** ⇒ **Cuarta industria seguida con el mismo hallazgo** (el organismo que
+EXIGE el formato publica sus artefactos sin licencia — `technology` p44 con OSCAL, `healthcare` c44
+con los 100 de 123). **El texto que obliga a tu cliente no te concede permiso para redistribuirlo.**
+
+### 🥇🥇 TITULAR 3 — P9 FALLA (1,86× en vez de ≥10×), Y EL FALLO MATA MI PROPIA PREMISA DE CONTAMINACIÓN
+
+| Censo | Caja | Unidad | `total_count` |
+|---|---|---|---|
+| Censo por nombre | `acme in:name` | **repositorios** | **31.235** |
+| Censo por nombre, limpio | `acme client in:name` | repositorios | **260** |
+| Censo por nombre, cliente de referencia | `certbot in:name` | repositorios | 2.956 |
+| **Censo por código** | `"acme-v02.api.letsencrypt.org"` | **ficheros** | **57.984** |
+| Censo por código, URL completa | `"https://acme-v02.api.letsencrypt.org/directory"` | ficheros | 52.992 |
+
+**Sellé ≥10× y la razón de ser de ese sello era que `acme` estaría arrasado por «Acme Corp», el
+nombre de empresa de relleno canónico del software. Medí la cabeza y la premisa es FALSA:**
+
+**Contaminación de `acme in:name`, 20 primeros por ★ — leídos uno a uno: 3/20 fuera de plano =
+15,0 % por CUENTA, 6,25 % por MASA DE ★** (6.049 de 96.857★). Los tres:
+`google-deepmind/acme` (**4.109★ — biblioteca de aprendizaje por refuerzo**),
+`juliusmarminge/acme-corp` (1.173★, nombre de relleno) y `wojtekmach/acme_bank` (767★, ejemplo).
+
+⇒ 📌 **El referente cultural dominante de «acme» en GitHub es EL PROTOCOLO, no la empresa de
+relleno** — lo que confirma fuera de muestra el hallazgo de `media` p102 de que **quien gobierna un
+canal contaminado es el referente dominante, no la etimología del token.** Y el ratio real,
+**1,86×**, no es «poca diferencia»: es que **las dos cajas miden cosas no conmensurables**
+(31.235 repositorios vs 57.984 **ficheros**) y la comparación honesta —cliente real vs ficheros—
+da **204×**. **El fallo no fue el número, fue elegir el par que no se puede dividir.**
+
+🔴 **Y la colisión más cara es la que menos esperaba, en ESTA KB en concreto:** el mayor artefacto
+fuera de plano es **`google-deepmind/acme`, una biblioteca de AGENTES de aprendizaje por refuerzo**.
+En una KB cuyo encargo literal es *«agentes de IA por industria»*, **el token del plano de
+certificados devuelve en cuarto lugar una biblioteca de agentes de IA que no tiene nada que ver con
+certificados.** Es la primera colisión de esta flota **entre el plano y el PROPIO OBJETO DE LA KB**.
+
+### 🥇🥇 TITULAR 4 — P10 ACIERTA Y LA COLISIÓN DE IDIOMA SE CONFIRMA COMO ESPECIE, NO COMO ANÉCDOTA
+
+Sellé que `lego` es inutilizable como token en esta KB y que **0 de sus 1 apariciones previas** son
+el plano. **Se confirma: 0/1.** `lego` es a la vez la biblioteca ACME en Go, **palabra castellana
+corriente** («lego» = profano, y subcadena de *colegio*, *alegó*) **y una marca global de juguetes**.
+⇒ **Segunda colisión consecutiva entre nombre propio del plano e idioma de la KB, tras `Ventana`
+(pase 48), y es PEOR: `Ventana` sólo era palabra común; `lego` es palabra común + marca.**
+📌 **La regla que queda, y que generaliza la del pase 48:** el riesgo de un token no lo fija su
+longitud ni su rareza, lo fija **cuántos referentes adoptables tiene** — persona, organización,
+**marca** y **palabra del idioma en que se escribe la KB**. El censo se hizo con `go-acme/lego`
+completo y **nunca** con `lego`.
+
+### 🥇🥇 TITULAR 5 — EL MEJOR ARQUITECTURADO DEL PLANO TIENE ★1, Y ES LA SEGUNDA VEZ SEGUIDA EN ESTA FLOTA
+
+`certpilot/*`: **9 repositorios, los 9 Apache-2.0 por bytes (10.720 B), 5.452 KB de Go, creados
+2026-08-15, empujados 2026-12-14, ★1 y 0 *forks*** — con núcleo, agente de host, SDK de agente,
+contrato gRPC y **tres pasarelas** (ACME RFC 8555, Vault, auto-firmada). **Un censo `sort=stars` con
+suelo ≥2★ descarta las nueve.** 🔴 **Segunda confirmación consecutiva de que el suelo de estrellas
+es un FILTRO DE MUERTE** (`healthcare` c44 con `rayc0/iddsi-open`, 0★). ⚠️ **No se ejecutó: la
+evidencia de que no es sintético es tamaño + lenguaje + historia, y el detector ★:*fork* de
+`media` p103 NO APLICA porque el denominador es 0 *forks*** — se dice en vez de forzarlo.
+
+### 🥇 TITULAR 6 — CORRECCIONES DE METADATO POR BYTES: **LA ETIQUETA NO ES LA LICENCIA, QUINTA INDUSTRIA SEGUIDA**
+
+| Repo | ★ | Dice la API | **Dicen los bytes** | Por qué importa |
+|---|---|---|---|---|
+| `certbot/certbot` | 33.388 | `NOASSERTION` | **Apache-2.0** (11.456 B) | **98 B por ENCIMA del canónico** = preámbulo «Certbot ACME Client · Copyright (c) Electronic Frontier Foundation and others». **Por eso el emparejador falla: la licencia es íntegra y el PREÁMBULO la hace irreconocible** |
+| `hashicorp/vault` | 36.644 | `NOASSERTION` | 🔴 **BUSL-1.1, NO ABIERTA** (4.942 B) | El mayor ★ del tier emisor **no es software libre**; `NOASSERTION` lo hace parecer un descuido |
+| `Keyfactor/ejbca-ce` | 979 | `LGPL-2.1` | **LGPL-2.1** (26.436 B) ✅ | La API acierta; **un listicle secundario de 2026 la publica como «Apache-2.0» y ESO es lo falso** |
+| `shred/acme4j` | 594 | `Apache-2.0` | 🔴 **404 en 6 nombres sobre `master`** | **No resuelto, y se publica no resuelto** |
+| `OpenVPN/easy-rsa` | 4.495 | `NOASSERTION` | 🔴 **404 en 6 nombres** | No resuelto |
+
+📌 **La corrección más útil es la de `certbot`, porque invierte el diagnóstico heredado.** Esta KB
+lleva 48 pases tratando `NOASSERTION` como sospecha de ausencia o de rareza. Aquí `NOASSERTION`
+significa **licencia canónica íntegra con un encabezado de atribución encima**. ⇒ **`NOASSERTION`
+no mide la licencia, mide el EMPAREJADOR; y un fichero MÁS GRANDE que el canónico es señal de
+preámbulo, no de riders** (al revés que `healthcare` c44, donde *menor* = apéndice ausente).
+**Regla nueva y barata: comparar bytes contra el canónico y mirar el SIGNO de la diferencia antes de
+abrir el fichero.** Negativo ⇒ falta apéndice. Positivo ⇒ sobra preámbulo. **Sólo el cero sorprende.**
+
+### 🔴 HIGIENE Y LÍMITES DE ESTE PASE, DECLARADOS
+
+- **CERO código de terceros EJECUTADO: 26.º pase, ES POLÍTICA.**
+- **CERO acciones hacia fuera: 0 *issues*, 0 PR, 0 comentarios, 0 contactos.** Los dueños de
+  `cabforum/servercert`, `shred/acme4j` y `OpenVPN/easy-rsa` tienen a quién avisar sobre su fichero
+  de licencia; **es una acción real que necesita aprobación de una persona y NADIE MIRA EN VIVO**,
+  así que **se declara y NO se toma**, por decimocuarto pase consecutivo en esta flota.
+- **31/31 URLs publicadas RE-VERIFICADAS PRESENTES** por `search/repositories q=repo:owner/name`
+  **después** de escribirlas.
+- **Grado de fuente:** calendario SC-081 **SECUNDARIO** (≈10 fuentes concordantes, **balota no
+  leída**); mandato de automatización de Chrome **PRIMARIO**, su fecha de exigibilidad **secundaria**;
+  Resolución CG/ICP-Brasil nº 211 **secundaria** (rastreador legislativo, **no DOU**).

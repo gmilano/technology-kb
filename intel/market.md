@@ -1,7 +1,7 @@
 ---
 industry: technology
 region: Global
-updated: 2026-12-15
+updated: 2026-12-16
 ---
 
 # 🗺️ Mapa de mercado — Technology
@@ -1733,6 +1733,41 @@ unificada de IA y los estados han pasado a ser los legisladores principales; el 
 julio de 2025 favorece la adopción sobre la restricción. **Nada de eso toca a RISC-V
 directamente**, y se dice: **el vector regulatorio relevante para este plano es el control de
 exportación, no la ley de IA.**
+### Actualización del pase 49 (2026-12-16) — **North America en el plano del certificado TLS: PRIMERA REGIÓN EN 49 PASES QUE REÚNE REGLA + IMPLEMENTACIÓN + EJECUCIÓN, y eso obliga a re-enunciar la ley regional de la flota**
+
+🥇🥇🥇 **Mi predicción sellada P7 decía exactamente esto y ACIERTA.** North America tiene los tres
+ejes del plano, y no por casualidad sino **porque es dueña del canal**:
+
+| Eje | Quién, en NA | Evidencia medida |
+|---|---|---|
+| **La REGLA** | **CA/Browser Forum** (balota SC-081) + **Chrome Root Program Policy v1.8** | [`cabforum/servercert`](https://github.com/cabforum/servercert) **243★, push 2026-12-10**; la política de Chrome exige automatización de **toda** sub-CA de confianza |
+| **La IMPLEMENTACIÓN de referencia** | **ISRG / Let's Encrypt** | [`letsencrypt/boulder`](https://github.com/letsencrypt/boulder) **MPL-2.0 por bytes (16.770 B)**, 5.809★, push 2026-12-16; + `certbot` **Apache-2.0 (11.456 B)**, 33.388★ |
+| **La EJECUCIÓN** | Los **almacenes de confianza** de Chrome, Apple y Mozilla | La sanción es **técnica e inmediata**: el certificado deja de validar |
+
+📌 **LA LEY REGIONAL DE LA FLOTA HAY QUE RE-ENUNCIARLA, Y ÉSTE ES SU PRIMER CONTRAEJEMPLO LIMPIO.**
+Seis industrias han cerrado con «ninguna región reúne código + dato + regla, así que el encargo es
+necesariamente multirregional». **Aquí UNA región los reúne.** La versión corregida no es que la ley
+fuera falsa, es que **estaba mal condicionada: sólo reúne los tres ejes quien es DUEÑO DEL CANAL DE
+EJECUCIÓN.** Donde el deber lo impone un Estado, el canal es administrativo y se reparte entre
+jurisdicciones ⇒ ninguna región los reúne. Donde lo impone quien **controla el cliente de software**
+(el navegador), el canal es **privado, global y de un solo dueño** ⇒ los tres ejes caen juntos.
+**Consecuencia comercial: éste es el ÚNICO tipo de plano que un proveedor NO global puede atender
+igual de bien, porque la regla no tiene versión local que aprenderse.**
+
+🔴 **Y el dueño de la regla publica su texto normativo SIN FICHERO DE LICENCIA** (6 nombres probados
+en `main`, 404 los seis) — **cuarta industria seguida con el mismo hallazgo.**
+
+##### Oportunidades — plano del certificado TLS · North America
+
+1. **Inventario antes que automatización.** El escalón de **200 días ya está vigente desde
+   2026-03-15**; el de **100 días es 2027-03-15**. El entregable de la primera semana es el censo de
+   certificados, no el *pipeline*. Receta `P49-1`.
+2. **La silla de Windows/IIS.** `win-acme` (**Apache-2.0**, 11.345 B, 5.858★) es la pieza madura
+   para el legado donde vive el problema real del cliente empresarial norteamericano.
+3. ⚠️ **Lo que NO se promete:** la fecha de exigibilidad del mandato de automatización de Chrome
+   (**2027-03-15**) es **SECUNDARIA**; el mandato en sí es **primario**. **Canadá, AUSENTE otra vez:
+   hueco declarado, no cubierto.**
+
 ### EMEA
 
 > **Actualización del pase 10 (2026-11-23).**
@@ -3634,6 +3669,44 @@ escala de financiación movilizada, y **DARE se financia por la EuroHPC JU, no p
 Apache-2.0 y con dueño institucional legible de todo este plano es `HPAI-BSC/TuRTLe`, y su dueño
 es el mismo centro que lidera DARE. En silicio abierto, Europa no es el comprador: es el
 redactor.»*
+### Actualización del pase 49 (2026-12-16) — **EMEA en el plano del certificado: la ÚNICA región donde un ESTADO intentó sobreescribir al consorcio, y los navegadores resistieron**
+
+🥇🥇 **P5 ACIERTA.** El **Reglamento (UE) 2024/1183** (eIDAS 2.0, en vigor **2024-05-20**) introduce
+en sus **artículos 45 y 45a** la obligación de que los navegadores **reconozcan los QWAC**
+(*qualified website authentication certificates*) de prestadores cualificados de servicios de
+confianza. ⇒ **Es el único intento documentado de que un PODER PÚBLICO imponga una entrada en el
+almacén de confianza que el consorcio privado controla.**
+
+**La resistencia, medida por su documento:** declaración conjunta de **Mozilla, Cloudflare, Fastly y
+la Linux Foundation**, entre otros, advirtiendo de que los artículos debilitarían la seguridad de
+Internet entera. El **artículo 45a** deja una válvula —medidas cautelares ante **preocupaciones de
+seguridad fundamentadas**— y la posición de Mozilla es que **el apartado 2a del artículo 45 vacía
+esa válvula**.
+
+📌 **Y la aportación abierta de EMEA en este plano es TEXTO DE GOBERNANZA, NO CÓDIGO, exactamente
+como sellé.** No se localizó **ni un** repositorio europeo de referencia para QWAC ni para el
+cumplimiento del artículo 45a. **Unidad: repositorios. Denominador: el censo del plano (31
+repositorios verificados). Resultado: 0.** ⚠️ **Y un cero no refuta — se publica junto al control
+positivo**: el mismo censo sí devuelve CA y clientes europeos de propósito general, así que **el
+instrumento funciona y la ausencia es del QWAC, no del buscador.**
+
+🔴 **DOS AFIRMACIONES QUE NO SE PUEDEN SOSTENER Y SE PUBLICAN MARCADAS, NO LIMPIADAS.** Una fuente
+**única y no autoritativa** (`qwac.pt`) afirma que **Firefox 153 fue el primer navegador de
+escritorio en verificar y mostrar QWAC por defecto el 2026-07-21**, y que las **normas de referencia
+se aplican desde el 2027-01-06**. **No encontré la declaración de Mozilla que lo confirme.**
+⇒ **Se publican como NO VERIFICADAS. Si son ciertas, el pulso cambió de signo y es la noticia del
+plano; si no, es ruido de un sitio comercial. No se promedian y no se ponen en un contrato.**
+
+##### Oportunidades — plano del certificado TLS · EMEA
+
+1. **El entregable europeo es la MATRIZ DE DOBLE RÉGIMEN**, no un *pipeline*: qué certificado sirve
+   para el navegador (régimen CA/B Forum) y cuál para la obligación eIDAS, **y qué hacer cuando no
+   son el mismo**. Es trabajo de arquitectura y de dictamen, y por eso se cobra distinto que en NA.
+2. **OpenXPKI** ([openxpki/openxpki](https://github.com/openxpki/openxpki), **Apache-2.0** por
+   bytes, 10.762 B, 707★) es **europea y la única plataforma permisiva con flujo de aprobación** del
+   tier emisor: la puerta natural donde el comprador exige cuatro ojos antes de emitir.
+3. 🔴 **Hueco declarado:** ni Reino Unido ni Suiza aparecieron con instrumento propio en este plano.
+
 ### APAC
 
 > **Actualización del pase 10 (2026-11-23) — el mapa regulatorio, por país y con fechas.**
@@ -5300,6 +5373,41 @@ contra documento oficial: se marca como NO VERIFICADO y no se cita como hecho.**
 ⚠️ **Una cifra de MCU que circula —“unos 800 millones de unidades RISC-V acumuladas hasta
 principios de 2026” entre GigaDevice, Nuclei y otros— está peor sostenida que las de unidades de
 SoC y se publica sólo como tal.**
+### Actualización del pase 49 (2026-12-16) — **APAC en el plano del certificado: P6 ACIERTA en el signo, y el hueco de China es el más caro del pase**
+
+🥇 **P6 sellaba «mayor despliegue, menor aportación permisiva». Acierta en lo que se pudo medir, y
+lo que no se pudo medir se dice.**
+
+**Lo que sí hay, con afiliación documentada:**
+- **GMO GlobalSign** (Japón) amplió en **agosto de 2026** su herramienta de gestión de ciclo de vida
+  **TLS Connect** a **APAC y Oriente Medio**, dirigida a **pymes**, tras lanzarla en abril para
+  mercados occidentales. ⇒ **La respuesta de APAC al plano es de PRODUCTO DE PROVEEDOR, no de
+  repositorio abierto** — que es exactamente el signo que sellé.
+- **Cybertrust Japan** publica material técnico de automatización **basada en ACME** para renovación.
+- **`andyzhshg/syno-acme`** (778★): guion para renovar certificados comodín en NAS Synology,
+  **README en chino**. Es el **único** activo del censo con marca lingüística de la región, y es
+  **una utilidad de consumo**, no infraestructura.
+
+🔴 **EL HUECO MÁS CARO DEL PASE, DECLARADO ENTERO.** **No se localizó NINGÚN dato de adopción ni
+NINGÚN instrumento regulatorio de China** sobre vida útil del certificado o automatización, pese a
+que China tiene ecosistema propio de CA. **Unidad: instrumentos y repositorios. Denominador: cinco
+búsquedas, ninguna en chino. Signo del error: NEGATIVO — subestima casi con seguridad.**
+⚠️ **No se publica como «China no participa», que sería leer un instrumento roto como un cero.** Se
+publica como **límite del instrumento**: *esta KB no buscó en chino y por eso no puede afirmar nada
+sobre China en este plano.* 📌 **Y la lección de método se repite:** `media` p103 midió que una
+consulta CJK se comporta como conjunción de unigramas con un suelo de contaminación del 30 %, así
+que **buscar en chino aquí no era opcional, era la mitad del trabajo — y queda SIN HACER y FECHADO.**
+
+##### Oportunidades — plano del certificado TLS · APAC
+
+1. **Integración sobre producto de proveedor.** Donde el comprador ya tiene GMO GlobalSign o
+   Cybertrust, el encargo **no es sustituir la CA** sino poner la capa de inventario y
+   reconciliación permisiva encima (receta `P49-1`): **se integra, no se reemplaza.**
+2. **El segmento pyme está explícitamente abierto por el propio proveedor**, que lo dice en su nota
+   de agosto de 2026: es señal de demanda declarada, no inferida.
+3. 🔴 **Deuda nominada para el pase siguiente:** repetir el censo de este plano **en chino y en
+   japonés**. Hasta entonces, **APAC en este plano está medido con medio instrumento y así consta.**
+
 ### LATAM
 
 > **Actualización del pase 10 (2026-11-23) — el estado legislativo, corregido por país.**
@@ -8644,6 +8752,54 @@ una al final de cada región, y **ninguna fuera**:
 ⚠️ **Regla honrada: ni una sola sección «sólo-LATAM». Las cuatro regiones llevan cifra propia,
 oportunidad propia y, donde no hay dato, la ausencia declarada con su denominador.**
 
+### Actualización del pase 49 (2026-12-16) — **LATAM en el plano del certificado: mi P4 ACIERTA EN EL NÚMERO Y FALLA EN LA RAZÓN, y la razón es QUINTA SUBESTIMACIÓN CONSECUTIVA DE LA CAPA ESTATUTARIA DE LATAM**
+
+🔴🔴 **Sellé: «LATAM, cota inferior = 0 repositorios NATIVOS del plano», y sellé la RAZÓN: que la
+ICP-Brasil es una PKI estatal fuera de los programas de raíz, así que el deber del consorcio no la
+alcanza y no hay a quién obligar. El número acierta. LA RAZÓN ES FALSA, y del modo más instructivo:**
+
+🥇 **La Resolución CG/ICP-Brasil nº 211 (2024) AUTORIZA EXPRESAMENTE ACME.** Su texto permite que
+una AC *«implemente mecanismos automatizados de gerenciamento de certificado (ACME)»* para
+certificados de aplicación específica que usan URL, **condicionado a comprobar el control del
+dominio y la identidad del solicitante**. ⇒ **Brasil escribió el protocolo de este plano DENTRO DE
+SU REGULACIÓN ESTATAL, por iniciativa propia y sin que ningún consorcio se lo impusiera.**
+
+📌 **Esto no es un detalle regional, es la corrección de un sesgo de flota ya diagnosticado.**
+`media` p103 declaró, tras la cuarta vez, que **subestimar la capa estatutaria de LATAM ya no es un
+fallo puntual sino un SESGO**. **Ésta es la quinta vez consecutiva y la más nítida, porque aquí no
+fallé por no mirar: fallé por RAZONAR que un Estado no legislaría sobre un protocolo de automatización
+que nadie le exigía. Lo legisló.** ⇒ **Regla operativa: para LATAM, la pregunta no es «¿hay
+instrumento?» sino «¿en qué resolución está?», y hay que buscarla en portugués y castellano ANTES
+de sellar la predicción, no después.**
+
+**Lo demás que se midió, y una coincidencia que NO se presenta como causa:**
+- La emisión en la **cadena V10** de ICP-Brasil **termina el 2026-12-31** — **a quince días** — y el
+  modelo **deja de existir el 2029-03-02**. ⚠️ El escalón de **47 días del CA/B Forum es el
+  2029-03-15**, trece días después. **Es una COINCIDENCIA de calendario y se publica como
+  coincidencia: no hay evidencia de relación causal y no se insinúa ninguna.**
+- El Comité Gestor aprobó la **Autoridad de Registro Electrónica** (emisión automatizada con
+  validación biométrica por aplicación), limitada por la **IN ITI nº 36/2026** a certificados de
+  **persona física**.
+- **Cota inferior de repositorios NATIVOS del plano en LATAM: 0.** Unidad: repositorios.
+  Denominador: censo de 31 verificados. **Y el control intrarregional devuelve proveedores
+  brasileños que anuncian integración ACME y API REST — material COMERCIAL, no repositorio.**
+  ⇒ **La ausencia es FRONTERA DE PLANO** (la región consume el protocolo, no escribe su
+  implementación), **no brecha de capacidad: el mismo Estado que no publica código SÍ publica la
+  norma que autoriza el protocolo.**
+
+##### Oportunidades — plano del certificado TLS · LATAM
+
+1. 🥇 **El entregable brasileño es el PUENTE entre dos regímenes de confianza**: el certificado
+   ICP-Brasil que la Receita Federal y el expediente exigen, y el certificado de navegador que
+   SC-081 obliga a renovar cada 200 días. **Son dos cadenas, dos plazos y dos automatizaciones, y la
+   Resolución 211 ya dice que ACME es admisible en una de ellas.** Eso es un proyecto con base legal
+   citable, no una propuesta especulativa.
+2. **La fecha del 2026-12-31 de la cadena V10 es una palanca comercial inmediata**, a quince días.
+3. 🔴 **Hueco declarado:** **no se localizó instrumento para México, Argentina, Chile ni Colombia.**
+   Unidad: instrumentos. Denominador: una búsqueda en portugués/castellano. **Signo del error:
+   NEGATIVO.** Dado que fallé la razón en Brasil por razonar en vez de buscar, **este cero se publica
+   como PROBABLEMENTE FALSO y nominado para el siguiente pase.**
+
 ## Citability & gaps — addendum del pase 40 (2026-12-14)
 
 **Las 10 brechas de este pase (`G40-1..G40-10`) están en `intel/trends.md`, contiguas y con su motivo.**
@@ -9214,3 +9370,48 @@ declara.** `0` secciones regionales fuera del ancla; `1` sola aparición del anc
   porque `−04:00` es simultáneamente Nueva York en verano y Santiago de Chile. **Las dos regiones
   del continente americano son, en este corpus, la única frontera que el par de canales de §338
   NO puede acotar — y se dice en lugar de promediar.**
+
+## Market size — addendum del pase 49 (2026-12-16): **la categoría tiene nombre de mercado propio y el plano tiene FECHAS EXIGIBLES, que valen más que la cifra**
+
+**La categoría se vende como *Certificate Lifecycle Management* (CLM)** y tiene proveedores con
+producto nombrado (Keyfactor, Venafi/CyberArk, Entrust, DigiCert, GMO GlobalSign, Sectigo).
+🔴 **NO se publica una cifra de tamaño de mercado en este pase.** Las fuentes localizadas son
+listicles y material comercial; **esta KB no cita un TAM que venga de una página de comparativa
+patrocinada** (regla de grado de fuente del pase 20). **Se declara la ausencia en vez de rellenarla.**
+
+**Lo que SÍ se puede poner delante de un comprador, porque son fechas y no estimaciones:**
+
+| Fecha | Qué ocurre | Grado de fuente |
+|---|---|---|
+| **2026-03-15** | Máximo de validez TLS pública: **200 días** (y reutilización de validación de dominio, 200 d) | SECUNDARIO (≈10 fuentes concordantes; **balota no leída**) |
+| **2026-12-31** | **ICP-Brasil: fin de emisión en la cadena V10** | SECUNDARIO (rastreador legislativo, **no DOU**) |
+| **2027-03-15** | Máximo **100 días** · + exigibilidad del mandato de automatización de Chrome a toda sub-CA existente | Calendario SECUNDARIO; **mandato PRIMARIO**, fecha secundaria |
+| **2029-03-15** | Máximo **47 días** · reutilización de validación de dominio a **10 días** | SECUNDARIO |
+
+📌 **El argumento de venta no es el tamaño del mercado, es la ARITMÉTICA DE LA FRECUENCIA:** a 398
+días un equipo renueva ~1 vez al año y puede hacerlo a mano; **a 47 días renueva ~8 veces al año**, y
+a 10 días de reutilización de validación **la propia validación deja de poder ser manual**. **La
+automatización deja de ser una mejora de eficiencia y pasa a ser la única forma de seguir en línea**
+— y eso convierte un proyecto discrecional en uno con fecha.
+
+## Regional-insert pointer — pase 49
+
+Los cuatro bloques regionales de este pase están **DENTRO** de `## Opportunities by region`:
+**North America** (antes de `### EMEA`), **EMEA** (antes de `### APAC`), **APAC** (antes de
+`### LATAM`) y **LATAM** (al final del bloque LATAM). **Vocabulario cerrado respetado: los cuatro
+valores son exactamente `North America`, `EMEA`, `APAC`, `LATAM`.** Ninguna sección es
+LATAM-only y **ninguna región se omitió**: las cuatro tienen bloque, y **las cuatro declaran su
+hueco** (Canadá en NA; Reino Unido y Suiza en EMEA; **China en APAC — el más caro**; México,
+Argentina, Chile y Colombia en LATAM).
+
+## Citability & gaps — addendum del pase 49 (2026-12-16): **6 brechas, `G49-1..G49-6`, cada una con unidad, denominador y signo del error**
+
+| id | Brecha | Unidad | Denominador | Signo del error |
+|---|---|---|---|---|
+| `G49-1` | **Balota SC-081 no leída en su texto**; todo el calendario es secundario | documentos | 1 balota | **desconocido** — las ≈10 fuentes concuerdan, lo que **no** es independencia |
+| `G49-2` | 🔴 **China: cero instrumentos y cero datos de adopción**, y **no se buscó en chino** | instrumentos / repos | 5 búsquedas, 0 en chino | **NEGATIVO** (subestima) |
+| `G49-3` | **Firefox 153 / QWAC por defecto (2026-07-21) y normas de referencia (2027-01-06)**: fuente **única no autoritativa** | afirmaciones | 1 fuente | **desconocido**; publicado como NO VERIFICADO |
+| `G49-4` | **México, Argentina, Chile, Colombia sin instrumento localizado** | instrumentos | 1 búsqueda es/pt | **NEGATIVO** — y declarado *probablemente falso* tras fallar la razón en Brasil |
+| `G49-5` | **Canadá, Reino Unido y Suiza ausentes** del plano | jurisdicciones | 3 | **NEGATIVO** |
+| `G49-6` | `shred/acme4j` y `OpenVPN/easy-rsa`: **discrepancia etiqueta/bytes NO RESUELTA** | repos | 2 de 31 | neutro; **publicado sin resolver** |
+| `G49-7` | **Sin cifra de TAM**: las fuentes de tamaño de mercado son comerciales | cifras | 0 citables | **declarado ausente, no rellenado** |
