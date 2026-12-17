@@ -2442,3 +2442,58 @@ siglas** (`AASHA` = *anti-abuse-sanitizing-handling-agent*), como **métrica de 
 (`DBPilot`: AAS = *Average Active Sessions*) y como marca (`AAStation`). **Es la ley de
 `travel` p76 otra vez: en una KB de IA el token corto se contamina POR CONSTRUCCIÓN, y el
 contaminante más grande es el propio objeto de la KB.**
+
+## Pase 51 (2026-12-17) — el plano de la **custodia de la clave**: **la capa agéntica va en CONSUMO, exactamente al revés que el pase 50, y es minúscula en estrellas salvo una fila**
+
+🔴 **Atribución regional: por AFILIACIÓN ESCRITA EN EL REPO.** `gh api users/{login}` sigue
+**DENEGADO** para terceros (12.º pase) ⇒ **ninguna atribución por perfil de dueño**. Donde no
+hay afiliación escrita, la fila se publica **SIN REGIÓN** en vez de inventarla.
+
+**Qué se midió.** El plano son los **protocolos de radio domésticos/IoT ordenados por quién
+custodia la clave de cifrado** (T1 aire claro · T2 cifrado con la clave del dueño · T3 cifrado
+con la clave negada al dueño). La capa agéntica del plano se censó con
+`home assistant MCP agent LLM` ⇒ **27 resultados, 13 filas leídas una a una**.
+
+### Agentes del plano — **todos de CONSUMO, ninguno de INGESTA**
+
+| Agente | Repo | Licencia (★ por API) | ★ | Qué hace exactamente |
+|---|---|---|---|---|
+| ha-mcp | [homeassistant-ai/ha-mcp](https://github.com/homeassistant-ai/ha-mcp) | MIT | 8.472 | Configura y automatiza Home Assistant desde Claude, ChatGPT u otros asistentes |
+| aahl/skills | [aahl/skills](https://github.com/aahl/skills) | MIT | 165 | Skills de agente; una de ellas controla Home Assistant |
+| ha-nexus-agent | [Fistacho/ha-nexus-agent](https://github.com/Fistacho/ha-nexus-agent) | MIT | 15 | Servidor MCP con 354 herramientas en 32 dominios de HA |
+| ha-nexus-mcp | [VictorCV-DAM/ha-nexus-mcp](https://github.com/VictorCV-DAM/ha-nexus-mcp) | MIT | 9 | Cliente MCP agéntico de instalación directa para HA |
+| IntelliThings | [embedded-purdue/IntelliThings](https://github.com/embedded-purdue/IntelliThings) | **SIN LICENCIA** | 7 | Nodos ESP32-C6 + HA + un agente LLM que actúa por MCP |
+| homeassistant-mcp | [OrellBuehler/homeassistant-mcp](https://github.com/OrellBuehler/homeassistant-mcp) | MIT | 5 | Deja que un agente escriba y **valide** configuración y automatizaciones |
+| ha-antigravity-app | [morhimi/ha-antigravity-app](https://github.com/morhimi/ha-antigravity-app) | MIT | 3 | Add-on de HA que hospeda un agente 24/7 |
+| ha-smartchain | [dzerik/ha-smartchain](https://github.com/dzerik/ha-smartchain) | MIT | 2 | Agente de conversación multiproveedor para HA |
+| ha-automation-api | [aderik/ha-automation-api](https://github.com/aderik/ha-automation-api) | MIT | 2 | Servidor MCP + API REST para que un agente cree automatizaciones |
+| MCP-MusicAssistant | [shuricksumy/MCP-MusicAssistant](https://github.com/shuricksumy/MCP-MusicAssistant) | **SIN LICENCIA** | 2 | Servidor MCP para que un LLM controle el audio del hogar |
+
+**10 filas reales, las 10 con URL verificada por `git ls-remote`.** No hay fila de ejemplo ni
+cabecera como dato: si hubiera habido tres agentes se habrían escrito tres.
+
+### 🥇 El hallazgo, y es el INVERSO EXACTO del pase 50
+
+El pase 50 midió, en el plano del pasaporte digital de producto, **6 agentes de INGESTA y 0 de
+CONSUMO**: nadie leía el pasaporte de un tercero para decidir nada. Aquí, sobre **13 filas
+leídas, 13 son de CONSUMO y 0 de INGESTA**. **Ningún agente de este plano ingiere la señal de
+radio**; todos se enchufan *por encima* de un hub que ya la decodificó, y hablan con él por MCP.
+
+📌 **Consecuencia para un encargo: la frontera agéntica de este plano NO está en la radio, está
+en la API del hub.** Quien quiera un agente que *mire* el aire tiene que escribirlo; quien quiera
+uno que *mande* sobre el hogar tiene diez de donde partir, nueve de ellos MIT.
+
+### 🔴 La cota sellada falla, y la dirección acierta
+
+`51-P3` predijo **≤3 agentes** en plano y hay **27 censados / 13 leídos** ⇒ **la cota queda
+REFUTADA**. La mitad direccional (consumo, no ingesta) sale **13 de 13**. Se cobra partida y se
+declara así, no como acierto.
+
+### ⚠️ La trampa de censo que casi se traga este bloque
+
+La consulta `zigbee OR matter OR zwave LLM agent in:name,description` devolvió **95.555**
+resultados cuya cabeza por ★ es `earendil-works/pi` (127.521★), `opendatalab/MinerU` (85.340★) y
+`headroomlabs-ai/headroom` (82.221★) — **cero en plano**. 📌 **El `OR` NO distribuye sobre el
+calificador que va detrás: la consulta colapsó en un censo genérico de «LLM agent» y habría
+compilado los tres agentes más grandes de GitHub como agentes de domótica.** La consulta que sí
+mide es la estrecha y temática (`home assistant MCP agent LLM`, 27 resultados).

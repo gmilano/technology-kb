@@ -1853,3 +1853,53 @@ que hay que poner en la propuesta y que una lectura por etiqueta no ve.**
 | Capa agéntica sobre el gemelo | **SÍ, Apache-2.0, y de 2026-12-17** | SAP/aas-mcp-server |
 | Modelos semánticos del pasaporte | ⚠️ **SÍ pero CC-BY-4.0** | sldt-semantic-models |
 | **Agente que CONSUME un pasaporte** | 🔴 **NO — 0 de 6** | — |
+
+## Pase 51 (2026-12-17) — plataformas reales de la **radio doméstica**: **lo que ya opera un equipo, y en qué escalón de custodia se mete cada una**
+
+Cuatro de estas cinco se pueden desplegar hoy y envolver con una capa agéntica; la quinta es la
+que **cifra** y aparece aquí porque un encargo de medios la encontrará del otro lado.
+
+| Plataforma | Repo | Licencia (POR BYTES) | Escalón | Qué resuelve ya, sin escribir nada |
+|---|---|---|---|---|
+| **Zigbee2MQTT** | [Koenkk/zigbee2mqtt](https://github.com/Koenkk/zigbee2mqtt) | GPL-3.0 | T2 | Miles de dispositivos Zigbee de **cualquier** fabricante a MQTT, sin la pasarela propietaria |
+| **ESPHome** | [esphome/esphome](https://github.com/esphome/esphome) | **GPL-3.0 (C/C++) + MIT (python)** | T2 | Firmware declarativo por YAML para ESP32/ESP8266/BK72xx; OTA y sensores incluidos |
+| **Z-Wave JS UI** | [zwave-js/zwave-js-ui](https://github.com/zwave-js/zwave-js-ui) | MIT | T2 | Panel completo de Z-Wave + pasarela MQTT sobre el driver MIT `zwave-js` |
+| **Matter SDK (CSA)** | [project-chip/connectedhomeip](https://github.com/project-chip/connectedhomeip) | Apache-2.0 | T2 | Implementar **dispositivo o controlador Matter** certificable, con pila de comisionado |
+| **openHAB add-ons** | [openhab/openhab-addons](https://github.com/openhab/openhab-addons) | EPL-2.0 | T2 | Integraciones para el bus de openHAB cuando el cliente ya lo tiene desplegado |
+| **Shaka Packager** | [shaka-project/shaka-packager](https://github.com/shaka-project/shaka-packager) | **BSD-3-Clause** | T3 | **El lado que cifra:** empaquetado DASH/HLS con DRM, para un encargo de distribución de vídeo |
+
+### 🔴 La trampa de entrega de este plano: **la licencia cambia con la FRONTERA DEL PROCESO**
+
+Tres de las cuatro plataformas de T2 son copyleft o mixtas, y **la diferencia práctica no está en
+la licencia sino en por dónde cortas**:
+
+- **Zigbee2MQTT (GPL-3.0)** habla **MQTT**. Se integra **por proceso y por mensaje**, nunca
+  enlazando: tu código no deriva del suyo y la obligación copyleft no cruza el broker.
+- **ESPHome** es el caso incómodo: **lo que va EN EL APARATO es la parte GPL-3.0**. Si el entregable
+  es firmware cerrado, ESPHome no es la base; si el entregable es *una casa que funciona*, es la
+  mejor que hay.
+- **Matter SDK (Apache-2.0)** es el único permisivo de punta a punta, y por eso es el que se elige
+  cuando hay que **certificar** y revender.
+
+### 🔴 Lo que PARECE cimiento y hay que mirar dos veces
+
+- **El fork de vendor.** Para silicio de Silicon Labs hace falta
+  [`SiliconLabsSoftware/matter_sdk`](https://github.com/SiliconLabsSoftware/matter_sdk), que es un
+  fork del SDK **Apache-2.0** de la CSA **re-licenciado bajo la MSLA propietaria** de Silicon Labs.
+  📌 **El upstream permisivo no te sirve si el chip exige el fork que no lo es.**
+- **[OpenZWave/open-zwave](https://github.com/OpenZWave/open-zwave)** (1.056★, LGPL-3.0): sigue
+  apareciendo en listados como «la» biblioteca Z-Wave y **no tiene commits desde marzo de 2024**.
+  El sustituto vivo es `zwave-js` (MIT).
+- **[ninjablocks/433Utils](https://github.com/ninjablocks/433Utils)** (930★, MIT): **archivado en
+  2022**. Se cita como referencia de protocolo, no como dependencia.
+
+### 📌 Qué se puede cerrar y qué no, en una tabla
+
+| Si el entregable es… | Base recomendada | Licencia | ¿Puede ser cerrado? |
+|---|---|---|---|
+| Un hub que integra dispositivos de terceros | Zigbee2MQTT + Z-Wave JS UI por MQTT | GPL-3.0 / MIT | **Sí**, si cortas por proceso |
+| Un dispositivo Matter certificable | Matter SDK de la CSA | Apache-2.0 | **Sí** |
+| Firmware propio sobre ESP32 | Matter SDK o el SDK de Espressif | Apache-2.0 | **Sí** |
+| Firmware propio reusando ESPHome | ESPHome | **GPL-3.0 en el runtime** | **No** |
+| Un receptor de sensores ISM | `rtl_433` como proceso aparte | GPL-2.0 | **Sí**, si cortas por proceso |
+| Distribución de vídeo con DRM | Shaka Packager | BSD-3-Clause | **Sí** |

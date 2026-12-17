@@ -5818,3 +5818,116 @@ solo espacio, luego `strip()`* ⇒ Apache-2.0 **10.221 B / `0ffddef9e48f`**
 (control `eclipse-aas4j/aas4j/LICENSE@main`, 11.357 B) · MIT-cuerpo **1.020 B / `fe2a9817987f`**
 (control `eclipse-basyx/basyx-java-server-sdk/LICENSE@main`, 1.025 B) · GPL-3.0
 **34.283 B / `972a178adada`** (control `uncefact/spec-untp/LICENSE@main`, 35.149 B).
+
+## Pase 51 (2026-12-17) — recetas del plano de la **custodia de la clave**: piezas nombradas, licencia por bytes y **dónde cortar para que el copyleft no cruce**
+
+### `P51-1` — Hub doméstico multiprotocolo que el cliente PUEDE revender cerrado
+
+**Problema real:** un cliente quiere un hub propio que hable con los dispositivos Zigbee y Z-Wave
+que ya tiene, y poder venderlo como producto cerrado.
+
+**Piezas, con licencia leída por bytes:**
+
+| Pieza | Repo | Licencia | Papel |
+|---|---|---|---|
+| Puente Zigbee | [Koenkk/zigbee2mqtt](https://github.com/Koenkk/zigbee2mqtt) | **GPL-3.0** | Habla con el coordinador Zigbee y publica en MQTT |
+| Driver Z-Wave | [zwave-js/zwave-js-ui](https://github.com/zwave-js/zwave-js-ui) | **MIT** | Panel Z-Wave + pasarela MQTT |
+| Bus | Mosquitto u otro broker MQTT | EPL-2.0 / EDL | El **corte** del sistema |
+| Tu producto | — | **cerrado** | Se suscribe a MQTT; **no enlaza con nada GPL** |
+
+🔴 **El cable que decide todo:** `zigbee2mqtt` es **GPL-3.0** y se ejecuta **como proceso aparte**,
+comunicándose **sólo por mensajes MQTT**. Tu binario no enlaza con él ni deriva de él ⇒ **la
+obligación copyleft no cruza el broker**. Si en cambio importas su código como biblioteca, cruza.
+📌 **El patrón no es «evitar la GPL», es colocar el proceso y el mensaje en la frontera correcta.**
+
+⚠️ **Lo que NO se puede hacer aquí:** reusar **ESPHome** para el firmware del propio producto. Su
+runtime C/C++ —lo que se embarca— es **GPL-3.0** (ver `repos/foundations.md`, pase 51).
+
+### `P51-2` — Dispositivo Matter certificable, permisivo de punta a punta
+
+**Problema real:** fabricar un dispositivo que se comisione desde iOS y Android sin escribir un
+protocolo propio ni pedir permiso a nadie.
+
+| Pieza | Repo | Licencia | Papel |
+|---|---|---|---|
+| SDK | [project-chip/connectedhomeip](https://github.com/project-chip/connectedhomeip) | **Apache-2.0** | Pila Matter completa (comisionado, clústeres, atestación) |
+| Transporte en malla | [openthread/openthread](https://github.com/openthread/openthread) | **BSD-3-Clause** | Thread, con [`ot-br-posix`](https://github.com/openthread/ot-br-posix) de router de frontera |
+| Prueba sin hardware | [Samsung/ioter](https://github.com/Samsung/ioter) | **BSD-3-Clause** | Emulador Matter/Thread: integración antes de que lleguen las placas |
+| Atajo de exposición | [Luligu/matterbridge](https://github.com/Luligu/matterbridge) | **Apache-2.0** | Exponer como dispositivo Matter algo que ya tienes |
+
+🥇 **Las cuatro piezas son permisivas y sus `LICENSE` están verificados por bytes** — el de
+`connectedhomeip` (11.357 B) y el de `matterbridge` (11.358 B) **reproducen el mismo ancla Apache
+de la flota**, `10.221 B / 0ffddef9e48f`.
+
+🔴 **La trampa de suministro, y es la cara cara de esta receta:** si el silicio es de Silicon Labs,
+el SDK que de verdad se compila es
+[`SiliconLabsSoftware/matter_sdk`](https://github.com/SiliconLabsSoftware/matter_sdk), **un fork
+re-licenciado bajo la MSLA propietaria** del fabricante. 📌 **Decide el chip, no el upstream:
+mídelo ANTES de prometer «todo Apache-2.0» al cliente.**
+
+### `P51-3` — Leer sensores comerciales que nadie documenta, sin tocar su clave
+
+**Problema real:** un cliente tiene sensores inalámbricos baratos (temperatura, puertas, consumo)
+de cinco marcas distintas, sin API y sin ganas de cambiarlos.
+
+| Pieza | Repo | Licencia | Papel |
+|---|---|---|---|
+| Decodificador | [merbanan/rtl_433](https://github.com/merbanan/rtl_433) | **GPL-2.0** | Centenares de protocolos ISM ya escritos; **proceso aparte** |
+| Receptor de 15 € | [NorthernMan54/rtl_433_ESP](https://github.com/NorthernMan54/rtl_433_ESP) | GPL-3.0 | El mismo decodificador sobre ESP32 + CC1101 |
+| Pasarela | [1technophile/OpenMQTTGateway](https://github.com/1technophile/OpenMQTTGateway) | GPL-3.0 | 433/315/868 MHz + BLE + IR hacia MQTT |
+| Salida | `rtl_433 -F mqtt` | — | JSON por MQTT, el **corte** otra vez |
+
+🥇 **Por qué esta receta existe y la equivalente de vídeo no: estos sensores emiten EN CLARO.** No
+hay clave que negociar, ni contrato, ni cuenta. **Es el escalón T1 y es el más barato de los
+tres.** ⚠️ **Y por eso mismo es el que la regulación europea está cerrando para producto nuevo**
+(RED 2014/53/UE y su acto delegado de ciberseguridad, **fuente secundaria, `HTTP 403`, no leída**):
+lo que hoy se recibe con 15 € puede no existir en la próxima generación de aparatos.
+
+## Receta 120 — **Decidir si un plano dará sustrato abierto ANTES de censarlo: la prueba del receptor**
+
+**Para qué:** no gastar un pase entero descubriendo que un plano no tiene ecosistema.
+
+1. **No preguntes quién está obligado a emitir.** `travel` p76 lo hizo y acertó el contraste
+   (AIS 209 repos vs SafeSeaNet 0) **generalizando por el lado equivocado**: la banda ISM no obliga
+   a nadie y tiene 18.019★.
+2. **Pregunta: ¿puede QUIEN RECIBE obtener lícitamente el texto en claro?** Tres respuestas y tres
+   pronósticos, todos medidos en el pase 51:
+   - **Sí, sin clave** (T1, ISM) ⇒ **ecosistema de RECEPTORES**, aficionado, barato.
+   - **Sí, con clave que el dueño posee** (T2, Zigbee/Z-Wave/Matter) ⇒ **la mayor masa de
+     sustrato permisivo**, y la capa de puentes.
+   - **No, la clave se le niega** (T3, Widevine/HDCP) ⇒ **el ecosistema NO desaparece: se
+     convierte en extractores de clave**, que no son sustrato reutilizable.
+3. **Mide la clase, no sólo el recuento.** En T3 el número de repos de aficionado **no cayó**
+   (12 repos, 7.286★) y el artefacto cambió por completo. **Un censo que sólo cuenta habría dicho
+   «no hay efecto».**
+4. **Declara la cota antes.** `51-P0` selló ≥10× y salió 3,41×: **se cobra CON RESERVA**, no se
+   re-describe la predicción.
+
+## Receta 121 — **Heredar un ancla de licencia de otra KB sin propagar su defecto**
+
+**Para qué:** las anclas de licencia son el único artefacto que esta flota se pasa entre
+industrias, y han venido rotas **dos pases seguidos** — una vez la regla, otra el control.
+
+1. **No cites el ancla: RE-EJECÚTALA contra su fichero de control antes de usarla.** El pase 50
+   descubrió así que la regla publicada por `travel` p76 («colapso puro de espacios, sin quitar
+   líneas») **no genera su propia ancla Apache**: da 10.421 B, no 10.221 B.
+2. **Comprueba que el control PUEDE generar el valor.** El pase 51 descubrió que el ancla
+   «MIT con título» (`1.032 B / 7c9b48b52dec`) venía con `rust-lang/rust/LICENSE-MIT` por control
+   — **un fichero sin línea de título**, del que ninguna regla saca ese valor.
+3. **Publica siempre los tres juntos: valor, REGLA y FICHERO DE CONTROL concreto** (obligación 18).
+   Un par (longitud, hash) suelto **no es un ancla, es una cifra**.
+4. **Reproduce fuera de muestra, sobre longitudes crudas DISTINTAS.** El ancla MIT-con-título
+   quedó confirmada por cuatro ficheros de 1.062 / 1.064 / 1.070 / 1.071 B. **Una sola
+   reproducción no distingue un ancla de una coincidencia.**
+5. **Antes de acusar a nadie de divergencia, LEE EL BYTE.** Las cuatro «divergencias» GPL de este
+   plano eran la `s` de `https`, una URL antigua de la FSF y los corchetes del apéndice
+   *How to Apply* — **que no forma parte de la concesión**. **4 de 4 inertes, 0 acusaciones.**
+
+**Reglas de normalización publicadas por esta KB, con su control:**
+
+| Licencia | Valor | Regla | Control |
+|---|---|---|---|
+| Apache-2.0 | `10.221 B / 0ffddef9e48f` | Colapsar **todo** el espacio en blanco | `eclipse-aas4j/aas4j@main` (11.357 B) |
+| MIT-cuerpo | `1.020 B / fe2a9817987f` | Colapso total + quitar copyright + quitar título | `eclipse-basyx/basyx-java-server-sdk@main` (1.025 B) |
+| MIT-con-título | `1.032 B / 7c9b48b52dec` | Colapso total + quitar copyright, **conservando** el título | `zwave-js/zwave-js@master` (1.071 B) — **nuevo en el pase 51** |
+| GPL-3.0 | `34.283 B / 972a178adada` | Colapsar **todo** el espacio en blanco | `uncefact/spec-untp@main` (35.149 B) |

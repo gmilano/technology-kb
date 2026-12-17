@@ -4,6 +4,31 @@ region: Global
 updated: 2026-12-17
 ---
 
+## 2026-12-17 (pase 51) — **la capa agéntica del plano de la radio doméstica: 27 repos, 13 leídos, 13 de CONSUMO y 0 de INGESTA — el espejo del pase 50**
+
+**Novedad de la semana en este plano.** Se abre el plano de los **protocolos de radio
+domésticos/IoT por custodia de la clave** (virgen en este corpus: `rtl_433`, `zigbee2mqtt`,
+`openthread`, `connectedhomeip`, `esphome`, `widevine`, `hdcp` ⇒ **0 aciertos** en los 9 ficheros
+de los 50 pases anteriores).
+
+- 🥇 **[homeassistant-ai/ha-mcp](https://github.com/homeassistant-ai/ha-mcp) — 8.472★, MIT.** Es
+  **el único agente del plano con masa**: el siguiente tiene 165★. Configura y automatiza Home
+  Assistant desde Claude o ChatGPT.
+- **Nueve agentes más, todos de CONSUMO**, entre 165★ y 2★ — servidores MCP que dejan a un
+  agente crear y validar automatizaciones
+  ([ha-nexus-agent](https://github.com/Fistacho/ha-nexus-agent) 15★ expone 354 herramientas en 32
+  dominios; [homeassistant-mcp](https://github.com/OrellBuehler/homeassistant-mcp) 5★ añade la
+  **validación**, que es lo que separa un agente útil de uno que rompe la casa).
+- 🔴 **Dos de los diez no tienen licencia** (`embedded-purdue/IntelliThings`,
+  `shuricksumy/MCP-MusicAssistant`): no son importables aunque el código esté a la vista.
+- ⚠️ **Lo que NO apareció:** ni un solo agente que **ingiera la señal de radio**. La frontera
+  agéntica de este plano está en la **API del hub**, no en el aire.
+
+**Contraste con el pase 50 (mismo instrumento, plano distinto):** allí 6 agentes de **ingesta** y
+0 de **consumo**; aquí 13 de **consumo** y 0 de **ingesta**. 📌 **La capa agéntica se coloca
+donde ya hay un dato legible: si el plano produce un objeto que hay que leer, aparecen
+ingestores; si produce un sistema al que hay que mandar, aparecen controladores.**
+
 ## 2026-12-17 (pase 50) — **el pasaporte digital de producto: el sustrato es Apache-2.0 y enorme, y el censo del NOMBRE DEL PLANO no ve NADA de él**
 
 **Novedad de la semana, medida y no leída en un listicle:** el plano del DPP tiene **dos capas

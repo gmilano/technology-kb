@@ -3502,3 +3502,108 @@ concede **POR REFERENCIA** (*«Licensed under the Apache License, Version 2.0 �
 copy of the License at …»*). **Es una concesión Apache-2.0 completa que no contiene ni una línea
 del texto de la licencia.** 📌 **Mata cualquier regla de la forma «menos de X bytes ⇒ no es una
 licencia», y esta flota lleva varios pases apoyándose en longitudes.**
+
+## Pase 51 (2026-12-17) — fundaciones del plano de la **custodia de la clave**: **tres escalones, 43 repos leídos, y el ancla MIT de la flota por fin con un control que la genera**
+
+**El eje de este pase no es un protocolo, es QUIÉN TIENE LA CLAVE.** Los tres escalones se
+definen por **construcción** (se sabe el día cero, sin medir nada): **T1** la trama va en claro
+por diseño · **T2** va cifrada y la clave vive en el hub del propietario · **T3** va cifrada y la
+clave se le niega al propietario del aparato.
+
+### T1 — aire claro (ISM 433/868 MHz). **10 repos, 18.019★, 9 de 10 son clase aficionada**
+
+| Repo | Licencia (POR BYTES) | ★ | Para qué sirve en un encargo |
+|---|---|---|---|
+| [merbanan/rtl_433](https://github.com/merbanan/rtl_433) | GPL-2.0 (`COPYING`, 17.987 B) | 8.026 | **El decodificador de referencia.** Centenares de protocolos de sensores comerciales ya escritos |
+| [1technophile/OpenMQTTGateway](https://github.com/1technophile/OpenMQTTGateway) | GPL-3.0 | 4.137 | Pasarela 433/315/868 MHz + BLE + IR hacia MQTT, sobre ESP32 |
+| [DSheirer/sdrtrunk](https://github.com/DSheirer/sdrtrunk) | GPL-3.0 | 2.272 | Decodificación y grabación de troncales (la parte NO cifrada) |
+| [ninjablocks/433Utils](https://github.com/ninjablocks/433Utils) | MIT | 930 | Utilidades de un fabricante; **archivado en 2022**, se cita como base, no como dependencia |
+| [NorthernMan54/rtl_433_ESP](https://github.com/NorthernMan54/rtl_433_ESP) | GPL-3.0 | 752 | Lleva `rtl_433` a un ESP32 + CC1101: receptor de ~15 € |
+| [milaq/rpi-rf](https://github.com/milaq/rpi-rf) | BSD-3-Clause | 529 | Emitir y recibir 433 MHz con GPIO baratos en Raspberry Pi |
+| [windytan/redsea](https://github.com/windytan/redsea) | MIT | 447 | FM-RDS a JSON; el caso limpio de «señal pública, salida estructurada» |
+
+### T2 — cifrado, la clave la tiene el dueño. **19 repos, 52.768★ — el escalón con MÁS masa**
+
+| Repo | Licencia (POR BYTES) | ★ | Para qué sirve en un encargo |
+|---|---|---|---|
+| [Koenkk/zigbee2mqtt](https://github.com/Koenkk/zigbee2mqtt) | GPL-3.0 | 15.936 | **El puente Zigbee de referencia.** Copyleft: envuélvelo por proceso, no por enlace |
+| [esphome/esphome](https://github.com/esphome/esphome) | **DUAL: GPL-3.0 el C/C++, MIT el python y el resto** | 12.301 | Firmware declarativo para ESP32/ESP8266/BK72xx. **Ver el aviso de abajo: la parte que va EN EL APARATO es la copyleft** |
+| [project-chip/connectedhomeip](https://github.com/project-chip/connectedhomeip) | Apache-2.0 | 9.034 | SDK oficial de **Matter** (CSA). Permisivo y con certificación detrás |
+| [openthread/openthread](https://github.com/openthread/openthread) | BSD-3-Clause | 4.077 | Pila **Thread** de Google, con `ot-br-posix` (588★, BSD-3) como router de frontera |
+| [AlexxIT/XiaomiGateway3](https://github.com/AlexxIT/XiaomiGateway3) | MIT | 2.822 | Ingeniería inversa de una pasarela comercial — **y es MIT, no copyleft** |
+| [zwave-js/zwave-js](https://github.com/zwave-js/zwave-js) | MIT | 900 | Driver Z-Wave moderno; con `zwave-js-ui` (1.271★, MIT) encima |
+| [Luligu/matterbridge](https://github.com/Luligu/matterbridge) | Apache-2.0 | 1.030 | Gestor de plugins Matter: la vía corta para exponer lo que ya tienes como dispositivo Matter |
+
+### T3 — cifrado, la clave NEGADA al dueño. **14 repos, 10.023★ — y NO está vacío**
+
+| Repo | Licencia (POR BYTES) | ★ | Qué es realmente |
+|---|---|---|---|
+| [shaka-project/shaka-packager](https://github.com/shaka-project/shaka-packager) | **BSD-3-Clause** (la API decía `NOASSERTION`) | 2.683 | **El lado que CIFRA.** Empaquetador DASH/HLS de Google: la pieza del obligado, no del aficionado |
+| [tomer8007/widevine-l3-decryptor](https://github.com/tomer8007/widevine-l3-decryptor) | MIT | 1.248 | Demuestra el bypass de Widevine L3 |
+| [hyugogirubato/KeyDive](https://github.com/hyugogirubato/KeyDive) | MIT | 1.167 | **Extracción de claves** desde dispositivos Android |
+| [devine-dl/pywidevine](https://github.com/devine-dl/pywidevine) | GPL-3.0 | 977 | CDM de Widevine en Python. Su GPL **reproduce el ancla de la flota EXACTA** |
+| [tchebb/openwv](https://github.com/tchebb/openwv) | LGPL-3.0 | 304 | Reimplementación abierta del CDM: **la ruta protegida, pero copyleft** |
+| [intel/hdcp](https://github.com/intel/hdcp) | **MIT** (la API decía `NOASSERTION`) | 54 | Demonio HDCP de Intel. **Permisivo Y ruta protegida — y Intel lo ABANDONÓ** |
+
+### 🥇 El ancla MIT de la flota queda por fin VERIFICABLE — y el defecto era el CONTROL, no el valor
+
+`travel` p76 publicó **dos** anclas MIT y la obligación 18 («toda ancla se publica con su regla
+**y** su fichero de control») **la escribió ese mismo pase**. Re-derivadas aquí contra sus
+controles, antes de usarlas:
+
+| Ancla | Valor | Regla que LA GENERA | Fichero de control | Reproducciones fuera de muestra |
+|---|---|---|---|---|
+| Apache-2.0 | **10.221 B / `0ffddef9e48f`** | Colapsar **todo** el espacio en blanco, saltos incluidos | `eclipse-aas4j/aas4j@main` (11.357 B) | `project-chip/connectedhomeip@master` 11.357 B · `Luligu/matterbridge@main` 11.358 B |
+| MIT-cuerpo | **1.020 B / `fe2a9817987f`** | Colapso total **+ quitar copyright + quitar título** | `eclipse-basyx/basyx-java-server-sdk@main` (1.025 B) | `rust-lang/rust@master LICENSE-MIT` 1.068 B |
+| **MIT-con-título** | **1.032 B / `7c9b48b52dec`** | Colapso total **+ quitar copyright, CONSERVANDO el título** | 🔴 **NUEVO EN ESTE PASE — p76 no tenía ninguno válido** | `widevine-l3-decryptor` 1.062 B · `XiaomiGateway3` 1.064 B · `KeyDive` 1.070 B · `zwave-js` 1.071 B |
+| GPL-3.0 | **34.283 B / `972a178adada`** | Colapsar todo el espacio en blanco | `uncefact/spec-untp@main` (35.149 B) | `devine-dl/pywidevine@master` 35.149 B, **exacto** |
+
+🔴 **El defecto concreto: p76 dio como control del ancla «con título» el fichero
+`rust-lang/rust/LICENSE-MIT`, que NO LLEVA LÍNEA DE TÍTULO.** Ese control **no puede generar** el
+valor que acompaña: medido aquí, ninguna de las cuatro reglas lo reproduce desde ese fichero.
+🥇 **El VALOR era correcto** — lo reproducen **cuatro controles nuevos de este plano sobre cuatro
+longitudes crudas distintas**. Hicieron falta **tres pases** para que una sola ancla fuese
+heredable: p76 la publicó, el pase 50 corrigió **la regla**, el 51 aporta **el control**.
+📌 **Un par (longitud, hash) sin un fichero que lo genere no es un ancla: es una cifra.**
+
+### ✅ Cuatro divergencias GPL, LEÍDAS, y las cuatro INERTES — cero anomalías jurídicas
+
+Obligación 7 aplicada **antes** de gritar. `difflib` sobre el texto normalizado:
+
+- `Koenkk/zigbee2mqtt` (−8 B) y `1technophile/OpenMQTTGateway` (−2 B): la diferencia es **la `s`
+  de `https` en la URL de la FSF** y, en Z2M, los **marcadores `{…}` en vez de `<…>`** del
+  apéndice «How to Apply These Terms». El apéndice **no forma parte de la concesión**.
+- `esphome/esphome` (+1.505 B): **un preámbulo de 1.507 B** delante de un GPL-3.0 **byte a byte
+  idéntico al ancla**.
+
+📌 **Sin leer el byte divergente, estas cuatro filas se habrían publicado como «GPL divergente» —
+cuatro acusaciones contra repos limpios. 20.º pase consecutivo en que leer el blob caza algo.**
+
+### 🔴 El aviso que cambia una decisión de ingeniería: **ESPHome está al revés de lo que parece**
+
+Su `LICENSE` dice, con estas palabras: *«The C++/runtime codebase of the ESPHome project (file
+extensions .c, .cpp, .h, .hpp, .tcc, .ino) are published under the GPLv3 license. The python
+codebase and all other parts of this codebase are published under the MIT license.»*
+
+⚠️ **Es decir: lo que se COMPILA Y SE EMBARCA EN EL APARATO es GPL-3.0, y lo que se queda en tu
+máquina de construcción (el python) es MIT.** Para un estudio que quiera vender firmware cerrado,
+eso es exactamente la mitad incómoda. 🥇 **Y la trampa de lectura: la primera frase del fichero
+nombra el par («two base licenses: MIT and the GNU GENERAL PUBLIC LICENSE») en el orden
+CONTRARIO al que luego ASIGNA.** Quien pare en la primera frase se lleva la impresión opuesta a
+la verdad. **`NOASSERTION` de la API es, aquí, CORRECTO: no hay un único valor SPDX que decir.**
+
+### 🔴 Dos ficheros llamados `LICENSE` que no conceden nada — y uno es un fork de vendor
+
+- **[SiliconLabsSoftware/matter_sdk](https://github.com/SiliconLabsSoftware/matter_sdk)** (7★):
+  **fork de vendor del SDK Matter Apache-2.0 de la CSA, re-licenciado bajo la MSLA de Silicon
+  Labs** («Master Software License Agreement … applies unless otherwise noted»), con Zlib para
+  algunos ficheros y las bibliotecas en forma de objeto **bajo MSLA**. 📌 **El upstream es
+  permisivo y el fork que hace falta para ese silicio NO LO ES.** Es la trampa de suministro de
+  este plano: se elige el fork por el chip, no por la licencia.
+- **[Matter-Utilities/matter-utilities-release](https://github.com/Matter-Utilities/matter-utilities-release)**
+  (18★): *«Matter Utilities Proprietary Distribution License … limited, non-exclusive,
+  non-transferable, **revocable** license to download, install, and use … in **object-code
+  form**»*. **La presencia de un fichero llamado `LICENSE` no es una concesión.**
+
+**En los dos casos `NOASSERTION` ACIERTA.** 📌 **La etiqueta de la API dejó de ser árbitro en el
+pase 50; sigue siendo canal, y aquí gana dos de dos.**

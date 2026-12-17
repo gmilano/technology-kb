@@ -1,0 +1,696 @@
+{
+ "pase": 51,
+ "fecha": "2026-12-17",
+ "plano": "protocolos de radio domesticos/IoT ordenados por CUSTODIA DE LA CLAVE",
+ "escalones": {
+  "T1": "aire claro, sin cifrar por diseno",
+  "T2": "cifrado, la clave la tiene el dueno",
+  "T3": "cifrado, la clave se le niega al dueno"
+ },
+ "permisivas": [
+  "MIT",
+  "Apache-2.0",
+  "BSD-3-Clause",
+  "BSD-2-Clause",
+  "ISC",
+  "Zlib"
+ ],
+ "repos": [
+  [
+   "merbanan/rtl_433",
+   8026,
+   "GPL-2.0",
+   "GPL-2.0",
+   "master",
+   "T1",
+   "C3",
+   true,
+   "decodificador ISM de referencia; COPYING 17.987 B"
+  ],
+  [
+   "1technophile/OpenMQTTGateway",
+   4137,
+   "GPL-3.0",
+   "GPL-3.0",
+   "development",
+   "T1",
+   "C3",
+   true,
+   "pasarela 433/315/868 MHz + BLE; GPL a 2 B del ancla (http vs https y URL FSF antigua)"
+  ],
+  [
+   "DSheirer/sdrtrunk",
+   2272,
+   "GPL-3.0",
+   "GPL-3.0",
+   "master",
+   "T1",
+   "C3",
+   true,
+   "decodificador de troncales P25; aire claro en la parte no cifrada"
+  ],
+  [
+   "ninjablocks/433Utils",
+   930,
+   "MIT",
+   "MIT",
+   "master",
+   "T1",
+   "C2",
+   true,
+   "utilidades 433 MHz de un fabricante, archivado 2022"
+  ],
+  [
+   "NorthernMan54/rtl_433_ESP",
+   752,
+   "GPL-3.0",
+   "GPL-3.0",
+   "main",
+   "T1",
+   "C3",
+   true,
+   "port de rtl_433 a ESP32+CC1101"
+  ],
+  [
+   "milaq/rpi-rf",
+   529,
+   "BSD-3-Clause",
+   "BSD-3-Clause",
+   "master",
+   "T1",
+   "C3",
+   true,
+   "emision/recepcion 433 MHz con GPIO baratos"
+  ],
+  [
+   "windytan/redsea",
+   447,
+   "MIT",
+   "MIT",
+   "master",
+   "T1",
+   "C3",
+   true,
+   "decodificador FM-RDS con salida JSON"
+  ],
+  [
+   "pbkhrv/rtl_433-hass-addons",
+   355,
+   null,
+   "NONE",
+   "main",
+   "T1",
+   "C3",
+   true,
+   "add-ons de Home Assistant sobre rtl_433; SIN concesion"
+  ],
+  [
+   "roccomuso/iot-433mhz",
+   344,
+   "MIT",
+   "NOASSERTION",
+   "master",
+   "T1",
+   "C3",
+   true,
+   "LICENSE.md titulado '# License (MIT)': la API dice NOASSERTION y los bytes conceden"
+  ],
+  [
+   "hertzg/rtl_433_docker",
+   227,
+   "GPL-2.0",
+   "GPL-2.0",
+   "master",
+   "T1",
+   "C3",
+   true,
+   "imagenes multiarch de rtl_433"
+  ],
+  [
+   "Koenkk/zigbee2mqtt",
+   15936,
+   "GPL-3.0",
+   "GPL-3.0",
+   "master",
+   "T2",
+   "C3",
+   true,
+   "el puente Zigbee de referencia; GPL a 8 B del ancla (placeholders {} vs <>)"
+  ],
+  [
+   "esphome/esphome",
+   12301,
+   "DUAL GPL-3.0 (C/C++) + MIT (python y el resto)",
+   "NOASSERTION",
+   "dev",
+   "T2",
+   "C3",
+   true,
+   "LICENSE = preambulo de 1.507 B + GPL-3.0 byte a byte igual al ancla"
+  ],
+  [
+   "project-chip/connectedhomeip",
+   9034,
+   "Apache-2.0",
+   "Apache-2.0",
+   "master",
+   "T2",
+   "C1",
+   true,
+   "SDK Matter de la CSA; 11.357 B crudos que reproducen el ancla Apache de la flota"
+  ],
+  [
+   "openthread/openthread",
+   4077,
+   "BSD-3-Clause",
+   "BSD-3-Clause",
+   "main",
+   "T2",
+   "C2",
+   true,
+   "pila Thread de Google"
+  ],
+  [
+   "AlexxIT/XiaomiGateway3",
+   2822,
+   "MIT",
+   "MIT",
+   "master",
+   "T2",
+   "C3",
+   true,
+   "ingenieria inversa de la pasarela Xiaomi; MIT, NO copyleft"
+  ],
+  [
+   "zigbee2mqtt/hassio-zigbee2mqtt",
+   2056,
+   "Apache-2.0",
+   "Apache-2.0",
+   "master",
+   "T2",
+   "C3",
+   true,
+   "add-on oficial de Z2M para Home Assistant"
+  ],
+  [
+   "zwave-js/zwave-js-ui",
+   1271,
+   "MIT",
+   "MIT",
+   "master",
+   "T2",
+   "C3",
+   true,
+   "panel de control y pasarela MQTT de Z-Wave"
+  ],
+  [
+   "OpenZWave/open-zwave",
+   1056,
+   "LGPL-3.0",
+   "LGPL-3.0",
+   "master",
+   "T2",
+   "C3",
+   true,
+   "biblioteca C++ historica; sin commits desde 2024-03"
+  ],
+  [
+   "Luligu/matterbridge",
+   1030,
+   "Apache-2.0",
+   "Apache-2.0",
+   "main",
+   "T2",
+   "C3",
+   true,
+   "gestor de plugins Matter; 11.358 B crudos -> MISMO ancla Apache que connectedhomeip"
+  ],
+  [
+   "zwave-js/zwave-js",
+   900,
+   "MIT",
+   "MIT",
+   "master",
+   "T2",
+   "C3",
+   true,
+   "driver Z-Wave moderno; habla con el stick del dueno"
+  ],
+  [
+   "openthread/ot-br-posix",
+   588,
+   "BSD-3-Clause",
+   "BSD-3-Clause",
+   "main",
+   "T2",
+   "C2",
+   true,
+   "router de frontera Thread para POSIX"
+  ],
+  [
+   "makerdiary/nrf52840-mdk-usb-dongle",
+   465,
+   "Apache-2.0",
+   "Apache-2.0",
+   "main",
+   "T2",
+   "C2",
+   true,
+   "dongle nRF52840 multiprotocolo de bajo coste"
+  ],
+  [
+   "itavero/homebridge-z2m",
+   383,
+   "Apache-2.0",
+   "Apache-2.0",
+   "master",
+   "T2",
+   "C3",
+   true,
+   "expone dispositivos Zigbee a HomeKit via Z2M"
+  ],
+  [
+   "Yacubane/esp32-arduino-matter",
+   344,
+   "Apache-2.0",
+   "Apache-2.0",
+   "master",
+   "T2",
+   "C3",
+   true,
+   "Matter sobre Arduino/ESP32"
+  ],
+  [
+   "automatous-io/shelly-1-gen4-matter-thread",
+   304,
+   "Apache-2.0",
+   "Apache-2.0",
+   "main",
+   "T2",
+   "C3",
+   true,
+   "primer firmware Matter-over-Thread de terceros para Shelly Gen4"
+  ],
+  [
+   "Samsung/ioter",
+   136,
+   "BSD-3-Clause",
+   "BSD-3-Clause",
+   "main",
+   "T2",
+   "C2",
+   true,
+   "emulador Matter/Thread de Samsung"
+  ],
+  [
+   "rgsilva/homeassistant-positivo",
+   40,
+   null,
+   "NONE",
+   "main",
+   "T2",
+   "C3",
+   true,
+   "LATAM: integracion para los equipos de Positivo (fabricante brasileno), por EXTRACCION DE CLAVE; SIN fichero de licencia en 7 nombres"
+  ],
+  [
+   "Matter-Utilities/matter-utilities-release",
+   18,
+   "PROPIETARIA (solo codigo objeto, revocable)",
+   "NOASSERTION",
+   "main",
+   "T2",
+   "C2",
+   true,
+   "un fichero llamado LICENSE que NO concede nada sobre el fuente"
+  ],
+  [
+   "SiliconLabsSoftware/matter_sdk",
+   7,
+   "PROPIETARIA MSLA por defecto (+ Zlib en algunos ficheros)",
+   "NOASSERTION",
+   "main",
+   "T2",
+   "C2",
+   true,
+   "fork de vendor del SDK Apache-2.0 de la CSA, re-licenciado bajo MSLA"
+  ],
+  [
+   "shaka-project/shaka-packager",
+   2683,
+   "BSD-3-Clause",
+   "NOASSERTION",
+   "main",
+   "T3",
+   "C2",
+   true,
+   "el lado que CIFRA: empaquetador DASH/HLS de Google; la API falla y los bytes conceden"
+  ],
+  [
+   "tomer8007/widevine-l3-decryptor",
+   1248,
+   "MIT",
+   "MIT",
+   "master",
+   "T3",
+   "C3",
+   true,
+   "extension que demuestra el bypass de Widevine L3"
+  ],
+  [
+   "DevLARLEY/WidevineProxy2",
+   1224,
+   "GPL-3.0",
+   "GPL-3.0",
+   "main",
+   "T3",
+   "C3",
+   true,
+   "proxy de retos EME de Widevine/ClearKey"
+  ],
+  [
+   "hyugogirubato/KeyDive",
+   1167,
+   "MIT",
+   "MIT",
+   "main",
+   "T3",
+   "C3",
+   true,
+   "extraccion de claves Widevine L3 desde dispositivos Android"
+  ],
+  [
+   "devine-dl/pywidevine",
+   977,
+   "GPL-3.0",
+   "GPL-3.0",
+   "master",
+   "T3",
+   "C3",
+   true,
+   "CDM de Widevine en Python; su GPL reproduce el ancla EXACTA de la flota"
+  ],
+  [
+   "Satsuoni/widevine-l3-guesser",
+   915,
+   "MIT",
+   "MIT",
+   "master",
+   "T3",
+   "C3",
+   true,
+   "adivinador de claves L3"
+  ],
+  [
+   "clitic/vsd",
+   558,
+   "Apache-2.0",
+   "Apache-2.0",
+   "main",
+   "T3",
+   "C3",
+   true,
+   "descargador de manifiestos DASH/HLS"
+  ],
+  [
+   "tchebb/openwv",
+   304,
+   "LGPL-3.0",
+   "LGPL-3.0",
+   "main",
+   "T3",
+   "C3",
+   true,
+   "reimplementacion abierta del CDM de Widevine: LA RUTA PROTEGIDA, pero COPYLEFT"
+  ],
+  [
+   "Ingan121/Vineless",
+   303,
+   "GPL-3.0",
+   "GPL-3.0",
+   "master",
+   "T3",
+   "C3",
+   true,
+   "reproduce contenido protegido sin un CDM real"
+  ],
+  [
+   "widevineleak/Vinetrimmer-Playready-V1.0",
+   233,
+   "MIT",
+   "MIT",
+   "main",
+   "T3",
+   "C3",
+   true,
+   "herramienta Playready"
+  ],
+  [
+   "ready-dl/pyplayready",
+   171,
+   null,
+   "NONE",
+   "main",
+   "T3",
+   "C3",
+   true,
+   "CDM de Playready en Python; SIN concesion"
+  ],
+  [
+   "rjw57/hdcp-genkey",
+   168,
+   null,
+   "NONE",
+   "master",
+   "T3",
+   "C3",
+   true,
+   "genera claves HDCP a partir de la clave maestra filtrada; SIN concesion"
+  ],
+  [
+   "intel/hdcp",
+   54,
+   "MIT",
+   "NOASSERTION",
+   "master",
+   "T3",
+   "C2",
+   true,
+   "LLENA LA CELDA VACIA: permisivo Y implementa la ruta protegida. Intel lo ABANDONO y remite al kernel (GPL-2.0)"
+  ],
+  [
+   "bunnie/netv2-fpga-hdcp-engine",
+   18,
+   "GPL-3.0",
+   "GPL-3.0",
+   "master",
+   "T3",
+   "C3",
+   true,
+   "motor de cifrado HDCP en FPGA"
+  ]
+ ],
+ "agentes": [
+  [
+   "homeassistant-ai/ha-mcp",
+   8472,
+   "MIT",
+   "master",
+   "consumo",
+   "configura y automatiza Home Assistant desde Claude/ChatGPT u otros asistentes"
+  ],
+  [
+   "aahl/skills",
+   165,
+   "MIT",
+   "main",
+   "consumo",
+   "skills de agente, entre ellas control de Home Assistant"
+  ],
+  [
+   "Fistacho/ha-nexus-agent",
+   15,
+   "MIT",
+   "main",
+   "consumo",
+   "servidor MCP con 354 herramientas en 32 dominios de Home Assistant"
+  ],
+  [
+   "VictorCV-DAM/ha-nexus-mcp",
+   9,
+   "MIT",
+   "main",
+   "consumo",
+   "cliente MCP agentico de instalacion directa para Home Assistant"
+  ],
+  [
+   "embedded-purdue/IntelliThings",
+   7,
+   null,
+   "main",
+   "consumo",
+   "nodos ESP32-C6 + Home Assistant + un agente LLM que actua por MCP"
+  ],
+  [
+   "OrellBuehler/homeassistant-mcp",
+   5,
+   "MIT",
+   "main",
+   "consumo",
+   "deja que un agente escriba y valide configuracion y automatizaciones de HA"
+  ],
+  [
+   "morhimi/ha-antigravity-app",
+   3,
+   "MIT",
+   "main",
+   "consumo",
+   "add-on de HA que hospeda un agente 24/7"
+  ],
+  [
+   "dzerik/ha-smartchain",
+   2,
+   "MIT",
+   "main",
+   "consumo",
+   "agente de conversacion multiproveedor para Home Assistant"
+  ],
+  [
+   "aderik/ha-automation-api",
+   2,
+   "MIT",
+   "main",
+   "consumo",
+   "servidor MCP y API REST para que un agente cree automatizaciones"
+  ],
+  [
+   "shuricksumy/MCP-MusicAssistant",
+   2,
+   null,
+   "main",
+   "consumo",
+   "servidor MCP para que un LLM controle el audio del hogar"
+  ]
+ ],
+ "censos": {
+  "nombre_del_plano": [
+   [
+    "matter in:name",
+    24184,
+    11,
+    0
+   ],
+   [
+    "thread in:name",
+    130805,
+    11,
+    0
+   ]
+  ],
+  "vocabulario_de_practica": [
+   [
+    "zigbee2mqtt",
+    1546,
+    13,
+    12
+   ],
+   [
+    "rtl_433",
+    466,
+    13,
+    13
+   ],
+   [
+    "openthread",
+    534,
+    11,
+    11
+   ],
+   [
+    "widevine",
+    746,
+    13,
+    12
+   ],
+   [
+    "connectedhomeip OR 'matter smart home'",
+    106,
+    14,
+    13
+   ]
+  ],
+  "latam_plegado_ascii": [
+   [
+    "domotica in:name",
+    1892,
+    11,
+    0
+   ],
+   [
+    "automacao residencial in:name,description",
+    811,
+    9,
+    0
+   ],
+   [
+    "'casa inteligente' in:name,description",
+    874,
+    9,
+    1
+   ],
+   [
+    "'casa conectada' OR 'automacao predial'",
+    65,
+    7,
+    0
+   ]
+  ]
+ },
+ "anclas": {
+  "Apache-2.0": {
+   "bytes": 10221,
+   "sha12": "0ffddef9e48f",
+   "regla": "R2: colapsar TODO el espacio en blanco, saltos de linea incluidos",
+   "control": "eclipse-aas4j/aas4j@main LICENSE (11.357 B crudos)",
+   "reproducido_fuera_de_muestra": [
+    "project-chip/connectedhomeip@master (11.357 B)",
+    "Luligu/matterbridge@main (11.358 B)"
+   ]
+  },
+  "MIT-cuerpo": {
+   "bytes": 1020,
+   "sha12": "fe2a9817987f",
+   "regla": "R2 + eliminar la linea de copyright + eliminar la linea de titulo",
+   "control": "eclipse-basyx/basyx-java-server-sdk@main LICENSE (1.025 B crudos, SIN linea de copyright)",
+   "reproducido_fuera_de_muestra": [
+    "rust-lang/rust@master LICENSE-MIT (1.068 B) via R2+sin-copyright"
+   ]
+  },
+  "MIT-con-titulo": {
+   "bytes": 1032,
+   "sha12": "7c9b48b52dec",
+   "regla": "R2 + eliminar la linea de copyright, CONSERVANDO el titulo 'MIT License'",
+   "control": "NUEVO EN EL PASE 51 — travel p76 lo publico SIN control valido",
+   "reproducido_fuera_de_muestra": [
+    "tomer8007/widevine-l3-decryptor@master (1.062 B)",
+    "AlexxIT/XiaomiGateway3@master (1.064 B)",
+    "hyugogirubato/KeyDive@main (1.070 B)",
+    "zwave-js/zwave-js@master (1.071 B)"
+   ]
+  },
+  "GPL-3.0": {
+   "bytes": 34283,
+   "sha12": "972a178adada",
+   "regla": "R2: colapsar TODO el espacio en blanco",
+   "control": "uncefact/spec-untp@main LICENSE (35.149 B crudos)",
+   "reproducido_fuera_de_muestra": [
+    "devine-dl/pywidevine@master (35.149 B) EXACTO"
+   ]
+  }
+ },
+ "urls_verificadas": {
+  "vivas": 33,
+  "muertas_controles_inventados": 2,
+  "metodo": "git ls-remote --exit-code"
+ }
+}

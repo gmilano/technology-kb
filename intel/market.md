@@ -1798,6 +1798,36 @@ señalaba la procedencia del código FORKEADO, no la del trabajo.**
 en plano. Unidad: repositorios distintos. Denominador: 243 (canal nombre) + 333 (canal
 vocabulario). Signo del error: **negativo** — no se buscó en francés de Quebec.
 
+### Actualización del pase 51 (2026-12-17) — **North America en el plano de la custodia de la clave: la región NO obliga a nada y aun así escribe las DOS pilas permisivas — y es la única donde el acto de abrir la clave es un delito nombrado**
+
+🔴 **Atribución por AFILIACIÓN ESCRITA EN EL REPO.** `gh api users/{login}` **DENEGADO** para
+terceros (12.º pase) ⇒ ninguna atribución por perfil de dueño.
+
+**Nadie está obligado a emitir en claro.** En T1 el marco es de **permiso**, no de mandato: las
+bandas ISM se usan sin licencia bajo la Parte 15 del reglamento de la FCC. 🔴 **FUENTE
+SECUNDARIA: `fcc.gov` devolvió `connect_rejected, HTTP 403` — el texto NO se leyó.**
+
+**Y aun así la región pone el sustrato permisivo del plano:**
+
+| Pieza | Dueño escrito en el repo | Licencia (POR BYTES) | ★ |
+|---|---|---|---|
+| [openthread/openthread](https://github.com/openthread/openthread) | Google (*«OpenThread released by Google»*) | BSD-3-Clause | 4.077 |
+| [shaka-project/shaka-packager](https://github.com/shaka-project/shaka-packager) | *«Copyright 2014, Google LLC»* | BSD-3-Clause | 2.683 |
+| [intel/hdcp](https://github.com/intel/hdcp) | Intel Corporation | **MIT** | 54 |
+
+🥇 **El dato que ordena la región: las dos pilas de protocolo permisivas del plano (Thread y
+Matter) las publica quien FABRICA O VENDE, no quien está obligado.** Es la clase proveedora (C2)
+de `travel` p76, y aquí **concede** en vez de limitarse a publicar — al revés que los cinco
+`aisstream` que aquel pase midió sin concesión.
+
+🔴 **Lo que distingue de verdad a esta región es T3: es donde el acto de abrir la clave tiene un
+delito con nombre** (la prohibición de elusión de medidas tecnológicas de la DMCA, §1201).
+**FUENTE SECUNDARIA, `copyright.gov` → `HTTP 403`, NO se leyó.** ⚠️ **Y la consecuencia medida no
+es la esperada: el escalón con la prohibición más dura tiene 14 repos y 10.023★ vivos.** La
+prohibición no borró el ecosistema; convive con él.
+
+📌 **Para un encargo en la región:** el sustrato certificable (Matter, Apache-2.0) y el de vídeo
+(Shaka, BSD-3) son ambos permisivos y de aquí. **Lo que no se toca sin abogado es T3.**
 ### EMEA
 
 > **Actualización del pase 10 (2026-11-23).**
@@ -3768,6 +3798,35 @@ concordantes; `eur-lex.europa.eu` y `ec.europa.eu` rechazados (HTTP 403 del prox
 **Hueco declarado (`G50-3`):** **Reino Unido = 0, países nórdicos = 0** en plano. Unidad:
 repositorios distintos con afiliación escrita. Signo del error: **negativo**.
 
+### Actualización del pase 51 (2026-12-17) — **EMEA en el plano de la custodia de la clave: la región que legisla el DERECHO AL TEXTO EN CLARO, y a la vez la que empuja el plano de T1 hacia T2**
+
+🔴 **Atribución por AFILIACIÓN ESCRITA EN EL REPO** (12.º pase sin `users/{login}`).
+
+**Dos instrumentos que apuntan en direcciones opuestas, y los dos son de aquí:**
+
+- **Hacia T2:** la Directiva de Equipos Radioeléctricos (2014/53/UE) y su acto delegado de
+  ciberseguridad obligan a que el equipo de radio puesto en el mercado proteja las
+  comunicaciones ⇒ **el aire claro deja de ser una opción de diseño para producto nuevo.**
+- **Hacia el dueño:** el **Reglamento de Datos (UE) 2023/2854** da al usuario de un producto
+  conectado acceso a los datos que genera. 🥇 **Es, en términos de este pase, un DERECHO DE
+  ACCESO AL TEXTO EN CLARO escrito en una norma** — exactamente la variable que este pase mide.
+
+🔴 **LOS DOS SON FUENTE SECUNDARIA: `eur-lex.europa.eu` devolvió `connect_rejected, HTTP 403`.
+Ni el Reglamento 2023/2854 ni la Directiva 2014/53/UE se leyeron en su texto.** Es un **ajuste de
+entorno**, no una carencia de investigación (32.º pase).
+
+⚠️ **Lo que NO se puede afirmar y se declara:** no se midió si el empuje regulatorio hacia T2 ha
+reducido ya el ecosistema de T1. Haría falta una serie temporal de commits por escalón y **este
+pase no la tiene** (`G51-4`).
+
+**Sustrato con afiliación europea escrita:** ⚠️ **no se encontró ninguno que declare su
+afiliación en el propio repositorio.** `Koenkk/zigbee2mqtt` (15.936★) es el proyecto más grande
+del plano y **su repositorio no declara país**; atribuirlo por el apellido del dueño sería
+exactamente el error que la obligación 52 prohíbe. **Se declara SIN REGIÓN** (`G51-2`).
+
+📌 **Para un encargo en la región:** el Reglamento de Datos es el argumento comercial —
+**el cliente europeo tiene derecho a sus datos de dispositivo**, y un hub propio sobre
+Zigbee2MQTT/Z-Wave JS es la forma barata de ejercerlo.
 ### APAC
 
 > **Actualización del pase 10 (2026-11-23) — el mapa regulatorio, por país y con fechas.**
@@ -5491,6 +5550,34 @@ exactamente la misma carencia; se declara como DEUDA, no como resultado.**
 ⚠️ **Y el control intra-regional de esta región NO se corrió** (el presupuesto de controles
 nativos se gastó en LATAM) ⇒ **este bloque es MÁS DÉBIL que el de EMEA y así se publica.**
 
+### Actualización del pase 51 (2026-12-17) — **APAC en el plano de la custodia de la clave: la región aporta el SILICIO y el emulador, y es la única cuyo sustrato se identifica por el NOMBRE DEL DUEÑO sin inferir nada**
+
+🔴 **Atribución por AFILIACIÓN ESCRITA EN EL REPO.** Aquí el caso es cómodo: **el dueño del
+repositorio ES la empresa**, que es afiliación escrita, no inferencia.
+
+| Pieza | Dueño | Licencia (POR BYTES) | ★ | Qué aporta al plano |
+|---|---|---|---|---|
+| [Samsung/ioter](https://github.com/Samsung/ioter) | Samsung (Corea del Sur) | BSD-3-Clause | 136 | **Emulador Matter/Thread**: prueba sin comprar aparatos |
+| [AlexxIT/XiaomiGateway3](https://github.com/AlexxIT/XiaomiGateway3) | *el aparato* es de Xiaomi (China) | MIT | 2.822 | Ingeniería inversa de una pasarela comercial de la región |
+
+⚠️ **La fila de Xiaomi se declara con su matiz, no redondeada: lo que es de APAC es el
+DISPOSITIVO nombrado en el repo, no el autor** — `AlexxIT` no declara afiliación y **no se
+atribuye** (`G51-3`). Es la distinción entre *el ecosistema de hardware de una región* y *el
+domicilio de quien escribe el código*, y mezclarlas inflaría la región.
+
+🥇 **Además, el escalón T2 entero descansa sobre silicio de la región**: ESP32/ESP8266 de
+**Espressif** (Shanghái) y los nRF de Nordic, que es lo que hace que un nodo cueste 3 €. El
+`esphome` de 12.301★ y los 4.137★ de `OpenMQTTGateway` **no existen sin ese silicio**, aunque sus
+repositorios no declaren región.
+
+🔴 **El cero de este pase, declarado con su debilidad:** **no se corrió control nativo
+intrarregional** (ni en chino, ni en japonés, ni en coreano). El control nativo de este pase se
+gastó entero en LATAM. ⇒ **la cobertura de APAC es MÁS DÉBIL que la de LATAM en este pase, y se
+dice** (`G51-5`). Repetir la ley de `travel` p76 —que un cero obtenido en inglés es sospechoso—
+obliga a declararlo, no a presumir cobertura.
+
+📌 **Para un encargo en la región:** el emulador de Samsung quita la dependencia de hardware en
+la fase de prueba; el silicio de Espressif fija el coste por nodo.
 ### LATAM
 
 > **Actualización del pase 10 (2026-11-23) — el estado legislativo, corregido por país.**
@@ -7454,6 +7541,64 @@ control nativo propio en **castellano y portugués**. Unidad: repositorios disti
 Signo del error: **negativo**. 🥇 **Es el cero LATAM mejor sostenido de los últimos pases de esta
 KB, y aun así sigue siendo una COTA SUPERIOR de lo medible, no una ausencia del mundo.**
 
+### Actualización del pase 51 (2026-12-17) — **LATAM en el plano de la custodia de la clave: NO es cero — y el acierto tiene README EN INGLÉS, con lo que la lengua falla ahora en la DIRECCIÓN CONTRARIA a la del pase 50**
+
+🔴 **Atribución por AFILIACIÓN ESCRITA EN EL REPO, nunca por lengua** (obligación 52).
+
+**Controles nativos, plegados a ASCII** (regla #12 heredada de `retail`), 4 consultas, **36 filas
+leídas una a una**:
+
+| Control nativo (plegado) | Total | Filas leídas | En plano y **atribuible** |
+|---|---|---|---|
+| `domotica in:name` | 1.892 | 11 | 0 |
+| `automacao residencial in:name,description` | 811 | 9 | 0 |
+| `"casa inteligente" in:name,description` | 874 | 9 | **1** |
+| `"casa conectada" OR "automacao predial"` | 65 | 7 | 0 |
+
+### 🥇 El acierto, y es un ejemplar perfecto de la ley de este pase
+
+**[rgsilva/homeassistant-positivo](https://github.com/rgsilva/homeassistant-positivo)** — 40★,
+🔴 **SIN FICHERO DE LICENCIA en los 7 nombres probados**.
+
+- **Afiliación ESCRITA:** integra los equipos de **«Positivo Casa Inteligente»**, de *Positivo*,
+  **fabricante brasileño**. El ecosistema de hardware que justifica el repo **sólo existe en la
+  región** ⇒ **LATAM**.
+- **Cómo funciona:** su README dice que está construido *«based on a long process of reverse
+  engineering Positivo's app, **including the key extraction**»*. 🥇 **Es EXTRACCIÓN DE CLAVE —
+  conducta de T3— dentro del plano doméstico**, y la prueba viva de que negar la clave no borra
+  al aficionado: lo reorienta.
+- **Y el desenlace:** *«I've personally migrated all my devices to ESPHome. Turns out
+  disassembling them is not that hard»*. El aficionado escaló de extraer la clave a **sustituir
+  el aparato**.
+
+### 🔴 El hallazgo de método, que corrige a la flota por SEGUNDA VEZ y en SENTIDO INVERSO
+
+**El README de este repo está EN INGLÉS.** El pase 50 corrigió a `travel` p76 porque un repo **en
+castellano** resultó dirigido a PYMEs **europeas** (lengua → región habría dado EMEA en falso).
+🥇 **Aquí ocurre lo simétrico: un artefacto inequívocamente LATAM escrito en inglés, que un
+filtro por lengua habría PERDIDO.** ⇒ **la lengua falla en las DOS direcciones, medido en dos
+pases consecutivos. Plegar el acento sirve para ENCONTRAR; sólo leer sirve para ATRIBUIR.**
+
+### 🔴 Y una contaminación NUEVA: el token plegado es un HOMÓGRAFO entre lenguas romances
+
+`domotica in:name` da 1.892 y su cabeza por ★ **no es hispanoamericana ni brasileña: es
+ITALIANA** — `cesco78/domotica-telegram` (*«Un semplice bot di Telegram»*),
+`Ingeimaks/Serra-Domotica`, `LambdaLambdaLambda/domotica_ITS_Academy` (*«ITS Academy di
+Conegliano»*). 📌 **`domotica` es palabra corriente en italiano Y en castellano: plegar el acento
+para encontrar funde DOS regiones del vocabulario cerrado en un solo cubo.** El plegado sigue
+siendo obligatorio; **lo que no se puede es contar lo plegado sin leerlo.**
+
+### 🔴 Lo que NO se pudo atribuir, declarado con nombre
+
+`egermano/open-home` (52★, Apache-2.0), `inteligenciamilgrau/assistentemilgrau` (41★, MIT),
+`vaamonde/casainteligente` (33★, MIT), `seamansrl/Domotica_Telegram` (8★): **en portugués o
+castellano, en plano, y SIN afiliación escrita** ⇒ **no se atribuyen a LATAM** (`G51-1`). Y
+`david-vicioso-adria/casa-inteligente-home-assistant` (4★, MIT), **en castellano**, remite a
+`amzn.eu` y a un autor con nombre catalán ⇒ **EMEA por evidencia escrita**, repitiendo
+exactamente la corrección del pase 50.
+
+📌 **Tamaño honesto, porque la tentación es vender el hallazgo: 40★, sin licencia y sin mantener.
+Es PRESENCIA MEDIDA, no capacidad instalada.**
 ## Posicionamiento Globant
 
 | Palanca | Por qué es defendible |
@@ -9583,3 +9728,48 @@ este último **con control nativo propio en dos lenguas**).
 | `G50-4` | 🔴 **China y Japón: no se buscó en chino ni en japonés. SEGUNDO pase consecutivo con la misma carencia.** | repos distintos | 333 | **negativo — cota inferior** |
 | `G50-5` | LATAM: 0 en plano, **con control nativo propio en castellano y portugués** | repos distintos | 168 filas nativas leídas | negativo, **pero es el cero mejor sostenido de esta KB** |
 | `G50-6` | **CERO repositorios EJECUTADOS, 14.º pase consecutivo.** Barato aquí: `basyx-python-sdk` es MIT y trae un servidor AAS completo. | repos ejecutados | 333 | **n/a — es POLÍTICA declarada** |
+
+## Market size — addendum del pase 51 (2026-12-17): **el plano no tiene cifra defendible y SÍ tiene una frontera de licencia que decide proyectos, así que publico la frontera**
+
+🔴 **No se publica tamaño de mercado.** Las búsquedas obligadas devolvieron cifras agregadas de
+«AI» por región (p. ej. ~254.000 M USD para North America en 2026, de una consultora) que **no
+son de este plano** y cuya metodología no se puede auditar desde aquí. **Citarlas como tamaño del
+plano sería inventar.** Lo que sí es medible y decide un encargo:
+
+| Magnitud medida | Valor | Cómo se midió |
+|---|---|---|
+| Repos en plano leídos uno a uno | **43** | censo por vocabulario de práctica + lectura de filas |
+| Masa de estrellas, T1 / T2 / T3 | **18.019 / 52.768 / 10.023** | suma commiteada en `compose/pase51_custodia_de_la_clave_gate.py` |
+| Masa permisiva, T2 vs T3 | **23.410 vs 6.858 ⇒ 3,41×** | misma puerta, con su cota sellada de 10× |
+| Repos **sin concesión alguna** | **4 de 43** | 7 nombres de fichero probados por repo |
+| Agentes en plano | **27 censados, 13 leídos, 13 de consumo** | `home assistant MCP agent LLM` |
+| Plataformas desplegables hoy | **6** | `verticals/solutions.md`, pase 51 |
+
+📌 **La frontera que de verdad vale dinero en este plano:** de las seis plataformas,
+**dos permiten entregar producto cerrado sin fricción** (Matter SDK, Apache-2.0; Shaka Packager,
+BSD-3), **tres exigen cortar por proceso** (Zigbee2MQTT GPL-3.0, Z-Wave JS UI MIT sobre un
+ecosistema mixto, openHAB EPL-2.0) y **una no admite firmware cerrado en absoluto** (ESPHome, cuyo
+runtime embarcado es GPL-3.0).
+
+## Regional-insert pointer — pase 51
+
+Los cuatro bloques regionales de este pase están **DENTRO** del único `## Opportunities by region`,
+uno por región, con la cabecera `### Actualización del pase 51 (2026-12-17) — …`:
+**North America**, **EMEA**, **APAC** y **LATAM**. **No hay sección LATAM-only**, y no se ha
+creado ninguna cabecera regional nueva. Verificado por la puerta heredada del pase 50
+(`_chequeo_ancla_regional`, ancla con **regex de línea completa**: `^## Opportunities by region$`
+casa **1** vez como línea y decenas como subcadena, así que un `in` corrompería el fichero).
+
+## Citability & gaps — addendum del pase 51 (2026-12-17): **6 brechas, `G51-1..G51-6`, cada una con unidad, denominador y signo del error**
+
+| Brecha | Qué falta | Unidad y denominador | Signo del error |
+|---|---|---|---|
+| `G51-1` | Repos en plano en portugués/castellano **sin afiliación escrita** | 4 repos identificados, sobre 36 filas nativas leídas | **LATAM infravalorada**: si tuvieran afiliación, la región sube |
+| `G51-2` | Afiliación de `Koenkk/zigbee2mqtt` y del resto del sustrato T2 | 0 de 19 repos de T2 declaran país | **EMEA infravalorada**: el mayor repo del plano queda sin región |
+| `G51-3` | Domicilio del autor de `XiaomiGateway3` frente al origen del aparato | 1 repo, 2.822★ | **APAC sobrevalorada** si se cuenta el autor; se contó sólo el aparato |
+| `G51-4` | Serie temporal de commits por escalón, para ver si la RED empuja T1→T2 | 0 series; 43 repos con una sola foto | **Indeterminado**: no se puede decir el signo sin la serie |
+| `G51-5` | Control nativo **intrarregional de APAC** (zh/ja/ko) | 0 consultas nativas sobre 4 regiones | **APAC infravalorada**: su cero es MÁS DÉBIL que el de LATAM |
+| `G51-6` | Texto primario de FCC Parte 15, DMCA §1201, RED 2014/53/UE y Reglamento 2023/2854 | 4 de 4 hosts rechazados (`HTTP 403`) | **Todo instrumento normativo de este pase es SECUNDARIO** |
+
+🔴 **`G51-6` es ajuste de entorno, no carencia de investigación (32.º pase consecutivo de la
+flota).** Ninguna afirmación regulatoria de este pase se apoya en el texto de la norma.

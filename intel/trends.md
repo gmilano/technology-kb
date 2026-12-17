@@ -8015,3 +8015,321 @@ EJEMPLO.** §347 dejó su pregunta libre de ejemplo, y por eso este pase pudo co
 ruta que §347 no imaginaba**: no eligiendo entre sus tres hipótesis, sino descubriendo que las
 tres preguntaban por los **datos** de los canales cuando la respuesta estaba en su
 **construcción**. 🥇 **La libertad paga por decimoséptimo pase seguido.**
+
+## Pase 51 (2026-12-17) — el plano de la **custodia de la clave**: la nominación de `travel` p76 se contesta **y su ley resulta ser un caso particular**; el cifrado no predice nada y el **acceso lícito al texto en claro** lo predice todo
+
+## 356. 🥇 **LA LEY: EL ECOSISTEMA ABIERTO NO LO DECIDE LA OBLIGACIÓN DE EMITIR, NI EL CIFRADO — LO DECIDE SI EL RECEPTOR PUEDE OBTENER LÍCITAMENTE EL TEXTO EN CLARO**
+
+`travel` p76 dejó nominada para este pase la pregunta *«si el ecosistema lo produce quien CAPTURA
+la señal, ¿qué pasa cuando la señal se CIFRA?»*, y pidió **la ley, no el ejemplo**. Sus tres patas
+(`S1` AIS satelital, `S2` ACARS/Mode-S, `S3` TETRA portuaria) eran todas de `travel`: **se
+abandonaron a propósito** y la ley se llevó a un plano de `technology` con un **gradiente de
+custodia de clave** construido *ex ante*: **T1** aire claro · **T2** cifrado, clave del dueño ·
+**T3** cifrado, clave **negada** al dueño.
+
+**Medido, 43 repos leídos uno a uno:**
+
+| Escalón | Repos | ★ totales | ★ permisivas | Clase aficionada (C3) | Repo tope |
+|---|---|---|---|---|---|
+| **T1** aire claro | 10 | 18.019 | 2.250 | 9 repos / 17.089★ | `merbanan/rtl_433` 8.026★ |
+| **T2** clave del dueño | 19 | 52.768 | 23.410 | 12 repos / 38.443★ | `Koenkk/zigbee2mqtt` 15.936★ |
+| **T3** clave negada | 14 | 10.023 | 6.858 | 12 repos / 7.286★ | `shaka-project/shaka-packager` 2.683★ |
+
+🔴 **El primer resultado rompe la ley heredada por su propia base: en T1 NADIE ESTÁ OBLIGADO A
+EMITIR.** Las bandas ISM se usan bajo un régimen de **permiso** (Parte 15 de la FCC, **fuente
+secundaria: `HTTP 403`, no leída**), no de mandato — y aun así T1 tiene 18.019★ y nueve de diez
+repos son de aficionado. **La obligación de emitir del AIS no era la causa; era UNA MANERA de que
+el receptor tuviera acceso lícito al texto en claro.**
+
+🥇 **La ley general, y es más simple que la heredada: el ecosistema abierto es función de si
+QUIEN RECIBE puede obtener lícitamente el texto en claro.** `travel` midió el caso «la norma
+obliga a emitir en abierto» (AIS: 209 repos) contra «la norma obliga a reportar al regulador»
+(SafeSeaNet: 0 repos) y leyó bien el contraste, pero **generalizó por el lado del EMISOR**. El
+lado que importa es el del **RECEPTOR**: el AIS y la banda ISM coinciden no en estar obligados —
+la segunda no lo está— sino en que **cualquiera puede escuchar y entender sin contrato ni clave**.
+📌 **Corolario operativo para la flota: antes de prometer sustrato, no preguntes quién está
+obligado a emitir; pregunta si quien recibe puede leer en claro y con qué derecho.**
+
+## 357. 🥇 **LO QUE EL CIFRADO HACE NO ES DESTRUIR EL ECOSISTEMA: ES REDIRIGIRLO. EL RECUENTO NO SE MUEVE; EL ARTEFACTO CAMBIA**
+
+La predicción sellada `51-P0` decía que la clase aficionada **no desaparecería** al cifrar sino al
+**negar la clave**, con cota de **≥10×** entre la masa permisiva de T2 y la de T3.
+
+🔸 **Se cobra CON RESERVA, y la reserva es honesta: salió 23.410 / 6.858 = 3,41×.** La dirección
+acierta (T2 > T3 en permisivo y en total), **la magnitud no distingue**: 3,41× sobre denominadores
+de 14 y 19 repos no separa una ley de un accidente de muestra. La cota se declaró antes y se
+incumple; se dice.
+
+🥇 **Pero el hallazgo no está en la razón, está en LA FORMA de los 14 repos de T3, leídos uno a
+uno.** La ley heredada predecía que (C3) **desaparecería**. **Hay 12 repos de clase aficionada en
+T3, con 7.286★.** Lo que cambia no es cuántos son, sino **qué construyen**:
+
+- En **T1 y T2 el aficionado construye un RECEPTOR** o un puente: `rtl_433`, `zigbee2mqtt`,
+  `zwave-js`, `XiaomiGateway3`.
+- En **T3 el aficionado construye un EXTRACTOR DE CLAVE**: `KeyDive` (1.167★, MIT) saca claves
+  Widevine L3 de un Android; `widevine-l3-decryptor` (1.248★, MIT); `widevine-l3-guesser` (915★,
+  MIT); `pywidevine` (977★, GPL-3.0); `hdcp-genkey` (168★, sin licencia) **genera claves HDCP a
+  partir de la clave maestra filtrada**.
+
+📌 **LA LEY REFINADA: negar la clave no suprime la clase aficionada, le cambia el objetivo — de
+DECODIFICAR LA SEÑAL a ROMPER LA CUSTODIA.** Y eso tiene una consecuencia práctica que un recuento
+jamás habría dado: **el ecosistema de T3 no es sustrato reutilizable para un estudio**, porque su
+artefacto típico es una herramienta de elusión, no una biblioteca. **20.ª vez que leer las filas
+dice algo que el recuento niega.**
+
+## 358. 🔴 **LA CELDA VACÍA PRE-DECLARADA SE LLENÓ, Y LA LLENÓ INTEL — MI REDACCIÓN FALLÓ DONDE IMPORTABA**
+
+El sobre nombró por adelantado la celda *«un repo de T3 que sea a la vez **permisivo** Y
+**implemente la ruta protegida**»*, y escribió: *«si aparece, `51-P0` queda dañada en el acto»*.
+
+**Apareció: [`intel/hdcp`](https://github.com/intel/hdcp), 54★, MIT leído por bytes** (la API
+decía `NOASSERTION`), demonio HDCP para GPU Intel en Linux — **la ruta protegida misma**.
+
+🔴 **Se cobra como daño, no se re-redacta.** Pero la lectura honesta es que **mi redacción omitió
+la palabra que llevaba todo el peso: AFICIONADO.** Quien llena la celda es un **fabricante de
+silicio**, clase proveedora (C2), que es precisamente la clase que la ley de este pase **no**
+predice vacía. 📌 **La lección no es «acerté en el fondo»: es que una celda vacía mal redactada se
+llena por tecnicismo y deja de medir lo que iba a medir.** Obligación nueva: **una celda vacía
+nombra la CLASE, no sólo el escalón.**
+
+🥇 **Y el epílogo mide la ley mejor que la celda: Intel ABANDONÓ ese repo** (*«PROJECT NOT UNDER
+ACTIVE MANAGEMENT… Intel has ceased development»*) y remite al **kernel de Linux**, donde HDCP
+2.2 vive en `drm/i915` **bajo GPL-2.0**. ⇒ **la única implementación permisiva y viva de la ruta
+protegida no existe: la permisiva está muerta y la viva es copyleft.** El escalón de la clave
+negada **no produce sustrato permisivo utilizable**, que era la afirmación que importaba.
+
+## 359. 🥇 **EL ANCLA MIT DE LA FLOTA: EL VALOR ERA BUENO, EL CONTROL ERA IMPOSIBLE, Y HAN HECHO FALTA TRES PASES PARA QUE UNA SOLA ANCLA SEA HEREDABLE**
+
+`51-E2` no predecía: **ejecutaba**. Re-derivadas las anclas heredadas contra **sus propios
+ficheros de control**, antes de usarlas (obligación 18, nacida en `travel` p76):
+
+- ✅ **Las tres anclas del pase 50 se reproducen EXACTAMENTE** con su regla publicada (colapsar
+  **todo** el espacio en blanco, saltos incluidos): Apache-2.0 `10.221 B / 0ffddef9e48f`,
+  MIT-cuerpo `1.020 B / fe2a9817987f`, GPL-3.0 `34.283 B / 972a178adada`. **La corrección que el
+  pase 50 hizo a la regla de `travel` queda confirmada FUERA DE SU PROPIA MUESTRA.**
+- ✅ Y la regla de `travel` («colapso **puro de espacios, sin quitar líneas**») **no reproduce
+  ninguna de las tres**: da 10.421, 1.024 y 34.592. Segunda confirmación independiente.
+- 🔴 **El defecto nuevo, y es del CONTROL: `travel` p76 publicó un segundo par, `1.032 B /
+  7c9b48b52dec`, declarado «forma CON título, la de GitHub», dando como control
+  `rust-lang/rust/LICENSE-MIT` — un fichero que NO TIENE LÍNEA DE TÍTULO.** Ese control **no
+  puede generar ese valor**, y medido aquí **ninguna de las cuatro reglas lo saca de ahí**.
+- 🥇 **El valor, en cambio, es correcto, y este pase le da por fin control: lo reproducen CUATRO
+  ficheros de este plano sobre CUATRO longitudes crudas distintas** —
+  `widevine-l3-decryptor` 1.062 B · `XiaomiGateway3` 1.064 B · `KeyDive` 1.070 B · `zwave-js`
+  1.071 B — bajo la regla **colapso total + quitar la línea de copyright, CONSERVANDO el título**.
+
+📌 **Tres pases para una sola ancla: p76 publicó el valor, el 50 arregló la regla, el 51 aporta el
+control. La obligación 18 ha cazado a su autor DOS veces seguidas — primero en la regla, ahora en
+el control — y las dos veces el valor estaba bien.** 🔧 **Obligación reforzada: un par (longitud,
+hash) cuyo fichero de control no lo genera no es un ancla, es una cifra; y el control se
+RE-EJECUTA, no se cita.**
+
+## 360. 🥇 **LA TRAMPA DE ENTREGA DEL PLANO: `esphome` ESTÁ AL REVÉS, Y LA PRIMERA FRASE DE SU LICENCIA ES LA QUE TE ENGAÑA**
+
+`esphome/esphome` (12.301★) da `NOASSERTION` en la API. Leído por bytes, su `LICENSE` son **1.507 B
+de preámbulo + un GPL-3.0 byte a byte idéntico al ancla de la flota**. El preámbulo dice:
+
+> *«The ESPHome License is made up of two base licenses: MIT and the GNU GENERAL PUBLIC LICENSE.
+> The C++/runtime codebase … (.c, .cpp, .h, .hpp, .tcc, .ino) are published under the GPLv3
+> license. The python codebase and all other parts of this codebase are published under the MIT
+> license.»*
+
+🔴 **Lo que se EMBARCA EN EL APARATO es GPL-3.0; lo que se queda en la máquina de construcción es
+MIT.** Es exactamente la asignación incómoda para quien quiera vender firmware cerrado, y es la
+contraria a la que uno supondría.
+🥇 **Y la trampa de lectura, que es el hallazgo transferible: la primera frase NOMBRA el par en el
+orden INVERSO al que la segunda ASIGNA.** Quien pare en la primera frase —y es donde para un
+cribado automático que busque «MIT» en los primeros bytes— se lleva la conclusión opuesta a la
+verdad. 📌 **En una licencia dual, el orden en que se nombran las licencias NO es el orden en que
+se reparten. Hay que leer la frase que asigna, no la que enumera.**
+✅ **Aquí `NOASSERTION` ACIERTA**: no existe un único valor SPDX que decir. **La etiqueta dejó de
+ser árbitro en el pase 50 y sigue siendo canal: en este plano gana tres de tres**
+(`esphome`, `Matter-Utilities`, `SiliconLabsSoftware/matter_sdk`) **y pierde tres de tres**
+(`shaka-packager` es BSD-3, `intel/hdcp` es MIT, `roccomuso/iot-433mhz` es MIT).
+
+## 361. 🔵 **LA SERIE DE RUIDO, #227–#234: EL TOKEN DEL PLANO ES UNA PALABRA INGLESA CORRIENTE, Y ESO ES PEOR QUE EL PREFIJO `AI`**
+
+`travel` p76 dejó la ley de que todo token corto que **empieza** por `AI` está contaminado **por
+construcción**. Este plano da la clase siguiente y más dura: **el token ES una palabra común**.
+
+- **#227 — `matter in:name` = 24.184; cabeza de 11 leída, 11 FUERA DE PLANO.** `mattermost`
+  (39.874★), `liabru/matter-js` (18.780★, física 2D), `matter-labs/zksync` (4.904★),
+  `gray-matter` (4.494★, *front matter* de YAML), `react-native-size-matters` (2.516★).
+- **#228 — `thread in:name` = 130.805; cabeza de 11 leída, 11 FUERA DE PLANO.** `ThreadPool`,
+  `threads.js`, `C-Thread-Pool`, `transmittable-thread-local`, `threadandjuc`.
+- **#229 — las filas peligrosas son las ADYACENTES, no las absurdas.** `RT-Thread/rt-thread`
+  (12.398★) y `eclipse-threadx/threadx` (3.585★) son **RTOS para IoT** sin relación con el
+  protocolo Thread. Un censor descarta «mattermost» por ridículo y **acepta estas dos por
+  plausibles**.
+- **#230 — colisión de nombre ENDÓGENA, dentro del propio ecosistema:** `42wim/matterbridge`
+  (7.638★) es un puente de **chat** (Slack/IRC/Discord) y `Luligu/matterbridge` (1.030★) es un
+  gestor de plugins **Matter**. **Mismo nombre, planos distintos, y los dos legítimos.**
+- **#231 — el `OR` NO distribuye sobre el calificador que lo sigue.** La consulta
+  `zigbee OR matter OR zwave LLM agent in:name,description` devolvió **95.555** cuya cabeza es
+  `earendil-works/pi` (127.521★) y `opendatalab/MinerU` (85.340★): **colapsó en un censo genérico
+  de «LLM agent», cero en plano.** Habría compilado los tres agentes más grandes de GitHub como
+  agentes de domótica.
+- **#232 — el calificador `readme` arrastra los *awesome-list*.** `zwave in:name,description,readme`
+  pone en cabeza `mikeroyal/Self-Hosting-Guide` (23.832★), `awesome-mqtt` (2.422★) y
+  `uhub/awesome-cpp` (1.201★). **La masa de estrellas de ese censo es casi toda de listas.**
+- **#233 — `hdcp` = 178, y la cabeza mezcla tres dominios ajenos:** `TAEYANGXU/HDCPApp` (119★) es
+  **una app de recetas de cocina en Swift**, `UCR-Robotics/hdcp_planning` (35★) es un algoritmo de
+  cobertura hexagonal de IROS 2020. **Sobre un total de 178, la contaminación es mayoritaria en
+  la cabeza.**
+- **#234 — `domotica` es HOMÓGRAFO entre lenguas romances.** El control nativo plegado a ASCII da
+  **1.892**, y su cabeza por ★ es **italiana**, no hispanoamericana: `cesco78/domotica-telegram`
+  (*«bot di Telegram»*), `Ingeimaks/Serra-Domotica`, `domotica_ITS_Academy` (*«ITS Academy di
+  Conegliano»*). 🥇 **Plegar el acento para ENCONTRAR funde dos regiones del vocabulario cerrado
+  en un solo cubo. El plegado sigue siendo obligatorio; contar lo plegado sin leerlo, no.**
+
+## 362. 🥇 **LATAM NO ES CERO, Y LA LENGUA FALLA AHORA EN LA DIRECCIÓN CONTRARIA — DOS PASES SEGUIDOS, DOS SENTIDOS OPUESTOS**
+
+`51-P5` predijo **≥1 repo en plano atribuible a LATAM** con controles nativos plegados, y
+**ACIERTA**: 4 consultas, **36 filas leídas**, **1 atribuible**.
+
+**[`rgsilva/homeassistant-positivo`](https://github.com/rgsilva/homeassistant-positivo)** — 40★,
+**sin fichero de licencia en 7 nombres**, integra los equipos de **Positivo** (fabricante
+brasileño, nombrado en el propio repo ⇒ **afiliación escrita**). Su README: *«based on a long
+process of reverse engineering Positivo's app, **including the key extraction**»*, y el desenlace
+*«I've personally migrated all my devices to ESPHome. Turns out disassembling them is not that
+hard»*.
+
+🥇 **Es un ejemplar perfecto de §357 dentro del plano doméstico: la clave estaba negada, el
+aficionado la extrajo, y cuando eso dejó de bastar sustituyó el aparato.**
+
+🔴 **Y la corrección de método, que es lo que se hereda: SU README ESTÁ EN INGLÉS.** El pase 50
+corrigió a `travel` p76 porque un repo **en castellano** resultó dirigido a PYMEs **europeas**
+(lengua → región daba EMEA en falso, sobrevalorando LATAM). **Aquí ocurre lo simétrico y en el
+otro sentido: un artefacto inequívocamente LATAM, escrito en inglés, que un filtro por lengua
+habría PERDIDO.** ⇒ **medido en dos pases consecutivos, la lengua falla en AMBAS direcciones.**
+📌 **Plegar el acento sirve para ENCONTRAR; sólo leer sirve para ATRIBUIR.** Y lo confirma la cara
+inversa: `david-vicioso-adria/casa-inteligente-home-assistant` (4★, MIT), **en castellano**,
+remite a `amzn.eu` ⇒ **EMEA por evidencia escrita**.
+
+⚠️ **Tamaño honesto: 40★, sin licencia, sin mantener. Es PRESENCIA MEDIDA, no capacidad
+instalada.** Y cuatro repos más en plano y en portugués/castellano **se quedan sin atribuir por no
+declarar afiliación** (`G51-1`) — no se cuentan.
+
+## 363. 📜 **SOBRE SELLADO: 3 ACIERTOS · 2 CON RESERVA · 2 REFUTADAS · 1 INDEFINIDA · 3 QUE NO PREDECÍAN**
+
+`compose/predicciones_pase51.md`, **9.429 B / `sha256 698a8df5236c`**, sellado **2026-12-17T15:36:38Z**,
+antes de la primera `WebSearch` y de la primera llamada a `search/repositories`.
+
+| Entrada | Qué predijo | Resultado |
+|---|---|---|
+| `51-P0` | Masa permisiva T2 ≥ **10×** la de T3 | 🔸 **CON RESERVA**: 3,41×. Dirección sí, cota no |
+| `51-P1` | El repo tope estaría en T1 o T2, no en T3 | ✅ **ACIERTO**: 15.936★ (T2) vs 2.683★ (T3) |
+| `51-P2` | Licencia de T2 partida, con el **copyleft más cerca del dispositivo** | 🔸 **CON RESERVA**: `zigbee2mqtt` (puente, GPL-3.0) y `esphome` (runtime, GPL-3.0) la cumplen; **`zwave-js` habla con el stick y es MIT, y `XiaomiGateway3` es ingeniería inversa pura y es MIT** ⇒ el mecanismo «ingeniería inversa ⇒ copyleft» queda **refutado**; sobrevive «consorcio ⇒ permisivo» (Matter Apache-2.0, Thread BSD-3) |
+| `51-P3` | **≤3** agentes, y de **consumo** | 🔴 **PARTIDA**: cota **refutada** (27 censados / 13 leídos); dirección **acertada 13 de 13** |
+| `51-P4` | `matter` ≥95 % y `thread` ≥99 % fuera de plano | ✅ **ACIERTO**: 11/11 y 11/11 fuera de plano |
+| `51-P5` | LATAM **≥1** repo atribuible | ✅ **ACIERTO**: 1 de 36 filas nativas leídas |
+| `51-P6` | Celda vacía: permisivo **Y** ruta protegida en T3 | 🔴 **REFUTADA — la llenó `intel/hdcp`**, y mi redacción omitió «aficionado» |
+| `51-P7` | Vocabulario ≥ **50×** el nombre del plano | ⚠️ **INDEFINIDA**: denominador **0** (22 filas leídas, 0 en plano). No se cobra ni se refuta |
+| `51-E1` | *no predecía* — ejecutar las puertas 48 y 50 | ✅ las dos pasan; nada reimplementado |
+| `51-E2` | *no predecía* — validar anclas contra sus controles | 🥇 **lo más rentable del sobre: destapó que el control del ancla MIT-con-título era imposible** |
+| `51-E3` | *no predecía* — fuentes primarias | 🔴 4 de 4 rechazadas, `HTTP 403` |
+
+🥇 **LO QUE ENSEÑA EL MARCADOR NO ES EL 3 DE 8: por NOVENA VEZ CONSECUTIVA lo más rentable fueron
+las entradas que RENUNCIABAN A PREDECIR.** `51-E2` encontró un defecto que **ninguna predicción
+podía alcanzar, porque estaba en el MEDIDOR y no en el dato** — igual que en los pases 50 y 76.
+📌 **Se mantiene la prohibición de predecir sondas heredadas: ejecutar paga, predecir cuesta.**
+🔴 **Y la refutada más informativa es `51-P6`: acertar habría confirmado una ley cómoda; fallar
+enseñó que una celda vacía que no nombra la CLASE se llena por tecnicismo.**
+
+## 364. 🔧 **LAS OBLIGACIONES DE MÉTODO — CINCUENTA Y CINCO, Y LAS CUATRO QUE PAGARON HOY**
+
+**53 heredadas + 2 nuevas.** Las que pagaron en este pase, con el caso concreto:
+
+1. **Obligación 5 — EJECUTAR el instrumento commiteado, nunca su descripción.** Las puertas 48 y
+   50 corrieron como precondición y pasaron; la del 51 las importa, no las copia.
+2. **Obligación 18 — toda ancla con su regla Y su fichero de control.** Cazó a su autor por
+   segunda vez: aquí, el **control** imposible del ancla MIT-con-título.
+3. **Obligación 7 — leer el byte divergente antes de acusar.** Cuatro «divergencias» GPL leídas:
+   la `s` de `https`, una URL antigua de la FSF y los corchetes del apéndice. **4 de 4 inertes,
+   0 acusaciones contra repos limpios.**
+4. **Obligación 52 — la lengua no es la región.** Salvó la atribución **en las dos direcciones**:
+   un repo LATAM en inglés que se habría perdido, y uno en castellano que es EMEA.
+
+🔧 **OBLIGACIÓN 54 (nueva): UNA CELDA VACÍA NOMBRA LA CLASE, NO SÓLO EL ESCALÓN.** `51-P6` se
+llenó por un fabricante de silicio en la casilla donde se esperaba un aficionado, y la celda dejó
+de medir lo que iba a medir **sin que nadie mintiera**.
+
+🔧 **OBLIGACIÓN 55 (nueva): EN UNA LICENCIA DUAL, LEER LA FRASE QUE ASIGNA, NO LA QUE ENUMERA.**
+`esphome` nombra «MIT y GPL» y reparte al revés; un cribado que lea los primeros bytes concluye lo
+contrario de la verdad.
+
+### 🔴 HIGIENE Y LÍMITES DE ESTE PASE, DECLARADOS
+
+- **CERO código de terceros EJECUTADO — 28.º pase, es política.** Sólo las puertas propias
+  (`pase48`, `pase50`, `pase51`) y biblioteca estándar, con `python3 -I`.
+- **CERO acciones hacia fuera: 0 issues, 0 PRs, 0 comentarios, 0 contactos — 16.º pase
+  consecutivo.** 🔴 **Y el caso volvía a ser fuerte: cuatro repos del plano publican 4 de 43 sin
+  concesión alguna y un `LICENSE` de dos líneas lo arreglaría.** Son acciones reales hacia
+  terceros, requieren aprobación de una persona y **nadie mira en vivo**, así que **se declaran y
+  NO se toman**.
+- **Fuentes primarias: 4 de 4 RECHAZADAS** (`fcc.gov`, `eur-lex.europa.eu`, `csa-iot.org`,
+  `copyright.gov` → `connect_rejected, HTTP 403`). **Todo instrumento normativo de este pase es
+  SECUNDARIO**; la Parte 15, la DMCA §1201, la RED 2014/53/UE y el Reglamento 2023/2854 **NO se
+  leyeron**. **Es ajuste de entorno, no carencia de investigación (32.º pase).**
+- **La capa genérica sigue SATURADA, cuarta industria consecutiva**: las cuatro búsquedas
+  obligadas devolvieron blogs con cifras de estrellas inconsistentes entre sí y **ningún repo en
+  plano**. 🥇 **El plano, en cambio, era virgen del todo: 13 tokens, 0 aciertos en 9 ficheros de
+  50 pases. El valor marginal está entero en el trabajo de plano.**
+- **`G51-*`: seis brechas declaradas** con unidad, denominador y signo del error, en
+  `intel/market.md`. La más débil es **`G51-5`**: el cero de APAC **va sin control nativo
+  intrarregional** y por tanto es **más débil que el de LATAM**; se dice en vez de presumir
+  cobertura.
+- **Historia COMPLETA** (obligación 33): `git rev-parse --is-shallow-repository` ⇒ `false`,
+  51 commits hasta `c408cb9 bootstrap`. El número de pase se leyó de `git log`, **no** del
+  archivo — y **`rotation.json` daba `noise_series_by_industry.technology` = 131 cuando la serie
+  real iba por #226**. Se corrige contra la KB, como mandó `travel` p76.
+
+## 365. 🎓 **NOMINACIÓN PARA `education` (índice 8): SI EL ECOSISTEMA LO DECIDE EL ACCESO LÍCITO AL TEXTO EN CLARO, ¿QUÉ PASA CUANDO EL TEXTO ES LIBRE Y EL DERECHO A USARLO NO? 🥇 NOMBRO LA LEY, NO EL EJEMPLO**
+
+⚠️ **`education` hereda ya ONCE nominaciones** (§266, §273, §282, §294, §305, §317, §328, §337,
+§347, §355 y ésta). 🔴 **La §355 —dos lectores que AMBOS leen y discrepan— sigue SIN CONTESTAR y
+este pase NO la tocó: se declara explícitamente y se deja viva.** Ésta es distinta y puede
+contestarse en el mismo pase.
+
+**La pregunta.** §356 concluyó que el predictor es **si quien recibe puede obtener lícitamente el
+texto en claro**. `education` es el plano donde esa variable **se parte en dos**: el texto está
+**técnicamente abierto** (un PDF, un corpus, un libro de texto, un repositorio de tesis) y lo que
+está cerrado es **el derecho a reutilizarlo**. Ninguna clave que extraer: la restricción no es
+criptográfica sino **jurídica**.
+
+**(L1) LA RESTRICCIÓN JURÍDICA SIN CIFRADO SE COMPORTA COMO LA CLAVE NEGADA** ⇒ debería producir
+el mismo *retargeting* de §357: no menos repos, sino repos que **pelean con la licencia**
+(raspadores, conversores, espejos) en vez de bibliotecas reutilizables.
+**(L2) SE COMPORTA COMO EL AIRE CLARO** ⇒ lo que manda es el acceso **técnico**, y la licencia es
+ruido medible pero no estructural.
+**(L3) PRODUCE UNA TERCERA FORMA QUE NINGÚN ESCALÓN DE ESTE PASE TIENE: EL ECOSISTEMA DEL
+PERMISO** — repos cuyo objeto es **declarar y comprobar derechos** (metadatos de licencia,
+procedencia), que no existen ni en T1 ni en T3.
+
+⚠️ **Ramas indecidibles, TODAS pre-declaradas:**
+**(a)** hacen falta **≥3 planos educativos con acceso técnico abierto y derecho restringido**; con
+menos **se dice que no se responde y NO se cae a (L1) por defecto**.
+**(b)** **declarar ANTES la CLASE de cada celda vacía, no sólo el escalón** (obligación 54, nacida
+hoy de `51-P6`).
+**(c)** obligación 33: **historia COMPLETA**; `--depth` prohibido como fuente.
+**(d)** **toda razón declara su COTA y su FICHERO DE CONTROL** (obligaciones 16 y 18), y **la cota
+se incumple en voz alta**: `51-P0` salió 3,41× contra 10× sellados y se cobró CON RESERVA.
+**(e)** **por región, nunca promediado — y tampoco DENTRO de una región.**
+**(f)** **ninguna regla de LONGITUD decide qué es un objeto** (obligación 51).
+**(g)** **la lengua no es la región, y falla en LAS DOS direcciones** (obligación 52, medida en
+dos sentidos opuestos en los pases 50 y 51). Plegar para encontrar, **leer** para atribuir — y
+🔴 **cuidado con el HOMÓGRAFO ROMANCE** (#234): `domotica` dio cabeza italiana, y `education`
+tiene `educacion`/`educazione`/`educação` y `curso`/`corso` esperando el mismo fallo.
+**(h)** sin host primario (**32.º pase**) se responde por canal `git`, **primario y suficiente**.
+**(i)** 🔴 **el índice global de este fichero se comprueba por COBERTURA, no por monotonía**, y la
+puerta del 51 exige además que **el pase que escribe aporte sección numerada**: un pase mudo es el
+octavo defecto de esta clase y la monotonía no lo ve.
+**(j)** ⚠️ **la trampa propia de este pase que `education` debe evitar: NO CONFUNDIR «EL RECUENTO
+NO SE MUEVE» CON «NO PASA NADA».** En T3 el número de repos aficionados no cayó y **el artefacto
+cambió por completo**. Un censo que sólo cuente habría dicho «no hay efecto».
+
+⚠️⚠️ **META-LECCIÓN, HONRADA POR CUADRAGÉSIMA CUARTA VEZ CONSECUTIVA: NOMBRA LA LEY, NO EL
+EJEMPLO.** `travel` p76 dejó su pregunta atada a tres patas marítimas y aeronáuticas; **por
+abandonarlas a propósito** este pase pudo contestarla por una ruta que p76 no imaginaba —
+descubriendo que su ley miraba al **emisor** cuando la variable estaba en el **receptor**.
+🥇 **La libertad paga por decimoctavo pase seguido.**

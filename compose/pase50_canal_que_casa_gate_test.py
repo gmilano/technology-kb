@@ -171,15 +171,25 @@ ok(inf["ancla_regional"]["exacta"] == 1 and inf["ancla_regional"]["suelta"] > 1,
    f"{inf['ancla_regional']['suelta']} como subcadena -> regex de linea obligatoria")
 ok(inf["ancla_regional"]["dentro"] == 4 and inf["ancla_regional"]["fuera"] == 0,
    "4 bloques regionales DENTRO, 0 fuera, ninguna seccion LATAM-only")
-ok(inf["indice_global"]["max"] == 355 and inf["indice_global"]["min"] == 1,
-   "indice global 1..355 sin huecos ni duplicados")
+# PASE 51: estas dos comprobaciones estaban congeladas en el estado del pase 50
+# (max==355, 47 secciones) y por tanto FALLABAN en cuanto un pase posterior escribia,
+# sin que nada estuviera roto. Se reescriben como INVARIANTES y no como foto: el
+# indice arranca en 1, es contiguo (lo garantiza _chequeo_cobertura_indice) y NUNCA
+# ENCOGE. No se quita ninguna comprobacion; se le quita la fecha de caducidad.
+ok(inf["indice_global"]["min"] == 1
+   and inf["indice_global"]["max"] == inf["indice_global"]["n"]
+   and inf["indice_global"]["max"] >= 355,
+   f"indice global 1..{inf['indice_global']['max']} sin huecos ni duplicados "
+   f"(contiguo y no decreciente respecto al pase 50)")
 ok(inf["indice_global"]["mudos"] == [18, 19, 20, 21, 22, 35, 49],
    "SIETE pases abandonaron el indice, no uno: medido, no supuesto")
 ok(inf["tablas"]["filas"] > 4000 and inf["tablas"]["tablas"] > 700,
    f"{inf['tablas']['tablas']} tablas y {inf['tablas']['filas']} filas de datos, "
    f"0 cabeceras-como-dato, 0 tablas sin fila")
-ok(all(v == 47 for v in inf["append_only"].values()),
-   "append-only intacto en los dos trending (47 secciones fechadas, descendentes)")
+vs = list(inf["append_only"].values())
+ok(len(set(vs)) == 1 and vs[0] >= 47,
+   f"append-only intacto en los dos trending ({vs[0]} secciones fechadas, descendentes, "
+   f"y las dos al mismo nivel)")
 
 print()
 if FAIL:

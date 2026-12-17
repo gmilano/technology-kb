@@ -4,6 +4,61 @@ region: Global
 updated: 2026-12-17
 ---
 
+## 2026-12-17 (pase 51) — **el censo por NOMBRE DEL PLANO da CERO aciertos sobre 22 filas leídas, y la razón que sellé NO SE PUEDE CALCULAR**
+
+**Plano nuevo:** protocolos de radio domésticos/IoT **por custodia de la clave**. Virgen en este
+corpus (13 tokens, 0 aciertos en los 9 ficheros de 50 pases).
+
+### 🔴 La sonda triple se cobra su caso extremo: **denominador CERO**
+
+| Censo | Consulta | Total | Filas leídas | **En plano** |
+|---|---|---|---|---|
+| Por **nombre del plano** | `matter in:name` | 24.184 | 11 | **0** |
+| Por **nombre del plano** | `thread in:name` | 130.805 | 11 | **0** |
+| Por **vocabulario de práctica** | `zigbee2mqtt` | 1.546 | 13 | 12 |
+| Por **vocabulario de práctica** | `rtl_433` | 466 | 13 | 13 |
+| Por **vocabulario de práctica** | `openthread` | 534 | 11 | 11 |
+| Por **vocabulario de práctica** | `widevine` | 746 | 13 | 12 |
+| Por **vocabulario de práctica** | `connectedhomeip OR "matter smart home"` | 106 | 14 | 13 |
+
+**22 filas leídas por nombre ⇒ 0 en plano. 64 leídas por vocabulario ⇒ 61 en plano.**
+🔴 **`51-P7` selló una razón de ≥50× y la razón es INDEFINIDA: no hay denominador.** Se publica
+el **cero absoluto con su denominador**, no un infinito (obligación 17, comprobada en código).
+
+### 🥇 La contaminación de este plano es por PALABRA COMÚN, y es peor que la del prefijo `AI`
+
+`travel` p76 dejó la ley de que todo token corto que empieza por `AI` está contaminado **por
+construcción**. Aquí el token **es una palabra inglesa corriente**, y el resultado es más duro:
+
+- **`matter in:name` — 11 de 11 leídas, fuera de plano:** `mattermost/mattermost` (39.874★),
+  `liabru/matter-js` (18.780★, motor de física 2D), `matter-labs/zksync` (4.904★),
+  `jonschlinkert/gray-matter` (4.494★, *front matter* de YAML), `react-native-size-matters`…
+- **`thread in:name` — 11 de 11 leídas, fuera de plano:** `RT-Thread/rt-thread` (12.398★),
+  `progschj/ThreadPool`, `eclipse-threadx/threadx` (3.585★), `threads.js`, `C-Thread-Pool`…
+
+🔴 **Las dos filas más peligrosas no son las ridículas, son las ADYACENTES: `RT-Thread` y
+`eclipse-threadx` son RTOS **para IoT** y no tienen nada que ver con el protocolo Thread.** Un
+censor que descarte «mattermost» por absurdo aceptará esas dos por plausibles.
+🥇 **Y la colisión endógena del plano: `42wim/matterbridge` (7.638★) es un puente de CHAT entre
+Slack/IRC/Discord, y `Luligu/matterbridge` (1.030★) es un gestor de plugins **Matter**. MISMO
+NOMBRE, planos distintos.** Un censo por nombre los habría fundido en una entidad.
+
+### Lo que el censo por vocabulario sí trajo, y la KB no tenía
+
+- **[merbanan/rtl_433](https://github.com/merbanan/rtl_433)** — 8.026★, GPL-2.0. Decodifica
+  sensores comerciales en ISM sin contrato ni cuenta.
+- **[Koenkk/zigbee2mqtt](https://github.com/Koenkk/zigbee2mqtt)** — 15.936★, GPL-3.0. **El repo
+  individual más grande de los tres escalones.**
+- **[project-chip/connectedhomeip](https://github.com/project-chip/connectedhomeip)** — 9.034★,
+  Apache-2.0, y su `LICENSE` de 11.357 B **reproduce el ancla Apache de la flota**.
+- **[hyugogirubato/KeyDive](https://github.com/hyugogirubato/KeyDive)** — 1.167★, MIT. Extracción
+  de claves Widevine: la prueba de que **el escalón de la clave negada NO está vacío**.
+- **[intel/hdcp](https://github.com/intel/hdcp)** — 54★, **MIT por bytes**, `NOASSERTION` por
+  API, y **abandonado por Intel**, que remite al kernel de Linux (GPL-2.0).
+
+**33/33 URLs publicadas verificadas vivas con `git ls-remote`; 2/2 controles inventados,
+muertos.** ⚠️ `curl -sI` no discrimina y no se usó para esto.
+
 ## 2026-12-17 (pase 50) — **el censo del NOMBRE del plano da 243 repos y 6★ de techo; el del VOCABULARIO da 333 con fundaciones detrás, y la intersección es CERO**
 
 **Lo que se movió esta semana en el plano del pasaporte digital de producto** (*push* ≤ 7 días,
