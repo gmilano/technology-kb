@@ -1,7 +1,7 @@
 ---
 industry: technology
 region: Global
-updated: 2026-12-16
+updated: 2026-12-17
 ---
 
 # 🏭 Verticales de partida — Technology
@@ -1809,3 +1809,47 @@ de los cuales **36.644 (73,7 %) son BUSL-1.1**, es decir **no incorporables**. P
 construye sobre la capa del OBLIGADO (Apache-2.0/MIT, 239.000★ largos) y la capa del EMISOR se
 INTEGRA por su interfaz, nunca se absorbe.** Quien proponga lo contrario está proponiendo o una
 reescritura de CA o una violación de licencia.
+
+## Pase 50 (2026-12-17) — plataformas reales del pasaporte digital de producto: **lo que ya opera un equipo y se puede envolver con una capa agéntica**
+
+El encargo pide «sistemas reales que se personalizan con IA encima, como Odoo». En este plano
+los hay, y **no son los que salen al buscar «digital product passport»**.
+
+| Plataforma | Repo | ★ | Licencia por bytes | Qué es, en una línea de operación |
+|---|---|---|---|---|
+| **Eclipse Tractus-X** (umbrella) | [eclipse-tractusx/tractus-x-umbrella](https://github.com/eclipse-tractusx/tractus-x-umbrella) | 28 | Apache-2.0 (etiqueta) | Despliegue Helm del espacio de datos completo. **Es el «Odoo» de este plano: se instala y ya trae las piezas.** |
+| **Industry Core Hub** | [eclipse-tractusx/industry-core-hub](https://github.com/eclipse-tractusx/industry-core-hub) | 26 | **Apache-2.0** 11.560 → `10.221 B / 0ffddef9e48f` | La vía rápida: gemelo digital + compartición de datos sin montar el EDC a mano. |
+| **Digital Product Pass** | [eclipse-tractusx/digital-product-pass](https://github.com/eclipse-tractusx/digital-product-pass) | 50 | **Apache-2.0** `10.359 B / 6eb517768019` (apéndice relleno) | La aplicación que **visualiza** el pasaporte. Lo que ve el cliente final. ⚠️ *Push* 2025-09-18: **15 meses parada.** |
+| **BaSyx (servidor AAS)** | [eclipse-basyx/basyx-java-server-sdk](https://github.com/eclipse-basyx/basyx-java-server-sdk) | 86 | **MIT** `1.020 B / fe2a9817987f` | Servidor de gemelos digitales listo para producción. *Push* 2026-12-17. |
+| **BaSyx Web UI** | [eclipse-basyx/basyx-aas-web-ui](https://github.com/eclipse-basyx/basyx-aas-web-ui) | 36 | **MIT** 1.082 → `1.077 B / 29a2f5c82bad` | Consola web para explorar y editar AAS. El panel que no hay que escribir. |
+| **GS1 Digital Link Resolver CE** | [gs1/GS1_DigitalLink_Resolver_CE](https://github.com/gs1/GS1_DigitalLink_Resolver_CE) | 67 | **Apache-2.0** `10.221 B / 0ffddef9e48f` | **El resolutor del QR.** Sin esto el código del producto no lleva a ningún sitio. *Push* 2026-12-10. |
+| **OpenEPCIS** | [openepcis/epcis-repository-ce](https://github.com/openepcis/epcis-repository-ce) | 18 | **Apache-2.0** `10.221 B / 0ffddef9e48f` | Repositorio de eventos de ciclo de vida EPCIS 2.0. La trazabilidad que el pasaporte cita. |
+| **Semantic models (SAMM)** | [eclipse-tractusx/sldt-semantic-models](https://github.com/eclipse-tractusx/sldt-semantic-models) | 60 | 🔴 **CC-BY-4.0** 16.655 → `16.630 B / 964ec1be81ef` | Los modelos semánticos del pasaporte. **Licencia de CONTENIDO, no de software** — ver la nota de abajo. |
+
+### 🔴 La trampa de entrega de este plano: **el MODELO y el CÓDIGO no van bajo la misma licencia**
+
+`sldt-semantic-models` es **CC-BY-4.0**; todo lo demás de Tractus-X es Apache-2.0. **El esquema
+que define qué campos lleva un pasaporte es contenido; el servidor que lo sirve es software.**
+Para Globant eso significa que **la generación de código a partir de esos modelos arrastra
+obligación de ATRIBUCIÓN** aunque el runtime sea Apache-2.0. **No es un bloqueo; es una línea
+que hay que poner en la propuesta y que una lectura por etiqueta no ve.**
+
+### 🔴 Lo que PARECE cimiento y hay que mirar dos veces
+
+- **`digital-product-pass` lleva 15 meses sin *push*** mientras `industry-core-hub` y
+  `tractusx-sdk` reciben commits el mismo día de este pase. **El repo que lleva el nombre del
+  plano es el más quieto de su propia organización.**
+- **`uncefact/spec-untp` dice «Moved to GitLab»** en su descripción. Vivo para `ls-remote`,
+  muerto para la especificación. **La trampa del ESPEJO del pase 47, otra vez.**
+
+### 📌 Qué se puede cerrar y qué no, en una tabla
+
+| Pieza del encargo | ¿Hay plataforma abierta y permisiva? | Dónde |
+|---|---|---|
+| Gemelo digital / portador del dato | **SÍ, MIT** | BaSyx server + web UI |
+| Resolución del QR a datos | **SÍ, Apache-2.0** | GS1 Resolver CE |
+| Intercambio entre empresas | **SÍ, Apache-2.0** | tractusx-edc |
+| Eventos de ciclo de vida | **SÍ, Apache-2.0** | OpenEPCIS |
+| Capa agéntica sobre el gemelo | **SÍ, Apache-2.0, y de 2026-12-17** | SAP/aas-mcp-server |
+| Modelos semánticos del pasaporte | ⚠️ **SÍ pero CC-BY-4.0** | sldt-semantic-models |
+| **Agente que CONSUME un pasaporte** | 🔴 **NO — 0 de 6** | — |

@@ -1,7 +1,7 @@
 ---
 industry: technology
 region: Global
-updated: 2026-12-16
+updated: 2026-12-17
 ---
 
 # 🎯 Agentes AI — Technology
@@ -2395,3 +2395,50 @@ API para agentes y MCP** — es decir, **la convergencia entre este plano y la c
 ENUNCIADA por un proveedor y NORMADA por un borrador individual, y no está CONSTRUIDA por nadie.**
 📌 **Para una studio esto no es una carencia, es el hueco con la fecha puesta:** el mismo mecanismo
 que obliga a renovar cada 47 días es el que hace inviable la clave de API de larga vida del agente.
+
+## Pase 50 (2026-12-17) — el plano del **Pasaporte Digital de Producto**: **la capa agéntica EXISTE, va en la dirección contraria a la esperada, y la trae un PROVEEDOR**
+
+**Plano:** ESPR, Reglamento (UE) 2024/1781 (pasaporte digital de producto) + Reglamento de
+Baterías (UE) 2023/1542 (pasaporte de batería, **exigible 18-02-2027**). **Grado de fuente:
+SECUNDARIO** — `eur-lex.europa.eu` y `ec.europa.eu` rechazados por el proxy (16.º pase).
+
+🔴 **P6 PREDIJO 0 AGENTES Y FALLA. Hay 6 reales, y el fallo enseña más que el acierto: los
+agentes del plano NO LEEN el pasaporte, lo ESCRIBEN.** La dirección que yo esperaba —un agente
+que consume el pasaporte de un producto para decidir algo— **sigue sin un solo artefacto**. Lo
+que existe es la dirección de INGESTA: sacar datos de una ficha PDF, de un BOM o de una
+declaración de proveedor y **fabricar** el pasaporte. **Denominador: 6 de 6 agentes del plano
+son de ingesta, 0 de 6 de consumo.**
+
+### Agentes del plano — **licencia POR BYTES, nunca por la etiqueta de la API**
+
+| Agente | Repo | ★ | Licencia (leída por bytes) | Qué hace y por qué está aquí |
+|---|---|---|---|---|
+| AAS MCP Server | [SAP/aas-mcp-server](https://github.com/SAP/aas-mcp-server) | 10 | **Apache-2.0** (11.357 B → `10.221 B / 0ffddef9e48f`, **ancla exacta**) | **El puente agéntico del plano.** Expone las APIs del Asset Administration Shell como herramientas **MCP**, así que un agente habla con el gemelo digital sin pegamento propio. **Push el 2026-12-17, el día de este pase.** |
+| BaSyx PDF-to-AAS | [eclipse-basyx/basyx-pdf-to-aas](https://github.com/eclipse-basyx/basyx-pdf-to-aas) | 16 | **MIT** (1.081 B → `1.077 B / ac29164a76e7`) | Extrae datos técnicos de fichas **PDF con LLM** y los exporta a AAS. El único agente del plano dentro de una fundación. |
+| DPP Readiness | [MuhammadAhmadZia/dpp-readiness](https://github.com/MuhammadAhmadZia/dpp-readiness) | 2 | **MIT** (1.093 B → `1.088 B / 09d3258b5622`) | Audita si una tienda está lista para el DPP y el GPSR. Paquete npm. **Push 2026-12-05.** |
+| Evidence Reconciliation Agent | [genkidesu7/agentic-star-...-evidence-reconciliation-agent](https://github.com/genkidesu7/agentic-star-manufacturing-digital-product-passport-evidence-reconciliation-agent) | 0 | **MIT** (1.071 B → `1.066 B / 426d4c9051d6`) | Concilia BOM, declaraciones de material de proveedor y datos de ciclo de vida. **★0 y en plano: el suelo de estrellas lo habría matado.** |
+| TrustPassport-OS | [YucongDuan/DIKWP-TrustPassport-OS](https://github.com/YucongDuan/DIKWP-TrustPassport-OS) | 2 | **Apache-2.0** (11.357 B → `10.221 B / 0ffddef9e48f`, **ancla exacta**) | Procedencia, atribución y conformidad. **Adyacente, no del plano ESPR** — se marca así y no se vende como DPP. |
+| passportAI | [quantitychars/passportAI](https://github.com/quantitychars/passportAI) | 2 | 🔴 **CC-BY-4.0** (18.652 B → `16.838 B / 1f5a529dc958`) | Generador multi-agente de DPP bajo ESPR. **NO IMPORTAR: CC-BY-4.0 es licencia de CONTENIDO, y la propia Creative Commons desaconseja usarla para software.** Sin permiso de patente y sin texto sobre obra derivada de código. |
+
+### 🔴 La fila de NO IMPORTAR, y es la que justifica abrir los bytes
+
+`quantitychars/passportAI` sale **CC-BY-4.0**. No es copyleft ni permisiva: **es una licencia
+que no fue escrita para código.** Un cribado por «¿es abierta?» la deja pasar; un cribado por
+«¿es una licencia DE SOFTWARE?» la para. **Cuarta clase de licencia en esta KB tras permisiva,
+copyleft y no-abierta: LICENCIA DE CONTENIDO APLICADA A CÓDIGO.**
+
+### 🔴 Y un repo que se llama «Open» y no concede nada
+
+[`hadijannat/OpenBatteryPassport`](https://github.com/hadijannat/OpenBatteryPassport):
+**404 en los 6 nombres de fichero de licencia.** El nombre dice «Open»; los bytes no dicen nada.
+
+### ⚠️ El censo que trae estos agentes está contaminado CINCO veces, y el #1 es endógeno
+
+`aas agent in:name,description` = **271**, y la cabeza por ★ no es del plano: el primero es
+[`sickn33/agentic-awesome-skills`](https://github.com/sickn33/agentic-awesome-skills) con
+**51.654★**, un repositorio de *skills* de agente donde «AAS» es otra cosa. `aas` casa además
+como **prefijo de nombre de usuario** (`Aas-ee/open-webSearch`, 1.951★), como **expansión de
+siglas** (`AASHA` = *anti-abuse-sanitizing-handling-agent*), como **métrica de SQL Server**
+(`DBPilot`: AAS = *Average Active Sessions*) y como marca (`AAStation`). **Es la ley de
+`travel` p76 otra vez: en una KB de IA el token corto se contamina POR CONSTRUCCIÓN, y el
+contaminante más grande es el propio objeto de la KB.**

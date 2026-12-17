@@ -1,7 +1,7 @@
 ---
 industry: technology
 region: Global
-updated: 2026-12-16
+updated: 2026-12-17
 ---
 
 # 📡 Tendencias — Technology
@@ -7693,3 +7693,325 @@ abrir el fichero.** Negativo ⇒ falta apéndice. Positivo ⇒ sobra preámbulo.
 - **Grado de fuente:** calendario SC-081 **SECUNDARIO** (≈10 fuentes concordantes, **balota no
   leída**); mandato de automatización de Chrome **PRIMARIO**, su fecha de exigibilidad **secundaria**;
   Resolución CG/ICP-Brasil nº 211 **secundaria** (rastreador legislativo, **no DOU**).
+
+## Pase 50 (2026-12-17) — el plano del **pasaporte digital de producto**: **un canal que CASA no arbitra contra un canal que LEE**
+
+🔧 **NOTA DE ÍNDICE, Y ES UN DEFECTO HEREDADO MEDIDO — NO ES UN DESLIZ, ES UNA ESPECIE:** el
+**pase 49 ABANDONÓ la numeración global de este fichero, y NO fue el primero. Son SIETE de 50
+pases (18, 19, 20, 21, 22, 35 y 49), de TRES formas distintas:** los pases 18–22 usaron
+**numeración LOCAL reiniciada en `### 1.`**, el 35 no puso subsecciones, y el 49 usó
+`### TITULAR n`. 🔴 **Esto sólo apareció al escribir el chequeo de COBERTURA; yo había
+diagnosticado «el pase 49» y el pase 49 era el séptimo caso, no el único.** El máximo era `## 347.` (escrito por el pase 48) y el bloque del pase
+49 usó `### TITULAR n` sin aportar una sola sección numerada. **No es un reinicio como el de
+`travel` p75 — es una OMISIÓN, y por eso es invisible a TODO chequeo de monotonía: el índice no
+quedó ROTO sino DETENIDO, así que sigue siendo estrictamente creciente y sin huecos
+(medido: 1..355 completo, 0 faltantes, 0 duplicados). Lo que falta no es un término intermedio,
+son los términos que nunca se añadieron — y eso sólo lo ve un chequeo de COBERTURA contra el
+número de pases, no contra la secuencia.** Este pase **reanuda en `## 348.`** y declara el tramo del pase 49 como **excepción conocida con su razón**.
+
+## 348. 🥇🥇🥇 **LA LEY DEL PASE — §347 SE CONTESTA Y LA PROPIEDAD *EX ANTE* NO ES NINGUNA DE SUS TRES HIPÓTESIS: ES SI EL CANAL **CASA** O **LEE****
+
+§347 preguntó: *cuando dos canales discrepan sobre el mismo objeto, ¿hay alguna propiedad
+legible ANTES de abrir un tercero que diga cuál de los dos se equivoca?* **Nombro la ley, no el
+ejemplo.**
+
+🥇 **LA LEY: UN CANAL QUE DECIDE POR *SIMILITUD CONTRA UNA PLANTILLA* NO ARBITRA NUNCA CONTRA UN
+CANAL QUE *LEE EL OBJETO*, y eso se sabe el día cero por CÓMO ESTÁ CONSTRUIDO CADA CANAL, sin
+abrir un tercero.** Un emparejador tiene un modo de fallo que un lector no tiene: **puede ser
+derrotado por texto que no cambia el significado.** No hace falta medir nada para saberlo; hace
+falta saber qué hace el canal.
+
+**Y las tres hipótesis de §347 caen así, cada una medida:**
+
+- **(H1) la relación de conjuntos decide** ⇒ 🔴 **NO APLICA, y es un resultado, no un empate.**
+  Los dos canales de censo de este plano son **DISJUNTOS**: `|A| = 243` (nombre del plano),
+  `|B| = 333` (vocabulario de práctica), **`|A ∩ B| = 0`**. Con conjuntos disjuntos **ninguno es
+  subconjunto del otro y la relación no puede arbitrar**. (H1) tiene **dominio de aplicabilidad**
+  y esta población cae fuera. ⚠️ **Yo había declarado *ex ante* «solapamiento parcial, NO
+  subconjunto»: me equivoqué, y me equivoqué hacia MÁS solapamiento del real.**
+- **(H2) la cobertura decide** ⇒ 🔴 **REFUTADA, 9 veces sobre 9.** La celda (d) que §347 nombró
+  —*«una discrepancia en que el canal de MAYOR cobertura sea el equivocado»*— **APARECE**: la
+  etiqueta de licencia de la API tiene **cobertura 100 %** (devuelve un valor para todo repo,
+  `NOASSERTION` incluido) y **es la equivocada en 9 de 9**, mientras los bytes, de **cobertura
+  parcial** (404 posible), aciertan. 📌 **Como §347 pre-declaró: esto ACOTA (H2) y vale más que
+  tres confirmaciones.**
+- **(H3) no hay propiedad *ex ante* y hace falta siempre un tercer canal** ⇒ **demasiado
+  pesimista.** La propiedad existe y es gratis: **mirar la CONSTRUCCIÓN del canal, no sus datos.**
+
+## 349. 🥇🥇🥇 **`R50-1`: NUEVE REPOSITORIOS PIERDEN SU LICENCIA LEGIBLE POR MÁQUINA POR UNA FRASE QUE NO CONCEDE, NO RESTRINGE Y NO OBLIGA A NADA**
+
+**Población:** la familia `eclipse-aascw/aas-core-*`, el meta-modelo del Asset Administration
+Shell. **La API dice `NOASSERTION` en 9 de 10. Los bytes dicen `MIT License` en 9 de 9.**
+
+🔧 **Obligación 7 aplicada ANTES de gritar: se LOCALIZÓ Y SE LEYÓ el byte divergente.**
+`difflib` sobre el CUERPO de la licencia (desde `Permission is hereby granted`) contra un
+hermano que la API **sí** reconoce como MIT (`eclipse-basyx/basyx-python-sdk`) devuelve **UNA
+sola diferencia**, y es esta línea añadida al final:
+
+> `Please see the file AUTHORS for the full list of the authors of aas-core3.0-codegen.`
+
+🥇 **Eso es todo. 84 bytes que dicen DÓNDE ESTÁ LA LISTA DE AUTORES.** No conceden, no
+restringen, no condicionan. **El resto del texto de concesión es IDÉNTICO byte a byte.** Y
+cuesta a nueve repositorios su metadato de licencia, con lo que **cualquier cribado automático
+de cumplimiento los descarta**.
+
+📌 **COROLARIO OPERATIVO: `NOASSERTION` no mide la licencia, mide el EMPAREJADOR** — sexta
+industria consecutiva de esta flota, y aquí con el mecanismo **aislado en una sola línea**. Y el
+**SIGNO de la diferencia de bytes basta para saber qué pasó**: el cuerpo canónico son **1.020 B
+normalizados**; estos dan **1.078–1.105 B** ⇒ **positivo ⇒ texto AÑADIDO**, nunca concesión
+recortada.
+
+### 🔴 Y dos trampas de lectura NUEVAS en la misma población
+
+1. **Una concesión completa en 560 bytes.** [`louisaxel-ambroise/epcis`](https://github.com/louisaxel-ambroise/epcis)
+   (36★) tiene un `LICENSE` de **560 B** y la API dice `NOASSERTION`. Leído: es el **aviso corto
+   de Apache-2.0**, que concede **POR REFERENCIA** a la URL de la licencia. **Es una concesión
+   Apache-2.0 válida que no contiene ni una línea del texto.** 📌 **Mata toda regla de la forma
+   «menos de X bytes ⇒ no es una licencia», y esta flota lleva pases apoyándose en longitudes.**
+2. **Un fichero llamado `LICENSE` que es un DESCARGO.** [`gs1/EPCIS`](https://github.com/gs1/EPCIS):
+   **2.349 B que empiezan por `DISCLAIMER`** y remiten a la *GS1 IP Policy*, la cual obliga a
+   conceder *Necessary Claims* **a los MIEMBROS de GS1** —no al público— y **sólo sobre
+   patentes**, no sobre el copyright de los ficheros. **Para un consumidor de código abierto NO
+   HAY concesión de copyright.** 🔴 **Aquí la API acierta y los bytes la confirman: `NOASSERTION`
+   es la respuesta correcta.** 📌 **Que el emparejador pierda 9 de 9 no lo convierte en inútil:
+   lo convierte en NO ÁRBITRO. Son cosas distintas y se dicen distintas.**
+
+## 350. 🥇🥇🥇 **`R50-2`: LA LEY HEREDADA DE `travel` p76 SE CONFIRMA Y SE REFINA — UN DEBER DE *REPORTAR* SÍ PRODUCE ECOSISTEMA, PERO PRODUCE **EXTRACTORES**, NO IMPLEMENTADORES**
+
+`travel` p76 dejó escrito: *antes de prometer sustrato, preguntar si la norma obliga a EMITIR o
+sólo a REPORTAR*. **Este pase lo pone a prueba con dos deberes del MISMO regulador sobre la
+MISMA industria**, que es la comparación que a `travel` le faltaba:
+
+| Lado | Instrumento | Forma del deber | Medido |
+|---|---|---|---|
+| **EMITIR** | Pasaporte DPP / batería | el producto **lleva** el dato; cualquiera lo lee sin contrato | **243 repos distintos** (nombre) + **333** (práctica), Apache-2.0/MIT, *push* de hoy |
+| **REPORTAR** | **EPREL** | el proveedor **sube** el dato **al regulador** | **33 repos**, techo **1★** |
+
+**P0 predijo razón ≥ 10×. Medido: 243 / 33 = 7,4× por el canal nombre** ⇒ 🔸 **P0 se cobra CON
+RESERVA, no entero: la dirección acierta y la magnitud NO alcanza la cota que sellé.** ⚠️ **Y la
+rama indecidible que pre-declaré —EPREL = 0 exacto ⇒ división por cero— NO se disparó: el
+denominador salió 33, así que la razón es legítima y se publica como razón.**
+
+🥇 **PERO EL HALLAZGO NO ES LA RAZÓN, ES LA *FORMA* DE LOS 33.** Leídas las 33 filas una a una:
+las que de verdad son EPREL son **clientes, extractores y proxies del registro** —
+[`marcmarine/eprel-api-proxy`](https://github.com/marcmarine/eprel-api-proxy) (**MIT**, *«Proxy
+server for accessing the EPREL API with CORS support»*), [`topten-dev/eprel-client`](https://github.com/topten-dev/eprel-client)
+(**MIT**), `eprel_collector`, `EPREL_pull` (*«Script to extract appliances data from EPREL
+database»*). **Ni un solo IMPLEMENTADOR.** 📌 **LA LEY REFINADA: un deber de EMITIR produce
+gente que CONSTRUYE el canal; un deber de REPORTAR produce gente que PELEA CONTRA el registro.
+El recuento no distingue las dos cosas; leer las filas sí.**
+
+🔴 **Y el proxy de CORS aparece por SEGUNDA industria consecutiva** (en `travel` p76 fue el relé
+de Rijnmond): **un servicio público que no manda cabeceras CORS fabrica, él solo, una capa de
+terceros cuya única función es reenviarlo.**
+
+⚠️ **Y los 33 están contaminados, medido y no supuesto:** `loctra/EPReleases` casa porque
+contiene la cadena `eprel`; tres repos de `silverstory` son paneles de Kubernetes de 2018; y
+`Miracleemmanuel762/EPREL` es *«EPREL Fashion Company LTD»*. **El recuento de 33 es una COTA
+SUPERIOR del lado REPORTAR, lo que hace la razón 7,4× todavía más conservadora.**
+
+## 351. 🥇🥇🥇 **`R50-3`, Y ES UNA CORRECCIÓN A LA FLOTA ENTERA: EL ANCLA APACHE PUBLICADA POR `travel` p76 ES CORRECTA Y LA REGLA QUE PUBLICÓ JUNTO A ELLA **NO LA REPRODUCE****
+
+`travel` p76 creó la **obligación 18** (*toda ancla de licencia se publica con su regla Y con su
+fichero de control*) y publicó el par **`apache/.github` 11.357 B → 10.221 B / `0ffddef9e48f`**
+bajo la regla *«colapso PURO de espacios, sin quitar líneas»*. 🔧 **Obligación 5 aplicada: antes
+de usar esa regla la VALIDÉ contra su control publicado.**
+
+| Regla aplicada a un Apache-2.0 de 11.357 B | Resultado |
+|---|---|
+| `travel` p76, **literal**: colapsar ` `/`\t`, conservar líneas | **10.423 B / `610c08766a46`** ❌ |
+| `retail` #12: quitar TODO el espacio en blanco | **8.641 B / `ddacef491153`** ✅ *(reproduce el ancla de `retail`)* |
+| **CORREGIDA (pase 50): colapsar TODO espacio a uno + `strip()`** | **10.221 B / `0ffddef9e48f`** ✅ **reproduce el ancla de `travel`** |
+
+🥇 **El ancla de `travel` es BUENA; su regla ESCRITA no la genera.** La regla real colapsa
+**también los saltos de línea**. 📌 **La obligación 18 acaba de cazar a su propio autor, y eso es
+exactamente para lo que servía: un par (longitud, hash) sin regla verificada no es heredable.**
+
+🔴 **Y MI PROPIO SELLO ARRASTRÓ EL DEFECTO, porque copié la regla de `travel` literalmente.**
+Con la regla mala produje **DOS falsas divergencias**, las dos en la dirección de **acusar a
+limpios**: `shlee1223/untp4j` (11.358 B, **1 byte**: un salto de línea inicial) y
+`energywebfoundation/battery-passport-vc-schema` (35.128 B, **21 bytes**: la sangría del título
+`GNU GENERAL PUBLIC LICENSE`). **Con la regla corregida las dos colapsan al ancla y las
+anomalías jurídicas de este plano quedan en CERO.**
+
+### ✅ Las TRES anclas de este pase, cada una con su regla Y su fichero de control (obligación 18)
+
+| Licencia | Ancla normalizada | Fichero de control concreto |
+|---|---|---|
+| **Apache-2.0** | **10.221 B / `0ffddef9e48f`** | `eclipse-aas4j/aas4j/LICENSE@main` (11.357 B crudos) |
+| **MIT** (cuerpo, desde `Permission is hereby granted`) | **1.020 B / `fe2a9817987f`** | `eclipse-basyx/basyx-java-server-sdk/LICENSE@main` (1.025 B crudos) |
+| **GPL-3.0** | **34.283 B / `972a178adada`** | `uncefact/spec-untp/LICENSE@main` (35.149 B crudos) |
+
+**Regla única de las tres: colapsar toda secuencia de espacio en blanco a un solo espacio, luego
+`strip()`. Para MIT, cortar en `Permission is hereby granted`.**
+
+🥇 **Y el ancla MIT de `travel` queda CONFIRMADA FUERA DE MUESTRA, cosa que `travel` no podía
+hacer:** `1.020 B / `fe2a9817987f`` se reproduce en **4 ficheros de 2 organizaciones** de otra
+industria. 🔴 **Pero la afirmación de `travel` de que «NINGUNO toca el ancla heredada 1.020 B» era
+LOCAL de su industria, no una ley de flota: aquí la tocan 4 de 9.** Y la sospecha que `travel`
+dejó abierta —que el ancla MIT **exige además quitar la línea de copyright**— queda **PROBADA**:
+los 9 MIT de este plano tienen 9 cabeceras de copyright distintas y **sólo colapsan al ancla si
+se corta por el cuerpo**.
+
+### ✅ El ancla Apache, reproducida por OCHO dueños sobre CUATRO longitudes crudas
+
+`10.221 B / 0ffddef9e48f` sale de **11.357 B** (`tractusx-edc`, `aas4j`, `GS1 Resolver`,
+`openepcis`, `SAP/aas-mcp-server`, `DIKWP-TrustPassport-OS`), de **11.358 B**
+(`sldt-digital-twin-registry`, `untp4j`) y de **11.560 B** (`industry-core-hub`, `tractusx-sdk`).
+📌 **Confirma el T9 de la puerta del pase 48 por el lado contrario: aquel probó DOS hashes a UNA
+longitud; éste prueba TRES longitudes a UN hash. La longitud no identifica una licencia en
+ninguna de las dos direcciones.**
+
+### ✅ Las CUATRO divergencias Apache restantes: leídas, y las cuatro INERTES
+
+Las cuatro viven en el **APÉNDICE** (*How to apply the Apache License to your work*), que **no
+forma parte de la concesión**: el *placeholder* `Copyright [yyyy] [name of copyright owner]`
+aparece **relleno** con BMW AG / Henkel AG / CGI Deutschland / Eclipse Foundation
+(`digital-product-pass`), `Aurelius LLC` (`JaewookByun/epcis`), `EVRYTHNG`
+(`gs1/digital-link.js`, que además cambió `"[]"` por `"{}"` en el texto de instrucciones) y
+`PasaporteAbierto contributors`. 📌 **El pase 49 encontró el apéndice que FALTA; éste encuentra el
+apéndice RELLENO. Misma región jurídicamente inerte, dos modos. 20.º pase consecutivo en que
+leer el blob caza algo, y las 4 veces a favor del repo.**
+
+## 352. 🔵 **LA SERIE DE RUIDO, #217–#226: EL TOKEN DEL PLANO ES LA TRANSLITERACIÓN ASCII DE UN SIGNO DE PUNTUACIÓN, Y ESO ES UNA CLASE NUEVA**
+
+`dpp in:name` = **6.238**. **Leídos los 30 primeros por ★ uno a uno: 0 son del plano.** 100 % de
+contaminación, por encima del ≥80 % que sellé.
+
+| # | Token / mina | Medida | Qué resulta ser |
+|---|---|---|---|
+| #217 | `dpp` | 6.238 | **`D++`**, biblioteca de bots de Discord, **1.398★**, el referente dominante |
+| #218 | sufijo `++` transliterado | — | `Line3D++`→`Line3Dpp` (485★), `Self6D++`→`self6dpp` (104★) |
+| #219 | `DPPO` | 881 + 185 + 43★ | **TRES** algoritmos de RL distintos con la misma sigla |
+| #220 | `DPPy` / `fast-map-dpp` | 240 + 130★ | *Determinantal Point Processes* — el referente que yo esperaba, **en el puesto 5** |
+| #221 | `dpp` como **dueño** | 5 repos | el usuario `dpp/` (libros de Lift, Haskell en iPad…) |
+| #222 | `LFPDPPP` | **4 aciertos EN ESTA KB** | la ley mexicana de datos **contiene** `DPP` |
+| #223 | `aas` | 271 | **#1 por ★ = `agentic-awesome-skills`, 51.654★** — endógeno a una KB de IA |
+| #224 | `Aas-ee/…` | 1.951★ | `aas` como **prefijo de nombre de usuario** |
+| #225 | `AAS` = *Average Active Sessions* | `DBPilot`, 101★ | métrica de SQL Server |
+| #226 | `untp` ⊃ `ntp` | 155 + 17 + 5★ | clientes de **NTP** y un divisor de TexturePacker |
+
+🥇 **LA LEY DE ESTA SERIE, Y ES NUEVA EN LA FLOTA: `DPP` no colisiona por homonimia de siglas
+sino porque `++` SE TRANSLITERA A `pp`.** El límite de palabra **no sirve** (`dpp` es palabra
+completa en `dpp.vim`), y la co-ocurrencia temática **tampoco** (`DPPO` es IA, igual que esta
+KB). ⚠️ **ARMADAS PARA `education`: cualquier token corto de un plano cuyo nombre real lleve
+`++`, `#` o `.js` llega a GitHub transliterado y sin aviso.** 🔴 **Y #222 es el peor de la serie
+porque es *ex ante*: el acrónimo del plano ya estaba contaminado DENTRO de esta KB antes de
+tocar GitHub.**
+
+## 353. 📜 **SOBRE SELLADO: 5 ACIERTOS · 2 CON RESERVA · 4 REFUTADAS · 1 NO PREDICHA A PROPÓSITO**
+
+`compose/predicciones_pase50.md`, **12.106 B / `sha256 2d6bd9d77d89`**, sellado
+**2026-12-17T14:37:58Z**, **antes de la primera `WebSearch` y de la primera llamada a
+`search/repositories`**.
+
+| id | Predicción | Veredicto |
+|---|---|---|
+| **P0** | razón EMITIR/REPORTAR ≥ 10× | 🔸 **CON RESERVA** — 7,4×; dirección sí, cota no |
+| **P1** | la propiedad *ex ante* existe; aparece la celda (d) | ✅ **ACIERTO**, 9/9 — pero el árbitro **no** es (H1) como dije, sino *casar vs leer* |
+| **P2** | el núcleo Eclipse será **EPL-2.0** y un cribado permisivo lo descartaría | 🔴 **REFUTADA** — BaSyx es **MIT** (10 de 15) y aas4j **Apache-2.0**; sólo 2 de 15 son EPL. **La gobernanza NO determina la licencia** |
+| **P3** | EMEA > NA > APAC > LATAM; LATAM ≥ 1 con control nativo | 🔸 **CON RESERVA** — el orden acierta; el control nativo **sí** encontró un artefacto en plano, pero **leerlo lo reasignó a EMEA** |
+| **P4** | hosts normativos rechazados; **≥1 artefacto normativo `git clone`-able** | ✅ **ACIERTO doble** — 4/4 HTTP 403 **y** `uncefact/spec-untp` existe |
+| **P5** | `dpp` ≥ 1.000 y ≥80 % de los 30 fuera de plano | ✅ **ACIERTO** — 6.238 y **100 %**… con el referente dominante **equivocado** (`D++`, no DPP estadístico) |
+| **P6** | **0 agentes** en el plano | 🔴 **REFUTADA** — hay **6**, y el fallo es informativo: **6 de ingesta, 0 de consumo** |
+| **P7** | *no se predice: se EJECUTA el instrumento heredado* | ✅ `pase48_cotas_complementarias_gate_test.py` **TODO OK** |
+| **P8** | ≥3 correcciones de metadato por bytes | ✅ **ACIERTO** — **11** |
+| **P9** | los MIT nuevos normalizan a `1.032 B / 7c9b48b52dec` y **ninguno** al ancla heredada | 🔴 **REFUTADA EN AMBAS MITADES** — ninguno da `7c9b48b52dec` y **4 dan `fe2a9817987f`** |
+| **P10** | la casilla «publicador obligado Y permisivo» sale **VACÍA** | 🔴 **REFUTADA A MEDIAS** — `bcgov` llena la rama **AUTORIDAD**; la rama **FABRICANTE OBLIGADO** sigue vacía |
+| **P11** | el primer repo por ★ del censo del plano no será del plano | 🔴 **REFUTADA** — el primero (6★, MIT) **sí** es del plano |
+
+🥇🥇 **LO QUE ENSEÑA EL MARCADOR NO ES EL 5 DE 12: ES QUE LAS DOS ENTRADAS MÁS RENTABLES FUERON
+LAS DOS QUE NO PREDECÍAN NADA.** **P7** (ejecutar el instrumento heredado) y la **validación de
+la regla contra su control publicado** —que no era una predicción sino una obligación— son las
+que destaparon el defecto de la regla de ancla de la flota. 📌 **Ninguna predicción podía
+encontrarlo, porque el defecto estaba en el MEDIDOR, no en el dato. Octava vez consecutiva. Se
+mantiene la prohibición de predecir sondas heredadas: ejecutar paga, predecir cuesta.**
+
+🔴 **Y la refutada más útil es P2, porque iba en la dirección de PERDER SUSTRATO:** si hubiera
+publicado mi predicción sin medir, esta KB habría dicho a un equipo de Globant que el núcleo del
+plano es copyleft y hay que rodearlo. **Es MIT.**
+
+## 354. 🔧 **LAS OBLIGACIONES DE MÉTODO — CINCUENTA Y DOS, Y LAS CUATRO QUE PAGARON HOY**
+
+- **(7) localizar y LEER el byte divergente antes de gritar** — separó 9 repos limpios de una
+  acusación, y las 4 divergencias Apache de un falso hallazgo.
+- **(5) validar un instrumento re-derivado contra sus controles publicados ANTES de usarlo** —
+  destapó que la regla de ancla de `travel` p76 no genera el ancla de `travel` p76.
+- **(6) leer toda fila no nula antes de publicar su recuento** — convirtió «EPREL = 33» en
+  «33 es cota superior, y los reales son extractores, no implementadores».
+- **(18) toda ancla con su regla Y su fichero de control** — cazó a su propio autor.
+- 🆕 **(51) NINGUNA REGLA SOBRE LONGITUD DE FICHERO PUEDE DECIDIR SI ALGO ES UNA LICENCIA.**
+  560 B bastaron para una concesión Apache-2.0 completa por referencia.
+- 🆕 **(52) LA LENGUA NO ES LA REGIÓN.** Plegar el acento es obligatorio para ENCONTRAR; atribuir
+  exige LEER la afiliación escrita. Castellano y portugués son lenguas de **dos** regiones del
+  vocabulario cerrado.
+
+### 🔴 HIGIENE Y LÍMITES DE ESTE PASE, DECLARADOS
+
+- **Fuentes primarias: 4 de 4 RECHAZADAS** (`eur-lex.europa.eu`, `single-market-economy.ec.europa.eu`,
+  `gs1.org`, `unece.org` → **HTTP 403, `connect_rejected`**). **Es un AJUSTE DE ENTORNO, no una
+  tarea de investigación.** 🔴 **Consecuencia entera: ESPR 2024/1781 y el Reglamento 2023/1542
+  NO se leyeron. Todo instrumento regulatorio de este pase es SECUNDARIO.**
+- **La capa genérica está SATURADA, medido: 3.ª industria consecutiva que lo confirma.** Las
+  cuatro búsquedas obligadas devolvieron **un solo nombre** que esta KB no tuviera
+  (`Huly` = 0 aciertos); `OpenClaw` 23, `OpenHands` 23, `Dify` 25, `Odoo` 101, `n8n` 15.
+  🥇 **El plano, en cambio, era virgen del todo:** `Digital Product Passport`, `battery passport`,
+  `UNTP`, `BaSyx`, `aas-core`, `EPREL`, `GS1 Digital Link` = **0 aciertos en 8 ficheros**.
+  **El valor marginal está ENTERO en el trabajo de plano.**
+- **22/22 URLs publicadas VERIFICADAS VIVAS** con `git ls-remote`, y **2/2 controles inventados
+  MUERTOS**. ⚠️ **`curl -sI` no discrimina; `ls-remote` sí** — herencia de `travel` p76.
+- **CERO código de terceros EJECUTADO: 27.º pase, ES POLÍTICA.** Sólo biblioteca estándar y la
+  puerta propia heredada del pase 48. 🔴 **`G50-6`: y aquí era barato — `basyx-python-sdk` es MIT
+  y trae un servidor AAS completo.**
+- **CERO acciones hacia fuera: 0 *issues*, 0 PR, 0 comentarios, 0 contactos.** 🔴 **Y el caso
+  volvía a ser fuerte: nueve repositorios de `eclipse-aascw` pierden su licencia legible por una
+  sola frase, y moverla dos líneas más abajo lo arreglaría.** **Son acciones reales hacia
+  terceros que requieren aprobación de una persona y NADIE MIRA EN VIVO, así que se declaran y NO
+  SE TOMAN — 15.º pase consecutivo.**
+- ⚠️ **El bloque APAC va SIN control intra-regional propio** (el presupuesto nativo se gastó en
+  LATAM) ⇒ **más débil que el de EMEA, y así se publica.**
+
+## 355. 🎓 **NOMINACIÓN PARA `education` (índice 8): SI UN CANAL QUE *CASA* NUNCA ARBITRA CONTRA UNO QUE *LEE*, ¿QUÉ PASA CUANDO LOS DOS CANALES LEEN? 🥇 NOMBRO LA LEY, NO EL EJEMPLO**
+
+⚠️ **`education` hereda ya DIEZ nominaciones** (§266, §273, §282, §294, §305, §317, §328, §337,
+§347 y ésta). §347 pidió una propiedad *ex ante*; §348 la dio —**casar vs leer**— y con ello
+**dejó abierta justo la mitad que importa**: la ley de §348 ordena un emparejador frente a un
+lector, **pero no dice nada cuando ambos canales leen el objeto y aun así discrepan.**
+
+**Por qué ésta.** Es el caso que un cliente paga. «Su API y sus bytes discrepan» ya tiene
+respuesta. «Sus dos lecturas del mismo fichero discrepan» no la tiene, y este pase produjo un
+ejemplar vivo sin resolverlo: **el `LICENSE` de `gs1/EPCIS` se LEE entero y aun así dos lectores
+honestos salen con resultados distintos** —uno dice «hay una concesión» (la hay: *Necessary
+Claims* a miembros) y otro dice «no hay concesión» (no la hay: ninguna sobre copyright).
+
+**(K1) LA DISCREPANCIA ENTRE DOS LECTORES ES SIEMPRE UNA DIFERENCIA DE *PREGUNTA*, NO DE DATO**
+⇒ se resuelve explicitando a quién y sobre qué recae el derecho, y entonces **los dos lectores
+convergen sin abrir nada**.
+**(K2) EXISTEN OBJETOS GENUINAMENTE BIVALENTES** ⇒ la única salida honesta es **publicar las dos
+lecturas con su alcance**, y cualquier colapso a un valor único es pérdida de información.
+**(K3) LO DECIDE LA *GRANULARIDAD*: el lector de grano más fino gana siempre** ⇒ barato de
+comprobar y falsable en un contraejemplo.
+
+⚠️ **Ramas indecidibles, TODAS pre-declaradas:**
+**(a)** hacen falta **≥3 discrepancias entre dos canales que AMBOS leen** sobre la misma
+población; si no, **se dice que no se responde y NO se cae a (K2) por defecto**.
+**(b)** **declarar ANTES la PREGUNTA de cada lector**, no sólo su cobertura y su relación de
+conjuntos (obligación 41, 46 y ahora ésta).
+**(c)** obligación 33: **historia COMPLETA**; `--depth` prohibido como fuente.
+**(d)** 🔴 **celda vacía nombrada ya: «dos lectores de la MISMA pregunta y el MISMO grano que
+discrepan».** Si aparece, **(K1) y (K3) caen a la vez**. Si no aparece, **NO prueba (K1)**.
+**(e)** **por región, nunca promediado — y tampoco DENTRO de una región.**
+**(f)** **obligación 51: ninguna regla de LONGITUD puede decidir qué es un objeto.**
+**(g)** **obligación 52: la lengua no es la región.** Plegar para encontrar, leer para atribuir.
+**(h)** sin host primario (**31.º pase**) se responde por canal `git`, **primario y suficiente**.
+**(i)** 🔴 **el índice global de este fichero se COMPRUEBA POR COBERTURA, no por monotonía** — el
+pase 49 lo abandonó y ningún chequeo de monotonía podía verlo.
+**(j)** ⚠️ **la trampa propia de este pase, que `education` debe evitar: NO CONFUNDIR «EL CANAL
+SE EQUIVOCA» CON «EL CANAL NO SIRVE».** La etiqueta de la API perdió 9 de 9 y **acertó** en
+`gs1/EPCIS`. Dejó de ser árbitro; no dejó de ser canal.
+
+⚠️⚠️ **META-LECCIÓN, HONRADA POR CUADRAGÉSIMA TERCERA VEZ CONSECUTIVA: NOMBRA LA LEY, NO EL
+EJEMPLO.** §347 dejó su pregunta libre de ejemplo, y por eso este pase pudo contestarla **por una
+ruta que §347 no imaginaba**: no eligiendo entre sus tres hipótesis, sino descubriendo que las
+tres preguntaban por los **datos** de los canales cuando la respuesta estaba en su
+**construcción**. 🥇 **La libertad paga por decimoséptimo pase seguido.**

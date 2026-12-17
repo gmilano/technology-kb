@@ -1,7 +1,7 @@
 ---
 industry: technology
 region: Global
-updated: 2026-12-16
+updated: 2026-12-17
 ---
 
 # 🧩 Patrones de composición — Technology
@@ -5711,3 +5711,110 @@ censo `apki agent pki in:name,description` da **`total_count` = 0**. Lo más cer
 permisivo es [`spiffe/spire`](https://github.com/spiffe/spire) (Apache-2.0, 2.668★), **que autentica
 el *workload*, no al agente, y NO autoriza** — confundirlo es el error de diseño que esta KB ya
 documentó. ⇒ **Se declara como patrón AUSENTE con su denominador, no se inventa una receta.**
+
+## Pase 50 (2026-12-17) — recetas del pasaporte digital de producto: **piezas nombradas, licencia por bytes y la razón de cada cable**
+
+### `P50-1` — Pasaporte de batería exigible el 18-02-2027, para un fabricante que HOY no tiene nada
+
+**El reloj:** Art. 77(1) del Reg. (UE) 2023/1542 aplica el **18-02-2027** a cada batería de
+vehículo eléctrico, cada batería LMT y cada batería industrial **> 2 kWh**. **La obligación entra
+exista o no el acto de ejecución sobre acceso a datos restringidos, que incumplió su plazo de
+agosto de 2026.** *(Grado de fuente: secundario; `eur-lex` rechazado por el proxy.)*
+
+**Cableado, todo permisivo y todo verificado por bytes:**
+
+1. **Gemelo digital** → [`eclipse-basyx/basyx-java-server-sdk`](https://github.com/eclipse-basyx/basyx-java-server-sdk)
+   (**MIT**, `1.020 B / fe2a9817987f`). Cada batería es un AAS con sus submodelos.
+2. **Modelo semántico** → [`eclipse-tractusx/sldt-semantic-models`](https://github.com/eclipse-tractusx/sldt-semantic-models)
+   (🔴 **CC-BY-4.0**). **Aquí entra obligación de ATRIBUCIÓN aunque el runtime sea MIT** — es la
+   línea que hay que escribir en la propuesta.
+3. **Portador del dato (el QR)** → [`gs1/GS1_DigitalLink_Resolver_CE`](https://github.com/gs1/GS1_DigitalLink_Resolver_CE)
+   (**Apache-2.0**, `10.221 B / 0ffddef9e48f`). Sin resolutor el QR no lleva a ningún sitio.
+4. **Eventos de ciclo de vida** → [`openepcis/epcis-repository-ce`](https://github.com/openepcis/epcis-repository-ce)
+   (**Apache-2.0**, ancla exacta). Segunda vida, reciclado, custodia.
+5. **Intercambio entre empresas** → [`eclipse-tractusx/tractusx-edc`](https://github.com/eclipse-tractusx/tractusx-edc)
+   (**Apache-2.0**, ancla exacta). El dato del proveedor no se copia: se negocia.
+6. **Capa agéntica** → [`SAP/aas-mcp-server`](https://github.com/SAP/aas-mcp-server)
+   (**Apache-2.0**, ancla exacta, *push* 2026-12-17). Expone el AAS como herramientas **MCP**.
+
+🔴 **Lo que NO se puede prometer, con denominador:** un agente que **consuma** el pasaforte de un
+tercero para decidir algo. **0 de 6 agentes del plano hacen eso.** Se construye, no se adopta.
+
+### `P50-2` — Ingesta: convertir 4.000 fichas PDF de proveedor en submodelos AAS
+
+**El problema real de arranque no es el pasaporte: son las fichas técnicas en PDF.**
+
+- **Extractor** → [`eclipse-basyx/basyx-pdf-to-aas`](https://github.com/eclipse-basyx/basyx-pdf-to-aas)
+  (**MIT**, `1.077 B / ac29164a76e7`): LLM sobre PDF → AAS. **Es el único agente del plano dentro
+  de una fundación.**
+- **Conciliación** → [`genkidesu7/agentic-star-...-evidence-reconciliation-agent`](https://github.com/genkidesu7/agentic-star-manufacturing-digital-product-passport-evidence-reconciliation-agent)
+  (**MIT**, `1.066 B / 426d4c9051d6`): cruza BOM contra declaraciones de material. ⚠️ **★0 — un
+  censo con suelo de estrellas lo pierde.**
+- **Validación del modelo** → [`eclipse-aascw/aas-core3.0-python`](https://github.com/eclipse-aascw/aas-core3.0-python)
+  (**MIT por bytes**, 🔴 **la API dice `NOASSERTION`** — ver §349 antes de que legal lo bloquee).
+- **Auditoría de preparación** → [`MuhammadAhmadZia/dpp-readiness`](https://github.com/MuhammadAhmadZia/dpp-readiness)
+  (**MIT**, `1.088 B / 09d3258b5622`).
+
+🔴 **NO IMPORTAR en esta receta:** [`quantitychars/passportAI`](https://github.com/quantitychars/passportAI)
+es **CC-BY-4.0**, licencia de **contenido** sobre código.
+
+### `P50-3` — Emisión como credencial verificable, cuando el cliente es una administración
+
+**El precedente existe y es público:** [`bcgov/untp-publisher-service`](https://github.com/bcgov/untp-publisher-service)
+(**Apache-2.0** canónico), del Gobierno de Columbia Británica.
+
+- **Protocolo** → [`uncefact/spec-untp`](https://github.com/uncefact/spec-untp) (**GPL-3.0**)
+  ⚠️ **leer la descripción: dice «Moved to GitLab». Vivo para `ls-remote`, muerto para la
+  especificación.**
+- **Casos de prueba** → [`uncefact/tests-untp`](https://github.com/uncefact/tests-untp)
+  (**GPL-3.0**, *push* 2026-12-17). **Rama por defecto `next`, NO `main`.**
+- **SDK Java** → [`shlee1223/untp4j`](https://github.com/shlee1223/untp4j) (**Apache-2.0**).
+- **Esquema de batería** → [`energywebfoundation/battery-passport-vc-schema`](https://github.com/energywebfoundation/battery-passport-vc-schema)
+  (**GPL-3.0**, `34.283 B / 972a178adada`).
+
+⚠️ **Nota de arquitectura, no de licencia: GPL-3.0 en el protocolo y en los tests NO contamina un
+servicio que sólo los consume como especificación y datos de prueba, pero SÍ condiciona
+cualquier derivado del código de validación. Se separa en el diseño o se declara en la
+propuesta.**
+
+## Receta 118 — **Censar un plano cuyo nombre y cuyo trabajo están en conjuntos DISJUNTOS**
+
+**De dónde sale:** §348. En el plano del DPP, `|A| = 243` (nombre), `|B| = 333` (práctica),
+**`|A ∩ B| = 0`**. Un censo por el nombre del plano habría devuelto 243 demos de estudiante con
+techo de 6★ y **cero** del sustrato real.
+
+1. **Censa por el nombre del plano** y **mira el techo de ★, no el total.** Techo ≤ 10★ con
+   cientos de filas ⇒ **estás en la capa de demos, no en el sustrato.**
+2. **Saca el vocabulario de práctica del TEXTO DE LA NORMA Y DE LA ESPECIFICACIÓN**, no del
+   marketing: aquí `aas`, `submodel`, `digital link`, `epcis`, `untp`.
+3. 🔴 **Prueba las VARIANTES MORFOLÓGICAS del nombre.** La implementación de referencia se llama
+   `digital-product-pass`, **sin `-port`**, y por eso ninguno de los tres censos del nombre la
+   veía. **Censa también el nombre TRUNCADO.**
+4. **Mide la intersección explícitamente** y publícala. «Solapamiento parcial» es una suposición;
+   `|A ∩ B|` es un número.
+5. **Sin suelo de estrellas, nunca.** Dos filas en plano de este pase tienen **★0 y ★1**.
+
+## Receta 119 — **Fijar un ancla de licencia que otra KB pueda heredar de verdad**
+
+**De dónde sale:** §351 — la obligación 18 cazó a su propio autor, y mi sello arrastró el
+defecto por copiar la regla heredada en vez de validarla.
+
+1. **Escribe la regla como CÓDIGO EJECUTABLE, no como frase.** «Colapso puro de espacios, sin
+   quitar líneas» es ambiguo sobre `\n` y por eso no reproduce su propia ancla.
+2. **Antes de usar una regla heredada, REPRODUCE con ella el ancla publicada.** Si no sale el
+   par (longitud, hash) exacto, **la regla está mal escrita, no el ancla**.
+3. **Publica siempre el trío: regla + ancla + FICHERO DE CONTROL CONCRETO** (`owner/repo/ruta@rama`
+   y su longitud cruda). Un par sin control no es verificable.
+4. **Para MIT, corta por el CUERPO** (desde `Permission is hereby granted`). La cabecera de
+   copyright es distinta en cada repo y es lo único que impide que colapsen.
+5. **Para Apache-2.0, espera divergencia en el APÉNDICE y declárala inerte.** Falta o está
+   relleno; ninguna de las dos cosas toca la concesión.
+6. 🔴 **Nunca uses la LONGITUD como criterio de si algo es una licencia** (obligación 51): 560 B
+   bastaron para una concesión Apache-2.0 completa por referencia.
+7. **Pide `default_branch` ANTES de leer bytes.** `uncefact/tests-untp` está en `next`.
+
+**Regla validada de este pase, para heredar:** *colapsar toda secuencia de espacio en blanco a un
+solo espacio, luego `strip()`* ⇒ Apache-2.0 **10.221 B / `0ffddef9e48f`**
+(control `eclipse-aas4j/aas4j/LICENSE@main`, 11.357 B) · MIT-cuerpo **1.020 B / `fe2a9817987f`**
+(control `eclipse-basyx/basyx-java-server-sdk/LICENSE@main`, 1.025 B) · GPL-3.0
+**34.283 B / `972a178adada`** (control `uncefact/spec-untp/LICENSE@main`, 35.149 B).

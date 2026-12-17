@@ -1,7 +1,7 @@
 ---
 industry: technology
 region: Global
-updated: 2026-12-16
+updated: 2026-12-17
 ---
 
 # 🗺️ Mapa de mercado — Technology
@@ -1767,6 +1767,36 @@ en `main`, 404 los seis) — **cuarta industria seguida con el mismo hallazgo.**
 3. ⚠️ **Lo que NO se promete:** la fecha de exigibilidad del mandato de automatización de Chrome
    (**2027-03-15**) es **SECUNDARIA**; el mandato en sí es **primario**. **Canadá, AUSENTE otra vez:
    hueco declarado, no cubierto.**
+
+### Actualización del pase 50 (2026-12-17) — **North America en el plano del pasaporte digital de producto: la región NO está obligada y publica igual, y eso ROMPE mi propia celda vacía**
+
+🔴 **Atribución regional: por AFILIACIÓN ESCRITA EN EL REPO.** `gh api users/{login}` sigue
+**DENEGADO** para terceros (11.º pase) ⇒ ninguna atribución por perfil de dueño.
+
+**La región no tiene mandato DPP.** ESPR y el Reglamento de Baterías son europeos; Estados
+Unidos y Canadá **no obligan** a emitir un pasaporte de producto. Y aun así:
+
+🥇 **[`bcgov/untp-publisher-service`](https://github.com/bcgov/untp-publisher-service) —
+Apache-2.0 canónico (11.357 B → `10.221 B / 0ffddef9e48f`), *push* 2026-12-11.** Es el
+**Gobierno de Columbia Británica** publicando un servicio de emisión de credenciales UNTP. La
+afiliación está **escrita en el README**: la emisión corre por *BC Traction* y el objetivo es
+que el dato publicado sea consultable por **«BC-registered organizations»**.
+
+📌 **Lo que esto significa, y es lo contrario de lo que sellé:** predije que la casilla
+«publicador obligado **Y** permisivo» saldría **VACÍA**. Sale **medio llena por la rama de la
+AUTORIDAD**: una autoridad pública permisiva existe, y además **sin estar obligada a nada**. La
+rama del **FABRICANTE OBLIGADO** sigue vacía: ni un solo repositorio de un fabricante europeo
+sujeto a ESPR publica su implementación. **Las dos ramas se declaran por separado.**
+
+⚠️ **Y un caso que habría atribuido MAL esta misma región.** El apéndice de la licencia de
+[`JaewookByun/epcis`](https://github.com/JaewookByun/epcis) dice `Copyright 2012-2013 Aurelius
+LLC` (EE. UU.), pero el repositorio **es Oliot**, el proyecto EPCIS del laboratorio Auto-ID de
+KAIST ⇒ **APAC**. **El copyright de la licencia es un canal de REGIÓN y es un canal MALO: aquí
+señalaba la procedencia del código FORKEADO, no la del trabajo.**
+
+**Hueco declarado (`G50-2`):** **CANADÁ fuera de Columbia Británica y MÉXICO = 0 artefactos**
+en plano. Unidad: repositorios distintos. Denominador: 243 (canal nombre) + 333 (canal
+vocabulario). Signo del error: **negativo** — no se buscó en francés de Quebec.
 
 ### EMEA
 
@@ -3707,6 +3737,37 @@ plano; si no, es ruido de un sitio comercial. No se promedian y no se ponen en u
    tier emisor: la puerta natural donde el comprador exige cuatro ojos antes de emitir.
 3. 🔴 **Hueco declarado:** ni Reino Unido ni Suiza aparecieron con instrumento propio en este plano.
 
+### Actualización del pase 50 (2026-12-17) — **EMEA en el plano del pasaporte digital de producto: la región que ESCRIBE la norma es también la que escribe el código, primera coincidencia limpia desde el pase 49**
+
+**El plano entero es europeo por construcción** y la medición lo confirma sin necesidad de
+inferirlo: la afiliación está **escrita dentro del fichero de licencia**. El apéndice Apache de
+[`eclipse-tractusx/digital-product-pass`](https://github.com/eclipse-tractusx/digital-product-pass)
+nombra a **BMW AG**, **Henkel AG & Co. KGaA**, **CGI Deutschland B.V. & Co. KG** y
+**Contributors to the Eclipse Foundation**. 🥇 **Es la primera vez en esta KB que el APÉNDICE de
+una licencia —la parte jurídicamente inerte— resulta ser el MEJOR canal de atribución
+regional disponible.**
+
+**Artefactos de la región, con licencia leída por bytes:**
+
+| Artefacto | Afiliación escrita | Licencia |
+|---|---|---|
+| [eclipse-tractusx/tractusx-edc](https://github.com/eclipse-tractusx/tractusx-edc) (96★) | Eclipse Foundation (BE/DE) | Apache-2.0 `10.221 B / 0ffddef9e48f` |
+| [eclipse-basyx/basyx-python-sdk](https://github.com/eclipse-basyx/basyx-python-sdk) (108★) | Eclipse BaSyx Authors | MIT, cuerpo `1.020 B / fe2a9817987f` |
+| [eclipse-aas4j/aas4j](https://github.com/eclipse-aas4j/aas4j) (51★) | Eclipse Foundation | Apache-2.0, **fichero de control de la regla** |
+| [SAP/aas-mcp-server](https://github.com/SAP/aas-mcp-server) (10★) | SAP SE (DE) | Apache-2.0 `10.221 B / 0ffddef9e48f` |
+| [gs1/GS1_DigitalLink_Resolver_CE](https://github.com/gs1/GS1_DigitalLink_Resolver_CE) (67★) | **GS1 AISBL** (BE), escrito en `gs1/EPCIS/LICENSE` | Apache-2.0 `10.221 B / 0ffddef9e48f` |
+| [energywebfoundation/battery-passport-vc-schema](https://github.com/energywebfoundation/battery-passport-vc-schema) (1★) | Energy Web Foundation (CH) | GPL-3.0 `34.283 B / 972a178adada` |
+
+🔴 **El fecha-dependiente que vale más que cualquier cifra de mercado:** el pasaporte de batería
+es **exigible el 18-02-2027** (Art. 77(1), Reglamento (UE) 2023/1542), la **diligencia debida se
+movió al 18-08-2027** por el Reglamento (UE) 2025/1561, y **el acto de ejecución que define
+QUIÉN accede a los datos restringidos incumplió su plazo de agosto de 2026**. 📌 **La obligación
+entra en vigor exista o no la norma de acceso.** **Grado de fuente: SECUNDARIO, ≈6 fuentes
+concordantes; `eur-lex.europa.eu` y `ec.europa.eu` rechazados (HTTP 403 del proxy).**
+
+**Hueco declarado (`G50-3`):** **Reino Unido = 0, países nórdicos = 0** en plano. Unidad:
+repositorios distintos con afiliación escrita. Signo del error: **negativo**.
+
 ### APAC
 
 > **Actualización del pase 10 (2026-11-23) — el mapa regulatorio, por país y con fechas.**
@@ -5407,6 +5468,28 @@ que **buscar en chino aquí no era opcional, era la mitad del trabajo — y qued
    de agosto de 2026: es señal de demanda declarada, no inferida.
 3. 🔴 **Deuda nominada para el pase siguiente:** repetir el censo de este plano **en chino y en
    japonés**. Hasta entonces, **APAC en este plano está medido con medio instrumento y así consta.**
+
+### Actualización del pase 50 (2026-12-17) — **APAC en el plano del pasaporte digital de producto: la región NO está obligada, aporta DOS piezas de sustrato, y una de ellas estuvo a punto de atribuirse a North America**
+
+**No hay mandato DPP en la región.** Lo que hay es **implementación de la norma AJENA**:
+
+- 🥇 **[`JaewookByun/epcis`](https://github.com/JaewookByun/epcis)** (51★, **Apache-2.0** 11.348
+  → `10.211 B / 3f59744f0215`, divergencia = apéndice relleno, **inerte**). Es **Oliot EPCIS**,
+  del laboratorio Auto-ID de **KAIST (Corea del Sur)**. 🔴 **Su licencia dice `Copyright
+  2012-2013 Aurelius LLC` ⇒ atribuir por el copyright lo habría mandado a EE. UU.**
+- **[`shlee1223/untp4j`](https://github.com/shlee1223/untp4j)** (1★, **Apache-2.0**, ancla
+  exacta): SDK Java del UN Transparency Protocol. ★1 y en plano.
+- **[`YucongDuan/DIKWP-TrustPassport-OS`](https://github.com/YucongDuan/DIKWP-TrustPassport-OS)**
+  (2★, Apache-2.0 ancla exacta). **Adyacente, no ESPR** — se marca y no se vende como DPP.
+
+🔴 **EL HUECO MÁS CARO DEL PASE, Y ES EL MISMO QUE EL DEL PASE 49 (`G50-4`): NO SE BUSCÓ EN
+CHINO NI EN JAPONÉS.** Esta KB **no puede afirmar nada** sobre China y Japón en este plano.
+Unidad: repositorios distintos. Denominador: 333 (canal vocabulario de práctica). **Signo del
+error: NEGATIVO** — la medición es una **cota inferior**. ⚠️ **Segundo pase consecutivo con
+exactamente la misma carencia; se declara como DEUDA, no como resultado.**
+
+⚠️ **Y el control intra-regional de esta región NO se corrió** (el presupuesto de controles
+nativos se gastó en LATAM) ⇒ **este bloque es MÁS DÉBIL que el de EMEA y así se publica.**
 
 ### LATAM
 
@@ -7337,6 +7420,40 @@ regulación (reglamento de la Ley 31814, septiembre de 2025) y México acumula *
 propuestas legislativas sin aprobar desde 2020. **Nada de eso toca este plano.**
 🥇 **Por tercer pase consecutivo, el canal `git` encuentra en LATAM más que `WebSearch`: dos
 repositorios con nombre y apellidos frente a cero menciones.**
+### Actualización del pase 50 (2026-12-17) — **LATAM en el plano del pasaporte digital de producto: CERO, y por primera vez el cero viene con control nativo PROPIO — pero el hallazgo de `travel` p76 se CORRIGE: la lengua NO es la región**
+
+**Resultado: 0 artefactos LATAM en plano.** Y esta vez el cero **no es un cero de idioma**,
+porque se corrió el control nativo **ASCII-PLEGADO** (regla `retail` #12) en **dos lenguas**:
+
+| Control nativo (plegado) | Total | En plano |
+|---|---|---|
+| `pasaporte digital in:name` | 18 | 0 |
+| `pasaporte producto in:name` | **1** | **1** ⚠️ ver abajo |
+| `pasaporte de bateria in:name` | **0** | 0 |
+| `economia circular in:name` | 129 | 0 |
+| `trazabilidade in:name` | 7 | 0 |
+| `passaporte digital in:name` (PT) | 13 | 0 |
+
+🥇🥇 **EL ÚNICO ACIERTO EN PLANO NO ES LATAM, Y ESO CORRIGE UNA PRÁCTICA DE LA FLOTA.**
+[`ComunidadIA-OS/PasaporteAbierto-...-para-PYMEs-industriales-europeas`](https://github.com/ComunidadIA-OS/PasaporteAbierto-Pasaporte-Digital-de-Producto-open-source-para-PYMEs-industriales-europeas)
+(0★, **Apache-2.0** 11.360 → `10.223 B / b4f5b1afcd94`, divergencia = apéndice con
+`Copyright 2026 PasaporteAbierto contributors`, **inerte**) es un DPP autohospedable **en
+castellano**… y su propio nombre declara el destinatario: **«PYMEs industriales EUROPEAS»**.
+🔴 **Atribuido a EMEA por afiliación escrita, NO a LATAM por lengua.**
+
+📌 **LA CORRECCIÓN, y va dirigida a la flota entera:** `travel` p76 atribuyó un repositorio a una
+región **por la LENGUA del README** y lo marcó como tal. **Aquí ese mismo criterio habría dado
+un falso positivo LATAM.** El castellano y el portugués son lenguas de **dos** regiones de este
+vocabulario cerrado. ⚠️ **Plegar el acento sigue siendo obligatorio —encuentra lo que el inglés
+no ve, y `pasaporte producto` lo demuestra— pero lo que encuentra hay que ATRIBUIRLO LEYENDO,
+no traduciendo.**
+
+**Hueco declarado (`G50-5`):** Brasil, México, Argentina, Chile y Colombia = **0** en plano, con
+control nativo propio en **castellano y portugués**. Unidad: repositorios distintos. Denominador:
+**168** filas nativas leídas. Fracción ciega: **lo no nombrado en ninguna de las dos lenguas**.
+Signo del error: **negativo**. 🥇 **Es el cero LATAM mejor sostenido de los últimos pases de esta
+KB, y aun así sigue siendo una COTA SUPERIOR de lo medible, no una ausencia del mundo.**
+
 ## Posicionamiento Globant
 
 | Palanca | Por qué es defendible |
@@ -9415,3 +9532,54 @@ Argentina, Chile y Colombia en LATAM).
 | `G49-5` | **Canadá, Reino Unido y Suiza ausentes** del plano | jurisdicciones | 3 | **NEGATIVO** |
 | `G49-6` | `shred/acme4j` y `OpenVPN/easy-rsa`: **discrepancia etiqueta/bytes NO RESUELTA** | repos | 2 de 31 | neutro; **publicado sin resolver** |
 | `G49-7` | **Sin cifra de TAM**: las fuentes de tamaño de mercado son comerciales | cifras | 0 citables | **declarado ausente, no rellenado** |
+
+## Market size — addendum del pase 50 (2026-12-17): **el plano tiene FECHAS EXIGIBLES y no tiene cifra defendible, así que publico unidades y fechas**
+
+🔴 **No publico cifra de mercado del DPP.** No se alcanzó ninguna fuente primaria
+(`eur-lex.europa.eu`, `single-market-economy.ec.europa.eu`, `gs1.org`, `unece.org` → **HTTP 403
+del proxy, 4 de 4**) y las cifras de categoría que circulan no tienen denominador legible.
+**Siguiendo el precedente del pase 48: unidades, no porcentajes.**
+
+| Unidad medida | Valor | Canal |
+|---|---|---|
+| Fecha de exigibilidad del pasaporte de batería | **18-02-2027**, Art. 77(1) Reg. (UE) 2023/1542 | secundario, ≈6 fuentes concordantes |
+| Diligencia debida de cadena de suministro | **movida a 18-08-2027** por Reg. (UE) 2025/1561 | secundario |
+| Acto de ejecución sobre acceso a datos restringidos | **plazo de agosto 2026 INCUMPLIDO** | secundario |
+| Repos distintos, canal NOMBRE del plano | **243** | `search/repositories` |
+| Repos distintos, canal VOCABULARIO de práctica | **333** | `search/repositories` |
+| Intersección de los dos canales | **0** | medida |
+| Repos del lado EMITIR (DPP/pasaporte, canal nombre) | **407** brutos / **243** distintos | medida |
+| Repos del lado REPORTAR (`eprel in:name`) | **33** brutos, techo **1★** | medida |
+| Agentes del plano | **6** (6 de ingesta, **0 de consumo**) | leídos uno a uno |
+
+**Contexto macro de la industria (secundario, vendor/analista, NO del plano):** IDC proyecta
+**319.000 M$** de gasto en IA en EMEA en 2026 (+19,2 % interanual) y reporta que el **59 %** de
+las organizaciones EMEA descontinuó un proyecto de IA; MarketsandMarkets sitúa North America en
+**254.860 M$** en 2026; el BID midió que el **85 %** de las *startups* no tecnológicas de LATAM
+ya usa IA generativa. **Ninguna de estas cifras es del plano del pasaporte y no se deben citar
+como si lo fueran.**
+
+## Regional-insert pointer — pase 50
+
+Los cuatro bloques regionales de este pase están **DENTRO** de `## Opportunities by region`:
+**North America** (antes de `### EMEA`), **EMEA** (antes de `### APAC`), **APAC** (antes de
+`### LATAM`) y **LATAM** (al final del bloque LATAM, antes de
+`## Posicionamiento Globant`). **Vocabulario cerrado respetado: los cuatro valores son
+exactamente `North America`, `EMEA`, `APAC`, `LATAM`.** Ninguna sección es LATAM-only y
+**ninguna región se omitió**: las cuatro tienen bloque y **las cuatro declaran su hueco**
+(Canadá fuera de BC y México en NA; Reino Unido y nórdicos en EMEA; **China y Japón en APAC —
+el más caro, y repetido del pase 49**; Brasil, México, Argentina, Chile y Colombia en LATAM,
+este último **con control nativo propio en dos lenguas**).
+🔴 **Ancla usada: `^## Opportunities by region$` casa EXACTAMENTE 1 vez como línea completa y
+30 veces como subcadena suelta. Se ancló con regex de línea completa.**
+
+## Citability & gaps — addendum del pase 50 (2026-12-17): **6 brechas, `G50-1..G50-6`, cada una con unidad, denominador y signo del error**
+
+| id | Brecha | Unidad | Denominador | Signo del error |
+|---|---|---|---|---|
+| `G50-1` | Ninguna fuente primaria normativa alcanzable: 4 de 4 hosts rechazados (HTTP 403 del proxy). **Todo instrumento regulatorio de este pase es SECUNDARIO.** | hosts | 4 | **n/a — es AJUSTE DE ENTORNO, no carencia de investigación** |
+| `G50-2` | Canadá fuera de Columbia Británica y México: 0 artefactos | repos distintos | 243 + 333 | negativo (no se buscó en francés de Quebec) |
+| `G50-3` | Reino Unido y países nórdicos: 0 artefactos | repos distintos con afiliación escrita | 333 | negativo |
+| `G50-4` | 🔴 **China y Japón: no se buscó en chino ni en japonés. SEGUNDO pase consecutivo con la misma carencia.** | repos distintos | 333 | **negativo — cota inferior** |
+| `G50-5` | LATAM: 0 en plano, **con control nativo propio en castellano y portugués** | repos distintos | 168 filas nativas leídas | negativo, **pero es el cero mejor sostenido de esta KB** |
+| `G50-6` | **CERO repositorios EJECUTADOS, 14.º pase consecutivo.** Barato aquí: `basyx-python-sdk` es MIT y trae un servidor AAS completo. | repos ejecutados | 333 | **n/a — es POLÍTICA declarada** |

@@ -1,8 +1,40 @@
 ---
 industry: technology
 region: Global
-updated: 2026-12-16
+updated: 2026-12-17
 ---
+
+## 2026-12-17 (pase 50) — **el pasaporte digital de producto: el sustrato es Apache-2.0 y enorme, y el censo del NOMBRE DEL PLANO no ve NADA de él**
+
+**Novedad de la semana, medida y no leída en un listicle:** el plano del DPP tiene **dos capas
+que no se tocan**. El censo por el nombre del plano (`digital product passport`,
+`product passport`, `battery passport`) da **243 repositorios distintos** cuyo máximo son
+**6★** y cuya cabeza es íntegramente **demos de estudiante sin fichero de licencia**. El censo
+por **vocabulario de práctica** (`tractusx`, `basyx`, `aas-core`, `aas4j`, `untp`) da **333
+repositorios** con Apache-2.0 y MIT, *push* de hoy mismo y fundaciones detrás.
+
+🔴 **Y la medición que cierra el asunto: `|A ∩ B| = 0`. LOS DOS CANALES SON DISJUNTOS.** No es
+«solapamiento parcial», que es lo que yo había declarado en el sobre: es **vacío**.
+
+🥇 **Lo nuevo con nombre propio:**
+
+- [`SAP/aas-mcp-server`](https://github.com/SAP/aas-mcp-server) — **Apache-2.0**, *push*
+  **2026-12-17**. Expone el Asset Administration Shell como herramientas **MCP**. Es el primer
+  puente agéntico del plano y lo publica un proveedor, no una fundación.
+- [`eclipse-tractusx/digital-product-pass`](https://github.com/eclipse-tractusx/digital-product-pass)
+  — **Apache-2.0**, 50★. **La implementación de referencia del DPP, y se llama `pass`, NO
+  `passport`** ⇒ invisible a los tres censos del nombre del plano.
+- [`bcgov/untp-publisher-service`](https://github.com/bcgov/untp-publisher-service) —
+  **Apache-2.0** canónico, *push* 2026-12-11. **El Gobierno de Columbia Británica publicando un
+  servicio de emisión UNTP.** Una AUTORIDAD, y permisiva.
+- [`uncefact/tests-untp`](https://github.com/uncefact/tests-untp) — **GPL-3.0**, *push*
+  **2026-12-17**. UN/CEFACT mantiene los casos de prueba del UN Transparency Protocol.
+
+⚠️ **Trampa de entrega, y es la del ESPEJO del pase 47 otra vez:**
+[`uncefact/spec-untp`](https://github.com/uncefact/spec-untp) (33★) dice en su propia
+descripción **«Moved to GitLab»**. El repositorio de GitHub está vivo a efectos de `ls-remote`
+y **muerto a efectos de especificación**. `git ls-remote` NO distingue eso; **la descripción
+sí, y hay que leerla**.
 
 ## 2026-12-16 (pase 49) — **el plano del certificado TLS: 239.000★ permisivos del lado del obligado, 0 implementaciones del lado del agente**
 

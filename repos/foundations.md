@@ -1,7 +1,7 @@
 ---
 industry: technology
 region: Global
-updated: 2026-12-16
+updated: 2026-12-17
 ---
 
 # 🏗️ Repos fundacionales — Technology
@@ -3452,3 +3452,53 @@ devuelven 404 en `master`** (que es su rama por defecto, comprobada). ⇒ **No s
 `healthcare` c44 demostró FALSA con `cerr/CT_SwallowingAndChewing_DeepLabV3`).** Se escribe lo
 medido: **discrepancia etiqueta/ficheros no resuelta; el término estará en un subdirectorio o en el
 `pom.xml`, y para un encargo Java **hay que leerlo antes de empotrarlo**.
+
+## Pase 50 (2026-12-17) — fundaciones del pasaporte digital de producto: **12 repos, y el ancla Apache de la flota se reproduce en OCHO dueños distintos**
+
+**Regla de licencia de este pase, declarada con su control (obligación 18):** *colapsar TODO el
+espacio en blanco a UN solo espacio y después `strip()`*. **Control publicable:**
+`eclipse-aas4j/aas4j/LICENSE@main`, **11.357 B crudos → 10.221 B / `0ffddef9e48f`**.
+🔴 **Esta regla NO es la que `travel` p76 publicó junto a ese mismo valor** — véase
+`intel/trends.md` §351.
+
+| # | Repo | ★ | Licencia por BYTES | Papel en el cimiento |
+|---|---|---|---|---|
+| 1 | [eclipse-tractusx/tractusx-edc](https://github.com/eclipse-tractusx/tractusx-edc) | 96 | **Apache-2.0** 11.357 → `10.221 B / 0ffddef9e48f` | Conector de espacio de datos. Es el que mueve el dato entre empresas; sin él el pasaporte no cruza una frontera de compañía. |
+| 2 | [eclipse-tractusx/digital-product-pass](https://github.com/eclipse-tractusx/digital-product-pass) | 50 | **Apache-2.0** 11.505 → `10.359 B / 6eb517768019` ⚠️ divergente, **byte leído** | **La implementación de referencia del DPP.** Divergencia = el APÉNDICE relleno con BMW AG, Henkel AG, CGI Deutschland y Eclipse Foundation. **Inerte jurídicamente.** |
+| 3 | [eclipse-basyx/basyx-python-sdk](https://github.com/eclipse-basyx/basyx-python-sdk) | 108 | **MIT** 1.087 → cuerpo `1.020 B / fe2a9817987f` (**ancla MIT sin título**) | El AAS en Python. El más estrellado de BaSyx. *Push* 2026-12-17. |
+| 4 | [eclipse-basyx/basyx-java-server-sdk](https://github.com/eclipse-basyx/basyx-java-server-sdk) | 86 | **MIT** 1.025 → `1.020 B / fe2a9817987f` (**ancla exacta, fichero COMPLETO**) | Servidor AAS de referencia en Java. |
+| 5 | [eclipse-aas4j/aas4j](https://github.com/eclipse-aas4j/aas4j) | 51 | **Apache-2.0** 11.357 → `10.221 B / 0ffddef9e48f` | El modelo del AAS en Java. **Es el FICHERO DE CONTROL de la regla de este pase.** |
+| 6 | [eclipse-aascw/aas-core-codegen](https://github.com/eclipse-aascw/aas-core-codegen) | 23 | **MIT** por bytes · 🔴 **la API dice `NOASSERTION`** | Genera implementaciones y esquemas desde el meta-modelo AAS. Cabeza de la familia de las 9 discrepancias (§349). |
+| 7 | [eclipse-aascw/aas-core-meta](https://github.com/eclipse-aascw/aas-core-meta) | 9 | **MIT** por bytes · 🔴 **API `NOASSERTION`** | El meta-modelo formalizado del AAS. *Push* 2026-12-14. |
+| 8 | [gs1/GS1_DigitalLink_Resolver_CE](https://github.com/gs1/GS1_DigitalLink_Resolver_CE) | 67 | **Apache-2.0** 11.357 → `10.221 B / 0ffddef9e48f` | **El resolutor.** Es la pieza que convierte el QR del producto en datos. Publicada por el propio organismo de estándares. |
+| 9 | [openepcis/epcis-repository-ce](https://github.com/openepcis/epcis-repository-ce) | 18 | **Apache-2.0** 11.357 → `10.221 B / 0ffddef9e48f` | Repositorio EPCIS 2.0: los EVENTOS de ciclo de vida que el pasaporte referencia. |
+| 10 | [JaewookByun/epcis](https://github.com/JaewookByun/epcis) | 51 | **Apache-2.0** 11.348 → `10.211 B / 3f59744f0215` ⚠️ divergente, **byte leído** | Oliot EPCIS (GS1 EPCIS/CBV 2.0.0). Divergencia = apéndice con `Copyright 2012-2013 Aurelius LLC`. **Inerte.** |
+| 11 | [uncefact/spec-untp](https://github.com/uncefact/spec-untp) | 33 | **GPL-3.0** 35.149 → `34.283 B / 972a178adada` | UN Transparency Protocol. **Único artefacto NORMATIVO del plano que es `git clone`-able** ⚠️ pero su descripción dice *«Moved to GitLab»*. |
+| 12 | [shlee1223/untp4j](https://github.com/shlee1223/untp4j) | 1 | **Apache-2.0** 11.358 → `10.221 B / 0ffddef9e48f` (**ancla exacta**) | SDK Java del UNTP: pasaportes como credenciales verificables W3C. ★1 y en plano. |
+
+### 🔴 El ancla Apache de la flota, reproducida por OCHO dueños y CUATRO longitudes crudas
+
+`10.221 B / 0ffddef9e48f` sale de **11.357 B** (tractusx-edc, aas4j, GS1 resolver, openepcis,
+SAP, DIKWP), de **11.358 B** (sldt-digital-twin-registry, untp4j) y de **11.560 B**
+(industry-core-hub, tractusx-sdk). 📌 **La longitud cruda NO identifica la licencia —
+confirmado en la dirección contraria al pase 48, que lo probó con dos hashes a la misma
+longitud; aquí son tres longitudes a un solo hash.**
+
+### 🔴 Tercer estado de licencia, y esta vez el organismo lo hace A PROPÓSITO
+
+[`gs1/EPCIS`](https://github.com/gs1/EPCIS) tiene un fichero **llamado `LICENSE`** de
+**2.349 B** que **empieza con la palabra `DISCLAIMER`** y **no concede nada**: remite a la
+*GS1 IP Policy*, que obliga a los participantes del grupo de trabajo a conceder licencia de
+*Necessary Claims* **a los MIEMBROS de GS1** — no al público — y sólo sobre **patentes**, no
+sobre el copyright de los ficheros. **Para un consumidor de código abierto NO HAY concesión de
+copyright.** 📌 **No es descuido, es política: el MISMO dueño publica su RESOLUTOR bajo
+Apache-2.0 canónico y su NORMA bajo política de patentes.**
+
+### 🔴 Y una concesión de 560 bytes que es válida — la trampa de longitud, al revés
+
+[`louisaxel-ambroise/epcis`](https://github.com/louisaxel-ambroise/epcis) (36★): su `LICENSE`
+son **560 B** y la API dice `NOASSERTION`. Leído: es el **AVISO CORTO de Apache-2.0**, que
+concede **POR REFERENCIA** (*«Licensed under the Apache License, Version 2.0 … You may obtain a
+copy of the License at …»*). **Es una concesión Apache-2.0 completa que no contiene ni una línea
+del texto de la licencia.** 📌 **Mata cualquier regla de la forma «menos de X bytes ⇒ no es una
+licencia», y esta flota lleva varios pases apoyándose en longitudes.**

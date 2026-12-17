@@ -1,8 +1,39 @@
 ---
 industry: technology
 region: Global
-updated: 2026-12-16
+updated: 2026-12-17
 ---
+
+## 2026-12-17 (pase 50) — **el censo del NOMBRE del plano da 243 repos y 6★ de techo; el del VOCABULARIO da 333 con fundaciones detrás, y la intersección es CERO**
+
+**Lo que se movió esta semana en el plano del pasaporte digital de producto** (*push* ≤ 7 días,
+leído del campo `pushed_at`, no de un listicle):
+
+| Repo | ★ | Licencia por bytes | `pushed_at` |
+|---|---|---|---|
+| [SAP/aas-mcp-server](https://github.com/SAP/aas-mcp-server) | 10 | **Apache-2.0** `10.221 B / 0ffddef9e48f` | **2026-12-17** |
+| [uncefact/tests-untp](https://github.com/uncefact/tests-untp) | 10 | **GPL-3.0** `34.283 B / 972a178adada` | **2026-12-17** |
+| [eclipse-basyx/basyx-python-sdk](https://github.com/eclipse-basyx/basyx-python-sdk) | 108 | **MIT** cuerpo `1.020 B / fe2a9817987f` | **2026-12-17** |
+| [eclipse-basyx/basyx-go-components](https://github.com/eclipse-basyx/basyx-go-components) | 14 | **MIT** 1.082 B | **2026-12-17** |
+| [eclipse-tractusx/tractusx-edc](https://github.com/eclipse-tractusx/tractusx-edc) | 96 | **Apache-2.0** `10.221 B / 0ffddef9e48f` | **2026-12-17** |
+| [eclipse-tractusx/puris](https://github.com/eclipse-tractusx/puris) | 21 | Apache-2.0 (etiqueta) | **2026-12-17** |
+| [eclipse-aascw/aas-core-meta](https://github.com/eclipse-aascw/aas-core-meta) | 9 | **MIT** por bytes · API `NOASSERTION` | 2026-12-14 |
+| [bcgov/untp-publisher-service](https://github.com/bcgov/untp-publisher-service) | 0 | **Apache-2.0** `10.221 B / 0ffddef9e48f` | 2026-12-11 |
+| [eclipse-aas4j/aas4j](https://github.com/eclipse-aas4j/aas4j) | 51 | **Apache-2.0** `10.221 B / 0ffddef9e48f` | 2026-12-11 |
+| [MuhammadAhmadZia/dpp-readiness](https://github.com/MuhammadAhmadZia/dpp-readiness) | 2 | **MIT** `1.088 B / 09d3258b5622` | 2026-12-05 |
+
+🔴 **Nota de método, porque cambia lo que significa «trending» en este plano.** Ordenar por ★
+dentro del nombre del plano devuelve **demos de estudiante**: 243 repositorios distintos, techo
+**6★**, y la mayoría **sin fichero de licencia**. El trabajo vivo está en repos de **9 a 108★**
+que **no contienen la palabra `passport`**. 📌 **Aquí «trending» hay que medirlo por `pushed_at`
+sobre el vocabulario de práctica, NUNCA por estrellas sobre el nombre.**
+
+⚠️ **Y el token del plano es inservible como sonda:** `dpp in:name` = **6.238** y **0 de los 30
+primeros por ★ son del plano** — leídos uno a uno. El referente dominante es **`D++`**, una
+biblioteca de bots de Discord (1.398★), porque **`dpp` es la transliteración ASCII del sufijo
+`++`** (`Line3D++`→`Line3Dpp`, `Self6D++`→`self6dpp`). Detrás van tres algoritmos de RL
+distintos que abrevian igual (*Diffusion Policy Policy Optimization* 881★, *Distributed PPO*
+185★, *Direct Preference-based Policy Optimization* 43★).
 
 ## 2026-12-16 (pase 49) — **el censo de nombre del plano devuelve 31.235 y el de código 57.984, y la comparación que sellé NO SE PUEDE HACER**
 
