@@ -4,6 +4,55 @@ region: Global
 updated: 2026-12-17
 ---
 
+## 2026-12-17 (pase 52) — **la capa agéntica del plano de la patente: 75 filas leídas, y el 75 % de las estrellas está del lado de FABRICAR la exclusividad, no de consumir el texto libre**
+
+**Novedad de la semana en este plano.** Se abre el plano de **la patente publicada** (virgen en
+este corpus: `patentsview`, `espacenet`, `standard-essential`, `open invention network`,
+`lot network`, `patent grant`, `patent pledge`, `prior art` ⇒ **0 aciertos** en los 9 ficheros de
+los 51 pases anteriores). El texto está **publicado por ley y gratis**; lo retenido es **el
+derecho a practicar**.
+
+- 🥇🥇 **[handsomestWei/patent-disclosure-skill](https://github.com/handsomestWei/patent-disclosure-skill)
+  — 14.411★, MIT (1.070 B leídos).** Es la **fila 1 absoluta del plano** y **no lee patentes: las
+  escribe**. Skill de agente para el escrito de invención chino y la respuesta al examinador.
+  🔴 **Una KB que censara «agentes de patentes» esperando lectores habría clasificado mal al más
+  grande del plano.**
+- 🥇 **[r14dd/patent](https://github.com/r14dd/patent) — 572★, `MIT OR Apache-2.0`.** Busca arte
+  previo para una idea de herramienta de desarrollo. **Dual de verdad** (los dos ficheros
+  presentes) ⇒ **el receptor elige, y la rama MIT no trae concesión de patente.**
+- 🥇 **[patsnap/PatentAgentBench](https://github.com/patsnap/PatentAgentBench) — 81★, MIT
+  (1.064 B).** 8 tareas profesionales con datasets y rúbricas: **el plano tiene banco de pruebas
+  propio**, que es más de lo que tenían la RAN abierta o el silicio abierto cuando se censaron.
+- **[patsnap/patent-literature-search-mcp](https://github.com/patsnap/patent-literature-search-mcp)
+  — 90★, Apache-2.0 (11.357 B, §3 presente).** Un MCP contra WIPO, EPO, USPTO, CNIPA, JPO y KIPO.
+- **[riemannzeta/patent_mcp_server](https://github.com/riemannzeta/patent_mcp_server) — 89★, MIT
+  (1.076 B).** MCP sobre datos del USPTO.
+- **[lsj4232/KR_PATENT_SKILL](https://github.com/lsj4232/KR_PATENT_SKILL) — 74★, MIT.** 24 skills
+  para la práctica del 변리사 coreano. **APAC por lo escrito en el README, no por el nombre.**
+
+### 🥇 Eje nuevo: **(L4) el ecosistema de la adquisición** — primera medición de la flota
+
+Las tres hipótesis heredadas de §365 esperaban que el software **peleara** con el derecho (L1), lo
+**ignorara** (L2) o lo **declarara** (L3). El plano produce una cuarta forma: **ayudar al usuario a
+ADQUIRIR el derecho**. ~16.200★ de las 21.549★ leídas (**75 %**) son redacción, figuras, examen y
+conversión de papers; **(L3) son dos repos y uno tiene 0★**.
+
+### 🔴 Nuevas trampas de licencia medidas este pase
+
+- **`MIT OR Apache-2.0` ⇒ la concesión de patente es OPCIONAL para el receptor** (`r14dd/patent`).
+- **Una palabra `patent` dentro de la LÍNEA DE COPYRIGHT no es una cláusula**: el MIT de
+  `patent-dev/epo-ops` (1.102 B) la contiene porque el titular se llama `patent.dev`.
+  🔴 **El único contraejemplo de la medición lo fabricó mi propio `grep`, y lo mató leer el byte.**
+- **Rama por defecto `nightly`** en `cverluise/patentcity`: leer `main` da un falso «sin licencia».
+
+### Auditoría sobre las filas del pase anterior
+
+El pase 51 (custodia de la clave, radio doméstica) dejó **13 agentes de CONSUMO y 0 de INGESTA**.
+Este pase mide el **inverso del inverso**: aquí no hay ingesta *ni* consumo dominante, sino
+**producción del derecho**. 🔴 **La comparación directa 51↔52 NO se puede hacer**: los
+denominadores son distintos (27 repos de radio vs 75 filas de patente) y **se declara en vez de
+promediar**.
+
 ## 2026-12-17 (pase 51) — **la capa agéntica del plano de la radio doméstica: 27 repos, 13 leídos, 13 de CONSUMO y 0 de INGESTA — el espejo del pase 50**
 
 **Novedad de la semana en este plano.** Se abre el plano de los **protocolos de radio

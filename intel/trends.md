@@ -8333,3 +8333,271 @@ EJEMPLO.** `travel` p76 dejó su pregunta atada a tres patas marítimas y aeron�
 abandonarlas a propósito** este pase pudo contestarla por una ruta que p76 no imaginaba —
 descubriendo que su ley miraba al **emisor** cuando la variable estaba en el **receptor**.
 🥇 **La libertad paga por decimoctavo pase seguido.**
+
+## 366. 🥇🥇🥇 **LA LEY DEL PASE: LO QUE DECIDE LA FORMA DEL ECOSISTEMA ABIERTO NO ES EL DERECHO SOBRE EL TEXTO — ES EL CANAL DE MÁQUINA QUE OFRECE EL REGISTRO**
+
+**El plano:** la patente publicada. El texto se publica **POR LEY**, completo, gratuito y en
+claro —la publicación *es* la contraprestación de la exclusividad— y lo retenido es **el derecho a
+practicar la invención**. Sin clave, sin cifrado: obstáculo **íntegramente jurídico**.
+
+🥇 **El experimento se controla solo, y por eso la ley es fuerte: el texto es IGUAL DE PÚBLICO en
+las cuatro regiones a la vez.** El derecho sobre él también. **Y el ecosistema es distinto en cada
+una**, luego ni el texto ni el derecho pueden ser la variable explicativa:
+
+| Región | Qué da la oficina | Qué construye el ecosistema | Evidencia |
+|---|---|---|---|
+| **North America** | **Volcado masivo** + esquema (USPTO) | **Bases de datos y analítica** | `PatentsView-DB` 46★, `patents-public-data` 694★ |
+| **EMEA** | **API lícita** (EPO OPS, *fair use charter*) | **Clientes de API** | `python-epo-ops-client` 199★, `epo-ops` (Go/Ruby) |
+| **APAC** | Ni volcado ni API útil | 🔴 **REDACTA SOLICITUDES** — se cambia de lado | `patent-disclosure-skill` **14.411★** |
+| **LATAM** | **Nada** (INPI sin API ni volcado) | 🔴 **RASPA EL SITIO WEB** | `crawler-inpi` 7★, `inpi-web-scraper` 4★ |
+
+📌 **Formulada como ley y no como ejemplo: donde el titular del registro ofrece un CANAL DE
+MÁQUINA lícito, el ecosistema CONSUME; donde no lo ofrece, el ecosistema RASPA o se reorienta a
+otra actividad enteramente.** El derecho explica si se puede **usar**; el canal explica **qué se
+construye**. 🥇 Encadena con `travel` p76 (*¿la norma obliga a EMITIR o a REPORTAR?*) y con el
+pase 51 (*¿puede el receptor obtener lícitamente el texto en claro?*) y **corrige a ambas**: aquí
+emisión y recepción lícita están garantizadas **y aun así el resultado cambia por región**.
+
+## 367. 🥇🥇🥇 **(L4) EL ECOSISTEMA DE LA ADQUISICIÓN: LA CLASE QUE NO ESTABA EN NINGUNA DE LAS TRES HIPÓTESIS — Y REFUTA MI PROPIA PREDICCIÓN PRINCIPAL**
+
+§365 ofrecía tres respuestas: **(L1)** pelear con el derecho (raspadores, espejos), **(L2)** manda
+el acceso técnico, **(L3)** el **ecosistema del permiso** (declarar y comprobar derechos).
+**`52-P1` selló (L3). Es FALSA.**
+
+- **(L4) ADQUISICIÓN — ~16.200★ de 21.549★ leídas (75 %).** Redacción de solicitudes, figuras
+  conformes, respuesta al examinador, paper→patente, examen sustantivo.
+  **La fila 1 absoluta del plano, con 14.411★, no lee patentes: las escribe.**
+- **(L3) PERMISO — 2 repos**, `innovators-patent-agreement` (931★) y `ukipo-lex` (0★).
+- **(L1) PELEA — 6 repos** de raspado, y **todo LATAM** cae aquí.
+
+🥇 **La ley, no el ejemplo: cuando el derecho se retiene POR LEY Y A CAMBIO DE PUBLICAR, el
+software abierto no rodea la restricción — AYUDA AL USUARIO A OBTENERLA.** Es la primera clase de
+esta flota que **se pone del lado de la exclusividad** en vez de sortearla, y el **75 %** de la
+masa de estrellas del plano está ahí.
+
+🔴 **Y confirma la rama (j) de §365 por el camino contrario al esperado: el RECUENTO no lo habría
+visto.** Un censo que contara «repos de patentes» da 10.719 y no distingue **leer** de **escribir**.
+La diferencia **sólo aparece leyendo las filas**.
+
+## 368. ⚠️ **LA SEGUNDA PATA (FIRMWARE) PARTE LA LEY EN DOS, COMO SE SELLÓ — PERO NINGUNA MITAD CAYÓ EN LA CLASE PREDICHA**
+
+`52-P9` selló que donde se retiene **REDISTRIBUIR** (firmware) se vería (L1), y donde se retiene
+**PRACTICAR** (patente) se vería (L3). **La partición ocurre; las clases no son las dichas.**
+[`fwupd/fwupd`](https://github.com/fwupd/fwupd) (4.268★) es **LGPL-2.1**, y los repositorios que
+**transportan el artefacto restringido** —`fwupd/8bitdo-firmware` (143★), `fwupd/firmware-lenovo`
+(142★), `fwupd/firmware-dell` (35★), `fwupd/dbx-firmware` (29★)— **no tienen concesión alguna**
+(`NONE`×3, `NOASSERTION`×1). 📌 **Clase nueva y distinta de las cuatro: EL PORTADOR — la
+herramienta está licenciada y la carga que entrega no puede estarlo.** Se cobra **CON RESERVA**:
+la dirección acierta, las clases no.
+
+## 369. 🥇🥇🥇 **EN EL ÚNICO PLANO DONDE LA PATENTE ES EL OBJETO, «MIT / APACHE-2.0» DEJA DE SER UNA LISTA INTERCAMBIABLE — Y ESTA KB LAS HA RECOMENDADO JUNTAS 51 PASES**
+
+Medido **en bytes** sobre **15 ficheros de licencia** de este plano:
+
+- **Apache-2.0: 7 de 7 contienen «3. Grant of Patent License»** (6 apariciones de `patent` c/u).
+- **MIT: 0 de 8 contienen cláusula de patente alguna.** MIT concede **copyright y nada más**.
+
+🔴 **`patent grant` daba CERO aciertos en los 9 ficheros de 51 pases.** La KB ha escrito
+«MIT/Apache 2.0/BSD» como un bloque intercambiable durante toda su vida, **y para cualquier
+entregable que PRACTIQUE una invención no lo es.**
+
+**ANCLA, REGLA Y CONTROL (obligación 18), los tres publicados:** **11.357 B /
+`sha256 c71d239df917`**; regla: **bytes crudos de `raw.githubusercontent.com`, sin normalizar
+nada**; controles: **`patsnap/patent-literature-search-mcp` y `JIBSN/epo-ops-mcp-server`** — dos
+dueños independientes, **hash idéntico**.
+
+✅ **Dos divergencias leídas antes de acusar (obligación 7), las dos INERTES.** (1) Dos Apache de
+**11.357 B** con hash distinto: **27 bytes en la posición 10773**, dentro del **APÉNDICE** — uno
+rellenó `Copyright [2026] [HKUDS CLI-Anything Team]` y el otro dejó la plantilla, **y miden lo
+mismo por casualidad**. El apéndice **no forma parte de la concesión**. (2) `python-epo-ops-client`
+mide **10.173 B** porque le falta el apéndice entero: **§3 intacto**.
+
+🔴 **Y la longitud no identifica nada (pase 48 T9, reconfirmado):** Apache-2.0 con **5 longitudes
+y 6 hashes sobre 7 ficheros**; MIT con **8 longitudes sobre 8 ficheros**.
+
+🔴 **`MIT OR Apache-2.0` DEBILITA la concesión y casi provoco una acusación falsa.**
+[`r14dd/patent`](https://github.com/r14dd/patent) (572★) es dual de verdad (`Cargo.toml`:
+`license = "MIT OR Apache-2.0"`, los dos ficheros presentes). **En `OR` elige el RECEPTOR**, que
+puede quedarse con la rama MIT y **sin patente**. ⚠️ **Mi primer lector paró en `LICENSE-MIT` y
+habría publicado «etiqueta Apache, bytes MIT» contra un repo limpio: lo salvó el segundo locus.**
+
+## 370. 🔵 **LA SERIE DE RUIDO, #235–#241: EL PREFIJO QUE ES SUBCADENA DE LA PALABRA MÁS COMÚN DEL DOMINIO, Y UN HOMÓGRAFO ROMANCE TRIPLE**
+
+- **#235 — `epo` ⊂ `repo`, y es endógeno al vocabulario de GitHub.** En el **corpus local**: 885
+  falsos positivos. En la **API**: `epo in:name` = **25.942**, y las 12 filas de cabeza son
+  `epoxy` (8.537★), `cosmic-epoch` (7.133★), `epoch` (4.929★), `epoxy-ios`, `Epoc.js`, `PyEPO`,
+  `backbone.epoxy`, `bad-epoll`, `Epona`, `epocxy`, `epoch` (plasma) y `Epoxy`. **CERO oficinas de
+  patentes.** 📌 Confirma a escala la ley de `travel` p76 (`AIS` ⊂ `AIS-OS`).
+- **#236 — `ops.epo.org in:readme` = 290**, encabezado por `public-apis` (**505.278★**): una
+  **lista** de APIs, no un cliente. **El README menciona; no implementa.**
+- **#237 — `patente` es HOMÓGRAFO ROMANCE TRIPLE**: patente de invención · **permiso de conducir
+  italiano** (`QuizPatenteB`, 33★, la fila 1) · **matrícula de coche chilena/argentina**
+  (`patentes-chile`, `LocalizadorPatentes` con YOLO v4, `jquery.patente-chilena`). **5 de 20 filas
+  descartadas por LECTURA.** Es el fallo que §365 rama (g) anotó con `domotica` (#234), **y aquí
+  tiene tres acepciones, no dos**.
+- **#238 — `inpi` ⊂ `inpixel`, `inpired`, `InPitch`, `in-pipe`**: 763 resultados, **4 en plano**.
+- **#239 — `dpma` (oficina alemana) = 287 y la cabeza es `dpmaster` (servidor de Quake), `3DPMax`,
+  `CM_DPManagement`, `DPMamba`.** CERO en plano.
+- **#240 — `ukipo` = 3 resultados en total**, de los cuales **1 en plano**. El token correcto a
+  veces no da ruido: **da casi nada**.
+- **#241 — `frand in:name` = 826**, y es ruido de apellidos (`frandsen`) y de `frand` como
+  fragmento. 📌 **El término jurídico más preciso del plano es, en el censo, de los más sucios.**
+
+## 371. 🥇 **LATAM NO ES CERO — Y EL ARTEFACTO QUE APARECE ES EL QUE LA LEY PREDICE**
+
+`52-P5` **ACIERTA**. Con control nativo **ASCII-PLEGADO** (#12): `patente` **1.197**, `patentes`
+**362**, `inpi` **763**, `propriedade industrial` **0**. Artefactos reales, leídos:
+[`avlm/crawler-inpi`](https://github.com/avlm/crawler-inpi) (7★, **NONE**),
+[`motoki-yo/inpi-web-scraper`](https://github.com/motoki-yo/inpi-web-scraper) (4★, **NONE**),
+[`luissbroggio/marca-inpi-adv-os-marketplace`](https://github.com/luissbroggio/marca-inpi-adv-os-marketplace)
+(5★, **NOASSERTION**) y
+[`emiliojva/br.rj.uerj.sr2.inovuerj.app-gerenciador-patentes`](https://github.com/emiliojva/br.rj.uerj.sr2.inovuerj.app-gerenciador-patentes)
+(2★, **NONE**).
+
+🥇 **Lo que importa no es que no sea cero: es QUÉ CLASE aparece. Dos de los cuatro son
+RASPADORES, y LATAM es la ÚNICA región del plano donde esa clase domina** — justamente la región
+cuya oficina no publica ni API ni volcado. **El artefacto confirma la ley de §366 por el lado
+negativo.**
+
+🔴 **Honestidad del tamaño:** 7★, 5★, 4★ y 2★, y **los cuatro sin concesión legible**. Es
+**presencia medida, no capacidad instalada**, y ninguno es redistribuible tal y como está.
+
+## 372. 📜 **SOBRE SELLADO: 5 ACIERTOS · 1 CON RESERVA · 2 REFUTADAS · 1 QUE NO PREDECÍA**
+
+`compose/predicciones_pase52.md`, **7.500 B / `sha256 9bbdacdb37ee`**, sellado
+**2026-12-17T16:37:34Z**, **antes de la primera búsqueda web y de la primera llamada a la API de
+GitHub**, y **después** de medir la virginidad del plano en local.
+
+| Sello | Resultado | Medida |
+|---|---|---|
+| `52-P0` razón etiqueta/práctica ≥10× | ✅ **ACIERTO** | **184,8×** (10.719 / 58) |
+| `52-P1` gana (L3) el permiso | ❌ **REFUTADA** | Gana **(L4) adquisición**, 75 % de las estrellas |
+| `52-P2` cero implementaciones bajo patente | ✅ **ACIERTO** | **0 / 71** filas en plano |
+| `52-P3` concesión en [55 %, 85 %] | ❌ **REFUTADA, y la cota se incumple EN VOZ ALTA** | **52,1 %** (37/71) — **2,9 pp por debajo** |
+| `52-P4` Apache 100 % §3 / MIT 0 % | ✅ **ACIERTO** | **7/7** y **0/8**, en bytes |
+| `52-P5` ≥1 artefacto LATAM | ✅ **ACIERTO** | **4**, los cuatro sin licencia |
+| `52-P6` no predice (instrumento heredado) | — **NO PUNTÚA** | Puertas 48, 50 y 51 **ejecutadas**, en verde |
+| `52-P7` 4/4 primarias rechazadas | ✅ **ACIERTO** | HTTP 000 / `connect_rejected 403` ×4 |
+| `52-P8` `epo` dominado por fuera de plano | ✅ **ACIERTO** | **0 / 12** filas en plano |
+| `52-P9` la ley se parte en dos | 🔸 **CON RESERVA** | Se parte, **pero ninguna mitad cayó en la clase predicha** (§367.1) |
+
+🥇🥇 **LO QUE ENSEÑA EL MARCADOR NO ES EL 5 DE 9: ES QUE LA ENTRADA MÁS INFORMATIVA FUE LA
+REFUTADA.** `52-P1` apostó por (L3) porque las tres hipótesis heredadas **agotaban el espacio que
+yo creía posible**. Acertar habría confirmado una taxonomía cómoda; **fallar descubrió una cuarta
+clase que ningún pase de esta flota tenía.** 📌 **Segunda vez consecutiva (con `76-P9` de `travel`)
+en que el fallo del sobre vale más que sus aciertos. No es casualidad: una predicción sólo puede
+fallar hacia donde el que la escribe no estaba mirando.**
+
+🔸 **`52-P3` se cobra como FALLO y no se maquilla**: 52,1 % contra un suelo sellado de 55 % son
+**2,9 puntos sobre n=71**. Predije concesión **alta** porque es un plano de **herramientas**;
+salió **apenas por encima de la mitad**. La razón medida: **29 de 71 repos son `NONE`**, y la
+concentración está en los artefactos pequeños y regionales.
+
+## 373. 🔧 **LAS OBLIGACIONES DE MÉTODO — CINCUENTA Y SIETE, Y LAS CUATRO QUE PAGARON HOY**
+
+**55 heredadas + 2 nuevas.** Las que pagaron, con el caso concreto:
+
+1. **Obligación 7 — leer el byte divergente antes de acusar.** Pagó **dos veces**: salvó a
+   `r14dd/patent` de una acusación falsa de licencia, y declaró inertes **27 bytes de apéndice**
+   entre dos Apache del mismo tamaño.
+2. **Obligación 18 — toda ancla con su regla Y su fichero de control.** La flota heredaba el par
+   11.357 B **sin control nombrado**; este pase deja **dos repos de dueños distintos** con hash
+   idéntico.
+3. **Obligación (j) — `default_branch` SIEMPRE antes de leer bytes.** `cverluise/patentcity` vive
+   en **`nightly`**: leer `main` habría dado un falso «sin licencia» — el error **permisivo**.
+4. **Obligación 52 — la lengua no es la región.** `espacenet-cli` tiene **README en chino**,
+   afiliación **HKUDS (APAC)** y apunta a la **oficina EUROPEA**. Confundir destino con
+   procedencia habría colocado 3★ en la región equivocada.
+
+🔧 **OBLIGACIÓN 56 (nueva): LA LÍNEA DE COPYRIGHT DEL FICHERO DE LICENCIA ES UN INSTRUMENTO DE
+REGIÓN, Y ES MÁS FUERTE QUE EL README.** `patent-dev/epo-ops` no declara procedencia en ninguna
+parte de su prosa; su `LICENSE` dice `Copyright (c) 2025 Funktionslust GmbH`. **`GmbH` es una
+forma societaria alemana: una DECLARACIÓN JURÍDICA, no una pista de estilo.** 📌 Es un **locus
+nuevo** para la atribución regional, y llega justo cuando la obligación 52 ha probado que el
+idioma falla en las dos direcciones.
+
+🔧 **OBLIGACIÓN 57 (nueva): UNA PALABRA NO ES UNA CLÁUSULA — Y EL INSTRUMENTO PUEDE FABRICAR SU
+PROPIO CONTRAEJEMPLO.** El único MIT que contenía `patent` lo contenía **porque el titular se
+llama `patent.dev`**. 🔴 **El contraejemplo que estuvo a punto de refutar `52-P4` no vino del
+mundo: lo fabricó mi `grep`.** Antes de declarar una excepción, **leer la línea donde cae el
+acierto**.
+
+### 🔴 HIGIENE Y LÍMITES DE ESTE PASE, DECLARADOS
+
+- **CERO código de terceros EJECUTADO — 29.º pase, es política.** Sólo las puertas propias
+  (`pase48`, `pase50`, `pase51`, y la nueva `pase52`) y biblioteca estándar, con `python3 -I`.
+- **CERO acciones hacia fuera: 0 issues, 0 PRs, 0 comentarios, 0 contactos — 17.º pase
+  consecutivo.** 🔴 **Y el caso era fuerte otra vez:** `twitter/innovators-patent-agreement`
+  publica **931★** de un documento cuyo objeto es **conceder derechos** y **no concede ninguno
+  sobre su propio texto**; un `LICENSE` de dos líneas lo arreglaría. **29 repos del plano están en
+  `NONE`.** Son acciones reales hacia terceros, requieren aprobación de una persona y **nadie mira
+  en vivo**: se **declaran** y **NO se toman**.
+- **Fuentes primarias: 4 de 4 RECHAZADAS** (`uspto.gov`, `epo.org`, `wipo.int`,
+  `patentscope.wipo.int` → HTTP 000 / `connect_rejected, HTTP 403`). **33.º pase.** 🔴 **Es ajuste
+  de entorno, NO carencia de investigación.** **35 U.S.C. §154, EPC Art. 93 y PCT Art. 21 NO se
+  leyeron**; todo instrumento normativo de este pase es **SECUNDARIO**.
+- **La capa genérica sigue SATURADA, quinta industria consecutiva:** las cuatro búsquedas
+  obligadas devolvieron **OpenClaw, OpenHands, LangGraph, CrewAI, Dify, n8n** y recuentos de
+  estrellas **inconsistentes entre sí**, con **cero repos en plano**. 🥇 **El plano era virgen del
+  todo: 9 tokens, 0 aciertos en 9 ficheros de 51 pases. El valor marginal está entero en el
+  trabajo de plano.**
+- **`G52-*`: seis brechas declaradas** con unidad, denominador y signo del error, en
+  `intel/market.md`. La más débil es **`G52-4`**: la atribución EMEA mezcla **tres calidades**
+  (línea de copyright > handle de organización > objeto del repo) y **no se promedian**.
+- **Historia COMPLETA** (obligación 33): `git rev-parse --is-shallow-repository` ⇒ **`false`**,
+  **52 commits** hasta `c408cb9 bootstrap`. El número de pase se leyó de **`git log`**, no del
+  archivo — y `rotation.json` daba `noise_series_by_industry.technology` = **131** cuando la serie
+  real iba por **#234**. **Corregido contra la KB a 234**, como mandó `travel` p76.
+- 🔴 **El puntero se adelantó y se VERIFICÓ en `main` (`657780a`) ANTES de clonar el KB.** El pase
+  51 escribió esta KB a las 16:02 UTC **sin mover `rotation.json`**: por eso `next` seguía en 7.
+  **Se midió el repo, no el fichero.**
+
+## 374. 🎓 **NOMINACIÓN PARA `education` (índice 8): SI LO QUE MANDA ES EL CANAL DE MÁQUINA, ¿QUÉ PASA DONDE EL CANAL EXISTE, ES LÍCITO Y ESTÁ CONSTRUIDO PARA QUE NADIE LO USE? 🥇 NOMBRO LA LEY, NO EL EJEMPLO**
+
+⚠️ **`education` hereda ya DOCE nominaciones** (§266, §273, §282, §294, §305, §317, §328, §337,
+§347, §355, §365 y ésta). 🔴 **La §355 —dos lectores que AMBOS leen y discrepan— sigue SIN
+CONTESTAR y este pase NO la tocó: se declara y se deja viva.** 🔴 **La §365 SÍ se contestó aquí, y
+su respuesta fue que su propia variable no era la buena** (§366): se retira.
+
+**La pregunta.** §366 concluyó que el predictor es **el canal de máquina**. Pero este pase sólo
+midió canales **binarios** (hay volcado / hay API / no hay nada). `education` es el plano donde el
+canal existe **y está deliberadamente degradado**: el LMS con API que exige convenio, el
+repositorio institucional que publica **metadatos sí y texto no**, el estándar de interoperabilidad
+(**LTI**, **xAPI**, **SCORM**) que **obliga a exportar** pero cuyos perfiles de conformidad están
+tras **certificación de pago**.
+
+**(M1) EL CANAL DEGRADADO SE COMPORTA COMO LA AUSENCIA DE CANAL** ⇒ aparecen raspadores, igual que
+LATAM aquí.
+**(M2) SE COMPORTA COMO EL CANAL ABIERTO** ⇒ lo que manda es la **existencia formal** del
+estándar, y la fricción es ruido medible pero no estructural.
+**(M3) PRODUCE UNA QUINTA FORMA QUE ESTE PASE NO TIENE: EL ECOSISTEMA DE LA CERTIFICACIÓN** —
+repos cuyo objeto es **demostrar conformidad** con un perfil que no pueden leer gratis.
+
+⚠️ **Ramas indecidibles, TODAS pre-declaradas:**
+**(a)** hacen falta **≥3 planos educativos con canal formal y fricción deliberada**; con menos
+**se dice que no se responde y NO se cae a (M1) por defecto**.
+**(b)** **declarar ANTES la CLASE de cada celda vacía, no sólo el escalón** (obligación 54).
+**(c)** obligación 33: **historia COMPLETA**; `--depth` prohibido como fuente.
+**(d)** toda razón declara **cota** y **fichero de control** (obligaciones 16 y 18), y la cota **se
+incumple en voz alta**: hoy `52-P3` salió **52,1 % contra un suelo de 55 %** y se cobró como fallo.
+**(e)** **por región, nunca promediado — y tampoco DENTRO de una región** (ver `G52-4`: EMEA tiene
+**tres calidades** de atribución y no se mezclan).
+**(f)** **ninguna regla de LONGITUD decide qué es un objeto** (obligación 51): hoy, 5 longitudes de
+Apache y 8 de MIT.
+**(g)** **la lengua no es la región** (obligación 52) y 🔴 **cuidado con el HOMÓGRAFO ROMANCE**,
+que hoy resultó **TRIPLE** (#237): `education` tiene `curso`/`corso`, `clase`/`classe`,
+`educación`/`educazione`/`educação` **y `grado`/`grau`/`grade` esperando el mismo fallo**.
+**(h)** sin host primario (**33.º pase**) se responde por canal `git`, **primario y suficiente**.
+**(i)** el índice global de este fichero se comprueba por **COBERTURA**, y el pase que escribe
+**debe aportar sección numerada**: éste reanuda en **366** y aporta **9**.
+**(j)** 🔴 **la trampa propia de este pase que `education` debe evitar: NO CONFUNDIR LA CLASE QUE
+ESPERAS CON EL ESPACIO DE CLASES POSIBLES.** `52-P1` agotó «todas» las hipótesis y la realidad
+tenía una cuarta. **Antes de sellar, preguntar qué clase NO está en la lista.**
+**(k)** 🔧 **obligación 57, recién nacida: comprobar si el contraejemplo lo fabricó tu propio
+instrumento antes de declararlo excepción.**
+
+⚠️⚠️ **META-LECCIÓN, HONRADA POR CUADRAGÉSIMA QUINTA VEZ CONSECUTIVA: NOMBRA LA LEY, NO EL
+EJEMPLO.** §365 ató su pregunta al **texto libre con derecho restringido**; **por contestarla en
+un plano que ella no imaginaba —la patente, donde publicar ES la contraprestación— se descubrió
+que su variable (el derecho) no explicaba nada y que la que mandaba era otra (el canal).**
+🥇 **La libertad paga por decimonoveno pase seguido.**

@@ -1828,6 +1828,34 @@ prohibición no borró el ecosistema; convive con él.
 
 📌 **Para un encargo en la región:** el sustrato certificable (Matter, Apache-2.0) y el de vídeo
 (Shaka, BSD-3) son ambos permisivos y de aquí. **Lo que no se toca sin abogado es T3.**
+### Actualización del pase 52 (2026-12-17) — **North America en el plano de la patente: aquí la oficina publica DATOS MASIVOS, y por eso la región construye BASES DE DATOS y no raspadores**
+
+**El canal, que es la variable de este pase:** el USPTO entrega **volcado masivo y esquema**, y el
+ecosistema lo refleja — [`PatentsView/PatentsView-DB`](https://github.com/PatentsView/PatentsView-DB)
+(46★, GPL-3.0, rama `master`), [`PatentsView-Disambiguation`](https://github.com/PatentsView/PatentsView-Disambiguation)
+(40★, GPL-3.0), [`google/patents-public-data`](https://github.com/google/patents-public-data)
+(694★, Apache-2.0 11.359 B con §3) y [`parkerhancock/patent_client`](https://github.com/parkerhancock/patent_client)
+(127★, **NOASSERTION**). **Nadie raspa: no hace falta.**
+
+🔴 **La pieza (L3) de la región no concede nada.**
+[`twitter/innovators-patent-agreement`](https://github.com/twitter/innovators-patent-agreement)
+(**931★**) es el *Innovator's Patent Agreement*: un compromiso para usar patentes **sólo
+defensivamente**. Los **cuatro locus** recorridos: **fichero 404 en 7 nombres · manifiesto 404 en
+7 · README HTTP 200, 8.750 B, 10 menciones de licencia — todas sobre la patente que el ACUERDO
+cede, NI UNA sobre el copyright del propio repositorio · insignia ninguna.**
+🥇 **El repositorio cuyo objeto entero es CONCEDER derechos de patente no concede derecho alguno
+sobre su propio texto.** No es reutilizable como dependencia: es un documento para leer y copiar a
+mano, con 931★ de señal de demanda.
+
+- **Adopción (secundaria):** el índice de Ramp sitúa la adopción **de pago** en empresas de EE. UU.
+  en **43,8 % en septiembre de 2025** (desde 5,2 % en enero de 2023), con **tecnología al 73 %**.
+- **Regulación:** sigue **sin ley federal** y con los estados como legisladores principales; hay
+  una orden ejecutiva que busca **prevalecer sobre medidas estatales**, y se declara **disputada**.
+
+📌 **Para un encargo en la región:** el sustrato existe y es **GPL-3.0 en el núcleo**
+(`PatentsView-DB`), así que la analítica propia se monta **al lado**, no dentro. Para producto
+cerrado, la ruta permisiva es `google/patents-public-data` (Apache-2.0, **con** §3 de patente).
+
 ### EMEA
 
 > **Actualización del pase 10 (2026-11-23).**
@@ -3827,6 +3855,39 @@ exactamente el error que la obligación 52 prohíbe. **Se declara SIN REGIÓN** 
 📌 **Para un encargo en la región:** el Reglamento de Datos es el argumento comercial —
 **el cliente europeo tiene derecho a sus datos de dispositivo**, y un hub propio sobre
 Zigbee2MQTT/Z-Wave JS es la forma barata de ejercerlo.
+### Actualización del pase 52 (2026-12-17) — **EMEA en el plano de la patente: la oficina publica una API, y la región construye CLIENTES DE API — la única región cuya clase dominante es el acceso lícito**
+
+**El canal:** el EPO publica **Open Patent Services (OPS)**, una API con *fair use charter*. La
+región construye exactamente eso, y es la clase que ninguna otra región tiene como dominante:
+
+| Repo | ★ | Licencia (bytes) | Base de la atribución EMEA |
+|---|---|---|---|
+| [ip-tools/python-epo-ops-client](https://github.com/ip-tools/python-epo-ops-client) | 199 | Apache-2.0 (**10.173 B**, §3 presente, sin apéndice) | Cliente del EPO; **afiliación no escrita en prosa ⇒ atribución DÉBIL, se declara** |
+| [patent-dev/epo-ops](https://github.com/patent-dev/epo-ops) | 10 | MIT (1.102 B) | 🥇 **La línea de copyright del propio LICENSE: `Funktionslust GmbH`** |
+| [patent-dev/epo-bdds](https://github.com/patent-dev/epo-bdds) | 5 | MIT | Mismo titular (datos masivos del EPO) |
+| [FHG-IMW/epo-ops](https://github.com/FHG-IMW/epo-ops) | 6 | MIT (1.074 B) | **Fraunhofer IMW** en el identificador de la organización ⇒ atribución **por handle**, más débil que la prosa; se declara |
+| [CeceFat/ukipo-lex](https://github.com/CeceFat/ukipo-lex) | 0 | **SIN FICHERO en 4 nombres** ⚠️ | 22 sentencias **de Inglaterra y Gales** (2016-2025) nombradas en la descripción |
+
+🥇 **HALLAZGO DE MÉTODO, Y ES NUEVO EN LA FLOTA: LA LÍNEA DE COPYRIGHT DEL FICHERO DE LICENCIA ES
+UN INSTRUMENTO DE REGIÓN.** `patent-dev/epo-ops` no dice en ninguna parte del README de dónde es;
+su `LICENSE` dice `Copyright (c) 2025 Funktionslust GmbH, Wolfgang Stark, patent.dev`. **`GmbH` es
+una forma societaria alemana y es una DECLARACIÓN JURÍDICA, no una pista de estilo** ⇒ más fiable
+que el idioma del README, que la obligación 52 ya probó que falla en las dos direcciones.
+
+🔴 **El (L3) europeo tampoco concede nada:** `ukipo-lex` codifica el **grafo de factores SEP/FRAND**
+de 22 sentencias inglesas —el artefacto más puro del «ecosistema del permiso» de todo el pase— y
+**no tiene fichero de licencia**. Segundo caso del pase, y el patrón ya no es anécdota.
+
+- **Regulación (secundaria):** el AI Act entra por fases; las obligaciones de **alto riesgo** se
+  citan para **2026-08-02**, y hay fuentes que apuntan a retraso hasta **finales de 2027**. Se
+  declara **contradicción entre fuentes secundarias**, sin primaria que la dirima.
+- **Adopción:** **27 %** de las firmas de servicios financieros EMEA ya usan IA para cumplimiento;
+  **37 %** declara seguridad y privacidad como barrera considerable.
+
+📌 **Para un encargo en la región:** el canal lícito **ya existe y es permisivo** — `epo-ops`
+(MIT) y `python-epo-ops-client` (Apache-2.0 **con §3**). Es la única región del plano donde se
+puede prometer integración con la oficina **sin raspar ni redactar**.
+
 ### APAC
 
 > **Actualización del pase 10 (2026-11-23) — el mapa regulatorio, por país y con fechas.**
@@ -5578,6 +5639,42 @@ obliga a declararlo, no a presumir cobertura.
 
 📌 **Para un encargo en la región:** el emulador de Samsung quita la dependencia de hardware en
 la fase de prueba; el silicio de Espressif fija el coste por nodo.
+### Actualización del pase 52 (2026-12-17) — **APAC en el plano de la patente: aquí está el 75 % de las estrellas, y NO está del lado de leer el texto — está del lado de REDACTAR LA SOLICITUD**
+
+**El canal, y es el hallazgo regional del pase:** CNIPA y KIPO **publican el texto** pero el
+ecosistema abierto **no construye clientes ni bases de datos**: construye **agentes que escriben
+solicitudes**. Es la región que inventa la clase **(L4) adquisición**.
+
+| Repo | ★ | Licencia (bytes) | Qué fabrica | Atribución ESCRITA |
+|---|---|---|---|---|
+| [handsomestWei/patent-disclosure-skill](https://github.com/handsomestWei/patent-disclosure-skill) | **14.411** | MIT (1.070 B) | Escrito de invención chino + respuesta al examinador | README en chino, **CNIPA** nombrada |
+| [7toCR/paper2patent](https://github.com/7toCR/paper2patent) | 790 | MIT | Paper → solicitud de patente china | README en chino |
+| [ninehills/PatentWriterAgent](https://github.com/ninehills/PatentWriterAgent) | 584 | **AGPL-3.0** ⚠️ | Agente redactor | README en chino |
+| [CNIPA/PatentDatabases](https://github.com/CNIPA/PatentDatabases) | 472 | GPL-3.0 | **La oficina china publicando** un censo mundial de bases de datos | **Es la oficina** |
+| [illusionaireal/oh-my-patent](https://github.com/illusionaireal/oh-my-patent) | 125 | MIT | Plugin de patentes para agentes de código | README en chino |
+| [PisenAILab/china-patent-figure-skill](https://github.com/PisenAILab/china-patent-figure-skill) | 103 | MIT | **STEP 3D → figuras conformes** a la forma exigida por CNIPA | README en chino |
+| [patsnap/patent-literature-search-mcp](https://github.com/patsnap/patent-literature-search-mcp) | 90 | Apache-2.0 (11.357 B, §3) | MCP multi-oficina | PatSnap |
+| [patsnap/PatentAgentBench](https://github.com/patsnap/PatentAgentBench) | 81 | MIT (1.064 B) | Banco de 8 tareas profesionales | PatSnap |
+| [lsj4232/KR_PATENT_SKILL](https://github.com/lsj4232/KR_PATENT_SKILL) | 74 | MIT | 24 skills para el **변리사** coreano | «Korean patent drafting» escrito |
+| [wukun2005-gif/patentExaminator](https://github.com/wukun2005-gif/patentExaminator) | 10 | MIT | Asiste el **examen sustantivo** (lado del examinador) | Bilingüe CN/EN |
+
+🥇 **Y el caso que prueba que la oficina destino NO es la región del repo:**
+[`Awakeniing/espacenet-cli`](https://github.com/Awakeniing/espacenet-cli) (3★, Apache-2.0 11.357 B)
+es un CLI de **Espacenet, la oficina EUROPEA**, con **README en chino** que cita la metodología
+**HKUDS** y el *EPO Fair Use charter*. 🔴 **Se atribuye a APAC por lo escrito en el repo, y la
+oficina a la que apunta es de EMEA. Confundir una cosa con la otra es el fallo que la obligación
+52 lleva dos pases midiendo.**
+
+- **Adopción (secundaria):** IDC describe el paso de la experimentación a la **industrialización**;
+  KPMG sitúa a la mayoría de empresas ASPAC **en fases tempranas** pese al giro a agentes autónomos.
+- **Regulación:** aceleración real — **Corea del Sur y Vietnam** con marcos vinculantes basados en
+  riesgo; **soberanía del dato** como criterio de compra.
+
+📌 **Para un encargo en la región:** hay más sustrato agéntico aquí que en el resto del plano
+junto, **pero el riesgo de licencia está concentrado**: `PatentWriterAgent` es **AGPL-3.0** y si se
+ofrece como servicio **arrastra el servicio entero**. Las rutas permisivas son
+`patent-disclosure-skill` y `oh-my-patent` (MIT) y `patent-literature-search-mcp` (Apache-2.0).
+
 ### LATAM
 
 > **Actualización del pase 10 (2026-11-23) — el estado legislativo, corregido por país.**
@@ -7599,6 +7696,46 @@ exactamente la corrección del pase 50.
 
 📌 **Tamaño honesto, porque la tentación es vender el hallazgo: 40★, sin licencia y sin mantener.
 Es PRESENCIA MEDIDA, no capacidad instalada.**
+### Actualización del pase 52 (2026-12-17) — **LATAM en el plano de la patente: NO es cero, y el artefacto es el que predice la ley — donde la oficina no da canal, la región RASPA**
+
+**`52-P5` ACIERTA**, y lo hace con **control nativo ASCII-PLEGADO** (#12), que era obligatorio
+aquí: `patente in:name` **1.197** · `patentes in:name` **362** · `inpi in:name` **763** ·
+`propriedade industrial in:name` **0**.
+
+**Artefactos reales, leídos uno a uno:**
+
+| Repo | ★ | Licencia | Qué es | Base de la atribución |
+|---|---|---|---|---|
+| [avlm/crawler-inpi](https://github.com/avlm/crawler-inpi) | 7 | **NONE** ⚠️ | «Crawler da busca de patentes no **INPI**» | Oficina nacional brasileña nombrada + portugués |
+| [motoki-yo/inpi-web-scraper](https://github.com/motoki-yo/inpi-web-scraper) | 4 | **NONE** ⚠️ | Raspador Python del **Instituto Nacional da Propriedade Industrial** | Nombre completo de la oficina, en portugués |
+| [luissbroggio/marca-inpi-adv-os-marketplace](https://github.com/luissbroggio/marca-inpi-adv-os-marketplace) | 5 | **NOASSERTION** ⚠️ | Plugin de **37 skills** de derecho marcario ante el INPI | «Direito Marcário» en portugués |
+| [emiliojva/br.rj.uerj.sr2.inovuerj.app-gerenciador-patentes](https://github.com/emiliojva/br.rj.uerj.sr2.inovuerj.app-gerenciador-patentes) | 2 | **NONE** ⚠️ | Gestor de activos de patentes y marcas de la **UERJ** (universidad estatal de Río) | `br.rj.uerj` en el propio nombre del paquete |
+
+🥇🥇 **EL HALLAZGO REGIONAL, Y ES EL QUE SOSTIENE LA LEY DEL PASE: 2 de los 4 artefactos son
+RASPADORES, y es la ÚNICA región del plano donde aparece esa clase.** North America construye
+bases de datos (hay volcado), EMEA construye clientes de API (hay OPS), APAC redacta solicitudes
+(hay demanda y no hay canal útil) — **y LATAM raspa el sitio web, porque el INPI no publica ni API
+ni volcado**. El texto de la patente es **igual de público en los cuatro sitios**: lo que cambia
+**no es el derecho sobre el texto, es el CANAL DE MÁQUINA que la oficina ofrece.**
+
+🔴 **Honestidad del tamaño, porque la tentación es vender el hallazgo:** son **7★, 5★, 4★ y 2★** y
+**los cuatro carecen de concesión legible** (`NONE` ×3, `NOASSERTION` ×1). **Es PRESENCIA MEDIDA,
+no capacidad instalada**, y ninguno es reutilizable como dependencia tal y como está publicado.
+
+🔴 **La cara que NO se cierra (`G52-5`):** `propriedade industrial in:name` da **0**, así que
+**ninguna oficina latinoamericana publica tampoco**. Y el homógrafo contamina el control: 5 de 20
+filas de `patente` son **matrículas de coche chilenas** y **carnets de conducir italianos**.
+
+- **Regulación (secundaria):** **Perú** es el único con reglamento cerrado (Ley 31814, reglamento
+  publicado 2025-09-09); **México** acumula **+60 propuestas desde 2020, ninguna aprobada**;
+  **Chile** impulsa **Latam-GPT**.
+- **Adopción:** una encuesta del **BID (mayo de 2026)** reporta **85 %** de startups cuyo negocio
+  central **no** es IA usando IA generativa.
+
+📌 **Para un encargo en la región:** no se parte de los raspadores — **no conceden derechos y se
+rompen con el sitio**. Se parte de `patent_client` o `python-epo-ops-client` y **se añade el
+adaptador del INPI**, que es exactamente el hueco que la región no tiene cubierto.
+
 ## Posicionamiento Globant
 
 | Palanca | Por qué es defendible |
@@ -9773,3 +9910,58 @@ casa **1** vez como línea y decenas como subcadena, así que un `in` corromper�
 
 🔴 **`G51-6` es ajuste de entorno, no carencia de investigación (32.º pase consecutivo de la
 flota).** Ninguna afirmación regulatoria de este pase se apoya en el texto de la norma.
+
+## Market size — addendum del pase 52 (2026-12-17): **el plano no tiene cifra de mercado defendible y SÍ tiene un UMBRAL JURÍDICO que decide proyectos, así que publico el umbral**
+
+🔴 **No publico tamaño de mercado para «herramientas de patentes».** Las fuentes secundarias
+alcanzables mezclan *IP management*, *legal tech* y *patent analytics* con definiciones
+incompatibles, y **las primarias están rechazadas** (ver `G52-1`). Lo que sí es **exigible y
+verificable byte a byte** es esto:
+
+| Unidad | Valor medido | Fichero de control |
+|---|---|---|
+| Ficheros **Apache-2.0** del plano **con** «Grant of Patent License» | **7 / 7 (100 %)** | Tabla de anclas en `repos/foundations.md`, pase 52 |
+| Ficheros **MIT** del plano **con** cláusula de patente | **0 / 8 (0 %)** | Ídem |
+| Ancla Apache-2.0 canónica de GitHub | **11.357 B / `sha256 c71d239df917`** | `patsnap/patent-literature-search-mcp` **y** `JIBSN/epo-ops-mcp-server` (dos dueños, hash idéntico) |
+| Longitudes distintas de Apache-2.0 sobre 7 ficheros | **5** (10.173 · 11.327 · 11.357 · 11.358 · 11.359) | Ídem — **la longitud no identifica licencia** |
+| Longitudes distintas de MIT sobre 8 ficheros | **8** (1.056 … 1.102) | Ídem |
+| **Tasa de concesión del plano** | **37 / 71 = 52,1 %** (`NONE` 29, `NOASSERTION` 5) | Censo de `repos/trending.md`, pase 52 |
+| Estrellas del plano leído | **21.549**, de las que **~16.200 (75 %)** son **(L4) adquisición** | Ídem |
+| Razón etiqueta / vocabulario de práctica | **10.719 / 58 = 184,8×** | Ídem |
+
+📌 **El umbral que decide un proyecto:** si el entregable **practica** una invención, **MIT no
+aporta defensa de patente ninguna** y `MIT OR Apache-2.0` **deja la elección al receptor**. En
+este plano, «permisiva» y «con concesión de patente» **no son la misma propiedad**.
+
+## Regional-insert pointer — pase 52
+
+Los cuatro bloques regionales de este pase están **DENTRO** de `## Opportunities by region`, uno
+por región, sin bloque `Global`: **North America** (volcado masivo ⇒ bases de datos), **EMEA**
+(API OPS ⇒ clientes), **APAC** (sin canal útil ⇒ **redacción**, 75 % de las estrellas) y **LATAM**
+(sin canal ⇒ **raspadores**, 4 artefactos, ninguno con concesión legible).
+
+## Citability & gaps — addendum del pase 52 (2026-12-17): **6 brechas, `G52-1..G52-6`, cada una con unidad, denominador y signo del error**
+
+- **`G52-1` — fuentes primarias: 4 de 4 RECHAZADAS** (`uspto.gov`, `epo.org`, `wipo.int`,
+  `patentscope.wipo.int` → el proxy no permite el host). **33.º pase consecutivo.** 🔴 **Es ajuste
+  de entorno, NO carencia de investigación.** Consecuencia declarada entera: **35 U.S.C. §154,
+  EPC Art. 93 y PCT Art. 21 NO se leyeron**; todo instrumento normativo de este pase es
+  **SECUNDARIO**. Signo del error: **desconocido**, porque no hay lectura que comparar.
+- **`G52-2` — la clase se asigna por lo ESCRITO EN EL REPO.** `gh api repos/{owner}/{repo}` y
+  `users/{login}` siguen **DENEGADOS** para terceros (**11.º pase**). Unidad: repos atribuidos /
+  repos del plano. **Toda ausencia regional es COTA SUPERIOR DE LO MEDIBLE, no ausencia.** Signo:
+  **subestima** la presencia de toda región.
+- **`G52-3` — tres repos del plano quedan SIN atribuir y se dice:** `r14dd/patent` (572★),
+  `AI-Growth-Lab/PatentSBERTa` (124★) y `dan2097/patent-reaction-extraction` (116★) **no declaran
+  afiliación en el repo**. 🔴 En el tercero la tentación era fuerte: **cita USPTO y EPO, pero como
+  FUENTE DE DATOS, no como procedencia.** Denominador: 3 / 71 = **4,2 %** del plano.
+- **`G52-4` — la atribución EMEA tiene DOS calidades distintas y no se promedian:**
+  `patent-dev/epo-ops` va por **línea de copyright del LICENSE** (declaración jurídica, fuerte);
+  `FHG-IMW/epo-ops` va por **handle de organización** (débil); `ip-tools` va por **objeto del
+  repo** (la más débil de las tres). Signo: **sobreestima** EMEA si se cuentan las tres igual.
+- **`G52-5` — LATAM: 4 artefactos, 18★ sumadas, 0 con concesión legible.** Y
+  `propriedade industrial in:name` = **0** ⇒ **la oficina latinoamericana tampoco publica**.
+  Unidad: artefactos con licencia / artefactos LATAM = **0/4**.
+- **`G52-6` — la tasa de concesión (52,1 %) se mide sobre 71 filas de CABEZA POR ESTRELLAS**, no
+  sobre las 10.719 de la etiqueta. Signo: **sobreestima** la concesión del plano entero, porque la
+  cola larga tiene menos licencia que la cabeza, no más.

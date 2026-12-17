@@ -1903,3 +1903,48 @@ la licencia sino en por dónde cortas**:
 | Firmware propio reusando ESPHome | ESPHome | **GPL-3.0 en el runtime** | **No** |
 | Un receptor de sensores ISM | `rtl_433` como proceso aparte | GPL-2.0 | **Sí**, si cortas por proceso |
 | Distribución de vídeo con DRM | Shaka Packager | BSD-3-Clause | **Sí** |
+
+## Pase 52 (2026-12-17) — plataformas reales del plano de **la patente publicada**: lo que ya opera un equipo, y **qué canal le da la oficina** a cada una
+
+**Criterio de este bloque:** sistema real, personalizable, con IA encima — y **la licencia leída
+en bytes**, no la etiqueta de la API.
+
+| Plataforma | Repo / sistema | Licencia (bytes) | Canal que consume | Qué se puede montar encima |
+|---|---|---|---|---|
+| **PatentsView** | [PatentsView/PatentsView-DB](https://github.com/PatentsView/PatentsView-DB) | GPL-3.0 (rama `master`) | **Volcado masivo del USPTO** | Esquema relacional completo + [desambiguación de inventores](https://github.com/PatentsView/PatentsView-Disambiguation) ya resuelta. **Copyleft: se integra al lado, por API, no dentro del producto** |
+| **Google Patents Public Datasets** | [google/patents-public-data](https://github.com/google/patents-public-data) | **Apache-2.0** (11.359 B, §3 presente) | BigQuery | Analítica mundial sin ETL propio, y **con concesión de patente** — la ruta permisiva de referencia |
+| **EPO Open Patent Services** | [ip-tools/python-epo-ops-client](https://github.com/ip-tools/python-epo-ops-client) · [patent-dev/epo-ops](https://github.com/patent-dev/epo-ops) (Go) | Apache-2.0 (10.173 B, §3) · MIT (1.102 B) | **API oficial del EPO** | El **canal lícito europeo**: búsqueda, familias, estado legal. Hay además [BDDS](https://github.com/patent-dev/epo-bdds) para datos masivos |
+| **patent_client** | [parkerhancock/patent_client](https://github.com/parkerhancock/patent_client) | **NOASSERTION** ⚠️ | Multi-oficina | ORM sobre varias oficinas a la vez. 🔴 **Sin concesión legible: se usa, no se redistribuye, hasta aclararlo** |
+| **PatSnap (capa abierta)** | [patent-literature-search-mcp](https://github.com/patsnap/patent-literature-search-mcp) · [PatentAgentBench](https://github.com/patsnap/PatentAgentBench) | Apache-2.0 (11.357 B, §3) · MIT (1.064 B) | WIPO, EPO, USPTO, CNIPA, JPO, KIPO | MCP de búsqueda **más banco de pruebas de 8 tareas**: se puede medir si el agente mejora |
+| **fwupd / LVFS** | [fwupd/fwupd](https://github.com/fwupd/fwupd) | LGPL-2.1 | Firmware de fabricante | **Pata 2:** entrega de artefactos *redistribuibles pero no modificables* |
+
+### 🔴 La trampa de entrega de este plano: **la frontera NO es «permisiva vs copyleft», es «con patente vs sin patente»**
+
+Medido sobre 15 ficheros: **Apache-2.0 concede patente en 7 de 7; MIT en 0 de 8.** Para un
+entregable que **practique** una invención, elegir MIT «porque es permisiva» deja al cliente
+**sin defensa de patente**. Y
+[`r14dd/patent`](https://github.com/r14dd/patent) es `MIT OR Apache-2.0`: **elige el receptor**,
+así que la concesión **no se puede prometer** salvo que el contrato fije la rama Apache.
+
+### 🔴 Lo que PARECE cimiento y hay que mirar dos veces
+
+- [`twitter/innovators-patent-agreement`](https://github.com/twitter/innovators-patent-agreement)
+  (931★): **no tiene licencia en ninguno de los cuatro locus.** Es un **documento**, no una
+  dependencia.
+- [`AI-Growth-Lab/PatentSBERTa`](https://github.com/AI-Growth-Lab/PatentSBERTa) (124★): la API
+  dice MIT y **no hay bytes** que lo respalden en 7 nombres.
+- [`ninehills/PatentWriterAgent`](https://github.com/ninehills/PatentWriterAgent) (584★):
+  **AGPL-3.0** — como servicio, **arrastra el servicio entero**.
+- Los cuatro artefactos **LATAM** (`crawler-inpi`, `inpi-web-scraper`, `marca-inpi-adv-os`,
+  `gerenciador-patentes`): **ninguno concede nada**.
+
+### 📌 Qué se puede cerrar y qué no, en una tabla
+
+| Quiero… | Pieza | ¿Se puede entregar cerrado? |
+|---|---|---|
+| Analítica mundial de patentes | `google/patents-public-data` | **Sí** — Apache-2.0, y **con** §3 de patente |
+| Canal al EPO | `patent-dev/epo-ops` (MIT) o `python-epo-ops-client` (Apache-2.0) | **Sí** — para defensa de patente, **la vía Apache** |
+| Base relacional del USPTO | `PatentsView-DB` | **No dentro del producto** — GPL-3.0; se consume por servicio |
+| Agente redactor chino | `patent-disclosure-skill` (MIT) | **Sí** · ⚠️ **No** si se elige `PatentWriterAgent` (AGPL-3.0) |
+| Medir si el agente mejora | `PatentAgentBench` (MIT) | **Sí** |
+| Datos del INPI brasileño | — | 🔴 **No hay pieza con licencia. Es el hueco de LATAM.** |

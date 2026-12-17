@@ -3607,3 +3607,74 @@ la verdad. **`NOASSERTION` de la API es, aquí, CORRECTO: no hay un único valor
 
 **En los dos casos `NOASSERTION` ACIERTA.** 📌 **La etiqueta de la API dejó de ser árbitro en el
 pase 50; sigue siendo canal, y aquí gana dos de dos.**
+
+## Substrato del pase 52 (2026-12-17) — **la patente publicada**: el cimiento lo pone **quien recibe el canal de la oficina**, y el canal cambia por región
+
+**Cota declarada de todo este bloque:** la licencia va **leída en bytes** sobre la rama que la API
+declara `default_branch` (obligación (j)); `gh api repos/{owner}/{repo}` y `users/{login}` siguen
+**DENEGADOS** para terceros, así que **ninguna región se atribuye por perfil del dueño**.
+
+### Cimientos del plano — 10 repos, licencia por BYTES
+
+| Repo | ★ | Licencia (bytes) | Región (base de la atribución) | Para qué sirve |
+|---|---|---|---|---|
+| [PatentsView/PatentsView-DB](https://github.com/PatentsView/PatentsView-DB) | 46 | GPL-3.0 (`master`) | North America (programa del USPTO) | **El esquema relacional** de la patente estadounidense: la base sobre la que se monta cualquier analítica propia |
+| [google/patents-public-data](https://github.com/google/patents-public-data) | 694 | Apache-2.0 (11.359 B, **§3 presente**) | North America | Analítica sobre los **Google Patents Public Datasets** en BigQuery — el camino sin ETL propio |
+| [ip-tools/python-epo-ops-client](https://github.com/ip-tools/python-epo-ops-client) | 199 | Apache-2.0 (**10.173 B**, §3 presente, **sin apéndice**) | **EMEA** (cliente del EPO; afiliación no escrita en prosa) | Cliente Python del **EPO OPS** — el canal lícito a los datos europeos |
+| [parkerhancock/patent_client](https://github.com/parkerhancock/patent_client) | 127 | NOASSERTION ⚠️ | North America | Clientes estilo ORM contra **varias** oficinas: la capa de abstracción del plano |
+| [CNIPA/PatentDatabases](https://github.com/CNIPA/PatentDatabases) | 472 | GPL-3.0 | **APAC** (la propia oficina china) | Censo de URLs de bases de datos de patentes **de todo el mundo**, publicado por el regulador |
+| [PatentsView/PatentsView-Disambiguation](https://github.com/PatentsView/PatentsView-Disambiguation) | 40 | GPL-3.0 | North America | **Desambiguación de inventores** — el problema duro y resuelto de este plano |
+| [AI-Growth-Lab/PatentSBERTa](https://github.com/AI-Growth-Lab/PatentSBERTa) | 124 | ⚠️ API dice MIT, **CERO bytes** en 7 nombres | Sin afiliación escrita ⇒ **no atribuida** | Modelo híbrido de NLP para **distancia y clasificación** de patentes |
+| [dan2097/patent-reaction-extraction](https://github.com/dan2097/patent-reaction-extraction) | 116 | MIT | **No atribuida** (cita USPTO y EPO como **entrada de datos**, no como afiliación) | Minería de **reacciones químicas** del texto de patentes |
+| [patent-dev/epo-ops](https://github.com/patent-dev/epo-ops) · [epo-bdds](https://github.com/patent-dev/epo-bdds) | 10 · 5 | MIT (1.102 B) | **EMEA** — 🥇 atribuida por **la línea de copyright del propio LICENSE**: `Funktionslust GmbH` | Clientes Go del **EPO OPS** y del servicio de **datos masivos** (BDDS) |
+| [fwupd/fwupd](https://github.com/fwupd/fwupd) | 4.268 | LGPL-2.1 | EMEA/Global (proyecto freedesktop) | **Pata 2 del pase:** el demonio que entrega firmware *redistribuible pero no libre* |
+
+### 🥇🥇 EL ANCLA DE LICENCIA QUE ESTE PLANO EXIGE, CON SU REGLA Y SU FICHERO DE CONTROL (obligación 18)
+
+🔴 **En el único plano de la flota donde la patente ES el objeto, «MIT / Apache-2.0» DEJA DE SER
+UNA LISTA INTERCAMBIABLE.** Medido en bytes, no en etiquetas, sobre **15 ficheros de licencia**:
+
+- **Apache-2.0: 7 de 7 contienen la sección «3. Grant of Patent License»** (6 apariciones de la
+  palabra `patent` cada uno).
+- **MIT: 0 de 8 contienen cláusula de patente alguna.** MIT concede **copyright y nada más**.
+
+**ANCLA, REGLA Y CONTROL, los tres publicados:**
+- **Ancla Apache-2.0 canónica de GitHub: 11.357 B / `sha256 c71d239df917`.**
+  **Regla: bytes crudos tal y como los sirve `raw.githubusercontent.com`, sin normalizar nada.**
+  **Ficheros de control: [`patsnap/patent-literature-search-mcp`](https://github.com/patsnap/patent-literature-search-mcp)
+  y [`JIBSN/epo-ops-mcp-server`](https://github.com/JIBSN/epo-ops-mcp-server) — dos dueños
+  independientes, hash IDÉNTICO.** (La flota heredaba el par 11.357 B pero **sin fichero de
+  control nombrado**; aquí quedan dos.)
+
+### ✅ Dos divergencias Apache LEÍDAS antes de acusar, y las dos INERTES (obligación 7)
+
+1. **11.357 B con DOS hashes distintos.** `Awakeniing/espacenet-cli` (`0cff1a8ac2a3`) vs el ancla
+   (`c71d239df917`): **27 bytes, posición 10773, dentro del APÉNDICE.** Uno rellenó el hueco
+   (`Copyright [2026] [HKUDS CLI-Anything Team]`) y el otro dejó la plantilla
+   (`[yyyy] [name of copyright owner]`) — **y por casualidad miden exactamente lo mismo.**
+   🥇 El apéndice *«How to apply the License»* **NO forma parte de la concesión** ⇒ 2 hashes,
+   **0 anomalías jurídicas**.
+2. **10.173 B en `python-epo-ops-client`:** le falta el apéndice entero. **§3 sigue presente** ⇒
+   la concesión de patente está intacta.
+
+🔴 **Y la longitud no identifica nada, por si quedaba duda (pase 48, T9, confirmado aquí):**
+Apache-2.0 aparece con **5 longitudes** (10.173 · 11.327 · 11.357 · 11.358 · 11.359) y **6 hashes**
+sobre 7 ficheros; MIT, con **8 longitudes distintas sobre 8 ficheros** (1.056 … 1.102).
+
+### 🔴 El aviso que cambia una decisión de ingeniería: **`MIT OR Apache-2.0` DEBILITA la patente**
+
+[`r14dd/patent`](https://github.com/r14dd/patent) (572★) es **dual de verdad**: `Cargo.toml` dice
+`license = "MIT OR Apache-2.0"` y están **los dos** ficheros (`LICENSE-MIT` 1.071 B,
+`LICENSE-APACHE` 11.358 B con §3). 🔴 **En `OR` elige el RECEPTOR**, así que un cliente puede tomar
+la rama MIT y quedarse **sin concesión de patente ninguna**. En este plano eso no es un detalle.
+⚠️ **Mi primer lector paró en `LICENSE-MIT` y habría publicado «etiqueta Apache, bytes MIT»: una
+acusación falsa contra un repo limpio.** La salvó mirar el **segundo locus** (obligación 7).
+
+### 🔴 Dos ficheros que la API llama licencia y no conceden nada
+
+- [`AI-Growth-Lab/PatentSBERTa`](https://github.com/AI-Growth-Lab/PatentSBERTa) (124★): la API
+  dice **MIT**; **fichero 404 en 7 nombres, manifiesto 404 en 7, README con 1 sola mención**.
+  Desacuerdo API-vs-bytes en la dirección **PERMISIVA**, que es la peligrosa.
+- [`cverluise/patentcity`](https://github.com/cverluise/patentcity) (75★): su rama por defecto es
+  **`nightly`**. 🔴 **Leer `main` habría devuelto un falso «sin licencia»** — el `LICENSE.md`
+  (1.075 B, MIT) sólo existe en `nightly`. **Tercer caso de la flota y la obligación (j) paga.**

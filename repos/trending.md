@@ -4,6 +4,57 @@ region: Global
 updated: 2026-12-17
 ---
 
+## 2026-12-17 (pase 52) — **la etiqueta da 10.719 y el vocabulario de práctica da 58: factor 184,8× — y la cabeza de `epo` no tiene NI UNA oficina de patentes**
+
+**Plano nuevo:** la patente publicada (texto libre por ley, derecho retenido por la misma ley).
+Virgen en este corpus: 9 tokens, 0 aciertos en los 9 ficheros de 51 pases.
+
+### 🥇 La sonda triple (#11) cobra su mayor factor hasta la fecha
+
+| Censo | Consulta | Total | Filas leídas | **En plano** |
+|---|---|---|---|---|
+| **ETIQUETA** | `patent in:name` | **10.719** | 30 | 30 |
+| **VOCABULARIO DE PRÁCTICA** | `patentsview in:name` | **58** | 30 | 30 |
+| **VOCABULARIO DE PRÁCTICA** | `espacenet in:name` | **16** | 16 | **12** (4 leídas y descartadas) |
+| **RUIDO POR PREFIJO** | `epo in:name` | **25.942** | 12 | **0** |
+| **HOMÓGRAFO ROMANCE** | `patente in:name` | **1.197** | 20 | **15** (5 descartadas por LECTURA) |
+| **OFICINA LATAM** | `inpi in:name` | **763** | 15 | **4** |
+
+**Razón etiqueta/práctica = 10.719 / 58 = 184,8×.** Cota sellada: ≥10×. **Se cumple con holgura y
+el fichero de control es esta misma tabla** (obligaciones 16 y 18).
+
+### 🔴 `epo` ⊂ `repo`, y el límite de palabra NO salva el censo
+
+`epo in:name` da **25.942** y las 12 filas de cabeza son `epoxy` (8.537★), `cosmic-epoch`
+(7.133★), `epoch` (4.929★), `epoxy-ios`, `Epoc.js`, `PyEPO`, `backbone.epoxy`, `bad-epoll`,
+`Epona`, `epocxy`, `epoch` (plasma) y `Epoxy`. **CERO son oficinas de patentes.** 📌 Confirma a
+escala la ley de `travel` p76 (`AIS` ⊂ `AIS-OS`): **un token corto se contamina POR CONSTRUCCIÓN,
+y sólo sirven CO-OCURRENCIA TEMÁTICA y LEER LA CABEZA.** `ops.epo.org in:readme` lo remata: 290
+resultados encabezados por `public-apis` (505.278★), que es una **lista de APIs**, no un cliente.
+
+### 🔴 El homógrafo romance TRIPLE, que es peor que el de `domotica` (#234)
+
+`patente` es a la vez **patente de invención**, **permiso de conducir italiano** y **matrícula de
+coche chilena/argentina**. La cabeza por estrellas la encabeza `QuizPatenteB` (33★, quiz del carnet
+italiano) y siguen `patentes-chile`, `patente-chilena-dv`, `LocalizadorPatentes` (YOLO v4 sobre
+matrículas), `patentes_cl` y `jquery.patente-chilena`. **5 de 20 filas descartadas por LECTURA.**
+
+### Repos del plano que el corpus no tenía
+
+| Repo | ★ | Licencia (bytes) | Clase |
+|---|---|---|---|
+| [google/patents-public-data](https://github.com/google/patents-public-data) | 694 | Apache-2.0 (11.359 B, §3) | Datos masivos (NA) |
+| [CNIPA/PatentDatabases](https://github.com/CNIPA/PatentDatabases) | 472 | GPL-3.0 | **La oficina publicando** (APAC) |
+| [ip-tools/python-epo-ops-client](https://github.com/ip-tools/python-epo-ops-client) | 199 | Apache-2.0 (10.173 B, §3, sin apéndice) | Cliente de oficina (EMEA) |
+| [parkerhancock/patent_client](https://github.com/parkerhancock/patent_client) | 127 | NOASSERTION ⚠️ | Cliente multi-oficina (NA) |
+| [PatentsView/PatentsView-DB](https://github.com/PatentsView/PatentsView-DB) | 46 | GPL-3.0 (`master`) | Esquema relacional (NA) |
+| [avlm/crawler-inpi](https://github.com/avlm/crawler-inpi) | 7 | **NONE** ⚠️ | **Raspador de oficina (LATAM)** |
+| [motoki-yo/inpi-web-scraper](https://github.com/motoki-yo/inpi-web-scraper) | 4 | **NONE** ⚠️ | **Raspador de oficina (LATAM)** |
+| [CeceFat/ukipo-lex](https://github.com/CeceFat/ukipo-lex) | 0 | **SIN FICHERO** ⚠️ | **(L3) permiso: 22 sentencias SEP/FRAND de Inglaterra y Gales (EMEA)** |
+
+**18/18 URLs nuevas VIVAS** por `git ls-remote`; **2/2 controles inventados MUERTOS**
+(`gmilano/control-inventado-52`, `anthropic/no-existe-52`). ⚠️ `curl -sI` **no** discrimina.
+
 ## 2026-12-17 (pase 51) — **el censo por NOMBRE DEL PLANO da CERO aciertos sobre 22 filas leídas, y la razón que sellé NO SE PUEDE CALCULAR**
 
 **Plano nuevo:** protocolos de radio domésticos/IoT **por custodia de la clave**. Virgen en este

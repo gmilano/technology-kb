@@ -2497,3 +2497,60 @@ resultados cuya cabeza por ★ es `earendil-works/pi` (127.521★), `opendatalab
 calificador que va detrás: la consulta colapsó en un censo genérico de «LLM agent» y habría
 compilado los tres agentes más grandes de GitHub como agentes de domótica.** La consulta que sí
 mide es la estrecha y temática (`home assistant MCP agent LLM`, 27 resultados).
+
+## Pase 52 (2026-12-17) — el plano de **la patente publicada**: la capa agéntica **NO consume el texto libre, FABRICA la exclusividad** — y es la clase que ningún escalón del pase 51 tenía
+
+**Plano nuevo y virgen** (medido ANTES de sellar el sobre, sobre los 9 ficheros de 51 pases):
+`patentsview` 0 · `espacenet` 0 · `standard-essential` 0 · `open invention network` 0 ·
+`lot network` 0 · `patent grant` 0 · `patent pledge` 0 · `prior art` 0 · `frand` 1.
+
+El texto de una patente está **publicado por ley, completo, gratuito y en claro** —la publicación
+*es* la contraprestación de la exclusividad— y lo que se retiene es **el derecho a practicar la
+invención**. No hay clave que custodiar: el obstáculo es **íntegramente jurídico**.
+
+### Agentes del plano — **todos VERIFICADOS con `git ls-remote`, licencia leída en BYTES**
+
+| Agente | Repo | ★ | Licencia (leída en bytes) | Región (afiliación ESCRITA) | Qué hace |
+|---|---|---|---|---|---|
+| patent-disclosure-skill | [handsomestWei/patent-disclosure-skill](https://github.com/handsomestWei/patent-disclosure-skill) | 14.411 | MIT (1.070 B, sin cláusula de patente) | APAC (CN — texto y CNIPA en el README) | Skill de agente que redacta el **escrito de invención** chino (invención/utilidad/diseño) y asiste la respuesta al examinador |
+| paper2patent | [7toCR/paper2patent](https://github.com/7toCR/paper2patent) | 790 | MIT | APAC (CN — README en chino) | Convierte un **paper** en solicitud de patente china: prompts Flash/Pro, generación de figuras y Agent Skills |
+| PatentWriterAgent | [ninehills/PatentWriterAgent](https://github.com/ninehills/PatentWriterAgent) | 584 | AGPL-3.0 | APAC (CN) | Agente de redacción de patentes — **AGPL: contamina el servicio, no sólo el binario** |
+| patent (prior-art) | [r14dd/patent](https://github.com/r14dd/patent) | 572 | **MIT OR Apache-2.0** (dual: 1.071 B + 11.358 B) | Sin afiliación escrita ⇒ **no atribuida** | Busca **arte previo** para una idea de herramienta de desarrollo: «¿ya se ha enviado esto?» |
+| Claude-Patent-Creator | [RobThePCGuy/Claude-Patent-Creator](https://github.com/RobThePCGuy/Claude-Patent-Creator) | 230 | MIT | North America (USPTO/MPEP citados) | Sistema de creación de patentes USPTO con servidor MCP + plugin; RAG híbrido sobre el **MPEP** |
+| oh-my-patent | [illusionaireal/oh-my-patent](https://github.com/illusionaireal/oh-my-patent) | 125 | MIT | APAC (CN) | Plugin de patentes para agentes de codificación: idea técnica → escrito de invención |
+| patent-literature-search-mcp | [patsnap/patent-literature-search-mcp](https://github.com/patsnap/patent-literature-search-mcp) | 90 | Apache-2.0 (11.357 B / `c71d239df917`, **§3 presente**) | APAC (PatSnap) | MCP de búsqueda en WIPO, EPO, USPTO, CNIPA, JPO y KIPO a la vez |
+| patent_mcp_server | [riemannzeta/patent_mcp_server](https://github.com/riemannzeta/patent_mcp_server) | 89 | MIT (1.076 B, sin cláusula de patente) | North America (USPTO) | Servidor MCP sobre los datos del USPTO |
+| PatentAgentBench | [patsnap/PatentAgentBench](https://github.com/patsnap/PatentAgentBench) | 81 | MIT (1.064 B) | APAC (PatSnap) | **Banco de pruebas**: 8 tareas profesionales de patentes para agentes LLM, con datasets y rúbricas |
+| KR_PATENT_SKILL | [lsj4232/KR_PATENT_SKILL](https://github.com/lsj4232/KR_PATENT_SKILL) | 74 | MIT | APAC (KR — «Korean patent drafting» escrito en el README) | 24 skills componibles para la práctica del **변리사** (agente de patentes coreano), hasta la salida `docx` |
+| patentExaminator | [wukun2005-gif/patentExaminator](https://github.com/wukun2005-gif/patentExaminator) | 10 | MIT | APAC (CN) | Asiste el **examen sustantivo**: busca documentos de contraste y redacta la opinión de examen |
+| marca-inpi-adv-os | [luissbroggio/marca-inpi-adv-os-marketplace](https://github.com/luissbroggio/marca-inpi-adv-os-marketplace) | 5 | NOASSERTION ⚠️ | **LATAM** (BR — «Direito Marcário, marcas/INPI» en portugués) | Plugin de 37 skills de derecho marcario brasileño ante el **INPI** |
+| epo-ops-mcp-server | [JIBSN/epo-ops-mcp-server](https://github.com/JIBSN/epo-ops-mcp-server) | 4 | Apache-2.0 (11.357 B / `c71d239df917`, **§3 presente**) | Sin afiliación escrita ⇒ **no atribuida** | MCP sobre los Open Patent Services del EPO |
+| espacenet-cli | [Awakeniing/espacenet-cli](https://github.com/Awakeniing/espacenet-cli) | 3 | Apache-2.0 (11.357 B / `0cff1a8ac2a3`, **§3 presente**) | **APAC** (HKUDS citado en el README, en chino) — **apunta a EMEA** | CLI «agent-first» de Espacenet (EPO): búsqueda, reivindicaciones, familia, estado legal, PDF |
+| espacenet-mcp | [jjdejong/espacenet-mcp](https://github.com/jjdejong/espacenet-mcp) | 0 | MIT (1.056 B) | Sin afiliación escrita ⇒ **no atribuida** | Servidor MCP de datos de patentes de Espacenet |
+
+### 🥇🥇 EL HALLAZGO, Y REFUTA MI PROPIA PREDICCIÓN PRINCIPAL: **LA CLASE DOMINANTE NO CONSUME EL TEXTO, FABRICA LA EXCLUSIVIDAD**
+
+`52-P1` selló que ganaría **(L3), el ecosistema del permiso**. Lo que mide el censo es otra cosa,
+y **no estaba en ninguna de las tres hipótesis de §365**:
+
+- **La fila 1 absoluta del plano tiene 14.411★ y es un redactor de solicitudes**, no un lector de
+  patentes. Con `paper2patent` (790★), `PatentWriterAgent` (584★), `oh-my-patent` (125★),
+  `Claude-Patent-Creator` (230★), `china-patent-figure-skill` (103★), `KR_PATENT_SKILL` (74★) y
+  `patentExaminator` (10★), **la redacción/adquisición suma ~16.200★** de las 21.549★ del plano
+  leído: **el 75 %**.
+- **(L3), el ecosistema del permiso, EXISTE y es DIMINUTO**: `twitter/innovators-patent-agreement`
+  (931★) y `CeceFat/ukipo-lex` (0★). **Dos repos.**
+
+🥇 **LA LEY, y es la cuarta forma: (L4) EL ECOSISTEMA DE LA ADQUISICIÓN.** Donde el derecho se
+retiene **por ley y a cambio de publicar**, el software abierto no pelea la restricción (L1), ni
+la ignora (L2), ni se dedica a declararla (L3): **se dedica a ayudar al usuario a OBTENERLA.**
+Es la primera clase de la flota que **se pone del lado de la exclusividad** en vez de rodearla.
+
+### 🔴 La trampa de censo de este plano, y esta vez la fabricó mi propio instrumento
+
+`patente in:name` = **1.197**, y la cabeza por estrellas **NO es de patentes**: `QuizPatenteB`
+(33★) es un test de **permiso de conducir italiano**, y `patentes-chile`, `patente-chilena-dv`,
+`LocalizadorPatentes`, `patentes_cl` y `jquery.patente-chilena` son **matrículas de coche**.
+🔴 **`patente` es un homógrafo romance TRIPLE** —patente de invención · permiso de conducir (IT) ·
+matrícula (CL/AR)— y es exactamente el fallo que §365 rama (g) dejó anotado con `domotica` (#234).
+**Se leyeron las filas; 5 de las 20 se descartaron por LECTURA, no por heurística.**

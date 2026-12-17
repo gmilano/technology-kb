@@ -5931,3 +5931,101 @@ industrias, y han venido rotas **dos pases seguidos** — una vez la regla, otra
 | MIT-cuerpo | `1.020 B / fe2a9817987f` | Colapso total + quitar copyright + quitar título | `eclipse-basyx/basyx-java-server-sdk@main` (1.025 B) |
 | MIT-con-título | `1.032 B / 7c9b48b52dec` | Colapso total + quitar copyright, **conservando** el título | `zwave-js/zwave-js@master` (1.071 B) — **nuevo en el pase 51** |
 | GPL-3.0 | `34.283 B / 972a178adada` | Colapsar **todo** el espacio en blanco | `uncefact/spec-untp@main` (35.149 B) |
+
+## Pase 52 (2026-12-17) — recetas del plano de **la patente publicada**: piezas nombradas, licencia por bytes y **dónde la concesión de patente se pierde sin que nadie avise**
+
+### `P52-1` — Vigilancia de patentes para un cliente, **entregable cerrado y con defensa de patente**
+
+**Problema.** Un cliente industrial quiere vigilar publicaciones en su campo en EE. UU. y Europa,
+y quiere el entregable **cerrado** y sin riesgo de patente.
+
+**Piezas, con licencia leída en bytes:**
+1. **Datos EE. UU.** → [`google/patents-public-data`](https://github.com/google/patents-public-data)
+   (694★, **Apache-2.0** 11.359 B, **§3 presente**) sobre BigQuery. **No** `PatentsView-DB`
+   (GPL-3.0) dentro del producto.
+2. **Datos Europa** → [`ip-tools/python-epo-ops-client`](https://github.com/ip-tools/python-epo-ops-client)
+   (199★, **Apache-2.0** 10.173 B, §3 presente) contra **EPO OPS**.
+3. **Similitud semántica** → [`AI-Growth-Lab/PatentSBERTa`](https://github.com/AI-Growth-Lab/PatentSBERTa)
+   ⚠️ **la API dice MIT y no hay bytes en 7 nombres** ⇒ **pedir aclaración por escrito antes de
+   redistribuir**, o sustituir por embeddings propios.
+4. **Capa agéntica** → [`patsnap/patent-literature-search-mcp`](https://github.com/patsnap/patent-literature-search-mcp)
+   (90★, Apache-2.0 11.357 B / `c71d239df917`, §3) como MCP multi-oficina.
+5. **Medición** → [`patsnap/PatentAgentBench`](https://github.com/patsnap/PatentAgentBench)
+   (81★, MIT 1.064 B) para demostrar que el agente mejora, con rúbrica.
+
+**Cableado.** `epo-ops-client` + BigQuery → normalizar a un esquema común (el de `PatentsView-DB`
+sirve **como referencia de diseño**, que no es derivar código) → embeddings → el MCP expone
+`buscar_familia`, `estado_legal`, `arte_previo` al agente → `PatentAgentBench` fija la línea base.
+
+🔴 **Dónde se pierde la concesión sin que nadie avise:** si se sustituye el cliente del EPO por
+uno **MIT**, el producto sigue siendo permisivo **y pierde la defensa de patente del §3**. En este
+plano **esa sustitución no es neutral**, y es exactamente la que un equipo hace sin pensarlo.
+
+### `P52-2` — Adaptador INPI para un encargo LATAM: **el hueco medido de la región**
+
+**Problema.** El plano LATAM tiene **4 artefactos, 18★ y CERO concesiones legibles**: raspadores
+del INPI brasileño que se rompen con el sitio y no se pueden redistribuir.
+
+**Receta.** Tomar [`parkerhancock/patent_client`](https://github.com/parkerhancock/patent_client)
+como **capa de abstracción multi-oficina** ⚠️ (**NOASSERTION**: usar sí, redistribuir no hasta
+aclarar) y **escribir el adaptador del INPI como módulo propio y con licencia propia**, mirando
+`crawler-inpi` e `inpi-web-scraper` **como documentación del formato, no como código a copiar** —
+porque sin licencia **no hay derecho a copiarlos**.
+
+📌 **Es el entregable con mejor relación valor/esfuerzo del pase:** el hueco está medido, nadie lo
+cubre con licencia, y el cliente regional lo necesita.
+
+### `P52-3` — Asistente de redacción de solicitudes **sin contaminar el servicio**
+
+**Problema.** El 75 % de las estrellas del plano está en redacción, y la pieza más visible de esa
+clase es **AGPL-3.0**.
+
+**Receta.** Base: [`handsomestWei/patent-disclosure-skill`](https://github.com/handsomestWei/patent-disclosure-skill)
+(14.411★, **MIT** 1.070 B) u [`illusionaireal/oh-my-patent`](https://github.com/illusionaireal/oh-my-patent)
+(125★, MIT). Para Corea, [`lsj4232/KR_PATENT_SKILL`](https://github.com/lsj4232/KR_PATENT_SKILL)
+(74★, MIT). Figuras conformes desde CAD: [`PisenAILab/china-patent-figure-skill`](https://github.com/PisenAILab/china-patent-figure-skill)
+(103★, MIT).
+🔴 **NO** [`ninehills/PatentWriterAgent`](https://github.com/ninehills/PatentWriterAgent)
+(584★, **AGPL-3.0**) si el entregable se ofrece **como servicio**: la AGPL alcanza al servicio, no
+sólo al binario.
+
+## Receta 122 — **Decidir si un plano dará sustrato abierto cuando el texto ya es público: la prueba del CANAL DE MÁQUINA**
+
+**Para qué.** `travel` p76 preguntó si la norma obliga a **EMITIR** o sólo a **REPORTAR**. El pase
+51 corrigió el foco al **receptor**: ¿puede obtener lícitamente el texto en claro? **Este plano
+rompe las dos**, porque el texto de una patente es **público, gratuito y en claro en las cuatro
+regiones a la vez** — y el ecosistema es **distinto en cada una**. Luego el texto **no puede ser
+la variable**.
+
+**La prueba, en tres preguntas, por región y nunca promediada:**
+1. **¿La oficina publica VOLCADO MASIVO?** → el ecosistema construye **bases de datos**
+   (North America: `PatentsView-DB`, `patents-public-data`).
+2. **¿Publica una API lícita?** → construye **clientes** (EMEA: `epo-ops`, OPS del EPO).
+3. **¿No publica ninguna de las dos?** → **raspa** (LATAM: `crawler-inpi`) **o se va a otra cosa
+   enteramente** (APAC: redactar solicitudes, el 75 % de las estrellas).
+
+📌 **La ley: lo que predice la FORMA del ecosistema abierto no es el derecho sobre el texto, es el
+CANAL DE MÁQUINA que el titular del registro ofrece.** El derecho explica si se puede *usar*; el
+canal explica **qué se construye**.
+
+## Receta 123 — **Comprobar una concesión de patente antes de prometerla a un cliente**
+
+**Para qué.** Porque «MIT o Apache, lo que sea, son permisivas» es falso en cuanto el entregable
+toca una invención — y esta KB lo ha escrito junto durante 51 pases (`patent grant`: **0**
+aciertos).
+
+1. **Pide `default_branch` SIEMPRE antes de leer bytes.** `cverluise/patentcity` vive en
+   `nightly`: leer `main` da un falso «sin licencia», que es el error **permisivo**.
+2. **Lee el fichero, no la etiqueta.** `grep -ci 'grant of patent license'`: Apache-2.0 **7/7**,
+   MIT **0/8**.
+3. **Si hay `LICENSE-MIT` y `LICENSE-APACHE`, es DUAL y elige el receptor.** Mira el manifiesto
+   (`Cargo.toml`: `license = "MIT OR Apache-2.0"`). **Parar en el primer fichero produce una
+   acusación falsa** — pasó en este pase y lo evitó el segundo locus.
+4. **Antes de acusar, lee el byte divergente.** Dos Apache de **11.357 B** con hashes distintos
+   difieren en **27 bytes del APÉNDICE**, que no forma parte de la concesión: **0 anomalías**.
+5. **Una palabra no es una cláusula.** El MIT de `patent-dev/epo-ops` contiene `patent` **porque
+   el titular se llama `patent.dev`**. 🔴 **El único contraejemplo de la medición lo fabricó el
+   propio `grep`.**
+6. **Publica ancla + regla + fichero de control** (obligación 18): **11.357 B /
+   `sha256 c71d239df917`**, bytes crudos sin normalizar, controles
+   `patsnap/patent-literature-search-mcp` y `JIBSN/epo-ops-mcp-server`.
