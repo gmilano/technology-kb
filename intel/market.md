@@ -1970,6 +1970,31 @@ lo es— sino como control de proveedor.**
   integrado y auditable** — y **la revocación es precisamente lo que un sistema auditable tendría
   que poder demostrar.**
 
+### Actualización del pase 57 (2026-12-19) — **North America en el plano del registro del AI Act: la región no está obligada, escribe el MODELO DE EXPEDIENTE y no escribe el RELOJ**
+
+**Medición del pase.** NA no tiene deber de registro de IA comparable: `colorado ai act in:name` = **1**,
+`ai rmf in:name` = **109**, `nist ai in:name` = **137**. Lo que la región sí pone es el **modelo del
+expediente**: [`usnistgov/oscal`](https://github.com/usnistgov/oscal) **992★**, licencia leída del
+fichero (`LICENSE.md`, 5.255 B) = **dominio público mundial**, y
+[`ComplianceAsCode/content`](https://github.com/ComplianceAsCode/content) **2.880★**, **BSD-3-Clause**
+leída del fichero (`LICENSE`, 1.553 B, Red Hat), con push el **2026-12-19**.
+⚠️ **OSCAL se usa aquí como regla de medida de clase, no se reabre como plano** (prohibido como tema
+desde el pase 52).
+
+🥇 **Lo que esto significa para un encargo NA: aquí el art. 19 europeo se vende como ARQUITECTURA, no
+como cumplimiento.** La región tiene la maquinaria de catálogo y perfil ya operativa en sector
+público, y **no tiene el reloj** (§410 de `intel/trends.md`): `legal-hold in:name` **57** con cabeza
+**7★** y ésa es **source-available, no abierta**.
+⇒ **La oportunidad NA es construir el reloj exigible sobre primitivas que la región ya domina (Object
+Lock, WORM, anclaje) y empaquetarlo en el formato de expediente que su propio sector público ya exige.**
+
+**Regulación, con su clase de fuente.** Sin ley federal unificada; los estados son *"the primary
+architects of U.S. AI regulation"* y una orden ejecutiva busca **sobreescribir medidas estatales**
+(análisis de despacho, **no texto primario**). Canadá: resumen de consulta de **febrero de 2026** que
+prioriza un enfoque basado en riesgo (AIDA sigue siendo **propuesta**). Dentons: **pocas
+organizaciones tienen un sistema de gestión de IA integrado y AUDITABLE** — ⚠️ **encuesta de
+despacho, no cifra oficial** — y **un expediente auditable es exactamente lo que el art. 12 exigirá**.
+
 ### EMEA
 
 > **Actualización del pase 10 (2026-11-23).**
@@ -4106,6 +4131,34 @@ expediente del art. 11 queda mucho más barato de producir si los artefactos ya 
   revocación acotada es exactamente eso**, y en EMEA llegará a auditoría antes que en ninguna otra
   región.
 
+### Actualización del pase 57 (2026-12-19) — **EMEA en el plano del registro del AI Act: la región pone la REGLA por sexto pase seguido, y este pase la regla SE MOVIÓ 16 MESES**
+
+🥇🥇🥇 **El hallazgo regional del pase, y corrige la nominación heredada.** El **Digital Omnibus on
+AI** —citado como **Reglamento (UE) 2026/1744, en vigor el 2026-07-27**— **aplazó** las obligaciones
+de alto riesgo: **anexo III del 2026-08-02 al 2027-12-02** y **anexo I del 2027-08-02 al 2028-08-02**.
+Los arts. **12** (registro por diseño), **19** (conservación por el proveedor, **mínimo seis meses**)
+y **26(6)** (misma carga para el implantador) **siguen intactos en sustancia y todavía no son
+aplicables**. Lo que **no** se movió: el art. 50 y dos prohibiciones nuevas del art. 5 que entran
+**este diciembre**.
+🔴🔴 **`G57-1` — NINGUNA de estas fechas se leyó en el Diario Oficial: `eur-lex.europa.eu` y
+`artificialintelligenceact.eu` están BLOQUEADOS desde esta sesión (403 del proxy).** Todas salen de
+notas de despacho y de proveedor. **Se publican con su clase y no como hecho primario.**
+
+**Y la consecuencia medible: el mercado sigue al RELOJ, no al TEXTO.** El plano tiene **665
+repositorios** (`eu-ai-act in:name`) que **leen** el reglamento —RAG, MCP, listas, clasificadores— y
+**uno solo** que lo **ejecuta** escribiendo registro con plazo
+([`systima-ai/aiact-audit-log`](https://github.com/systima-ai/aiact-audit-log), **MIT**, 9★).
+**Siete de las ocho filas del plano razonan SOBRE la ley; una escribe un log.**
+⚠️ Y la pieza más estrellada del articulado,
+[`SonnyLabs/EU_AI_ACT_MCP`](https://github.com/SonnyLabs/EU_AI_ACT_MCP) (**Apache-2.0**, 35★),
+**lleva 12 meses sin push**: sirve un calendario que cambió por debajo.
+
+**Adopción, cifras con su clase.** IDC: **~2/3** de las organizaciones EMEA en madurez temprana y
+**59 %** con algún proyecto de IA **discontinuado** (encuesta de **673** organizaciones, analista).
+Veeam: despliegues que avanzan **a costa del control y de la visibilidad** (proveedor). ⚠️ **Un
+despliegue sin registro conservable es exactamente eso, y en EMEA llegará a auditoría antes que en
+ninguna otra región — sólo que ahora llegará en diciembre de 2027, no en agosto de 2026.**
+
 ### APAC
 
 > **Actualización del pase 10 (2026-11-23) — el mapa regulatorio, por país y con fechas.**
@@ -6008,6 +6061,34 @@ metadatos** ⇒ **cota superior** (`G56-1`).
   escalando en toda la empresa; Confluent reporta **49 %** señalando infraestructura de datos en
   tiempo real insuficiente. ⚠️ **Y eso ÚLTIMO es la cota que importa para este plano: la revocación
   por lista exige consulta en tiempo real, y la mitad de la región dice no tenerla.**
+
+### Actualización del pase 57 (2026-12-19) — **APAC en el plano del registro del AI Act: es la única región con una ley de IA VINCULANTE Y EN VIGOR, y tiene DOS repositorios**
+
+**La asimetría que decide un encargo APAC.** Corea del Sur promulgó en **enero de 2026** su **Basic
+Act on AI**, descrito por fuentes de despacho como **la primera ley de IA integral y jurídicamente
+vinculante de la región**, con enfoque basado en riesgo — es decir: **mientras EMEA aplazaba su
+calendario a 2027, APAC tenía una norma APLICÁNDOSE**. **Censo del plano para esa ley:
+`ai basic act in:name` = **11** · `korea ai basic act in:name` = **2**.**
+⇒ 🥇 **La región con el deber más vigente del mundo tiene prácticamente cero utillaje abierto para
+cumplirlo.** No es un cero del instrumento: es el mismo patrón que §410 describe para el art. 19
+europeo, **con el agravante de que aquí la sanción ya puede caer.**
+
+**El resto del mapa regulatorio, con su clase de fuente** (todo de despacho y analista, **sin texto
+primario**): Latham & Watkins agrupa la región en **tres** enfoques —marcos vinculantes basados en
+riesgo (**Corea del Sur, Vietnam**), reglas dirigidas (**China**) y enfoque ligero—; **Singapur** se
+apoya en los principios **FEAT** en guía sectorial y marcos voluntarios, no en ley vinculante;
+**Japón** mantiene cumplimiento **voluntario**; **China** opera el marco más restrictivo sobre tres
+leyes fundacionales.
+🔴 **Hueco declarado (`G57-3`): no se buscó en chino, coreano ni japonés.** Dado que §415 demuestra
+que el campo `in:name` **no admite no-ASCII**, un censo en esas escrituras **sería estructuralmente
+cero y no mediría nada**: el hueco **no es subsanable con este instrumento**, y se declara como
+límite, no como pendiente.
+
+**Adopción.** Forrester: **Singapur, Australia, Nueva Zelanda y Corea del Sur** por delante de la
+mayoría de países de NA y Europa en adopción empresarial. KPMG: **26 %** escalando en toda la
+empresa; Confluent: **49 %** señala infraestructura de datos en tiempo real insuficiente (proveedor).
+⚠️ **Esa última es la cota que importa aquí: un registro probatorio con plazo exige almacén duradero
+y consultable, y la mitad de la región declara no tener la base.**
 
 ### LATAM
 
@@ -8220,6 +8301,49 @@ denominador de "aplicaciones", no de infraestructura.**
 competencia local y SIN obligación que la empuje.** Se construye con el substrato permisivo global
 (`keycloak`, `openbao`, `spire`) **sin que exista una pieza regional que haya que respetar ni
 integrar** — lo que es a la vez la oportunidad y la razón de que nadie la haya tomado.
+
+### Actualización del pase 57 (2026-12-19) — **LATAM en el plano del registro: NO ES CERO, y es la SEXTA subestimación consecutiva de su capa estatutaria — la cometió quien conocía el aviso**
+
+🔴 **`57-P4` predijo LATAM = 0 con ≥ 5 consultas. Medido con seis: FALLA.**
+`ley 21719 in:name` **30** · `ia responsable in:name` **53** · `ley ia in:name` **43** ·
+`lgpd ia in:name` **17** · `pl 2338 in:name` **5** · `marco legal ia in:name` **2**.
+**Y la muestra aguanta: de los 8 primeros de `ley 21719`, los 8 son genuinos**, incluidas **tres
+skills de agente escritas contra el articulado de una ley nacional**:
+[`hurricxne/skill-auditoria-ley-21719`](https://github.com/hurricxne/skill-auditoria-ley-21719)
+**MIT** (1.064 B / 168 pal.) · [`jago-gif/ley21719-opencode-skill`](https://github.com/jago-gif/ley21719-opencode-skill)
+**MIT** (1.065 B / 168 pal.) · [`bemtorres/Ley-21719-Toolkit`](https://github.com/bemtorres/Ley-21719-Toolkit)
+🔴 **SIN FICHERO DE LICENCIA**.
+
+⚠️ **Cota honesta que impide inflar el hallazgo: la Ley 21.719 chilena es de PROTECCIÓN DE DATOS, no
+de IA.** Lo que LATAM aporta a **este** plano no es herramienta del AI Act, sino **la costumbre ya
+instalada de escribir utillaje de agente contra el articulado de una ley nacional** — que es
+exactamente la habilidad que el art. 12 va a necesitar. **Eso es transferible; el contenido no.**
+
+🥇🥇 **Y el hallazgo de licencia con consecuencia contractual.** La cabeza de `ia responsable` es
+[`EL-BID/Manual-IA-Responsable`](https://github.com/EL-BID/Manual-IA-Responsable) (**4★**), del
+**propio Banco Interamericano de Desarrollo**. La API dice `NOASSERTION`; el fichero
+(`LICENSE.md`, **15.309 B**) dice **"IDB Open-Source Software License, Effective: December 2025"** —
+**una licencia PROPIA, no estándar**. Leída por sus verbos:
+- **Concede** *"a non-exclusive, worldwide, royalty-free license to reproduce, distribute, publicly
+  perform, lend and make available to the public, and modify"* 🟢
+- **Pero el derivado queda sujeto a los MISMOS términos** (*"any future releases shall be subject to
+  the same terms and conditions of this License"*) ⇒ **reciprocidad**, no permisiva.
+- 🔴 **Y §10.2 impone INDEMNIZACIÓN DEL USUARIO AL BID**: el usuario *"will assume the defense of any
+  such indemnifiable claim at its own cost and expense"*.
+⇒ 📌 **Ésa es la cláusula que cambia una propuesta, y no aparece en ningún listado de "open source
+LATAM": un integrador que reempaquete este material para un cliente asume la defensa jurídica del
+BID.** **No es OSI, y la reciprocidad y la indemnidad se escriben en el contrato antes de usarlo.**
+
+🔎 **Mina `#253` del pase: los tokens NUMÉRICOS filtran.** `pl 2338 in:name` da **5** y **sólo 2 son
+genuinos** (`simulador-pl2338`, `radar-pl-2338`, sobre el proyecto de ley brasileño de IA); los otros
+tres son `bigboiPlayz2338`, `pleasant-celery-23383` y un anuncio inmobiliario con `2338` dentro.
+
+**Contexto regulatorio, con su clase.** RSM (**2026**): más de **dos tercios** de los adoptantes
+planean escalar en 12 meses, pero **menos de 1 de cada 5** declara marco formal de gobernanza de IA
+(encuesta de consultora). IBA: la región **sigue el modelo de la UE**. Baker McKenzie: **ningún país
+tiene aún un régimen de IA plenamente maduro y armonizado**. ⚠️ **Fuentes en conflicto sobre la fecha
+de la Ley 21.719, REGISTRADA Y NO PROMEDIADA: la IAPP la sitúa con plazos hacia finales de mayo de
+2026 y otras fuentes en diciembre de 2026. No se resuelve desde aquí.**
 
 ## Posicionamiento Globant
 
@@ -10730,3 +10854,64 @@ no asumirlo para la siguiente KB.
 
 ⚠️ **La última fila es la más citable y la más frágil del pase: se publica con su clase, y no se
 convierte en "el 93 % de la industria".**
+
+### Huecos declarados del pase 57 (`G57-1` … `G57-5`)
+
+- **`G57-1` — ninguna fecha legal de este pase es primaria.** `eur-lex.europa.eu` y
+  `artificialintelligenceact.eu` **bloqueados** (403 del proxy), como ya lo estaban `arxiv.org` y
+  `datatracker.ietf.org`. Unidad: fecha. Denominador: **0 de 5** fechas del Digital Omnibus leídas en
+  el Diario Oficial. Signo del error: **desconocido**; las fuentes secundarias **concuerdan entre sí**,
+  lo que reduce la varianza pero **no el sesgo común**.
+- **`G57-2` — la localización del dueño es INMEDIBLE desde este entorno.** `repos/{owner}/{repo}` y
+  `users/{login}` están bloqueados por el alcance de la sesión. ⇒ **La atribución regional de este
+  pase descansa en EL ESTATUTO QUE CADA REPOSITORIO PERSIGUE, no en la geografía del dueño.**
+  Unidad: repositorio. Denominador: **0 de 8** filas con país verificado. Signo: **desconocido**.
+- **`G57-3` — no se buscó en chino, coreano ni japonés** (§APAC). Y es **no subsanable con este
+  instrumento**, porque `in:name` no admite no-ASCII (§415): un censo en esas escrituras daría cero
+  estructural. Denominador: **3 lenguas de 3**. Signo: **negativo** (subestima APAC).
+- **`G57-4` — el reparto de licencias del plano normativo se midió sobre 8 filas, no sobre las 665.**
+  Unidad: repositorio. Denominador: **8 de 665 = 1,2 %**. Signo: **la cabeza SOBREESTIMA la higiene de
+  la cola** (6 de 8 con fichero de licencia frente a una cola donde `NONE` domina la muestra de 12).
+- **`G57-5` — el reloj del art. 19 se evaluó LEYENDO la documentación de `aiact-audit-log`, no
+  ejecutándolo.** Unidad: artefacto. Denominador: **0 de 1 ejecutados**. Signo: **desconocido**, y es
+  el hueco que más me gustaría cerrar: el comportamiento por defecto de Object Lock **se afirma desde
+  el README**, no desde una ejecución (ver §417 sobre por qué no se reintentó).
+
+### Puntero regional del pase 57 — **MEDIDO EN CÓDIGO, no heredado**
+
+Bloque único `## Opportunities by region` en la **línea 204**, aseverado **ÚNICO como línea completa**.
+Las cuatro regiones, caminando hacia arriba hasta su `###`, **medidas DESPUÉS de insertar los cuatro
+empalmes de este pase** (que es lo que medirá quien lea el fichero ya commiteado):
+**North America 206 · EMEA 1998 · APAC 4162 · LATAM 6093**, y el bloque cierra en **8348**
+(`## Posicionamiento Globant`).
+⚠️ **Estas cinco cifras se CORRIGIERON tras medirlas: al redactar el empalme escribí 206/2001/4165/6096
+y cierre 8341 —estimadas sumando líneas— y la medición real dio 206/1998/4162/6093 y cierre 8348,
+con desvíos de +3/+3/+3/−7. Se deja constancia del error y de su corrección en vez de publicar la
+estimación.** Es la quinta vez en esta KB que el puntero regional se desvía, y la primera en que el
+desvío lo comete —y lo caza— el mismo pase. **Censo de empalmes 1/1/1/1, insertados DE ABAJO ARRIBA.**
+⚠️ **`technology` tiene CUATRO regiones y NO tiene bloque `Global`** — tercera KB seguida igual, y
+aun así **no se asume para la siguiente: se mide.**
+🔴 **El puntero del pase 56 declaraba `EMEA 1973 · APAC 4109 · LATAM 6012` y cerraba en `8224`, y esas
+cifras eran las CORRECTAS para el fichero tal como quedó.** Se verificaron hoy en código antes de
+tocar nada: **4 de 4 exactas.** **Primer pase de esta KB en que el puntero heredado NO estaba
+desviado** — se dice, porque el 80 de `travel` cazó al suyo con 44–66 líneas de desvío y el aviso
+"MIDE, NO HEREDES" sigue valiendo: **hoy midió y hoy coincidió.**
+
+### Tamaño de mercado — las cifras de este pase, cada una con su clase de fuente
+
+| Cifra | Valor | Clase de fuente |
+|---|---|---|
+| Aplazamiento anexo III del AI Act | **2026-08-02 → 2027-12-02** | 🔴 **Despacho/proveedor; EUR-Lex BLOQUEADO** |
+| Aplazamiento anexo I del AI Act | **2027-08-02 → 2028-08-02** | 🔴 **Despacho/proveedor; EUR-Lex BLOQUEADO** |
+| Suelo de conservación del art. 19 | **6 meses** | 🔴 Secundaria concordante (no primaria) |
+| Organizaciones EMEA en madurez temprana | **~2/3** | Analista (IDC, n=673) |
+| Proyectos de IA discontinuados en EMEA | **59 %** | Analista (IDC, n=673) |
+| APAC escalando en toda la empresa | **26 %** | Encuesta (KPMG) |
+| APAC con datos en tiempo real insuficientes | **49 %** | Proveedor (Confluent) |
+| Adoptantes LATAM que planean escalar en 12 meses | **> 2/3** | Consultora (RSM 2026) |
+| Organizaciones LATAM con gobernanza formal de IA | **< 1 de cada 5** | Consultora (RSM 2026) |
+| Estrellas del substrato de observabilidad que son copyleft de red | **76,8 %** | 🟢 **Medición propia 2026-12-19** |
+| Repos que LEEN el AI Act frente a los que lo ESCRIBEN | **665 / 1** | 🟢 **Medición propia 2026-12-19** |
+
+⚠️ **Las dos últimas filas son las únicas de medición propia y las únicas reproducibles con la
+consulta al lado. Las nueve primeras son de terceros y no se promedian entre sí.**

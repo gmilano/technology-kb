@@ -4,6 +4,97 @@ region: Global
 updated: 2026-12-19
 ---
 
+## 2026-12-19 (pase 57) — **el censo operativo da 34.848 y el normativo 665: factor 52,4× — por debajo del >=100x que selle, y el cociente NO ERA EXPRESABLE porque mi propio sobre nombro dos SENTIDOS en vez de dos CONSULTAS**
+
+**Censo del plano, cada cifra con su consulta** (obligacion 59):
+`logging in:name` **34.848** · `log in:name` **1.694.271** · `logger in:name` **87.626** ·
+`observability in:name` **20.838** · `tracing in:name` **22.282** · `audit log in:name` **3.884** ·
+`audit-trail in:name` **1.186** · `retention in:name` **20.694** · `log-retention in:name` **171** ·
+`compliance log in:name` **109** · `tamper-evident in:name` **177** · `immutable-log in:name` **49** ·
+`legal-hold in:name` **57** · `worm-storage in:name` **3** · `eu-ai-act in:name` **665** ·
+`ai act log in:name` **22** · `ai act logging in:name` **0**.
+
+🔴 **`57-P1` NO SE PUEDE PUNTUAR, Y EL MOTIVO ES MIO.** Selle *"el sentido normativo es >= 100x menor
+que el operativo"* nombrando **dos sentidos**, no dos consultas. Segun cual se opere:
+
+| Operacionalizacion | Cociente | Veredicto |
+|---|---|---|
+| `logging` 34.848 / `eu-ai-act` **665** | **52,4×** | 🔴 **FALLA** el >= 100× |
+| `logging` 34.848 / `ai act log` **22** | **1.584×** | ✅ cumple |
+| `logging` 34.848 / normativos genuinos (**1–9**) | **~3.900–34.800×** | ✅ cumple de sobra |
+
+⇒ 📌 **Nace la obligacion 63: UN COCIENTE SELLADO NOMBRA LAS DOS CADENAS DE CONSULTA, no los dos
+sentidos.** El pase 49 ya enseño *"comprueba la unidad antes de sellar un cociente"* y numerador y
+denominador aqui **si** compartian unidad (repositorios). **El defecto no era la unidad: era que el
+numerador admitia tres operacionalizaciones legitimas con tres veredictos distintos.** Es la misma
+leccion un piso mas abajo, y se publica como fallo propio.
+
+### Licencias del substrato — **`57-P3` ACIERTA EN LOS TRES CAJONES, al reves que el pase 56**
+
+| Repo | API | **Fichero leido** | ★ | Veredicto |
+|---|---|---|---|---|
+| [elastic/elasticsearch](https://github.com/elastic/elasticsearch) | `NOASSERTION` | **669 B: triple licencia AGPL-3.0-only + SSPL-1 + Elastic-2.0** | 79.605 | 🟢 **ABIERTO por la via AGPL** (existe opcion OSI) |
+| [grafana/grafana](https://github.com/grafana/grafana) | `AGPL-3.0` | **AGPL-3.0** (34.523 B / 5.535 pal.) | 78.620 | Copyleft fuerte de red |
+| [grafana/loki](https://github.com/grafana/loki) | `AGPL-3.0` | **AGPL-3.0** (34.523 B, byte a byte igual) | 29.623 | Copyleft fuerte de red |
+| [openobserve/openobserve](https://github.com/openobserve/openobserve) | `AGPL-3.0` | **AGPL-3.0** (34.523 B) | 23.458 | Copyleft fuerte de red |
+| [vectordotdev/vector](https://github.com/vectordotdev/vector) | `MPL-2.0` | **MPL-2.0** (15.922 B) | 23.141 | Copyleft debil por fichero |
+| [open-telemetry/opentelemetry-collector](https://github.com/open-telemetry/opentelemetry-collector) | `Apache-2.0` | **Apache-2.0** (11.358 B / 1.581 pal.) | 7.893 | 🟢 Permisiva |
+| [fluent/fluentd](https://github.com/fluent/fluentd) | `Apache-2.0` | **Apache-2.0** (11.351 B / 1.579 pal.) | 13.646 | 🟢 Permisiva |
+
+**Permisivas: 2 de 7 = 28,6 %** (predije **< 80 %** ✅) · **AGPL: 3 de 7** (predije ≥ 1 ✅) ·
+**no-OSI: 1** (`mattermost-plugin-legal-hold`, abajo ✅).
+⚠️ **Correccion de mi propia prediccion:** di por hecho que el no-OSI seria Elastic, y **Elastic SI
+es abierto** desde que reinstauro la AGPL. El no-OSI estaba **en otro sitio y en peor sitio**.
+🥇 **LA FRASE QUE CAMBIA UN ENCARGO: el 73,1 % de las estrellas del substrato de observabilidad es
+copyleft de RED. Un registro del art. 19 montado sobre Grafana/Loki hereda reciprocidad AGPL sobre
+el artefacto de CUMPLIMIENTO**, que es exactamente el que el cliente querra mantener cerrado.
+
+### 🥇🥇🥇 La misma señal `NOASSERTION`, dos veredictos OPUESTOS, **dentro de UN SOLO plano**
+
+[`mattermost/mattermost-plugin-legal-hold`](https://github.com/mattermost/mattermost-plugin-legal-hold)
+es la **cabeza de `legal-hold in:name`** (7★ sobre 57 repos) y su fichero dice
+**"The Mattermost Source Available License"**, con el verbo en imperativo prohibitivo:
+🔴 **"it is forbidden to copy, merge, publish, distribute, sublicense, and/or sell the Software"**, y
+uso en produccion **solo** con *"a valid Mattermost Enterprise for the correct number of Registered
+Authorized Users"*. ⇒ **NO ES CODIGO ABIERTO.**
+⇒ 📌 **Cuarto y quinto caso de la ley del VERBO de `travel` 80, y el par mas limpio hasta hoy porque
+los dos viven en el MISMO plano:** `elasticsearch` dice `NOASSERTION` y **concede** (triple licencia
+con salida AGPL); `mattermost-plugin-legal-hold` dice `NOASSERTION` y **prohibe**. **Confirma `56-L1`
+con evidencia nueva: `NOASSERTION` es un puntero a "leelo", nunca un signo.**
+🔴 **Y la consecuencia operativa es la peor posible para esta KB: la UNICA pieza que implementa la
+retencion legal — el acto que el art. 19 exige — es la que Globant NO puede construir encima.**
+
+### Censo del ancla MIT bajo **mi** normalizador (`tr -s '[:space:]' '\n' | grep -c .`)
+
+**168 palabras en 4 de 6 ficheros**, sobre **cuatro tamaños crudos distintos** (1.064 · 1.065 ·
+1.068 · 1.071 B): `aiact-audit-log` 1.064/168 · `skill-auditoria-ley-21719` 1.064/168 ·
+`ley21719-opencode-skill` 1.065/168 · `mcp-eu-ai-act` 1.065/168 · `EU-AI-Act-Toolkit` 1.071/**169** ·
+`eu-ai-act-legal-rag-prototype` 1.068/**169**.
+⇒ 📌 **`80-L4` confirmado en una industria mas: la constante es propiedad del PAR (licencia,
+normalizador).** `travel` midio **165** con el suyo; yo mido **168** con el mio, **sobre ficheros MIT
+igual de canonicos**. **Las dos desviaciones son de +1 palabra y se diagnostican por magnitud
+(`80-L3`): el nombre del titular ocupa un token mas** (*"Chen Junyan"*, *"Artem Nazarko"* frente a
+*"Systima"*, *"Bigcode"*). **Magnitud +1 = cosmetico; el +163 de `LetsFG` en `travel` era texto
+añadido. La magnitud sigue adelantando la especie.**
+
+🔎 **MINAS, serie LOCAL corregida.** 🔴 **`rotation.json` declaraba `technology` = 241 y era FALSO:
+los marcadores #242–#248 los gasto el pase 53** (`repos/trending.md:190–201`, controles
+`#247 delegacionagentica53` y `#248 attestixcontrol53`). **Los pases 54, 55 y 56 leyeron 241 y el 56
+declaro en su sobre que usaria "#242 en adelante": tres pases arrastraron un contador desfasado.**
+Uso **#249–#254** y **guardo el valor real al cerrar**.
+**#249 `act`**: raiz de `action`/`actual`/`active`/`actors` ⇒ **BARRADA desnuda, solo con guion.**
+**#250 `registro`** (52.135): **TRIPLEMENTE polisemica y encima cruza lengua** — la cabeza es
+`githubpages.registro.br` (registro de dominios), `registro_elettronico` (**italiano**, boletin
+escolar), `Login-y-registro` (alta de usuario), `bradesco-boleto-registro` (banca): **CERO de los 8
+primeros significa *log*.** **#251 `retention`** (20.694): dominada por *retencion de clientes* y
+*retencion de datos*, nunca por plazo legal. **#252 `legal-hold`** limpia pero minuscula (57).
+**#253 `pl 2338`**: 🔴 **los tokens NUMERICOS filtran** — 5 declarados, **2 genuinos**
+(`simulador-pl2338`, `radar-pl-2338`), y los otros 3 son `bigboiPlayz2338`, `pleasant-celery-23383`
+y un anuncio inmobiliario con `2338` dentro. **#254 `worm`**: 3 bajo `worm-storage`, pero desnuda
+colisiona con *gusano* (malware y biologia) ⇒ **nunca desnuda.**
+
+---
+
 ## 2026-12-19 (pase 56) — **el censo del plano da 12 bajo el término agéntico y 4.509 bajo el PKI: factor 375,8× — y el instrumento que falla esta semana es la ORTOGRAFÍA, que falla al revés de como la flota la venía aplicando**
 
 **Censo del plano, cada cifra con su consulta** (obligación 59): `agent revocation in:name` **12** ·

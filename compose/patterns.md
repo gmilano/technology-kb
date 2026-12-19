@@ -6389,3 +6389,75 @@ substrato (`spire`, `openbao`, `cerbos`, `ziti`, `keycloak`) es **80 % permisivo
 **¿existe un acto con NORMA VIVA y SIN MERCADO?** Candidato a medir, no a afirmar: las obligaciones
 de **registro y conservación de logs** del AI Act — obligatorias y sin apenas producto. **Se nombra
 como hipótesis falsable, no como hallazgo.**
+
+## Receta 132 — **Montar el registro del art. 19 del AI Act sin heredar copyleft de red en el expediente de cumplimiento**
+
+**Cuando se usa.** El cliente tiene (o tendra) un sistema de alto riesgo del anexo III y quiere el
+expediente de conservacion cerrado. **Plazo de aplicacion: 2027-12-02** segun fuentes secundarias
+(§408 de `intel/trends.md`; **no verificado en el Diario Oficial**, ver `G57-1`).
+
+**Piezas, todas medidas el 2026-12-19 con licencia leida del fichero:**
+
+1. **Emision + plazo** — [`systima-ai/aiact-audit-log`](https://github.com/systima-ai/aiact-audit-log)
+   **MIT** (1.064 B / 168 pal.), 9★. Da `retention.minimumDays = 180` y el middleware para AI SDK.
+2. **Recoleccion** — [`open-telemetry/opentelemetry-collector`](https://github.com/open-telemetry/opentelemetry-collector)
+   **Apache-2.0** (11.358 B), 7.893★, **o**
+   [`fluent/fluentd`](https://github.com/fluent/fluentd) **Apache-2.0** (11.351 B), 13.646★.
+3. **Almacen** — 🔴 **aqui esta la decision de licencia, no la de ingenieria.** `loki` (29.623★),
+   `grafana` (78.620★) y `openobserve` (23.458★) son **AGPL-3.0 leida del fichero**.
+   `elasticsearch` (79.605★) es **triple** y su opcion **AGPL-3.0-only** es la que rige por defecto.
+   **Ruta limpia:** almacen de objetos plano (el propio S3/MinIO que la pieza 1 ya usa) **sin** capa
+   AGPL encima, y consulta por el lector y la CLI que la pieza 1 trae.
+4. **Exigibilidad del plazo** — **S3 Object Lock en modo `COMPLIANCE`**, que **hay que encender a
+   mano** (`objectLock.enabled` viene en `false`).
+
+**Como se cablean.** El middleware de (1) envuelve las llamadas al modelo y escribe la entrada con
+su cadena SHA-256; (2) recoge la telemetria **operativa** por separado y **no se mezcla** con el
+registro probatorio; (1) escribe al bucket de (3) con el prefijo bloqueado por (4).
+
+🔴 **Lo que NO se promete, y se escribe en la propuesta:**
+- **La cadena SHA-256 por defecto NO es a prueba de manipulacion.** Lo dice el propio README:
+  *"tamper-evidence against corruption and casual modification, not tamper-proofing"*. Quien pueda
+  sobrescribir el prefijo **puede recalcular la cadena**. Para resistir al operador hacen falta
+  **HMAC con clave fuera del bucket**, **Object Lock COMPLIANCE** o **anclaje externo de la cabeza**.
+- **En almacenamiento de fichero no hay retencion exigible**: activar Object Lock **lanza
+  `ComplianceConfigError`**.
+- **Fijar la version ≥ 0.2.0.** Antes de esa, `objectLock` y `autoConfigureLifecycle` **se aceptaban
+  como configuracion y nunca se aplicaban**.
+- **Object Lock COMPLIANCE puede bloquear un borrado del art. 17 del RGPD.** El propio README lo
+  advierte. **Los seis meses del art. 19 y el derecho de supresion se resuelven en el diseño del
+  dato (seudonimizacion, particion por titular), no en el almacen.**
+- **Un panel Grafana sobre el expediente mete AGPL** en el artefacto que el cliente querra cerrado.
+
+**Verificacion antes de entregar:** corre `compose/pase57_reloj_de_conservacion_gate.py` sobre la
+configuracion real. Si devuelve **`DECLARADO`** en vez de **`EXIGIBLE`**, el expediente **no sostiene
+una inspeccion**, por mucho que el numero 180 este escrito en el fichero de configuracion.
+
+## Receta 133 — **Auditar en cuatro preguntas la promesa "tenemos trazabilidad para el AI Act" de un proveedor**
+
+Pensada para la primera reunion, antes de firmar. Las cuatro salen de mediciones de este pase.
+
+1. **"¿Vuestro plazo es declarado o exigible? ¿Quien puede borrar antes del vencimiento?"**
+   Si la respuesta nombra una **regla de ciclo de vida**, el plazo es **declarado**: una regla de
+   ciclo de vida **expira** objetos, **no impide borrarlos**. Si nombra Object Lock, **pregunta el
+   modo**: `GOVERNANCE` resiste a extraños y **no al operador**, que es contra quien el auditor
+   quiere la prueba.
+2. **"¿Vuestra cadena de integridad resiste a quien tiene permiso de escritura?"**
+   Una cadena de hashes sin clave externa **no**: se recalcula. La respuesta honesta es *"resiste a
+   la corrupcion, no al operador"* — y si el proveedor **no** sabe esa distincion, el expediente no
+   esta diseñado, esta decorado.
+3. **"¿Que licencia tiene el almacen, leida del fichero?"**
+   🔴 **No aceptes el badge ni el campo de la API.** En este plano `NOASSERTION` significo **concesion
+   intacta** en `elasticsearch` (triple con AGPL) y **prohibicion en vigor** en
+   `mattermost-plugin-legal-hold` (*"it is forbidden to copy, merge, publish, distribute,
+   sublicense, and/or sell"*). **Pide el fichero.**
+4. **"¿Contra que fecha estais construyendo?"**
+   Si contestan **2026-08-02**, estan trabajando contra un calendario **superado**: el Digital
+   Omnibus movio el anexo III a **2027-12-02** y el anexo I a **2028-08-02** (fuentes secundarias,
+   `G57-1`). Un proveedor que no se entero del aplazamiento **tampoco se enterara de la proxima
+   enmienda**, y este reglamento ya lleva una.
+
+⚠️ **Y la pregunta que NO conviene hacer con aire de pega:** *"¿cuantas estrellas tiene?"*. En este
+plano la cabeza por estrellas es **una lista CC0 sin software** (159★) y la pieza que de verdad
+escribe el registro tiene **9★**. **El filtro de estrellas mata al unico candidato util** — tercera
+confirmacion consecutiva en esta flota de que el suelo de estrellas es un filtro de muerte.

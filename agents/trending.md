@@ -4,6 +4,48 @@ region: Global
 updated: 2026-12-19
 ---
 
+## 2026-12-19 (pase 57) — **la capa del REGISTRO DEL AI ACT: el nombre del plano es INMEDIBLE (`act` cuela `action`/`actual`/`active`/`actors`), y el unico reloj abierto del art. 19 delega la exigibilidad en una primitiva CERRADA que viene apagada**
+
+**Controles negativos inventados antes de registrar nada:** `gmilano/control-muerto-57a` **MUERTO** ·
+`gmilano/control-muerto-57b` **MUERTO** · `gmilano/control-inventado-57c` **MUERTO** (3/3), contra
+**23 repositorios VIVOS por `git ls-remote` en la MISMA tanda** (mitigacion de `57-P6` cumplida:
+ningun cero se leyo sin un control vivo al lado).
+
+🔴 **EL NOMBRE DEL PLANO NO SE PUEDE CENSAR, Y ES UNA ESPECIE DE MINA NUEVA.**
+`ai act in:name` = **10.700**, pero **9 de los 10 primeros por estrellas estan FUERA DE PLANO**:
+`AI-Agent-In-Action` (1.389★), `ActionAI` (816★), `actual-ai` (560★), `agents-in-action` (318★),
+`agent-actors` (275★), `active-call` (204★), `actionow` (163★), `ai-action` (146★). El unico
+genuino de la cabeza es `awesome-eu-ai-act` (159★), **que es una LISTA, no una implementacion**.
+⇒ **`act` no es subcadena de `action`: es su RAIZ, y ademas es un verbo ingles comun.** Las minas
+que esta flota lleva seis pases catalogando eran de SUBCADENA (`qwac`⊂`qwack`, `sign`⊂`design`);
+**esta es de RAIZ sobre un termino legal de tres letras.** 🟢 **Discriminador: el GUION.**
+`eu-ai-act in:name` = **665 con cabeza limpia** (`aiact` 239 · `euaiact` 39 · `"ai act"` 2.622).
+
+### Filas del plano normativo — **8 filas reales, 8 dueños distintos, cero filas de ejemplo**
+
+| Repo | Licencia (leida del FICHERO) | ★ | Dueño | Push | Que hace, y que NO |
+|---|---|---|---|---|---|
+| [systima-ai/aiact-audit-log](https://github.com/systima-ai/aiact-audit-log) | **MIT** (1.064 B / 168 pal.) | 9 | Organization | 2026-09-28 | 🥇 **La unica pieza abierta del plano que implementa el PLAZO.** `retention.minimumDays = 180`, etiquetado por ella misma *"Article 19 floor"*. ⚠️ La exigibilidad la delega en **S3 Object Lock, APAGADO por defecto** |
+| [SonnyLabs/EU_AI_ACT_MCP](https://github.com/SonnyLabs/EU_AI_ACT_MCP) | **Apache-2.0** (13.575 B) | 35 | Organization | 2025-12-17 | Servidor MCP sobre el texto del AI Act. **Sin push en 12 meses** mientras el plazo del anexo III se movia |
+| [miles2005-web/eu-ai-act-legal-rag-prototype](https://github.com/miles2005-web/eu-ai-act-legal-rag-prototype) | **MIT** (1.068 B / 169 pal.) | 33 | User | 2026-08-02 | RAG sobre el articulado. **Prototipo declarado como tal en su propio nombre** |
+| [artemhobotun/EU-AI-Act-Toolkit](https://github.com/artemhobotun/EU-AI-Act-Toolkit) | **MIT** (1.071 B / 169 pal.) | 20 | User | 2026-12-02 | Kit de clasificacion de riesgo. Vivo este mes |
+| [ark-forge/mcp-eu-ai-act](https://github.com/ark-forge/mcp-eu-ai-act) | **MIT** (1.065 B / 168 pal.) | 12 | Organization | 2026-12-08 | Segundo MCP del articulado, **mas reciente y mas vivo que el de 35★** |
+| [padosoft/laravel-ai-act-compliance](https://github.com/padosoft/laravel-ai-act-compliance) | **Apache-2.0** (11.357 B) | 6 | Organization | 2026-12-13 | Paquete Laravel. **La unica pieza del plano atada a un framework de aplicacion** |
+| [s4nkar/KlarKI-EU-AI-Act-compliance-auditor](https://github.com/s4nkar/KlarKI-EU-AI-Act-compliance-auditor) | **MIT** | 5 | User | 2026-08-01 | Auditor de cumplimiento |
+| [GenAI-Gurus/awesome-eu-ai-act](https://github.com/GenAI-Gurus/awesome-eu-ai-act) | **CC0-1.0** (7.049 B) | 159 | Organization | 2026-12-17 | 🔴 **La CABEZA del plano por estrellas es una LISTA.** CC0 no es licencia de software: **no hay nada que compilar aqui** |
+
+**Concentracion de dueño (obligacion 62): 8 filas / 8 dueños = 1,00 fila por dueño.**
+🔴 **Esto REFUTA `57-P9`, que predijo ≥ 2 filas del mismo dueño.** En `ai-act-compliance in:name` la
+cabeza de 12 da **10 `User` / 2 `Organization`** y **ninguna supera 7★**. ⇒ 📌 **Nadie es dueño de
+este plano: esta perfectamente disperso entre individuos, y esa dispersion es el hallazgo, no el ruido.**
+
+⚠️ **Lo que NINGUNA de las 8 filas hace: emitir el log desde el sistema de IA en produccion.**
+Siete de las ocho razonan SOBRE el texto del reglamento (RAG, MCP, checklist, clasificador de
+riesgo); **solo `aiact-audit-log` escribe un registro.** El plano esta poblado de lectores de la ley
+y tiene **un unico escritor**.
+
+---
+
 ## 2026-12-19 (pase 56) — **la capa de la REVOCACIÓN: 12 filas, 5★ en total, 33 % permisiva — y un tercio del censo lo publica UN SOLO dueño con nombres sellados por reloj**
 
 **Total del plano: 5★ sobre 12 filas** (`agent revocation in:name` **12** · `credential revocation

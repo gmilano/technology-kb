@@ -1,0 +1,102 @@
+{
+  "pase": 57,
+  "industria": "technology",
+  "fecha": "2026-12-19",
+  "plano": "el registro y la conservacion de logs del AI Act",
+  "instrumento": {
+    "censo": "gh api -X GET search/repositories -f q='<consulta>' --jq .total_count",
+    "existencia": "git ls-remote https://github.com/<slug> HEAD",
+    "licencia": "lectura del FICHERO via raw.githubusercontent.com",
+    "normalizador_palabras": "tr -s '[:space:]' '\\n' | grep -c .",
+    "curl_sI": "INSERVIBLE: devuelve 'HTTP/1.1 200 Connection Established' identico para nombre inventado y repo vivo",
+    "bloqueado": ["repos/{owner}/{repo}", "users/{login}", "eur-lex.europa.eu", "artificialintelligenceact.eu", "arxiv.org", "datatracker.ietf.org"]
+  },
+  "censo_con_consulta": {
+    "ai act log in:name": 22,
+    "ai act logging in:name": 0,
+    "ai act in:name": 10700,
+    "eu-ai-act in:name": 665,
+    "aiact in:name": 239,
+    "euaiact in:name": 39,
+    "\"ai act\" in:name": 2622,
+    "audit log in:name": 3884,
+    "audit-trail in:name": 1186,
+    "compliance log in:name": 109,
+    "log-retention in:name": 171,
+    "retention in:name": 20694,
+    "immutable-log in:name": 49,
+    "tamper-evident in:name": 177,
+    "worm-storage in:name": 3,
+    "legal-hold in:name": 57,
+    "logging in:name": 34848,
+    "log in:name": 1694271,
+    "logger in:name": 87626,
+    "observability in:name": 20838,
+    "tracing in:name": 22282
+  },
+  "mina_del_pase": {
+    "especie": "termino legal corto que es ademas verbo ingles comun Y raiz de palabras frecuentes",
+    "consulta": "ai act in:name",
+    "total_count": 10700,
+    "cabeza_fuera_de_plano": "9 de 10 por estrellas",
+    "colisiones": ["AI-Agent-In-Action", "ActionAI", "actual-ai", "agents-in-action", "agent-actors", "active-call", "actionow", "ai-action"],
+    "discriminador": "guion: eu-ai-act in:name = 665 con cabeza limpia"
+  },
+  "ortografia_7_de_7": {
+    "nota": "in:name con diacritico = 0 SIEMPRE (el campo no admite no-ASCII); in:description PLIEGA",
+    "auditoria/auditoria_tilde": [7307, 0],
+    "bitacora/bitacora_tilde": [5948, 0],
+    "gestion/gestion_tilde": [181538, 0],
+    "informacion/informacion_tilde": [5213, 0],
+    "notificacion/notificacion_tilde": [3546, 0],
+    "in_description_pliega": {"auditoria": 11265, "auditoria_tilde": 11265, "bitacora": 3554, "bitacora_tilde": 3554},
+    "cifra_del_pase_55_NO_REPRODUCE": "el 55 publico 1 vs 44; re-ejecutado da 3546 vs 0"
+  },
+  "orden_57P2": {
+    "observabilidad_generica": {"repo": "elastic/elasticsearch", "estrellas": 79605},
+    "grc": {"repo": "ComplianceAsCode/content", "estrellas": 2880},
+    "consorcio_regla_usada": {"repo": "usnistgov/oscal", "estrellas": 992},
+    "consorcio_alternativo_que_ROMPE_el_orden": {"repo": "ossf/scorecard", "estrellas": 5948},
+    "regulador": {"consulta": "org:ec-europa ai act", "total_count": 0},
+    "obligacion_61": "org:european-commission ai -> 422 (la org NO existe), que NO es 0"
+  },
+  "reloj_de_conservacion": {
+    "unica_pieza_abierta": "systima-ai/aiact-audit-log",
+    "licencia": "MIT (1064 B / 168 palabras)",
+    "estrellas": 9,
+    "retention_minimumDays": 180,
+    "etiqueta_propia": "Article 19 floor",
+    "objectLock_enabled_por_defecto": false,
+    "fichero_no_sostiene_WORM": true,
+    "autoconfesion_README": "tamper-evidence against corruption and casual modification, not tamper-proofing",
+    "pre_0_2_0": "objectLock y autoConfigureLifecycle aceptados como configuracion y NUNCA aplicados"
+  },
+  "verbo_NOASSERTION": {
+    "elastic/elasticsearch": {"api": "NOASSERTION", "fichero": "triple licencia con AGPL-3.0-only", "veredicto": "ABIERTO por la via AGPL"},
+    "mattermost/mattermost-plugin-legal-hold": {"api": "NOASSERTION", "fichero": "Mattermost Source Available License", "verbo": "it is forbidden to copy, merge, publish, distribute, sublicense, and/or sell", "veredicto": "NO ABIERTO"}
+  },
+  "latam": {
+    "ley 21719 in:name": 30,
+    "muestra_genuina": "8 de 8",
+    "ia responsable in:name": 53,
+    "lgpd ia in:name": 17,
+    "ley ia in:name": 43,
+    "marco legal ia in:name": 2,
+    "pl 2338 in:name": {"total_count": 5, "genuinos": 2, "fuga": "los tokens numericos filtran: bigboiPlayz2338, pleasant-celery-23383"},
+    "licencia_propia_del_BID": "IDB Open-Source Software License, Effective December 2025 (15309 B), reciprocidad en derivados + INDEMNIZACION del usuario al BID (10.2)"
+  },
+  "controles_inventados": {
+    "gmilano/control-muerto-57a": "MUERTO",
+    "gmilano/control-muerto-57b": "MUERTO",
+    "gmilano/control-inventado-57c": "MUERTO",
+    "vivos_en_la_misma_tanda": 23
+  },
+  "ancla_MIT_bajo_MI_normalizador": {
+    "palabras_dominantes": 168,
+    "ficheros_a_168": ["systima-ai/aiact-audit-log", "hurricxne/skill-auditoria-ley-21719", "jago-gif/ley21719-opencode-skill", "ark-forge/mcp-eu-ai-act"],
+    "ficheros_a_169": ["artemhobotun/EU-AI-Act-Toolkit", "miles2005-web/eu-ai-act-legal-rag-prototype"],
+    "bytes_distintos": [1064, 1065, 1068, 1071],
+    "constante_de_travel_80": 165,
+    "leccion": "80-L4 confirmada: la constante es del PAR (licencia, normalizador)"
+  }
+}

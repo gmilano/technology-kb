@@ -3862,3 +3862,34 @@ filas se parten en **dos familias que resuelven la revocación de maneras incomp
 seguro" por expiración sin aceptar una ventana igual a la vida del credencial.** **Las dos familias
 están en el substrato, ninguna pieza del plano agéntico elige entre ellas explícitamente**, y esa
 elección es **lo primero** que hay que escribir en una propuesta.
+
+## 2026-12-19 — pase 57: **el substrato donde ira el registro del art. 19, y su patologia de licencia**
+
+**7 filas nuevas**, licencia **leida del fichero**. La pregunta que contestan: *si hay que conservar
+seis meses de log probatorio, ¿sobre que se apoya, y que arrastra esa eleccion al expediente del
+cliente?*
+
+| Repo | Licencia (FICHERO) | ★ | Capa | Lo que arrastra |
+|---|---|---|---|---|
+| [elastic/elasticsearch](https://github.com/elastic/elasticsearch) | **AGPL-3.0 / SSPL-1 / Elastic-2.0** (triple, 669 B) | 79.605 | Indice y busqueda del log | 🟢 **Abierto por la via AGPL.** La API dice `NOASSERTION` y **concede**: hay opcion OSI. El `x-pack` es **solo Elastic-2.0** |
+| [grafana/grafana](https://github.com/grafana/grafana) | **AGPL-3.0** (34.523 B) | 78.620 | Consulta y panel | 🔴 Copyleft de **red**: el panel de cumplimiento queda alcanzado |
+| [grafana/loki](https://github.com/grafana/loki) | **AGPL-3.0** (34.523 B) | 29.623 | Almacen de log | 🔴 Igual que arriba, **y es la eleccion por defecto de la industria** |
+| [openobserve/openobserve](https://github.com/openobserve/openobserve) | **AGPL-3.0** (34.523 B) | 23.458 | Almacen todo-en-uno | 🔴 Tercer AGPL de la capa |
+| [vectordotdev/vector](https://github.com/vectordotdev/vector) | **MPL-2.0** (15.922 B) | 23.141 | Transporte y transformacion | 🟡 Copyleft **debil por fichero**: tocar sus fuentes obliga, envolverlo no |
+| [open-telemetry/opentelemetry-collector](https://github.com/open-telemetry/opentelemetry-collector) | **Apache-2.0** (11.358 B) | 7.893 | Recoleccion y esquema | 🟢 **La salida permisiva de la capa.** Concesion de patente explicita |
+| [fluent/fluentd](https://github.com/fluent/fluentd) | **Apache-2.0** (11.351 B) | 13.646 | Recoleccion | 🟢 Permisiva, **CNCF graduado** |
+
+**Reparto por masa de estrellas: AGPL-3.0 = 131.701★ de 275.206 (47,9 %)**; sumando el triple de
+Elastic por su opcion por defecto, **el 76,8 % de las estrellas del substrato es copyleft de red**.
+**Permisivo: 21.539★ = 7,8 %.**
+
+⇒ 📌 **`57-L2` — LA ELECCION DE SUBSTRATO ES UNA DECISION DE LICENCIA DEL EXPEDIENTE, NO DE
+INGENIERIA.** El art. 19 obliga a conservar el log; el log vive en el almacen; **y el almacen que la
+industria elige por defecto (Loki) es AGPL.** Si el cliente quiere el expediente de cumplimiento
+cerrado, **la unica ruta limpia de esta tabla es `opentelemetry-collector` + `fluentd` + un almacen
+que no sea de los cuatro AGPL** — y esa ruta hay que escribirla en la propuesta **antes** de la
+primera iteracion, no despues.
+⚠️ **Matiz honesto:** AGPL alcanza a quien **distribuye o sirve** el software modificado. Un
+despliegue interno del cliente, sin servicio a terceros y sin modificar Loki, **no dispara** la
+reciprocidad. **La tabla marca el riesgo, no lo sentencia**; quien decide es el abogado del cliente
+sobre la arquitectura concreta.

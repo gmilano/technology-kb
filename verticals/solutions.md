@@ -2088,3 +2088,24 @@ no es lo mismo. Verificadas en la misma tanda y **correctas**:
 [krayin/laravel-crm](https://github.com/krayin/laravel-crm) `MIT` (24.378★).
 ⇒ 📌 **Tercer pase consecutivo en que un listado de terceros equivoca una licencia en dirección
 PERMISIVA** (dice más abierto de lo que es). **El signo del error es estable y conviene asumirlo.**
+
+## 2026-12-19 — pase 57: **verticales de registro probatorio — lo que ya opera un equipo y puede sostener el art. 19**
+
+| Plataforma | Repo | Licencia (FICHERO) | ★ | Por que parte de aqui un encargo |
+|---|---|---|---|---|
+| **ComplianceAsCode** | [ComplianceAsCode/content](https://github.com/ComplianceAsCode/content) | `NOASSERTION` segun API — **BSD-3-Clause** leida del fichero (`LICENSE`, 1.553 B, *"SPDX license identifier: BSD-3-Clause"*, Red Hat) | 2.880 | El catalogo de contenido de cumplimiento mas vivo (push 2026-12-19). **No cubre el AI Act**, pero es el unico sitio con maquinaria de perfil/regla ya operativa donde encajarlo |
+| **OSCAL** | [usnistgov/oscal](https://github.com/usnistgov/oscal) | `NOASSERTION` segun API — **dominio publico mundial** leido del fichero (`LICENSE.md`, 5.255 B, *"This project is in the worldwide public domain"*, NIST) | 992 | El modelo de catalogo/perfil que ya usa el sector publico de NA. **Usado aqui SOLO como regla de medida de clase**, no reabierto como plano (frontera pre-declarada en el sobre) |
+| **aiact-audit-log** | [systima-ai/aiact-audit-log](https://github.com/systima-ai/aiact-audit-log) | **MIT** | 9 | La pieza de registro propiamente dicha. **Se customiza arriba, no se sustituye** |
+
+⚠️ **Lo que los listados de "AI governance platform" recomiendan y conviene mirar dos veces:**
+[`adhit-r/fairmind`](https://github.com/adhit-r/fairmind) (**AGPL-3.0** leida del fichero, 20★,
+push 2026-12-19) y [`kakunin-ai/kakunin-core`](https://github.com/kakunin-ai/kakunin-core)
+(**AGPL-3.0**, 19★) se presentan como plataformas de gobernanza de IA y **las dos son copyleft de
+red**. ⇒ **Cuarto pase consecutivo en que la capa de gobernanza llega con reciprocidad fuerte**, y
+**el signo del sesgo de los listados de terceros se mantiene: dicen "open source" y no dicen "AGPL".**
+
+🔴 **Y la fila que NO se recomienda, por tercera vez en esta KB:**
+[`mattermost/mattermost-plugin-legal-hold`](https://github.com/mattermost/mattermost-plugin-legal-hold)
+es **Source Available**, no abierta (verbo: *"it is forbidden to copy, merge, publish, distribute,
+sublicense, and/or sell"*). **Es el unico vertical operativo con retencion legal implementada, y por
+eso mismo es la trampa mas cara del plano.**

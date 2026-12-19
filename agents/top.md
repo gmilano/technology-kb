@@ -2788,3 +2788,33 @@ hoy da **resultados opuestos**, y es el **tercer caso** de la serie:
 
 ⇒ 📌 **`56-L1`: `NOASSERTION` no tiene signo. Es un puntero a "léelo", y lo leído puede ser una
 concesión intacta o una prohibición en vigor. Extiende `80-L1` con su caso negativo.**
+
+## 2026-12-19 — pase 57: **el registro del AI Act — ocho lectores de la ley y UN solo escritor de log**
+
+**6 filas nuevas**, todas con existencia por `git ls-remote` y **licencia leida del FICHERO**
+(no del badge ni del campo de la API). Censo del plano y concentracion de dueño en
+`agents/trending.md` de hoy.
+
+| Agente | Repo | Licencia | ★ | Push | Que aporta a un encargo |
+|---|---|---|---|---|---|
+| **aiact-audit-log** | [systima-ai/aiact-audit-log](https://github.com/systima-ai/aiact-audit-log) | **MIT** (1.064 B / 168 pal.) | 9 | 2026-09-28 | 🥇 **La unica pieza del plano que ESCRIBE el registro y le pone PLAZO** (`retention.minimumDays = 180`, *"Article 19 floor"*). Middleware para AI SDK + lector de verificacion + CLI. ⚠️ **Exigibilidad delegada en S3 Object Lock, APAGADO por defecto**; en almacenamiento de fichero lanza `ComplianceConfigError` |
+| **mcp-eu-ai-act** | [ark-forge/mcp-eu-ai-act](https://github.com/ark-forge/mcp-eu-ai-act) | **MIT** (1.065 B / 168 pal.) | 12 | 2026-12-08 | Servidor MCP del articulado, **vivo este mes**. Util para que un agente CITE el articulo en vez de parafrasearlo |
+| **EU_AI_ACT_MCP** | [SonnyLabs/EU_AI_ACT_MCP](https://github.com/SonnyLabs/EU_AI_ACT_MCP) | **Apache-2.0** (13.575 B) | 35 | 2025-12-17 | El MCP mas estrellado del plano. ⚠️ **Sin push en 12 meses**, justo el año en que el plazo del anexo III se movio: **lo que cita puede estar caduco** |
+| **EU-AI-Act-Toolkit** | [artemhobotun/EU-AI-Act-Toolkit](https://github.com/artemhobotun/EU-AI-Act-Toolkit) | **MIT** (1.071 B / 169 pal.) | 20 | 2026-12-02 | Clasificacion de riesgo (anexo III / anexo I) |
+| **laravel-ai-act-compliance** | [padosoft/laravel-ai-act-compliance](https://github.com/padosoft/laravel-ai-act-compliance) | **Apache-2.0** (11.357 B) | 6 | 2026-12-13 | **La unica pieza atada a un framework de aplicacion.** Punto de entrada si el cliente ya corre Laravel |
+| **skill-auditoria-ley-21719** | [hurricxne/skill-auditoria-ley-21719](https://github.com/hurricxne/skill-auditoria-ley-21719) | **MIT** (1.064 B / 168 pal.) | 1 | 2026-06-19 | 🥇 **LATAM: una SKILL de agente para auditar una ley chilena.** Minuscula, pero es la prueba de que la region escribe herramienta estatutaria propia (ver `intel/market.md`) |
+
+### ⚠️ Lo que este pase RETIRA de la recomendacion
+
+🔴 **[mattermost/mattermost-plugin-legal-hold](https://github.com/mattermost/mattermost-plugin-legal-hold)
+NO ES CODIGO ABIERTO y es la cabeza de su clase.** La API dice `NOASSERTION`; el fichero dice
+**"The Mattermost Source Available License"** y **"it is forbidden to copy, merge, publish,
+distribute, sublicense, and/or sell the Software"**, con produccion condicionada a licencia
+Enterprise de pago. **Es el unico repositorio con tracción (7★ de los 57 de `legal-hold in:name`) que
+implementa retencion legal, y Globant no puede construir encima.** Se publica como **fila de aviso**,
+no como fila recomendada.
+
+⇒ 📌 **`57-L1`: en este plano la cabeza por estrellas y la cabeza por UTILIDAD son piezas distintas y
+la primera engaña dos veces** — `awesome-eu-ai-act` (159★) es una **lista CC0 sin software**, y
+`mattermost-plugin-legal-hold` (7★) es **software que no se puede usar**. **La unica fila que a la
+vez escribe el log y se puede licenciar tiene 9★.**
