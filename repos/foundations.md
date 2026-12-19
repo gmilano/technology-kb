@@ -4086,3 +4086,80 @@ FUERTE: no es sólo que la constante pertenezca al par (licencia, normalizador);
 dos licencias parece constante SE INVIERTE al cambiar de normalizador.** La diferencia está
 localizada y se dice: **mi normalizador no excluye la línea de copyright, y es ahí donde MIT varía**
 (`Copyright (c) 2023 DeepSeek` frente a `Copyright 2024 The Model Openness Tool Authors`).
+
+## Pase 62 (2026-12-19) — **el sustrato de la instrucción de agente: el «estándar» que gobierna 1.421.312 ficheros son 323 palabras SIN UNA SOLA palabra normativa, y su copyright es de UN fabricante**
+
+**El sustrato de este plano no es una biblioteca: es un NOMBRE DE FICHERO.** Eso no es una metáfora,
+es el resultado de abrir el repositorio canónico y buscar dentro.
+
+| Pieza | Repo | ★ | Licencia | `archived` | `pushed_at` | Dueño | Papel en el sustrato |
+|---|---|---|---|---|---|---|---|
+| **La «especificación»** | [agentsmd/agents.md](https://github.com/agentsmd/agents.md) | 26.120 | MIT | `false` | 2026-09-10 | `Organization` | Repositorio canónico de `agents.md`. **Contiene un `README.md` de 323 palabras, un sitio Next.js y un `Technical_Charter.pdf` de 229.296 B. NO contiene fichero de especificación, ni esquema, ni documento de conformidad.** |
+| El conversor | [dyoshikawa/rulesync](https://github.com/dyoshikawa/rulesync) | 1.744 | MIT | `false` | 2026-12-19 | `User` | La pieza que de verdad interopera: 15 formatos de fabricante. |
+| La gramática | [sno-ai/mda](https://github.com/sno-ai/mda) | 618 | Apache-2.0 | `false` | 2026-05-26 | `Organization` | El único intento de superconjunto formal de Markdown para agentes. |
+| El *linter* + LSP | [agent-sh/agnix](https://github.com/agent-sh/agnix) | 524 | Apache-2.0 | `false` | 2026-12-19 | `Organization` | 7 formatos validados; integración de editor. |
+| El comprobador | [itsthecsguy/ratchet](https://github.com/itsthecsguy/ratchet) | 588 | MIT | `false` | 2026-12-19 | `User` | Barandillas → comprobaciones deterministas. |
+| La colección de referencia | [ciembor/agent-rules-books](https://github.com/ciembor/agent-rules-books) | 3.527 | MIT | `false` | 2026-09-10 | `User` | Reglas/skills de `AGENTS.md` para Codex, Cursor y Claude Code. **La pieza más estrellada del plano después del propio estándar, y es una COLECCIÓN, no un programa.** |
+| El esqueleto | [dustinlyons/nixos-config](https://github.com/dustinlyons/nixos-config) | 3.661 | BSD-3-Clause | `false` | 2026-12-19 | `User` | Plantilla NixOS/nix-darwin *agent-ready*. **Única BSD-3 del plano.** |
+| La cabeza del `topic` | [deusyu/harness-engineering](https://github.com/deusyu/harness-engineering) | 6.364 | MIT | `false` | 2026-12-19 | `User` | **El repositorio nº 1 de `topic:agents-md` por estrellas, y su descripción está en chino.** Archivo de estudio de *harness engineering*. |
+
+### 🔴 Lo que se encontró al ABRIR el repositorio canónico, y es el hallazgo del pase
+
+Se clonó `agentsmd/agents.md` y se midió dentro. **No se infirió de un blog.**
+
+| Medición | Resultado | Cómo se midió |
+|---|---|---|
+| Ficheros en la raíz | **16** | `ls -A` sobre el clon |
+| ¿Fichero de especificación? | **NINGUNO** | `find -iname '*spec*' -o -iname '*schema*' -o -iname '*conform*'` ⇒ **vacío** |
+| Palabras del `README.md` | **323** | `wc -w` |
+| Palabras del `AGENTS.md` del propio repo | **289** | `wc -w` |
+| `MUST` en el README | **0** | `grep -cw MUST` |
+| `SHALL` / `REQUIRED` / `MUST NOT` | **0 / 0 / 0** | `grep -cw` |
+| `SHOULD` / `RECOMMENDED` / `OPTIONAL` | **0 / 0 / 0** | `grep -cw` |
+| Titular del copyright | 🔴 **`Copyright (c) 2025 OpenAI`** | `head -3 LICENSE` |
+| Gobernanza | **Linux Foundation / Agentic AI Foundation**, vía `LF Projects` | `components/AboutSection.tsx` y `components/Footer.tsx` del propio repo |
+
+🥇 **El censo RFC 2119 completo da CERO sobre las siete palabras clave.** Un documento que no dice
+`MUST` ni `SHOULD` ni una sola vez **no es una especificación: es una convención de nombre de
+fichero.** Y aun así gobierna **1.421.312 ficheros** (`filename:AGENTS.md` en `search/code`,
+2026-12-19).
+
+⚠️ **La asimetría de gobernanza, dicha con sus dos piezas:** el proyecto está **donado a una
+fundación neutral** (Linux Foundation / Agentic AI Foundation, con *Technical Charter* firmado)
+**y a la vez el fichero `LICENSE` sigue diciendo `Copyright (c) 2025 OpenAI`.** Las dos cosas son
+compatibles y las dos son ciertas; **para un encargo lo que importa es que la concesión es MIT, y
+eso no lo cambia quién sea el titular.**
+
+### Censo de licencia del plano — **pagado con el instrumento que SÍ discrimina (obligación 67)**
+
+🔴 **Primero el defecto, porque sin él las cifras de abajo serían inventadas.** El instrumento
+obvio —`gh api repos/{owner}/{repo}/contents/{nombre} --jq '.name'`— **fabricó un censo
+completo y falso**: para repositorios fuera del ámbito de la sesión devuelve el **cuerpo de
+rechazo** con `exit 0`, y en bash `[ -n "$cuerpo" ]` es **verdadero** ⇒ informó que **los 11
+nombres de licencia existían en los 4 repositorios probados**, incluyendo `LICENSE` *y* `LICENCE`
+*y* `UNLICENSE` a la vez. **Falla en dirección PERMISIVA: publicaría «tiene licencia» sobre
+repositorios que no la tienen.** Ver §460.
+
+**El instrumento que discrimina es `git clone --depth 1` + listar la raíz.** Resultado real:
+
+| Repo | ★ | Campo de la plataforma | Fichero de licencia EN EL CLON |
+|---|---|---|---|
+| `agentsmd/agents.md` | 26.120 | `MIT` | **`LICENSE`** ✅ |
+| `Ischca/awesome-agents-md` | 97 | 🔴 `NOASSERTION` | **`LICENSE`** ✅ — *y resulta ser **CC0 1.0**, ver §461* |
+| `gakeez/agents_md_collection` | 177 | `NONE` | **NINGUNO** |
+| `Austin1serb/agents-md` | 174 | `NONE` | **NINGUNO** |
+| `SteinsHead/agents-md` | 133 | `NONE` | **NINGUNO** |
+| `Da1sypetals/AGENTS.md` | 120 | `NONE` | **NINGUNO** |
+| `lordon1a/agents.md` | 94 | `NONE` | **NINGUNO** |
+| `golbin/AGENTS.md` | 82 | `NONE` | **NINGUNO** |
+
+**Nombres probados, en inglés y grafía ASCII, insensible a la caja (obligación 60):**
+`LICENSE` · `LICENSE.md` · `LICENSE.txt` · `LICENCE` · `LICENCE.md` · `COPYING` · `COPYING.txt` ·
+`UNLICENSE` · `LICENSE-MIT` · `LICENSE-APACHE` · `license` · `license.md`
+⇒ en código: `licen[cs]e* | copying* | unlicense*`.
+
+📌 **6 de 8 del censo de CONTENIDO no tienen fichero de licencia (75 %)**, mientras que **9 de 9 de
+la capa de HERRAMIENTA sí la tienen y todas son permisivas.** ⇒ **La patología de licencia de este
+plano está en las COLECCIONES, no en los programas.** Para Globant eso es una buena noticia con
+filo: **se puede construir sobre las herramientas, y NO se puede reutilizar el contenido de las
+colecciones** — que es justo lo que un consultor tendería a copiar en una plantilla de cliente.

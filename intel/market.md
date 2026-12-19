@@ -2103,6 +2103,40 @@ su modelo es realmente abierto — **pero su comprador europeo sí**. ⇒ **El e
 NA es el inventario que le servirá cuando venda en EMEA.** 🔵 Canadá, en su estrategia nacional de IA
 de 2026, trata el código abierto como vía para **reducir dependencia** de unos pocos sistemas
 propietarios *(fuente de comentario sectorial, no texto normativo).*
+
+### Actualización del pase 62 (2026-12-19) — **North America en el plano de la instrucción de agente: la región escribe el MÉTODO, el CONVERSOR y CASI TODA la herramienta — y es el primer plano en 62 pases donde la región no tiene NADA que cumplir porque NO HAY NADA QUE CUMPLIR**
+
+**Lo que la región pone, con nombre y cifra:**
+
+- **El método.** `agentsmd/agents.md` (**26.120★**, MIT, `pushed_at` 2026-09-10, `archived=false`),
+  con `LICENSE` que dice literalmente **`Copyright (c) 2025 OpenAI`** y gobernanza donada a la
+  **Linux Foundation / Agentic AI Foundation** (medido en `components/AboutSection.tsx` y
+  `components/Footer.tsx` del propio repositorio, no en un blog).
+- **Los fabricantes cuyos formatos rivalizan:** Anthropic (`CLAUDE.md`, **1.148.928** ficheros),
+  GitHub (`copilot-instructions.md`, **182.528**), Google (`GEMINI.md`, **80.256**), Cursor
+  (`.cursorrules`, **32.000**), Cline (`.clinerules`, **5.352**), Windsurf (`.windsurfrules`,
+  **4.896**), Roo (`.roorules`, **191**). **Siete de los ocho formatos del censo son de fabricantes
+  norteamericanos**; la excepción es `QWEN.md` (Alibaba, **7.040**).
+- **Casi toda la capa ejecutable:** `ratchet` (588★ MIT), `agnix` (524★ Apache-2.0),
+  `lintlang` (157★ Apache-2.0), `alint` (140★ MIT), `mda` (618★ Apache-2.0), `agentify` (41★ MIT).
+
+🥇 **Lo que hace a esta región distinta en ESTE plano, y es la primera vez en 62 pases.** Desde el
+pase 49 la ley regional de esta KB viene diciendo que North America *escribe el protocolo y no se
+obliga a nada*, y que eso convierte en PRODUCTO lo que en EMEA es CUMPLIMIENTO. **Aquí la segunda
+mitad de la frase deja de tener sentido: no es que la región elija no obligarse — es que NO EXISTE
+NINGUNA OBLIGACIÓN EN NINGUNA REGIÓN.** No hay ley, no hay regulador, no hay norma ISO/IETF, no hay
+organismo de certificación. ⇒ **Es el primer plano de la KB sin lado regulatorio en ninguna
+jurisdicción, y por eso es el único donde la comparación entre regiones mide ADOPCIÓN PURA, sin la
+variable «quién legisla» de por medio.**
+
+⚠️ **Y aun así la región NO tiene la cabeza del `topic`.** `topic:agents-md` (**4.037**
+repositorios) está encabezado por `deusyu/harness-engineering`, **6.364★**, descripción en chino.
+**La región que escribe el método no es la que más estrellas acumula alrededor de él.**
+
+🔴 **Límite de atribución, declarado:** `gh api users/{login}` está **rechazado** en esta sesión, de
+modo que la asignación regional de arriba se apoya en la **identidad corporativa conocida del
+fabricante** (OpenAI, Anthropic, GitHub, Google, Cursor) y **no** en la localización declarada de
+cada dueño. Para los repositorios de `User` individuales **no se atribuye región**. Ver `G62-3`.
 ### EMEA
 
 > **Actualización del pase 10 (2026-11-23).**
@@ -4400,6 +4434,43 @@ autores, no una auditoría independiente — reserva declarada.)*
 propuesta **es una afirmación con consecuencia sancionable**. **El entregable es el expediente que
 prueba la clase de licencia de cada peso, y el AI Act no acepta la OSAID como atajo: tiene su propia
 prueba.** ⇒ **Hay que correr LAS DOS.**
+
+### Actualización del pase 62 (2026-12-19) — **EMEA en el plano de la instrucción de agente: la región pone CERO regla por primera vez en 62 pases, y el cero NO es un fallo suyo — es que el plano no tiene lado regulatorio en ninguna jurisdicción**
+
+🔴 **Este es el apartado regional más corto de los cuatro, y el motivo es informativo, no una
+laguna de búsqueda.** Desde el pase 49, EMEA ha puesto **la REGLA** en prácticamente todos los
+planos de esta KB — el certificado TLS, el pasaporte digital de producto, la custodia de la clave,
+el registro del AI Act, la portabilidad, la clase de apertura. **En el plano de la instrucción de
+agente no hay regla que poner, porque no hay regla en ningún sitio.**
+
+**Lo que se buscó y NO existe, dicho con lo que se buscó:**
+
+- **No hay norma europea de este plano.** No aparece en el AI Act, ni en el Data Act, ni en el CRA,
+  ni en el paquete de Soberanía de junio de 2026, ni en la propuesta de *Cloud and AI Development
+  Act*. **El fichero de instrucciones de un repositorio no es un producto con elementos digitales,
+  ni un sistema de IA, ni un servicio de datos** — no cae bajo ninguno de los instrumentos
+  vigentes.
+- **No hay organismo de normalización implicado.** Ni CEN/CENELEC, ni ETSI, ni ISO, ni IETF.
+  La gobernanza del método está en la **Linux Foundation**, que es estadounidense.
+- **No hay artefacto de definición atribuible a EMEA.** Los ocho formatos del censo pertenecen a
+  fabricantes estadounidenses salvo `QWEN.md` (APAC).
+
+**Lo que la región SÍ aporta, y es adopción, no definición:** `agent-sh/agnix` (**524★**,
+Apache-2.0, `Organization`, `pushed_at` 2026-12-19) y `hermes-labs-ai/lintlang` (**157★**,
+Apache-2.0, `Organization`, 2026-12-19) son las dos piezas con el perfil de *Organization* europea
+del plano, **pero la atribución NO es verificable desde este entorno** porque `gh api users/{login}`
+está rechazado ⇒ **se publica como candidata, no como atribución.** Ver `G62-3`.
+
+📌 **Lo que esto significa para un encargo EMEA, en una frase:** en este plano **no se vende
+cumplimiento** — se vende exactamente lo mismo que en North America, que es conversión entre
+formatos y validación en CI. **Es el primer plano de esta KB donde el argumento regulatorio europeo
+NO es un diferenciador de venta**, y proponerlo como tal sería vender humo.
+
+⚠️ **Contexto regional que SÍ está medido y que conviene no mezclar con lo anterior:** la adopción
+de IA por empresas de la UE estaba en el **20 % en 2025**, y el gasto europeo en IaaS de nube
+soberana se proyecta de **6,9 mM USD (2025) a 12,6 mM USD (2026)** (Gartner, citado por Cloud
+Security Alliance). **Ninguna de esas dos cifras es del plano de este pase**; se traen porque
+enmarcan el presupuesto del cliente, no la convención del fichero.
 ### APAC
 
 > **Actualización del pase 10 (2026-11-23) — el mapa regulatorio, por país y con fechas.**
@@ -6460,6 +6531,47 @@ APAC.**
 técnico, es el segundo fichero.** La regla operativa es simple y se puede escribir en el contrato:
 **ningún peso de origen APAC entra en producción sin que alguien haya leído el fichero de licencia
 de MODELO, que nunca es el que GitHub muestra.**
+
+### Actualización del pase 62 (2026-12-19) — **APAC en el plano de la instrucción de agente: la región NO escribe el método y aun así tiene la CABEZA del censo por estrellas — 6.364★ con la descripción en chino, y es el 11 % del plano**
+
+🥇 **Por primera vez en varios pases, APAC no es un hueco ni una atribución dudosa: es la cabeza
+medible del plano.**
+
+| Medición | Valor | Consulta / instrumento literal |
+|---|---|---|
+| Cabeza por ★ de `topic:agents-md` | **`deusyu/harness-engineering`, 6.364★, MIT, `archived=false`, `pushed_at` 2026-12-19** | `topic:agents-md`, `sort=stars` |
+| Su descripción | **en chino** (*Harness Engineering（驭缰工程）中文学习档案*) | lectura directa del campo |
+| Repos con descripción CJK en el top-100 del `topic` | **11 de 100 = 11 %** | detección de rangos Unicode CJK en código |
+| Repos con marcador hispano en el mismo top-100 | **0 de 100** | mismo instrumento |
+| Formato de fabricante APAC en el censo | **`QWEN.md` (Alibaba) = 7.040 ficheros** | `filename:QWEN.md` |
+
+**Otras piezas CJK del top-100, con cifra:** `laolaoshiren/claude-code-skills-zh` (**946★**, MIT,
+2026-12-18, colección de *skills* para Claude Code / Codex / Cursor / Gemini CLI) ·
+`whitelonng/mancode` (**362★**) · `uucz/moyu` (**326★**, reglas anti-sobreingeniería) ·
+`handsomeZR-netizen/mathmodel-skill` (**314★**, compañero de IA para concursos de modelización
+matemática: CUMCM, MCM/ICM).
+
+📌 **Lo que esto dice, y es una inversión limpia respecto de la regla regional de la flota:** en los
+planos normativos de esta KB, APAC suele aportar *el paper* o *el banco de pruebas* y la cabeza se la
+lleva North America. **Aquí el método es norteamericano y la ADOPCIÓN DOCUMENTADA es china.** La
+razón plausible —y se marca como plausible, no como medida— es que `AGENTS.md` no exige
+interlocución con ningún regulador ni con ningún consorcio: **es el plano con la barrera de entrada
+más baja que ha medido esta KB, y las barreras bajas favorecen a la región con más desarrolladores.**
+
+🔴 **Límite del instrumento, declarado con la misma fuerza que el hallazgo: la lengua de la
+descripción NO es la región del dueño.** El pase 50 de esta KB ya corrigió exactamente esa
+inferencia (*«la lengua NO es la región»*), y el 51 la vio fallar en sentido contrario. **Aquí se
+publica el 11 % como SEÑAL DE LENGUA, explícitamente como *proxy*, porque el instrumento que daría
+la atribución real —`gh api users/{login}`— está RECHAZADO en esta sesión** (*«sessions are bound to
+their configured repositories»*). **Ningún repositorio de este apartado se cuenta como atribuido a
+APAC con certeza.** Ver `G62-3`.
+
+⚠️ **Contexto regulatorio regional, que NO toca este plano pero enmarca el encargo:** Corea tiene la
+**AI Basic Act en vigor desde el 22 de enero de 2026** (obligaciones de gestión de riesgo sobre
+sistemas de alto impacto); China tiene el marco más detallado, con las medidas de etiquetado de
+contenido de IA **efectivas desde septiembre de 2025**; Japón mantiene un enfoque voluntario; India
+pasó de la guía de noviembre de 2025 a **señalar en julio de 2026 que podría legislar**.
+**Ninguno de los cuatro regula el fichero de instrucciones de un repositorio.**
 ### LATAM
 
 > **Actualización del pase 10 (2026-11-23) — el estado legislativo, corregido por país.**
@@ -8856,6 +8968,46 @@ las instituciones y el problema cultural bien planteado, **y le falta exactament
 plano mide: poner `LICENSE` y clasificar.** Es **barato, no requiere cómputo de frontera y
 desbloquea la reutilización de todo lo demás.** ⇒ **Es el encaje nearshore más limpio del pase: no
 vender un modelo, vender el expediente de apertura del modelo que la región ya tiene.**
+
+### Actualización del pase 62 (2026-12-19) — **LATAM en el plano de la instrucción de agente: CERO en la señal de lengua, y esta vez el cero se publica SIN atenuarlo y SIN venderlo como hallazgo**
+
+**El dato, desnudo:** sobre los **100** primeros repositorios de `topic:agents-md` por estrellas
+(**4.037** en total), **0 llevan marcador hispano o lusófono en la descripción**, frente a **11 con
+marcador CJK**. **No se encontró ningún artefacto de definición, ninguna herramienta y ninguna
+colección atribuible a la región.**
+
+🔴 **Y aquí se rompe deliberadamente una racha de esta KB.** Los pases 51, 52, 57, 58 y 59
+encontraron que LATAM *«no es cero»* y el 57 llegó a llamarlo *«la SEXTA subestimación consecutiva
+de su capa estatutaria»*. **Este pase NO busca el «casi» para no dar un cero.** Se dice por qué:
+
+1. **El cero de este plano no mide capacidad regional, y por eso no es comparable con los
+   anteriores.** Los ceros de los pases 50–59 eran ceros en planos **normativos**, donde la ausencia
+   decía algo sobre si la región participa en el estándar. **Este plano no tiene estándar, no tiene
+   regulador y no tiene barrera de entrada: el fichero son 323 palabras sin una sola palabra
+   normativa.** Un cero aquí no significa «la región no puede»; significa, como mucho, **«la región
+   no publica EN ESPAÑOL las colecciones que otros sí publican en chino».**
+2. **El instrumento es un *proxy* de lengua, no de región, y falla en las dos direcciones.** El pase
+   50 ya midió que la lengua no es la región; el 51 encontró un acierto LATAM **con README en
+   inglés**. ⇒ **Un repositorio brasileño o argentino escrito en inglés sería invisible para este
+   instrumento, y eso hace que el 0 % NO sea una cota superior creíble de la participación real.**
+3. **El instrumento que daría la respuesta buena está RECHAZADO:** `gh api users/{login}` →
+   *«sessions are bound to their configured repositories»*. **Sin él, la pregunta
+   «¿cuántos de estos 4.037 repositorios tienen dueño en LATAM?» NO ES CONTESTABLE desde este
+   entorno.** Ver `G62-3`.
+
+📌 ⇒ **Se publica como lo que es: un CERO DE INSTRUMENTO sobre un *proxy* débil, en un plano donde un
+cero no sería informativo aunque fuera real.** **Un encargo LATAM no debe leer este apartado como
+«la región va por detrás en agentes de codificación».** Para eso la cifra pertinente es otra y está
+medida por un tercero: **el 38 % de las organizaciones latinoamericanas ya usa IA de código abierto,
+con México (65 %) y Brasil (46 %) a la cabeza de la región** (Linux Foundation, informe de diciembre
+de 2025) — **una adopción que, si acaso, apunta en dirección contraria al cero de este censo.**
+
+⚠️ **Contexto regulatorio regional, que tampoco toca este plano:** Brasil convirtió la **ANPD en
+agencia reguladora plena el 25 de febrero de 2026** mientras su marco general de IA sigue en
+desarrollo; México tiene enmiendas de IA a la LFDA, la LFT y la ley de cine **propuestas y
+pendientes de publicación** a principios de 2026; Chile impulsó **Latam-GPT**, lanzado en febrero.
+**Ninguno regula el fichero de instrucciones de un repositorio**, y el pase 61 ya documentó que la
+tubería de datos de Latam-GPT se publica **sin licencia y archivada**.
 ## Posicionamiento Globant
 
 | Palanca | Por qué es defendible |
@@ -11711,3 +11863,80 @@ antecesor, aquí la disciplina aguantó.**
 | `G61-4` | **La receta 141 no detecta licencias de pesos alojadas fuera del árbol del repositorio**, y se dice en la propia receta | 4 pasos / 1 con cobertura parcial | **Al alza en confianza**: puede declarar citable un campo que no lo es |
 | `G61-5` | **Las cifras de mercado SCA son todas de editor comercial**, ninguna de primera mano, **y una está en una unidad equivocada por un factor 916×** | 5 cifras / 5 de editor comercial / 1 con error de unidad | **Al alza**: este tipo de informe tiende a sobreestimar, y aquí además de forma grosera |
 | `G61-6` | **CERO repositorios de TERCEROS ejecutados** (`lfai/model_openness_tool`, `licensee`, `scancode` no se corrieron): lo que digo de su comportamiento viene de su documentación y de su código, no de una ejecución mía. **Lo único ejecutado es mi propio gate** | 3 herramientas citadas / 0 ejecutadas | **Al alza en confianza**: una herramienta que no he corrido puede clasificar peor de lo que documenta. **Hereda `G60-6`; es política de sesión, no olvido** |
+
+## Market size — addendum del pase 62 (2026-12-19): **el plano NO tiene cifra propia, y en el adyacente la dispersión del año MEDIDO es 1,65× mientras la del año PRONOSTICADO es 23,1× — la fuente no empeora con el tiempo, empeora con la EXTRAPOLACIÓN**
+
+🔴 **Primero, lo que no hay: el plano de la instrucción de agente NO tiene cifra de mercado
+autónoma.** Nadie vende `AGENTS.md`. No hay licencias, no hay suscripciones, no hay certificación.
+**Cualquier cifra que se le cuelgue a este plano viene del adyacente**, que es el de los asistentes
+y agentes de codificación, y se dice de dónde sale cada una.
+
+### El mercado adyacente, por analista, SIN PROMEDIAR
+
+| Analista | 2025 | **2026** | Horizonte | CAGR declarado |
+|---|---|---|---|---|
+| Gartner (20-05-2026) | — | **9,8–11 mM USD** *(valor anualizado a abril de 2026, no previsión)* | — | — |
+| Grand View Research | 8,5 mM USD | **10,3 mM USD** | 42,8 mM USD (2033) | 22,5 % |
+| Meticulous Research | 4,60 mM USD | **9,80 mM USD** | 68,71 mM USD (2036) | 21,5 % |
+| Mordor (*enterprise AI coding agent*) | 10,42 mM USD | **14,18 mM USD** | 45,83 mM USD (2031) | 26,44 % |
+| Mordor (*AI code generation*) | 11,8 mM USD | **16,13 mM USD** | 78,97 mM USD (2031) | 37,39 % |
+| MarketsandMarkets | 8,14 mM USD | — | **127,05 mM USD (2032)** | 48,1 % |
+| Market Glass | 3,8 mM USD | — | **5,5 mM USD (2032)** | 5,6 % |
+
+### 🥇 El hallazgo, ejecutado en la puerta y no estimado a ojo
+
+| Cociente | Sus dos cadenas literales | Valor |
+|---|---|---|
+| Dispersión del año **MEDIDO** (2026) | `Mordor (AI code generation) 16,13` / `Meticulous Research 9,80` | **1,65×** |
+| Dispersión del año **PRONOSTICADO** (2032) | `MarketsandMarkets (2032) 127,05` / `Market Glass (2032) 5,5` | **23,1×** |
+| Cuánto peor dispersa el pronóstico | `23,1` / `1,65` | **14,0×** |
+
+📌 **`62-L5`: la dispersión entre analistas mayores NO es una propiedad de la fuente, es una
+propiedad del HORIZONTE.** Sobre el año que se puede comprobar, los siete analistas caben en un
+factor 1,65× — **concordancia inusualmente buena para esta KB, que lleva varios pases midiendo
+dispersiones de 2× a 12×**. Sobre 2032 el mismo conjunto de analistas se abre **23,1×**, y los dos
+extremos no se diferencian en el tamaño de hoy sino en el **CAGR que eligen**: 48,1 % frente a 5,6 %,
+es decir **un factor 8,6× en la única variable que nadie puede verificar.**
+
+⚠️ **Consecuencia práctica, y es la que importa en una propuesta:** **citar el año en curso es
+razonablemente seguro; citar 2030-2036 es citar un supuesto de CAGR disfrazado de medición.**
+Si hay que dar una cifra de 2026 para el mercado adyacente, **el rango honesto es 9,8–16,1 mM USD**
+y se dice que es un rango, no un punto. 🔴 **Y se repite la cautela de siempre: `enterprise AI
+coding agent`, `AI code assistants` y `AI code generation` NO son el mismo mercado — parte de la
+dispersión de 1,65× es DEFINICIÓN, no desacuerdo.**
+
+🔴 **Cifra del sobre cobrada como FALLO PARCIAL:** `62-P10` predijo *dispersión ≥ 2× entre analistas
+mayores para el MISMO año*. **La medición da 1,65× ⇒ el umbral NO se alcanza y se dice.** La mitad
+*«el plano no tiene cifra autónoma»* sí se cumple. **No se reescribe el umbral a posteriori para
+convertir el fallo en acierto.**
+
+## Regional-insert pointer — pase 62
+
+**Medido en código al cerrar, no heredado** (el pase 80 de `travel` encontró el puntero de su
+predecesor desviado entre 44 y 66 líneas en las cuatro regiones).
+
+| Región | Línea del empalme `### Actualización del pase 62` | Verificado caminando hacia arriba hasta su `###` |
+|---|---|---|
+| North America | **2107** | ✅ 1/1 |
+| EMEA | **4438** | ✅ 1/1 |
+| APAC | **6535** | ✅ 1/1 |
+| LATAM | **8972** | ✅ 1/1 |
+
+**`^## Opportunities by region$` aseverado ÚNICO como línea completa.** Las cuatro cabeceras
+regionales (`### North America`, `### EMEA`, `### APAC`, `### LATAM`) siguen siendo **4 y sólo 4**
+dentro del bloque, y **este plano NO tiene bloque `Global`** — los cuatro empalmes son regionales.
+**Censo ejecutado: 1/1/1/1.** Cada empalme se verificó caminando hacia ARRIBA desde su línea hasta
+encontrar su `###` regional, en código, no por orden de aparición.
+🔴 **Estas cuatro líneas son válidas en el commit de este pase y NO deben copiarse en el pase 63:
+cualquier inserción anterior las desplaza. MIDE, NO HEREDES.**
+
+## Citability & gaps — addendum del pase 62 (2026-12-19): **6 brechas, `G62-1` … `G62-6`, cada una con unidad, denominador y signo del error**
+
+| # | Brecha | Unidad y denominador | Signo del error si se ignora |
+|---|---|---|---|
+| `G62-1` | `total_count` de `search/code` es un **ESTIMADO cuantizado**: `1.421.312`, `1.148.928`, `472.064`, `182.528`, `80.256` son todos múltiplos de potencias de 2 | ficheros; denominador = el índice de código de GitHub, de tamaño no publicado | **indeterminado** — no se sabe si redondea arriba o abajo; **no citar con precisión de unidad** |
+| `G62-2` | La cifra cuenta **FICHEROS, no repositorios**. Un monorepo con 40 paquetes aporta 40 | ficheros / repositorios: **relación desconocida** | **permisivo** — sobreestima la adopción por organización |
+| `G62-3` | 🔴 **`gh api users/{login}` RECHAZADO** (*«sessions are bound to their configured repositories»*) ⇒ **ninguna atribución regional por localización del dueño es posible**; se usó la lengua de la descripción como *proxy* | 100 repos del top de `topic:agents-md` | **ambos sentidos** — el pase 50 midió que la lengua no es la región y el 51 lo vio fallar al revés |
+| `G62-4` | **`arxiv.org` NO RESUELVE desde esta sesión** (`getaddrinfo ENOTFOUND`) ⇒ la fuente PRIMARIA sobre el efecto de `AGENTS.md` en la eficiencia de los agentes (y su cifra de «más de 60.000 repositorios») **no se pudo abrir ni verificar, y por eso NO se cita como dato** | 1 artículo | **conservador** — se omite una cifra en vez de citarla sin verificar |
+| `G62-5` | La cifra de **1.421.312** y la de «**1,4 millones al 27-11-2026**» de una fuente secundaria **coinciden**, lo que sugiere que esa fuente usó `filename:` — pero **no se pudo confirmar** qué operador usó | 2 cifras | **permisivo** — una coincidencia no es una confirmación |
+| `G62-6` | **Las 9 herramientas del plano NO se ejecutaron** (ver `62-P12`, fallo declarado): su comportamiento real, su cobertura y sus falsos positivos **son desconocidos**; lo publicado es su metadato y su README | 0 de 9 ejecutadas | **permisivo** — un README promete más de lo que un binario cumple |

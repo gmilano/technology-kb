@@ -2264,3 +2264,59 @@ licencia.** La obligación 67 existe por esto y este pase es su caso más caro h
 - **Si se empieza de cero y el cliente quiere cerrar el resultado:** **Krayin (MIT, 24.380★)** o
   **Atomic CRM (MIT, 1.514★)**. Son las dos únicas de la tabla donde la marca blanca no necesita
   abogado.
+
+## Pase 62 (2026-12-19) — **dónde ATERRIZA la instrucción de agente: no en una plataforma vertical, sino en el MONOREPO y el CI que el cliente ya opera — y ahí la unidad de cobro no es el fichero, es el CONVERSOR**
+
+**Este plano no tiene plataforma vertical, y conviene decirlo antes que nada.** No hay un «Odoo de
+las instrucciones de agente». Lo que hay es el sitio donde el fichero tiene que vivir para servir de
+algo: **el repositorio del cliente y su cadena de CI.** Eso cambia la forma del encargo.
+
+### Dónde aterriza, por plataforma que el cliente YA opera
+
+| Plataforma que ya opera el cliente | Dónde aterriza `AGENTS.md` | Pieza abierta que lo sostiene | Licencia |
+|---|---|---|---|
+| **GitHub + GitHub Actions** | `AGENTS.md` en raíz + un *job* que lo valida en cada PR | [iedayan/agentmd](https://github.com/iedayan/agentmd) (1★) — parsea, valida y **ejecuta** `AGENTS.md` dentro de Actions | MIT |
+| **Monorepo (Nx / Turborepo / pnpm workspaces)** | **un `AGENTS.md` por paquete, no uno en la raíz** | [dyoshikawa/rulesync](https://github.com/dyoshikawa/rulesync) (1.744★) — genera el fichero de cada fabricante por directorio | MIT |
+| **Editor como superficie de trabajo (VS Code / JetBrains)** | el fichero se valida **mientras se escribe**, no en CI | [agent-sh/agnix](https://github.com/agent-sh/agnix) (524★) — es *linter* **y servidor LSP** | Apache-2.0 |
+| **Pila con MCP ya desplegado** | las definiciones de herramienta MCP se validan con el mismo *linter* que las instrucciones | [hermes-labs-ai/lintlang](https://github.com/hermes-labs-ai/lintlang) (157★) | Apache-2.0 |
+| **Plataforma de ingeniería con *quality gates*** | las barandillas de prosa se convierten en asertos deterministas | [itsthecsguy/ratchet](https://github.com/itsthecsguy/ratchet) (588★) | MIT |
+| **NixOS / nix-darwin (flotas reproducibles)** | el *starter* ya viene *agent-ready* | [dustinlyons/nixos-config](https://github.com/dustinlyons/nixos-config) (3.661★) | BSD-3-Clause |
+
+### 🥇 La asimetría que decide el encargo, y es contraria a la intuición del vendedor
+
+**La intuición es vender «adoptamos el estándar».** La medición dice que eso no es un proyecto:
+escribir un `AGENTS.md` cuesta una tarde y el método entero son **323 palabras sin una sola palabra
+normativa** (§459). **No hay nada que implantar.**
+
+**Lo que sí es un proyecto, con su unidad de cobro:**
+
+1. **El CONVERSOR, porque el cliente no tiene un fichero: tiene cuatro.** `rulesync` soporta **15
+   formatos de fabricante** medidos en su propio README. Un banco con Copilot en unos equipos,
+   Cursor en otros y Claude Code en otros **no necesita que los fabricantes converjan; necesita una
+   fuente única y un generador.** Eso es migración y gobierno de configuración, y se cobra por
+   repositorio.
+2. **La VALIDACIÓN EN CI, porque el fichero se pudre.** Ninguna de las piezas comprueba conformidad
+   con una especificación —**no existe**— pero todas comprueban coherencia interna: comandos que ya
+   no existen, rutas que se movieron, reglas que se contradicen. **En 400 repositorios eso es
+   exactamente el trabajo que nadie hace y que explica por qué los agentes fallan.**
+3. **La DESAMBIGUACIÓN POR PAQUETE en monorepo**, que es donde el fichero único de raíz deja de
+   servir y casi nadie lo ha hecho.
+
+### 🔴 Dos cosas que NO se le pueden prometer a un cliente, y hay que decirlas en la primera reunión
+
+- **«Certifíquenos que nuestro `AGENTS.md` es conforme»: NO SE PUEDE.** No hay especificación, no
+  hay esquema, no hay documento de conformidad — medido abriendo el repositorio canónico, donde
+  `find -iname '*spec*' -o -iname '*schema*' -o -iname '*conform*'` devuelve **vacío** y el censo
+  RFC 2119 del README da **0 sobre las siete palabras clave**. Lo único que se puede certificar es
+  coherencia interna.
+- **«Reutilicemos esta colección de reglas que está en GitHub»: NO, EN GENERAL.** El censo por clon
+  da **6 de 8 colecciones SIN fichero de licencia** (`gakeez/agents_md_collection` 177★,
+  `Austin1serb/agents-md` 174★, `SteinsHead/agents-md` 133★, `Da1sypetals/AGENTS.md` 120★,
+  `lordon1a/agents.md` 94★, `golbin/AGENTS.md` 82★). **Las HERRAMIENTAS son 9 de 9 permisivas; el
+  CONTENIDO es 75 % inutilizable.** Y el contenido es justo lo que un consultor copiaría en una
+  plantilla de cliente.
+
+⚠️ **Y la trampa inversa, que es la que de verdad muerde:** `Ischca/awesome-agents-md` aparece como
+`NOASSERTION` —la señal que esta KB lleva dos pases leyendo como «licencia recortada»— **y su
+fichero es CC0 1.0, es decir la concesión MÁS PERMISIVA QUE EXISTE.** Ver §461. **Descartar por
+`NOASSERTION` habría tirado la única colección del censo que se puede copiar sin pedir permiso.**

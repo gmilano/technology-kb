@@ -1,0 +1,123 @@
+{
+ "asertos_total": 23,
+ "asertos_verde": 23,
+ "censo_ficheros": {
+  "filename:.clinerules": 5352,
+  "filename:.cursorrules": 32000,
+  "filename:.roorules": 191,
+  "filename:.windsurfrules": 4896,
+  "filename:AGENT.md": 472064,
+  "filename:AGENTS.md": 1421312,
+  "filename:CLAUDE.md": 1148928,
+  "filename:GEMINI.md": 80256,
+  "filename:QWEN.md": 7040,
+  "filename:README.md": 66453504,
+  "filename:copilot-instructions.md": 182528
+ },
+ "censo_licencia_por_clon": {
+  "Austin1serb/agents-md": null,
+  "Da1sypetals/AGENTS.md": null,
+  "Ischca/awesome-agents-md": "LICENSE",
+  "SteinsHead/agents-md": null,
+  "agentsmd/agents.md": "LICENSE",
+  "gakeez/agents_md_collection": null,
+  "golbin/AGENTS.md": null,
+  "lordon1a/agents.md": null
+ },
+ "censo_path": {
+  "path:.clinerules": 9616,
+  "path:.cursorrules": 444,
+  "path:AGENTS.md": 150,
+  "path:CLAUDE.md": 97,
+  "path:GEMINI.md": 4,
+  "path:README.md": 682,
+  "path:copilot-instructions.md": 1
+ },
+ "dispersion_2026": 1.646,
+ "dispersion_2032": 23.1,
+ "factor_filename_sobre_path": 9475.4,
+ "fecha": "2026-12-19",
+ "filtrado_obligacion_66": {
+  "agents-md in:name|agents-md": [
+   1159,
+   17575
+  ],
+  "agentsmd in:name|agentsmd": [
+   140,
+   251
+  ]
+ },
+ "licencias_crudas": {
+  "MonadWorks/agentify": [
+   "MIT",
+   169
+  ],
+  "agent-sh/agnix": [
+   "Apache-2.0",
+   1496
+  ],
+  "agentsmd/agents.md": [
+   "MIT",
+   168
+  ],
+  "alint-dev/alint": [
+   "MIT",
+   169
+  ],
+  "dyoshikawa/rulesync": [
+   "MIT",
+   168
+  ],
+  "hermes-labs-ai/lintlang": [
+   "Apache-2.0",
+   1497
+  ],
+  "iedayan/agentmd": [
+   "MIT",
+   168
+  ],
+  "itsthecsguy/ratchet": [
+   "MIT",
+   169
+  ],
+  "sno-ai/mda": [
+   "Apache-2.0",
+   1412
+  ]
+ },
+ "mercado_2026": {
+  "Grand View Research": 10.3,
+  "Meticulous Research": 9.8,
+  "Mordor (AI code generation)": 16.13,
+  "Mordor (enterprise AI agents)": 14.18
+ },
+ "mercado_2032": {
+  "Market Glass (2032)": 5.5,
+  "MarketsandMarkets (2032)": 127.05
+ },
+ "nombres_probados": [
+  "LICENSE",
+  "LICENSE.md",
+  "LICENSE.txt",
+  "LICENCE",
+  "LICENCE.md",
+  "COPYING",
+  "COPYING.txt",
+  "UNLICENSE",
+  "LICENSE-MIT",
+  "LICENSE-APACHE",
+  "license",
+  "license.md"
+ ],
+ "pase": 62,
+ "plano": "instruccion para agentes en el repositorio (AGENTS.md)",
+ "rfc2119_en_readme_canonico": {
+  "MUST": 0,
+  "MUST NOT": 0,
+  "OPTIONAL": 0,
+  "RECOMMENDED": 0,
+  "REQUIRED": 0,
+  "SHALL": 0,
+  "SHOULD": 0
+ }
+}

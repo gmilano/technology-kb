@@ -4,6 +4,96 @@ region: Global
 updated: 2026-12-19
 ---
 
+## 2026-12-19 (pase 62) — **`filename:AGENTS.md` da 1.421.312 y `path:AGENTS.md` da 150: factor 9.475× entre dos consultas que parecen la MISMA pregunta — y mi propio sobre sellado eligió la mala**
+
+🔴 **El defecto de censo más caro que ha medido esta KB, y lo cometí yo en el sobre.**
+`62-P1` se selló con `path:AGENTS.md` como métrica. De haberla publicado sin comprobar, este pase
+habría declarado **150 ficheros** sobre el plano de instrucción de agente más adoptado del mundo.
+
+| Consulta literal | `total_count` | Lectura |
+|---|---|---|
+| `filename:AGENTS.md` | **1.421.312** | la correcta |
+| `path:AGENTS.md` | **150** | 🔴 **9.475× por debajo** |
+
+**Por qué pasa, dicho sin adornos:** `path:` casa **patrones de RUTA**, y un nombre desnudo sin
+comodín no se expande a `**/AGENTS.md`. **No es un filtro más estricto del mismo censo: es OTRO
+censo.** La prueba está en que el orden se invierte, no en que baje.
+
+### 🥇 La restricción de orden se cumple bajo un operador y se INVIERTE bajo el otro
+
+`62-P5` fijó, como restricción estricta: `AGENTS.md > CLAUDE.md > .cursorrules > .clinerules`.
+
+| Fichero | `filename:` | `path:` |
+|---|---|---|
+| `AGENTS.md` | **1.421.312** (1.º) | 150 (3.º) |
+| `CLAUDE.md` | **1.148.928** (2.º) | 97 (**4.º**) |
+| `.cursorrules` | **32.000** (3.º) | 444 (2.º) |
+| `.clinerules` | **5.352** (4.º) | **9.616 (1.º)** |
+
+⇒ **4 de 4 bajo `filename:` · 0 de 4 bajo `path:`, con el último convertido en primero.**
+📌 **`62-L2`: una restricción de orden es propiedad del par (mundo, operador), no del mundo.**
+Esto EXTIENDE `80-L4` de `travel` —que descubrió que una *constante* pertenece al par
+(licencia, normalizador)— al caso del ORDEN, que es la forma de restricción que la flota viene
+usando como la más robusta desde el pase 53. **No lo es.**
+
+### El censo completo del plano, bajo el operador correcto (2026-12-19)
+
+| Consulta literal | `total_count` | Fabricante |
+|---|---|---|
+| `filename:README.md` | **66.453.504** | *(techo de control: no es del plano)* |
+| `filename:AGENTS.md` | **1.421.312** | convención neutral (LF / Agentic AI Foundation) |
+| `filename:CLAUDE.md` | **1.148.928** | Anthropic |
+| `filename:AGENT.md` | **472.064** | 🔴 *variante singular — ver la mina de abajo* |
+| `filename:copilot-instructions.md` | **182.528** | GitHub |
+| `filename:GEMINI.md` | **80.256** | Google |
+| `filename:.cursorrules` | **32.000** | Cursor |
+| `filename:QWEN.md` | **7.040** | Alibaba |
+| `filename:.clinerules` | **5.352** | Cline |
+| `filename:.windsurfrules` | **4.896** | Windsurf |
+| `filename:.roorules` | **191** | Roo |
+
+⚠️ **Dos cautelas de citabilidad que se dicen ANTES de que alguien use estas cifras en una
+transparencia.** **(a)** `total_count` de `search/code` sobre conjuntos grandes es un **ESTIMADO**,
+y se nota: casi todos los valores son múltiplos de potencias de 2 (`1.421.312`, `1.148.928`,
+`472.064`, `182.528`, `80.256`, `32.000`). **No son recuentos exactos y no deben citarse con
+precisión de unidad.** **(b)** La cifra cuenta **FICHEROS**, no repositorios; un monorepo con 40
+paquetes aporta 40.
+
+🔴 **MINA NUEVA DEL PLANO, declarada: `AGENT.md` en singular da 472.064 y NO es un rival — es un
+HOMÓGRAFO.** `filename:AGENT.md` casa también con ficheros de agentes de monitorización, de agentes
+de seguros y de cualquier componente llamado «agent». **No se suma a `AGENTS.md` y no se presenta
+como adopción del plano.**
+
+### Obligación 66 — filtrado contra SIN filtrar, con las dos cadenas literales
+
+| Filtrada | Sin filtrar | Sobrevive |
+|---|---|---|
+| `agentsmd in:name` = **140** | `agentsmd` = **251** | **55,8 %** |
+| `agents-md in:name` = **1.159** | `agents-md` = **17.575** | **6,6 %** |
+
+### Obligaciones 72 y 74 — el censo de UN SOLO TOKEN, y por una vez sale LIMPIO
+
+`agentsmd in:name` = **140**; sobre los **100** primeros: **`owner_has` = 1 · `owner_only` = 1 ·
+auto-nombrados (`login == repo`) = 0** ⇒ **contaminación por nombre de dueño = 1 %.**
+**Es el censo de un solo token más limpio que ha medido esta KB**, y contrasta con el aviso que el
+pase 61 dejó para los censos de un token.
+
+🔴 **Pero el término CABECERA del plano sigue siendo inservible, como se predijo en el sobre:**
+`agents in:name` = **127.988**, y sobre los 100 primeros por estrellas **sólo 11 se llaman
+exactamente `agents`** ⇒ **89 % de contaminación**, con `TradingAgents`, `ai-agents-for-beginners`,
+`agents-course`, `500-AI-Agents-Projects` y `agentscope` en cabeza. **Se declaró antes de medirlo
+y la medición lo confirma.**
+
+### Censo por `topic`, y la única señal regional que este entorno permite
+
+`topic:agents-md` = **4.037** repositorios. Sobre los **100** primeros por estrellas:
+**11 % tienen la descripción en CJK** (chino/japonés/coreano) y **0 % llevan marcador hispano**.
+**La cabeza absoluta del `topic` es china:** `deusyu/harness-engineering`, **6.364★**, MIT.
+🔴 **Límite del instrumento, declarado: `gh api users/{login}` está RECHAZADO en esta sesión**
+(*«sessions are bound to their configured repositories»*), **de modo que NO se puede atribuir
+ningún repositorio a una región por la localización de su dueño.** La lengua de la descripción es
+un *proxy* y se publica **como proxy**, no como atribución. Ver `G62-3`.
+
 ## 2026-12-19 (pase 61) — **`osaid in:name` da 405 y es un NOMBRE DE PILA: la obligación 72 de esta KB lee 2 % de contaminación donde la real es 72 %, y el defecto está en su propia métrica**
 
 **Censos del plano, con la consulta literal al lado (obligación 59), medidos 2026-12-19:**

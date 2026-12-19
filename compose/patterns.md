@@ -6887,3 +6887,132 @@ Act **no remite a la OSAID**, usa su propia prueba («libre y de código abierto
 autoridad audita todavía**. ⇒ **Método sin certificador = método huérfano.** **Ésa es la variable
 que `education` debe medir en §431+§442, y aquí va medida: el eje no es beneficiario difuso frente a
 concentrado, es SI EXISTE ALGUIEN A QUIEN LE CUESTE DINERO NO CLASIFICAR.**
+
+## Receta 143 — **Unificar la instrucción de agente de 400 repositorios de un cliente sin esperar a que los fabricantes se pongan de acuerdo**
+
+**Para quién:** un cliente con varios equipos y varios agentes de codificación en producción
+(Copilot en unos, Cursor en otros, Claude Code en otros) que mantiene **cuatro ficheros que dicen
+casi lo mismo y se contradicen entre sí**.
+
+**La idea que ahorra el proyecto equivocado:** no se implanta un estándar. **El método entero son
+323 palabras sin una sola palabra RFC 2119** (§459) — escribirlo cuesta una tarde y no hay nada que
+implantar. **Lo que se construye es una FUENTE ÚNICA y un GENERADOR.**
+
+**Piezas, con su licencia, todas verificadas vivas por `git ls-remote`:**
+
+| Paso | Pieza | Licencia | Qué hace exactamente aquí |
+|---|---|---|---|
+| 1. Fuente única | `AGENTS.md` por paquete (convención) | — | el fichero canónico; en monorepo **uno por paquete, no uno en la raíz** |
+| 2. Generación | [dyoshikawa/rulesync](https://github.com/dyoshikawa/rulesync) **1.744★** | MIT | genera `CLAUDE.md`, `.cursorrules`, `.clinerules`, `copilot-instructions.md`, `GEMINI.md`… desde la fuente única. **15 formatos medidos en su README** |
+| 3. Coherencia en el editor | [agent-sh/agnix](https://github.com/agent-sh/agnix) **524★** | Apache-2.0 | *linter* **y LSP**: el fichero se valida mientras se escribe, no sólo en CI |
+| 4. Puerta en CI | [itsthecsguy/ratchet](https://github.com/itsthecsguy/ratchet) **588★** | MIT | convierte las barandillas en prosa en **asertos deterministas** que fallan el PR |
+| 5. Puerta en Actions | [iedayan/agentmd](https://github.com/iedayan/agentmd) **1★** | MIT | parsea, valida y **ejecuta** `AGENTS.md` dentro de GitHub Actions. **1★: tratar como referencia de diseño, no como dependencia** |
+| 6. Si hay MCP | [hermes-labs-ai/lintlang](https://github.com/hermes-labs-ai/lintlang) **157★** | Apache-2.0 | valida con el mismo *linter* las definiciones de herramienta MCP |
+
+**Cómo se cablea, en orden:**
+
+1. **Inventario antes que nada.** Por cada repositorio, contar cuáles de los nueve ficheros existen.
+   Hacerlo con `git clone --depth 1` + listar, **no con la API de contenidos** — §460 explica por qué
+   ese instrumento informa presencia sobre repositorios que no puede mirar.
+2. **Elegir la fuente única y degradar las demás a GENERADAS**, con una cabecera
+   `<!-- generado por rulesync, no editar -->` y una regla de CI que falle si alguien las toca.
+3. **`rulesync` en un *pre-commit* y en CI**, de modo que la divergencia sea imposible, no
+   improbable.
+4. **`ratchet` sobre las reglas que de verdad importan** (comandos de build, de test, de lint):
+   convertirlas en comprobaciones que fallen cuando el comando deja de existir. **Ése es el trabajo
+   que nadie hace y que explica por qué los agentes fallan en repositorios grandes.**
+5. **`agnix` como LSP** para los equipos que escriben las reglas, para que el error se vea al
+   teclear.
+
+🔴 **Lo que NO se promete, y se dice en la primera reunión:** *«certifíquenos que nuestro `AGENTS.md`
+es conforme»* **no se puede hacer**. No hay especificación, no hay esquema, no hay documento de
+conformidad — medido abriendo el repositorio canónico (§459). **Lo único certificable es coherencia
+interna**, y conviene venderlo con ese nombre.
+
+⚠️ **Y la trampa de reutilización:** **no copiar colecciones de reglas de GitHub a una plantilla de
+cliente sin abrir su licencia.** El censo por clon da **6 de 8 colecciones SIN fichero de licencia**
+(82★–177★), mientras que **9 de 9 herramientas son permisivas**. **La patología está en el contenido,
+no en los programas** — y el contenido es justo lo que un consultor tendería a copiar.
+
+## Receta 144 — **Decidir en una tarde si un «estándar» es una especificación o sólo un nombre de fichero, antes de prometerle conformidad a un cliente**
+
+**El problema:** un cliente —o un comercial— llega diciendo *«adoptemos el estándar X»*. Antes de
+cotizar conformidad hay que saber si X **tiene algo que cumplir**. Esta receta lo resuelve con
+`git`, `grep` y `wc`, **sin API, sin credenciales y sin ejecutar nada de terceros**.
+
+```bash
+# 1. Clonar el repositorio canónico del "estándar" (superficial, barato)
+git clone --depth 1 https://github.com/<org>/<spec-repo> /tmp/spec-probe
+
+# 2. ¿Existe siquiera un artefacto de especificación?
+find /tmp/spec-probe -path '*/.git' -prune -o \
+     -type f \( -iname '*spec*' -o -iname '*schema*' -o -iname '*conform*' \) -print
+#    vacio  =>  NO HAY ESPECIFICACION. Parar aqui y recotizar.
+
+# 3. Censo RFC 2119 sobre el documento canonico: la prueba decisiva
+for w in MUST SHALL REQUIRED SHOULD RECOMMENDED OPTIONAL; do
+  printf '%-12s %s\n' "$w" "$(grep -cw "$w" /tmp/spec-probe/README.md)"
+done
+#    todo 0  =>  es una CONVENCION DE NOMBRE, no una norma.
+
+# 4. Tamanio del documento, para dimensionar la promesa
+wc -w /tmp/spec-probe/README.md
+
+# 5. Quien lo gobierna de verdad: el titular del copyright vs. la fundacion
+head -3 /tmp/spec-probe/LICENSE
+grep -rioE '(linux foundation|LF Projects|technical charter|ISO|IETF|W3C)' \
+     --include='*.md' --include='*.tsx' /tmp/spec-probe | sort -u
+```
+
+**Cómo se lee el resultado, con el umbral delante:**
+
+| Censo RFC 2119 | Fichero de especificación | Lectura | Qué se puede cotizar |
+|---|---|---|---|
+| **0 sobre las 6-7 palabras** | **ninguno** | **convención de nombre de fichero** | coherencia interna, conversión entre formatos, puertas de CI. **NO conformidad** |
+| ≥ 1 `MUST` pero sin esquema | ninguno | norma informal | conformidad *por revisión humana*, con alcance escrito |
+| `MUST` + esquema + documento de conformidad | sí | norma de verdad | conformidad automatizable, auditoría, certificación |
+
+**Caso ejecutado en este pase, con sus cifras, para que la receta tenga un ancla:**
+`agentsmd/agents.md` (**26.120★**, MIT) ⇒ **`find` vacío · `MUST`/`SHALL`/`REQUIRED`/`SHOULD`/
+`RECOMMENDED`/`OPTIONAL` = 0/0/0/0/0/0 · README 323 palabras · `Copyright (c) 2025 OpenAI` ·
+gobernanza Linux Foundation / Agentic AI Foundation** ⇒ **fila 1 de la tabla: convención de nombre.**
+
+📌 **Por qué esta receta vale lo que cuesta:** cotizar «implantación del estándar» sobre una
+convención de 323 palabras es vender humo, y **el cliente lo descubre en la segunda semana.**
+Cinco comandos lo evitan.
+
+## Patrón 61 — **Cuanto más EXIGE un método, menos se adopta y menos herramienta genera — la relación es INVERSA, y por eso el «obligado que paga» no explicaba nada**
+
+**Qué resuelve este patrón:** decidir, ante un método/norma/estándar nuevo, **si va a tener
+ecosistema o se va a quedar huérfano** — sin esperar dos años a verlo.
+
+**Los tres puntos medidos por esta KB, y el cuarto que los ordena:**
+
+| Pase | Plano | Contenido normativo del método | ¿Obligado? | Adopción | Capa ejecutable |
+|---|---|---|---|---|---|
+| 60 | olvido en los pesos | **ninguno** (no hay método) | no | ~0 | 0 bucles |
+| 61 | clase de apertura | **alto**: definición formal + criterios de conformidad (OSAID, MOF) | no | **≤ 2** repos | **1** vivo, 72★ |
+| 62 | instrucción de agente | 🔴 **CERO palabras RFC 2119, 323 palabras** | **no, y sin regulador** | **1.421.312** ficheros | **≥ 6** vivos, 140★–1.744★ |
+
+**La regla, enunciada para poder fallar:** **el coste de adopción de un método es proporcional a su
+contenido normativo, y la adopción es inversamente proporcional al coste.** Un método con criterios
+de conformidad **crea trabajo de verificación**; si nadie está obligado a pagarlo, no se hace. Un
+método que sólo fija un **nombre de fichero** no crea trabajo de verificación alguno.
+
+⇒ 📌 **Por eso §442 estaba mal planteada: preguntaba por el incentivo del VERIFICADOR cuando la
+variable era el COSTE del VERIFICADO.**
+
+**Cómo se usa en un encargo, en tres preguntas:**
+
+1. **¿Cuántos `MUST` tiene el documento canónico?** (Receta 144.) **Cero ⇒ espera ecosistema grande
+   y herramientas deterministas, y NO esperes certificación.**
+2. **¿Hay criterios de conformidad y esquema?** **Sí ⇒ espera ecosistema pequeño y caro, y pregunta
+   quién paga la verificación ANTES de prometer nada.**
+3. **¿Hay regulador?** **Esta pregunta importa MENOS de lo que parece** — es la que §442 creía
+   decisiva y los tres planos la desmienten.
+
+🔴 **Dónde falla este patrón, dicho por delante, porque un patrón sin su contraejemplo es un eslogan:**
+no explica los planos donde la adopción la fuerza un cliente grande por contrato, ni aquellos donde
+el método es denso **y** el obligado paga — **esa celda sigue sin medirse** y §457 la mandó a
+`education`. **La nominación §465 propone la prueba barata: contar `MUST` frente a adopción sobre
+≥ 5 planos que esta KB ya midió.** Si la correlación no sale negativa, **este patrón cae.**

@@ -4,6 +4,70 @@ region: Global
 updated: 2026-12-19
 ---
 
+## 2026-12-19 (pase 62) — **el «estándar» que gobierna 1.421.312 ficheros no dice `MUST` ni una vez: 323 palabras, cero RFC 2119, y aun así tiene más herramientas ejecutables que el plano que SÍ tiene definición formal**
+
+🥇🥇🥇 **El titular del pase, y refuta una hipótesis que esta KB llevaba tres pases construyendo.**
+El pase 60 midió un plano **sin método** (adopción ~0). El pase 61 midió un plano **con método
+publicado y aceptado** (OSAID + MOF) y **sin obligado** → adopción ~0, **1 clasificador vivo de 72★**.
+De ahí salió §442: *lo que falta es el OBLIGADO QUE PAGA*, y §457 mandó la pregunta a `education`.
+
+**Este pase mide la celda opuesta y EXTREMA: coste de incumplimiento EXACTAMENTE CERO** — no hay ley,
+no hay regulador, no hay acreditación que perder, no hay multa, no hay pliego. Resultado:
+
+| | pase 61 (`OSAID`/`MOF`) | pase 62 (`AGENTS.md`) |
+|---|---|---|
+| ¿Método publicado? | **SÍ**, definición formal con criterios de conformidad | **SÍ**, pero son **323 palabras y CERO palabras RFC 2119** |
+| ¿Obligado que paga? | **NO** | **NO, y ni siquiera existe regulador** |
+| Adopción medida | **≤ 2** repositorios citan el método | 🔴 **1.421.312 ficheros** (`filename:AGENTS.md`) |
+| Capa ejecutable | **1** clasificador vivo, **72★** | **≥ 6** validadores vivos, **140★–1.744★**, 4 empujados HOY |
+
+⇒ 📌 **`62-L1`: la hipótesis del «obligado que paga» NO explica nada, y no hace falta esperar a
+`education` para saberlo. La variable que SÍ ordena los tres planos es la CANTIDAD DE CONTENIDO
+NORMATIVO DEL MÉTODO, y la relación es INVERSA: cuanto más especifica un método, menos se adopta y
+menos herramienta genera.** La razón es mecánica y se puede decir en una frase: **un método con
+criterios de conformidad crea trabajo de verificación que nadie está obligado a pagar; un método que
+sólo fija un NOMBRE DE FICHERO no crea ninguno, y por eso su coste de adopción es cero.**
+
+🔴 **Y la ironía que lo cierra: `rulesync`, la pieza que de verdad hace interoperar el plano, no la
+escribió ningún fabricante ni ninguna fundación — es de un `User`, es MIT, soporta 15 formatos y se
+empujó el mismo día de este pase.** La interoperabilidad del plano la resolvió un conversor de
+terceros, **no el estándar**.
+
+### 🔴 Dos defectos de instrumento, y los DOS fallan en dirección permisiva
+
+**1. `filename:` y `path:` NO son sinónimos, y el factor es 9.475×.**
+`filename:AGENTS.md` = **1.421.312** · `path:AGENTS.md` = **150**. Las dos consultas parecen la misma
+pregunta y no lo son. **Peor: la restricción de orden del sobre se sostiene bajo una y se INVIERTE
+bajo la otra** — bajo `filename:` el orden `AGENTS.md > CLAUDE.md > .cursorrules > .clinerules`
+se cumple 4 de 4 (1.421.312 > 1.148.928 > 32.000 > 5.352); bajo `path:` el ÚLTIMO pasa a ser el
+PRIMERO (`.clinerules` 9.616 > `.cursorrules` 444 > `AGENTS.md` 150 > `CLAUDE.md` 97).
+⇒ 📌 **`62-L2`: una restricción de orden NO es propiedad del mundo, es propiedad del par
+(mundo, operador de consulta). Mi propio sobre eligió `path:` y habría publicado 150.**
+
+**2. Un cuerpo de RECHAZO es *truthy*, y eso convierte un test de AUSENCIA en uno de PRESENCIA.**
+`gh api repos/{owner}/{repo}/contents/{nombre} --jq '.name'` sobre un repositorio fuera del ámbito de
+la sesión devuelve el cuerpo de rechazo con **`exit 0`**. En bash `[ -n "$cuerpo" ]` es **verdadero**
+⇒ mi censo informó que **los 11 nombres de licencia existían en los 4 repositorios**, `LICENSE` *y*
+`LICENCE` *y* `UNLICENSE` a la vez. **Publicaría «tiene licencia» sobre repositorios sin licencia.**
+🟢 **El instrumento que discrimina es `git clone --depth 1` + listar la raíz**, y con él el censo real
+es **6 de 8 SIN fichero de licencia**. Ver §460.
+
+### Las piezas del plano, verificadas con `git ls-remote` y no con `curl -sI`
+
+| Pieza | ★ | Licencia | `pushed_at` | Qué es |
+|---|---|---|---|---|
+| [agentsmd/agents.md](https://github.com/agentsmd/agents.md) | 26.120 | MIT | 2026-09-10 | el «estándar» — 323 palabras, 0 RFC 2119, `Copyright (c) 2025 OpenAI`, donado a LF/Agentic AI Foundation |
+| [dyoshikawa/rulesync](https://github.com/dyoshikawa/rulesync) | 1.744 | MIT | 2026-12-19 | conversor entre 15 formatos de fabricante |
+| [sno-ai/mda](https://github.com/sno-ai/mda) | 618 | Apache-2.0 | 2026-05-26 | superconjunto formal de Markdown para agentes |
+| [itsthecsguy/ratchet](https://github.com/itsthecsguy/ratchet) | 588 | MIT | 2026-12-19 | barandillas → comprobaciones deterministas |
+| [agent-sh/agnix](https://github.com/agent-sh/agnix) | 524 | Apache-2.0 | 2026-12-19 | *linter* + LSP, 7 formatos |
+| [hermes-labs-ai/lintlang](https://github.com/hermes-labs-ai/lintlang) | 157 | Apache-2.0 | 2026-12-19 | *linter* de instrucciones, *prompts* y herramientas MCP |
+| [alint-dev/alint](https://github.com/alint-dev/alint) | 140 | MIT | 2026-12-17 | cadena estilo ESLint sobre código generado |
+
+🔴 **CERO de las siete es un agente. La capa agéntica de este plano es CERO y es consecuencia del
+hallazgo, no una laguna del censo:** sin especificación no hay conformidad que razonar, sólo
+coherencia interna que comprobar — y eso se hace con una máquina determinista.
+
 ## 2026-12-19 (pase 61) — **el gremio que clasifica licencias es el que peor publica la suya: 9 de 10 del censo verificador sin licencia usable, y el único clasificador vivo del plano tiene 72★**
 
 **El plano de la semana es la CLASE DE APERTURA DE LOS PESOS:** quién puede de verdad construir

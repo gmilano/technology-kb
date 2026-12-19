@@ -2979,3 +2979,50 @@ nombra la mitad verificadora del plano pertenece ENTERO a la visión por computa
 El único de software es `AvishrantsSh/GoLicense-Classifier` (**MIT, 1★, parado desde 2021-08-12**).
 ⇒ 📌 **No es ruido de dueño (obligación 72 mide 1/100): es ruido SEMÁNTICO puro, y la obligación 72
 no lo ve.**
+
+## Pase 62 (2026-12-19) — **el plano de la INSTRUCCIÓN PARA AGENTES: 9 filas reales, CERO de ellas agénticas, y el método que las gobierna tiene 323 palabras y NI UNA de la RFC 2119**
+
+**Pregunta de cliente:** *«vamos a meter agentes de codificación en 400 repositorios de un banco —
+¿hay una forma ESTÁNDAR de decirle a cualquier agente cómo se construye y se prueba este repo, o
+cada fabricante impone la suya y hay que mantener cuatro ficheros?»*
+
+🔴 **Lo primero que hay que decir de este censo, porque cambia cómo se lee entero: NINGUNA de las
+nueve filas es un agente.** Son **validadores deterministas** — *linters*, *parsers*, compiladores y
+conversores. **La capa agéntica de este plano es CERO**, y no por inmadurez: es la consecuencia
+directa del hallazgo del pase (§459). Donde no hay especificación que cumplir, no hay nada que
+*razonar*; sólo queda comprobar que el fichero es coherente consigo mismo, y eso se hace con una
+máquina determinista. **Se publica en `agents/top.md` porque es donde la KB guarda la capa
+ejecutable del plano, y se declara que la columna «agente» de este plano está VACÍA.**
+
+| Pieza | Repo | ★ | Licencia | `archived` | `pushed_at` | Dueño | Qué hace, medido |
+|---|---|---|---|---|---|---|---|
+| `rulesync` | [dyoshikawa/rulesync](https://github.com/dyoshikawa/rulesync) | 1.744 | MIT | `false` | 2026-12-19 | `User` | CLI que CONVIERTE entre los ficheros de instrucción de **15 fabricantes distintos** (medidos en su propio README: `kiro`, `roo`, `opencode`, `cline`, `copilot`, `cursor`, `codex`, `claude code`, `agents.md`, `augment`, `qwen`, `junie`, `gemini cli`, `aider`). **Es la pieza que hace converger el plano, y no es de ningún fabricante.** |
+| `mda` | [sno-ai/mda](https://github.com/sno-ai/mda) | 618 | Apache-2.0 | `false` | 2026-05-26 | `Organization` | *MDA Open Spec*: superconjunto de Markdown para documentos orientados a agente; **un `.mda` compila a los ficheros de cada fabricante**. Es el intento más formal del plano de tener gramática de verdad. |
+| `ratchet` | [itsthecsguy/ratchet](https://github.com/itsthecsguy/ratchet) | 588 | MIT | `false` | 2026-12-19 | `User` | Convierte las barandillas escritas en `CLAUDE.md`, `AGENTS.md` y `SKILL.md` en **comprobaciones deterministas**. *«Typecheck your skills»*. |
+| `agnix` | [agent-sh/agnix](https://github.com/agent-sh/agnix) | 524 | Apache-2.0 | `false` | 2026-12-19 | `Organization` | *Linter* **y servidor LSP** para instrucciones de agente. Valida **7 formatos** medidos en su README: `AGENTS.md`, `CLAUDE.md`, `SKILL.md`, `GEMINI.md`, `.cursorrules`, `.clinerules`, `copilot-instructions`. **Único del plano que da integración de EDITOR, no sólo CLI.** |
+| `lintlang` | [hermes-labs-ai/lintlang](https://github.com/hermes-labs-ai/lintlang) | 157 | Apache-2.0 | `false` | 2026-12-19 | `Organization` | *Linter* de instrucciones de agente, *system prompts* **y definiciones de herramienta MCP** — el único que cruza la frontera hacia MCP. |
+| `alint` | [alint-dev/alint](https://github.com/alint-dev/alint) | 140 | MIT | `false` | 2026-12-17 | `Organization` | Cadena de herramientas estilo ESLint sobre el código que generan los agentes. |
+| `agentify` | [MonadWorks/agentify](https://github.com/MonadWorks/agentify) | 41 | MIT | `false` | 2026-03-16 | `Organization` | *Agent Interface Compiler*: un comando, y el producto del cliente «habla» a todos los agentes. |
+| `agentmd` | [iedayan/agentmd](https://github.com/iedayan/agentmd) | 1 | MIT | `false` | 2026-05-05 | `User` | **CI/CD para `AGENTS.md`: lo parsea, lo valida y lo EJECUTA dentro de GitHub Actions.** La pieza conceptualmente más interesante del plano y la menos adoptada — 1★. |
+| `agent-rules-mcp` | [fjlaubscher/agent-rules-mcp](https://github.com/fjlaubscher/agent-rules-mcp) | 0 | MIT | `false` | 2025-08-18 | `User` | Servidor MCP que parsea reglas de Cursor y `AGENTS.md`. **0★ y 16 meses parado.** |
+
+**Las nueve `HEAD` se verificaron con `git ls-remote` (obligaciones 68 y 70), no con `curl -sI`**
+— `curl -sI` devuelve `200 Connection Established` del túnel del proxy incluso para un repositorio
+inexistente (hallazgo de la pasada 80 de `travel`, **re-ejecutado y reproducido aquí**).
+**Control inventado `gmilano/repo-inventado-control-62`: MUERTO**, como debe.
+
+### Lo que este censo le dice a un encargo, en una frase cada cosa
+
+- **La licencia NO es el problema de este plano, y es el primer plano en varios pases del que se
+  puede decir eso.** **9 de 9 permisivas: 5 MIT + 4 Apache-2.0, CERO copyleft, CERO
+  `NOASSERTION`, CERO sin fichero.** Globant puede construir sobre cualquiera de las nueve.
+- **El problema es la MADUREZ y está CUANTIFICADA:** la cabeza tiene 1.744★ y la cola 0★;
+  **6 de 9 fueron empujadas en los últimos tres días** (2026-12-17 al 2026-12-19) ⇒ plano
+  vivísimo y sin ganador.
+- **La pieza que resuelve el problema del cliente es `rulesync`, no el estándar.** El cliente no
+  necesita que los fabricantes se pongan de acuerdo; necesita un conversor. **Y el conversor ya
+  existe, es MIT y se empujó hoy.**
+- 🔴 **Lo que NO hay, y se dice: ningún validador comprueba CONFORMIDAD con una especificación,
+  porque no hay especificación.** Todos comprueban coherencia interna. **Un cliente que pida
+  «certifíqueme que mi `AGENTS.md` es conforme» está pidiendo algo que no existe** — y eso hay
+  que decírselo en la primera reunión, no en la tercera.
