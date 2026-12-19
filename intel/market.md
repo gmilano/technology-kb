@@ -2077,6 +2077,32 @@ pesos NO es cumplimiento: es PRODUCTO** — nadie lo exige y aun así la región
 🔑 **Lo que decide un encargo NA:** la región te da el **vocabulario oficial** (NIST) para escribir la
 cláusula y te da el **auditor**, pero **no te da la prueba**. Un contrato que prometa «borrado
 verificado» apoyándose en el glosario del NIST **está citando una definición, no un método.**
+
+### Actualización del pase 61 (2026-12-19) — **North America en el plano de la clase de apertura: la región escribe la DEFINICIÓN, el VALIDADOR y la ÚNICA herramienta viva, y no se obliga a nada — es la imagen especular de EMEA**
+
+**Lo que la región pone, y lo pone casi todo:**
+- **La definición.** La **Open Source AI Definition 1.0** es de la **OSI**, una organización
+  estadounidense. **El Model Openness Framework 1.0** es de **LF AI & Data**, también estadounidense.
+- **La única herramienta viva del plano.** [`lfai/model_openness_tool`](https://github.com/lfai/model_openness_tool)
+  — **MIT, 72★, `archived=false`, `pushed_at` 2026-12-16**, `HEAD` `d86c328fc26e`.
+- **El instrumento que decide de facto la licencia de medio GitHub.**
+  [`licensee/licensee`](https://github.com/licensee/licensee) — **MIT, 922★, vivo 2026-12-14**.
+- **Las familias que SÍ pasaron la validación de la OSI**, y son norteamericanas en su mayoría:
+  **Pythia (EleutherAI)**, **OLMo (AI2)**, **Amber y CrystalCoder (LLM360)**, **T5 (Google)**.
+  [`allenai/OLMo`](https://github.com/allenai/OLMo) **Apache-2.0, 6.780★** y
+  [`EleutherAI/pythia`](https://github.com/EleutherAI/pythia) **Apache-2.0, 3.033★** — ⚠️ **las dos
+  paradas desde noviembre de 2025.**
+
+**Lo que la región NO pone: la obligación.** El informe de la **NTIA sobre pesos de modelos
+ampliamente disponibles (2024)** concluyó que **no hay evidencia suficiente** para restringir y
+recomendó **vigilar, no mandatar**. **No existe en EE. UU. una prueba legal de qué es «abierto».**
+
+🔑 **Lo que decide un encargo NA:** aquí la clasificación de apertura es **producto y argumento
+comercial**, no cumplimiento. El cliente norteamericano **no tiene a quién rendir cuentas** sobre si
+su modelo es realmente abierto — **pero su comprador europeo sí**. ⇒ **El entregable que se vende en
+NA es el inventario que le servirá cuando venda en EMEA.** 🔵 Canadá, en su estrategia nacional de IA
+de 2026, trata el código abierto como vía para **reducir dependencia** de unos pocos sistemas
+propietarios *(fuente de comentario sectorial, no texto normativo).*
 ### EMEA
 
 > **Actualización del pase 10 (2026-11-23).**
@@ -4334,6 +4360,46 @@ el **37 %** de las firmas.
 🔑 **Lo que decide un encargo EMEA:** es la única región donde «bórralo del modelo» es una **obligación
 exigible** — y la única donde **no hay ni norma de prueba ni biblioteca local que la cumpla.**
 Ese hueco es exactamente el entregable: **el procedimiento de prueba, no el algoritmo.**
+
+### Actualización del pase 61 (2026-12-19) — **EMEA en el plano de la clase de apertura: la ÚNICA región con una prueba VINCULANTE de qué es «abierto» — y su propio modelo insignia no la pasaría con una licencia de la OSI, porque usa una suya**
+
+**La regla, y es la única del mundo con sanción:** Reglamento (UE) **2024/1689**.
+- **Art. 2(12):** exime **sistemas** liberados con licencia libre y de código abierto — **salvo** si
+  son de alto riesgo, del art. 5 o del art. 50. **Varias lecturas lo llaman casi declarativo.**
+- **Art. 53(2):** a los **modelos GPAI** con licencia abierta les releva de **dos deberes de
+  documentación** y de nada más: **siguen la política de derechos de autor y el resumen del
+  contenido de entrenamiento.**
+- **Riesgo sistémico: NINGUNA exención.**
+- 🥇 **La prueba de licencia, y es la frase que decide encargos:** **no califica** una licencia que
+  limite el uso a fines no comerciales o de investigación, prohíba la distribución, exija licencia
+  comercial separada para ciertos usos **o imponga restricciones activadas por UMBRALES DE ESCALA DE
+  USUARIOS.**
+- **Sanción:** desde el **2026-08-02** la Comisión puede multar a proveedores de GPAI con hasta el
+  **3 % del volumen de negocio mundial o 15 M€**, lo que sea mayor.
+
+🔴 **Y aquí la regla europea alcanza a una medición propia de esta KB de hace 53 pases:** los pesos
+de **`datalab-to/marker` (41.298★)** y `surya` van bajo **OpenRAIL-M modificada, gratis sólo bajo
+USD 5M de ingreso** (pase 8). **Ese umbral es exactamente la clase de restricción que el art. 2(12)
+dice que NO califica.** **La KB tenía el hecho y no tenía su consecuencia jurídica. Ahora la tiene.**
+
+**Lo que la región escribe en código, y es poco:**
+- [`OpenLLM-France/OpenSourceAI-Definition`](https://github.com/OpenLLM-France/OpenSourceAI-Definition)
+  — **4★, SIN FICHERO DE LICENCIA, `pushed_at` 2023-12-12.** **Es lo ÚNICO EMEA del plano de la
+  definición, y es una posición de 2023 sin licencia.**
+- [`marmelab/atomic-crm`](https://github.com/marmelab/atomic-crm) — **MIT, 1.514★, 2026-12-18**
+  (Francia): la plataforma EMEA sobre la que sí se puede construir y cerrar.
+
+🥇🥇 **LA ASIMETRÍA QUE DECIDE EL ENCARGO EMEA, Y ES INCÓMODA:** **Apertus**, el modelo suizo
+celebrado como «totalmente abierto» y como el primero alineado con las obligaciones de transparencia
+del AI Act, **no se publica bajo una licencia aprobada por la OSI: usa una propia, la *Apertus LLM
+Acceptable Use Policy*.** ⇒ **La región que escribió la única prueba vinculante de apertura produce
+su modelo insignia bajo términos a medida.** *(La alineación con el AI Act es una afirmación de sus
+autores, no una auditoría independiente — reserva declarada.)*
+
+🔑 **Lo que decide un encargo EMEA:** es la única región donde decir «es open source» en una
+propuesta **es una afirmación con consecuencia sancionable**. **El entregable es el expediente que
+prueba la clase de licencia de cada peso, y el AI Act no acepta la OSAID como atajo: tiene su propia
+prueba.** ⇒ **Hay que correr LAS DOS.**
 ### APAC
 
 > **Actualización del pase 10 (2026-11-23) — el mapa regulatorio, por país y con fechas.**
@@ -6358,6 +6424,42 @@ como motivo principal; sólo el **37 %** de los despliegues productivos de 2025 
 **Corea del Sur** promulgó en enero de 2026 el primer estatuto de IA vinculante e integral de la región
 y **Vietnam** su ley de IA el 1 de marzo de 2026. ⇒ **La residencia del dato es la puerta de entrada
 comercial del plano en APAC: quien exige que el dato no salga, exige también poder sacarlo.**
+
+### Actualización del pase 61 (2026-12-19) — **APAC en el plano de la clase de apertura: es la región que ENVÍA los pesos y la que APRIETA la licencia, y lo hace a la vez — la asimetría más grande del plano la pone su repositorio de 105.050★**
+
+**La región domina el suministro:**
+- **Qwen** acumulaba **más de 100.000 derivados en Hugging Face a marzo de 2026** *(informe de la
+  comisión USCC; reserva: es un informe de política, no un recuento reproducible por mí).*
+- **AI Singapore** eligió **Qwen** sobre **Llama** para su último modelo regional; **Malasia**
+  anunció su ecosistema soberano sobre **DeepSeek**; **Rakuten AI 3.0** (programa **Geniac**, Japón)
+  se construyó sobre **DeepSeek V3**.
+
+**Y aprieta los términos al mismo tiempo:**
+- 🥇🥇 **El caso medido, y es el mayor del plano entero:**
+  [`deepseek-ai/DeepSeek-V3`](https://github.com/deepseek-ai/DeepSeek-V3), **105.050★**, campo de la
+  plataforma **`MIT`** — y en el árbol hay **DOS** ficheros: `LICENSE-CODE` **MIT (1.064 B / 169
+  palabras)** y **`LICENSE-MODEL` = `DEEPSEEK LICENSE AGREEMENT` (13.759 B / 2.140 palabras)**.
+  **El de los pesos es 12,9× más largo que el del código, y es el que la plataforma no ve.**
+- [`QwenLM/Qwen3`](https://github.com/QwenLM/Qwen3), **27.823★**, campo **`NONE`**: sin fichero en la
+  raíz del repo de código. **Aquí el campo INFRA-declara.**
+- [`pfnet/plamo-translate-cli`](https://github.com/pfnet/plamo-translate-cli) (Japón): **Apache-2.0
+  en el código, *PLaMo Community License* en los pesos.**
+- [`nocobase/nocobase`](https://github.com/nocobase/nocobase), **25.311★**, de **NOCOBASE PTE. LTD.
+  (Singapur)**: `LICENSE.txt` de **8.592 B / 1.297 palabras**, un **`NocoBase License Agreement`**
+  propietario con división Community/Commercial **fechado 2026-02-24**.
+- 🔵 *Artificial Analysis* informa de que los laboratorios chinos punteros **retrasan cada vez más la
+  publicación de pesos y endurecen los términos comerciales cuando los publican** *(análisis de
+  sector; reserva: no he verificado su muestra).*
+
+📌 **Lo que esto dice del plano:** **APAC es la prueba de que «abierto» y «permisivo» son ejes
+distintos.** La región publica más pesos que nadie **y** produce la mayor densidad de licencias a
+medida de esta KB. **Cuatro de los cinco casos de desacuerdo campo/fichero medidos este pase son
+APAC.**
+
+🔑 **Lo que decide un encargo APAC:** el modelo estará disponible y será bueno; **el riesgo no es
+técnico, es el segundo fichero.** La regla operativa es simple y se puede escribir en el contrato:
+**ningún peso de origen APAC entra en producción sin que alguien haya leído el fichero de licencia
+de MODELO, que nunca es el que GitHub muestra.**
 ### LATAM
 
 > **Actualización del pase 10 (2026-11-23) — el estado legislativo, corregido por país.**
@@ -8713,6 +8815,47 @@ escribe nadie fuera de una decena de laboratorios— **pero es donde se puede mo
 PROCEDIMIENTO** (linaje, IDs estables, camino de borrado hasta el índice, compactación verificada),
 que es la parte del entregable que **no depende de investigación puntera y sí de ingeniería
 disciplinada**. **Ése es el encaje nearshore real, y conviene no venderlo como investigación.**
+
+### Actualización del pase 61 (2026-12-19) — **LATAM en el plano de la clase de apertura: NO es cero, y el hallazgo es peor que un cero — el modelo insignia de la región se anuncia «open source» en toda la prensa mundial y publica su tubería SIN LICENCIA y ARCHIVADA**
+
+🔴 **Predije `LATAM = 0` y es FALSO. Se declara como fallo** (`61-P13`), y lo que hay en su lugar es
+más citable que el cero.
+
+**`org:latam-gpt`, medido entero el 2026-12-19:**
+
+| Repo | ★ | Licencia | `archived` | `pushed_at` |
+|---|---|---|---|---|
+| `latam-gpt/llm-data-eval` | 16 | **SIN FICHERO** | 🔴 **`true`** | 2024-12-03 |
+| `latam-gpt/toxicity-classifier` | 5 | **SIN FICHERO** | 🔴 **`true`** | 2024-12-26 |
+| `latam-gpt/language_identifier` | 3 | **SIN FICHERO** | `false` | 2025-07-09 |
+| `latam-gpt/training-estimations` | 2 | **SIN FICHERO** | 🔴 **`true`** | 2024-11-29 |
+| `latam-gpt/anonymization-filter` | 1 | **MIT** | 🔴 **`true`** | 2025-05-19 |
+| `latam-gpt/data-deduplication` | 0 | **SIN FICHERO** | 🔴 **`true`** | 2025-01-13 |
+| `latam-gpt/fasttext-classifiers` | 0 | **SIN FICHERO** | 🔴 **`true`** | 2025-05-19 |
+| `latam-gpt/.github` | 0 | **SIN FICHERO** | `false` | 2026-10-28 |
+
+**Totales: 8 repositorios · 27★ sumadas · 7 de 8 SIN FICHERO DE LICENCIA · 6 de 8 ARCHIVADOS.**
+🔴 **El único con licencia limpia (MIT) está archivado.** **Latam-GPT se lanzó en febrero de 2026 y
+su código estaba archivado desde 2025.**
+
+**El resto de la región, y también está medido:**
+[`datos-Fundar/latamgpt`](https://github.com/datos-Fundar/latamgpt) (Argentina, datos de
+entrenamiento) — **0★, `NOASSERTION`**, 2025-10-15 · [`jsnk07/latamgpt-sv`](https://github.com/jsnk07/latamgpt-sv)
+(**corpus nacional de El Salvador**) — **0★, SIN FICHERO**, `pushed_at` **2026-12-18, ayer** ·
+`CENIA-DEV/multilingual-translator` — **Apache-2.0**, 2★.
+
+🥇 **El contraste que hay que llevar a una propuesta:** la región **sí construye** —65 instituciones
+de 15 países según la cobertura— **y no licencia**. **Un cliente que quiera partir de Latam-GPT no
+puede reutilizar legalmente ni el filtro de anonimización ni el deduplicador: no hay concesión.**
+🔵 *Reserva: Chile apenas tiene regulación de IA y el propio proyecto apoya su marco responsable en
+el compromiso del equipo; Brasil sigue con su proyecto de ley horizontal en trámite y no he
+confirmado su estado a diciembre de 2026.*
+
+🔑 **Lo que decide un encargo LATAM, y es ingeniería, no investigación:** la región tiene el corpus,
+las instituciones y el problema cultural bien planteado, **y le falta exactamente la capa que este
+plano mide: poner `LICENSE` y clasificar.** Es **barato, no requiere cómputo de frontera y
+desbloquea la reutilización de todo lo demás.** ⇒ **Es el encaje nearshore más limpio del pase: no
+vender un modelo, vender el expediente de apertura del modelo que la región ya tiene.**
 ## Posicionamiento Globant
 
 | Palanca | Por qué es defendible |
@@ -11497,3 +11640,74 @@ DESPUÉS de insertar y no antes.
 | `G60-5` | **Las cifras de mercado PET son todas de editores comerciales**, ninguna de primera mano, y una se contradice a sí misma | 6 cifras / 6 de editor comercial | **Al alza**: este tipo de informe tiende a sobreestimar |
 | `G60-6` | **No se EJECUTÓ ninguno de los repositorios de terceros citados** (Milvus, Qdrant, `open-unlearning`…): las afirmaciones sobre su comportamiento de borrado vienen de preprints y documentación, no de una prueba mía | 9 plataformas / 0 ejecutadas | **Al alza en confianza**: un borrado que no he probado puede ser peor de lo descrito, no mejor |
 | `G60-7` | **`archived` no discrimina en este plano** (0/100) y la vigencia se apoya sólo en `pushed_at` | 100 repos / 0 archivados declarados | **Al alza**: un repo parado puede estar más muerto de lo que `pushed_at` sugiere |
+
+## Market size — addendum del pase 61 (2026-12-19): **el plano NO tiene cifra propia, y en el adyacente el peor defecto no es la dispersión sino un ERROR DE UNIDAD de 916× que un analista mayor publica sin corregir**
+
+**El plano de la clase de apertura no tiene mercado medido:** nadie vende «clasificación de apertura
+de modelos» como categoría. **La adyacente que sí está cuantificada es el análisis de composición de
+software (SCA)**, y sus cifras para **2026** son éstas, **cada una con su dueño y sin promediar**:
+
+| Fuente | Cifra para 2026 | CAGR declarado | Clase de fuente |
+|---|---|---|---|
+| **Fortune Business Insights** | **469,50 M USD** (→ 2.036,70 M en 2034) | 20,13 % | Editor comercial |
+| **Coherent Market Insights** | **674,4 M USD** (→ 1.868,8 M en 2033) | 15,7 % | Editor comercial |
+| **SNS Insider** | **382,34 M USD** *(año base 2025)* (→ 2.140,72 M en 2035) | 18,93 % | Editor comercial, vía nota de prensa |
+| **Technavio** | *oportunidad* de **1,32 B USD** | 24,9 % (2025–2030) | Editor comercial, **otra definición** |
+| 🔴 **Mordor Intelligence** | **430,12 *BILLION* USD** (→ 981,62 B en 2031) | 17,95 % | Editor comercial |
+
+**Dispersión entre las dos cifras comparables de 2026: 674,4 / 469,50 = 1,44×.**
+🔴 **Mi predicción `61-P10` puso el umbral en ≥ 1,5× y FALLA — segundo pase consecutivo que falla por
+poco (el 60 dio 1,37×)** ⇒ 📌 **el umbral está mal calibrado: la dispersión entre analistas mayores
+para el mismo año se agrupa en 1,3–1,45×, no por encima de 1,5×. Se corrige aquí y no se vuelve a
+predecir 1,5× sin motivo.**
+
+🥇 **Y el defecto que de verdad importa no es la dispersión: es la UNIDAD.** Mordor publica **430,12
+mil millones de dólares** para un mercado que sus competidores sitúan en **0,4–0,7 mil millones** —
+**un factor 916×**, que es con casi total seguridad *millions* escrito como *billions*. ⇒ **Es la
+misma especie que el pase 60 documentó (un analista contradiciéndose a sí mismo), y es PEOR: aquí la
+cifra no se contradice, simplemente está en otra escala y nadie la ha corregido.**
+**Regla operativa: ninguna cifra de analista entra en una propuesta sin una comprobación de
+plausibilidad de orden de magnitud contra otro analista.**
+
+🔵 **Cifras de terceros que SÍ cito, con su dueño y su reserva:** **0 de 40** modelos no cerrados
+(de una revisión de **68**, mayo de 2026) calificaban como *Open Source AI* — *comentario de sector,
+no auditoría*. **Apache y MIT suman el 76 %** de las licencias de los modelos abiertos más usados, y
+**OpenRAIL es la mayor categoría no-OSI** — *análisis de un tercero sobre un volcado del hub*.
+**Epoch AI** estima que los modelos abiertos fueron **~4 meses** por detrás de la frontera cerrada
+durante 2026. **Qwen superaba los 100.000 derivados** en marzo de 2026 *(informe USCC)*.
+🟢 **Contables primarios y de primera mano (medidos por mí en GitHub el 2026-12-19, úsense en vez de
+un pronóstico):** `model card in:name` **3.106** · `spdx in:name` **708** · `license classifier
+in:name` **224** · `openrail in:name` **197** · `aibom in:name` **155** · `open weights in:name`
+**92** · `model openness in:name` **6**.
+
+## Regional-insert pointer — pase 61
+
+**MEDIDO EN CÓDIGO AL CERRAR, no heredado.**
+
+| Región | `###` de la región | Empalme del pase 61 | Comprobación |
+|---|---|---|---|
+| North America | **206** | **2081** | medido tras insertar, caminando hacia arriba hasta su `###` |
+| EMEA | **2106** | **4364** | ídem |
+| APAC | **4403** | **6428** | ídem |
+| LATAM | **6463** | **8819** | ídem |
+
+**`^## Opportunities by region$` aseverado ÚNICO como línea completa: 1 ocurrencia (línea 204).**
+**Cuatro regiones, cuatro empalmes, censo 1/1/1/1. Insertados DE ABAJO ARRIBA** (LATAM → APAC → EMEA
+→ North America) para que los números de línea de los bloques superiores siguieran siendo válidos
+durante la propia inserción.
+⚠️ **Los `###` de EMEA, APAC y LATAM se DESPLAZARON respecto del pase 60** (2080→**2106**,
+4337→**4403**, 6361→**6463**) **precisamente porque este pase insertó encima**: por eso el puntero se
+publica medido DESPUÉS de insertar. ✅ **Y el puntero del pase 60 era EXACTO** (declaró 206/2080/4337/6361
+y eso es lo que medí al abrir) — **tras el desvío de 44–66 líneas que `travel` 80 denunció en su
+antecesor, aquí la disciplina aguantó.**
+
+## Citability & gaps — addendum del pase 61 (2026-12-19): **6 brechas, `G61-1` … `G61-6`, cada una con unidad, denominador y signo del error**
+
+| # | Brecha | Unidad y denominador | Signo del error |
+|---|---|---|---|
+| `G61-1` | **`opensource.org` no resuelve desde esta sesión** (fuera de los dominios permitidos) ⇒ **la lista de validación de la OSAID y el texto de la definición NO se leyeron en primera fuente**, sino a través de resúmenes de buscador | 1 host / 1 bloqueado; 5 nombres de modelo citados de segunda mano | **Indeterminado**: no sesga a una región, pero **los nombres validados podrían estar desactualizados**; se declara y no se presenta como lectura directa |
+| `G61-2` | **Los términos de los PESOS que viven fuera de GitHub no se comprobaron** (Gemma y Qwen3 los publican en el *hub*) ⇒ para esos dos el escaneo del repo da un **falso limpio** | 5 familias comprobadas / 2 con términos fuera del alcance | **Al alza en confianza**: lo que hay fuera suele ser MÁS restrictivo, no menos |
+| `G61-3` | **`repos/{owner}/{repo}` sigue rechazado** en esta sesión («access not enabled») ⇒ no hay `topics`, ni `subscribers`, ni ficheros por API; todo vino de `search/repositories` y de `raw.githubusercontent.com` | n repos consultados / 100 % por el sustituto | **Indeterminado**: ciega por igual a todos los repos |
+| `G61-4` | **La receta 141 no detecta licencias de pesos alojadas fuera del árbol del repositorio**, y se dice en la propia receta | 4 pasos / 1 con cobertura parcial | **Al alza en confianza**: puede declarar citable un campo que no lo es |
+| `G61-5` | **Las cifras de mercado SCA son todas de editor comercial**, ninguna de primera mano, **y una está en una unidad equivocada por un factor 916×** | 5 cifras / 5 de editor comercial / 1 con error de unidad | **Al alza**: este tipo de informe tiende a sobreestimar, y aquí además de forma grosera |
+| `G61-6` | **CERO repositorios de TERCEROS ejecutados** (`lfai/model_openness_tool`, `licensee`, `scancode` no se corrieron): lo que digo de su comportamiento viene de su documentación y de su código, no de una ejecución mía. **Lo único ejecutado es mi propio gate** | 3 herramientas citadas / 0 ejecutadas | **Al alza en confianza**: una herramienta que no he corrido puede clasificar peor de lo que documenta. **Hereda `G60-6`; es política de sesión, no olvido** |

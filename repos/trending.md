@@ -4,6 +4,60 @@ region: Global
 updated: 2026-12-19
 ---
 
+## 2026-12-19 (pase 61) — **`osaid in:name` da 405 y es un NOMBRE DE PILA: la obligación 72 de esta KB lee 2 % de contaminación donde la real es 72 %, y el defecto está en su propia métrica**
+
+**Censos del plano, con la consulta literal al lado (obligación 59), medidos 2026-12-19:**
+
+| Consulta literal | Total | Con filtro / sin filtro (obligación 66) |
+|---|---|---|
+| `model card in:name` | **3.106** | 3.106 / **18.439** = **16,8 %** |
+| `spdx in:name` | **708** | — |
+| `osaid in:name` | **405** | — |
+| `license classifier in:name` | **224** | — |
+| `openrail in:name` | **197** | 197 / **198** = **99,5 %** |
+| `aibom in:name` | **155** | — |
+| `license compliance in:name` | **109** | — |
+| `open weights in:name` | **92** | — |
+| `modelcard in:name` | **79** | — |
+| `model openness in:name` | **6** | 6 / **35.879** = **0,017 %** |
+
+🥇🥇🥇 **EL HALLAZGO DE LA SEMANA ES UN DEFECTO EN UNA OBLIGACIÓN DE ESTA KB, Y SE ENCONTRÓ
+EJECUTÁNDOLA.** La **obligación 72** manda publicar la contaminación por nombre de dueño de todo
+censo `in:name` de un solo token, medida sobre los 100 primeros. Ejecutada sobre `osaid` da
+**`owner_only` = 2/100 = 2 %** — un censo aparentemente limpio. **Es falso.** Midiendo además
+`owner_has` (el token aparece en el login, con independencia de que también esté en el nombre del
+repo) sale **72/100 = 72 %**, porque **40 de los 100 son repositorios de perfil AUTO-NOMBRADOS**
+(`osaid4624/osaid4624`, `OsaidHamza7/OsaidHamza7`…). **Un repo auto-nombrado cumple las DOS
+cláusulas y por eso `owner_only` lo descarta por construcción.**
+
+| Token | n | `owner_has` | `owner_only` (obligación 72) | auto-nombrados | Factor de subestimación |
+|---|---|---|---|---|---|
+| `osaid` | 100 | **72** | **2** | **40** | **36×** |
+| `spdx` | 100 | **45** | 21 | 1 | 2,1× |
+| `openrail` | 100 | 30 | 13 | 2 | 2,3× |
+| `aibom` | 100 | 10 | 1 | 3 | 10× |
+
+⇒ 📌 **`61-L1`: la obligación 72 debe publicar `owner_has` Y `owner_only`, y el recuento de
+auto-nombrados. Con sólo `owner_only` el instrumento falla en dirección PERMISIVA — declara limpio
+un censo que es ruido en sus tres cuartas partes.** **`osaid` es un nombre de pila árabe, y la
+conversación mundial sobre qué significa «IA de código abierto» son CUATRO repositorios que suman
+10★**: `OpenLLM-France/OpenSourceAI-Definition` (4★, sin licencia, 2023-12-12), `samj/osaid` (3★,
+sin licencia, 2025-01-19), `quaid/archive-OSAID-WIP` (2★, `NOASSERTION`), `theopensourceway/OSAID-WIP`
+(1★, CC0-1.0, 2024-10-14). **Ninguno tocado en 2026.**
+
+🔴 **DOS TÉRMINOS MÁS INMEDIBLES, Y LAS DOS ESPECIES QUE PREDIJE ERAN FALSAS:**
+`mof in:name` = **9.208** y el top-10 **no** es química de *metal-organic frameworks* ni el
+*Microsoft Operations Framework*: es **`moffee`** (1.328★, presentaciones en Markdown),
+**`MOFA-Video`** (769★), **`MOFA2`** (434★, *Multi-Omics Factor Analysis*) y **`moflow`** (305★).
+`rail in:name` = **421.851** y la cabeza es **`rails/rails` (59.141★)** — no ferrocarriles, el
+framework de Ruby. ⇒ 📌 **`61-L2`: se puede predecir con fiabilidad que un término SERÁ inmedible y
+fallar en CADA especie que lo contamina. La predicción de inmedibilidad es barata; la de la especie,
+no — y publicarla obliga a cobrarla.**
+
+🔁 **Renombrado, no homónimo (obligación 68/69):** `nexB/scancode-toolkit` no aparece indexado y
+`aboutcode-org/scancode-toolkit` sí; **`git ls-remote` da `3c4fddd0e14f` en AMBOS** ⇒ es un
+renombrado. **Lo que los separa es comparar la `HEAD`, no el código de error.**
+
 ## 2026-12-19 (pase 60) — **el censo del plano da 587 bajo el término del campo y 1.916 bajo su raíz: factor 3,3× — y el que decide no es el tamaño, es que el estrecho NO CONTIENE la única pieza viva**
 
 **Consultas literales y sus cifras (obligación 59), medidas en esta sesión:**

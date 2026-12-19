@@ -2221,3 +2221,46 @@ el repositorio**: Odoo aparece como LGPL-3.0, Flectra GPL-3.0, varias «todo-en-
 **Apache OFBiz** como Apache-2.0. **Para este plano ninguna es relevante** —un ERP no borra pesos— y se
 anota sólo para cerrar la búsqueda mandada: **el listado no es fuente de licencia; el fichero del repo
 sí.** Es la misma patología que esta KB lleva anotando desde el pase 9.
+
+## Pase 61 (2026-12-19) — **dónde ATERRIZA la clase de apertura: en la plataforma que el cliente YA opera — y ahí DOS fuentes secundarias se contradijeron sobre la misma licencia y las DOS estaban equivocadas**
+
+La clase de apertura no es un problema sólo de pesos: **es el mismo problema en el CRM o el ERP que
+el cliente ya tiene montado**, porque es ahí donde Globant va a empotrar la capa de IA.
+
+| Plataforma | Repo | Campo `license.spdx_id` | Lo que dice el FICHERO, leído por bytes | ★ | `pushed_at` | Qué significa para un entregable |
+|---|---|---|---|---|---|---|
+| **Twenty (CRM)** | [twentyhq/twenty](https://github.com/twentyhq/twenty) | `NOASSERTION` | 🥇 **`LICENSE` de 39.965 B / 6.372 palabras y es un fichero de TRES REGÍMENES**: «mostly AGPLv3», (1) ciertos ficheros bajo **licencia comercial** marcados con un comentario, (2) ciertos paquetes bajo **MIT**, más un **permiso adicional** sobre el AGPLv3 | **62.445** | **2026-12-19** | 🔴 **No se puede entregar marca blanca sin un mapa fichero a fichero.** El AGPLv3 alcanza al SaaS |
+| **NocoBase (low-code)** | [nocobase/nocobase](https://github.com/nocobase/nocobase) | `NOASSERTION` | **`LICENSE.txt`** (no `LICENSE`) de **8.592 B / 1.297 palabras**, titulado **`NocoBase License Agreement`**, **fechado 2026-02-24**, de **NOCOBASE PTE. LTD. (Singapur)**, con división **Community Edition / Commercial Edition** y una mención de **Apache License 2.0 en la línea 47** | **25.311** | **2026-12-19** | ⚠️ **APAC.** Acuerdo propietario con una isla Apache dentro, **no** un repo Apache-2.0 |
+| **Odoo (ERP)** | [odoo/odoo](https://github.com/odoo/odoo) | `NOASSERTION` | Núcleo LGPL/AGPL + componentes *enterprise* bajo licencia comercial separada | **56.582** | **2026-12-19** | ⚠️ El ERP que todas las listas recomiendan **también** es `NOASSERTION` |
+| **ERPNext (ERP)** | [frappe/erpnext](https://github.com/frappe/erpnext) | ✅ **GPL-3.0** | Campo limpio, una sola familia | **42.278** | **2026-12-19** | ✅ **Sin capa propietaria**, pero copyleft fuerte |
+| **Dolibarr (ERP/CRM)** | [Dolibarr/dolibarr](https://github.com/Dolibarr/dolibarr) | ✅ **GPL-3.0** | Campo limpio | 7.991 | **2026-12-19** | ✅ Igual que ERPNext: predecible y copyleft |
+| **Krayin (CRM)** | [krayin/laravel-crm](https://github.com/krayin/laravel-crm) | ✅ **MIT** | Campo limpio | **24.380** | 2026-12-16 | 🥇 **La opción MÁS GRANDE que Globant puede personalizar y cerrar.** Laravel/PHP |
+| **Atomic CRM** | [marmelab/atomic-crm](https://github.com/marmelab/atomic-crm) | ✅ **MIT** | Campo limpio | 1.514 | 2026-12-18 | 🥇 La opción MIT pequeña, React + Supabase. **EMEA (marmelab, Francia)** |
+
+**7 filas reales, todas vivas en los últimos cuatro días.**
+
+🥇🥇🥇 **EL HALLAZGO DE MÉTODO: DOS FUENTES SECUNDARIAS SE CONTRADIJERON SOBRE TWENTY Y LAS DOS
+ESTABAN EQUIVOCADAS.** Una lo daba por **AGPL-3.0** y otra por **Business Source License 1.1**.
+🔴 **`Business Source` aparece CERO veces en el fichero de 39.965 B**, y tampoco es AGPL-3.0 a secas:
+es AGPLv3 **+ carve-out comercial + paquetes MIT + permiso adicional**. ⇒ 📌 **Cuando dos fuentes
+secundarias discrepan, la respuesta no está en una tercera fuente: está en el fichero.** Y el motivo
+de que GitHub diga `NOASSERTION` es exactamente ése — `licensee` no puede resumir tres regímenes en
+un campo de una línea.
+
+🔑 **Y el aviso de método que vale para TODA esta KB (obligación 67, y aquí PAGÓ):** en NocoBase
+probé **nueve grafías** antes de concluir nada — `LICENSE` (404), `LICENSE-AGPL` (404),
+`LICENSE-APACHE` (404), `LICENSE.md` (404), **`LICENSE.txt` (200)**, `COPYING` (404),
+`licenses/LICENSE` (404), `LICENSE_APACHE2` (404), `NOTICE` (404). **Si me hubiera parado en la
+primera, habría publicado «SIN FICHERO DE LICENCIA» sobre un repositorio de 25.311★ que SÍ tiene
+licencia.** La obligación 67 existe por esto y este pase es su caso más caro hasta ahora.
+
+### Cómo se monta la capa de IA encima, sin romper la licencia
+
+- **Si el cliente está en Twenty o NocoBase:** la capa agéntica va **FUERA del proceso**, hablando por
+  API, y el entregable de Globant es un servicio propio. Empotrar código en el repo arrastra AGPLv3
+  (Twenty) o cae en el Community/Commercial de NocoBase.
+- **Si está en ERPNext o Dolibarr (GPL-3.0):** el agente va como **servicio externo**; un plugin
+  enlazado dentro del proceso es obra derivada.
+- **Si se empieza de cero y el cliente quiere cerrar el resultado:** **Krayin (MIT, 24.380★)** o
+  **Atomic CRM (MIT, 1.514★)**. Son las dos únicas de la tabla donde la marca blanca no necesita
+  abogado.

@@ -4044,3 +4044,45 @@ licencia de PostgreSQL.** Sirve para detectar desviación dentro de una licencia
 averiguar cuál es.**
 ✅ **Apache-2.0 reproduce EXACTAMENTE dos valores de `travel` 80 (1.579 y 1.581) en otra industria y
 otra sesión**, y añade un tercero (1.753, `tensorflow/privacy`) ⇒ **sigue sin tener constante.**
+
+## Pase 61 (2026-12-19) — **el sustrato de la clase de apertura: 13 filas reales, y la trampa la ponen las DOS familias más estrelladas del mundo — 105.050★ y 41.298★ — leyendo el campo que la plataforma publica**
+
+**Lo que este pase añade al sustrato** no es una pieza nueva: es **el método para saber si el campo
+de licencia que ves es citable**. Las cifras de bytes y palabras están **medidas sobre el fichero**
+(obligación 73: normalizador `re.findall(r'[A-Za-z0-9]+')`, **conjunto de exclusión VACÍO**,
+publicado y ejecutable en `compose/pase61_clase_de_apertura_gate.py`).
+
+### Los pesos — lo que el campo DICE y lo que el fichero DICE
+
+| Repo | ★ | Campo `license.spdx_id` | Lo que hay REALMENTE, leído por bytes | `pushed_at` | Veredicto para Globant |
+|---|---|---|---|---|---|
+| [deepseek-ai/DeepSeek-V3](https://github.com/deepseek-ai/DeepSeek-V3) | **105.050** | 🔴 **`MIT`** | **DOS ficheros**: `LICENSE-CODE` = MIT (**1.064 B / 169 palabras**) y `LICENSE-MODEL` = **`DEEPSEEK LICENSE AGREEMENT` (13.759 B / 2.140 palabras)** ⇒ **el de modelo es 12,9× más largo y la plataforma NO LO VE** | 2025-08-28 | ⚠️ **El código es MIT; los PESOS no.** Leer `LICENSE-MODEL` antes de prometer nada |
+| [datalab-to/marker](https://github.com/datalab-to/marker) | **41.298** | 🔴 **`Apache-2.0`** | Apache-2.0 en el código; **pesos OpenRAIL-M modificada, gratis sólo bajo USD 5M de ingreso** (medido en el pase 8) | **2026-12-17** | 🔴 **SIGUE MINTIENDO 53 PASES DESPUÉS.** Sólo si el cliente está bajo el umbral |
+| [meta-llama/llama3](https://github.com/meta-llama/llama3) | **29.108** | **`NOASSERTION`** | — | 2025-01-26 | La plataforma **no sabe** clasificar la licencia de Llama |
+| [meta-llama/llama-models](https://github.com/meta-llama/llama-models) | 7.744 | **`NOASSERTION`** | `models/llama3_1/LICENSE` = **`LLAMA 3.1 COMMUNITY LICENSE AGREEMENT` (7.680 B / 1.232 palabras)**, presente en el repo | 2026-02-11 | 🔴 **El fichero SÍ está y aun así el campo dice `NOASSERTION`** |
+| [QwenLM/Qwen3](https://github.com/QwenLM/Qwen3) | **27.823** | 🔴 **`NONE`** | Sin fichero de licencia en la raíz del repo de código | 2026-01-09 | ⚠️ **El campo INFRA-declara**: los pesos de Qwen3 en el *hub* van bajo Apache-2.0, el repo de código no dice nada |
+| [google-deepmind/gemma](https://github.com/google-deepmind/gemma) | 5.950 | **`Apache-2.0`** | `LICENSE` = **Apache-2.0 íntegra (11.358 B / 1.608 palabras)** — **y los términos de los PESOS no están en el repo** | **2026-12-19** | ⚠️ El código es Apache-2.0 de verdad; **la política de uso prohibido de Gemma vive fuera** |
+| [mistralai/mistral-inference](https://github.com/mistralai/mistral-inference) | 10.821 | **`Apache-2.0`** | Código de inferencia Apache-2.0 | 2026-06-16 | ✅ **El código sí.** Cada peso de Mistral lleva su propia licencia, y varias no son abiertas |
+| [pfnet/plamo-translate-cli](https://github.com/pfnet/plamo-translate-cli) | 368 | **`Apache-2.0`** | Apache-2.0 íntegra en el código; **pesos bajo *PLaMo Community License*** (medido en pases anteriores) | 2026-11-30 | ⚠️ **APAC.** Mismo patrón que DeepSeek y `marker` |
+| [allenai/OLMo](https://github.com/allenai/OLMo) | **6.780** | ✅ **`Apache-2.0`** | Apache-2.0 | 2025-11-24 | 🥇 **Familia VALIDADA por la OSI en fase de validación de la OSAID.** Parado desde 2025-11-24 |
+| [EleutherAI/pythia](https://github.com/EleutherAI/pythia) | 3.033 | ✅ **`Apache-2.0`** | Apache-2.0 | 2025-11-15 | 🥇 **La otra familia validada por la OSI.** También parada |
+
+**10 filas de pesos. Las dos últimas son las ÚNICAS de la tabla que un abogado puede aprobar sin
+leer un segundo fichero — y las dos llevan más de un año paradas.**
+
+### El sustrato que LEE esas licencias
+
+| Repo | ★ | Licencia | `pushed_at` | Para qué sirve en un encargo |
+|---|---|---|---|---|
+| [aboutcode-org/scancode-toolkit](https://github.com/aboutcode-org/scancode-toolkit) | 2.703 | `NOASSERTION` (Apache-2.0 en `apache-2.0.LICENSE`, **11.357 B / 1.608 palabras**) | **2026-12-16** | El escáner con el mejor corpus de detección. **Es el que SÍ lee ficheros que no se llaman `LICENSE`** |
+| [fossology/fossology](https://github.com/fossology/fossology) | 1.069 | **GPL-2.0** | **2026-12-18** | Flujo de cumplimiento con revisión humana. **Copyleft** |
+| [licensee/licensee](https://github.com/licensee/licensee) | 922 | MIT | **2026-12-14** | **Reproducir EXACTAMENTE lo que GitHub va a decir** — útil para predecir cómo verá al cliente un comprador |
+
+🔑 **LA ASIMETRÍA QUE DECIDE EL ENCARGO, Y ESTÁ MEDIDA EN PALABRAS:** bajo **mi** normalizador
+**Apache-2.0 ES CONSTANTE (1.608 palabras en dos ficheros distintos, de 11.357 B y 11.358 B)** y
+**MIT NO LO ES (169 · 170 · 174 en tres ficheros)**. 🔴 **La pasada 80 de `travel` midió lo
+CONTRARIO** —MIT constante en 165, Apache con seis valores— ⇒ 📌 **confirma `80-L4` en su forma
+FUERTE: no es sólo que la constante pertenezca al par (licencia, normalizador); es que CUÁL de las
+dos licencias parece constante SE INVIERTE al cambiar de normalizador.** La diferencia está
+localizada y se dice: **mi normalizador no excluye la línea de copyright, y es ahí donde MIT varía**
+(`Copyright (c) 2023 DeepSeek` frente a `Copyright 2024 The Model Openness Tool Authors`).

@@ -1,0 +1,26 @@
+{
+  "pase": 61,
+  "fecha": "2026-12-19",
+  "normalizador": "re.findall(r'[A-Za-z0-9]+', texto)  == tr -cs 'A-Za-z0-9' '\\n' | grep -c .",
+  "conjunto_de_exclusion": "VACIO (no se excluye cabecera, copyright ni URLs)",
+  "ficheros_medidos": {
+    "deepseek-ai/DeepSeek-V3:LICENSE-CODE":  {"bytes": 1064,  "palabras": 169,  "titulo": "MIT License"},
+    "deepseek-ai/DeepSeek-V3:LICENSE-MODEL": {"bytes": 13759, "palabras": 2140, "titulo": "DEEPSEEK LICENSE AGREEMENT"},
+    "google-deepmind/gemma:LICENSE":         {"bytes": 11358, "palabras": 1608, "titulo": "Apache License"},
+    "aboutcode-org/scancode-toolkit:apache-2.0.LICENSE": {"bytes": 11357, "palabras": 1608, "titulo": "Apache License"},
+    "meta-llama/llama-models:models/llama3_1/LICENSE":   {"bytes": 7680,  "palabras": 1232, "titulo": "LLAMA 3.1 COMMUNITY LICENSE AGREEMENT"},
+    "lfai/model_openness_tool:LICENSE":      {"bytes": 1079,  "palabras": 170,  "titulo": "Copyright 2024 The Model Openness Tool Authors"},
+    "licensee/licensee:LICENSE.md":          {"bytes": 1098,  "palabras": 174,  "titulo": "MIT License"},
+    "twentyhq/twenty:LICENSE":               {"bytes": 39965, "palabras": 6372, "titulo": "(sin linea de titulo) AGPLv3 + comercial + MIT"},
+    "nocobase/nocobase:LICENSE.txt":         {"bytes": 8592,  "palabras": 1297, "titulo": "NocoBase License Agreement"}
+  },
+  "campo_spdx_de_la_plataforma": {
+    "deepseek-ai/DeepSeek-V3": "MIT",
+    "google-deepmind/gemma": "Apache-2.0",
+    "meta-llama/llama-models": "NOASSERTION",
+    "QwenLM/Qwen3": "NONE",
+    "twentyhq/twenty": "NOASSERTION",
+    "nocobase/nocobase": "NOASSERTION",
+    "aboutcode-org/scancode-toolkit": "NOASSERTION"
+  }
+}

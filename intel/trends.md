@@ -10482,3 +10482,213 @@ POBLADO (291) y aun así NO FUNCIONA (§445). ⇒ La variable a medir no es cuá
 mitad verificadora, sino si alguien ha publicado un MÉTODO DE PRUEBA ACEPTADO.** **La acreditación
 educativa es el caso limpio para eso, porque ahí el método de prueba —el examen, la rúbrica— SÍ existe y
 SÍ está empaquetado.**
+
+## 451. 🥇 **EL HUECO ENTRE DECLARAR Y CLASIFICAR ES 517,7× — Y CON ESTE PASE LA SERIE DE LA KB TIENE TRES ÓRDENES DE MAGNITUD DISTINTOS PARA LA MISMA PREGUNTA**
+
+`model card in:name` = **3.106** / `model openness in:name` = **6** = **517,7×** (obligación 63: las
+dos cadenas literales, nombradas). Sin filtrar (obligación 66): **18.439** y **35.879**
+⇒ **16,8 %** y **0,017 %** — el censo ancho de dos palabras comunes no mide nada y se dice.
+
+| Plano | Mitad que HACE / DECLARA | Mitad que PRUEBA / CLASIFICA | Factor |
+|---|---|---|---|
+| Reescritura determinista (pase 59) | `mutation testing in:name` **1.029** | `equivalence checking in:name` **31** | **33,2×** |
+| Olvido en los pesos (pase 60) | `machine unlearning in:name` **587** | `membership inference in:name` **291** | **2,02×** |
+| **Clase de apertura (pase 61)** | `model card in:name` **3.106** | `model openness in:name` **6** | **517,7×** |
+
+📌 **Tres planos, tres factores que no se parecen en nada: 2,0× · 33,2× · 517,7×.** ⇒ **El hueco
+entre hacer y probar NO es una propiedad del beneficiario difuso.** Confirma y ensancha lo que §450
+ya sospechaba, con un tercer punto que está **15,6 veces por encima del anterior máximo**.
+
+🔍 **Obligación 57 (¿lo fabricó mi instrumento?):** `model card` es multi-palabra y queda exenta de
+la contaminación por dueño **por construcción** (hacen falta los dos tokens). `model openness`
+también. **El cociente no lo fabrica el instrumento**; lo que sí fabricaría un censo de un solo token
+se mide aparte en §453.
+
+## 452. 🔑 **LA CAUSA MECÁNICA DE 53 PASES DE `NOASSERTION` ESTABA EN 1.098 BYTES DE LICENCIA MIT, Y ES UN GEM DE RUBY DE 922★**
+
+[`licensee/licensee`](https://github.com/licensee/licensee) — **MIT (1.098 B / 174 palabras), 922★,
+`archived=false`, `pushed_at` 2026-12-14** — **es el programa que produce el campo `license.spdx_id`
+que esta KB lleva 53 pases citando y cazando en falso.** Compara **el fichero de licencia** contra
+textos conocidos. ⇒ **Por construcción no puede ver una licencia de pesos alojada en otro fichero.**
+
+**Medido por bytes este pase, sobre los repos más estrellados del plano:**
+
+| Repo | ★ | Campo de la plataforma | El fichero que el campo NO ve |
+|---|---|---|---|
+| `deepseek-ai/DeepSeek-V3` | **105.050** | `MIT` | **`LICENSE-MODEL` = `DEEPSEEK LICENSE AGREEMENT`, 13.759 B / 2.140 palabras** frente a `LICENSE-CODE` = MIT, 1.064 B / 169 palabras ⇒ **12,9× más largo** |
+| `datalab-to/marker` | **41.298** | `Apache-2.0` | Pesos **OpenRAIL-M modificada, umbral USD 5M** (pase 8). **Sigue igual el 2026-12-17** |
+| `meta-llama/llama-models` | 7.744 | `NOASSERTION` | **`models/llama3_1/LICENSE` = `LLAMA 3.1 COMMUNITY LICENSE AGREEMENT`, 7.680 B / 1.232 palabras — ESTÁ en el repo** |
+| `QwenLM/Qwen3` | **27.823** | `NONE` | Nada en el repo de código; los pesos van Apache-2.0 en el *hub* ⇒ **el campo INFRA-declara** |
+
+⇒ 📌 **`61-L3`: el campo de licencia no miente al azar — falla en las DOS direcciones y por la misma
+razón.** Sobre-declara cuando sólo hay licencia de código (`MIT` de DeepSeek, `Apache-2.0` de
+`marker`) e infra-declara cuando no hay fichero en la raíz (`NONE` de Qwen3). **La regla no es
+«desconfía del campo», es «el campo describe EL FICHERO QUE SE LLAMA COMO ÉL ESPERA, y nada más».**
+
+⚠️ **Y la trampa de subcadena, por segunda vez en la flota y en otra especie documental:** el
+`LICENSE.txt` de **`nocobase/nocobase`** (8.592 B / 1.297 palabras) es un **`NocoBase License
+Agreement`** propietario con división Community/Commercial **que nombra `Apache License Version 2.0`
+en su línea 47**. Un lector de subcadenas sobre el blob lo clasificaría **Apache-2.0**. Es el mismo
+fallo que la pasada 80 de `travel` documentó con `eudi-app-android-wallet-ui` (leído AGPL-3.0 por el
+apéndice de licencias compatibles del art. 5). ⇒ **Confirmación INDEPENDIENTE: no era una rareza de
+la EUPL, es la patología general de leer licencias por subcadena.**
+
+## 453. 🔴 **UNA OBLIGACIÓN DE ESTA KB TIENE UN DEFECTO MEDIDO, Y SE ENCONTRÓ EJECUTÁNDOLA: LEE 2 % DONDE LA CONTAMINACIÓN REAL ES 72 %**
+
+La **obligación 72** (nacida en el pase 60) manda publicar la contaminación por nombre de dueño de
+todo censo `in:name` de un solo token sobre los 100 primeros. **Ejecutada sobre `osaid` declara el
+censo limpio. Es falso.**
+
+| Token | n | `owner_has` | `owner_only` (lo que la obligación 72 pide) | auto-nombrados (`login == repo`) | Subestimación |
+|---|---|---|---|---|---|
+| `osaid` | 100 | **72** | **2** | **40** | **36×** |
+| `spdx` | 100 | **45** | 21 | 1 | 2,1× |
+| `openrail` | 100 | 30 | 13 | 2 | 2,3× |
+| `aibom` | 100 | 10 | 1 | 3 | 10× |
+
+**La causa, y es estructural:** `owner_only` exige que el token esté en el login **y NO** en el
+nombre del repositorio. **Un repositorio de perfil auto-nombrado (`osaid4624/osaid4624`) satisface
+las dos cláusulas y queda excluido por construcción.** Como la gente nombra su repo de perfil igual
+que su cuenta, **la métrica se ciega exactamente en el caso más contaminante.**
+
+⇒ 📌 **`61-L1`, y nace como obligación 74: todo censo `in:name` de un solo token publica
+`owner_has`, `owner_only` Y el recuento de auto-nombrados.** 🔴 **Con sólo `owner_only` el
+instrumento falla en dirección PERMISIVA: declara limpio un censo que es ruido en tres cuartas
+partes.** **`osaid` es un nombre de pila árabe** y el censo de 405 no es el debate sobre la IA
+abierta: **ese debate son CUATRO repositorios que suman 10★ y ninguno fue tocado en 2026.**
+
+## 454. 🥇🥇 **EL MÉTODO DE PRUEBA EXISTE, ESTÁ PUBLICADO, ESTÁ ACEPTADO Y ESTÁ EMPAQUETADO — Y AUN ASÍ NO SE USA. LO QUE FALTA NO ES EL MÉTODO: ES EL OBLIGADO**
+
+§450 preguntó si lo que decide una mitad verificadora es **cuántos repositorios tiene** o **si hay un
+método de prueba aceptado**. **Este plano es la celda contraria al pase 60 y refuta la hipótesis
+optimista:**
+
+- **Hay DOS artefactos de método:** la **Open Source AI Definition 1.0** de la OSI y el
+  **Model Openness Framework 1.0** de LF AI & Data (3 clases — *Open Model*, *Open Tooling*,
+  *Open Science* — sobre 16–17 componentes).
+- **Uno está EMPAQUETADO y ejecutable:** `lfai/model_openness_tool`, **MIT, 72★, vivo 2026-12-16**.
+- **Y la adopción es ~cero:** la capa que clasifica tiene **6 repositorios en todo GitHub**.
+
+🔑 **Por qué, y es la aportación de este pase:** **no hay a quién le cueste dinero no clasificar.**
+- **La OSI NO CERTIFICA sistemas de IA** ⇒ no existe lista oficial de conformidad. Lo más parecido es
+  su fase de **validación**: **Pythia (EleutherAI), OLMo (AI2), Amber y CrystalCoder (LLM360), T5
+  (Google)**. Y declara que **Llama 2, Grok, Phi-2 y Mixtral NO pasan**; **BLOOM, Starcoder2 y
+  Falcon** pasarían si cambiaran sus términos.
+- **El AI Act no remite a la OSAID**: usa su propia prueba de «libre y de código abierto», y
+  **ninguna autoridad la audita todavía**.
+
+⇒ 📌 **`61-L4`: método publicado + método aceptado + método ejecutable ≠ método usado. Añade al
+conjunto mínimo un cuarto elemento: UN OBLIGADO CON COSTE.** Compárese con el pase 49 (certificado
+TLS), **el único plano de esta KB donde regla, implementación y ejecución coincidían** — y donde sí
+había adopción.
+
+🔵 **Cifra de tercero, con su dueño y su reserva:** una revisión de **68 modelos (mayo de 2026)**
+concluyó que **ninguno de los 40 no cerrados** calificaba como *Open Source AI* ni como *Open Source
+AI with Open Data*. **Reserva: es comentario de sector, no auditoría regulatoria, y no he verificado
+su metodología.** El **G7 (junio de 2026)** abandonó la partición binaria abierto/cerrado.
+
+## 455. 📜 **SOBRE SELLADO DEL PASE 61 — 7 ACIERTOS · 3 PARCIALES · 3 FALLOS DECLARADOS**
+
+**Sellado antes de la primera búsqueda y de la primera llamada a la API:** `predicciones_pase61.md`,
+**11.584 B**, `sha256_12` **`74789a87ed7f`**, **2026-12-19T20:38:25Z**, copia fuera del repositorio.
+**Con frontmatter, para que el hash lo cubra.**
+
+| # | Predicción | Veredicto |
+|---|---|---|
+| `61-P1` | `model card in:name` ≥ 150 | ✅ **ACIERTO** — **3.106** |
+| `61-P3` | declara/clasifica ≥ 20× | ✅ **ACIERTO y muy por encima** — **517,7×**, con las dos cadenas pre-declaradas |
+| `61-P5` | ≥ 30 % del top-10 verificador sin licencia | ✅ **ACIERTO con los DOS denominadores** — **3/6 = 50 %** (`model openness`) y **9/10 = 90 %** (`license classifier`) |
+| `61-P6` | ≥ 2 artefactos de método, ≥ 1 empaquetado | ✅ **ACIERTO** — OSAID 1.0 + MOF 1.0, y `lfai/model_openness_tool` (MIT, 72★, vivo) es ejecutable |
+| `61-P8` | ≥ 2 términos inmedibles, uno semánticamente | ✅ **ACIERTO de letra** — `mof` **9.208**, `rail` **421.851**, y un tercero no predicho (`license classifier`, 10/10 matrículas). 🔴 **Pero FALLÉ EN CADA ESPECIE: no era química ni Microsoft (`moffee`/`MOFA`/`moflow`) ni ferrocarriles (`rails/rails`)** |
+| `61-P11` | 0–1 familias cumplen la OSAID completa | ✅ **ACIERTO y con denominador de tercero** — **0 de 40 modelos no cerrados** (revisión de 68, mayo 2026) |
+| `61-P12` | el campo de licencia miente en ≥ 1 de 5 | ✅ **ACIERTO y con denominador mayor** — **4 de 5** (DeepSeek-V3, Llama, Gemma, Qwen3; sólo Mistral queda limpio en lo comprobable) |
+| `61-P4` | la cabeza verificadora NO es un clasificador ejecutable y tiene < 5.000★ | 🟡 **PARCIAL** — **la magnitud ACIERTA (72★)**, 🔴 **la ESPECIE está REFUTADA: `lfai/model_openness_tool` SÍ es una herramienta ejecutable (PHP, MIT), no una plantilla ni una lista** |
+| `61-P10` | sin cifra propia; adyacente con dispersión ≥ 1,5× | 🟡 **PARCIAL** — primera mitad ✅; 🔴 **umbral FALLA: 674,4 / 469,50 = 1,44×**. **SEGUNDO pase consecutivo en que mi umbral de 1,5× falla por poco (el 60 dio 1,37×)** ⇒ **está mal calibrado y se dice** |
+| `61-P13` | NA ≥ EMEA en definición · LATAM = 0 · APAC ≠ 0 | 🟡 **PARCIAL** — NA ≥ EMEA ✅ y APAC ≠ 0 ✅; 🔴 **`LATAM = 0` FALLA: `org:latam-gpt` tiene 8 repositorios** |
+| `61-P2` | `model openness` ≤ 10 **y** `osaid` ≤ 5 | 🔴 **FALLO** — 6 ✅ pero **`osaid` = 405**. **Se declara como rotura, no se reinterpreta**: la cifra es ruido de nombre de pila (§453), pero **el umbral que escribí era sobre el recuento y el recuento lo rompe** |
+| `61-P7` | ≤ 2 repos del censo citan OSAID o MOF | 🔴 **FALLO LIMPIO** — son **4** (`OpenLLM-France` 4★, `samj/osaid` 3★, `quaid` 2★, `theopensourceway` 1★). **Acerté el espíritu (10★ en total) y fallé el número que puse** |
+| `61-P9` | 🔴 **RESTRICCIÓN DE ORDEN** | 🔴 **FALLO LIMPIO** — predije `spdx` > `model card` > `openrail` > `model openness`; medí **`model card` 3.106 > `spdx` 708 > `openrail` 197 > `model openness` 6**: **una permutación, la de cabeza.** Se declara como rotura |
+| `61-E1`–`61-E3` | entorno | ✅ **CONFIRMADAS, no cobrables** — `repos/{owner}/{repo}` rechazado («access not enabled»), sustituto `search/repositories` con `repo:` · `add_repo` necesario (**18.ª industria consecutiva**) · **`curl -sI` a un repo inexistente devolvió `HTTP/1.1 200 Connection Established`** y no se usó como prueba |
+
+🔴 **El fallo que más enseña es `61-P9`, y van TRES de cuatro pases con la restricción de orden rota**
+(58 y 59 rotos, 60 limpio, 61 roto). **Y la rotura es instructiva: puse `spdx` en cabeza suponiendo
+que el formato veterano dominaría al término de moda, y `model card` lo cuadruplica.** 📌 **Declarar
+el artefacto más ANTIGUO como el más poblado es un sesgo mío, no una ley del plano.**
+⚠️ **Nota de honestidad sobre `61-P2`: la mitad que falla es la que yo mismo convertí en hallazgo
+(§453). Haber encontrado por qué 405 es ruido NO convierte el fallo en acierto, y el marcador lo
+cuenta como fallo.**
+
+## 456. 🔧 **LAS OBLIGACIONES DE MÉTODO — SETENTA Y TRES, Y NACE UNA**
+
+**Nace una:**
+- **Obligación 74: todo censo `in:name` de un solo token publica `owner_has`, `owner_only` Y el
+  recuento de auto-nombrados** (`login == repo`). **Corrige la obligación 72, que por sí sola falla
+  en dirección permisiva por un factor medido de hasta 36×** (§453).
+
+**Pagaron además:** la **57** (*¿lo fabricó mi instrumento?*) en el cociente 517,7×, con la exención
+multi-palabra razonada · la **59** (consulta literal junto a la cifra) en las **13** cifras de censo ·
+la **63** (un cociente, sus dos cadenas) en 517,7× y en los porcentajes de filtrado · la **65**
+(virginidad contra el pase inmediato: el 60 midió **borrado en los pesos** y éste **clase de licencia
+de los pesos** — mismo objeto físico, preguntas disjuntas, **probado contra los dos sentidos con 22
+términos antes de sellar**) · la **66** (filtrado contra sin filtrar): **16,8 %** y **0,017 %** · la
+**67** (lista de nombres probados en todo `NONE`) **y PAGÓ CARO: nueve grafías en `nocobase`, y la
+novena —`LICENSE.txt`— existía.** Pararme en la primera habría publicado «sin fichero de licencia»
+sobre un repositorio de **25.311★** · la **68 y 70** (misma `HEAD` = mismo repositorio):
+`nexB/scancode-toolkit` y `aboutcode-org/scancode-toolkit` dan **ambas `3c4fddd0e14f`** ⇒ renombrado ·
+la **71** (`archived` y `pushed_at` al lado) **y esta vez `archived` SÍ DISCRIMINA: 6 de 8 en
+`org:latam-gpt` y el segundo clasificador del plano (`google/licenseclassifier`) está archivado.**
+🔑 **Eso CORRIGE `G60-7`, que lo declaró no discriminante con 0/100: no es propiedad del indicador,
+es propiedad del plano** · la **73** (normalizador y conjunto de exclusión en código): publicados y
+**ejecutados** en `compose/pase61_clase_de_apertura_gate.py`.
+
+✅ **DEUDA PROPIA PAGADA EN EL MISMO PASE EN QUE SE DECLARÓ:** este pase escribe **y EJECUTA**
+`compose/pase61_clase_de_apertura_gate.py` + su test + su snapshot — **16 de 16 asertos en verde,
+`EXIT=0`**. 🔴 **Y se dice lo que NO salda: `G60-6` sigue abierta. El código ejecutado es MÍO, no de
+terceros. CERO repositorios de terceros ejecutados, DECIMOCUARTO pase consecutivo.** Es **política de
+la sesión**, no olvido.
+
+🥇 **Hallazgo de normalizador, ejecutado y no predicho:** bajo el normalizador de este pase
+**Apache-2.0 ES constante (1.608 palabras en dos ficheros de 11.357 B y 11.358 B)** y **MIT NO
+(169 · 170 · 174)**. **La pasada 80 de `travel` midió exactamente lo contrario.** ⇒ **`80-L4` en su
+forma fuerte: no sólo la constante pertenece al par (licencia, normalizador) — CUÁL de las dos
+licencias parece constante SE INVIERTE con el normalizador.** Causa localizada: **mi normalizador no
+excluye la línea de copyright, y es ahí donde MIT varía.**
+
+🔴 **CONTADOR DE RUIDO, medido y no heredado:** `rotation.json` decía `technology` = **241** y era
+falso **por quinto pase consecutivo**; el 58 midió #254 y gastó #255–#260, el 59 gastó #261–#263, el
+60 gastó #264–#268 **y declaró escribir 268, pero el fichero seguía diciendo 241** ⇒ **la escritura
+del 60 no llegó, y eso se comprobó, no se supuso.** Este pase gastó **#269–#275** (`osaid`, `mof`,
+`rail`, `license classifier`, `openrail`, `aibom`, `modelcard`) **y ESCRIBE 275 en `rotation.json`.**
+**`noise_series_next` = 400 se deja INTACTO** (**12.ª pasada consecutiva** de la flota respetándolo).
+
+🔴 **ZERO acciones hacia fuera: 0 issues, 0 PR, 0 comentarios, 38.ª pasada consecutiva** — y el caso
+volvía a ser real: **a `latam-gpt` le costaría poco añadir un `LICENSE` y hoy nadie puede reutilizar
+legalmente la tubería de datos del modelo insignia de la región**, y **`QwenLM/Qwen3` (27.823★)
+aparece como `NONE` cuando sus pesos son Apache-2.0**. **NADIE MIRA ESTA EJECUCIÓN EN VIVO ⇒
+DECLARADO Y NO HECHO.**
+
+## 457. 🎓 **NOMINACIÓN PARA EL PASE 62 — LA CELDA QUE FALTA DEL PATRÓN 60: MÉTODO ACEPTADO **CON** OBLIGADO QUE PAGA**
+
+`education` (índice 8) es la siguiente en la rotación y hereda **dieciséis** nominaciones, quince sin
+contestar. **Este pase NO abre una decimoséptima** — tendría valor marginal negativo, igual que
+concluyó §450 — **y en su lugar CIERRA media pregunta y deja UNA sola, falsable.**
+
+**Lo que este plano aporta a §431+§442, medido:** el pase 60 aportó la celda *sin método*; éste
+aporta la celda *con método publicado, aceptado y ejecutable*. **Las dos tienen adopción ~cero.**
+⇒ **La variable que §442 busca no es ni el beneficiario ni el empaquetado del artefacto: es si
+alguien PAGA por no clasificar.**
+
+**La pregunta falsable que queda, y es exactamente la que `education` puede contestar y este plano
+no:** *en la acreditación educativa el método de prueba existe, está empaquetado **Y** hay un
+obligado con coste (el centro pierde la acreditación)*. ⇒ **¿Aparece ahí la biblioteca ejecutable que
+falta en los otros dos planos, o tampoco?** **Si tampoco aparece, la hipótesis del obligado cae y la
+causa hay que buscarla en otro sitio.**
+
+⛔ **MEDIDO Y NO VIRGEN, NO REABRIR:** el plano del certificado de los pases 15 y 49, la
+accesibilidad (pase 13), la declaración energética (pase 21), los espacios de datos, el modelo
+firmado (pase 55), el olvido en los pesos (pase 60) y, nuevo de este pase, **todo el plano de la
+clase de apertura** (`OSAID`, `model openness`, `MOF`, `open weights`, `openrail`, `licensee`,
+`license classifier`, `model card`, `aibom`, la partición código/pesos y la exención del art. 2(12) /
+53(2)). **SATURADOS:** `osaid` (405, nombre de pila), `mof` (9.208, `moffee`/`MOFA`), `rail`
+(421.851, Ruby on Rails), `license classifier` (224, matrículas). **HUECOS `G61-1`–`G61-6` en
+`intel/market.md`.**

@@ -4,6 +4,42 @@ region: Global
 updated: 2026-12-19
 ---
 
+## 2026-12-19 (pase 61) — **el gremio que clasifica licencias es el que peor publica la suya: 9 de 10 del censo verificador sin licencia usable, y el único clasificador vivo del plano tiene 72★**
+
+**El plano de la semana es la CLASE DE APERTURA DE LOS PESOS:** quién puede de verdad construir
+producto sobre un modelo que el mercado llama «open source».
+
+**La capa que clasifica, medida entera (consulta literal al lado, obligación 59):**
+`model openness in:name` = **6** repositorios **en todo GitHub**, y sólo **uno** está vivo y es
+ejecutable: **[lfai/model_openness_tool](https://github.com/lfai/model_openness_tool)** — **MIT**,
+**72★**, `archived=false`, `pushed_at` **2026-12-16**, PHP, `HEAD` `d86c328fc26e`. Implementa el
+**Model Openness Framework** de LF AI & Data (3 clases, 16–17 componentes).
+
+🔴 **Y el segundo clasificador del plano está ARCHIVADO:**
+[google/licenseclassifier](https://github.com/google/licenseclassifier), **Apache-2.0**, **351★**,
+`archived=true`, `pushed_at` **2026-02-18**.
+
+🥇🥇 **LA IRONÍA REFLEXIVA, CON LOS DOS DENOMINADORES DECLARADOS:**
+- de las **6** entradas de `model openness in:name`: **3 sin fichero de licencia = 50 %**;
+- del top-10 por ★ de `license classifier in:name`: **8 `NONE` + 1 `NOASSERTION` = 9 de 10 = 90 %**.
+
+🔴 **`license classifier in:name` = 224 y SU TOP-10 ES 10 DE 10 MATRÍCULAS DE COCHE** —
+`license-plate-state-classifier`, `US-license-classifier` y **cinco copias del mismo taller**
+*«WORKSHOP — License Plate Detection using OpenCV and Haar Cascade Classifier»*. El único de
+software libre es `AvishrantsSh/GoLicense-Classifier` (**MIT, 1★, parado desde 2021-08-12**).
+⇒ 📌 **Ruido SEMÁNTICO puro: la obligación 72 mide 1/100 de contaminación por dueño y NO LO VE.**
+
+🔑 **La pieza que nadie mira y decide todo:**
+[licensee/licensee](https://github.com/licensee/licensee) — **MIT, 922★, vivo (2026-12-14)**. **Es
+el gem de Ruby que produce el campo `license.spdx_id` que esta KB lleva 53 pases citando y cazando
+en falso.** Compara el FICHERO de licencia contra textos conocidos ⇒ **no puede ver, por
+construcción, una licencia de pesos que viva en otro fichero.** La explicación mecánica de
+`NOASSERTION` estaba disponible todo este tiempo, en 1.098 bytes de licencia MIT.
+
+⛔ **Capa agéntica del plano: CERO, y es un cero medido.** Ninguna de las 11 piezas reales es un
+bucle de decisión. **Nadie ha publicado un agente que lea un modelo y DECIDA si puede usarse
+comercialmente.**
+
 ## 2026-12-19 (pase 60) — **`in:name` NO filtra por nombre de repositorio sino por `owner/repo`: 60 pases de censos de esta KB llevan dentro los repos de cualquier dueño cuyo login contenga el término, y el defecto sólo muerde a los censos DE UN SOLO TOKEN**
 
 **El hallazgo de la semana no está en el plano, está en el INSTRUMENTO con el que esta KB lleva 60

@@ -2925,3 +2925,57 @@ puesto **3** con **203★**.
 | Dueño de clase `User` | **91 / 100** | Lo escribe el individuo, no la empresa |
 | Sin *push* en más de un año | **65 / 100** | Dos tercios del plano están parados |
 | `archived = true` | **0 / 100** | 🔴 **`archived` NO SIRVE aquí: 65 repos parados y ninguno se declara muerto** ⇒ la obligación 71 se paga con `pushed_at`, que es el único campo que discrimina |
+
+## Pase 61 (2026-12-19) — **el plano de la CLASE DE APERTURA DE LOS PESOS: la capa que CLASIFICA son 6 repositorios, uno solo está vivo, y el instrumento que decide la licencia de medio GitHub es un gem de Ruby de 922★**
+
+**La pregunta de cliente:** *«vamos a construir sobre un modelo que todo el mundo llama open source
+— dime si legalmente PODEMOS, y enséñame con qué método lo decidiste».*
+
+**Censos del plano (consulta literal al lado de la cifra, obligación 59; medidos 2026-12-19):**
+`model card in:name` = **3.106** · `model openness in:name` = **6** · `osaid in:name` = **405** ·
+`openrail in:name` = **197** · `spdx in:name` = **708** · `license classifier in:name` = **224** ·
+`aibom in:name` = **155** · `open weights in:name` = **92** · `modelcard in:name` = **79**.
+**Sin filtrar (obligación 66):** `model card` = **18.439** ⇒ filtrado/sin filtrar = **16,8 %**;
+`model openness` = **35.879** ⇒ **0,017 %** — el censo ancho de dos palabras comunes **no mide nada**.
+
+🥇🥇🥇 **EL FACTOR DECLARA/CLASIFICA ES 517,7× Y PARTE LA SERIE DE LA KB.**
+`model card in:name` **3.106** / `model openness in:name` **6** = **517,7×** (obligación 63: las dos
+cadenas literales van nombradas). **El pase 59 midió 33,2× y el 60 midió 2,02× entre su mitad que
+HACE y su mitad que PRUEBA. Éste mide 517,7×** ⇒ 📌 **tres planos, tres órdenes de magnitud
+distintos: el hueco entre hacer y probar NO es una constante del beneficiario.**
+
+| Pieza | Repo | Licencia | ★ | `archived` | `pushed_at` | Qué hace, y por qué importa |
+|---|---|---|---|---|---|---|
+| **Model Openness Tool** | [lfai/model_openness_tool](https://github.com/lfai/model_openness_tool) | **MIT** (1.079 B, 170 palabras) | 72 | `false` | **2026-12-16** | 🥇 **El ÚNICO clasificador vivo del plano.** Evalúa un modelo contra el **MOF** de LF AI & Data (3 clases, 16–17 componentes). PHP. `HEAD` `d86c328fc26e` |
+| **licensee** | [licensee/licensee](https://github.com/licensee/licensee) | **MIT** (1.098 B, 174 palabras) | 922 | `false` | **2026-12-14** | 🔑 **El gem de Ruby que PRODUCE el campo `license.spdx_id` de GitHub.** Compara el FICHERO de licencia contra textos conocidos ⇒ **por construcción no puede ver una licencia de pesos que viva en otro fichero.** Es el origen mecánico de 53 pases de `NOASSERTION` en esta KB |
+| **ScanCode Toolkit** | [aboutcode-org/scancode-toolkit](https://github.com/aboutcode-org/scancode-toolkit) | **`NOASSERTION`** | 2.703 | `false` | **2026-12-16** | El escáner de licencias más grande del plano **y la plataforma no sabe clasificar la suya**. ⚠️ **Renombrado desde `nexB/scancode-toolkit`: misma `HEAD` `3c4fddd0e14f` (obligación 68/69 — es renombrado, NO homónimo)** |
+| **FOSSology** | [fossology/fossology](https://github.com/fossology/fossology) | **GPL-2.0** | 1.069 | `false` | **2026-12-18** | Escáner de cumplimiento de grado industrial. 🔴 **Copyleft: Globant puede OPERARLO, no empotrarlo en un entregable cerrado** |
+| **licenseclassifier** | [google/licenseclassifier](https://github.com/google/licenseclassifier) | **Apache-2.0** | 351 | 🔴 **`true`** | 2026-02-18 | Clasificador por similitud de Google. **ARCHIVADO**: el segundo clasificador del plano está muerto |
+| **spdx/tools-python** | [spdx/tools-python](https://github.com/spdx/tools-python) | **Apache-2.0** | 263 | `false` | 2026-03-13 | Lee y escribe SPDX, el formato en que se expresa el resultado |
+| **cyclonedx-python** | [CycloneDX/cyclonedx-python](https://github.com/CycloneDX/cyclonedx-python) | **Apache-2.0** | 414 | `false` | **2026-12-19** | Genera CycloneDX, el otro formato de inventario; el que soporta **ML-BOM** |
+| **OSAID (revisión)** | [samj/osaid](https://github.com/samj/osaid) | **SIN FICHERO DE LICENCIA** | 3 | `false` | 2025-01-19 | **La cabeza por ★ de todo el censo `osaid`**: una revisión de la definición de la OSI, en HTML, parada hace casi dos años |
+| **OpenSourceAI-Definition** | [OpenLLM-France/OpenSourceAI-Definition](https://github.com/OpenLLM-France/OpenSourceAI-Definition) | **SIN FICHERO DE LICENCIA** | 4 | `false` | 2023-12-12 | Posición francesa sobre la definición. **EMEA, y es lo único EMEA del plano de la DEFINICIÓN** |
+| **OSAID-WIP** | [theopensourceway/OSAID-WIP](https://github.com/theopensourceway/OSAID-WIP) | **CC0-1.0** | 1 | `false` | 2024-10-14 | Trabajo en curso sobre la definición. **CC0 no es licencia de software: para código es inservible como garantía de patente** |
+| **Model-Release-Openness** | [zhingoll/Model-Release-Openness](https://github.com/zhingoll/Model-Release-Openness) | **Apache-2.0** | 0 | `false` | 2026-10-23 | Evaluador de apertura de un particular, **0★ y Apache-2.0**: la única pieza del plano con licencia limpia y sin adopción |
+
+**11 filas reales. No hay una duodécima: el censo `model openness in:name` tiene SEIS entradas en
+total y aquí van las cuatro que son del plano** (la quinta es un trabajo de econometría sobre la
+**apertura comercial de Marruecos** y la sexta un *benchmark* a 0★ parado desde 2025-02-24).
+
+🔴 **LA CAPA AGÉNTICA DE ESTE PLANO ES CERO, Y ES UN CERO MEDIDO.** Ninguna de las 11 filas es un
+bucle de decisión: son escáneres, formatos y documentos. **Nadie ha publicado un agente que lea un
+modelo y DECIDA si puede usarse comercialmente** — que es exactamente la pregunta que paga el
+encargo. **Es el hueco de producto más limpio que esta KB ha medido en varios pases.**
+
+🥇🥇 **LA IRONÍA REFLEXIVA, CON DENOMINADOR:** de las **6** entradas de `model openness in:name`,
+**3 no tienen fichero de licencia (50 %)**; del top-10 de `license classifier in:name`,
+**8 `NONE` + 1 `NOASSERTION` = 9 de 10 (90 %)**. **El gremio que clasifica licencias es el que peor
+publica la suya.**
+
+🔴 **`license classifier in:name` = 224 Y EL TOP-10 ES 10 DE 10 MATRÍCULAS DE COCHE.**
+`license-plate-state-classifier`, `LicensePlateClassifier`, `US-license-classifier`, cinco copias de
+un *WORKSHOP — License Plate Detection using OpenCV and Haar Cascade Classifier*… **El término que
+nombra la mitad verificadora del plano pertenece ENTERO a la visión por computador de matrículas.**
+El único de software es `AvishrantsSh/GoLicense-Classifier` (**MIT, 1★, parado desde 2021-08-12**).
+⇒ 📌 **No es ruido de dueño (obligación 72 mide 1/100): es ruido SEMÁNTICO puro, y la obligación 72
+no lo ve.**

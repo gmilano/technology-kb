@@ -6788,3 +6788,102 @@ medidas en esta KB:
 vocabularios coinciden y el patrón se desactiva — es lo que pasó con OSCAL (pase 44) y con el modelo de
 expediente del art. 19 (pase 57). **El discriminador es si existe un artefacto oficial; si no existe,
 este patrón está activo.**
+
+## Receta 141 — **Decidir en una tarde si un modelo «open source» se puede meter en un entregable comercial, y dejar la decisión AUDITABLE**
+
+**Para cuándo:** el cliente ya eligió un modelo porque «es open source» y el contrato está sin firmar.
+
+**Las piezas, todas verificadas vivas el 2026-12-19:**
+
+1. **`licensee/licensee`** (MIT, 922★, `pushed_at` 2026-12-14) — **primero reproduces lo que la
+   plataforma va a decir**, no lo que es verdad. Es el gem que produce `license.spdx_id`. Sirve para
+   saber **cómo verá el repositorio un comprador o un due diligence**, que es un riesgo propio.
+2. **`aboutcode-org/scancode-toolkit`** (2.703★, `pushed_at` 2026-12-16) — **después escaneas de
+   verdad.** Es el que encuentra ficheros que no se llaman `LICENSE`: `LICENSE-MODEL`, `LICENSE.txt`,
+   `models/llama3_1/LICENSE`. ⚠️ Su propio campo dice `NOASSERTION`; su Apache-2.0 está en
+   `apache-2.0.LICENSE`.
+3. **`lfai/model_openness_tool`** (MIT, 72★, `pushed_at` 2026-12-16) — **clasificas el modelo contra
+   el MOF** (Clase III *Open Model*, Clase II *Open Tooling*, Clase I *Open Science*). Es el único
+   método publicado y empaquetado que existe.
+4. **`compose/pase61_clase_de_apertura_gate.py`** (de esta KB, con test y snapshot, **ejecutado**) —
+   **la puerta**: decide si el campo SPDX de una línea es CITABLE o si hay que leer el fichero.
+
+**Cómo se cablean, en orden, y qué decide cada paso:**
+
+```
+repo del modelo
+   │
+   ├─ 1) licensee  ──────────► campo que verá el mercado  (p.ej. DeepSeek-V3 → "MIT")
+   │
+   ├─ 2) scancode --license  ─► TODOS los ficheros de licencia del árbol
+   │                             (DeepSeek-V3 → LICENSE-CODE 1.064 B  +  LICENSE-MODEL 13.759 B)
+   │
+   ├─ 3) gate del pase 61  ───► ¿hay hermano de MODELO? ¿≥2 familias? ¿concesión comercial?
+   │                             SÍ a cualquiera ⇒ el campo NO es citable  ⇒ sigue al paso 4
+   │                             NO a todas      ⇒ el campo es citable     ⇒ cierra aquí
+   │
+   └─ 4) model_openness_tool ─► clase MOF del modelo  ⇒ va al anexo del contrato
+```
+
+**El criterio de parada, y es el entregable:** si el paso 3 dice **no citable**, la cláusula del
+contrato **no puede decir «el modelo es de código abierto»**. Tiene que nombrar **el fichero, sus
+bytes y su título** — así: *«los pesos se licencian bajo `DEEPSEEK LICENSE AGREEMENT`
+(`LICENSE-MODEL`, 13.759 B), no bajo la licencia MIT que figura en `LICENSE-CODE` (1.064 B)»*.
+
+🔴 **Lo que esta receta NO hace, y se dice:** no comprueba los términos de los pesos publicados
+FUERA del repositorio (Gemma y Qwen3 los tienen en el *hub*, no en GitHub). Para esos, el paso 2 da
+un falso limpio. **Es el hueco `G61-4`.**
+
+## Receta 142 — **Montar el inventario de modelos de un cliente para el AI Act sin prometer la exención que no le corresponde**
+
+**Para cuándo:** encargo EMEA, el cliente pone modelos de terceros en producción y cree que «usamos
+open source» le exime.
+
+**Las piezas:**
+
+1. **`CycloneDX/cyclonedx-python`** (Apache-2.0, 414★, `pushed_at` **2026-12-19**) — genera el
+   inventario, y es el formato que soporta **ML-BOM**: los modelos entran como componentes, no como
+   una nota al pie.
+2. **`spdx/tools-python`** (Apache-2.0, 263★) — si el cliente ya estandarizó en SPDX.
+3. **`lfai/model_openness_tool`** — la clase MOF de cada modelo, como campo del inventario.
+4. **`fossology/fossology`** (GPL-2.0, 1.069★, `pushed_at` 2026-12-18) — **sólo si el cliente quiere
+   revisión humana con trazabilidad.** 🔴 **Es copyleft: se OPERA como servicio, no se empotra.**
+
+**La regla jurídica que el inventario tiene que reflejar, y que casi nadie aplica bien:**
+
+| Lo que el cliente cree | Lo que dice el Reglamento (UE) 2024/1689 |
+|---|---|
+| «Es open source ⇒ el AI Act no me aplica» | **Art. 2(12)** exime **sistemas**, y **no** si son de alto riesgo, del art. 5 o del art. 50 |
+| «Mi modelo abierto está exento de todo» | **Art. 53(2)** releva de **dos deberes de documentación** y de nada más: **siguen la política de derechos de autor y el resumen de datos de entrenamiento** |
+| «Con riesgo sistémico también» | **No hay exención alguna** para GPAI con riesgo sistémico |
+| «Nuestra licencia cuenta como abierta» | **Una licencia con restricción por UMBRAL DE ESCALA DE USUARIOS no califica** |
+
+🥇 **Y aquí la receta se cruza con una medición propia de esta KB de hace 53 pases:** los pesos de
+`datalab-to/marker` y `datalab-to/surya` van bajo **OpenRAIL-M modificada, gratis sólo bajo USD 5M de
+ingreso** (pase 8). **Ese umbral es exactamente la clase de restricción que el AI Act dice que NO
+califica como libre y de código abierto.** ⇒ **Un cliente que construyó sobre `marker` creyendo que
+estaba exento, no lo está. Y el campo de GitHub sigue diciendo `Apache-2.0` hoy, 2026-12-17.**
+
+## Patrón 60 — **Cuando el MÉTODO DE PRUEBA existe, está publicado y aceptado… y aun así no se usa**
+
+El pase 60 cerró preguntando (§450) si lo que importa de una mitad verificadora es **cuántos
+repositorios tiene** o **si alguien ha publicado un método de prueba ACEPTADO**. Este plano es la
+celda contraria y la contesta:
+
+| Plano | ¿Hay método de prueba publicado? | ¿Está empaquetado? | Repos de la mitad que prueba | ¿Funciona en la práctica? |
+|---|---|---|---|---|
+| Olvido en los pesos (pase 60) | 🔴 **No** (el NIST define, no verifica) | — | **291** (`membership inference`) | **No** |
+| Clase de apertura (pase 61) | ✅ **Sí: OSAID 1.0 (OSI) y MOF 1.0 (LF AI & Data)** | ✅ **Sí: `lfai/model_openness_tool`, MIT, 72★, vivo** | **6** (`model openness`) | 🔴 **Tampoco** |
+
+📌 **La conclusión, y corrige la pregunta de §450:** un método de prueba **publicado, aceptado y
+ejecutable no basta**. En este plano existen las tres cosas y la adopción sigue siendo ~cero,
+mientras la capa que sólo DECLARA (`model card`, 3.106) es **517,7 veces** más grande que la que
+CLASIFICA (`model openness`, 6).
+
+🔑 **Lo que falta no es el método: es el OBLIGADO.** En el plano del certificado TLS (pase 49) la
+regla, la implementación y la ejecución coincidían y había adopción. Aquí **nadie está obligado a
+clasificar**: la OSI **no certifica sistemas de IA** —no hay lista oficial de conformidad— y el AI
+Act **no remite a la OSAID**, usa su propia prueba («libre y de código abierto»), que **ninguna
+autoridad audita todavía**. ⇒ **Método sin certificador = método huérfano.** **Ésa es la variable
+que `education` debe medir en §431+§442, y aquí va medida: el eje no es beneficiario difuso frente a
+concentrado, es SI EXISTE ALGUIEN A QUIEN LE CUESTE DINERO NO CLASIFICAR.**
