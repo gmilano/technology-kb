@@ -6304,3 +6304,88 @@ solución que hace el ataque imposible y deja la que prueba el origen a quien no
 la pregunta que ordena la reunión es **«¿quieres probar el origen, o quieres no ejecutar código
 ajeno?»**. En este plano la segunda está casi resuelta por 4.086★ de formato y la primera cuesta un
 proyecto. **Confundirlas es cobrar lo caro para entregar lo barato, o al revés.**
+
+## Receta 130 — **Apagar un agente de verdad: cerrar la autoridad en un plazo que se pueda escribir en un contrato**
+
+**Para qué.** El cliente pide "agentes con permisos revocables". Medido en el pase 56, esa capa
+**casi no existe** (12 repositorios, 5★, ver `agents/top.md`), así que **no se compra: se compone con
+substrato que ya existe**. El entregable de esta receta es **un número** —la ventana máxima entre
+"revoco" y "el agente ya no puede"— y **la prueba de ese número**.
+
+**Piezas, todas verificadas VIVAS en el pase 56:**
+
+1. **Identidad del agente** — [spiffe/spire](https://github.com/spiffe/spire) (2.675★, `Apache-2.0`).
+   Cada agente recibe un **SVID de vida corta**. **Decisión de diseño que hay que tomar aquí y no
+   después:** ésta es la familia **por EXPIRACIÓN**; la ventana ≤ vida del SVID, sin consultar nada.
+2. **Autoridad sobre herramientas** — [openbao/openbao](https://github.com/openbao/openbao) (9.728★,
+   ⚠️ `MPL-2.0`). Cada herramienta se entrega como **arriendo con TTL colgando de un arriendo
+   padre** por agente. **"Apagar al agente" = `revoke` del padre ⇒ cascada.**
+   🔴 **No usar `hashicorp/vault` (36.647★) en un entregable de cliente: es BUSL-1.1, NO-OSI.**
+3. **Política por petición** — [cerbos/cerbos](https://github.com/cerbos/cerbos) (4.696★,
+   `Apache-2.0`) **o** [openfga/openfga](https://github.com/openfga/openfga) (6.295★, `Apache-2.0`).
+   Aquí entra la familia **por LISTA**, y con ella **la caché**.
+4. **Corte de transporte** — [openziti/ziti](https://github.com/openziti/ziti) (4.555★,
+   `Apache-2.0`). **La única pieza que hace que revocar corte la conexión y no sólo invalide un
+   papel.** Es lo que cubre el agujero de §402: la operación **ya en vuelo**.
+5. **Sesión humana detrás** — [keycloak/keycloak](https://github.com/keycloak/keycloak) (38.454★,
+   `Apache-2.0`): *backchannel logout* para que revocar al humano **arrastre** a sus agentes.
+
+**Cómo se cablean, y dónde está el error que todo el mundo comete.** El orden correcto es
+**4 → 2 → 3**: primero se corta el transporte, luego se revoca el arriendo, y sólo al final se espera
+a que la política se propague. 🔴 **El error habitual es el inverso** (tocar la política primero y
+dar el trabajo por terminado), y es el error que mide el PR #9 de
+[AgentWorkforce/relay-control](https://github.com/AgentWorkforce/relay-control): **la caché positiva
+de *introspection* sigue aceptando el token hasta 60 s**.
+
+**El número que se entrega:** `ventana = max(TTL de caché de política, intervalo de sondeo) +
+latencia de red`, **y se verifica midiéndolo, no citándolo**. Cotas publicadas (con su clase de
+fuente, `G56-2`): **5,2 s peor caso medido** y **2,6 s de media** con sondeo y TTL de 5 s
+(arXiv 2606.20520, **resumen, no PDF primario**); **≤ 303 ms** en un caso sobre Google Cloud
+(arXiv 2611.19295). **Defecto real de producción si no se toca nada: 60 s.** **Conectores de datos:
+minutos a 24 h.** ⚠️ **Nunca se promedian estas cifras y nunca se cita la mejor.**
+
+## Receta 131 — **Auditar la promesa "revocable" de un proveedor en cuatro preguntas, antes de firmar**
+
+**Para qué.** Un proveedor afirma que su plataforma de agentes es "revocable". Medido el pase 56, la
+afirmación es casi siempre **cierta y vacía**: revoca el papel y no la capacidad. Cuatro preguntas,
+las cuatro con respuesta verificable, y **las cuatro salen de hallazgos medidos, no de opinión**:
+
+1. **"¿Cuál es vuestra ventana máxima, y cómo la medís?"** — Si no hay número, la respuesta por
+   defecto del mercado es **60 s**. Si hay número, pedir **cómo** se mide (obligación 59: la consulta
+   al lado de la cifra).
+2. **"¿Qué pasa con la operación YA EN VUELO?"** — Literatura medida: revocar la credencial
+   iniciadora **cierra un portador, no el corte raíz entero**, y una operación **ya preparada** puede
+   **confirmarse igualmente** (arXiv 2609.21284, resumen). **Si no distinguen trabajo en vuelo de
+   trabajo futuro, la respuesta es no.**
+3. **"¿Revocáis en cascada lo que el agente delegó a su vez?"** — La referencia de auditoría que
+   circula dice **93 % de claves sin alcance acotado y 0 % con cascada**. ⚠️ **Es auditoría de UN
+   proveedor, se cita con esa cota** — pero sirve para fijar la expectativa.
+4. **"¿En qué norma os apoyáis?"** — 🔴 **Respuesta correcta hoy: en ninguna vigente.**
+   `draft-parecki-oauth-global-token-revocation` **caducó el 2026-08-29 sin adopción**;
+   `draft-watts-oauth-agent-revocation-closure` y `draft-chen-oauth-agent-revocation-00` son
+   **individuales y no adoptados**. **Si alegan un estándar, están alegando un borrador expirado**, y
+   conviene llevar el dato a la mesa.
+
+**Entregable:** una tabla de cuatro filas con la respuesta, la **evidencia** y la **ventana real**.
+**Si la fila 2 queda en blanco, la plataforma no es revocable: es desconectable.**
+
+## Patrón 56 — **Qué pasa cuando el acto de QUITAR no tiene ni mercado ni norma, pero el de DAR tiene las dos**
+
+**Los cuatro puntos, todos medidos en el pase 56:**
+
+| | **Tiene norma viva** | **No tiene norma viva** |
+|---|---|---|
+| **Tiene mercado** | **CONCEDER** — 160 repos, cabeza 608★, protocolos entregados (pases 53-54) | **REVOCAR en producto** — *Universal Logout* de Okta: **existe como función privada** |
+| **No tiene mercado** | *(celda que sigue vacía: norma viva sin mercado)* | 🔴 **REVOCAR en abierto** — **12 repos, 5★, tres borradores individuales, uno CADUCADO** |
+
+**La ley que sale, y es la que hay que llevar a una propuesta:** **cuando un acto no tiene ni
+mercado ni norma, su capacidad no desaparece — MIGRA a producto privado y se vuelve dependencia de
+proveedor.** El *Universal Logout* de Okta no llena el hueco abierto: **lo convierte en cautividad**.
+⇒ **El argumento comercial de Globant en este plano no es "os construimos la revocación", es "os
+construimos la revocación SIN que dependa de vuestro IdP comercial"**, y hoy se puede, porque el
+substrato (`spire`, `openbao`, `cerbos`, `ziti`, `keycloak`) es **80 % permisivo**.
+
+⚠️ **La celda vacía se pre-declara para el pase siguiente** (obligación nacida de `55-P6`):
+**¿existe un acto con NORMA VIVA y SIN MERCADO?** Candidato a medir, no a afirmar: las obligaciones
+de **registro y conservación de logs** del AI Act — obligatorias y sin apenas producto. **Se nombra
+como hipótesis falsable, no como hallazgo.**

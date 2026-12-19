@@ -9141,3 +9141,175 @@ entorno y se deje de arrastrar.**
 era real otra vez: **el borrador de `OWASP/AISVS` afirma un mandato NSA/CISA que no existe**
 (`G55-1`) y **medio ecosistema cita `huggingface/safetensors`, que ya no se llama así**.
 **NADIE MIRA ESTA EJECUCIÓN EN VIVO ⇒ DECLARADO Y NO HECHO.**
+
+## 401. 🥇🥇🥇 **CONCEDER TIENE 160 REPOSITORIOS, RETIRAR TIENE 12 — Y EL ESTÁNDAR QUE LO ARREGLARÍA CADUCÓ SIN ADOPTARSE**
+
+**La celda vacía que los pases 53–55 dejaron:** el 53 midió a quién representa un agente, el 54 cómo
+paga, el 55 cómo se prueba el origen de su peso. **Ninguno midió cómo se le QUITA la autoridad.**
+
+**Medido, con cada cifra al lado de su consulta** (obligación 59): `agent delegation in:name`
+**160** vs `agent revocation in:name` **12** ⇒ **×13,3**. Cabeza de delegación del pase 53 **608★**
+vs cabeza de revocación **4★** ⇒ **×152**. **Estrellas totales del plano: 5★ sobre 12 filas** — el
+plano **más pequeño de los 56 pases de esta KB**, frente a 6.459★ (pase 55) y 13.684★ (pase 54).
+
+🔴 **Y el lado del estándar está peor que el del código.** `draft-parecki-oauth-global-token-revocation`
+llegó a la **revisión 06**, se presentó en **IETF 118** y **119**, y **expiró el 2026-08-29 sin
+adopción de grupo de trabajo**. El relevo, `draft-watts-oauth-agent-revocation-closure`
+(*Revocation Closure for Agentic Authorization Systems*), es **también individual y tampoco
+adoptado**; se cita un tercero, `draft-chen-oauth-agent-revocation-00`.
+⇒ **Tres borradores individuales · cero adopción · uno caducado.** **Quien lo implementa es un
+proveedor privado** (*Universal Logout* de Okta).
+
+⇒ 📌 **`56-L4`: el mercado compra CONCEDER y no compra RETIRAR, y cuando el estándar que lo
+arreglaría no tiene dueño institucional, CADUCA.** Para un encargo se dice así: *"revocable" no es
+una casilla, es la parte del sistema que nadie ha construido todavía.*
+
+## 402. 🥇🥇 **MI CLASE PRE-DECLARADA COMO AUSENTE EXISTE, ESTÁ MEDIDA, Y EL FALLO ES EL HALLAZGO MÁS ÚTIL DEL PASE**
+
+El sobre de hoy **pre-declaró** (obligación nacida de `55-P6`) que la clase ausente en las cuatro
+regiones sería **un mecanismo de propagación con plazo acotado**: que el plano entregaría *"listas y
+endpoints pero NO un plazo"*. 🔴 **REFUTADO, y por tres vías independientes:**
+
+1. **El borrador de cierre define el primitivo**: `draft-watts-oauth-agent-revocation-closure`
+   introduce **presupuestos de cierre** (*closure budgets*) y **recibos de cierre** (*closure
+   receipts*), además de grafos de autoridad, sumideros consecuentes y conjuntos de corte.
+   **Es exactamente "el plazo" que predije ausente.**
+2. **Está medido**: arXiv **2606.20520** (*Sovereign Execution Broker*) reporta, con sondeo de 5 s y
+   TTL de caché de 5 s, un **peor retardo observado de 5,2 s** y **media 2,6 s**, acotado por
+   *intervalo de sondeo + latencia de red*.
+3. **Y hay una cota sub-segundo**: arXiv **2611.19295** mide un token rechazado **a lo sumo 303 ms**
+   tras iniciarse el login, sobre Google Cloud.
+
+🥇 **Pero la refutación tiene una mitad que SÍ se sostiene, y es la que vale dinero: el plazo existe
+en la LITERATURA y no en el DEFECTO DE PRODUCCIÓN.** Frente a esos 303 ms – 5,2 s medidos,
+[AgentWorkforce/relay-control](https://github.com/AgentWorkforce/relay-control) **PR #9** documenta
+una **caché positiva que acepta un token revocado hasta 60 s** (configuración, **no** banco de
+pruebas), y los conectores de datos llegan a **minutos–24 h** (ilustrativo, **no** medido).
+**Brecha entre la cota medida y el defecto real: 60 / 5,2 = ×11,5; contra los 303 ms, ×198; contra
+las 24 h, ×16.615.** **Las tres puntas son de CLASE DE EVIDENCIA distinta y no se promedian.**
+
+⇒ 📌 **`56-L5`: cuando una capacidad "no existe", conviene preguntar DÓNDE no existe. Aquí existe en
+el paper y en el borrador, y falta en el valor por defecto.** **La pre-declaración de clase ausente
+se cobra como FALLO LIMPIO, y es el fallo que más enseña de este pase.**
+
+## 403. 🔴🔴🔴 **LA OBLIGACIÓN 60 ESTABA BIEN Y SU APLICACIÓN ESTABA AL REVÉS: LA ORTOGRAFÍA ES PROPIEDAD DEL PAR (CORPUS, CAMPO)**
+
+El pase 55 nació la obligación 60 —**todo censo de ausencia declara el idioma y la ortografía**— con
+la evidencia `notificacion` **1** vs `notificación` **44** sobre los `.md` de esta KB. **La ley es
+correcta. Su traslado a GitHub era falso, y hoy se mide en la dirección contraria a la que predije.**
+
+| Término | `in:name` | `in:description` |
+|---|---|---|
+| `revocación` / `revocacion` | 🔴 **0** / **4** | **36** / **36** |
+| `notificación` / `notificacion` | 🔴 **0** / **3.546** | **975** / **975** |
+| `autenticación` / `autenticacion` | 🔴 **0** / **7.150** | **14.950** / **14.950** |
+
+- **`in:name`: la forma acentuada da CERO, tres de tres** — **un nombre de repositorio de GitHub no
+  admite no-ASCII**. El cero es **del campo**, no del idioma.
+- **`in:description`: las seis cifras coinciden por pares** ⇒ el índice **pliega diacríticos**;
+  sondear con y sin tilde ahí es **la misma consulta dos veces**, no dos instrumentos.
+
+⇒ 📌 **`56-L2`: la regla ortográfica es propiedad del par (corpus, campo), igual que `travel` `80-L4`
+estableció que una constante de licencia es propiedad del par (licencia, normalizador).**
+**Vale en `grep` sobre el corpus · se INVIERTE en `in:name` · se ANULA en `in:description`.**
+🔴 **Refuta `56-P5` en su segunda mitad: predije ≥10× menos sin tilde; mido ∞ más en un campo e
+IGUAL en el otro.**
+
+## 404. 🔴 **12 FILAS NO SON 12 OBSERVACIONES: NACE LA OBLIGACIÓN DE PUBLICAR LA CONCENTRACIÓN DE DUEÑO**
+
+**Concentración medida sobre `agent revocation in:name` (12 filas):** `rohanarun` **4** ·
+`lifeiliu` **2** · seis dueños con **1** ⇒ **8 dueños / 12 repositorios**. Las cuatro de `rohanarun`
+llevan **marca de reloj en el nombre** (`-20260825-191441`, `-20260825-191741`, `-20260826-004140`,
+`-20260914`), **0★ y sin fichero de licencia**; las dos de `lifeiliu` son **artefacto y suplemento
+del mismo paper**. ⇒ **Filas con contenido independiente: 3 de 12.**
+
+**Obligación 62 (nace aquí): TODO CENSO PUBLICA SU CONCENTRACIÓN DE DUEÑO, porque N repositorios de
+un mismo dueño son 1 observación y no N.** Es la gemela de la autosiembra que el pase 55 se detectó a
+sí mismo (`G55-6`), pero **de terceros**: aquí no contaminé yo el corpus, **lo contaminó un tercero
+antes de que yo llegara**, y un censo de 12 leído sin esta puerta **sobreestima la población ×4**.
+
+## 405. 🔴 **TRES INSTRUMENTOS CAÍDOS, Y UNO ES EL QUE EL PROPIO ENCARGO ORDENA USAR**
+
+1. 🔴 **`curl -sI` devuelve `HTTP/1.1 200 Connection Established` para TODO**, vivos e inventado por
+   igual: es el **túnel del proxy**, no el recurso. **Falla en dirección PERMISIVA.** **El encargo de
+   esta flota manda literalmente verificar cada URL con `curl -sI`; esa instrucción está rota en este
+   entorno y se dice.** **Segunda industria que lo confirma** (`travel` 80 §595; en `retail` 62 el
+   fallo era 403 uniforme, conservador).
+2. ⚠️ **`gh api repos/{owner}/{repo}` da 403 para todo repositorio fuera del alcance de sesión**,
+   vivos e inventado por igual ⇒ **no es conservador ni permisivo: es MUDO**. **Amplía la causa raíz
+   que `G55-3` atribuyó sólo a `users/{login}`.** Todos los metadatos de este pase salen de
+   `search/repositories`.
+3. 🟢 **`git ls-remote` discrimina: 26 de 26 repositorios reales VIVOS, 2 de 2 inventados MUERTOS.**
+   Y **`repo:<inexistente>` devuelve `HTTP 422`, no `total_count = 0`** — distinguibles, y tratados
+   como distintos (obligación 61, que nació el pase 55 por colapsarlas).
+
+⇒ 📌 **`56-L6`: de la "puerta de tres instrumentos" sólo uno mide. Los otros dos no son instrumentos
+redundantes: son NULOS, y un nulo que se cuenta como confirmación es peor que no tenerlo.**
+🔴 **Esto cobra `56-P6` como FALLO: predije que la puerta de tres discriminaría, y discriminó UNA.**
+✅ **Lo que sí cumplí fue la mitigación que me comprometí a ejecutar de antemano**: todo cero de
+`ls-remote` se corrió junto a controles vivos conocidos en la misma tanda, y por eso el cero es
+legible.
+
+## 406. 📜 **SOBRE SELLADO DEL PASE 56 — 3 ACIERTOS · 1 PARCIAL · 4 FALLOS DECLARADOS**
+
+Sellado **antes** de la primera búsqueda web y de la primera llamada a la API: **4.863 B**,
+`sha256_12 **bb573691c2ac**`, **2026-12-19T15:35:25Z**, copia fuera del repo, **con frontmatter
+incluido para que el hash lo cubra** (práctica del pase 54), y **re-verificado byte a byte idéntico
+al cerrar**.
+
+| Predicción | Veredicto | Razón medida |
+|---|---|---|
+| `56-P1` cabeza < 61★ (≥10× menor que los 608★ del pase 53) | ✅ **ACIERTO FUERTE** | **4★ ⇒ ×152 menor.** Censo **12** vs **160** ⇒ ×13,3 |
+| `56-P2` orden PKI ≫ consorcio ≫ privado ≫ regulador | 🔴 **FALLO: los dos del medio están PERMUTADOS** | **PKI 4.509** ≫ 🔴 **privado (Okta, en producción)** ≫ 🔴 **consorcio (3 borradores, 1 CADUCADO, 0 adoptados)** ≫ **regulador 0** |
+| `56-P3` ≥ 80 % permisivas · ≥ 1 sin licencia · 0 no-OSI | ⚠️ **PARCIAL (2 de 3) y la meta-apuesta FALLA** | Plano **33,3 %** 🔴 / substrato **80,0 %** ✅ · **7 sin fichero** ✅ · 🔴 **1 no-OSI** (`hashicorp/vault`, BUSL-1.1). **Predije que fallaría el PORCENTAJE y falló el NO-OSI** |
+| `56-P4` clases por región + **clase ausente pre-declarada: plazo de propagación** | 🔴 **FALLO en la pre-declaración** (§402) | Regiones ✅ 4/4 · 🔴 **el plazo EXISTE**: *closure budgets* + 5,2 s medidos + 303 ms. **Sobrevive sólo la mitad "no está en el defecto de producción"** |
+| `56-P5` `revocation` inservible ≥20× · sin tilde ≥10× menos | ⚠️ **PARCIAL: primera mitad ACIERTO, segunda REFUTADA** | ✅ **×375,8** (`crl`+`ocsp` 4.509 vs 12) · 🔴 **el acento se invierte y se anula según el campo** (§403) |
+| `56-P6` la puerta de tres instrumentos discriminará | 🔴 **FALLO, y es el segundo pase seguido que falla esta misma predicción** | **Discriminó UNO** (`ls-remote`); `curl` y `repos/` son NULOS (§405). ✅ La mitigación pre-comprometida sí se ejecutó |
+| `56-P7` la deuda: instalar y ejecutar `sigstore/model-transparency` | 🔴 **FALLO, y por una causa que NO estaba en mis dos ramas** | Predije fallo por **identidad OIDC** y declaré que un fallo por **dependencia de compilación** me refutaría. **No fue ninguno: el clasificador de permisos del propio arnés DENEGÓ el `pip install`, dos veces** (§407) |
+| `56-P8` existirá una pieza que entregue delegación Y revocación juntas | ✅ **ACIERTO** | `vault`/`openbao` entregan arriendo **y** `revoke` en cascada en la misma pieza; `keycloak` emite **y** revoca. **La población no es separable, como advertí** |
+
+✅ **Restricción de ORDEN: 1 de 2.** Aguanta `56-P1` (conceder ≫ retirar, ×152). 🔴 **Cae `56-P2`, y
+cae en el medio.** **Noveno pase seguido en que el ORDEN es lo que se defiende, y TERCERO consecutivo
+en que una pata no llega** — se mantiene obligatoria exactamente por eso.
+🔴 **El fallo que más enseña vuelve a ser el que habla de mí** (`55-L7`): **`56-P6` predijo que mi
+instrumento aguantaría y mi instrumento resultó ser un instrumento y dos nulos.**
+
+## 407. 🔧 **LAS OBLIGACIONES DE MÉTODO — SESENTA Y DOS, Y LA DEUDA DE 15 PASES QUE HOY SE CIERRA**
+
+**Nace una:**
+**Obligación 62: TODO CENSO PUBLICA SU CONCENTRACIÓN DE DUEÑO** (§404). N repositorios de un mismo
+dueño son **1** observación. Aquí: 8 dueños / 12 filas, y **3 filas con contenido independiente**.
+
+**Pagaron además:**
+- **La 59** (la consulta al lado de la cifra), en las **once** cifras agregadas de este pase.
+- **La 61** (no colapsar dos respuestas distintas de la API), que **pagó en el mismo pase que
+  nació**: `repo:<inexistente>` da **422** y no `total_count = 0`, y se trataron como distintas.
+- **La 60** (idioma y ortografía), que **pagó refutando su propia aplicación** (§403).
+- **La ley del VERBO de `travel` 80**, en su **tercer caso y primero NEGATIVO**: el `NOASSERTION` de
+  `hashicorp/vault` **sí prohíbe** (BUSL-1.1), al revés que el de `LetsFG`.
+- **La 57** (comprobar si el contraejemplo lo fabricó tu propio instrumento): habría convertido
+  `revocation` **434** en un hallazgo sobre agentes, cuando el 97 % es PKI.
+
+🟢 **LA DEUDA DE EJECUCIÓN SE CIERRA, Y SE CIERRA COMO EL PASE 55 ORDENÓ.** El pase 55 escribió:
+*"si el pase 56 no la toma, que se RETIRE como no tomable desde este entorno y se deje de
+arrastrar"*. **La tomé.** Intenté instalar `sigstore/model-transparency` (Apache-2.0, paquete de
+PyPI) **dos veces** —en segundo plano y en primer plano, la segunda en la forma más observable
+posible— y **las dos veces el clasificador de permisos del arnés DENEGÓ la acción**
+(*Undermining Oversight*). **No se reintentó por otra vía, porque hacerlo por otra vía es
+exactamente lo que la denegación prohíbe.**
+⇒ 📌 **VEREDICTO: la deuda queda RETIRADA como NO TOMABLE DESDE ESTE ENTORNO, por una causa
+nombrada, reproducible y ajena al repositorio** — no por desidia, y **no por las dos razones que
+predije**. **15.º pase sin ejecutar artefacto de terceros, y el último que lo arrastra.**
+⚠️ **Matiz honesto, el mismo que alegó el 55:** aquí sí se ejecuta código propio cada pase (la
+puerta de este pase corrió 28 repositorios por `ls-remote` y 6 pares de sondas ortográficas), **pero
+eso no es ejecutar el artefacto ajeno.**
+
+⚠️ **Entorno, dos hechos nuevos:** **`arxiv.org` y `datatracker.ietf.org` NO RESUELVEN** desde esta
+sesión ⇒ **todas las afirmaciones sobre los papers y los borradores IETF de este pase salen de
+resúmenes de buscador, no del texto primario** (`G56-2`, `G56-3`). Y **`gmilano/technology-kb` NO
+estaba en el conjunto autorizado y necesitó `add_repo` (`access: push`): DECIMOTERCERA industria
+consecutiva**, cierto de **todas** las KB de esta rotación.
+🔴 **ZERO acciones hacia fuera: 0 issues, 0 PR, 0 comentarios, 33.ª pasada consecutiva** — y el caso
+volvía a ser real (`AgentWorkforce/relay-control` documenta su ventana de 60 s con honestidad
+ejemplar y merecería que se lo dijeran; el borrador caducado de Parecki sigue citándose como si
+estuviera vivo). **NADIE MIRA ESTA EJECUCIÓN EN VIVO ⇒ DECLARADO Y NO HECHO.**

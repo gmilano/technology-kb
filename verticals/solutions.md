@@ -2050,3 +2050,41 @@ que un interno publique en nombre de la empresa. **Son dos problemas distintos y
 **lo que subes**, y en producción se **cuantiza después**. **El fichero que carga el servidor de
 inferencia no es el que lleva la firma** (arXiv **2610.19498**). **Si el encargo promete «cadena de
 custodia del peso hasta la inferencia», ese salto hay que cerrarlo a mano y hay que presupuestarlo.**
+
+## Pase 56 (2026-12-19) — plataformas reales de la **revocación**: lo que ya opera un equipo, y **cuál de ellas te deja la ventana abierta 60 segundos**
+
+| Plataforma | Repo | ★ | Licencia | Qué opera hoy un equipo, y qué hay que customizar con AI encima |
+|---|---|---|---|---|
+| **Keycloak** | [keycloak/keycloak](https://github.com/keycloak/keycloak) | 38.454 | ✅ `Apache-2.0` | IdP de empresa ya desplegado en media banca. **Customización AI:** emitir identidad de agente como cliente propio y colgar la revocación del *backchannel logout* existente, en vez de inventar un registro nuevo |
+| **OpenBao** | [openbao/openbao](https://github.com/openbao/openbao) | 9.728 | ⚠️ `MPL-2.0` | Bóveda de secretos con arriendos. **Customización AI:** cada herramienta que toca el agente recibe un arriendo con TTL; "apagar al agente" = `revoke` del arriendo padre, y cae toda la cascada |
+| **step-ca** | [smallstep/certificates](https://github.com/smallstep/certificates) | 9.163 | ✅ `Apache-2.0` | CA propia operable en una tarde. **Customización AI:** certificado por agente con vida de minutos ⇒ la revocación es no renovar |
+| **OpenFGA** | [openfga/openfga](https://github.com/openfga/openfga) | 6.295 | ✅ `Apache-2.0` | Autorización relacional en producción. **Customización AI:** la autoridad del agente es una tupla; revocar es borrarla. ⚠️ **Y ahí aparece la caché** |
+| **OpenZiti** | [openziti/ziti](https://github.com/openziti/ziti) | 4.555 | ✅ `Apache-2.0` | Red de confianza cero. **Customización AI:** la única capa de esta tabla donde revocar **corta el transporte** y no sólo invalida un papel |
+| **SPIRE** | [spiffe/spire](https://github.com/spiffe/spire) | 2.675 | ✅ `Apache-2.0` | Identidad de carga de trabajo (CNCF graduado). **Customización AI:** SVID de vida corta por agente; la revocación es estructural, no un evento |
+
+### 🔴 La cifra que hay que llevar a la reunión: **la ventana real de una plataforma en producción es de 60 segundos**
+
+La literatura mide la propagación de la revocación en **milisegundos a segundos** (ver
+`intel/trends.md` §402). La **configuración real de una pasarela de agentes** dice otra cosa:
+[AgentWorkforce/relay-control](https://github.com/AgentWorkforce/relay-control) documenta en su
+**PR #9** que la **caché positiva de *introspection* puede seguir aceptando un token revocado o
+degradado hasta 60 segundos**. ⚠️ **Es una propiedad de configuración, no un banco de pruebas — y se
+publica como tal.** Y el extremo opuesto está en los conectores de datos: una guía de autorización
+para RAG describe sincronizaciones de **minutos a 24 horas** (ilustrativo, **no medido**).
+
+⇒ 📌 **El rango operativo honesto de "revocado" va de 0,3 s a 24 h, y las dos puntas son de fuentes
+de clase distinta** (banco de pruebas vs. configuración vs. ilustración). **Nunca se promedia.**
+**Lo que se escribe en el contrato es la ventana de la pieza MÁS LENTA de la cadena**, que
+casi nunca es el IdP: es el conector.
+
+### ⚠️ Corrección medida a un listado secundario (plataformas de gestión, búsqueda obligatoria del encargo)
+
+Las búsquedas de plataforma vertical de este pase devolvieron **Huly** descrito como
+*"fully open-source under the Apache License 2.0"*. 🔴 **Medido en el repositorio:
+[hcengineering/platform](https://github.com/hcengineering/platform) es `EPL-2.0` (28.357★)**, no
+Apache-2.0. **EPL-2.0 es copyleft débil con cláusula de patentes**, y para un entregable de cliente
+no es lo mismo. Verificadas en la misma tanda y **correctas**:
+[apache/ofbiz-framework](https://github.com/apache/ofbiz-framework) `Apache-2.0` (1.186★) y
+[krayin/laravel-crm](https://github.com/krayin/laravel-crm) `MIT` (24.378★).
+⇒ 📌 **Tercer pase consecutivo en que un listado de terceros equivoca una licencia en dirección
+PERMISIVA** (dice más abierto de lo que es). **El signo del error es estable y conviene asumirlo.**

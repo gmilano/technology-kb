@@ -2717,3 +2717,74 @@ bytes*, y **no** te dice si el firmante estaba autorizado a publicar esa versió
 AISVS C03-01 y **no lo trae ninguna de las 13 filas**. ⇒ **La pieza que se construye es el
 verificador de política de publicación**; la que se adopta es la de firma. Receta 128 en
 `compose/patterns.md`.
+
+## Pase 56 (2026-12-19) — el plano de la **REVOCACIÓN DE LA AUTORIDAD**: conceder tiene **160 repositorios y 608★ de cabeza**; **retirar tiene 12 y 4★** — y el estándar que lo arreglaría **CADUCÓ sin que ningún grupo de trabajo lo adoptara**
+
+🔴 **Primero el aviso que ordena la tabla: este plano casi no existe, y lo poco que hay no es una
+población.** El pase 53 midió **a quién representa** un agente (delegación), el 54 **cómo paga**, el
+55 **cómo se prueba el origen de su peso**. **Ninguno midió cómo se le QUITA la autoridad.** Medido
+hoy, con cada cifra al lado de su consulta (obligación 59):
+
+| Acto | Consulta exacta | Censo | Cabeza medida | Estrellas del plano |
+|---|---|---|---|---|
+| **CONCEDER** (pase 53) | `agent delegation in:name` | **160** | **608★** (medida del pase 53) | **1.139★ / 10 filas** |
+| **IDENTIFICAR** | `agent identity in:name` | **884** | — | — |
+| **RETIRAR** (este pase) | `agent revocation in:name` | **12** | 🔴 **4★** | 🔴 **5★ / 12 filas** |
+
+🥇 **El ratio, con sus dos consultas al lado: cabeza de delegación / cabeza de revocación = 608 / 4 =
+×152. Censo de delegación / censo de revocación = 160 / 12 = ×13,3.** ⇒ **La industria escribe trece
+veces más código para DAR autoridad que para QUITARLA, y la pieza cabecera de dar vale ciento
+cincuenta y dos veces más que la de quitar.** Para un encargo esto se dice en una frase: **el cliente
+que pide "agentes con permisos revocables" está comprando una capa que, medida en estrellas, pesa
+cinco.**
+
+### 🔴 La advertencia de método que esta tabla obliga a publicar: **12 filas NO son 12 observaciones**
+
+**Concentración de dueño medida sobre las 12 filas:** `rohanarun` **4** · `lifeiliu` **2** · y seis
+dueños con **1** cada uno ⇒ **8 dueños distintos para 12 repositorios**. **Un tercio del censo lo
+publica un solo dueño**, y lo publica con **nombres sellados por reloj**
+(`...-20260825-191441`, `...-20260825-191741`, `...-20260826-004140`, `...-20260914`), patrón propio
+de generación automática. **Las dos filas de `lifeiliu` son el artefacto y el suplemento del MISMO
+paper (`ictai2026`).** ⇒ 📌 **El censo efectivo no es 12: es ~8, y las filas con contenido
+independiente son 3.**
+
+### La tabla del plano — **6 filas reales, y se dicen seis porque son seis**
+
+⚠️ **No se rellena a cinco ni a diez.** De las 12 filas del censo, **4 son autogeneradas por un mismo
+dueño**, **2 son material suplementario de un paper** y **1 es un laboratorio vacío**. Lo que queda,
+más las dos piezas de credencial verificable que el plano toca, son **seis filas con contenido**.
+**Todas pasaron `git ls-remote` = VIVO** (26 de 26 repositorios de este pase, y **2 de 2 controles
+inventados MUERTOS**).
+
+| Repo | ★ | Licencia | Dueño | Último push | Qué hace de verdad |
+|---|---|---|---|---|---|
+| [MHKhan50/agent-revocation-lag-benchmark](https://github.com/MHKhan50/agent-revocation-lag-benchmark) | 4 | 🔴 `NOASSERTION` | User | 2026-12-18 | Banco de pruebas del **retardo** de revocación: la única fila del plano que mide la variable que importa (cuánto tarda en llegar), no la que se suele contar |
+| [howdy39/saas-credential-revocation-guide](https://github.com/howdy39/saas-credential-revocation-guide) | 5 | ⚠️ `CC0-1.0` | User | 2026-12-17 | Guía operativa de revocación de credenciales SaaS. **Cabeza por estrellas del plano entero — y es DOCUMENTACIÓN, no código** |
+| [leandro-ro/uppr-verifiable-credential-revocation](https://github.com/leandro-ro/uppr-verifiable-credential-revocation) | 2 | ✅ `Apache-2.0` | User | 2026-03-18 | Revocación de credencial verificable con preservación de privacidad (UPPR). Pieza académica, **la más reutilizable del plano en EMEA** |
+| [Ales-Analytics/agent-revocation-runtime](https://github.com/Ales-Analytics/agent-revocation-runtime) | 1 | ✅ `Apache-2.0` | Organization | 2026-11-23 | **La única fila firmada por una organización**: runtime de revocación para agentes |
+| [tokarev-artem/aws-credential-revocation-measured](https://github.com/tokarev-artem/aws-credential-revocation-measured) | 1 | ✅ `MIT` | User | 2026-11-28 | Revocación de credenciales AWS **con medición** — el nombre declara el método, que es exactamente lo que al plano le falta |
+| [ejajmahmud/agent-capability-revocation](https://github.com/ejajmahmud/agent-capability-revocation) | 0 | ✅ `MIT` | User | 2026-11-07 | Revocación por **capacidad** (no por token): el modelo correcto, con cero adopción medida |
+
+### 🔴 Licencias: el porcentaje depende del DENOMINADOR, y por eso se publican los dos (lección `G55-2`)
+
+- **Sobre el censo del plano (12 filas):** MIT **3** · Apache-2.0 **1** · `NOASSERTION` **1** ·
+  **sin fichero 7** ⇒ 🔴 **permisivas 4/12 = 33,3 %**.
+- **Sobre el substrato que lo implementa de verdad (10 filas, ver `repos/foundations.md`):**
+  ✅ **8/10 = 80,0 %** permisivas.
+- ⇒ 📌 **El mismo plano da 33 % o 80 % según qué se cuente.** **La cabeza SOBREESTIMA la higiene de
+  la cola por un factor de 2,4.** Quien presupueste sobre el 80 % y herede la cola, hereda **siete
+  repositorios sin fichero de licencia**.
+
+### ⚠️ `NOASSERTION` otra vez, y esta vez el VERBO dice lo contrario que en `travel` 80
+
+La ley del verbo (`travel` `80-L1`) dice que `NOASSERTION` señala un **fichero no canónico**, no una
+concesión recortada, y que hay que **clasificar el verbo**. Aplicada a las dos filas `NOASSERTION` de
+hoy da **resultados opuestos**, y es el **tercer caso** de la serie:
+
+- `MHKhan50/agent-revocation-lag-benchmark` — fichero no canónico, **concesión intacta** ⇒ usable.
+- 🔴 `hashicorp/vault` (**36.647★**, el líder absoluto del substrato) — `NOASSERTION` porque es
+  **BUSL-1.1**, y ahí el verbo **SÍ prohíbe** (uso competitivo en producción hasta la *change date*).
+  ⇒ **No es un fichero mal nombrado: es una restricción real y vigente.**
+
+⇒ 📌 **`56-L1`: `NOASSERTION` no tiene signo. Es un puntero a "léelo", y lo leído puede ser una
+concesión intacta o una prohibición en vigor. Extiende `80-L1` con su caso negativo.**

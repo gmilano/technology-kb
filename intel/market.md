@@ -1941,6 +1941,35 @@ origen) a una fundación.**
 verificación atada a la revisión aprobada (AISVS C03-01). **No se vende como cumplimiento —aquí no
 lo es— sino como control de proveedor.**
 
+### Actualización del pase 56 (2026-12-19) — **North America en el plano de la revocación: la región escribe el PROTOCOLO por QUINTO pase seguido, pero esta vez el protocolo CADUCÓ — y quien lo mantiene vivo es un producto privado**
+
+⚠️ **Atribución regional por CONTENIDO y por afiliación pública del autor, no por metadatos**
+(`gh api users/{login}` denegado, **15.º pase**) ⇒ **cota superior** (`G56-1`).
+
+- **La región escribe la norma y la deja morir.** `draft-parecki-oauth-global-token-revocation`
+  —autor individual estadounidense, afiliación Okta— llegó a la **revisión 06**, se presentó en
+  **IETF 118 (nov-2023)** y **IETF 119 (mar-2024)**, y **expiró el 2026-08-29** sin adopción de
+  grupo de trabajo. Su repositorio sigue **vivo y parado desde 2026-02-25** (0★).
+- 🥇 **Lo que NO caducó es el producto.** El *Universal Logout* de **Okta** implementa el mecanismo
+  comercialmente. ⇒ **En esta región la revocación global de tokens EXISTE como función de producto
+  y NO existe como estándar** — y es la primera vez en nueve pases que el orden
+  *consorcio ≫ privado* se **invierte** en NA.
+- **El relevo también es de aquí y también está solo:** `draft-watts-oauth-agent-revocation-closure`
+  (*presupuestos* y *recibos de cierre*) y `draft-chen-oauth-agent-revocation-00`, **ambos
+  individuales, ninguno adoptado**.
+- **La honestidad operativa también es de la región:**
+  [AgentWorkforce/relay-control](https://github.com/AgentWorkforce/relay-control) documenta en su
+  **PR #9** que su caché de *introspection* **acepta un token revocado hasta 60 s**. 🟢 **Publicar la
+  propia ventana es una práctica que esta KB quiere ver citada.**
+- **Regulación, sin inventar uniformidad:** no hay norma federal; **los legisladores estatales son
+  los arquitectos de facto** de la regulación de IA en EE. UU., sobre el *America's AI Action Plan*
+  (jul-2025). **Ninguna de las tres piezas de revocación de este plano responde a mandato alguno.**
+- **Tamaño del mercado, con su clase de fuente declarada:** la previsión de un proveedor sitúa el
+  mercado de IA de NA en **254.860 M$ (2026)** hacia **1.359.550 M$ (2031)**. **Estimación de
+  vendedor, no cifra oficial.** Dentons: **pocas organizaciones tienen un sistema de gestión de IA
+  integrado y auditable** — y **la revocación es precisamente lo que un sistema auditable tendría
+  que poder demostrar.**
+
 ### EMEA
 
 > **Actualización del pase 10 (2026-11-23).**
@@ -4055,6 +4084,28 @@ no auditadas, y **se citan con su fuente, no como dato propio**.
 expediente técnico del AI Act. **El argumento no es «lo exige la ley» —no lo exige— sino que el
 expediente del art. 11 queda mucho más barato de producir si los artefactos ya vienen firmados.**
 
+### Actualización del pase 56 (2026-12-19) — **EMEA en el plano de la revocación: la región pone la REGLA por cuarto pase seguido y aporta la ÚNICA pieza reutilizable del plano — pero la regla no nombra la revocación en ninguna parte**
+
+⚠️ **Atribución por contenido y afiliación pública, no por metadatos** ⇒ **cota superior** (`G56-1`).
+
+- 🥇 **La única fila del plano agéntico que un estudio puede reutilizar tal cual es europea y
+  académica:** [leandro-ro/uppr-verifiable-credential-revocation](https://github.com/leandro-ro/uppr-verifiable-credential-revocation)
+  (**2★**, ✅ `Apache-2.0`, push 2026-03-18) — revocación de credencial verificable **con
+  preservación de privacidad**. **Es la pieza con mejor relación licencia/contenido de las doce.**
+- 🔴 **Y la asimetría que decide un encargo EMEA: la regla NO pide revocación.** El hito de alto
+  riesgo del **AI Act es el 2026-08-02**, y la prensa jurídica recoge **señales de aplazamiento de
+  fases** (`G56-4`: se publican las dos y **no un promedio**). **Pero el articulado se construye
+  sobre supervisión humana, gestión de riesgo y registro — no sobre un deber de RETIRAR la autoridad
+  de un sistema en un plazo acotado.** ⇒ **En EMEA la revocación es ingeniería voluntaria, no
+  cumplimiento**, y por eso la región **escribe el paper y no el producto**.
+- **Madurez, con su denominador:** IDC sitúa **~dos tercios** de las organizaciones de EMEA en fases
+  tempranas de madurez de IA, y reporta que **el 59 % ha discontinuado algún proyecto de IA**. El
+  *AI Continent Action Plan* (abr-2025) busca reducir la dependencia tecnológica exterior.
+- ⚠️ **El riesgo concreto que esta región se está fabricando:** investigación de proveedor (Veeam)
+  describe despliegues que avanzan **a costa del control y de la visibilidad**. **Un despliegue sin
+  revocación acotada es exactamente eso**, y en EMEA llegará a auditoría antes que en ninguna otra
+  región.
+
 ### APAC
 
 > **Actualización del pase 10 (2026-11-23) — el mapa regulatorio, por país y con fechas.**
@@ -5931,6 +5982,32 @@ porque `gh api users/{login}` sigue DENEGADO en este entorno — 14.º pase cons
 **Lo vendible en un encargo APAC:** verificación de que un modelo "abierto" de un programa público
 **cumple lo que su licencia dice**, antes de construir sobre él. **Es trabajo de diligencia, y en
 esta región tiene demanda porque los programas de Estado son los que publican.**
+
+### Actualización del pase 56 (2026-12-19) — **APAC en el plano de la revocación: la región aporta el PAPER y el BANCO DE PRUEBAS, y es la única que mide la variable que al plano le falta — pero su aportación llega SIN FICHERO DE LICENCIA**
+
+⚠️ **Atribución por contenido y por el nombre del evento citado en el repositorio, no por
+metadatos** ⇒ **cota superior** (`G56-1`).
+
+- 🥇 **La clase de APAC en este plano es ACADÉMICA, y es la tercera clase distinta en tres pases**
+  (pase 54 plataforma · 55 auditoría de una afirmación de apertura · 56 **paper + banco de pruebas**).
+  Las dos filas de `lifeiliu` son **artefacto y suplemento de un paper de `ictai2026`**, y
+  `Quocthai23/agent-permission-revocation-lab` (✅ `MIT`) es un laboratorio de permisos.
+- 🥇🥇 **Y la fila cabeza del plano entero mide justo lo que nadie mide:**
+  [MHKhan50/agent-revocation-lag-benchmark](https://github.com/MHKhan50/agent-revocation-lag-benchmark)
+  (**4★**, push **2026-12-18**) es un **banco de pruebas del RETARDO** de revocación. 🔴 **Y sale con
+  `NOASSERTION`**, es decir: **la única pieza que mide la variable correcta es la que peor se puede
+  reutilizar.**
+- 🔴 **El patrón de licencia de la región se repite:** de las filas atribuibles a APAC, **una MIT y
+  el resto sin fichero o `NOASSERTION`**. **Tercer pase consecutivo en que APAC aporta contenido de
+  calidad con la higiene de licencia más baja del plano.**
+- **Regulación, que aquí sí avanza y diverge:** marcos **vinculantes y basados en riesgo** en
+  **Corea del Sur** (*AI Framework Act*, que combina obligaciones con apoyo a la adopción) y
+  **Vietnam** (cuya ley **alcanza a empresas extranjeras**); reglas **dirigidas** en **China**.
+  **Ninguna de las tres nombra la revocación de autoridad de agentes**, igual que el AI Act.
+- **Adopción, con denominador:** KPMG sitúa **~25 %** en planificación estratégica y **26 %**
+  escalando en toda la empresa; Confluent reporta **49 %** señalando infraestructura de datos en
+  tiempo real insuficiente. ⚠️ **Y eso ÚLTIMO es la cota que importa para este plano: la revocación
+  por lista exige consulta en tiempo real, y la mitad de la región dice no tenerla.**
 
 ### LATAM
 
@@ -8102,6 +8179,47 @@ región**, LATAM **no está retrasada en cumplimiento — está retrasada en PR�
 encargo aquí no compite contra incumbentes locales (**no los hay: cinco consultas a cero**) y la pila
 es **Apache-2.0 íntegra**. ⚠️ **Pero el argumento de venta NO puede ser regulatorio**, porque no lo
 es en ningún sitio; es **riesgo de proveedor**. **Se dice así, o el cliente descubre el farol.**
+
+### Actualización del pase 56 (2026-12-19) — **LATAM en el plano de la revocación: CASI CERO, y el "casi" se publica con sus tres repositorios en vez de redondearse a cero**
+
+🔴 **Siete consultas, dos idiomas, dos campos, y el campo declarado en cada una** (obligación 60,
+tal como el §403 de este mismo pase la corrige):
+
+| Consulta | Campo | Resultado |
+|---|---|---|
+| `revocacion agente` | `in:name` | **0** |
+| `revocacion credencial` | `in:name` | **0** |
+| `revocacion token` | `in:name` | **0** |
+| `revocacion de agente` | `in:description` | **1** |
+| `revocacion de credenciales` | `in:description` | **2** |
+| `revogacao agente` (portugués) | `in:name` / `in:description` | **0** / **2** |
+| `revogacao` (portugués, desnudo) | `in:name` / `in:description` | **4** / **34** |
+
+⚠️ **Por eso NO se escribe "cero".** El sentido agéntico en lengua regional da **3 repositorios**
+(1 + 2 en castellano, 2 en portugués con solape no resuelto), no 0. **Un cero redondeado aquí sería
+un cero falso de la especie que la obligación 60 existe para evitar** — y esta vez el falso lo habría
+producido **mi redondeo**, no mi ortografía.
+
+🔑 **La cota honesta, y es la que se lleva a una propuesta:** `revocacion`/`revogacao` **desnudos**
+(36 y 34 en descripción) son **PKI de certificado y revocación de poderes notariales**, no autoridad
+de agente. **El plano agéntico de la revocación en LATAM es, a efectos prácticos, inexistente** — y
+es **coherente** con que la región **no tenga régimen armonizado**: Baker McKenzie señala que
+**ningún país latinoamericano tiene hoy un régimen de IA plenamente maduro y armonizado**, y los
+proyectos de Argentina, Brasil, México, Colombia, Chile y Perú **difieren en el diseño institucional
+y en las obligaciones del "operador de IA"**.
+
+🥇 **Lo que LATAM sí aporta, dicho sin inflarlo:** **Uruguay** fue el **primer país de la región en
+firmar el convenio marco de IA del Consejo de Europa** (2025); **Chile** impulsa **Latam-GPT**,
+modelo abierto entrenado con datos regionales, y tiene el consejo de la **Ley 21.719** con hito
+**~mayo-2026** (`G56-5`: fecha **no verificada** contra texto primario); el **TSE de Brasil** emitió
+restricciones de IA **para las elecciones de 2026**. **El índice ILIA 2025 sitúa a la región en
+~15–20 % del mercado global de aplicaciones de IA.** ⚠️ **Dato de informe institucional, con
+denominador de "aplicaciones", no de infraestructura.**
+
+⇒ 📌 **Lectura para encargo: en LATAM la revocación de autoridad de agentes es terreno virgen SIN
+competencia local y SIN obligación que la empuje.** Se construye con el substrato permisivo global
+(`keycloak`, `openbao`, `spire`) **sin que exista una pieza regional que haya que respetar ni
+integrar** — lo que es a la vez la oportunidad y la razón de que nadie la haya tomado.
 
 ## Posicionamiento Globant
 
@@ -10557,3 +10675,58 @@ hereda** — y el pase 80 de `travel` documentó un desvío heredado de entre 44
   Unidad: repositorio. Denominador: **0 de 2 censos utilizables** — `model verification in:name`
   (484) es ingeniería de control y `model signature verification in:name` (41) es firma manuscrita.
   Signo: **desconocido en ambos sentidos**. **No se publica el ratio contaminado como respuesta.**
+
+### Huecos declarados del pase 56 (`G56-1` … `G56-6`)
+
+- **`G56-1` — la atribución regional de las 12 filas del plano sale del CONTENIDO y de la afiliación
+  pública, no de metadatos.** Unidad: repositorio. Denominador: **12 de 12 filas regionales**.
+  Signo: **la ausencia de metadatos no es ausencia de región** ⇒ **cota superior**.
+  **Causa raíz: `gh api users/{login}` DENEGADO, 15.º pase consecutivo — y este pase mide que
+  `gh api repos/{owner}/{repo}` está denegado IGUAL**, lo que amplía la causa que `G55-3` atribuyó
+  sólo al primero.
+- **`G56-2` — todas las afirmaciones sobre papers de arXiv salen de resúmenes de buscador.**
+  Unidad: documento. Denominador: **0 de 4 PDF primarios leídos** (2606.20520, 2609.21284,
+  2610.15991, 2611.19295). Signo: **la secundaria SOBREAFIRMA**. 🔴 **Causa: `arxiv.org` NO RESUELVE
+  desde esta sesión.** Las cifras de **5,2 s / 2,6 s / 303 ms** se publican **con esa cota**.
+- **`G56-3` — el estado de revisión del borrador de cierre queda EN DISCREPANCIA, sin resolver.**
+  Unidad: revisión. Denominador: **0 de 1 verificación contra Datatracker**. Datatracker sirve
+  **-01**; Zenodo describe **-02** y **-03**; una incidencia de GitHub da **-03 (2026-10-30)**.
+  🔴 **Causa: `datatracker.ietf.org` NO RESUELVE.** **Se publican las tres lecturas, no un número.**
+- **`G56-4` — el calendario del AI Act sigue en discrepancia declarada, igual que en `G55-4`.**
+  Hito de alto riesgo **2026-08-02** frente a señales de **aplazamiento de fases** en prensa
+  jurídica. Unidad: fecha. Denominador: **0 de 1 verificación contra el Diario Oficial**.
+  Signo: **las secundarias tienden a ADELANTAR la vigencia**. **Se publican las dos.**
+- **`G56-5` — las fechas regulatorias de LATAM no se verificaron contra texto primario.**
+  Unidad: fecha. Denominador: **0 de 3** (Ley 21.719 de Chile ~mayo-2026, firma uruguaya del
+  convenio del CoE, restricciones del TSE brasileño). Signo: **desconocido**.
+- **`G56-6` — la cuota de licencias del plano se midió sobre 12 filas, no sobre el censo, y el
+  propio censo está concentrado.** Unidad: repositorio. Denominador: **12 filas, 8 dueños, 3 con
+  contenido independiente**. Signo: **la cabeza SOBREESTIMA la higiene de la cola ×2,4** (33,3 % del
+  plano frente a 80,0 % del substrato). **No se afirma que el censo entero sea permisivo en un 80 %.**
+
+### Puntero regional del pase 56 — **MEDIDO EN CÓDIGO, no heredado**
+
+Bloque único `## Opportunities by region` en la **línea 204**, aseverado **ÚNICO como línea
+completa**. Las cuatro regiones, caminando hacia arriba hasta su `###`:
+**North America 206 · EMEA 1973 · APAC 4109 · LATAM 6012**, y el bloque cierra en
+**8224** (`## Posicionamiento Globant`). ⚠️ **Estas cifras son las POSTERIORES a la inserción de este
+pase, es decir las que un lector del fichero ya commiteado va a medir** — el pase 80 de `travel`
+cazó a su predecesor publicando las cifras PREVIAS y quedando desviado entre 44 y 66 líneas en las
+cuatro regiones. **Aun así: MIDE, NO HEREDES.** **Censo de empalmes 1/1/1/1, insertados DE ABAJO ARRIBA.**
+⚠️ **`technology` tiene CUATRO regiones y NO tiene bloque `Global`** — igual que `travel`, y conviene
+no asumirlo para la siguiente KB.
+
+### Tamaño de mercado — las cifras de este pase, cada una con su clase de fuente
+
+| Cifra | Valor | Clase de fuente |
+|---|---|---|
+| Mercado IA North America 2026 → 2031 | **254.860 → 1.359.550 M$** | 🔴 Previsión de **proveedor** |
+| Organizaciones EMEA en madurez temprana | **~2/3** | Analista (IDC) |
+| Proyectos de IA discontinuados en EMEA | **59 %** | Analista (IDC) |
+| APAC escalando en toda la empresa | **26 %** | Encuesta (KPMG) |
+| APAC con infraestructura de datos en tiempo real insuficiente | **49 %** | Proveedor (Confluent) |
+| LATAM sobre el mercado global de **aplicaciones** de IA | **~15–20 %** | Índice institucional (ILIA 2025) |
+| Claves de API sin alcance acotado, y cascada de revocación implementada | **93 %** / **0 %** | 🔴 **Auditoría de UN proveedor, no referencia independiente** |
+
+⚠️ **La última fila es la más citable y la más frágil del pase: se publica con su clase, y no se
+convierte en "el 93 % de la industria".**

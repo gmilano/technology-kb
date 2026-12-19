@@ -4,6 +4,47 @@ region: Global
 updated: 2026-12-19
 ---
 
+## 2026-12-19 (pase 56) — **la capa de la REVOCACIÓN: 12 filas, 5★ en total, 33 % permisiva — y un tercio del censo lo publica UN SOLO dueño con nombres sellados por reloj**
+
+**Total del plano: 5★ sobre 12 filas** (`agent revocation in:name` **12** · `credential revocation
+in:name` **8** · `token revocation in:name` **20** · `revocation in:name` **434** — las cuatro
+consultas que las produjeron, al lado, obligación 59).
+**Controles negativos inventados antes de registrar nada:** `gmilano/control-muerto-56a` y
+`-56b` ⇒ **2 de 2 MUERTOS** por `git ls-remote`.
+
+🥇 **Lo nuevo de esta semana no es una fila: es que el plano no tiene población.** Frente a los
+**6.459★ / 13 filas** del modelo firmado (pase 55) y los **13.684★ / 10 filas** del pago agéntico
+(pase 54), la revocación entrega **5★ sobre 12 filas**. **Es el plano más pequeño que ha medido esta
+KB en 56 pases**, y por tres órdenes de magnitud.
+
+🔴 **Y el censo está contaminado de una especie que esta KB no había nombrado: la AUTOSIEMBRA DE
+TERCEROS.** Cuatro de las doce filas son del dueño `rohanarun`, con nombres terminados en
+`-20260825-191441`, `-20260825-191741`, `-20260826-004140` y `-20260914`: **marca de reloj en el
+nombre, 0★, sin fichero de licencia**. Dos más son `artifact` y `supplement` del mismo paper
+(`lifeiliu/ictai2026-...`). ⇒ **8 dueños para 12 repositorios; 3 filas con contenido independiente.**
+⇒ 📌 **Obligación nueva: todo censo publica su CONCENTRACIÓN DE DUEÑO, porque N repositorios de un
+mismo dueño son 1 observación, no N.**
+
+🥇🥇 **El titular de la semana, y es de estándar, no de repositorio: la pieza que arreglaría esto
+CADUCÓ.** `draft-parecki-oauth-global-token-revocation` llegó a la **revisión 06**, se presentó en
+**IETF 118 (nov-2023)** y **IETF 119 (mar-2024)**, y **expiró el 2026-08-29 sin que ningún grupo de
+trabajo lo adoptara**. Su repositorio
+([aaronpk/draft-parecki-oauth-global-token-revocation](https://github.com/aaronpk/draft-parecki-oauth-global-token-revocation),
+**0★**, `NOASSERTION`, último push **2026-02-25**) sigue vivo y parado. **Quien lo implementa es un
+proveedor privado: el *Universal Logout* de Okta.**
+
+⚠️ **Hay relevo, y está igual de solo:** `draft-watts-oauth-agent-revocation-closure` —
+*Revocation Closure for Agentic Authorization Systems*— introduce **grafos de autoridad, sumideros
+consecuentes, conjuntos de corte, estados de cierre, PRESUPUESTOS de cierre y RECIBOS de cierre**, y
+es también **borrador individual, no adoptado**. Y se cita un tercero,
+`draft-chen-oauth-agent-revocation-00`. ⇒ **Tres borradores individuales, cero adopción de grupo de
+trabajo, uno ya caducado.**
+
+🔴 **Estado de revisión EN DISPUTA y declarado como tal:** Datatracker sirve **-01** como activa; los
+espejos de Zenodo describen **-02** y **-03**; una incidencia de GitHub da **-03 (2026-10-30)**.
+**No se publica un número: se publican los tres y su desacuerdo**, porque
+**`datatracker.ietf.org` NO RESUELVE desde este entorno** y no hay verificación primaria posible.
+
 ## 2026-12-19 (pase 55) — **la capa del MODELO FIRMADO: 13 filas, 6.459★ en total, 69 % permisiva — y el repositorio que todo el mundo cita por su nombre viejo resulta que ya no se llama así**
 
 **Total del plano: 6.459★ sobre 13 filas** (`safetensors in:name` 279 · `modelscan in:name` 47 ·

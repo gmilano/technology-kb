@@ -3821,3 +3821,44 @@ carga el servidor **ya no es el que se firmó**. La investigación de 2026 lo no
 (*«What You Sign Is Not What You Run: The Verifiability Gap in Quantized LLM Supply Chains»*,
 arXiv **2610.19498**). ⇒ **Ninguna de las ocho piezas cubre el salto cuantización→carga**, y ése es
 el punto donde un encargo real se rompe. **Se declara como `G55-5`, no se disimula.**
+
+## Substrato del pase 56 (2026-12-19) — **la revocación**: el cimiento NO lo pone nada agéntico, lo pone la **gestión de secretos y la PKI que ya existían** — y la trampa de licencia está en el **LÍDER del mercado**, no en la cola
+
+**Cuarto pase consecutivo en que el substrato NO es de IA.** El plano agéntico de la revocación pesa
+**5★ sobre 12 filas**; lo que de verdad revoca algo en producción es infraestructura de identidad y
+secretos anterior a los agentes. **Las 10 filas pasaron `git ls-remote` = VIVO** y sus metadatos
+salen de `search/repositories` (**`gh api repos/` está denegado**, ver `repos/trending.md`).
+
+| Repo | ★ | Licencia | Dueño | Push | Qué revoca, exactamente |
+|---|---|---|---|---|---|
+| [keycloak/keycloak](https://github.com/keycloak/keycloak) | 38.454 | ✅ `Apache-2.0` | Organization | 2026-12-19 | IdP completo: *backchannel logout*, revocación de sesión y de *refresh token*. **La pieza más grande y permisiva del substrato** |
+| 🔴 [hashicorp/vault](https://github.com/hashicorp/vault) | 36.647 | 🔴 `NOASSERTION` (**BUSL-1.1**) | Organization | 2026-12-08 | `lease revoke`: revocación de **arriendo** en cascada — el modelo correcto. 🔴 **Licencia NO-OSI: uso competitivo en producción prohibido hasta la *change date*** |
+| [ory/hydra](https://github.com/ory/hydra) | 17.732 | ✅ `Apache-2.0` | Organization | 2026-07-29 | Servidor OAuth2/OIDC con *endpoint* de revocación **RFC 7009**. ⚠️ **Push más antiguo del substrato (jul-2026)** |
+| [cert-manager/cert-manager](https://github.com/cert-manager/cert-manager) | 14.215 | ✅ `Apache-2.0` | Organization | 2026-12-19 | Ciclo de vida de certificado en Kubernetes: **rotación**, que es la revocación que sí funciona a escala |
+| [openbao/openbao](https://github.com/openbao/openbao) | 9.728 | ⚠️ `MPL-2.0` | Organization | 2026-12-19 | **El relevo abierto de Vault.** Mismo modelo de arriendo y revocación en cascada. ⚠️ **MPL-2.0 es copyleft POR FICHERO**: se puede construir encima, pero lo que se modifique de sus ficheros se publica |
+| [smallstep/certificates](https://github.com/smallstep/certificates) | 9.163 | ✅ `Apache-2.0` | Organization | 2026-12-17 | `step-ca`: autoridad certificadora propia **con CRL y revocación activa**, certificados de vida corta |
+| [openfga/openfga](https://github.com/openfga/openfga) | 6.295 | ✅ `Apache-2.0` | Organization | 2026-12-18 | Autorización relacional (Zanzibar): **revocar = borrar una tupla**, y la propagación es el problema |
+| [cerbos/cerbos](https://github.com/cerbos/cerbos) | 4.696 | ✅ `Apache-2.0` | Organization | 2026-12-16 | Motor de política desacoplado: la revocación es **cambio de política**, evaluado por petición |
+| [openziti/ziti](https://github.com/openziti/ziti) | 4.555 | ✅ `Apache-2.0` | Organization | 2026-12-19 | Red de confianza cero: **revocar la identidad corta el transporte**, no sólo el token |
+| [spiffe/spire](https://github.com/spiffe/spire) | 2.675 | ✅ `Apache-2.0` | Organization | 2026-12-17 | Identidad de carga de trabajo con **SVID de vida corta**: la revocación se logra por **expiración**, no por lista |
+
+🥇 **El reparto de licencias del substrato, con su denominador: 8 de 10 permisivas (80,0 %) · 1
+`MPL-2.0` · 1 NO-OSI.** 🔴 **Y la NO-OSI es la fila de 36.647★, es decir el LÍDER por estrellas de
+todo el substrato.** ⇒ 📌 **`56-L3`: en este plano la trampa de licencia no está en la cola
+descuidada sino en la CABEZA comercial.** Es el inverso del pase 55 (donde la trampa estaba en la
+NORMA) y del 54 (donde estaba en la PLATAFORMA de pagos). **Para un encargo: si el diseño dice
+"Vault", el sustituto permisivo-compatible es `openbao` — mismo modelo de arriendo, y hay que decir
+que MPL-2.0 obliga a devolver lo que se modifique de sus ficheros.**
+
+🥇🥇 **La asimetría que DECIDE la arquitectura, y es la lección estructural del pase.** Las diez
+filas se parten en **dos familias que resuelven la revocación de maneras incompatibles**:
+
+- **Por LISTA** (`vault`, `openbao`, `hydra`, `step-ca`, `keycloak`): existe un registro de lo
+  revocado, y **alguien tiene que ir a consultarlo**. ⇒ El problema se traslada a la **caché**.
+- **Por EXPIRACIÓN** (`spire`, `cert-manager`, y las credenciales de vida corta): no hay lista, la
+  autoridad **muere sola**. ⇒ El problema se traslada al **plazo**.
+
+⇒ 📌 **No se puede "revocar rápido" por lista sin pagar una consulta por petición, ni "revocar
+seguro" por expiración sin aceptar una ventana igual a la vida del credencial.** **Las dos familias
+están en el substrato, ninguna pieza del plano agéntico elige entre ellas explícitamente**, y esa
+elección es **lo primero** que hay que escribir en una propuesta.

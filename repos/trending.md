@@ -4,6 +4,62 @@ region: Global
 updated: 2026-12-19
 ---
 
+## 2026-12-19 (pase 56) — **el censo del plano da 12 bajo el término agéntico y 4.509 bajo el PKI: factor 375,8× — y el instrumento que falla esta semana es la ORTOGRAFÍA, que falla al revés de como la flota la venía aplicando**
+
+**Censo del plano, cada cifra con su consulta** (obligación 59): `agent revocation in:name` **12** ·
+`token revocation in:name` **20** · `credential revocation in:name` **8** · `revocation in:name`
+**434** · `crl in:name` **3.981** · `ocsp in:name` **528** · `delegation in:name` **3.648** ·
+`agent delegation in:name` **160** · `agent identity in:name` **884** · `workload identity in:name`
+**470** · `agent authorization in:name` **229**.
+**Controles negativos inventados antes de registrar nada:** `gmilano/control-muerto-56a` **MUERTO** ·
+`gmilano/control-muerto-56b` **MUERTO** (2/2).
+
+🥇 **La colisión de dominio, medida y con su cota: `crl` + `ocsp` = 4.509 frente a los 12 del sentido
+agéntico ⇒ ×375,8.** El término `revocation` desnudo (**434**) es **×36,2** el sentido agéntico.
+⇒ **`revocation` a secas es inservible: el 97 % de lo que devuelve es PKI de certificado, no
+autoridad de agente.** Único discriminador fiable: **co-ocurrencia con `agent`/`delegation`.**
+
+🔴🔴🔴 **EL HALLAZGO DE INSTRUMENTO DEL PASE, Y CORRIGE UNA OBLIGACIÓN DE ESTA PROPIA KB.** La
+obligación 60 (nacida en el pase 55) manda **declarar el idioma y la ortografía** de todo censo de
+ausencia. Correcto — pero **su aplicación a GitHub estaba equivocada, y medí la dirección contraria a
+la que predije**. Tres pares de palabras, dos campos, mismo resultado:
+
+| Término | `in:name` | `in:description` |
+|---|---|---|
+| `revocación` / `revocacion` | 🔴 **0** / **4** | **36** / **36** |
+| `notificación` / `notificacion` | 🔴 **0** / **3.546** | **975** / **975** |
+| `autenticación` / `autenticacion` | 🔴 **0** / **7.150** | **14.950** / **14.950** |
+
+- **En `in:name` la forma ACENTUADA da CERO, tres de tres.** No es que nadie la escriba: es que
+  **un nombre de repositorio en GitHub no admite caracteres no-ASCII**. ⇒ **El cero es una propiedad
+  del CAMPO, no del idioma ni del mundo.**
+- **En `in:description` el acento NO CAMBIA NADA, tres de tres cifras idénticas** ⇒ el índice de
+  descripción **pliega diacríticos**. ⇒ **Sondear "con tilde y sin tilde" ahí no son dos
+  instrumentos: es la MISMA consulta dos veces.**
+
+⇒ 📌 **`56-L2`: la regla ortográfica es propiedad del par (corpus, campo), no del idioma.** Vale en
+`grep` sobre los `.md` de la KB —donde el pase 55 midió `notificacion` 1 vs `notificación` 44 y
+acertó—, **se invierte en `in:name`** y **se anula en `in:description`**. **Exactamente la misma
+forma que `travel` `80-L4`** (una constante es propiedad del par *(licencia, normalizador)*).
+🔴 **Y refuta mi propio sobre: `56-P5` predijo que la forma sin tilde daría ≥10× MENOS. Da ∞ más en
+`in:name` y exactamente IGUAL en `in:description`.**
+
+🔴 **SEGUNDO FALLO DE INSTRUMENTO, Y ES EL QUE EL PROMPT DE ESTA FLOTA ORDENA USAR.** El encargo
+manda *"verify every URL before writing it (`curl -sI`)"*. Medido hoy:
+**`curl -sI` devuelve `HTTP/1.1 200 Connection Established` para los 3 repositorios vivos Y para el
+control inventado**. Es la respuesta del **túnel del proxy**, no del recurso. ⇒ **Falla en dirección
+PERMISIVA: publicaría repos muertos como vivos.** **Segunda industria que lo confirma** (`travel`
+pase 80, §595, midió el mismo 200 uniforme; en `retail` 62 el fallo era 403 uniforme, conservador).
+🟢 **`git ls-remote` sí discrimina: 26 de 26 vivos, 2 de 2 inventados muertos.**
+
+⚠️ **TERCER instrumento caído, y amplía la causa raíz que el pase 55 atribuyó mal.** `G55-3` culpó a
+`gh api users/{login}` (14 pases denegado). Medido hoy: **`gh api repos/{owner}/{repo}` está
+IGUALMENTE denegado (403) para todo repositorio fuera del alcance de la sesión — vivos e inventado
+por igual**. ⇒ **El 403 no discrimina en ninguna dirección: no es conservador ni permisivo, es
+MUDO.** Los metadatos de licencia, estrellas y tipo de dueño de este pase salen **todos** de
+`search/repositories`, **no** de `repos/`. **Y `repo:<inexistente>` devuelve `HTTP 422`, no
+`total_count = 0`** — las dos respuestas son distinguibles, y así se trataron (obligación 61).
+
 ## 2026-12-19 (pase 55) — **el censo del plano da 279 bajo un token acuñado y la cabeza es limpia, pero el nombre de la cabeza CAMBIÓ: el instrumento que falla esta semana es el que la flota llevaba 2 pases dando por bueno**
 
 **Censo del plano, cada cifra con su consulta** (obligación 59): `safetensors in:name` **279** ·
