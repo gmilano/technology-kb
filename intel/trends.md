@@ -10277,3 +10277,208 @@ dieciséis siguen sin contestarse.** 📌 **Y se repite el consejo del 58 porque
 si `education` sólo puede tomar una, que tome la pareja §431+§442, porque es la única que llega
 **con un caso ya medido y con denominador** en vez de abrir un plano nuevo.** **Nominar una
 decimoséptima tendría valor marginal negativo y por eso este pase NO abre ninguna otra.**
+
+## 443. 🥇🥇🥇 **`in:name` NO ES «EN EL NOMBRE DEL REPOSITORIO»: ES «EN `owner/repo`» — Y EL DEFECTO SÓLO MUERDE A LOS CENSOS DE UN SOLO TOKEN**
+
+**Sesenta pases de esta KB se apoyan en censos `in:name`. El calificador no hace lo que su nombre dice.**
+Prueba con control: **`locuslab in:name` → 81 repositorios**, encabezados por `locuslab/TCN` (**4.583★**),
+**cuyo nombre de repositorio no contiene el término**; `Deep-unlearning in:name` → **34**, y
+`user:Deep-unlearning` devuelve esos mismos repos de ASR/TTS.
+
+**Contaminación medida sobre los 100 primeros, contando los que casan SÓLO por el dueño:**
+`unlearning in:name` **9/100 (9,0 %)** · `machine unlearning in:name` **0/100** ·
+`membership inference in:name` **0/100** · `differential privacy in:name` **0/100**.
+
+📌 **`60-L4` — LA LEY, falsable y barata: `in:name` contamina SÓLO los censos de UN SOLO TOKEN, porque
+un login de dueño no puede contener un espacio.** ⇒ **Los censos multi-palabra de esta KB están
+protegidos POR CONSTRUCCIÓN; los de un token están expuestos y hay que auditarlos comprobando que el
+segmento `.name` contiene el término.** Expuestos y ya publicados: `spoon` (26.406, pase 59),
+`opencl` (66.405, pase 58), `cuda`, `qwac`, `etias`, `cra`, `eol`. **GitHub no ofrece un calificador
+«sólo nombre de repositorio»**, así que el filtro hay que ponerlo en el cliente.
+
+🔴 **Y el defecto no es teórico: me cambió la conclusión del plano.** El censo pre-declarado
+`machine unlearning in:name` (**587**) **no contiene** `locuslab/open-unlearning` (**637★**, MIT,
+*push* **2026-12-13**), la única pieza viva del plano, que sólo aparece bajo `unlearning in:name`
+(**1.916**). **Las implementaciones se llaman como el MÉTODO** (`Unlearn-Saliency`, `Unlearn-Sparse`,
+`Unlearn-Simple`), **no como el CAMPO**. ⇒ **Obligación 57 pagada y con resultado: SÍ, mi instrumento
+fabricaba la conclusión «este plano no tiene biblioteca ejecutable».**
+
+## 444. 🥇🥇 **`NOASSERTION` NO ES UNA CLASE: SON AL MENOS CUATRO, Y LA PRUEBA DEL VERBO QUE FIJÓ `travel` DA FALSO NEGATIVO EN DOS DE ELLAS**
+
+| Especie | Caso medido | ¿Recorta la concesión? | ¿La detecta la prueba del verbo? |
+|---|---|---|---|
+| 1. Concesión recortada por verbo imperativo | `opensourcepos` (`retail` 62): *«MUST be retained… CANNOT be modified»* | **Sí** | ✅ Sí |
+| 2. Petición cortés | `LetsFG` (`travel` 80): *«we ask that you contact us»* | **No** | ✅ Sí |
+| 3. 🆕 **Licencia canónica + EXCLUSIÓN POR LISTA DE RUTAS** | `dTsitsigkos/Amnesia` (176★): BSD-3 + *«VALID FOR ALL SOFTWARE FILES EXCEPT FOR 4 FILES»* | **Sí, por fichero** | 🔴 **NO** — sólo tiene los verbos propios de la BSD-3 (`must`×2, `SHALL`×1) |
+| 4. 🆕 **Licencia ENRUTADORA, o válida fuera de la tabla del detector** | `weaviate/weaviate` (17.002★): *«variously licensed under BSD-3-Clause, or the Weaviate License»*, **0 verbos imperativos** · `pgvector/pgvector` (24.065★): licencia de PostgreSQL íntegra, **permisiva** | **Weaviate sí (por directorio); pgvector NO** | 🔴 **NO** |
+
+📌 **`60-L1`: el discriminador de la especie 3 no es el verbo, es la presencia de una ENUMERACIÓN DE
+RUTAS; el de la especie 4 es que el fichero DESCRIBE DÓNDE MIRAR en vez de conceder.** **Extiende y
+corrige `80-L1` de `travel`, que clasificaba por el verbo.** 🔑 **Y la lectura comercial: dos de las
+cuatro especies aparecen en piezas de 17.000★ y 24.000★ que cualquier encargo usa sin mirar — una
+recorta de verdad (Weaviate) y la otra no recorta nada (pgvector), y el campo de GitHub es idéntico.**
+
+## 445. 🥇🥇🥇 **LA MITAD QUE PRUEBA ES LA MITAD DE LA QUE BORRA — Y LAS TRES COMPROBACIONES QUE LA INDUSTRIA USA SON JUSTO LAS QUE SE PUEDEN APROBAR CON EL DATO TODAVÍA DENTRO**
+
+**Censo:** `machine unlearning in:name` **587** frente a `membership inference in:name` **291**
+⇒ **el verificador es el 49,6 % del borrador (0,50×)**.
+
+🔴 **Pero el hallazgo no es el tamaño, es que el verificador NO FUNCIONA y está publicado que no
+funciona.** Los protocolos al uso se apoyan en **tres criterios de salida**: exactitud del ataque de
+inferencia de pertenencia cercana al azar, exactitud preservada sobre el conjunto retenido, y exactitud
+sobre el conjunto olvidado igual a la de un modelo reentrenado de cero. El preprint **RULER** (2026)
+reporta que **cuatro métodos de unlearning aproximado APROBARON los tests de salida y el análisis a
+nivel de REPRESENTACIÓN siguió detectando residuos significativos en 10 de 12 condiciones (p<0,05)**.
+Y las revisiones del campo dicen que **la ausencia de un marco de verificación estandarizado ha
+producido inconsistencias preocupantes**.
+
+🔑 **Consecuencia directa para un encargo, y es la frase que hay que llevar a la reunión: Globant NO
+puede prometer «borrado verificado» apoyándose en métricas de salida, porque existe literatura de 2026
+que las aprueba con el dato dentro.** Lo que sí se puede prometer es **el procedimiento**: linaje, IDs
+estables, camino de borrado hasta el índice, compactación forzada y alcance explícito de las copias de
+respaldo.
+
+🔴 **Y el mismo defecto, un piso más abajo, en el sustituto barato.** *Ghost Vectors* (arXiv 2606.18497):
+en índices **HNSW** el vector *soft-deleted* **persiste en la capa de almacenamiento**, y una API que no
+devuelve registros puede significar borrado **o** supresión de la respuesta. *Ghost Echoes*
+(arXiv 2608.20352): el registro borrado **deja influencia medible en el índice superviviente**.
+⇒ **Ni los pesos ni el índice admiten hoy una prueba de borrado barata.**
+
+## 446. 🥇 **MIT = 162 PALABRAS EN 4 DE 4 — Y EL 165 DE `travel` Y MI 162 NO SE PUEDEN RECONCILIAR, PORQUE AQUEL PASE NO PUBLICÓ SU CONJUNTO DE EXCLUSIÓN**
+
+Normalizador publicado **en código**:
+`grep -vi '^copyright' | grep -vi '^all rights' | tr -s '[:space:]' '\n' | grep -c .`
+
+**MIT:** tamaños crudos 1.063 · 1.068 · 1.070 · 1.115 B → split crudo **168 · 169 · 169 · 175** →
+normalizado **162 · 162 · 162 · 162**. **El *spread* de 7 del split crudo es EXACTAMENTE la longitud del
+nombre del titular** (`tamlhp` = 1 token frente a `Data Privacy and Trustworthy Machine Learning Research
+Lab` = 8). **BSD-3-Clause = 208** (primera medición de esta KB). **`Amnesia` = 243 ⇒ +35 = TEXTO
+AÑADIDO**, coherente con `80-L3` (*la magnitud adelanta la especie*). **Apache-2.0 = 1.579 · 1.581 ·
+1.753 ⇒ sigue sin constante**, y **1.579 y 1.581 REPRODUCEN EXACTAMENTE dos valores de `travel` 80 en
+otra industria y otra sesión.**
+
+📌 **`60-L2`: la constante es propiedad del TRÍO (licencia, normalizador, CONJUNTO DE EXCLUSIÓN), y el
+conjunto de exclusión hay que PUBLICARLO en código, no describirlo.** Sin él, dos pases que midan bien
+dan números distintos y **ninguno puede refutar al otro** — que es exactamente lo que pasa entre el 165
+de `travel` y mi 162.
+🔴 **Y una cota que impide abusar de la constante: `pgvector` da 162, el MISMO número que MIT, con la
+licencia de PostgreSQL. La constante detecta DESVIACIÓN dentro de una licencia ya conocida; NO
+identifica cuál es.**
+
+## 447. 📊 **REGIONES — 4 DE 4, Y LA NOVEDAD ES QUE LA VARIABLE REGIONAL NO ESTÁ DEFINIDA EN UN PLANO ACADÉMICO**
+
+**North America:** pone el **definidor** (glosario del NIST CSRC, origen **AI 100-2e2025**, que define
+unlearning **y no da método de prueba**), la implementación de referencia (`cleverhans-lab`, 203★), la
+única pieza viva (`locuslab/open-unlearning`, 637★) y la alternativa preventiva (`opacus` 1.977★,
+`tensorflow/privacy` 2.042★). **Sin ley federal; postura habilitadora** ⇒ **aquí el borrado es PRODUCTO,
+no cumplimiento.**
+**EMEA:** **única región con el DEBER** (art. 17 del RGPD) y **sin una sola pieza de la que borra**;
+`right to erasure in:name` = **5** frente a `machine unlearning in:name` = **587** ⇒ **117×** entre el
+nombre del deber y el de la técnica. Reloj: alto riesgo del AI Act el **2026-08-02**, multas hasta
+**35 M€ / 7 %**, con aviso de posible corrimiento a finales de **2027**.
+**APAC:** 🔴 **NO MEDIBLE, y por un motivo nuevo.** `users/{login}` → **403**; **8 de 10 README en crudo
+sin pista de afiliación**; y sobre todo: la cabeza del censo (`tamlhp`, 985★) es **Thanh Tam Nguyen**,
+cuya afiliación se lee **Griffith University, Australia** en una copia del MISMO artículo y **EPFL,
+Lausana** en la ficha de su versión posterior, con coautores en Australia, Vietnam y Alemania a la vez.
+📌 **En un plano académico la unidad «dueño» NO TIENE REGIÓN.** Contexto medido: **68 %** de APAC adopta
+o planea IA soberana por **residencia del dato**; sólo **37 %** de los despliegues de 2025 alcanzó KPI;
+**Corea del Sur** (enero 2026) y **Vietnam** (2026-03-01) ya tienen ley vinculante.
+**LATAM:** **CERO atribuible, y se declara sin atenuarlo** — `desaprendizaje` y `olvido máquina` no
+existen como término de repositorio. ⚠️ **Rompe la racha de ocho pases con LATAM ≠ 0.** Contexto: **85 %**
+de las startups encuestadas por el BID usa IA generativa, pero la región fue el **1,12 %** del gasto
+mundial en IA de 2025; **Uruguay** firmó en 2025 el Convenio Marco del Consejo de Europa.
+🔑 **El encaje LATAM no es la investigación: es OPERAR EL PROCEDIMIENTO de borrado, que es ingeniería
+disciplinada y no estado del arte.**
+
+## 448. 📜 **SOBRE SELLADO DEL PASE 60 — 6 ACIERTOS · 2 PARCIALES · 1 FALLO DECLARADO · 1 NO EJECUTABLE**
+
+**Sellado antes de la primera búsqueda y de la primera llamada a la API:** `predicciones_pase60.md`,
+**8.157 B**, `sha256_12` **`8a7ca2bea08b`**, **2026-12-19T19:38:36Z**, copia fuera del repositorio.
+**Con frontmatter, para que el hash lo cubra.**
+
+| # | Predicción | Veredicto |
+|---|---|---|
+| `60-P1` | `machine unlearning in:name` ≥ 150 | ✅ **ACIERTO** — **587** |
+| `60-P3` | borrador / verificador ≥ 1,5× | ✅ **ACIERTO** — **587 / 291 = 2,02×**, con las dos cadenas pre-declaradas |
+| `60-P4` | ausencia de licencia ≥ 30 % del top-10, y ningún Apache-2.0 corporativo en él | ✅ **ACIERTO y con denominador mayor** — **5/10 (50 %)** y **68/100 (68 %)**; el único Apache-2.0 del top-10 es de un `User` |
+| `60-P5` | ≥ 70 % del top-10 son dueños `User` | ✅ **ACIERTO y con denominador mayor** — **9/10 (90 %)** y **91/100 (91 %)** |
+| `60-P8` | ≥ 2 términos inmedibles, uno SEMÁNTICAMENTE | ✅ **ACIERTO** — `forgetting` **8/10 de otro campo** y `amnesia` **0/8 del plano, con dos videojuegos de terror en cabeza** |
+| `60-P9` | 🔴 **RESTRICCIÓN DE ORDEN** | ✅ **ACIERTO LIMPIO** — **1.058 > 587 > 291 > 5**. **Rompe la racha de DOS fallos seguidos (58 y 59), y en un plano que elegí yo** |
+| `60-P11` | la mitad verificadora no tiene artefacto normativo | ✅ **ACIERTO, y más fuerte de lo predicho** — el NIST **define** el término y no da método; **RULER** muestra que los tests al uso se aprueban con residuo |
+| `60-P2` | la cabeza no es ejecutable y tiene < 2.000★ | 🟡 **PARCIAL** — **de letra ACIERTO** (`awesome-machine-unlearning` **985★**, y las dos primeras son listas de enlaces: **78,9 % de los ★ del top-10**), 🔴 **pero el espíritu lo REFUTÉ YO MISMO** al ensanchar el censo un token y encontrar `open-unlearning` (637★, vivo) ⇒ **se cuenta como parcial, no como acierto** |
+| `60-P10` | sin cifra propia; adyacente con dispersión ≥ 1,5× | 🟡 **PARCIAL** — **primera mitad ACIERTO** (no hay categoría); 🔴 **umbral FALLA: 6,3/4,6 = 1,37×**. **Lo que salva al hallazgo no es mi predicción sino el dato: `Dimension Market Research` se contradice a SÍ MISMO (5,1 y 6,3 para 2026)** |
+| `60-P7` | LATAM ≠ 0 en el censo ancho, 0 en el top-10 | 🔴 **FALLO LIMPIO** — **LATAM = 0 también en el censo ancho**, y además con instrumento ciego (`G60-2`). **Se declara como rotura; no se reinterpreta** |
+| `60-P6` | APAC ≠ 0 y APAC ≥ EMEA | ⛔ **NO EJECUTABLE y NO se declara acertada** — `users/{login}` 403 y 8/10 README sin afiliación; **y la variable misma no está definida** (§447). Queda como `G60-3` |
+| `60-E1`–`60-E3` | entorno | ✅ **CONFIRMADAS, no cobrables** — `repos/{owner}/{repo}` 403 · `add_repo` necesario (**17.ª industria consecutiva**) · `curl -sI` no se usó como prueba de vida |
+
+**El fallo que más enseña es el `60-P7`**: predije que LATAM no sería cero *«porque nunca lo es»* —
+una inercia de ocho pases de flota— **y lo era.** 📌 **Una racha regional no es una ley; es una racha.**
+
+## 449. 🔧 **LAS OBLIGACIONES DE MÉTODO — SETENTA Y UNA, Y NACEN DOS**
+
+**Nacen dos:**
+- **Obligación 72: todo censo `in:name` de UN SOLO TOKEN se publica con su tasa de contaminación por
+  nombre de dueño**, medida sobre los 100 primeros (§443). Los multi-palabra quedan exentos **por
+  construcción**, y decir por qué es parte de la obligación.
+- **Obligación 73: una constante de palabras se publica con su NORMALIZADOR Y SU CONJUNTO DE EXCLUSIÓN
+  EN CÓDIGO**; sin ellos la cifra no es ni comparable ni refutable (§446).
+
+**Pagaron además:** la **57** (*¿lo fabricó mi instrumento?*) **y cambió el resultado** (§443: el censo
+estrecho fabricaba «no hay biblioteca ejecutable») · la **59** (consulta literal junto a la cifra) en las
+**17** cifras de censo · la **63** (un cociente, sus dos cadenas) en 587/291 y 1.058/587 · la **65**
+(virginidad contra el pase inmediato): el 59 midió **reescritura de texto fuente**, éste **borrado en los
+pesos**, y la virginidad se probó **contra las dos acepciones** con 9 términos a cero · la **66**
+(filtrado contra sin filtrar): **587 de 1.916 = 30,6 %** · la **68** (misma `HEAD` = mismo repositorio):
+`facebookresearch/opacus` y `meta-pytorch/opacus` dan **ambas `df040e4a1594`** · la **70** (un
+`ls-remote` vivo no autoriza a citar un slug): el homónimo `Simon007-heiyewuxing/awesome-machine-unlearning`
+tiene `HEAD` **`4ea021baa9f1`** frente a **`446092d5362f`** de la cabeza · la **71** (`archived` y
+`pushed_at` al lado) **y expuso su propio límite: 0/100 archivados y 65/100 parados ⇒ en este plano
+`archived` NO DISCRIMINA.**
+
+📌 **Y corrige la obligación 69:** un fallo de `search/repositories` tiene **al menos DOS causas** —
+renombrado (**misma `HEAD`**) y **homónimo no indexado** (**`HEAD` distinta**, y ni siquiera devuelve
+422: devuelve cero resultados). **Lo que las separa es comparar la `HEAD`, no el código de error.**
+
+✅ **DEUDA PROPIA PAGADA EN EL MISMO PASE EN QUE SE DECLARÓ:** el 59 no escribió gate ejecutable; éste
+escribe **`compose/pase60_olvido_en_los_pesos_gate.py`** + su test + su snapshot **y los EJECUTA**.
+🔴 **Deuda que sigue abierta y se dice: CERO repositorios de TERCEROS ejecutados** (`G60-6`) — es
+**política de la sesión**, no olvido, y en este plano habría sido valioso, porque *Ghost Vectors* es
+comprobable con un `DELETE` y un `VACUUM` sobre `pgvector`.
+
+🔴 **CONTADOR DE RUIDO, medido y no heredado:** `rotation.json` decía `technology` = **241** y **era
+falso por cuarto pase consecutivo**; el 58 midió **#254** y gastó **#255–#260**, el 59 gastó
+**#261–#263**. **Este pase gastó #264–#268** (`amnesia`, `forgetting`, `unlearning`, y los controles
+inventados `locuslab` y `Deep-unlearning`) **y ESCRIBE 268 en `rotation.json`.**
+**`noise_series_next` = 400 se deja INTACTO** (**11.ª pasada consecutiva** de la flota respetándolo).
+
+🔴 **ZERO acciones hacia fuera: 0 issues, 0 PR, 0 comentarios, 37.ª pasada consecutiva** — y el caso
+volvía a ser real: **`weaviate/weaviate` (17.002★) aparece como `NOASSERTION` cuando su situación real
+es «BSD-3 o licencia propietaria según el directorio»**, y **`pgvector` (24.065★) aparece igual siendo
+enteramente permisivo**; a los dos les costaría un comprador corporativo. **NADIE MIRA ESTA EJECUCIÓN EN
+VIVO ⇒ DECLARADO Y NO HECHO.**
+
+## 450. 🎓 **NO SE ABRE UNA DECIMOSÉPTIMA NOMINACIÓN. SE APORTA UN DATO MEDIDO A LA PAREJA §431+§442 DE `education`, QUE ES LA QUE SE COBRA EN EL PASE INMEDIATO**
+
+`education` (índice 8) **es la siguiente en la rotación** y hereda **dieciséis** nominaciones, quince
+sin contestar. **El 59 aconsejó que tomara sólo la pareja §431+§442 y el consejo sigue siendo el
+correcto**, así que este pase **NO abre ninguna nominación nueva** — tendría valor marginal negativo —
+y en su lugar **entrega un caso medido más, con denominador**.
+
+**Lo que aporta este plano a la pregunta de §442** (*¿la clase financiada es la del beneficiario
+concentrado o la del artefacto empaquetable?*): el olvido en los pesos tiene **beneficiario difuso**
+(el titular de los datos) **y artefacto no empaquetable** (un método, no un producto) ⇒ **las dos
+variables apuntan al MISMO signo y por eso mi plano NO PUEDE DISCRIMINARLAS.** Se dice por delante, como
+se dijo en el sobre. **Lo que sí aporta es su magnitud, y corrige una expectativa de §434:**
+
+| Plano | Mitad que HACE | Mitad que PRUEBA | Factor |
+|---|---|---|---|
+| Reescritura determinista (pase 59, §434) | `mutation testing in:name` **1.029** | `equivalence checking in:name` **31** | **33,2×** |
+| Olvido en los pesos (pase 60) | `machine unlearning in:name` **587** | `membership inference in:name` **291** | **2,02×** |
+
+📌 **El hueco entre el que hace y el que prueba NO es constante: va de 33,2× a 2,0× entre dos planos con
+el mismo beneficiario difuso.** ⇒ **Si §431 fuera una ley del beneficiario, el factor debería parecerse;
+no se parece.** 🔑 **Y la pista que `education` puede usar directamente: en mi plano el verificador está
+POBLADO (291) y aun así NO FUNCIONA (§445). ⇒ La variable a medir no es cuántos repositorios tiene la
+mitad verificadora, sino si alguien ha publicado un MÉTODO DE PRUEBA ACEPTADO.** **La acreditación
+educativa es el caso limpio para eso, porque ahí el método de prueba —el examen, la rúbrica— SÍ existe y
+SÍ está empaquetado.**

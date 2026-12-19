@@ -2056,6 +2056,27 @@ el motor Apache-2.0 es facturable, el catálogo de Moderne no lo es, y **si el c
 está usando precisamente a uno de los tres nombrados.** **Recetas propias sobre motor Apache-2.0 es
 la única configuración que sobrevive a una auditoría de licencia en esta región.**
 
+
+### Actualización del pase 60 (2026-12-19) — **North America en el plano del olvido en los pesos: la región pone el DEFINIDOR y el AUDITOR, y no pone el BORRADOR**
+
+**Lo medido, con la fuente al lado:** el **NIST** es quien **define** el unlearning en su glosario del
+CSRC, con origen en **NIST AI 100-2e2025** —*«selectively removing the influence of particular training
+data from a trained model, potentially without full retraining»*— y 🔴 **no publica ningún método de
+prueba**: el glosario define y no dice cómo se verifica. La región también pone la implementación de
+referencia del borrado exacto, `cleverhans-lab/machine-unlearning` (**203★**, MIT, `Organization`,
+*push* 2023-09-22), y la pieza **viva** del plano, `locuslab/open-unlearning` (**637★**, MIT,
+*push* 2026-12-13), además de `locuslab/tofu` (30★) y las tres piezas de `OPTML-Group`
+(SalUn 153★, Unlearn-Sparse 91★, Unlearn-Simple 47★). Y pone la **alternativa preventiva**:
+`meta-pytorch/opacus` (**1.977★**, Apache-2.0) y `tensorflow/privacy` (**2.042★**, Apache-2.0).
+
+**El contexto regulatorio, medido y no supuesto:** la postura federal de 2026 es **habilitadora**
+(*America's AI Action Plan*, julio de 2025), **sin ley federal**, con los estados como legisladores
+primarios y una orden ejecutiva de diciembre de 2025 que busca desplazarlos. ⇒ **Aquí el borrado en
+pesos NO es cumplimiento: es PRODUCTO** — nadie lo exige y aun así la región escribe el código.
+
+🔑 **Lo que decide un encargo NA:** la región te da el **vocabulario oficial** (NIST) para escribir la
+cláusula y te da el **auditor**, pero **no te da la prueba**. Un contrato que prometa «borrado
+verificado» apoyándose en el glosario del NIST **está citando una definición, no un método.**
 ### EMEA
 
 > **Actualización del pase 10 (2026-11-23).**
@@ -4285,6 +4306,34 @@ europeo **por qué el catálogo de recetas no entra**, y vender en su lugar **re
 motor Apache-2.0 + `ast-grep` (MIT)**. **Spoon y Coccinelle dan además credibilidad académica local**
 para un cliente público.
 
+
+### Actualización del pase 60 (2026-12-19) — **EMEA en el plano del olvido en los pesos: la región es la ÚNICA que tiene el DEBER, y es la única sin una sola pieza de la que borra**
+
+**El deber existe y es sólo de aquí:** el art. 17 del RGPD (derecho de supresión). **Pero el deber no
+nombra a la técnica y la técnica no nombra al deber:** `right to erasure in:name` = **5
+repositorios** en todo GitHub, frente a `machine unlearning in:name` = **587** ⇒ **factor 117×**.
+
+🔴 **Y el hueco es REGULATORIO, no sólo de código: ninguna autoridad europea publica un método de
+prueba de borrado en pesos.** La búsqueda devuelve papers y blogs de proveedor, no guía de regulador;
+la lectura académica de 2026 dice que estos métodos **todavía no son aptos para despliegue a escala**,
+y la de los proveedores de cumplimiento, que **el unlearning aproximado NO es supresión**. ⇒ **La carga
+de la prueba recae entera en el proveedor del modelo, que es el cliente de Globant.**
+
+**Lo que EMEA sí pone, y no es poco:** el anonimizador [dTsitsigkos/Amnesia](https://github.com/dTsitsigkos/Amnesia)
+(**176★**, ATHENA Research Center) — **y es la pieza que destapó la tercera especie de `NOASSERTION`
+de esta KB** (BSD-3 canónica **más** exclusión de cuatro ficheros `.java` por ruta). Y pone
+`weaviate/weaviate` (17.002★), cuya licencia enruta entre BSD-3 y una licencia propietaria **según el
+directorio**.
+
+**Reloj regional en vigor, para fechar la propuesta:** el plazo de alto riesgo del AI Act es el
+**2 de agosto de 2026**, con multas de hasta **35 M€ o el 7 %** del volumen global, aunque un despacho
+advierte de que podría correrse a finales de **2027**. Adopción: **27 %** de los servicios financieros
+EMEA ya usa IA en cumplimiento o vigilancia; la seguridad y la privacidad son barrera considerable para
+el **37 %** de las firmas.
+
+🔑 **Lo que decide un encargo EMEA:** es la única región donde «bórralo del modelo» es una **obligación
+exigible** — y la única donde **no hay ni norma de prueba ni biblioteca local que la cumpla.**
+Ese hueco es exactamente el entregable: **el procedimiento de prueba, no el algoritmo.**
 ### APAC
 
 > **Actualización del pase 10 (2026-11-23) — el mapa regulatorio, por país y con fechas.**
@@ -6275,6 +6324,40 @@ licencia que domina NA y EMEA**, porque **el catálogo de Moderne no está en el
 **Y antes de afirmar cobertura regional, un encargo serio debe CENSAR GITCODE Y GITEE a mano**, cosa
 que esta KB todavía no sabe hacer.
 
+
+### Actualización del pase 60 (2026-12-19) — **APAC en el plano del olvido en los pesos: 🔴 la región NO SE PUEDE MEDIR, y el motivo no es que falte el dato sino que la VARIABLE no está definida**
+
+**Se declara el hueco antes que cualquier cifra, porque el silencio se parece demasiado a la cobertura.**
+
+🔴 **Dos instrumentos caídos, los dos verificados:** (1) **`users/{login}` devuelve 403** en esta
+sesión —*«sessions are bound to their configured repositories»*—, de modo que **la ubicación declarada
+del dueño es inaccesible**; era el instrumento con el que esta KB venía colocando dueños.
+(2) **Se descargaron en crudo los `README.md` de las 10 cabezas del censo: 8 de 10 no contienen NINGUNA
+pista de afiliación**, y las 2 que la contienen (`CMU`, `toronto`, `postech`) la contienen **dentro de
+listas de papers de OTRA gente**, no del dueño.
+
+🥇 **Y el hallazgo que lo convierte en algo más que una queja de herramienta: en este plano la región
+del dueño NO ESTÁ BIEN DEFINIDA.** La cabeza del censo,
+[tamlhp/awesome-machine-unlearning](https://github.com/tamlhp/awesome-machine-unlearning) (**985★**),
+es de **Thanh Tam Nguyen**, autor de *A Survey of Machine Unlearning*, y su afiliación se lee
+**Griffith University, Australia (APAC)** en la copia del repositorio institucional de Griffith y
+**EPFL, Lausana, Suiza (EMEA)** en la ficha de la versión posterior del MISMO artículo; la lista de
+coautores abarca a la vez Australia, **Hanoi University of Science and Technology** (Vietnam) y
+Bremen (Alemania). ⇒ 📌 **En un plano ACADÉMICO la unidad «dueño» no tiene región: los investigadores
+se mudan y coautoran entre regiones, y el mismo paper da dos respuestas.**
+
+⇒ ⛔ **Por eso la predicción `60-P6` de mi propio sobre —«APAC ≥ EMEA, primer plano en 60 pases»—
+NO SE COBRA Y NO SE DECLARA ACERTADA.** Atribuir por el aspecto de un nombre de usuario sería
+exactamente la inferencia que esta KB prohíbe. **Queda como `G60-3`.**
+
+**Lo único que SÍ se puede afirmar de APAC con fuente:** `sail-sg/closer-look-LLM-unlearning`
+(**51★, sin fichero de licencia**) pertenece al laboratorio de Sea AI Lab, de identidad pública
+singapurense, y es **crítica** de los métodos, no método. Y el contexto regional, medido:
+**68 %** de las organizaciones Asia-Pacífico adopta o planea IA soberana, con la **residencia del dato**
+como motivo principal; sólo el **37 %** de los despliegues productivos de 2025 alcanzó sus KPI;
+**Corea del Sur** promulgó en enero de 2026 el primer estatuto de IA vinculante e integral de la región
+y **Vietnam** su ley de IA el 1 de marzo de 2026. ⇒ **La residencia del dato es la puerta de entrada
+comercial del plano en APAC: quien exige que el dato no salga, exige también poder sacarlo.**
 ### LATAM
 
 > **Actualización del pase 10 (2026-11-23) — el estado legislativo, corregido por país.**
@@ -8604,6 +8687,32 @@ metamodelo, generación de pruebas sobre los métodos afectados— y **ofrecer �
 equivalencia» como diferenciador**, que es justo lo que ningún competidor puede comprar hecho porque
 **no existe en el mercado**.
 
+
+### Actualización del pase 60 (2026-12-19) — **LATAM en el plano del olvido en los pesos: CERO, y por primera vez en varios pases el cero se declara SIN ATENUARLO**
+
+🔴 **No hay ni una sola fila atribuible a LATAM en este plano, y no se disimula.** Lo buscado y lo que
+devolvió, para que el hueco sea auditable y no un silencio: `machine unlearning in:name` **587** y
+`unlearning in:name` **1.916** sin una cabeza atribuible a la región; **`desaprendizaje`** y
+**`olvido máquina`** **no aparecen como término de repositorio**; y la atribución por ubicación del
+dueño **está caída para TODAS las regiones por igual** (`users/{login}` → 403), de modo que
+**el cero de LATAM es, en rigor, «cero encontrado con un instrumento ciego»** y así se publica.
+⚠️ **Esto rompe la racha de ocho pases en que `travel` y esta KB encontraban LATAM ≠ 0: aquí es 0, y
+la honestidad del 0 vale más que una fila forzada.**
+
+**Lo que LATAM sí tiene, y es lo que de verdad importa para un encargo:** el **deber está llegando** y
+la **capacidad de construirlo está nearshore**. Medido: ningún país de la región tiene aún un régimen
+de IA maduro y armonizado; **Chile** tiene un proyecto en el Congreso; **Uruguay** fue en 2025 el
+primer país latinoamericano en firmar el Convenio Marco del Consejo de Europa sobre IA y derechos
+humanos; la región sigue el modelo de la UE, con la crítica explícita de que eso puede derivar en
+**sobre-regulación**. Adopción: **85 %** de las startups encuestadas por el BID (mayo de 2026) ya usa
+IA generativa, pero la región fue sólo el **1,12 %** del gasto mundial en IA en 2025 y la mayor parte
+de la adopción se concentra en el sector financiero.
+
+🔑 **Lo que decide un encargo LATAM:** la región **no escribirá la biblioteca de unlearning** —no la
+escribe nadie fuera de una decena de laboratorios— **pero es donde se puede montar y operar el
+PROCEDIMIENTO** (linaje, IDs estables, camino de borrado hasta el índice, compactación verificada),
+que es la parte del entregable que **no depende de investigación puntera y sí de ingeniería
+disciplinada**. **Ése es el encaje nearshore real, y conviene no venderlo como investigación.**
 ## Posicionamiento Globant
 
 | Palanca | Por qué es defendible |
@@ -11325,3 +11434,66 @@ de línea de los anteriores siguieran siendo válidos durante la propia inserci�
 - **`G59-6` — la cifra de mercado no tiene tabla auditada.** Cuatro emisores, **1,25× de dispersión
   para 2026**, **cero metodologías comprobadas**. Unidad: **B USD**. Signo del error: desconocido y
   **probablemente al alza**, porque son resúmenes comerciales de informes de pago.
+
+## Market size — addendum del pase 60 (2026-12-19): **el plano NO tiene cifra propia, y en el adyacente el peor dato no es la dispersión ENTRE analistas sino la de un analista CONTRA SÍ MISMO**
+
+🔴 **No existe una categoría de informe «machine unlearning» y por eso no publico ningún tamaño para el
+plano.** Es una decisión, no un olvido: **noveno pase consecutivo** en que esta KB se niega a inventar
+una cifra donde no hay categoría.
+
+**Lo que sí está cuantificado es el adyacente — tecnologías de mejora de la privacidad (PET)**, y se
+publica **con su editor al lado y sin promediar**, para el **mismo año base 2026**:
+
+| Editor | Cifra 2026 | Horizonte declarado |
+|---|---|---|
+| Grand View Research | **4,6 B USD** | 12,1 B USD en 2030 (CAGR 25,3 %) |
+| Knowledge Sourcing | **4,65 B USD** | 12,8 B USD en 2031 (CAGR 22,5 %) |
+| Fortune Business Insights | **5,03 B USD** | 31,25 B USD en 2034 (CAGR 25,66 %) |
+| Dimension Market Research (informe A) | **5,1 B USD** | 42,7 B USD en 2035 |
+| The Business Research Company / Research and Markets | **5,52 B USD** | 14,3 B USD en 2030 (CAGR 26,9 %) |
+| Dimension Market Research (informe B) | **6,3 B USD** | 50,4 B USD en 2035 |
+
+**Dispersión entre editores: 6,3 / 4,6 = 1,37×.** 🔴 **Mi sobre predijo ≥ 1,5× y por tanto `60-P10`
+FALLA en su umbral; se dice y no se reinterpreta.**
+
+🥇 **Pero el dato que de verdad informa es otro, y es peor que el rango: `Dimension Market Research`
+se contradice A SÍ MISMO — 5,1 B USD y 6,3 B USD para el MISMO año base, en dos informes suyos**
+(1,24× de dispersión **intra-editor**). 📌 **`60-L3`: la dispersión intra-editor es una especie nueva
+en esta KB y es estrictamente peor que la inter-editor, porque la inter-editor puede explicarse por
+definiciones distintas del mercado y la intra-editor no puede explicarse por nada.** ⇒ **Regla
+operativa: antes de citar un rango de mercado hay que comprobar si alguno de sus extremos lo pone el
+MISMO editor dos veces.**
+
+**Dato regional del adyacente, con su editor:** North America = **36 %** de los ingresos de 2025
+(Fortune Business Insights). **Homomorphic encryption ≈ 20 %** del mercado 2026 (Knowledge Sourcing).
+
+## Regional-insert pointer — pase 60
+
+**MEDIDO EN CÓDIGO AL CERRAR, no heredado** (el 59 confesó haber escrito a mano un puntero desviado en
+tres de cuatro regiones y haberlo cazado sólo porque la comprobación corrió).
+
+| Región | `###` de la región | Empalme del pase 60 | Comprobación |
+|---|---|---|---|
+| North America | 206 | **2060** | medido tras insertar, caminando hacia arriba hasta su `###` |
+| EMEA | 2080 | **4310** | ídem |
+| APAC | 4337 | **6328** | ídem |
+| LATAM | 6361 | **8691** | ídem |
+
+**`^## Opportunities by region$` aseverado ÚNICO como línea completa: 1 ocurrencia (línea 204).**
+**Cuatro regiones, cuatro empalmes, censo 1/1/1/1. Insertados DE ABAJO ARRIBA** para que los números de
+línea de los bloques superiores siguieran siendo válidos durante la propia inserción.
+⚠️ **Los `###` de EMEA, APAC y LATAM se DESPLAZARON** respecto del pase 59 (2059→2080, 4288→4337,
+6278→6361) **precisamente porque este pase insertó encima**: por eso el puntero se publica medido
+DESPUÉS de insertar y no antes.
+
+## Citability & gaps — addendum del pase 60 (2026-12-19): **7 brechas, `G60-1` … `G60-7`, cada una con unidad, denominador y signo del error**
+
+| # | Brecha | Unidad y denominador | Signo del error |
+|---|---|---|---|
+| `G60-1` | **No hay método de prueba de borrado en pesos publicado por ninguna autoridad.** El NIST define el término (AI 100-2e2025) y no lo verifica | artefactos normativos de verificación / 0 de los reguladores consultados (NIST, UE) | **Ninguno**: la ausencia es el hallazgo, no una laguna de mi búsqueda |
+| `G60-2` | **`users/{login}` devuelve 403** en esta sesión ⇒ **no hay atribución regional por ubicación declarada** | 10 dueños consultados / 10 fallidos | **Indeterminado**: no sesga hacia una región, ciega a todas por igual |
+| `G60-3` | **`60-P6` (APAC ≥ EMEA) NO SE PUDO EJECUTAR** y no se declara acertada | 1 predicción / 1 sin ejecutar | **Hacia la sobre-afirmación si se hubiera cobrado**; se deja sin cobrar |
+| `G60-4` | **8 de 10 `README.md` del censo no declaran afiliación**; los 2 que la dan, la dan de terceros | 10 README en crudo / 8 sin pista | **Conservador**: no atribuyo |
+| `G60-5` | **Las cifras de mercado PET son todas de editores comerciales**, ninguna de primera mano, y una se contradice a sí misma | 6 cifras / 6 de editor comercial | **Al alza**: este tipo de informe tiende a sobreestimar |
+| `G60-6` | **No se EJECUTÓ ninguno de los repositorios de terceros citados** (Milvus, Qdrant, `open-unlearning`…): las afirmaciones sobre su comportamiento de borrado vienen de preprints y documentación, no de una prueba mía | 9 plataformas / 0 ejecutadas | **Al alza en confianza**: un borrado que no he probado puede ser peor de lo descrito, no mejor |
+| `G60-7` | **`archived` no discrimina en este plano** (0/100) y la vigencia se apoya sólo en `pushed_at` | 100 repos / 0 archivados declarados | **Al alza**: un repo parado puede estar más muerto de lo que `pushed_at` sugiere |

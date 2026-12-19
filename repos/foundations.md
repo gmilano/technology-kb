@@ -3968,3 +3968,79 @@ se ejecuta cualquier receta en un build real**.
 CATÁLOGO no.* Un estudio puede construir sobre `openrewrite/rewrite` (Apache-2.0) y **escribir sus
 propias recetas**; lo que no puede es **facturar la ejecución del catálogo de Moderne**, ni asumir que
 los plugins de build vienen con permiso explícito, **porque no declaran ninguno**.
+
+## Pase 60 (2026-12-19) — **el sustrato del olvido en los pesos: 9 filas reales, y la trampa de licencia la ponen DOS piezas de 17.000★ y 24.000★ que GitHub marca `NOASSERTION`**
+
+**El cimiento de este plano NO lo pone nada del plano.** Lo que un equipo ya opera cuando llega la
+petición de supresión es **el almacén vectorial, el registro de modelos y la biblioteca de privacidad**
+— y ahí es donde está la licencia que decide el encargo.
+
+| Pieza | Repo | Licencia | ★ | `archived` | `pushed_at` | Papel en el borrado |
+|---|---|---|---|---|---|---|
+| Milvus | [milvus-io/milvus](https://github.com/milvus-io/milvus) | Apache-2.0 | **46.910** | false | 2026-12-19 | Almacén vectorial: borrado del índice, la capa donde de verdad se ejecuta la supresión |
+| Qdrant | [qdrant/qdrant](https://github.com/qdrant/qdrant) | Apache-2.0 | **36.096** | false | 2026-12-19 | Ídem, con filtrado por *payload* para localizar al titular |
+| Chroma | [chroma-core/chroma](https://github.com/chroma-core/chroma) | Apache-2.0 | **29.911** | false | 2026-12-18 | Índice embebido: el que más aparece en pilotos de RAG |
+| MLflow | [mlflow/mlflow](https://github.com/mlflow/mlflow) | Apache-2.0 | **29.298** | false | 2026-12-19 | Registro de modelos y linaje: **sin él no se sabe QUÉ modelo vio el dato** |
+| pgvector | [pgvector/pgvector](https://github.com/pgvector/pgvector) | 🔴 **NOASSERTION** | **24.065** | false | 2026-12-19 | Vector dentro de Postgres: el borrado es un `DELETE` transaccional |
+| Weaviate | [weaviate/weaviate](https://github.com/weaviate/weaviate) | 🔴 **NOASSERTION** | **17.002** | false | 2026-12-19 | Almacén vectorial con esquema |
+| Kubeflow | [kubeflow/kubeflow](https://github.com/kubeflow/kubeflow) | Apache-2.0 | **16.009** | false | 2026-09-30 | Donde corre el reentrenamiento si el borrado exacto obliga a repetirlo |
+| OpenSearch | [opensearch-project/OpenSearch](https://github.com/opensearch-project/OpenSearch) | Apache-2.0 | **14.167** | false | 2026-12-18 | Búsqueda híbrida: el mismo dato, otra copia que también hay que borrar |
+| Opacus | [meta-pytorch/opacus](https://github.com/meta-pytorch/opacus) | Apache-2.0 | **1.977** | false | 2026-09-24 | Entrenamiento con privacidad diferencial: **la alternativa PREVENTIVA al borrado posterior** |
+
+### 🔴 Las dos `NOASSERTION` del sustrato, abiertas y clasificadas — **y no son la misma especie**
+
+**`weaviate/weaviate` (17.002★) — el fichero de licencia es un ENRUTADOR, no una licencia.** 789 B /
+**117 palabras normalizadas**, y abre literalmente con *«Source code in this repository is variously
+licensed under the BSD-3-Clause License, or the Weaviate License»* seguido de un **mapa de rutas**.
+**Cero verbos imperativos** (`must`/`cannot`/`may not`/`shall not` = 0) ⇒ **la prueba del VERBO da
+NEGATIVO y aun así la concesión está recortada**, porque parte del árbol es licencia propietaria.
+⇒ 🔑 **Para Globant: un fork de Weaviate obliga a auditar POR DIRECTORIO antes de prometer nada.**
+
+**`pgvector/pgvector` (24.065★) — falso positivo puro.** 1.104 B / **162 palabras**, y es la
+**licencia de PostgreSQL** íntegra (`Portions Copyright (c) 1996-2026, PostgreSQL Global Development
+Group`), permisiva de cabo a rabo. **`NOASSERTION` aquí no señala ningún recorte: señala que el
+detector de GitHub no tiene esa licencia en su tabla.**
+
+📌 **`60-L1`: `NOASSERTION` no es una clase, son al menos CUATRO.** (1) concesión recortada por verbo
+imperativo (`opensourcepos`, `retail` 62) · (2) petición cortés que **no** recorta (`LetsFG`,
+`travel` 80) · (3) **licencia canónica + EXCLUSIÓN POR LISTA DE FICHEROS** (nuevo, abajo) ·
+(4) **licencia enrutadora o licencia válida fuera de la tabla del detector** (nuevo: Weaviate,
+pgvector). **La prueba del verbo que fijó `travel` sólo discrimina (1) de (2) y da FALSO NEGATIVO en
+(3) y (4).**
+
+### 🥇 La tercera especie, medida en un repo del propio plano
+
+[dTsitsigkos/Amnesia](https://github.com/dTsitsigkos/Amnesia) (**176★**, `NOASSERTION`, *push*
+2025-12-25) —anonimizador de datos del ATHENA Research Center— lleva una **BSD-3-Clause canónica**
+y, al pie, esto:
+
+> `THIS LICENSE IS VALID FOR ALL SOFTWARE FILES EXCEPT FOR 4 FILES:` … `WHICH HAVE ADDITIONAL LICENSE
+> RESTRICTIONS FROM http://www.apache.org/licenses/LICENSE-2.0`
+
+**Verbos imperativos: `must` ×2 y `SHALL` ×1 — exactamente los de la propia BSD-3, ninguno añadido.**
+⇒ **El discriminador no es el verbo: es la presencia de una ENUMERACIÓN DE RUTAS.** Y es operativo,
+porque un fork que borre esos cuatro `.java` queda BSD-3 limpio.
+
+### 📏 Las constantes de palabras, re-medidas — y **el número de `travel` y el mío NO son comparables**
+
+Normalizador publicado **en código**, no descrito en prosa:
+`grep -vi '^copyright' | grep -vi '^all rights' | tr -s '[:space:]' '\n' | grep -c .`
+
+| Licencia | Ficheros | Tamaño crudo | Palabras (normalizador crudo) | Palabras (excluyendo título y copyright) |
+|---|---|---|---|---|
+| MIT | 4 | 1.063 · 1.068 · 1.070 · 1.115 B | 168 · 169 · 169 · **175** | **162 · 162 · 162 · 162** |
+| BSD-3-Clause | 1 | 1.447 B | 217 | **208** |
+| BSD-3 + exclusión (`Amnesia`) | 1 | 1.871 B | 253 | **243** |
+| Apache-2.0 | 3 | 10.241 · 11.357 · 12.551 B | 1.579 · 1.581 · **1.753** | — |
+
+🔑 **MIT = 162 palabras en 4 de 4, sobre cuatro tamaños crudos distintos.** Y el *spread* de 7 del
+split crudo (168→175) **es exactamente la longitud del nombre del titular**: `tamlhp` (1 token) frente
+a `Data Privacy and Trustworthy Machine Learning Research Lab` (8 tokens).
+📌 **`60-L2`: `travel` 80 publicó «MIT = 165» sin publicar su CONJUNTO DE EXCLUSIÓN, y por eso su 165
+y mi 162 no se pueden reconciliar ni refutar. La constante es propiedad del TRÍO (licencia,
+normalizador, conjunto de exclusión) — y el conjunto de exclusión hay que PUBLICARLO, no describirlo.**
+🔴 **Y la constante NO identifica la licencia: `pgvector` da 162, el MISMO número que MIT, con la
+licencia de PostgreSQL.** Sirve para detectar desviación dentro de una licencia ya conocida; **no para
+averiguar cuál es.**
+✅ **Apache-2.0 reproduce EXACTAMENTE dos valores de `travel` 80 (1.579 y 1.581) en otra industria y
+otra sesión**, y añade un tercero (1.753, `tensorflow/privacy`) ⇒ **sigue sin tener constante.**

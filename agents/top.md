@@ -2877,3 +2877,51 @@ cuatro sin contar OpenHands.
 colecciones de reglas de prompt** (`ciembor/agent-rules-books`, 3.527★, es la primera por estrellas
 de la primera consulta y **no tiene nada que ver con refactorizar**). **El censo de este plano por la
 palabra «agent» NO MIDE AGENTES.**
+
+## Pase 60 (2026-12-19) — **el plano del OLVIDO EN LOS PESOS: 10 filas reales, CERO bucles de decisión, y la cabeza del censo es una lista de enlaces**
+
+**Pregunta de cliente que define el plano:** *«afinaste un modelo con nuestros datos; un titular ejerce
+su derecho de supresión — bórralo de los PESOS, no del dataset, y PRUÉBAME que se fue».*
+
+**Censo, con la consulta literal al lado (obligación 59):** `machine unlearning in:name` → **587**
+repositorios · `unlearning in:name` → **1.916** (sin filtrar, obligación 66: el estrecho es el
+**30,6 %** del ancho) · `unlearn in:name` → **2.328** · `llm unlearning in:name` → **137** ·
+`federated unlearning in:name` → **121** · `membership inference in:name` → **291** (la mitad
+verificadora) · `differential privacy in:name` → **1.058** · `right to erasure in:name` → **5**.
+
+### Las 10 filas reales — y **ninguna es un agente**
+
+| Pieza | Repo | Licencia | ★ | `archived` | `pushed_at` | Qué es |
+|---|---|---|---|---|---|---|
+| OpenUnlearning | [locuslab/open-unlearning](https://github.com/locuslab/open-unlearning) | MIT | **637** | false | **2026-12-13** | Marco de métodos + evaluación de unlearning para LLM. **La única pieza del plano viva esta semana** |
+| Privacy Meter | [privacytrustlab/ml_privacy_meter](https://github.com/privacytrustlab/ml_privacy_meter) | MIT | **731** | false | 2025-04-26 | Auditor de fuga por inferencia de pertenencia: **la mitad que PRUEBA**, no la que borra |
+| Starting kit NeurIPS'23 | [unlearning-challenge/starting-kit](https://github.com/unlearning-challenge/starting-kit) | Apache-2.0 | **371** | false | **2023-09-02** | Kit del concurso de unlearning. 🔴 **Sin un commit en 3 años y SIN marcar `archived`** |
+| SISA | [cleverhans-lab/machine-unlearning](https://github.com/cleverhans-lab/machine-unlearning) | MIT | **203** | false | 2023-09-22 | La implementación de referencia del borrado exacto por particiones |
+| LLM Unlearn | [kevinyaobytedance/llm_unlearn](https://github.com/kevinyaobytedance/llm_unlearn) | MIT | **190** | false | 2023-10-20 | Unlearning en LLM. ⚠️ **Copyright de `Bytedance Inc.` dentro de un repo de cuenta PERSONAL** |
+| SalUn | [OPTML-Group/Unlearn-Saliency](https://github.com/OPTML-Group/Unlearn-Saliency) | MIT | **153** | false | 2026-02-28 | Unlearning guiado por saliencia de pesos (ICLR'24) |
+| Unlearn-Sparse | [OPTML-Group/Unlearn-Sparse](https://github.com/OPTML-Group/Unlearn-Sparse) | MIT | **91** | false | 2026-06-28 | La esparsidad del modelo simplifica el unlearning (NeurIPS'23) |
+| Closer look | [sail-sg/closer-look-LLM-unlearning](https://github.com/sail-sg/closer-look-LLM-unlearning) | **NONE** | **51** | false | 2024-12-04 | Crítica empírica de los métodos de unlearning en LLM |
+| Unlearn-Simple | [OPTML-Group/Unlearn-Simple](https://github.com/OPTML-Group/Unlearn-Simple) | MIT | **47** | false | 2025-10-03 | Línea base simple contra los métodos complejos |
+| TOFU | [locuslab/tofu](https://github.com/locuslab/tofu) | MIT | **30** | false | 2025-02-25 | *Benchmark* de olvido ficticio: el más citado del plano, **30★** |
+
+🔴 **CERO de las diez tiene bucle de decisión.** Son bibliotecas por lotes y *benchmarks*: el plano
+**no tiene capa agéntica**, y decirlo con las diez filas delante vale más que inventarle una.
+
+### 🥇 La cabeza del censo pre-declarado **no es software**
+
+`machine unlearning in:name` ordenado por ★ da en los dos primeros puestos
+[tamlhp/awesome-machine-unlearning](https://github.com/tamlhp/awesome-machine-unlearning) (**985★**,
+MIT, `User`, vivo 2026-12-08) y
+[jjbrophy47/machine_unlearning](https://github.com/jjbrophy47/machine_unlearning) (**971★**,
+**sin fichero de licencia**, `User`, 2025-08-29): **1.956★ de los 2.478★ del top-10, es decir el
+78,9 %, son DOS LISTAS DE ENLACES.** El primer artefacto ejecutable del censo estrecho aparece en el
+puesto **3** con **203★**.
+
+### 🔴 Salud del plano, medida sobre los **100 primeros** y no sobre diez
+
+| Métrica | Valor | Lectura |
+|---|---|---|
+| Sin fichero de licencia | **68 / 100** | Globant **no puede construir sobre dos tercios del plano** |
+| Dueño de clase `User` | **91 / 100** | Lo escribe el individuo, no la empresa |
+| Sin *push* en más de un año | **65 / 100** | Dos tercios del plano están parados |
+| `archived = true` | **0 / 100** | 🔴 **`archived` NO SIRVE aquí: 65 repos parados y ninguno se declara muerto** ⇒ la obligación 71 se paga con `pushed_at`, que es el único campo que discrimina |

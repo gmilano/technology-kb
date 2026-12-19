@@ -1,0 +1,119 @@
+{
+  "pase": 60,
+  "industria": "technology",
+  "fecha": "2026-12-19",
+  "plano": "el olvido en los pesos (machine unlearning) y su mitad verificadora",
+  "idioma_medido_en_el_repo": "castellano",
+  "sobre_sellado": {
+    "fichero": "compose/predicciones_pase60.md",
+    "bytes": 8157,
+    "sha256_12": "8a7ca2bea08b",
+    "sellado_utc": "2026-12-19T19:38:36Z",
+    "lleva_frontmatter": true,
+    "sellado_antes_de_la_primera_busqueda_y_de_la_primera_llamada_api": true
+  },
+  "censo_in_name": {
+    "unlearn in:name": 2328,
+    "unlearning in:name": 1916,
+    "differential privacy in:name": 1058,
+    "amnesia in:name": 1121,
+    "data deletion in:name": 979,
+    "forgetting in:name": 855,
+    "machine unlearning in:name": 587,
+    "membership inference in:name": 291,
+    "model editing in:name": 137,
+    "llm unlearning in:name": 137,
+    "federated unlearning in:name": 121,
+    "knowledge editing in:name": 91,
+    "unlearning evaluation in:name": 19,
+    "unlearning benchmark in:name": 7,
+    "right to erasure in:name": 5,
+    "tofu unlearning in:name": 4,
+    "muse unlearning in:name": 0
+  },
+  "contaminacion_in_name_por_nombre_de_duenno": {
+    "metodo": "100 primeros por estrellas; cuenta los que NO llevan el termino en .name",
+    "unlearning in:name": {"muestra": 100, "solo_duenno": 9},
+    "machine unlearning in:name": {"muestra": 100, "solo_duenno": 0},
+    "membership inference in:name": {"muestra": 100, "solo_duenno": 0},
+    "differential privacy in:name": {"muestra": 100, "solo_duenno": 0},
+    "ley_60_L4": "contamina solo los censos de UN TOKEN: un login no puede contener un espacio",
+    "controles_inventados": {"locuslab in:name": 81, "Deep-unlearning in:name": 34}
+  },
+  "salud_del_censo_estrecho_100_primeros": {
+    "muestra": 100,
+    "sin_fichero_de_licencia": 68,
+    "duenno_organization": 9,
+    "duenno_user": 91,
+    "sin_push_en_mas_de_un_anno": 65,
+    "archived_true": 0,
+    "lectura": "archived NO discrimina en este plano; pushed_at es el unico campo que separa"
+  },
+  "constantes_de_palabras": {
+    "normalizador": "excluye lineas que empiezan por 'copyright' o 'all rights'; split por espacios",
+    "conjunto_de_exclusion_publicado_en_codigo": true,
+    "MIT": {"ficheros": 4, "crudo": [168, 169, 169, 175], "normalizado": [162, 162, 162, 162],
+            "tamanos_crudos_bytes": [1063, 1068, 1070, 1115]},
+    "BSD-3-Clause": {"ficheros": 1, "crudo": 217, "normalizado": 208},
+    "BSD-3-mas-exclusion-Amnesia": {"crudo": 253, "normalizado": 243, "delta_vs_BSD3": 35},
+    "Apache-2.0": {"ficheros": 3, "crudo": [1579, 1581, 1753], "sin_constante": true,
+                   "reproduce_valores_de_travel_80": [1579, 1581]},
+    "cota": "162 colisiona entre MIT y la licencia de PostgreSQL (pgvector): la constante NO identifica la licencia"
+  },
+  "noassertion_cuatro_especies": {
+    "1_concesion_recortada": "opensourcepos (retail 62)",
+    "2_peticion_cortes": "LetsFG (travel 80)",
+    "3_exclusion_por_lista_de_rutas": "dTsitsigkos/Amnesia (176 estrellas, BSD-3 + 4 ficheros .java excluidos)",
+    "4_enrutadora_o_fuera_de_tabla": ["weaviate/weaviate (17002)", "pgvector/pgvector (24065)"],
+    "la_prueba_del_verbo_da_falso_negativo_en": ["3", "4"]
+  },
+  "heads_verificadas": {
+    "facebookresearch/opacus": "df040e4a1594",
+    "meta-pytorch/opacus": "df040e4a1594",
+    "mismo_repositorio": true,
+    "tamlhp/awesome-machine-unlearning": "446092d5362f",
+    "Simon007-heiyewuxing/awesome-machine-unlearning": "4ea021baa9f1",
+    "homonimo_no_renombrado": true,
+    "correccion_obligacion_69": "un fallo de search/repositories tiene >=2 causas; la HEAD las separa, no el codigo de error"
+  },
+  "mercado_PET_2026_por_editor_usd_b": {
+    "Grand View Research": 4.6,
+    "Knowledge Sourcing": 4.65,
+    "Fortune Business Insights": 5.03,
+    "Dimension Market Research (informe A)": 5.1,
+    "The Business Research Company / Research and Markets": 5.52,
+    "Dimension Market Research (informe B)": 6.3,
+    "dispersion_inter_editor": 1.37,
+    "dispersion_intra_editor_Dimension": 1.24,
+    "plano_propio_tiene_cifra": false
+  },
+  "regiones": {
+    "North America": "pone el definidor (NIST AI 100-2e2025, sin metodo de prueba) y el codigo; sin ley federal => producto, no cumplimiento",
+    "EMEA": "unica con el deber (art. 17 RGPD) y sin pieza propia que borre; 117x entre el nombre del deber y el de la tecnica",
+    "APAC": "NO MEDIBLE: users/{login} 403, 8/10 README sin afiliacion, y la region del duenno academico no esta definida",
+    "LATAM": "CERO atribuible, declarado sin atenuar; rompe la racha de ocho pases con LATAM != 0"
+  },
+  "marcador_del_sobre": {
+    "aciertos": 6, "parciales": 2, "fallos_declarados": 1, "no_ejecutables": 1,
+    "restriccion_de_orden": "ACIERTO: 1058 > 587 > 291 > 5; rompe la racha de dos fallos (58 y 59)",
+    "fallo_que_mas_ensenna": "60-P7: predije LATAM != 0 por inercia de ocho pases de flota, y era 0"
+  },
+  "serie_de_ruido": {
+    "valor_heredado_en_rotation_json": 241,
+    "valor_real_al_abrir": 263,
+    "gastados_en_este_pase": [264, 265, 266, 267, 268],
+    "valor_escrito_en_rotation_json": 268,
+    "noise_series_next": "400, INTACTO"
+  },
+  "gate": {
+    "fichero": "compose/pase60_olvido_en_los_pesos_gate.py",
+    "test": "compose/pase60_olvido_en_los_pesos_gate_test.py",
+    "comprobaciones": 22,
+    "resultado": "22/22 OK",
+    "ejecutado": true
+  },
+  "deudas": {
+    "codigo_de_terceros_ejecutado": 0,
+    "acciones_hacia_fuera": {"issues": 0, "pr": 0, "comentarios": 0, "pases_consecutivos": 37}
+  }
+}

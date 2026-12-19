@@ -4,6 +4,75 @@ region: Global
 updated: 2026-12-19
 ---
 
+## 2026-12-19 (pase 60) — **el censo del plano da 587 bajo el término del campo y 1.916 bajo su raíz: factor 3,3× — y el que decide no es el tamaño, es que el estrecho NO CONTIENE la única pieza viva**
+
+**Consultas literales y sus cifras (obligación 59), medidas en esta sesión:**
+
+| Consulta literal | Total | Nota |
+|---|---|---|
+| `unlearn in:name` | **2.328** | la raíz más ancha |
+| `unlearning in:name` | **1.916** | 🔴 **9 % de contaminación por nombre de DUEÑO** en los 100 primeros |
+| `differential privacy in:name` | **1.058** | la alternativa preventiva, y **la más poblada del plano** |
+| `amnesia in:name` | **1.121** | ★ mina #264, abajo |
+| `data deletion in:name` | **979** | borrado de datos, no de pesos |
+| `forgetting in:name` | **855** | ★ mina #265, abajo |
+| `machine unlearning in:name` | **587** | el censo pre-declarado |
+| `membership inference in:name` | **291** | **la mitad verificadora** |
+| `model editing in:name` | **137** | plano vecino: editar en vez de borrar |
+| `llm unlearning in:name` | **137** | |
+| `federated unlearning in:name` | **121** | |
+| `knowledge editing in:name` | **91** | |
+| `unlearning evaluation in:name` | **19** | |
+| `unlearning benchmark in:name` | **7** | |
+| `right to erasure in:name` | **5** | 🔴 **el NOMBRE JURÍDICO del deber, y vale 5** |
+| `tofu unlearning in:name` | **4** | |
+| `muse unlearning in:name` | **0** | |
+
+✅ **RESTRICCIÓN DE ORDEN DEL SOBRE — ACIERTO LIMPIO, y rompe una racha de dos fallos.**
+Predicho **`differential privacy` > `machine unlearning` > `membership inference` > `right to erasure`**;
+medido **1.058 > 587 > 291 > 5**. 📌 **Tras el fallo del 58 y el del 59, el orden vuelve a aguantar —
+y aguanta en un plano ELEGIDO POR MÍ, no heredado.**
+
+🥇 **El cociente que de verdad informa no es 1.916/587 = 3,3×, es 5.** `right to erasure in:name` = **5**
+frente a `machine unlearning in:name` = **587**: **factor 117×** entre **el nombre del DEBER** y el
+nombre de la **TÉCNICA**. ⇒ **Nadie nombra su repositorio por la obligación legal que lo motiva.**
+(Obligación 57, *¿lo fabricó mi instrumento?*: **no** — `right to erasure` es un término de tres
+palabras, por tanto **inmune** a la contaminación por dueño que se mide arriba, y su cifra es limpia.)
+
+### ★ Serie de ruido del pase — **#264 a #268**, y una de las minas es del propio GitHub
+
+★★★ **#264 `amnesia` = 1.121, y la cabeza son DOS VIDEOJUEGOS DE TERROR.**
+[FrictionalGames/AmnesiaTheDarkDescent](https://github.com/FrictionalGames/AmnesiaTheDarkDescent)
+(**3.683★**) y `AmnesiaAMachineForPigs` (**1.463★**) suman **5.146★** sin tocar el plano; siguen
+`Social-Amnesia` (804★, borra tus posts: borrado de DATOS, no de pesos), `meh/amnesia` (706★, envoltorio
+de Mnesia en Elixir), `Amnesiac` (462★, marco de post-explotación) y una *middleware* de Sinatra.
+**0 de 8 son olvido en pesos.** ⚠️ **La única semánticamente cercana es `dTsitsigkos/Amnesia` (176★),
+y es un ANONIMIZADOR** — vecino del plano, no del plano. **BARRADA.**
+
+★★★ **#265 `forgetting` = 855, y es una mina SEMÁNTICA, no de subcadena.** Atribuidos los 10 primeros:
+**8 son «olvido catastrófico» / aprendizaje continuo**, que es **otro campo que comparte la palabra**
+(`FewShotWithoutForgetting` 522★, `example_forgetting` 180★, `forgetting-aware-vlm` 179★,
+`forgetting-transformer` 156★ —¡una ARQUITECTURA, por la puerta de olvido!—,
+`Overcoming-Catastrophic-forgetting` 151★, `LearningWithoutForgetting` 87★ y su port 83★,
+`goodfeli/forgetting` 68★). **1 es mixta** (`Awesome-Forgetting-in-Deep-Learning` 371★, que cubre los
+dos campos) y **1 SÍ es del plano**: `AdityaGolatkar/SelectiveForgetting` (**63★**), el código del
+paper fundacional *«Eternal Sunshine of the Spotless Net»*.
+🔴 **La paradoja que la hace peligrosa: el término es 80 % ruido Y ADEMÁS es el único sitio donde
+aparece una pieza fundacional real. Barrarlo pierde señal; usarlo mete ocho impostores.**
+**Único discriminador: co-ocurrencia con `unlearning|erasure|deletion`.**
+
+★★ **#266 `unlearning` = 1.916 — la mina la pone el MOTOR DE BÚSQUEDA.** 9 de los 100 primeros casan
+sólo por el login del dueño (`Deep-unlearning/*`: ASR y TTS). **Medido con control en
+`agents/trending.md` de este mismo pase.**
+
+★ **#267 `locuslab` = 81 y #268 `Deep-unlearning` = 34 — controles INVENTADOS POR MÍ para probar el
+defecto de `in:name`, publicados como controles y no como hallazgos.**
+
+🔴 **CONTADOR DE RUIDO: `rotation.json` decía `technology` = 241 y era falso por CUARTO pase seguido.**
+El 58 midió **#254** y gastó **#255–#260**; el 59 gastó **#261–#263**; **este pase gasta #264–#268 y
+ESCRIBE 268 en `rotation.json`.** `noise_series_next` = 400 **se deja INTACTO**.
+
+
 ## 2026-12-19 (pase 59) — **`spoon in:name` da 26.406 y la cabeza es el repositorio-TUTORIAL DE GITHUB: el peor homónimo del plano lo pone la propia plataforma que lo mide**
 
 **Censo del plano, cada cifra con su cadena de consulta literal** (obligación 59; los cocientes se

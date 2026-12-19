@@ -4,6 +4,53 @@ region: Global
 updated: 2026-12-19
 ---
 
+## 2026-12-19 (pase 60) — **`in:name` NO filtra por nombre de repositorio sino por `owner/repo`: 60 pases de censos de esta KB llevan dentro los repos de cualquier dueño cuyo login contenga el término, y el defecto sólo muerde a los censos DE UN SOLO TOKEN**
+
+**El hallazgo de la semana no está en el plano, está en el INSTRUMENTO con el que esta KB lleva 60
+pases midiendo planos**, y se publica con control y denominador.
+
+🔴 **La prueba, reproducible en dos consultas:** `locuslab in:name` → **81 repositorios**, encabezados
+por [locuslab/TCN](https://github.com/locuslab/TCN) (**4.583★**), **cuyo nombre de repositorio no
+contiene «locuslab» por ninguna parte**. El término casó contra el **dueño**. Control del mismo signo:
+`Deep-unlearning in:name` → **34**, y `user:Deep-unlearning` devuelve esos mismos repos
+(`smol-audio` 424★, `nano-cohere-transcribe` 46★, `Finetune-Voxtral-ASR` 39★…), **todos de
+reconocimiento de voz y ninguno del plano**.
+
+📊 **Contaminación MEDIDA sobre los 100 primeros de cada censo**, contando cuántos casan **sólo** por
+el dueño:
+
+| Consulta literal | Total | Muestra | Casan sólo por dueño | % |
+|---|---|---|---|---|
+| `unlearning in:name` | **1.916** | 100 | **9** | **9,0 %** |
+| `machine unlearning in:name` | **587** | 100 | **0** | **0 %** |
+| `membership inference in:name` | **291** | 100 | **0** | **0 %** |
+| `differential privacy in:name` | **1.058** | 100 | **0** | **0 %** |
+
+📌 **Y de ahí sale la ley, que es falsable y barata de comprobar: `in:name` contamina SÓLO los censos
+de UN SOLO TOKEN, porque un login de dueño no puede contener un espacio.** Los censos de dos o más
+palabras de esta KB están **protegidos por construcción**; los de un token —`spoon` (26.406, pase 59),
+`opencl` (66.405, pase 58), `cuda`, `qwac`, `etias`— **están expuestos y hay que auditarlos
+comprobando que el segmento `.name` contiene el término**, porque **GitHub no ofrece un calificador
+«sólo nombre de repositorio»**.
+
+🥇 **Y el mismo ensanchamiento de UN TOKEN refutó mi propia conclusión del plano.** El censo
+pre-declarado `machine unlearning in:name` (587) **no contiene** la única pieza viva del plano:
+[locuslab/open-unlearning](https://github.com/locuslab/open-unlearning) (**637★**, MIT,
+`Organization`, *push* **2026-12-13**) sólo aparece bajo `unlearning in:name`. ⇒ **El censo estrecho
+fabricaba la conclusión «este plano no tiene biblioteca ejecutable», y la fabricaba mi instrumento.**
+**Las implementaciones se llaman como el MÉTODO (`Unlearn-Saliency`, `Unlearn-Sparse`,
+`Unlearn-Simple`), no como el CAMPO** — por eso el censo del campo no las ve.
+
+🔴 **Tercer hecho del instrumento, y corrige la obligación 69.** La búsqueda de
+`repo:Simon007-heiyewuxing/awesome-machine-unlearning` —un homónimo con el título IDÉNTICO al de la
+cabeza— **no devuelve nada**, y sin embargo `git ls-remote` le da `HEAD` **`4ea021baa9f1`** frente a
+**`446092d5362f`** de `tamlhp`. ⇒ **Un fallo de `search/repositories` tiene AL MENOS DOS causas:
+renombrado (misma `HEAD`) y homónimo no indexado (`HEAD` distinta), y lo que las separa es comparar la
+`HEAD`, no el código de error.** Caso de renombrado del mismo pase, con las dos `HEAD` medidas:
+`facebookresearch/opacus` y `meta-pytorch/opacus` dan **ambas `df040e4a1594`** ⇒ **el mismo
+repositorio** (1.977★, Apache-2.0, vivo 2026-09-24).
+
+
 ## 2026-12-19 (pase 59) — **el motor es Apache-2.0 y la receta que cobra el encargo NO lo es: la ASF la clasifica como Category X y Spring Tools 5.0 retiró por ella el soporte de actualización de Spring**
 
 **Lo nuevo de esta semana en la capa agéntica del plano de la reescritura determinista**, y lo

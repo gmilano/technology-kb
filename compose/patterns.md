@@ -6715,3 +6715,76 @@ Un proyecto honestamente permisivo tiene UNO.**
 jurídicamente— sino **nombrar el artefacto y su licencia**. La frase que se puede firmar es:
 *«construimos sobre el motor Apache-2.0 y escribimos las recetas, que quedan en tu repositorio»*.
 **La que no se puede firmar es «aplicamos el catálogo de recetas estándar».**
+
+## Receta 139 — **Entregar «derecho al olvido» sobre un sistema RAG sin prometer lo que nadie puede probar**
+
+**Cuándo:** el cliente tiene un RAG en producción y recibe una solicitud de supresión del art. 17 RGPD.
+**Lo que NO se promete:** borrado de los pesos del modelo base. **Lo que SÍ se entrega:** supresión
+demostrable de toda copia recuperable, con el alcance escrito.
+
+1. **Linaje primero, borrado después.** Guardar `document_id` + `chunk_id` estables **junto a cada
+   vector** en el índice ([qdrant/qdrant](https://github.com/qdrant/qdrant) por *payload*,
+   [milvus-io/milvus](https://github.com/milvus-io/milvus) por campo escalar, o una columna en
+   [pgvector/pgvector](https://github.com/pgvector/pgvector)). **Sin esto no hay forma de localizar al
+   titular y el resto de la receta no se puede ejecutar.**
+2. **Registrar qué modelo e índice vieron el dato** con [mlflow/mlflow](https://github.com/mlflow/mlflow)
+   (Apache-2.0). ⚠️ **MLflow da linaje, NO propaga borrados**: su propio material de gobernanza de RAG
+   recomienda fijar un **SLA de propagación**, lo que equivale a decir que la propagación la pones tú.
+3. **Borrar en el origen, luego en el índice, luego FORZAR la compactación.** 🔴 **Este paso es el que
+   separa un entregable de una captura de pantalla:** en HNSW el *soft-delete* **deja el vector
+   reconstruible en la capa de almacenamiento** (*Ghost Vectors*, arXiv 2606.18497). Con `pgvector` el
+   equivalente es `DELETE` + `VACUUM`, que hereda las garantías transaccionales de Postgres — **la única
+   pila de la tabla donde el borrado se apoya en un motor maduro y no en una API de índice.**
+4. **Declarar las copias de respaldo DENTRO del alcance** y darles un plazo. Un borrado que no las
+   alcanza es incompleto y el cliente lo descubrirá en la primera auditoría.
+5. **Auditar la licencia ANTES de elegir el almacén.** `weaviate/weaviate` es `NOASSERTION` porque su
+   licencia **enruta entre BSD-3 y una licencia propietaria según el directorio**; `pgvector` es
+   `NOASSERTION` **y es enteramente permisivo**. **El campo de GitHub es el mismo y la consecuencia es
+   opuesta: hay que abrir el fichero.**
+6. **Escribir en el contrato lo que la prueba cubre**: «supresión de toda copia recuperable por consulta,
+   verificada por reindexación y compactación», **no** «eliminación del modelo».
+
+## Receta 140 — **Decidir en una tarde si un plano tiene de verdad biblioteca ejecutable, sin que el censo te engañe**
+
+**El error que esta receta evita es uno que cometí en este mismo pase y que detecté yo solo.**
+
+1. **Censar el campo Y su raíz.** `machine unlearning in:name` → **587**; `unlearning in:name` →
+   **1.916**. **Si el estrecho es menos de la mitad del ancho, el estrecho está perdiendo piezas.**
+2. **Medir la contaminación por dueño antes de creerse el ancho.** `in:name` casa contra `owner/repo`:
+   ```bash
+   gh api -X GET search/repositories -f q='TERMINO in:name' -f sort=stars -f per_page=100 \
+     --jq '[.items[]|{n:(.name|ascii_downcase)}]|[.[]|select((.n|test("TERMINO"))|not)]|length'
+   ```
+   **Medido: 9/100 para `unlearning`, 0/100 para los tres términos multi-palabra.**
+   📌 **Regla: un token → audita; dos o más palabras → exento, porque un login no lleva espacios.**
+3. **Ordenar por ★ y leer el TIPO de los dos primeros.** Si son *awesome-lists*, el plano es académico:
+   aquí las dos primeras suman **1.956★ de 2.478★ = 78,9 %** del top-10.
+4. **Buscar la implementación por el nombre del MÉTODO, no del CAMPO.** `Unlearn-Saliency` (153★),
+   `Unlearn-Sparse` (91★) y `Unlearn-Simple` (47★) **no aparecen** en el censo del campo.
+5. **Filtrar por vigencia con `pushed_at`, nunca con `archived`.** En este plano: **0/100 archivados y
+   65/100 sin *push* en más de un año.**
+6. **Antes de citar un slug, comparar `HEAD`.** Mismo `HEAD` ⇒ renombrado (`facebookresearch/opacus` =
+   `meta-pytorch/opacus` = `df040e4a1594`). **`HEAD` distinta ⇒ homónimo** (`Simon007-heiyewuxing/…` =
+   `4ea021baa9f1` frente a `tamlhp/…` = `446092d5362f`).
+
+## Patrón 59 — **Qué pasa cuando el DEBER y la TÉCNICA viven en vocabularios que no se tocan**
+
+**La observación, con su medida:** `right to erasure in:name` = **5** repositorios; `machine unlearning
+in:name` = **587**. **Factor 117× entre el nombre del deber y el nombre de la técnica que lo cumpliría.**
+
+**La forma general:** cuando una obligación jurídica se puede satisfacer por un medio técnico que nació
+en otra comunidad, **el código no se nombra por la obligación**. Consecuencias prácticas, las tres
+medidas en esta KB:
+
+1. **Cualquier censo hecho con el vocabulario JURÍDICO subestima el plano por uno o dos órdenes de
+   magnitud.** (Aquí 117×; en `travel` 80 el Carrier Interface de eu-LISA dio **0** con el nombre
+   normativo.)
+2. **Y el inverso también: un censo hecho con el vocabulario TÉCNICO no dice nada sobre si alguien está
+   cumpliendo**, porque ninguno de los 587 cita el art. 17.
+3. **El entregable rentable vive en el puente**: traducir la obligación al procedimiento técnico es
+   trabajo de consultoría que **ningún repositorio de ninguno de los dos vocabularios entrega hecho**.
+
+⚠️ **Dónde NO aplica, y conviene saberlo:** cuando el regulador publica él mismo el artefacto, los dos
+vocabularios coinciden y el patrón se desactiva — es lo que pasó con OSCAL (pase 44) y con el modelo de
+expediente del art. 19 (pase 57). **El discriminador es si existe un artefacto oficial; si no existe,
+este patrón está activo.**

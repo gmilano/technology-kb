@@ -2174,3 +2174,50 @@ tercer pase seguido, y hoy con las **dos** direcciones en la misma tanda: en `IN
 `Instagram/LibCST` esconde una concesión **permisiva** (CeCILL-C+MIT; MIT+PSF), y en los tres
 `rewrite-*` esconde una concesión **recortada**. **El campo es idéntico; la consecuencia jurídica es
 opuesta.**
+
+## Pase 60 (2026-12-19) — **dónde ATERRIZA la petición de supresión: no en los pesos, en el índice vectorial — y ahí el `DELETE` de la API no es un borrado**
+
+El cliente pide *«bórralo del modelo»*. **Lo que un equipo puede tocar de verdad hoy es la plataforma
+que ya opera**, y en 2026 eso es casi siempre un índice vectorial de RAG, no un modelo afinado.
+La sustitución es barata, razonable… **y tiene un defecto publicado.**
+
+| Plataforma | Repo | Licencia | ★ | Qué le puedes pedir hoy | Lo que NO te da |
+|---|---|---|---|---|---|
+| Milvus | [milvus-io/milvus](https://github.com/milvus-io/milvus) | Apache-2.0 | 46.910 | Borrado por expresión de filtro y *compaction* explícita | Prueba de que el vector no es reconstruible antes de compactar |
+| Qdrant | [qdrant/qdrant](https://github.com/qdrant/qdrant) | Apache-2.0 | 36.096 | Borrado por filtro de *payload*: localizar al titular por ID estable | Ídem |
+| Chroma | [chroma-core/chroma](https://github.com/chroma-core/chroma) | Apache-2.0 | 29.911 | Borrado por ID; el más fácil de instrumentar en un piloto | Garantías de capa de almacenamiento |
+| pgvector | [pgvector/pgvector](https://github.com/pgvector/pgvector) | **NOASSERTION** (licencia de PostgreSQL, permisiva) | 24.065 | 🥇 **`DELETE` TRANSACCIONAL con `VACUUM`: la única pila donde el borrado hereda garantías de un motor maduro** | Nada específico de vectores |
+| Weaviate | [weaviate/weaviate](https://github.com/weaviate/weaviate) | 🔴 **NOASSERTION** (BSD-3 **o** licencia Weaviate, **según el directorio**) | 17.002 | Borrado por esquema y clase | 🔴 **Claridad de licencia: hay que auditar por ruta antes de prometer** |
+| MLflow | [mlflow/mlflow](https://github.com/mlflow/mlflow) | Apache-2.0 | 29.298 | Linaje y versiones: **saber qué modelo y qué índice vieron el dato** | **No propaga borrados**: su propio material de gobernanza de RAG recomienda un **SLA de propagación**, que es admitir que la propagación la pones tú |
+| OpenSearch | [opensearch-project/OpenSearch](https://github.com/opensearch-project/OpenSearch) | Apache-2.0 | 14.167 | Borrado por consulta sobre la copia híbrida | La copia híbrida ES otra copia que hay que borrar |
+| Kubeflow | [kubeflow/kubeflow](https://github.com/kubeflow/kubeflow) | Apache-2.0 | 16.009 | Reentrenar de cero cuando el borrado exacto lo exige | El coste: es la opción que sí cumple y nadie paga |
+| Opacus | [meta-pytorch/opacus](https://github.com/meta-pytorch/opacus) | Apache-2.0 | 1.977 | 🥇 **Entrenar con privacidad diferencial para no tener que borrar después** | No borra nada ya entrenado |
+
+**Nueve filas reales, todas vivas** (ocho con *push* en diciembre de 2026; Kubeflow 2026-09-30).
+
+### 🔴 La trampa que convierte este aterrizaje en un riesgo de entrega
+
+Dos preprints de 2026 dicen, con medición, que **el `DELETE` del almacén vectorial no es una supresión**:
+
+- ***Ghost Vectors: Soft-Deleted Embeddings Remain Reconstructible in HNSW Vector Databases***
+  ([arXiv 2606.18497](https://arxiv.org/pdf/2606.18497)): en índices HNSW el vector *soft-deleted*
+  **persiste en la capa de almacenamiento**, y una API que no devuelve registros puede significar
+  *borrado* **o** *suprimido de la respuesta*. **El borrado blando no prueba nada.**
+- ***Ghost Echoes: Semantic Erasure Failure in Retrieval-Backed Applications***
+  ([arXiv 2608.20352](https://arxiv.org/pdf/2608.20352)): el registro borrado **deja influencia medible
+  en la estructura del índice superviviente** — un *«ghost neighborhood»*.
+
+⇒ 🔑 **Para un encargo: prometer «derecho al olvido» sobre un índice vectorial exige (a) ID de documento
+y de fragmento estables guardados JUNTO a cada vector, (b) un camino de borrado que llegue del registro
+origen al índice, (c) `compaction`/`VACUUM` forzado y verificado, y (d) decir por escrito que las
+copias de respaldo entran en el alcance.** **Sin (c) y (d) el entregable es una captura de pantalla, no
+un borrado.**
+
+### ⚠️ Lo que los listados de «plataformas abiertas» recomiendan en este plano y **no conviene tomar**
+
+La búsqueda mandada de plataformas verticales (`open source platform technology ERP CRM MIT Apache`)
+devuelve, un pase más, **directorios y listados de terceros** cuyo campo de licencia **no coincide con
+el repositorio**: Odoo aparece como LGPL-3.0, Flectra GPL-3.0, varias «todo-en-uno» AGPL-3.0 y
+**Apache OFBiz** como Apache-2.0. **Para este plano ninguna es relevante** —un ERP no borra pesos— y se
+anota sólo para cerrar la búsqueda mandada: **el listado no es fuente de licencia; el fichero del repo
+sí.** Es la misma patología que esta KB lleva anotando desde el pase 9.
