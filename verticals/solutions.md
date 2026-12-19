@@ -2109,3 +2109,32 @@ red**. ⇒ **Cuarto pase consecutivo en que la capa de gobernanza llega con reci
 es **Source Available**, no abierta (verbo: *"it is forbidden to copy, merge, publish, distribute,
 sublicense, and/or sell"*). **Es el unico vertical operativo con retencion legal implementada, y por
 eso mismo es la trampa mas cara del plano.**
+
+## Pase 58 (2026-12-19) — **dónde ATERRIZA la portabilidad: la plataforma que ya opera el cliente, y la asimetría 9,7× que decide el proyecto**
+
+> Modelo de siempre en este fichero: partir de algo que un equipo **ya opera**, no de un framework
+> vacío. En este plano la plataforma operativa es **el planificador de cómputo**, porque es quien
+> decide a qué silicio va cada trabajo. **6 filas reales**, estrellas y licencias medidas hoy.
+
+| Plataforma | Repo | ★ | Licencia | Qué aporta en este plano |
+|---|---|---|---|---|
+| **Ray** | [ray-project/ray](https://github.com/ray-project/ray) | **44.562** | **Apache-2.0** | Planificación distribuida con **abstracción de recurso por acelerador**. Empujado **2026-12-19**. Es la pieza con más vida del escalón |
+| **Kubeflow** | [kubeflow/kubeflow](https://github.com/kubeflow/kubeflow) | **16.009** | **Apache-2.0** | Pipelines sobre Kubernetes. ⚠️ `pushed_at` **2026-09-30**: **2,6 meses sin empujar**, el más quieto de la tabla |
+| **Slurm** | [SchedMD/slurm](https://github.com/SchedMD/slurm) | **4.588** | 🔴 **`NOASSERTION`** — **léelo antes de firmar** | El planificador del HPC académico, que es **justo la especie que LATAM aporta a este plano** (§428) |
+| **Plugin de dispositivo — NVIDIA** | [NVIDIA/k8s-device-plugin](https://github.com/NVIDIA/k8s-device-plugin) | **3.948** | **Apache-2.0** | Expone GPU NVIDIA a Kubernetes. Empujado 2026-12-18 |
+| **Plugin de dispositivo — AMD** | [ROCm/k8s-device-plugin](https://github.com/ROCm/k8s-device-plugin) | **405** | **Apache-2.0** | Lo mismo para AMD. Empujado 2026-12-18 |
+| **Determined** | [determined-ai/determined](https://github.com/determined-ai/determined) | **3.245** | **Apache-2.0** | Entrenamiento con búsqueda de hiperparámetros. 🔴 **`pushed_at` 2025-03-20: 21 MESES parado.** Se lista **como aviso, no como recomendación** |
+
+🥇 **La asimetría que de verdad decide el proyecto, y es medición propia de hoy:** los dos plugins
+hacen **exactamente la misma función** en la misma plataforma, y tienen **3.948★ contra 405★ —
+9,7×**. **El silicio alternativo no se queda sin software: se queda sin ECOSISTEMA.**
+⇒ **Para una propuesta eso se traduce en una frase concreta:** migrar el *runtime* es un trabajo
+acotado (existe `ROCm/hip`, MIT, y `AMD-Ecosystem/moat`, MIT, que lo automatiza con agentes); migrar
+**todo lo que la comunidad construyó encima del plugin dominante** no lo es, y **esa segunda parte es
+la que nunca aparece en la estimación**.
+
+⚠️ **Y el aviso de licencia que esta KB repite por quinta industria:** `SchedMD/slurm` dice
+`NOASSERTION`, y en esta KB ese valor ha significado ya **cuatro cosas distintas** — concesión
+intacta (`certbot`), prohibición en vigor (`mattermost-plugin-legal-hold`), excepción no
+representable (`llvm/llvm-project`) y, desde hoy, **concesión DOBLE nombrada a medias** (`ZLUDA`).
+**`NOASSERTION` no es una licencia: es un fallo del emparejador. Pide el fichero.**

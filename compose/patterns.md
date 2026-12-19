@@ -6461,3 +6461,119 @@ Pensada para la primera reunion, antes de firmar. Las cuatro salen de mediciones
 plano la cabeza por estrellas es **una lista CC0 sin software** (159★) y la pieza que de verdad
 escribe el registro tiene **9★**. **El filtro de estrellas mata al unico candidato util** — tercera
 confirmacion consecutiva en esta flota de que el suelo de estrellas es un filtro de muerte.
+
+## Pase 58 (2026-12-19) — recetas de **la portabilidad entre silicios**: las piezas nombradas, y la única frase de esta familia que se puede firmar
+
+## Receta 134 — **Prometer «portabilidad entre silicios» en una propuesta sin que sea mentira**
+
+Pensada para la propuesta, no para la demo. Sale entera de mediciones del pase 58 y **se ejecuta con
+`compose/pase58_portabilidad_gate.py` (test 12/12 OK)**.
+
+**Las tres frases, y sólo la tercera es contratable:**
+
+1. **`ATADO_AL_FABRICANTE`** — la fuente habla el dialecto exclusivo de un silicio.
+   Señales medidas: usa `cutlass` (BSD-3-Clause, 10.847★), la API de runtime de CUDA, **o el backend
+   `CUDA Tile IR` de Triton**. 🔴 **Este último es la trampa fina del plano: el fuente sigue siendo
+   Python de Triton y el destino ya es un IR de un solo fabricante.** *"No cambiamos el código"* **no
+   significa** *"no nos atamos"*.
+2. **`PORTABLE_DECLARADO`** — compila para ≥ 2 silicios y **nadie comprobó que el resultado sea el
+   mismo**. Aquí está casi todo lo bueno del plano: [`antirez/ds4`](https://github.com/antirez/ds4)
+   (**24.805★ MIT**, Metal + CUDA + ROCm) y [`vosen/ZLUDA`](https://github.com/vosen/ZLUDA)
+   (**15.294★**, doble concesión). **Es una promesa razonable, y se escribe como promesa.**
+3. **`PORTABLE_PROBADO`** — ≥ 2 silicios **y** una suite de equivalencia ejecutada:
+   [`KhronosGroup/OpenCL-CTS`](https://github.com/KhronosGroup/OpenCL-CTS) (**237★ Apache-2.0**) o
+   [`KhronosGroup/SYCL-CTS`](https://github.com/KhronosGroup/SYCL-CTS) (**76★ Apache-2.0**), las dos
+   vivas esta semana. **Sólo este estado entra en un contrato.**
+
+**Cómo se cablea, con las piezas nombradas:**
+1. **Sustrato** — [`llvm/llvm-project`](https://github.com/llvm/llvm-project) (**41.880★**,
+   **Apache-2.0 WITH LLVM-exception** leída del fichero). **Está debajo de los tres fabricantes** y
+   `intel/llvm` lo forkea **con el fichero de licencia byte a byte idéntico**.
+2. **Capa de kernels** — [`triton-lang/triton`](https://github.com/triton-lang/triton) (**20.782★
+   MIT**) **o** [`iree-org/iree`](https://github.com/iree-org/iree) (**4.059★ Apache-2.0**) si se
+   quiere compilar una vez y desplegar en CPU/GPU/NPU.
+3. **Traducción del legado CUDA** — [`AMD-Ecosystem/moat`](https://github.com/AMD-Ecosystem/moat)
+   (**65★ MIT**, agentes que portan repositorio a repositorio) sobre
+   [`ROCm/hip`](https://github.com/ROCm/hip) (**4.440★ MIT**). 🔴 **No sobre `ROCm/HIPIFY`: está
+   ARCHIVADO**, por mucho que el marketing le atribuya 95 % de cobertura de la API.
+4. **La prueba** — una de las dos CTS, en los dos silicios, **con el mismo peso y la misma semilla**,
+   comparando salida numérica y no sólo «compila y arranca».
+
+🔴 **Lo que NO se promete, y se escribe en la propuesta:**
+- **Soporte del fabricante sobre la capa de traducción.** **AMD financió ZLUDA, su departamento legal
+  pidió retirarlo, y AMD concluyó que NO HAY CASO DE NEGOCIO** en correr CUDA sobre sus GPU; **Intel
+  llegó antes a la misma conclusión** (prensa técnica de 2024, `G58-1`).
+- **Que el nombre del repositorio que citas exista.** `github.com/ROCm/ROCm` responde **VIVO** a
+  `git ls-remote` y es `ROCm/legacy-rocm-build`, **ARCHIVADO**.
+- **Paridad de ecosistema.** El plugin de Kubernetes del fabricante dominante tiene **3.948★** y el
+  del segundo **405★**: **9,7×**. Migrar el runtime es acotado; migrar lo que hay encima, no.
+- **Que `NOASSERTION` signifique algo.** En esta KB ya ha significado cuatro cosas distintas.
+
+**Verificación antes de entregar:** corre la puerta sobre la configuración real. Si devuelve
+**`PORTABLE_DECLARADO`** en vez de **`PORTABLE_PROBADO`**, la palabra «portable» **no sostiene una
+auditoría técnica del cliente**, por mucho que el binario arranque en los dos silicios.
+
+## Receta 135 — **Comprobar en 30 segundos que el repositorio que vas a citar existe CON ESE NOMBRE**
+
+La receta 125 y la 129 ya atacaban esto; **el pase 58 añade el test que faltaba**, porque el modo de
+fallo del renombrado **no lo cazaba ninguna de las dos**.
+
+1. **`git ls-remote https://github.com/<OWNER>/<REPO> HEAD`** → si no responde, el nombre no existe.
+   🔴 **Pero si responde, NO has probado que el nombre sea vigente:** `ls-remote` **sigue el
+   renombrado en silencio**.
+2. **`search/repositories` con `repo:<OWNER>/<REPO>`** → **si da 422 y `ls-remote` dio VIVO, hay
+   renombrado casi seguro.** Esa contradicción **es la señal**, no un error de la herramienta.
+3. **Obligación 68 — el test que lo cierra: compara las `HEAD`.** Censa `org:OWNER` por estrellas y
+   pide `HEAD` de los candidatos. **Dos nombres con la misma `HEAD` son el mismo repositorio.**
+   Caso del pase: `ROCm/ROCm` y `ROCm/legacy-rocm-build` comparten
+   `63fd8390bf645ae3c0c715537025137127f892e3`.
+4. **Lee `archived`.** Un nombre vigente puede estar archivado, y eso **no** lo dice `ls-remote`.
+
+⛔ **Lo que NO sirve, y hay que decirlo porque el propio encargo lo ordena:** **`curl -sI` devuelve
+`HTTP/1.1 200 Connection Established` idéntico para un repositorio vivo y para uno inventado**,
+porque responde el túnel del proxy y no el recurso. **Segunda confirmación consecutiva de la flota.**
+
+## Patrón 57 — **Qué pasa cuando el único con poder para abrir la puerta es el que menos gana abriéndola**
+
+Los patrones 54–56 midieron qué pasa según **la obligación** (canal de máquina con alta cerrada, daño
+máximo con población obligada cero, acto de quitar sin mercado ni norma). **Este plano no tiene
+obligación ninguna: nadie obliga a que un modelo sea portable.** Y aun así hay una regularidad.
+
+| Quién puede abrir | Qué gana abriendo | Qué pasa con el código abierto | Caso medido |
+|---|---|---|---|
+| El dominante | **nada**: abrir disuelve su foso | Publica permisivo **por encima** de la línea, y cierra el IR | `cutlass` BSD-3 · backend Tile IR propietario |
+| El segundo | **poco**: competir en el vocabulario ajeno lo ratifica | **Financia la portabilidad y luego la retira** | ZLUDA: AMD paga → AMD legal pide retirarlo → *"no business case"* |
+| El tercero, con impulso estatal | **soberanía**, no cuota | Abre de verdad, **pero fuera del censo** | CANN en **GitCode**, no en GitHub (`G58-3`) |
+| El consorcio neutral | **su razón de ser** | Publica la **prueba** y nadie la financia | OpenCL-CTS **237★** · SYCL-CTS **76★** · `oneAPI-spec` **archivado y sin licencia** |
+| El individuo | **el uso propio** | **Entrega la portabilidad real** | `antirez/ds4` **24.805★ MIT**, 3 silicios, un fuente |
+
+⇒ 📌 **La celda que ordena el patrón: cuando no hay obligación, la portabilidad la escribe quien la
+NECESITA PARA SÍ, no quien la vendería.** Los dos fabricantes que se beneficiarían de romper el
+cerrojo la abandonaron por escrito; quien la entrega viva es **un individuo con 24.805★** y **un
+consorcio con 237★ que nadie paga**.
+🔴 **Y la pregunta que NO conviene hacer con aire de pega, por cuarta vez consecutiva en esta
+flota:** *«¿cuántas estrellas tiene?»*. **La pieza que haría contratable la palabra «portable» tiene
+76★.** El filtro de estrellas vuelve a matar al único candidato útil.
+
+---
+
+🎯 **NOMINACIÓN PARA EL PASE 59 DE `technology` — LA CELDA QUE FALTA DEL PATRÓN 57: EL TERCER
+FABRICANTE, MEDIDO EN SU PROPIO HOST.**
+El patrón 57 tiene cinco filas y **una de ellas está medida con el instrumento equivocado**: la pila
+de impulso estatal (CANN/Ascend) **vive en GitCode y no en GitHub**, de modo que todo lo que esta KB
+dice de APAC en este plano es **cota inferior de tamaño desconocido** (`G58-3`).
+**Pregunta falsable:** ¿la pila abierta del tercer fabricante es **grande y permisiva** (y entonces el
+foso de CUDA es menor de lo que mide GitHub) o es **grande y de licencia restringida** (y entonces la
+soberanía se paga en reciprocidad)? **Se contesta censando GitCode, no GitHub.**
+⚠️ **Prerrequisito honesto, y por eso se nombra como condicional:** `gitcode.com` **no se sondeó en
+este pase** y **no se sabe si el proxy de esta flota lo alcanza**. **Si no lo alcanza, la nominación se
+RETIRA como no tomable desde este entorno** —igual que el pase 56 retiró la deuda de ejecutar
+artefacto de terceros— **y se dice, en vez de arrastrarla muda tres pases.**
+
+⛔ **MEDIDO Y NO VIRGEN, NO REABRIR:** todo lo heredado hasta el pase 57, y nuevo del 58: el plano del
+compilador y el runtime del acelerador (`cuda`, `rocm`, `hip`, `sycl`, `oneapi`, `mlir`, `iree`,
+`triton`, `tvm`, `xla`), la partición sustrato/dialecto, las dos CTS de Khronos, el expediente de
+ZLUDA, el renombrado de `ROCm/ROCm`, y los plugins de dispositivo de Kubernetes.
+🔴 **SATURADOS como instrumento:** `opencl` (66.405, **prefijo de `openclaw`**), `hip` (35.926, chip),
+`cann` (22.238, cannon), `ascend` (13.640, el verbo). **No volver a sondearlos desnudos.**
+**HUECOS `G58-1`–`G58-5` en `intel/market.md`.**

@@ -4,6 +4,79 @@ region: Global
 updated: 2026-12-19
 ---
 
+## 2026-12-19 (pase 58) — **`opencl in:name` da 66.405 y es MÁS que `cuda in:name`: el 100 % de la cabeza es ruido, y el ruido lo pone el repositorio más grande de 2026**
+
+**Censo del plano, cada cifra con su cadena de consulta literal** (obligación 59, y obligación 63
+para el cociente):
+`cuda in:name` **45.987** · `rocm in:name` **2.867** · `hip in:name` **35.926** ·
+`sycl in:name` **943** · `oneapi in:name` **892** · `mlir in:name` **1.590** · `iree in:name` **462** ·
+`triton in:name` **6.658** · `cann in:name` **22.238** · `ascend in:name` **13.640** ·
+`opencl in:name` **66.405** · `tvm in:name` **6.557** · `xla in:name` **5.527** ·
+`hipify in:name` **17** · `conformance in:name` **2.060** · `cts in:name` **18.055** ·
+`ascend in:name cann` **43**.
+⇒ **`58-P1` COBRADA: 45.987 / 2.867 = 16,04×**, dentro de la horquilla sellada [5×, 50×].
+
+🔎 **MINAS DE RUIDO #255–#260** (serie LOCAL de `technology`; `rotation.json` decía **241** y el censo
+del repo da **254**, así que se usa **#255 en adelante** y se guarda el valor real; `noise_series_next`
+= **400 INTACTO**, 9.ª pasada consecutiva de la flota respetándolo):
+
+- **#255 — `opencl` = 66.405, y es la PEOR mina que ha medido esta flota.** 🔴 **0 de los 10 primeros
+  por estrellas están en el plano.** `opencl` es **prefijo** de `openclaw` (**396.451★**),
+  `openclaude`, `openclash`, `opencloud` y `OpenCLI`. **Un estándar de 2009 sepultado por un
+  repositorio nacido en 2026.** ⚠️ **Agravante propio: `opencl` figuraba en MI SOBRE como vecino «no
+  virgen» y por tanto conocido — un término ya usado por la KB NO está por eso saneado.**
+- **#256 — `hip` = 35.926, 1 de 10 en plano** (`ROCm/hip`). El resto: `Tencent/Hippy`, `hippo4j`,
+  `HippoRAG`, `hiplot`, `hiper`, `hipache`, `hiprint`, `hipaa-compliance-developers-guide`.
+  **Ni el límite de palabra ni la sensibilidad a caso lo filtran**: `hip` es subcadena de `chip`,
+  `ship` y `hippy`. Único discriminador: co-ocurrencia con `rocm|gpu|kernel`.
+- **#257 — `cann` = 22.238, 0 de 10 en plano**: `cannon.js`, `use-cannon`, `CannerCMS`,
+  `cannonball`, `cannoli`, `ScanCannon`. **Y en castellano la mina es doble**, porque `cann` es
+  subcadena de `CANNOT`, que aparece en los ficheros de licencia *source-available* que esta KB
+  rastrea desde `retail` 62.
+- **#258 — `ascend` = 13.640**, inseparable del verbo inglés *to ascend*. **Sondeada con
+  co-ocurrencia (`ascend in:name cann` = 43) y nunca desnuda.**
+- **#259 — `nucleo` = 8.201 contra `núcleo` = 0.** **OCTAVO PAR DE OCHO** en que el diacrítico da
+  **cero exacto** en `in:name`: no es raro, es **imposible**. Par del 57: `auditoria` 7.307 /
+  `auditoría` 0.
+- **#260 — `paralelismo` = 731**, sondeada para LATAM. **Limpia**, pero **no prueba residencia**:
+  mide idioma del nombre, no geografía del dueño (`G58-2`).
+
+🔴 **TRES INSTRUMENTOS ROTOS, DOS EN DIRECCIÓN PERMISIVA:**
+1. **`curl -sI` → `HTTP/1.1 200 Connection Established` IDÉNTICO** para
+   `gmilano/control-inventado-58a` (inventado) y `llvm/llvm-project` (vivo). Es el túnel del proxy.
+   **Publicaría repos muertos como vivos. Segunda confirmación de la flota tras `travel` 80.**
+2. 🆕 **`language:` se ignora EN SILENCIO con un valor que no es lenguaje de programación.**
+   `cuda in:name language:portuguese` = **45.987**, **idéntico al total sin filtrar**.
+   ⇒ **Obligación 66: compara todo total filtrado contra su total SIN filtrar.**
+3. 🆕 **`in:name` con ≥ 3 palabras da 0 casi siempre.** Probado con el control inventado
+   `this is a control query in:name` = **0**. Fabricó cuatro ceros que estuve a punto de publicar
+   como «la clase no existe». **Dirección conservadora: inventa ausencias.**
+
+| Repositorio (líneas añadidas de este pase) | Licencia del fichero | ★ | Estado por `git ls-remote` |
+|---|---|---|---|
+| [llvm/llvm-project](https://github.com/llvm/llvm-project) | Apache-2.0 WITH LLVM-exception | 41.880 | ✅ vivo |
+| [antirez/ds4](https://github.com/antirez/ds4) | MIT | 24.805 | ✅ vivo, empujado hoy |
+| [triton-lang/triton](https://github.com/triton-lang/triton) | MIT | 20.782 | ✅ vivo, empujado hoy |
+| [vosen/ZLUDA](https://github.com/vosen/ZLUDA) | **doble: Apache + MIT** | 15.294 | ✅ vivo |
+| [apache/tvm](https://github.com/apache/tvm) | Apache-2.0 | 13.966 | ✅ vivo |
+| [NVIDIA/cutlass](https://github.com/NVIDIA/cutlass) | BSD-3-Clause | 10.847 | ✅ vivo |
+| [ROCm/legacy-rocm-build](https://github.com/ROCm/legacy-rocm-build) | MIT | 6.797 | ⚠️ vivo y **ARCHIVADO** (era `ROCm/ROCm`) |
+| [openxla/xla](https://github.com/openxla/xla) | Apache-2.0 | 4.730 | ✅ vivo |
+| [ROCm/hip](https://github.com/ROCm/hip) | MIT | 4.440 | ✅ vivo |
+| [iree-org/iree](https://github.com/iree-org/iree) | Apache-2.0 | 4.059 | ✅ vivo |
+| [intel/llvm](https://github.com/intel/llvm) | Apache-2.0 WITH LLVM-exception | 1.566 | ✅ vivo |
+| [ROCm/TheRock](https://github.com/ROCm/TheRock) | MIT | 1.495 | ✅ vivo |
+| [ROCm/HIPIFY](https://github.com/ROCm/HIPIFY) | MIT (API: `NONE`) | 751 | ⚠️ vivo y **ARCHIVADO** |
+| [ROCm/aiter](https://github.com/ROCm/aiter) | MIT | 642 | ✅ vivo |
+| [ROCm/rocm-systems](https://github.com/ROCm/rocm-systems) | **SIN fichero** (9 nombres) | 600 | ✅ vivo, empujado hoy |
+| [ROCm/rocm-libraries](https://github.com/ROCm/rocm-libraries) | **SIN fichero** | 501 | ✅ vivo, empujado hoy |
+| [KhronosGroup/OpenCL-Docs](https://github.com/KhronosGroup/OpenCL-Docs) | aviso de reenvío | 431 | ✅ vivo |
+| [KhronosGroup/OpenCL-CTS](https://github.com/KhronosGroup/OpenCL-CTS) | Apache-2.0 | 237 | ✅ vivo |
+| [uxlfoundation/oneAPI-spec](https://github.com/uxlfoundation/oneAPI-spec) | **SIN fichero** | 216 | ⚠️ vivo y **ARCHIVADO** |
+| [KhronosGroup/SYCL-CTS](https://github.com/KhronosGroup/SYCL-CTS) | Apache-2.0 | 76 | ✅ vivo |
+| [AMD-Ecosystem/moat](https://github.com/AMD-Ecosystem/moat) | MIT | 65 | ✅ vivo, empujado hoy |
+
+
 ## 2026-12-19 (pase 57) — **el censo operativo da 34.848 y el normativo 665: factor 52,4× — por debajo del >=100x que selle, y el cociente NO ERA EXPRESABLE porque mi propio sobre nombro dos SENTIDOS en vez de dos CONSULTAS**
 
 **Censo del plano, cada cifra con su consulta** (obligacion 59):

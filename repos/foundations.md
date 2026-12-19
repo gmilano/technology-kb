@@ -3893,3 +3893,31 @@ primera iteracion, no despues.
 despliegue interno del cliente, sin servicio a terceros y sin modificar Loki, **no dispara** la
 reciprocidad. **La tabla marca el riesgo, no lo sentencia**; quien decide es el abogado del cliente
 sobre la arquitectura concreta.
+
+## Pase 58 (2026-12-19) — **el sustrato que hay DEBAJO del servidor de inferencia: 7 filas reales**
+
+> Frontera declarada: `repos/foundations.md` ya cubre **el servidor** (vLLM, llama.cpp). Esto es la
+> capa de **abajo**: el compilador y el *runtime* que deciden sobre qué silicio corre el peso.
+> **7 filas reales, cero de ejemplo.** Licencias **leídas del fichero**; bytes, palabras y hash en
+> `compose/pase58_snapshot_portabilidad.json`.
+
+| Capa | Repo | ★ | Licencia **del fichero** | Por qué está aquí |
+|---|---|---|---|---|
+| **Compilador — el sustrato común** | [llvm/llvm-project](https://github.com/llvm/llvm-project) | **41.880** | 🥇 **Apache-2.0 WITH LLVM-exception** (15.141 B, `8d85c1057d74`) — **la API dice `NOASSERTION`** | **La pieza MÁS GRANDE del plano, y es neutral.** 3,9× el runtime del fabricante dominante. Los tres fabricantes construyen encima |
+| **Compilador — fork de fabricante** | [intel/llvm](https://github.com/intel/llvm) | **1.566** | **Mismo fichero BYTE A BYTE** (`8d85c1057d74`) | El compilador SYCL de Intel es un fork de LLVM que **hereda el fichero de licencia sin tocar una coma** |
+| **Compilador de ML** | [apache/tvm](https://github.com/apache/tvm) | **13.966** | **Apache-2.0** (11.940 B / 1.626 pal) | Compila un modelo hacia varios destinos. Fundación, no fabricante |
+| **Compilador de ML** | [openxla/xla](https://github.com/openxla/xla) | **4.730** | **Apache-2.0** (11.356 B / 1.581 pal) | El backend que comparten los marcos grandes. Empujado 2026-12-19 |
+| **Runtime portable** | [iree-org/iree](https://github.com/iree-org/iree) | **4.059** | **Apache-2.0** (12.719 B / 1.763 pal) | MLIR de extremo a extremo: compila una vez, despliega en CPU/GPU/NPU. Empujado 2026-12-19 |
+| **Prueba de equivalencia** | [KhronosGroup/OpenCL-CTS](https://github.com/KhronosGroup/OpenCL-CTS) | **237** | **Apache-2.0** (11.358 B / 1.581 pal) | 🥇 **La pieza que hace CONTRATABLE la palabra «portable».** Viva (2026-12-17) y **descapitalizada: 237★** |
+| **Prueba de equivalencia** | [KhronosGroup/SYCL-CTS](https://github.com/KhronosGroup/SYCL-CTS) | **76** | **Apache-2.0** (11.357 B / 1.581 pal) | Idem para SYCL. **76★ contra 41.880★ del compilador: tres órdenes de magnitud** |
+
+⚠️ **Lectura de licencias que decide proyectos, y que el badge NO da:**
+**Apache-2.0 NO tiene constante bajo este normalizador** — 11.356 · 11.357 · 11.358 · 11.940 ·
+12.719 B en cinco ficheros, con **1.581 · 1.581 · 1.581 · 1.626 · 1.763 palabras** ⇒ **tres valores
+de palabra, cinco de byte**. **MIT tampoco la tiene en crudo** (169–180 palabras en 7 ficheros).
+**La constante de 165 de la flota es propiedad del PAR (licencia, normalizador)**, y lo que el
+recuento crudo añade es **la longitud del nombre del titular**, que no forma parte de la concesión.
+🔴 **Y la excepción que hay que leer antes de firmar:** `Apache-2.0 WITH LLVM-exception` **no es
+Apache-2.0 a secas**. La excepción releva al usuario de las obligaciones de aviso del §4 sobre los
+binarios enlazados — **es más permisiva, no menos**, y **el campo de la API no sabe decirlo**: lo
+publica como `NOASSERTION`, que un comprador corporativo lee como «sin licencia».

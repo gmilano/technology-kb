@@ -2818,3 +2818,29 @@ no como fila recomendada.
 la primera engaña dos veces** — `awesome-eu-ai-act` (159★) es una **lista CC0 sin software**, y
 `mattermost-plugin-legal-hold` (7★) es **software que no se puede usar**. **La unica fila que a la
 vez escribe el log y se puede licenciar tiene 9★.**
+
+## Pase 58 (2026-12-19) — **el plano de la portabilidad entre silicios: 6 filas reales, y sólo UNA es un agente**
+
+> Todas las filas de abajo: existencia por `git ls-remote`, estrellas / `pushed_at` / `archived` por
+> `search/repositories` con `repo:` (`repos/{owner}/{repo}` está bloqueado en esta sesión), y
+> **licencia LEÍDA DEL FICHERO**, con bytes y hash en `compose/pase58_snapshot_portabilidad.json`.
+> **6 filas reales, cero filas de ejemplo.** Lo digo con el denominador: busqué agentes de este
+> plano y **sólo uno lo es en sentido estricto**; las otras cinco son las piezas que un agente de
+> ingeniería tiene que manejar aquí, y se marcan como tales en vez de disfrazarse de agente.
+
+| Pieza | Repo | ★ | Licencia **del fichero** | ¿Agente? | Qué hace / qué NO |
+|---|---|---|---|---|---|
+| **MOAT** | [AMD-Ecosystem/moat](https://github.com/AMD-Ecosystem/moat) | **65** | **MIT** (1.085 B, `3de7fea91135`) | 🤖 **SÍ** | **Agentes que portan proyectos CUDA a ROCm/HIP, repositorio a repositorio.** Empujado **2026-12-19**. ⚠️ **65★: la pieza más interesante del plano es también la más pequeña** |
+| **Triton** | [triton-lang/triton](https://github.com/triton-lang/triton) | **20.782** | **MIT** (1.132 B / 192 pal, dentro de un bloque de comentario C) | ❌ compilador | DSL de *kernels* en Python. 🔴 **NVIDIA le añadió un backend a su IR propietario (CUDA Tile IR)**: el fuente no cambia y el destino deja de ser neutral |
+| **ds4** | [antirez/ds4](https://github.com/antirez/ds4) | **24.805** | **MIT** (1.143 B / 180 pal) | ❌ motor | *"local inference engine for Metal, CUDA and ROCm"*: **un fuente, TRES silicios**. Empujado **2026-12-19**. **Es la prueba viva de que la portabilidad se puede** |
+| **ZLUDA** | [vosen/ZLUDA](https://github.com/vosen/ZLUDA) | **15.294** | 🔴 **DOBLE: `LICENSE-APACHE` + `LICENSE-MIT`** (el campo de la API nombra sólo Apache-2.0) | ❌ capa de traducción | CUDA sobre GPU no-NVIDIA. 🔴 **AMD lo financió y después su departamento legal pidió retirarlo**; reconstruido desde la base anterior a AMD. **Usable, NO prometible con soporte** |
+| **HIP** | [ROCm/hip](https://github.com/ROCm/hip) | **4.440** | **MIT** (1.080 B, `763527a9cab1`) | ❌ runtime | API C++ del segundo fabricante, alineada con CUDA a propósito. Vivo, empujado 2026-12-15 |
+| **HIPIFY** | [ROCm/HIPIFY](https://github.com/ROCm/HIPIFY) | **751** | **MIT** (1.080 B, `8108ea4be80c`) — **la API dice `NONE`** | ❌ traductor | La herramienta que traduce CUDA→HIP. 🔴 **`archived=true`: ARCHIVADA.** El marketing de AMD le atribuye *95 % de cobertura de la API CUDA*; **la cobertura es afirmación de fabricante y el repositorio está archivado** |
+
+🔴 **La fila que NO se recomienda, y por qué no es una cuestión de calidad:**
+[`ROCm/ROCm`](https://github.com/ROCm/ROCm) —**la URL que cita toda la documentación**— responde
+**VIVO** a `git ls-remote` y **no existe**: comparte `HEAD` (`63fd8390…`) con
+[`ROCm/legacy-rocm-build`](https://github.com/ROCm/legacy-rocm-build), **6.797★, MIT, ARCHIVADO**.
+**Citarla en una propuesta es citar un repositorio renombrado a «legacy» y archivado.**
+✅ **Lo vigente, medido hoy:** `ROCm/TheRock` **1.495★ MIT** · `ROCm/aiter` **642★ MIT** ·
+`ROCm/rocm-systems` **600★ SIN fichero de licencia** · `ROCm/rocm-libraries` **501★ SIN fichero**.

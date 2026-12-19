@@ -9618,3 +9618,377 @@ propio sobre. **Los 8 ficheros de trabajo de esta KB, mas `predicciones_pase57.m
 ⚠️ **CERO SUPRESIONES, y el motivo no es disciplina nueva:** las ocho lineas `updated:` **ya decian
 `2026-12-19`** porque **los pases 53, 54, 55, 56 y 57 corrieron el MISMO dia natural**. `travel` 80 y
 `retail` 62 anotaron lo mismo. **No se lea como que el fichero no cambio: cambio en 754 lineas añadidas.**
+
+## Pase 58 (2026-12-19) — el plano de **la capa que hace portable un modelo entre silicios**: el segundo fabricante **financió la portabilidad y después la mandó retirar**, el nombre canónico de su pila es hoy un repositorio `legacy` archivado, y el peor campo de minas de la flota lo pone el repositorio más grande de 2026
+
+## 420. 🥇🥇🥇 **LA PORTABILIDAD NO LA BLOQUEA LA TÉCNICA: LA BLOQUEÓ EL SEGUNDO FABRICANTE, QUE LA FINANCIÓ Y DESPUÉS LA MANDÓ RETIRAR**
+
+La pregunta del plano era si un peso entrenado en un silicio **corre en otro**. La respuesta no está
+en el compilador: está en una decisión de negocio, y tiene nombre y expediente.
+
+[`vosen/ZLUDA`](https://github.com/vosen/ZLUDA) —**15.294★**, `pushed_at` **2026-12-13**, vivo— es
+literalmente *"CUDA on non-NVIDIA GPUs"*. **AMD lo financió**; después **su departamento legal pidió
+retirar el código de GitHub**, sosteniendo que la aprobación previa de la publicación **no era
+jurídicamente vinculante**; el autor, Andrzej Janik, **lo reconstruyó desde la base de código
+anterior a AMD**. Y el remate, que es lo que de verdad ordena el plano: **AMD concluyó que NO HAY
+CASO DE NEGOCIO en que las aplicaciones CUDA corran sobre GPU de AMD, e Intel había llegado antes a
+la misma conclusión.**
+
+⇒ 📌 **`58-L1`: en este plano el que puede abrir la puerta es el que menos gana abriéndola.** El
+segundo y el tercer fabricante son los únicos con incentivo aparente para romper el cerrojo del
+primero, y **los dos han decidido explícitamente no hacerlo** — porque competir *dentro* del
+vocabulario del líder es ratificar que el vocabulario es el suyo. **La portabilidad no es un
+problema de compilador, es un problema de quién paga por ella**, y hoy no paga nadie.
+🔴 **Consecuencia directa para una propuesta:** prometer «portabilidad CUDA → otro silicio» apoyada
+en ZLUDA es apoyarse en una pieza **cuyo patrocinador pidió retirarla** y **cuyos dos beneficiarios
+naturales declararon que no la quieren**. Se puede usar; **no se puede prometer con soporte**.
+⚠️ **Clase de fuente:** el expediente del retiro es **prensa técnica de 2024** (Tom's Hardware, The
+Register, HPCwire) y **no se pudo leer en fuente primaria** desde este entorno ⇒ `G58-1`. Lo que sí
+es medición propia de hoy: **el repositorio está vivo, con 15.294★ y empujado hace seis días.**
+
+## 421. 🥇🥇🥇 **EL NOMBRE CANÓNICO DE TODA LA PILA DEL SEGUNDO FABRICANTE ES HOY UN REPOSITORIO `legacy` ARCHIVADO — Y `git ls-remote` LO DA VIVO**
+
+`github.com/ROCm/ROCm` es la URL que citan la documentación de AMD, los *listicles* y —hasta hoy—
+cualquier propuesta que nombre la pila abierta de AMD. **Medido en código:**
+
+| Instrumento | Respuesta para `ROCm/ROCm` | Lectura |
+|---|---|---|
+| `git ls-remote` | **VIVO**, `HEAD = 63fd8390bf645ae3c0c715537025137127f892e3` | ✅ existe |
+| `search/repositories` con `repo:ROCm/ROCm` | **422** *"cannot be searched… do not exist or you do not have permission"* | 🔴 no existe |
+| `search/repositories` con `org:ROCm` | **NO APARECE en el censo** | 🔴 no existe |
+
+**La contradicción se resuelve con una tercera medición, y es prueba, no indicio:**
+`ROCm/legacy-rocm-build` tiene **la MISMA `HEAD`, `63fd8390bf645ae3c0c715537025137127f892e3`** ⇒ **es
+el mismo repositorio renombrado**. Su descripción sigue siendo **«AMD ROCm™ Software - GitHub Home»**,
+tiene **6.797★ (la cabeza de la organización entera)**, **MIT leída del fichero** — y **`arch=true`,
+ARCHIVADO**, `pushed_at` 2026-10-14.
+
+⇒ 📌 **`58-L2`: confirma y AGRAVA la ley del pase 53** («`git ls-remote` devuelve VIVO para nombres
+que ya no existen»). **Aquí el nombre que resuelve silenciosamente no es el de un proyecto menor: es
+el de la pila GPU abierta entera del segundo fabricante del mundo.** La KB llevaba la ley enunciada
+desde el 53 y **este es su caso más caro**.
+🟢 **Y nace el test que la cierra, porque el renombrado sí es medible:** **dos nombres con la misma
+`HEAD` son el mismo repositorio.** Es barato, es local y **discrimina donde `ls-remote` a secas no**.
+**Lo vivo hoy está repartido:** `ROCm/TheRock` **1.495★ MIT** (`pushed` 2026-12-19) ·
+`ROCm/rocm-systems` **600★ SIN licencia** · `ROCm/rocm-libraries` **501★ SIN licencia** ·
+`ROCm/hip` **4.440★ MIT** · `ROCm/aiter` **642★ MIT**.
+🔴 **`ROCm/TheRock` y `ROCm/legacy-rocm-build` tienen el fichero de licencia BYTE A BYTE IDÉNTICO**
+(`7728762ecd32`, 1.113 B / 176 palabras): el sucesor heredó el fichero, no sólo el papel.
+
+## 422. 🥇🥇🥇 **EL PEOR CAMPO DE MINAS DE SUBCADENA QUE HA MEDIDO ESTA FLOTA, Y LO PONE EL REPOSITORIO MÁS GRANDE DE 2026**
+
+`opencl in:name` da **66.405** — **más que `cuda in:name` (45.987)**. Un estándar de 2009 no puede
+tener más repositorios que el ecosistema que domina el mercado, así que se abrió el censo
+(obligación 57: *¿lo fabricó mi instrumento?*). **Los 10 primeros por estrellas de `opencl in:name`:**
+
+| # | Repositorio | ★ | ¿es OpenCL? |
+|---|---|---|---|
+| 1 | [openclaw/openclaw](https://github.com/openclaw/openclaw) | **396.451** | ❌ |
+| 2 | [VoltAgent/awesome-openclaw-skills](https://github.com/VoltAgent/awesome-openclaw-skills) | 54.336 | ❌ |
+| 3 | [Twigpine/openclaude](https://github.com/Twigpine/openclaude) | 34.836 | ❌ |
+| 4 | [jackwener/OpenCLI](https://github.com/jackwener/OpenCLI) | 33.627 | ❌ |
+| 5 | [hesamsheikh/awesome-openclaw-usecases](https://github.com/hesamsheikh/awesome-openclaw-usecases) | 31.617 | ❌ |
+| 6 | [vernesong/OpenClash](https://github.com/vernesong/OpenClash) | 28.601 | ❌ |
+| 7 | [Aethersailor/Custom_OpenClash_Rules](https://github.com/Aethersailor/Custom_OpenClash_Rules) | 6.938 | ❌ |
+| 8 | [opencloud-eu/opencloud](https://github.com/opencloud-eu/opencloud) | 6.547 | ❌ |
+| 9 | [Gen-Verse/OpenClaw-RL](https://github.com/Gen-Verse/OpenClaw-RL) | 5.758 | ❌ |
+| 10 | [linuxhsj/openclaw-zero-token](https://github.com/linuxhsj/openclaw-zero-token) | 5.219 | ❌ |
+
+**10 de 10 fuera del plano. Tasa de mina: 100 % por cuenta en la cabeza.** `opencl` es prefijo de
+`openclaw`, `openclaude`, `openclash`, `opencloud` y `OpenCLI`.
+
+⇒ 📌 **`58-L3`: la mina no viene del término viejo, viene del término NUEVO.** `act` (pase 57) colaba
+`action` porque es su raíz; aquí **un repositorio nacido en 2026 con 396.451★ sepulta un estándar de
+2009 cuyo nombre es su prefijo**. ⚠️ **Y el agravante de método: `opencl` estaba en MI PROPIO SOBRE
+como vecino NO virgen (13 apariciones en la KB), es decir, lo di por conocido y seguro — y era la
+peor mina del pase.** Un término ya usado por la KB **no está por eso saneado**.
+**Las otras dos minas, predichas en el sobre y confirmadas:** `hip in:name` **35.926** con **1 de 10**
+en plano (`ROCm/hip`); el resto es `Hippy`, `hippo4j`, `HippoRAG`, `hiplot`, `hipaa`. `cann in:name`
+**22.238** con **0 de 10** en plano: `cannon.js`, `CannerCMS`, `cannonball`, `cannoli`.
+🟢 **`cuda` limpio, como predije.**
+
+## 423. 🥇🥇 **LA PIEZA MÁS GRANDE DEL PLANO NO ES EL RUNTIME DEL FABRICANTE: ES EL COMPILADOR NEUTRAL — Y MI ORDEN SELLADO SE ROMPE**
+
+Con los **representantes de clase PRE-DECLARADOS en el sobre** (no elegidos después de ver las
+cifras, que es lo que rebajó `57-P2`):
+
+| Clase | Representante pre-declarado | ★ | Licencia **leída del fichero** |
+|---|---|---|---|
+| Infraestructura de compilador | [llvm/llvm-project](https://github.com/llvm/llvm-project) | **41.880** | **Apache-2.0 WITH LLVM-exception** (15.141 B) |
+| Runtime del fabricante dominante | [NVIDIA/cutlass](https://github.com/NVIDIA/cutlass) | 10.847 | **BSD-3-Clause** (2.217 B) |
+| Segundo fabricante | [ROCm/hip](https://github.com/ROCm/hip) | 4.440 | **MIT** (1.080 B) |
+| Estándar neutral de consorcio | [KhronosGroup/OpenCL-Docs](https://github.com/KhronosGroup/OpenCL-Docs) | 431 | 🔴 **aviso de REENVÍO, no licencia** |
+| Tercer fabricante (CANN/Ascend) | censo `ascend in:name cann` | **43 repos** | — |
+
+**Predije:** fabricante ≫ compilador ≫ neutral ≫ segundo ≫ tercero.
+**Midió:** compilador ≫ fabricante ≫ segundo ≫ neutral ≫ tercero.
+🔴 **`58-P2` FALLA, y falla en DOS posiciones** (la 1.ª con la 2.ª, y la 3.ª con la 4.ª).
+**Se ROMPE la racha de seis pases consecutivos en que el orden aguantaba** mientras las magnitudes
+fallaban. **Se declara como rotura, no se reinterpreta** — y la restricción **se MANTIENE
+obligatoria**, porque una restricción que sólo se cobra cuando acierta no es una restricción.
+
+🥇 **Lo que el fallo enseña vale más que el acierto:** **el activo común de todos los fabricantes es
+mayor que el activo propio de cualquiera de ellos.** `llvm/llvm-project` es **3,9× `cutlass`** y
+**9,4× `ROCm/hip`**, y los tres fabricantes construyen **encima** de él — `intel/llvm` es un fork de
+LLVM **con el fichero de licencia byte a byte idéntico** (`8d85c1057d74`, 15.141 B, mismo hash).
+⇒ 📌 **`58-L4`: donde hay cerrojo de fabricante, el sustrato compartido sigue siendo abierto y
+grande; lo cerrado no es la capa de abajo, es la de ARRIBA.** Para Globant eso invierte la pregunta
+de la propuesta: no es «¿qué silicio?», es **«¿cuánto de tu código vive por encima de la línea de
+LLVM?»**.
+
+## 424. 🥇🥇 **MI CLASE PRE-DECLARADA COMO AUSENTE EXISTE — TERCERA VEZ DE TRES, Y ESO DEJA DE SER COINCIDENCIA**
+
+Pre-declaré ausente **una suite que pruebe que el MISMO modelo da el MISMO resultado en DOS silicios
+distintos**. El primer censo pareció confirmarlo: `gpu conformance test in:name` **0** ·
+`sycl conformance in:name` **0** · `opencl conformance in:name` **0** · `numerical equivalence gpu
+in:name` **0**.
+
+🔴 **Y los cuatro ceros los fabricó mi instrumento.** Control corrido antes de publicarlos:
+**`this is a control query in:name` = 0** ⇒ **una consulta `in:name` de tres o más palabras da 0 casi
+siempre, porque exige todos los tokens en el nombre.** Reparado el instrumento:
+`conformance in:name` **2.060** · `cts in:name` **18.055**. **Y la clase existe, nombrada:**
+
+| Pieza | ★ | Licencia (del fichero) | Último push |
+|---|---|---|---|
+| [KhronosGroup/OpenCL-CTS](https://github.com/KhronosGroup/OpenCL-CTS) | **237** | **Apache-2.0** (11.358 B / 1.581 pal) | 2026-12-17 |
+| [KhronosGroup/SYCL-CTS](https://github.com/KhronosGroup/SYCL-CTS) | **76** | **Apache-2.0** (11.357 B / 1.581 pal) | 2026-12-10 |
+
+⇒ 📌 **`58-L5`, y es una ley del MÉTODO, no del plano: pre-declarar una clase como AUSENTE ha fallado
+3 de 3 veces** (pases 55, 57 y 58). **La clase nunca está ausente: está DESCAPITALIZADA.** La suite
+que haría contratable la palabra «portable» **existe, está viva, es Apache-2.0 y tiene 237★ y 76★**,
+contra **41.880★** del compilador y **45.987 repositorios** llamados `cuda`. **Tres órdenes de
+magnitud.** ⇒ **La formulación correcta no es «no existe» sino «existe y nadie la financia», y esas
+dos frases llevan a propuestas distintas**: la primera dice «no se puede prometer», la segunda dice
+**«se puede prometer si el cliente paga la verificación»**.
+
+## 425. 🥇🥇 **CUARTA ESPECIE DE DEFECTO EN EL CAMPO DE LICENCIA, Y ES LA PRIMERA QUE NO MIENTE SINO QUE CUENTA LA MITAD**
+
+Esta KB llevaba tres especies: `NOASSERTION` con **concesión intacta** (`certbot`, `elasticsearch`),
+`NOASSERTION` con **prohibición en vigor** (`mattermost-plugin-legal-hold`), y `NONE` con **fichero
+existente**. **Hoy aparece la cuarta en [`vosen/ZLUDA`](https://github.com/vosen/ZLUDA):**
+
+El campo de la API dice **`Apache-2.0`**, a secas, y **es verdad**. Pero el repositorio publica
+**`LICENSE-APACHE` *y* `LICENSE-MIT`** (ambos **200**, convención de doble concesión de Rust):
+**la concesión es DOBLE y el campo nombra UNA.** No es un error del emparejador — **es una pérdida de
+información que beneficia al lector descuidado por el lado equivocado**: quien lea el campo creerá
+que debe cumplir Apache-2.0 (con su cláusula de patentes y su aviso de cambios) **cuando puede
+elegir MIT**.
+⚠️ **Y el defecto propio, declarado: mi primer fetch publicó `ZLUDA = SIN FICHERO DE LICENCIA`**,
+porque mi lista de nombres candidatos (`LICENSE`, `LICENSE.txt`, `LICENSE.md`, `COPYING`) **no
+contemplaba la convención de doble fichero**. **Lo cacé antes de escribirlo en la KB, no después.**
+⇒ 📌 **`58-L6`: «no encontré el fichero» y «no hay fichero» son proposiciones distintas, y la
+diferencia es MI LISTA DE NOMBRES.** La única prueba honesta de ausencia enumera los nombres
+probados — por eso en esta KB se escribe *«SIN FICHERO en 4 ramas × 5 nombres»* y no *«sin licencia»*.
+🟢 **Ausencia que SÍ sobrevive a la lista ampliada:** `ROCm/rocm-systems` (600★) y
+`ROCm/rocm-libraries` (501★), **vivos, empujados hoy, y sin fichero de licencia bajo los 9 nombres
+probados**; y [`uxlfoundation/oneAPI-spec`](https://github.com/uxlfoundation/oneAPI-spec) (216★),
+**ARCHIVADO el 2026-09-09 y sin fichero de licencia** — es decir, **el organismo que publica la
+especificación neutral del plano la publica sin licencia y después archiva el repositorio**, quinta
+industria consecutiva de la flota con esta misma patología.
+
+## 426. 🥇 **LA CONSTANTE MIT NO SOBREVIVE A MI NORMALIZADOR — Y EL MECANISMO ES QUE EL CRUDO MIDE EL NOMBRE DEL DUEÑO**
+
+La flota sostiene desde ocho pases que **MIT = 165 palabras normalizadas**. Medido hoy con
+**`wc -w` crudo, sin normalizar** (y lo digo por delante: **es OTRO normalizador**), sobre 7 ficheros
+MIT de este plano:
+
+| Repositorio | Bytes | Palabras crudas | Sin la línea de copyright |
+|---|---|---|---|
+| [karpathy/llm.c](https://github.com/karpathy/llm.c) | 1.072 | **169** | 139 |
+| [AMD-Ecosystem/moat](https://github.com/AMD-Ecosystem/moat) | 1.085 | **171** | 139 |
+| [ROCm/hip](https://github.com/ROCm/hip) | 1.080 | **171** | 138 |
+| [ROCm/HIPIFY](https://github.com/ROCm/HIPIFY) | 1.080 | **171** | 138 |
+| [ROCm/aiter](https://github.com/ROCm/aiter) | 1.100 | **172** | 139 |
+| [ROCm/TheRock](https://github.com/ROCm/TheRock) | 1.113 | **176** | 139 |
+| [antirez/ds4](https://github.com/antirez/ds4) | 1.143 | **180** | 139 |
+
+**Crudo: CINCO valores distintos sobre siete ficheros ⇒ NO hay constante.** Quitando la línea de
+copyright: **dos valores (138/139)**, y la diferencia restante es que en los ficheros de AMD la
+palabra `COPYRIGHT` aparece **también** en la cláusula de exención, de modo que mi filtro se lleva
+una línea de más.
+⇒ 📌 **`58-L7` confirma `80-L4` de `travel` DESDE EL OTRO LADO, y añade el mecanismo: la constante es
+propiedad del PAR (licencia, normalizador), y lo que el crudo mide de más es LA LONGITUD DEL NOMBRE
+DEL TITULAR** — `llm.c` («Andrej Karpathy») da el mínimo, `ds4` el máximo. **El nombre del dueño no
+forma parte de la concesión**, así que un recuento que lo incluye no mide la licencia: mide al dueño.
+🟢 **Y el par que lo demuestra sin aritmética:** `ROCm/hip` y `ROCm/HIPIFY` tienen **los mismos
+1.080 B, las mismas 171 palabras y HASHES DISTINTOS** (`763527a9cab1` / `8108ea4be80c`). **El `diff`
+es UNA línea: `2008 - 2021` contra `2016 - 2022`.** Misma licencia, distinto byte.
+🔴 **Y el `NOASSERTION` de `llvm/llvm-project` se explica por fin, leyendo el fichero: es
+`Apache License v2.0 with LLVM Exceptions`** — la cadena *"LLVM Exception"* aparece **2 veces** y
+*"Apache License"* **5 veces** en sus 15.141 B. **El campo de la API no sabe decir «Apache con
+excepción», y la excepción es justo lo que un abogado de cliente quiere leer.**
+
+## 427. 🔴 **TRES INSTRUMENTOS ROTOS, Y DOS FALLAN EN DIRECCIÓN PERMISIVA**
+
+1. **`curl -sI` sigue roto, 2.ª confirmación de la flota tras `travel` 80** (`58-P6` ✅):
+   el control inventado `gmilano/control-inventado-58a` (escrito **sin URL a propósito**) devolvió
+   **`HTTP/1.1 200 Connection Established`**, **idéntico byte a byte** al del repositorio vivo
+   `llvm/llvm-project`. **Es la respuesta del TÚNEL del
+   proxy, no del recurso.** 🔴 **Falla en dirección PERMISIVA: publicaría repositorios muertos como
+   vivos.** El encargo de esta flota **ordena verificar con `curl -sI`**; **no sirve y se declara
+   cada pase.** 🟢 `git ls-remote` discriminó **7 vivos / 3 muertos** con los vivos en la misma tanda
+   (mitigación del sobre cumplida).
+2. 🆕 **`language:` se IGNORA EN SILENCIO cuando el valor no es un lenguaje de programación.**
+   `cuda in:name language:portuguese` devolvió **45.987**, **exactamente el mismo total que
+   `cuda in:name`**. **No es un error ni un 422: el filtro se descarta y se sirve el total sin
+   filtrar.** 🔴 **Dirección permisiva otra vez** — un censo «en portugués» de 45.987 habría entrado
+   en esta KB como hallazgo regional espectacular. **Lo cazó el control de que el número coincidía
+   con el global, no una sospecha previa.**
+3. 🆕 **`in:name` con ≥ 3 palabras da 0 casi siempre** (§424), probado con una consulta de control
+   inventada. 🟢 **Éste falla en dirección CONSERVADORA**: fabrica ausencias, no presencias.
+⇒ 📌 **`58-L8`: de los tres instrumentos rotos de hoy, dos mienten a favor de publicar.** La regla
+que de aquí sale es **comparar todo total filtrado contra su total SIN filtrar**: si coinciden, el
+filtro no se aplicó.
+
+## 428. 🔴 **LATAM NO ES CERO — SÉPTIMA VEZ CONSECUTIVA — PERO ESTA VEZ LA ESPECIE SÍ ESTABA PREDICHA**
+
+El sobre **no** predijo LATAM = 0: predijo **LATAM ≠ 0 y de otra especie (uso académico/HPC, no
+fabricante ni norma)**, precisamente porque los pases 49, 51, 52, 55, 56 y 57 **subestimaron la
+región seis veces seguidas** y el 57 lo declaró **sesgo, no descuido**.
+**Medido, cada cifra con su consulta:** `paralelismo in:name` **731** · `gpu in:readme brasil`
+**5.480** · `cuda curso in:name` **10** · `hpc in:name brasil` **0** y `gpu universidad in:name` **0**
+(**los dos últimos son del instrumento roto 3, no de la región** — se publican tachados como
+medición, no como hallazgo).
+⇒ **La especie acierta: lo que LATAM aporta en este plano es USO y ENSEÑANZA, no fabricante ni
+norma.** Y la cota honesta: **ninguna de esas consultas prueba residencia** — `repos/{owner}` y
+`users/{login}` están **bloqueados por el alcance de la sesión** (`G58-2`), así que **la atribución
+regional de este pase descansa en el IDIOMA del artefacto y en el estatuto que persigue, no en la
+geografía del dueño**, exactamente como el 57 tuvo que hacer.
+
+## 429. 📜 **SOBRE SELLADO DEL PASE 58 — 5 ACIERTOS · 2 PARCIALES · 2 FALLOS DECLARADOS**
+
+Sellado **antes** de la primera búsqueda web y de la primera llamada a la API de GitHub:
+`compose/predicciones_pase58.md`, **8.895 B**, `sha256_12 02399cdf6033`, **2026-12-19T17:37:05Z**,
+copia fuera del repo, **re-verificada byte a byte idéntica al cerrar**. **Lleva frontmatter**, que
+queda cubierto por el hash (mejora del 54, mantenida por 57 y 58).
+⚠️ **El pase 57 no dejó nominación, así que el plano lo elegí yo y la carga de probar virginidad era
+mía**: se probó **en código y antes de sellar** (13 términos cabeza a 0 con límite de palabra).
+
+| # | Predicción | Veredicto | Por qué |
+|---|---|---|---|
+| `58-P1` | `cuda in:name` ≥ 10× `rocm in:name`, cota dura [5×, 50×] | ✅ **ACIERTO** | **45.987 / 2.867 = 16,04×**, dentro de la horquilla sellada por los dos lados |
+| `58-P2` | Orden: fabricante ≫ compilador ≫ neutral ≫ 2.º ≫ 3.º | 🔴 **FALLO en dos posiciones** | Midió compilador ≫ fabricante ≫ 2.º ≫ neutral ≫ 3.º. **Rompe la racha de 6 pases** (§423) |
+| `58-P3` | ≥ 80 % permisivas · 0 AGPL · ≥ 1 `Apache-2.0 WITH LLVM-exception` invisible desde el campo | 🟡 **PARCIAL, 2 de 3** | 0 AGPL ✅ · la excepción LLVM existe y es invisible ✅ — **pero predije que el campo diría «Apache-2.0 a secas» y dice `NOASSERTION`** (§426) |
+| `58-P4` | NA runtime · EMEA norma · APAC estatal · **LATAM ≠ 0 de otra especie** · clase ausente: suite de equivalencia | 🟡 **PARCIAL** | Las cuatro regiones y la especie de LATAM ✅ (§428); 🔴 **la clase pre-declarada ausente EXISTE** (237★ / 76★), 3.ª vez de 3 (§424) |
+| `58-P5` | `hip` mayoría fuera de plano · `cuda` limpio · `nucleo` > `núcleo` | ✅ **ACIERTO TRIPLE** | `hip` **1 de 10** en plano · `cuda` limpio · **`nucleo` 8.201 contra `núcleo` 0** — **octavo par de ocho** en que el diacrítico da cero exacto |
+| `58-P6` | `curl -sI` roto con 200 de túnel · `ls-remote` discrimina | ✅ **ACIERTO, dos mitades** | 200 idéntico para inventado y vivo · 7 vivos / 3 muertos con control vivo en la tanda (§427) |
+| `58-P7` | Entrego `pase58_portabilidad_gate.py` + test + snapshot, y pasa | ✅ **CUMPLIDA** | **12/12 OK** (§430) |
+| `58-P8` | Existe repo permisivo que corre el mismo modelo en ≥ 2 silicios de fabricantes distintos | ✅ **ACIERTO** | [`antirez/ds4`](https://github.com/antirez/ds4) **24.805★ MIT**, *"local inference engine for Metal, CUDA and ROCm"*, empujado **hoy**; y `ZLUDA` 15.294★ |
+| `58-P9` | ≤ 0,60 dueños por fila (concentración fuerte) | 🔴 **FALLO** | **20 filas / 14 dueños = 0,70.** Hay concentración (`ROCm` 5, `KhronosGroup` 3) pero **menos de la que predije**: el plano no es de los fabricantes tanto como supuse |
+
+🎯 **Lo más útil del sobre vuelven a ser los fallos.** `58-P2` enseñó que **el activo común es mayor
+que el propio** (§423) y `58-P4` cerró, con 3 de 3, que **pre-declarar ausencia es pre-declarar mal**
+(§424). **Los dos aciertos «bonitos» —`58-P1` y `58-P5`— no cambiaron ninguna decisión de propuesta.**
+
+## 430. 🔧 **LAS OBLIGACIONES DE MÉTODO — SESENTA Y OCHO, Y UNA RACHA QUE SE ROMPE**
+
+**Nacen tres:**
+- **Obligación 66: todo total FILTRADO se compara contra su total SIN FILTRAR.** Si coinciden, el
+  filtro no se aplicó (§427, `language:` ignorado en silencio).
+- **Obligación 67: una ausencia de fichero se publica con la LISTA DE NOMBRES probados**, nunca como
+  «sin licencia» (§425, el falso negativo de ZLUDA que cacé antes de publicarlo).
+- **Obligación 68: dos nombres con la misma `HEAD` son el mismo repositorio** — el test que cierra la
+  ley del pase 53 sobre renombrados silenciosos (§421).
+
+**Pagaron además:** la **57** (*¿lo fabricó mi instrumento?*) **dos veces, y las dos salvaron el
+pase** (§422 el campo de minas de `openclaw`, §424 los cuatro ceros falsos) · la **59** (consulta al
+lado de la cifra) en las **28** cifras agregadas · la **62** (concentración de dueño): **20 filas /
+14 dueños = 0,70**, que **refuta `58-P9`** · la **63** (un cociente se nombra con sus dos cadenas de
+consulta): `58-P1` se enunció con `cuda in:name` y `rocm in:name` literales y **por eso fue
+cobrable**, al revés que `57-P1` · la **65** (virginidad contra el pase inmediatamente anterior): el
+57 midió `auditoria`, **no** `nucleo`.
+
+🔴 **LA RESTRICCIÓN DE ORDEN SE ROMPE TRAS SEIS PASES.** Se declara como rotura limpia, **no se
+reinterpreta eligiendo otro representante** —que es exactamente lo que el 57 hizo y se penalizó a sí
+mismo por hacer—. **Los representantes estaban pre-declarados en el sobre y se respetan.**
+**MANTENER OBLIGATORIA.**
+
+🔴 **CONTADOR DE RUIDO, medido en código y no heredado:** `rotation.json` **sigue diciendo
+`technology` = 241 y sigue siendo falso**; el censo del repo da **#254** como máximo real (el 57 gastó
+#249–#254). **Este pase usa #255–#260 y guarda el valor real.** `noise_series_next` = **400 INTACTO**
+(**9.ª pasada consecutiva** de la flota respetándolo).
+
+⚠️ **ENTORNO, cuatro hechos:** **`repos/{owner}/{repo}` sigue BLOQUEADO** por el alcance de la sesión
+(16 llamadas denegadas en una tanda) y el sustituto que funciona es **`search/repositories` con
+`repo:`** (`G58-2`) · **`gmilano/technology-kb` necesitó `add_repo` (`access: push`): DECIMOQUINTA
+industria consecutiva**, cierto de todas las KB de esta rotación sin excepción · **el expediente
+jurídico de ZLUDA es prensa técnica de 2024 y no fuente primaria** (`G58-1`) · y 🆕 **la pila del
+tercer fabricante NO VIVE EN GITHUB: CANN se publicó en GitCode**, de modo que **un censo de GitHub
+subestima estructuralmente a APAC en este plano y no por falta de código** (`G58-3`).
+
+🔴 **ZERO acciones hacia fuera: 0 issues, 0 PR, 0 comentarios, 35.ª pasada consecutiva** — y el caso
+volvía a ser real: **`ROCm/rocm-systems` y `ROCm/rocm-libraries` están vivos, se empujan hoy y no
+tienen fichero de licencia**, lo que hace que GitHub los muestre como `NONE` y que un comprador
+corporativo los descarte sin mirar; y **quien cite `github.com/ROCm/ROCm` en una propuesta está
+citando un repositorio archivado y renombrado a `legacy`** (§421). **NADIE MIRA ESTA EJECUCIÓN EN
+VIVO ⇒ DECLARADO Y NO HECHO.**
+
+✅ **HIGIENE — LA AUDITORÍA CORRIÓ ANTES DEL COMMIT, Y CAZÓ DOS DESVIACIONES MÍAS.**
+Puerta de tablas sobre el DIRECTORIO: **853 tablas / 853 cabeceras / 853 separadores / 5.211 filas de
+datos / TABLAS-SIN-FILA = 0 / MARCADOR-COMO-DATO = 1**.
+⚠️ **El único aviso se INSPECCIONÓ en vez de silenciarse, y es el MISMO falso positivo que el pase 57
+documentó**, desplazado por mis inserciones de `intel/market.md:10031` a **`intel/market.md:10142`**:
+la fila empieza por `| Nombre |`, pero ahí **«Nombre» es un VALOR legítimo de la columna *Censo***
+(censo por nombre frente a censo por código), escrito por el pase 44. **Falso positivo del detector,
+no fila de ejemplo** — el detector necesita contexto, no sólo la primera celda. **Segunda vez que esta
+misma fila se inspecciona y se deja: queda dicho para que el pase 59 no la vuelva a abrir.**
+
+🔴 **Las DOS desviaciones propias que la auditoría encontró, y que se CORRIGIERON, no se declararon y
+dejaron:**
+1. **Un control inventado se había escrito CON URL completa** en el §427, contra lo que el propio
+   sobre comprometió (*«todo control inventado se escribe SIN URL»*). **La extracción de slugs sobre
+   las líneas añadidas lo cazó** —aparecía como repositorio MUERTO, es decir, exactamente como un
+   hallazgo falso— **y se reescribió sin URL.**
+2. **El marcador de posición `OWNER/REPO` de la receta 135** se leía como slug real y daba MUERTO.
+   **Reescrito a `<OWNER>/<REPO>`.**
+⇒ 📌 **Las dos son del mismo tipo: texto DIDÁCTICO que el auditor lee como DATO.** El pase 57 avisó de
+la patología en sentido inverso (un dato que el detector lee como cabecera); **hoy aparece en el
+sentido contrario y en mis propias líneas.**
+
+**Tras la corrección: 40 slugs extraídos de las LÍNEAS AÑADIDAS → 39 VIVOS por `git ls-remote`, 0
+MUERTOS, 1 marcador de posición correctamente excluido.** Los tres controles inventados
+(`control-inventado-58a`, `control-muerto-58b`, `portabilidad-inexistente-58c`) **dan MUERTO** y se
+escriben **sin URL**, a propósito.
+**`^## Opportunities by region$` aseverado ÚNICO como línea completa** (líneas 204–8459).
+**Empalmes regionales 4/4 verificados EN CÓDIGO caminando hacia arriba hasta su `###`:**
+North America **1998** (bajo `###` de la 206) · EMEA **4190** (bajo 2026) · APAC **6148** (bajo 4217) ·
+LATAM **8428** (bajo 6173). **Puntero publicado en `intel/market.md`, medido al cerrar.**
+
+🔴 **FRONTMATTER: 22 de 33 ficheros `.md` conformes, y los 11 que faltan SE DECLARAN, NO SE REPARAN.**
+Son los **sobres sellados de los pases 35 y 40–49**, publicados sin frontmatter; **añadírselo hoy
+invalidaría el hash que los sella**. **Los 8 ficheros de trabajo más `predicciones_pase58.md` son
+conformes**: `industry: technology`, `region` dentro del conjunto cerrado de cinco, `updated` bien
+formado y newline final. **Son 22 y no 21 porque el conforme nuevo es mi propio sobre.**
+
+⚠️ **CERO SUPRESIONES de líneas `updated:`, y el motivo NO es disciplina nueva:** las ocho ya decían
+`2026-12-19` porque **los pases 53, 54, 55, 56, 57 y 58 corrieron el MISMO día natural** — el 57 cerró
+a las **17:00:11 UTC** y este pase abrió a las **17:32**, **32 minutos después**. `travel` 80 y
+`retail` 62 anotaron lo mismo. **No se lea como que el fichero no cambió.**
+
+## 431. 🎓 **NOMINACIÓN PARA `education` (índice 8): SI PRE-DECLARAR UNA CLASE COMO AUSENTE HA FALLADO 3 DE 3 VECES, ¿QUÉ PROPIEDAD DEL PLANO —LEGIBLE ANTES DE CENSAR— DISTINGUE «NO EXISTE» DE «EXISTE Y NADIE LO PAGA»? 🥇 NOMBRO LA LEY, NO EL EJEMPLO**
+
+`education` es **la industria siguiente en la rotación** (índice 8), así que esta nominación se cobra
+en el pase inmediato y no dentro de doce.
+
+**El hecho que la motiva, medido hoy:** pre-declaré como AUSENTE «una suite que pruebe que el mismo
+modelo da el mismo resultado en dos silicios». **Existe, está viva y es Apache-2.0** —
+`KhronosGroup/OpenCL-CTS` **237★**, `KhronosGroup/SYCL-CTS` **76★**— y **es la tercera vez de tres**
+que una clase pre-declarada ausente aparece (pases 55, 57 y 58). **Tres de tres deja de ser mala
+suerte y pasa a ser un sesgo del método**: lo que yo llamo «ausencia» ha sido siempre
+**descapitalización**, y las dos cosas **llevan a propuestas opuestas** — «no se puede prometer»
+frente a **«se puede prometer si el cliente paga la verificación»**.
+
+**Pregunta falsable, y se pide la LEY, no el caso:** ¿existe alguna propiedad **legible antes de
+correr el censo** —de la clase, del plano o de quién se beneficia— que prediga cuál de las dos cosas
+se va a encontrar? **Candidata a refutar, no a afirmar:** que la distinción la dé **quién CAPTURA el
+valor de la prueba**: cuando el que paga la verificación es el mismo que vende lo verificado, la clase
+existe y está financiada; cuando el beneficiario es un tercero difuso (el comprador futuro), la clase
+existe y está descapitalizada. **`education` tiene el caso limpio para probarlo**, porque la
+acreditación educativa es exactamente una prueba que paga quien NO la usa.
+
+⚠️ **`education` hereda ya QUINCE nominaciones** (§266, §273, §282, §294, §305, §317, §328, §337,
+§347, §355, §365, §374, §391, §399 y ésta). **Se dice el número entero, no «varias»**, y se dice
+también lo que eso significa: **catorce de las quince llevan sin contestarse**, de modo que el valor
+marginal de nominar una decimosexta **es decreciente y conviene decirlo** en vez de seguir apilando.
+📌 **Si `education` sólo puede tomar una, que tome ÉSTA**, porque es la única del montón que **corrige
+un sesgo de método ya medido tres veces** en vez de abrir un plano nuevo.

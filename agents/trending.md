@@ -4,6 +4,32 @@ region: Global
 updated: 2026-12-19
 ---
 
+## 2026-12-19 (pase 58) — **el segundo fabricante financió la portabilidad y después la mandó retirar; el nombre canónico de su pila es un repositorio `legacy` ARCHIVADO que `ls-remote` da por vivo**
+
+**Controles negativos inventados antes de registrar nada, escritos SIN URL a propósito** para que
+ninguna auditoría posterior los lea como hallazgo: `control-inventado-58a` **MUERTO** ·
+`control-muerto-58b` **MUERTO** · `portabilidad-inexistente-58c` **MUERTO** (**3/3**), contra
+**7 repositorios VIVOS por `git ls-remote` en la MISMA tanda** (mitigación de `58-P6` cumplida:
+ningún cero se leyó sin un control vivo al lado).
+
+🥇 **Lo nuevo de la semana en este plano, con su fecha y su clase de fuente:**
+
+| Qué | Cuándo | Clase de fuente | Por qué importa |
+|---|---|---|---|
+| [`AMD-Ecosystem/moat`](https://github.com/AMD-Ecosystem/moat) empujado | **2026-12-19** (hoy) | 🟢 medición propia | **Agentes que portan CUDA→ROCm/HIP**, MIT, **65★**. Es el único agente propiamente dicho del plano |
+| [`antirez/ds4`](https://github.com/antirez/ds4) empujado | **2026-12-19** (hoy) | 🟢 medición propia | **24.805★ MIT**, un fuente para **Metal + CUDA + ROCm**. La portabilidad existe y la escribe un individuo |
+| Backend **CUDA Tile IR** para Triton (NVIDIA) | 2026, *incubator* | 🟡 blog del fabricante | 🔴 **El fuente Python no cambia y el destino deja de ser neutral.** Soporte inicial sólo Blackwell |
+| *Benchmark* reproducible de *kernels* Triton **entre fabricantes** (Red Hat) | **2026-02-12** | 🟡 blog corporativo | Concluye que **mantener kernels Triton a mano no escala** entre modelos y silicios que cambian rápido |
+| CANN de Huawei «open source completado» | **2026-02-13** (prensa) y HUAWEI CONNECT **2026-09** | 🟡 prensa + fabricante | 🔴 **Se publicó en GitCode, NO en GitHub** ⇒ un censo de GitHub **subestima APAC estructuralmente** (`G58-3`). Huawei declara **61 % de desarrolladores externos**: cifra de fabricante, no verificada |
+| [`uxlfoundation/oneAPI-spec`](https://github.com/uxlfoundation/oneAPI-spec) **archivado** | **2026-09-09** | 🟢 medición propia | **216★, ARCHIVADO y SIN fichero de licencia** bajo 9 nombres probados: el organismo neutral publica su especificación sin licenciarla |
+
+⚠️ **Y el aviso que vale más que la tabla:** quien busque «el repositorio de ROCm» encontrará
+`github.com/ROCm/ROCm`, recibirá **VIVO** de `git ls-remote`, y estará mirando
+`ROCm/legacy-rocm-build` —**ARCHIVADO**— porque **las dos URL comparten la misma `HEAD`**
+(`63fd8390bf645ae3c0c715537025137127f892e3`). **Comprobación barata y local: dos nombres con la misma
+`HEAD` son el mismo repositorio.**
+
+
 ## 2026-12-19 (pase 57) — **la capa del REGISTRO DEL AI ACT: el nombre del plano es INMEDIBLE (`act` cuela `action`/`actual`/`active`/`actors`), y el unico reloj abierto del art. 19 delega la exigibilidad en una primitiva CERRADA que viene apagada**
 
 **Controles negativos inventados antes de registrar nada:** `gmilano/control-muerto-57a` **MUERTO** ·

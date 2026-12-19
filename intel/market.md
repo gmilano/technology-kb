@@ -1995,6 +1995,34 @@ prioriza un enfoque basado en riesgo (AIDA sigue siendo **propuesta**). Dentons:
 organizaciones tienen un sistema de gestión de IA integrado y AUDITABLE** — ⚠️ **encuesta de
 despacho, no cifra oficial** — y **un expediente auditable es exactamente lo que el art. 12 exigirá**.
 
+### Actualización del pase 58 (2026-12-19) — **North America en el plano de la portabilidad: la región es DUEÑA DEL CERROJO y a la vez dueña de la llave, y las dos cosas las publica permisivas**
+
+Sexto pase consecutivo en que NA aporta el **protocolo / runtime**, pero aquí la región ocupa **las
+dos orillas a la vez**, y eso no había pasado: el fabricante dominante (NVIDIA), el segundo (AMD), el
+tercero occidental (Intel), **el compilador neutral que los tres usan** (LLVM) y **el individuo que
+entrega la portabilidad real** son todos de esta región.
+
+| Pieza | ★ | Licencia **del fichero** | Lado |
+|---|---|---|---|
+| [llvm/llvm-project](https://github.com/llvm/llvm-project) | **41.880** | **Apache-2.0 WITH LLVM-exception** | 🔓 sustrato común |
+| [antirez/ds4](https://github.com/antirez/ds4) | 24.805 | MIT | 🔓 portabilidad real (individuo) |
+| [triton-lang/triton](https://github.com/triton-lang/triton) | 20.782 | MIT | 🔓 capa de kernels |
+| [NVIDIA/cutlass](https://github.com/NVIDIA/cutlass) | 10.847 | BSD-3-Clause | 🔒 dialecto del dominante |
+| [ROCm/hip](https://github.com/ROCm/hip) | 4.440 | MIT | 🔓 runtime del segundo |
+| [AMD-Ecosystem/moat](https://github.com/AMD-Ecosystem/moat) | 65 | MIT | 🔓 agentes de migración |
+
+🥇 **Lo que distingue a esta región en este plano y no se repite en ninguna otra: aquí el cerrojo NO
+es de licencia.** Todo lo de arriba es permisivo y todo es auditable. **El cerrojo es de
+ECOSISTEMA y de DECISIÓN DE NEGOCIO**: AMD financió ZLUDA, **su departamento legal pidió retirarlo**,
+y concluyó que **no hay caso de negocio** en correr CUDA sobre sus GPU; **Intel había llegado antes a
+la misma conclusión** (prensa técnica 2024, `G58-1`).
+⇒ 📌 **Para un encargo de NA eso cambia la conversación entera:** no se discute licencia —no hay nada
+que discutir—, se discute **cuánto del código del cliente vive por encima de la línea de LLVM**, que
+es la única parte que de verdad se puede mover.
+⚠️ **Cota de atribución:** `repos/{owner}` y `users/{login}` están bloqueados en esta sesión
+(`G58-2`), así que la región se asigna por **la sede conocida del titular corporativo**, no por
+medición de geografía. Para `antirez/ds4` la atribución regional **no se afirma**.
+
 ### EMEA
 
 > **Actualización del pase 10 (2026-11-23).**
@@ -4159,6 +4187,33 @@ Veeam: despliegues que avanzan **a costa del control y de la visibilidad** (prov
 despliegue sin registro conservable es exactamente eso, y en EMEA llegará a auditoría antes que en
 ninguna otra región — sólo que ahora llegará en diciembre de 2027, no en agosto de 2026.**
 
+### Actualización del pase 58 (2026-12-19) — **EMEA en el plano de la portabilidad: la región pone la PRUEBA y el ESTÁNDAR por séptimo pase seguido, y esta vez el organismo ARCHIVÓ su propia especificación sin licenciarla nunca**
+
+Séptimo pase consecutivo con la región del lado de la **regla**; la novedad es **qué clase de regla**:
+aquí no hay reglamento, hay **consorcio**. Khronos (origen europeo, gobernanza internacional) publica
+**las dos suites de conformidad del plano**, que son **la única pieza que convierte «portable» en una
+afirmación comprobable**:
+
+| Pieza | ★ | Licencia **del fichero** | Último push |
+|---|---|---|---|
+| [KhronosGroup/OpenCL-CTS](https://github.com/KhronosGroup/OpenCL-CTS) | **237** | **Apache-2.0** (11.358 B / 1.581 pal) | 2026-12-17 |
+| [KhronosGroup/SYCL-CTS](https://github.com/KhronosGroup/SYCL-CTS) | **76** | **Apache-2.0** (11.357 B / 1.581 pal) | 2026-12-10 |
+| [KhronosGroup/OpenCL-Docs](https://github.com/KhronosGroup/OpenCL-Docs) | 431 | 🔴 **aviso de REENVÍO, no licencia** (1.198 B) | 2026-12-17 |
+| [uxlfoundation/oneAPI-spec](https://github.com/uxlfoundation/oneAPI-spec) | 216 | 🔴 **SIN FICHERO** (4 ramas × 9 nombres) | **ARCHIVADO 2026-09-09** |
+
+🔴 **El hallazgo regional, y es el mismo que esta flota lleva encontrando en cinco industrias
+seguidas, agravado:** el organismo que publica la especificación neutral **no sólo la publica sin
+fichero de licencia — además ARCHIVÓ el repositorio**. Y `OpenCL-Docs` no tiene licencia única sino un
+**aviso que reenvía a los ficheros individuales** (CC BY 4.0 para las *specs*).
+⚠️ **Matiz honesto, porque el titular fácil sería falso:** la UXL Foundation **sigue activa** —reunión
+anual de miembros el **2026-01-15**, *oneAPI Dev Summit* el **2026-12-01**, colaboración anunciada con
+Khronos sobre SYCL— y declaró para 2026 objetivos de **transparencia de gobernanza** (paneles de CI
+públicos, actas del comité). **Lo archivado es el repositorio de la especificación, no la fundación.**
+Fuente: páginas de la propia UXL y de Intel ⇒ **clase de fuente: parte interesada**.
+⇒ 📌 **Para un encargo EMEA:** es la única región que aporta **el instrumento de verificación**, y
+está **descapitalizado** (237★ y 76★). **Eso es exactamente una oportunidad de servicio**: correr la
+CTS por el cliente es trabajo cualificado que nadie está vendiendo.
+
 ### APAC
 
 > **Actualización del pase 10 (2026-11-23) — el mapa regulatorio, por país y con fechas.**
@@ -6089,6 +6144,31 @@ mayoría de países de NA y Europa en adopción empresarial. KPMG: **26 %** esca
 empresa; Confluent: **49 %** señala infraestructura de datos en tiempo real insuficiente (proveedor).
 ⚠️ **Esa última es la cota que importa aquí: un registro probatorio con plazo exige almacén duradero
 y consultable, y la mitad de la región declara no tener la base.**
+
+### Actualización del pase 58 (2026-12-19) — **APAC en el plano de la portabilidad: es la ÚNICA región con una pila alternativa COMPLETA de impulso estatal, y el censo de GitHub NO PUEDE VERLA porque vive en GitCode**
+
+`58-P4` predijo «APAC = pila alternativa de impulso estatal» y **acierta**, pero el hallazgo no es la
+predicción: es **por qué casi no se mide**.
+
+**Lo declarado (clase de fuente: fabricante y prensa, no verificable desde aquí):** Huawei anunció en
+**agosto de 2025** que abriría **CANN**, el *toolkit* de sus procesadores Ascend, explícitamente para
+competir con CUDA; en **febrero de 2026** la prensa informó de que **las bibliotecas de operadores, de
+comunicación, el *graph engine*, Ascend C y el runtime estaban ya publicados**, con **más de 60
+clientes y socios** y **más de 420 operadores de alto rendimiento** construidos encima. En **HUAWEI
+CONNECT 2026 (septiembre)** Huawei declaró que **el 61 % de los desarrolladores activos en CANN son
+externos** y que Ascend está **soportado oficialmente como backend acelerador de PyTorch**.
+
+🔴 **Y el hallazgo de instrumento, que es lo que esta KB puede afirmar de primera mano: NADA DE ESO
+ESTÁ EN GITHUB. CANN se publicó en GitCode.** Medido:
+`cann in:name` **22.238** con **0 de los 10 primeros por estrellas en el plano** (son `cannon.js`,
+`CannerCMS`, `cannoli`…) · `ascend in:name` **13.640**, inseparable del verbo inglés ·
+`ascend in:name cann` **43**.
+⇒ 📌 **`G58-3`: un censo de GitHub subestima APAC en este plano por ARQUITECTURA DEL INSTRUMENTO, no
+por falta de código.** Es la primera vez que esta KB localiza una capa entera **fuera del universo que
+mide**, y **el signo del error se declara NEGATIVO**: lo que publico sobre APAC aquí es **una cota
+inferior**, y no sé de qué tamaño.
+⚠️ **Lo que NO se afirma:** que CANN esté «completo», que iguale a CUDA, ni el 61 %. **Son cifras de
+fabricante.** Los analistas citados por la prensa esperaban **años** para igualar el ecosistema.
 
 ### LATAM
 
@@ -8344,6 +8424,37 @@ planean escalar en 12 meses, pero **menos de 1 de cada 5** declara marco formal 
 tiene aún un régimen de IA plenamente maduro y armonizado**. ⚠️ **Fuentes en conflicto sobre la fecha
 de la Ley 21.719, REGISTRADA Y NO PROMEDIADA: la IAPP la sitúa con plazos hacia finales de mayo de
 2026 y otras fuentes en diciembre de 2026. No se resuelve desde aquí.**
+
+### Actualización del pase 58 (2026-12-19) — **LATAM en el plano de la portabilidad: NO es cero, la ESPECIE estaba predicha, y por una vez la predicción no subestimó la región**
+
+**Séptimo pase consecutivo en que LATAM no es cero.** La diferencia con los seis anteriores es que
+**esta vez el sobre no predijo cero**: predijo **≠ 0 y de otra especie — uso académico y HPC, no
+fabricante ni norma**, precisamente porque el pase 57 declaró la subestimación repetida como **sesgo,
+no descuido**. **La especie acierta.**
+
+**Medido, cada cifra con su cadena de consulta:**
+`paralelismo in:name` **731** · `gpu in:readme brasil` **5.480** · `cuda curso in:name` **10** ·
+~~`hpc in:name brasil` 0~~ y ~~`gpu universidad in:name` 0~~ — **los dos últimos se tachan: son del
+instrumento roto nº 3** (`in:name` con ≥ 3 palabras da 0 casi siempre, probado con consulta de
+control), **no de la región**.
+🔴 **Y el cero que SÍ hay que declarar como mío y no como suyo:**
+`cuda in:name language:portuguese` devolvió **45.987**, *idéntico al total global sin filtrar* ⇒ **el
+filtro se descartó en silencio**. **No tengo medición de código en portugués de este plano**, y el
+número que parecía darla era un artefacto.
+
+⇒ **Lo que LATAM aporta aquí es USO y ENSEÑANZA**, y encaja con lo que dicen las fuentes
+secundarias: adopción creciente y desigual (**85 %** de las *startups* encuestadas por **BID Lab** en
+mayo de 2026 —cuyo negocio central NO es la IA— ya usan herramientas de IA generativa), concentración
+de casos faro en el sector financiero (WEF, enero de 2026) y **brechas de infraestructura, coste de
+implantación y retención de talento** como barreras (UBS). **Chile** impulsa **Latam-GPT**, primer
+modelo abierto entrenado con datos de la región, y **AWS, Microsoft y Google** expanden centros de
+datos en Argentina, Brasil y México.
+📌 **La lectura que importa para una propuesta regional:** si la región **alquila** el cómputo a
+hiperescalares en vez de poseerlo, **la portabilidad entre silicios deja de ser una cuestión de
+`#ifdef` y pasa a ser una cláusula de contrato de nube** — y ahí el instrumento útil no es el
+compilador, es la suite de conformidad, que **nadie está corriendo** (§EMEA).
+⚠️ **Cota de atribución, igual que en las otras tres regiones:** `repos/{owner}` y `users/{login}`
+están bloqueados (`G58-2`); lo medido es **el idioma del artefacto**, no la geografía del dueño.
 
 ## Posicionamiento Globant
 
@@ -10915,3 +11026,81 @@ desviado** — se dice, porque el 80 de `travel` cazó al suyo con 44–66 líne
 
 ⚠️ **Las dos últimas filas son las únicas de medición propia y las únicas reproducibles con la
 consulta al lado. Las nueve primeras son de terceros y no se promedian entre sí.**
+
+## Market size — addendum del pase 58 (2026-12-19): **el plano SÍ tiene cifra de mercado y la dispersión es 1,23× entre analistas mayores — lo raro no es el rango, es que NO EXISTE TABLA AUDITADA**
+
+| Magnitud | Cifra | Clase de fuente |
+|---|---|---|
+| Cuota de NVIDIA en ingresos de aceleradores de IA, 1.º semestre 2026 | **75 % – 81 %** | Analista (recopilación de prensa financiera) |
+| Cuota de NVIDIA según IDC | **81 %** | Analista mayor |
+| Cuota de NVIDIA proyectada 2026 (Silicon Analysts) | **~75 %** | Analista |
+| Cuota de NVIDIA en ingresos de procesadores de IA (Morgan Stanley) | **~85 %** | Banco de inversión |
+| Cuota de NVIDIA en GPU de centro de datos | **~92 %** | Analista — ⚠️ **otra unidad: GPU de CD, no aceleradores** |
+| Ingresos AMD Instinct 2025 | **7.000 – 8.000 M$** (≈ 5 – 7 % del total) | Analista |
+| Consenso Visible Alpha para MI400 en 2026 | **≈ 7.200 M$** (≈ 25 % de las ventas de CD de AMD) | Consenso de analistas (S&P Global) |
+| Cuota de Intel en GPU de IA | **≈ 1 %** | Analista |
+
+⚠️ **Dispersión entre las cuatro cifras comparables (75 · 75 · 81 · 85) = 1,23×.** Es **la dispersión
+MÁS BAJA que ha medido esta KB** —frente a 4,09× en garantía de edad, 6,7× en DMARC, 12× en el precio
+del QWAC de `travel` 80—. **Y aun así no se promedian**, por la razón que la propia fuente declara:
+🔴 **no existe tabla auditada de cuota de aceleradores de IA**, y **la cuota por INGRESOS favorece
+estructuralmente a NVIDIA porque sus chips se venden con prima de precio**. El 92 % **no entra en el
+promedio: mide otra cosa** (GPU de centro de datos, no aceleradores).
+
+🥇 **La cifra que de verdad ordena este plano no es ninguna de esas, y es medición propia:**
+
+| Magnitud | Valor | Fuente |
+|---|---|---|
+| `cuda in:name` / `rocm in:name` | **16,04×** (45.987 / 2.867) | 🟢 **Medición propia 2026-12-19** |
+| Plugin de Kubernetes del dominante / del segundo (★) | **9,7×** (3.948 / 405) | 🟢 **Medición propia 2026-12-19** |
+| Compilador neutral / runtime del dominante (★) | **3,9×** (41.880 / 10.847) | 🟢 **Medición propia 2026-12-19** |
+| Suite que PRUEBA la portabilidad / compilador (★) | **0,006×** (237 / 41.880) | 🟢 **Medición propia 2026-12-19** |
+
+⇒ **El foso medido en código (16,04× en repositorios) es MÁS ESTRECHO que el medido en dinero
+(≈ 5× : 81 % contra 16 % del resto) y MUCHO más estrecho que el de ecosistema de despliegue (9,7×).**
+**Las tres son ciertas y miden cosas distintas: código escrito, dinero facturado y herramienta
+operable.** Quien cite una sola de ellas como «el foso de CUDA» está eligiendo su conclusión.
+
+## Regional-insert pointer — pase 58
+
+**MEDIDO EN CÓDIGO al cerrar, no heredado** (el pase 80 de `travel` encontró el puntero de su
+predecesor desviado entre 44 y 66 líneas en las cuatro regiones):
+
+| Región | Cabecera `###` | Empalme del pase 58 |
+|---|---|---|
+| North America | línea **206** | línea **1998** |
+| EMEA | línea **2026** | línea **4190** |
+| APAC | línea **4217** | línea **6148** |
+| LATAM | línea **6173** | línea **8428** |
+
+Bloque `## Opportunities by region`: líneas **204–8459**, **aseverado ÚNICO como línea completa**.
+**Censo verificado en código: 4/4 empalmes, los 4 dentro del bloque y bajo su propia región.**
+**`technology` tiene CUATRO regiones y no usa bloque `Global` dentro de este apartado.**
+
+## Citability & gaps — addendum del pase 58 (2026-12-19): **5 brechas, `G58-1` … `G58-5`, cada una con unidad, denominador y signo del error**
+
+- **`G58-1` — El expediente jurídico de ZLUDA es PRENSA TÉCNICA DE 2024, no fuente primaria.**
+  No hay demanda, ni carta, ni documento de AMD legible desde aquí. **Unidad:** documentos primarios
+  leídos = **0 de 1**. **Signo del error: desconocido** — la historia puede estar matizada en
+  cualquier dirección. **Lo que sí es medición propia: el repositorio está vivo, 15.294★, empujado
+  2026-12-13.**
+- **`G58-2` — La LOCALIZACIÓN del dueño es INMEDIBLE desde esta sesión.** `repos/{owner}/{repo}` y
+  `users/{login}` están bloqueados por el alcance (**16 llamadas denegadas en una tanda**). La
+  atribución regional de este pase descansa en **la sede conocida del titular corporativo y en el
+  idioma del artefacto**, no en geografía medida. **Denominador: 0 de 20 filas con residencia
+  verificada.** **Signo del error: desconocido.**
+- **`G58-3` — La pila del tercer fabricante NO ESTÁ EN GITHUB: CANN se publicó en GitCode.**
+  Todo censo de este pase mide un universo que **excluye por arquitectura** la capa alternativa de
+  APAC. **Unidad:** repositorios CANN censados en GitCode = **0** (no se midió; el host no se sondeó).
+  🔴 **Signo del error: NEGATIVO y de tamaño desconocido** — lo publicado sobre APAC es **cota
+  inferior**.
+- **`G58-4` — No hay medición de código de este plano en portugués ni en español.** La consulta que
+  parecía darla (`cuda in:name language:portuguese` = 45.987) resultó ser **el total sin filtrar**,
+  porque `language:` se descarta en silencio con valores que no son lenguajes de programación.
+  **Signo del error: la cifra retirada era POSITIVA (inflaba LATAM).**
+- **`G58-5` — Ningún artefacto de TERCEROS ejecutado, 18.º pase consecutivo.** El pase 56 retiró esa
+  deuda como **no tomable desde este entorno** tras dos denegaciones del clasificador de permisos, y
+  el 57 y el 58 la respetan en vez de reintentarla por otra vía. **Lo ejecutado hoy es código
+  propio** (`compose/pase58_portabilidad_gate.py`, **12/12 OK**), **26 `git ls-remote`**, **11
+  ficheros de licencia descargados y medidos byte a byte** y **24 consultas a `search/repositories`**.
+  **Es limitación declarada del entorno, no deuda abierta.**

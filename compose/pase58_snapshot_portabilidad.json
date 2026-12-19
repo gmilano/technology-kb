@@ -1,0 +1,92 @@
+{
+  "pase": 58,
+  "industria": "technology",
+  "fecha": "2026-12-19",
+  "plano": "la capa que hace portable un modelo entre silicios",
+  "sobre_sellado": {
+    "fichero": "compose/predicciones_pase58.md",
+    "bytes": 8895,
+    "sha256_12": "02399cdf6033",
+    "sellado_utc": "2026-12-19T17:37:05Z",
+    "lleva_frontmatter": true
+  },
+  "censo_in_name": {
+    "cuda in:name": 45987,
+    "rocm in:name": 2867,
+    "hip in:name": 35926,
+    "sycl in:name": 943,
+    "oneapi in:name": 892,
+    "mlir in:name": 1590,
+    "iree in:name": 462,
+    "triton in:name": 6658,
+    "cann in:name": 22238,
+    "ascend in:name": 13640,
+    "opencl in:name": 66405,
+    "tvm in:name": 6557,
+    "xla in:name": 5527,
+    "hipify in:name": 17,
+    "conformance in:name": 2060,
+    "cts in:name": 18055,
+    "nucleo in:name": 8201,
+    "nucleo_con_tilde in:name": 0,
+    "paralelismo in:name": 731,
+    "ascend in:name cann": 43
+  },
+  "cociente_58P1": {"numerador": "cuda in:name", "denominador": "rocm in:name", "valor": 16.04},
+  "minas_de_subcadena": {
+    "opencl": {"total": 66405, "en_plano_de_los_10_primeros": 0, "causa": "prefijo de openclaw/openclaude/openclash/opencloud/OpenCLI"},
+    "hip": {"total": 35926, "en_plano_de_los_10_primeros": 1, "causa": "subcadena de chip/ship/hippy/hipaa"},
+    "cann": {"total": 22238, "en_plano_de_los_10_primeros": 0, "causa": "subcadena de cannon/canner/cannoli"}
+  },
+  "licencias_leidas_del_fichero": {
+    "llvm/llvm-project": {"bytes": 15141, "palabras": 2082, "sha256_12": "8d85c1057d74", "texto": "Apache-2.0 WITH LLVM-exception", "campo_api": "NOASSERTION"},
+    "intel/llvm": {"bytes": 15141, "palabras": 2082, "sha256_12": "8d85c1057d74", "texto": "identico byte a byte al de llvm/llvm-project", "campo_api": "NOASSERTION"},
+    "NVIDIA/cutlass": {"bytes": 2217, "palabras": 310, "sha256_12": "4487183416eb", "texto": "BSD-3-Clause", "campo_api": "NOASSERTION"},
+    "KhronosGroup/OpenCL-Docs": {"bytes": 1198, "palabras": 151, "sha256_12": "01db48fbe12f", "texto": "aviso de reenvio a ficheros individuales (CC BY 4.0 para las specs)", "campo_api": "NOASSERTION"},
+    "triton-lang/triton": {"bytes": 1132, "palabras": 192, "sha256_12": "92640fb97222", "texto": "MIT dentro de un bloque de comentario C", "campo_api": "MIT"},
+    "iree-org/iree": {"bytes": 12719, "palabras": 1763, "sha256_12": "579fa63489ca", "texto": "Apache-2.0", "campo_api": "Apache-2.0"},
+    "apache/tvm": {"bytes": 11940, "palabras": 1626, "sha256_12": "d09045045216", "texto": "Apache-2.0", "campo_api": "Apache-2.0"},
+    "openxla/xla": {"bytes": 11356, "palabras": 1581, "sha256_12": "43070e2d4e53", "texto": "Apache-2.0", "campo_api": "Apache-2.0"},
+    "KhronosGroup/OpenCL-CTS": {"bytes": 11358, "palabras": 1581, "sha256_12": "cfc7749b96f6", "texto": "Apache-2.0", "campo_api": "Apache-2.0"},
+    "KhronosGroup/SYCL-CTS": {"bytes": 11357, "palabras": 1581, "sha256_12": "c71d239df917", "texto": "Apache-2.0", "campo_api": "Apache-2.0"},
+    "ROCm/hip": {"bytes": 1080, "palabras": 171, "sha256_12": "763527a9cab1", "texto": "MIT", "campo_api": "MIT"},
+    "ROCm/HIPIFY": {"bytes": 1080, "palabras": 171, "sha256_12": "8108ea4be80c", "texto": "MIT; difiere de ROCm/hip en UNA linea (anios de copyright)", "campo_api": "NONE"},
+    "ROCm/TheRock": {"bytes": 1113, "palabras": 176, "sha256_12": "7728762ecd32", "texto": "MIT", "campo_api": "MIT"},
+    "ROCm/legacy-rocm-build": {"bytes": 1113, "palabras": 176, "sha256_12": "7728762ecd32", "texto": "MIT; identico byte a byte al de ROCm/TheRock", "campo_api": "MIT"},
+    "ROCm/aiter": {"bytes": 1100, "palabras": 172, "sha256_12": "0baca809927c", "texto": "MIT con simbolo (c) unicode", "campo_api": "MIT"},
+    "AMD-Ecosystem/moat": {"bytes": 1085, "palabras": 171, "sha256_12": "3de7fea91135", "texto": "MIT", "campo_api": "MIT"},
+    "karpathy/llm.c": {"bytes": 1072, "palabras": 169, "sha256_12": "c8fc942cedc3", "texto": "MIT", "campo_api": "MIT"},
+    "antirez/ds4": {"bytes": 1143, "palabras": 180, "sha256_12": "4a8a1358f5b0", "texto": "MIT", "campo_api": "MIT"},
+    "vosen/ZLUDA": {"ficheros": ["LICENSE-APACHE", "LICENSE-MIT"], "texto": "concesion DOBLE; el campo de la API nombra solo Apache-2.0", "campo_api": "Apache-2.0"},
+    "uxlfoundation/oneAPI-spec": {"ficheros": [], "texto": "SIN FICHERO en 4 ramas x 9 nombres; repositorio ARCHIVADO 2026-09-09", "campo_api": "NOASSERTION"},
+    "ROCm/rocm-systems": {"ficheros": [], "texto": "SIN FICHERO en 4 ramas x 9 nombres; vivo y empujado 2026-12-19", "campo_api": "NONE"}
+  },
+  "constante_mit_bajo_normalizador_crudo": {
+    "normalizador": "wc -w sin normalizar",
+    "valores": [169, 171, 171, 172, 176, 180],
+    "distintos": 5,
+    "ficheros": 7,
+    "conclusion": "no hay constante; el crudo mide la longitud del nombre del titular",
+    "sin_linea_de_copyright": [138, 139],
+    "constante_declarada_por_la_flota": 165
+  },
+  "renombrado_probado_por_head": {
+    "ROCm/ROCm": "63fd8390bf645ae3c0c715537025137127f892e3",
+    "ROCm/legacy-rocm-build": "63fd8390bf645ae3c0c715537025137127f892e3",
+    "veredicto": "mismo repositorio; el nombre canonico resuelve por renombrado y esta ARCHIVADO"
+  },
+  "instrumentos_rotos": {
+    "curl -sI": "200 Connection Established identico para nombre inventado y repo vivo (direccion PERMISIVA)",
+    "language: en search/repositories": "ignorado en silencio si el valor no es un lenguaje de programacion; devuelve el total sin filtrar (direccion PERMISIVA)",
+    "in:name con >=3 palabras": "0 casi siempre; probado con consulta de control inventada (direccion CONSERVADORA)"
+  },
+  "controles_inventados": {
+    "gmilano/control-inventado-58a": "MUERTO",
+    "gmilano/control-muerto-58b": "MUERTO",
+    "gmilano/portabilidad-inexistente-58c": "MUERTO",
+    "vivos_en_la_misma_tanda": 7
+  },
+  "concentracion_de_dueno": {"filas": 20, "duenos": 14, "cociente": 0.7, "mayor": {"ROCm": 5, "KhronosGroup": 3}},
+  "serie_de_ruido": {"leido_en_rotation_json": 241, "medido_en_el_repo": 254, "usados": "255-260", "guardado": 260},
+  "puerta": {"fichero": "compose/pase58_portabilidad_gate.py", "test": "12/12 OK"}
+}
