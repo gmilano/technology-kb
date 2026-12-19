@@ -2024,3 +2024,29 @@ su nombre vigente**, que este pase no resolvió y se declara como pendiente.
 sobre HTTP 402) + TACP de Forter (confianza agente↔comercio).** Las cuatro son permisivas y ninguna
 obliga a abrir el código del cliente. **Es la única ruta medida de este pase que no toca un
 `NOASSERTION` en ningún escalón.** Receta detallada en `compose/patterns.md` (Receta 126).
+
+## Pase 55 (2026-12-19) — plataformas reales del **modelo firmado**: lo que ya opera un equipo, y **cuál de ellas te obliga a abrir tu propio entregable**
+
+⚠️ **Aquí «plataforma» no es un ERP: es el registro donde el modelo vive y desde el que se carga.**
+Lo que decide un encargo no es la librería de firma —es Apache-2.0 y se adopta en una tarde— sino
+**dónde guarda el cliente los pesos y si ese sitio sabe verificar**.
+
+| Plataforma | Licencia | Qué es y qué firma de verdad | Lo que hay que saber antes de presupuestar |
+|---|---|---|---|
+| **Hugging Face Hub** (cliente `huggingface_hub`) | **Apache-2.0** (cliente) | El registro de facto. Soporta `safetensors` y expone el árbol de ficheros | 🔴 **El servicio no es abierto; sólo el cliente.** La verificación de firma **no** es un control de admisión del Hub: la pones **tú** en el *pipeline* |
+| **OCI / registro de contenedores** (Harbor, Zot, Distribution) | **Apache-2.0** | Guardar el modelo como **artefacto OCI** y firmarlo con `cosign` | 🥇 **La ruta más madura hoy**: hereda 6 años de herramienta de firma. **`oci artifact in:name` = 0 menciones previas en esta KB** ⇒ ruta no explorada por la flota |
+| **Open Component Model** (`open-component-model/signing-server`) | **Apache-2.0** | **EMEA.** Describe y firma *componentes* de entrega, no sólo imágenes | **0★ y push 2026-12-18.** Vivo pero diminuto: **se evalúa, no se promete** |
+| **Red Hat Trusted Artifact Signer** (`securesign/*`) | **Apache-2.0** | Sigstore empaquetado para empresa, con su propio Rekor/Fulcio | ⚠️ **`securesign/model-transparency` es un FORK a 0★**, no la pieza *upstream*. Para soporte comercial, no para novedad |
+| **MLflow Model Registry** | **Apache-2.0** | Registro de modelos con etapas y versiones | 🔴 **No tiene concepto de firma criptográfica de artefacto.** «Model signature» en MLflow es **el esquema de entrada/salida** — **mismo homógrafo que arruinó el censo de este pase** |
+| **OWASP AISVS** como norma de aceptación | 🔴 **CC-BY-SA-4.0** | El checklist C03-01 que define qué es «verificado» | ⚠️ **Share-alike:** cítalo y síguelo; **no lo empotres** en el anexo cerrado de una propuesta |
+
+🔵 **La recomendación, y va contra la moda.** Si el cliente ya tiene registro OCI y cadena `cosign`,
+**el modelo entra ahí como artefacto OCI y el problema queda resuelto con herramienta probada.**
+Montar `model-transparency` sobre un Hub público sólo tiene sentido cuando **los pesos se publican
+hacia fuera** y hace falta el **log público de transparencia** — que es exactamente lo que impide
+que un interno publique en nombre de la empresa. **Son dos problemas distintos y se cobran distinto.**
+
+🔴 **Y el aviso que no está en ningún listado de proveedor:** cualquiera de estas plataformas firma
+**lo que subes**, y en producción se **cuantiza después**. **El fichero que carga el servidor de
+inferencia no es el que lleva la firma** (arXiv **2610.19498**). **Si el encargo promete «cadena de
+custodia del peso hasta la inferencia», ese salto hay que cerrarlo a mano y hay que presupuestarlo.**

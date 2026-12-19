@@ -1910,6 +1910,37 @@ firmados de qué hizo el agente y en nombre de quién.
   fundación neutral) y **se queda la regla** (reglamento de red, privado y de pago). ⇒ **El código es
   gratis y la admisión al riel no lo es.**
 
+#### Pase 55 (2026-12-19) — **North America en el plano del modelo firmado: la región escribe la HERRAMIENTA y la ESPECIFICACIÓN por quinto pase seguido, y aquí NO hay regulador que lo exija — el suministro máximo sale sin mandato**
+
+**Lo que la región pone, con nombres y cifras:** `sigstore/model-transparency` (**253★**,
+Apache-2.0 — la cabeza del plano, empujada por **Google, NVIDIA y HiddenLayer** a través de
+OpenSSF), `ossf/model-signing-spec` (**32★**, Apache-2.0 — la especificación, **agnóstica de PKI**),
+`protectai/modelscan` (**817★**, Apache-2.0), `cisco-ai-defense/model-provenance-kit` (**111★**,
+Apache-2.0, creado 2026-04-14), `METR/modelscan-inspect` (**2★, sin licencia**) y
+`carabiner-dev/model-signing` (**0★**, Apache-2.0, push 2026-12-14).
+**Seis de las trece filas del plano, y las dos de arriba.**
+
+🔴 **Y la celda del REGULADOR está VACÍA, verificada contra una fuente secundaria que fallaba.**
+Un borrador de OWASP AISVS afirma que *«el aviso conjunto NSA/CISA de marzo de 2026 recomienda
+explícitamente la firma criptográfica a lo largo del ciclo de vida del modelo»*. **Fui a buscar el
+documento y no lo hay.** Lo que existe en diciembre de 2026 es **`PP-26-4956` del NSA, *Immediate
+Actions to Push Toward Post-Quantum*** (1–2 de diciembre de 2026), **cuyo alcance de firma es
+software y firmware, NO modelos**; y un **CSI conjunto de mayo de 2025 sobre seguridad del DATO de
+entrenamiento**, que pide una base de procedencia firmada — **del dato, no del peso**.
+⇒ 📌 **No se publica la afirmación de la fuente secundaria. Se publica el hueco: en esta región el
+plano NO tiene mandato, y aun así es la que más código permisivo produce.**
+
+🥇 **Y eso es exactamente la celda que el sobre nominó: población obligada CERO × daño MÁXIMO.**
+**La respuesta medida es que el DAÑO basta para producir suministro abierto, y produce el de mejor
+calidad jurídica de la flota** (Apache-2.0 con organización y *spec* separada), **pero produce el
+PISO MÁS PEQUEÑO**: ×16,1 menos capital que el formato que evita el ataque. ⇒ **Sin deber, el
+mercado resuelve el problema por el camino barato (cambiar de formato) y deja el caro (probar el
+origen) a una fundación.**
+
+**Lo vendible en un encargo NA:** admisión de modelos en registro OCI con `cosign` + política de
+verificación atada a la revisión aprobada (AISVS C03-01). **No se vende como cumplimiento —aquí no
+lo es— sino como control de proveedor.**
+
 ### EMEA
 
 > **Actualización del pase 10 (2026-11-23).**
@@ -3996,6 +4027,34 @@ entra en producción, **se asume mantenimiento propio**.
   **no de Medusa**, salvo que el cliente ya la opere — y entonces se enumeran sus ficheros Enterprise
   **antes** de firmar el alcance.
 
+#### Pase 55 (2026-12-19) — **EMEA en el plano del modelo firmado: PLATAFORMA otra vez, y con esto son TRES medidas consecutivas — la regla «EMEA escribe el cumplimiento» queda enterrada, no sólo retirada**
+
+**Lo que la región pone:** `open-component-model/signing-server` (**Apache-2.0**, **0★**, push
+**2026-12-18**), el servidor de firma del **Open Component Model** —de origen SAP—, que describe y
+firma **componentes de entrega**, no sólo imágenes; y `securesign/model-transparency`, el
+*downstream* de **Red Hat** (**0★**, HEAD `dedbda93…`), que **no es pieza nueva sino un FORK** del
+*upstream* de sigstore — y que esta KB estuvo a punto de publicar mal (ver la puerta del nombre).
+
+🔴 **Dos piezas, las dos a CERO estrellas, las dos de INFRAESTRUCTURA DE ENTREGA.** Ni una de
+cumplimiento. **`54-L8` retiró «EMEA escribe el cumplimiento» tras dos fallos en condiciones
+opuestas; ésta es la TERCERA medición consecutiva en la misma dirección** ⇒ 📌 **la regla no está
+«en revisión»: está REFUTADA. EMEA escribe PLATAFORMA, y conviene predecir eso.**
+
+**El marco regulatorio que SÍ existe, y por qué no toca este plano.** El AI Act tiene el hito de
+alto riesgo el **2026-08-02** (sanciones hasta **35 M€ o el 7 % del volumen global**), y hay señales
+de **aplazamiento de algunas fases**, que se anotan como discrepancia y no como fecha firme
+(`G55-4`). **Pero ninguna de sus obligaciones exige FIRMAR EL PESO.** Pide documentación técnica,
+resumen del contenido de entrenamiento (medido en el pase 31) y gestión de riesgo.
+⇒ **La firma del modelo es, en EMEA igual que en NA, una BUENA PRÁCTICA SIN DEBER.**
+
+⚠️ **Cota de la región, declarada:** IDC mide que **el 59 % de las organizaciones EMEA descontinuó
+algún proyecto de IA** y que **dos tercios siguen en madurez temprana** — cifras de casa de análisis,
+no auditadas, y **se citan con su fuente, no como dato propio**.
+
+**Lo vendible en un encargo EMEA:** firma de **componente de entrega** (OCM/`cosign`) integrada en el
+expediente técnico del AI Act. **El argumento no es «lo exige la ley» —no lo exige— sino que el
+expediente del art. 11 queda mucho más barato de producir si los artefactos ya vienen firmados.**
+
 ### APAC
 
 > **Actualización del pase 10 (2026-11-23) — el mapa regulatorio, por país y con fechas.**
@@ -5840,6 +5899,38 @@ puedo probar que la escriba.**
 - 📌 **Lectura honesta de la región:** **APAC tiene el riel y probablemente el sustrato, y esta KB no
   puede PROBAR lo segundo desde este entorno.** Es un **hueco de instrumento**, y es distinto del
   hueco de suministro que fue APAC en el pase 53.
+
+#### Pase 55 (2026-12-19) — **APAC en el plano del modelo firmado: aparece una CLASE QUE NO ESTABA EN MI LISTA — no firma ni aloja, VERIFICA LA AFIRMACIÓN DE APERTURA DE UN PROGRAMA DE ESTADO**
+
+🥇 **La pieza:** `serithemage/korea-ai-foundation-model-verification` (**49★**, 🔴 **SIN FICHERO DE
+LICENCIA**, creado **2026-01-04**, push 2026-10-12). **Comprueba si los cinco modelos fundacionales
+nacionales de Corea —Upstage, NAVER, SKT, NC y LG— son REALMENTE abiertos**, es decir, si el modelo
+que el programa público declara abierto lo es cuando vas a descargarlo.
+
+⇒ 📌 **`55-P6` DISPARA y se cobra: predije para APAC «alojamiento e implementación a escala» y lo
+que hay es AUDITORÍA DE UNA AFIRMACIÓN DE APERTURA. No es ninguna de mis cuatro clases
+(herramienta/formato/alojamiento/verificador de firma): el objeto verificado no es un artefacto, es
+una DECLARACIÓN POLÍTICA.** Se nombra la clase y **`55-P4` se cobra INCOMPLETA**, no se fuerza al
+casillero.
+
+🔴 **Y es la fila con la peor relación valor/embarcabilidad del pase: 49★, la tercera por estrellas
+entre las piezas no-cabecera, y SIN LICENCIA ⇒ no se puede reutilizar en un entregable.** Lo
+aprovechable es **el método**, no el código.
+
+**El marco de la región, por país y sin promediar:** la **Ley Marco de IA de Corea** entra en vigor
+en **enero de 2026** con obligaciones de gestión de riesgo para sistemas de alto impacto; **China**
+mantiene el régimen más restrictivo, con deberes de **detectar y etiquetar contenido sintético**;
+**Japón y Singapur** siguen en **marco voluntario**. Forrester sitúa a **Singapur, Australia, Nueva
+Zelanda y Corea** por delante de la mayoría de países norteamericanos y europeos en **adopción
+empresarial** — cifra de casa de análisis, citada como tal.
+
+⚠️ **Hueco declarado (`G55-3`): la atribución regional de esta fila se apoya en el CONTENIDO del
+repositorio (los cinco emisores coreanos, descripción en coreano), no en metadatos de ubicación,
+porque `gh api users/{login}` sigue DENEGADO en este entorno — 14.º pase consecutivo.**
+
+**Lo vendible en un encargo APAC:** verificación de que un modelo "abierto" de un programa público
+**cumple lo que su licencia dice**, antes de construir sobre él. **Es trabajo de diligencia, y en
+esta región tiene demanda porque los programas de Estado son los que publican.**
 
 ### LATAM
 
@@ -7970,6 +8061,47 @@ licencias resuelto es diferenciador real, no higiene.**
 - 📌 **Para un encargo en la región:** el riel está resuelto y **mal empaquetado**. La oportunidad
   concreta no es escribir un protocolo —ya existe y es Apache-2.0— sino **publicar un adaptador PIX
   mantenido y CON LICENCIA** para Hyperswitch, que es justo lo que los 117 repos no son.
+
+#### Pase 55 (2026-12-19) — **LATAM en el plano del modelo firmado: CERO, y esta vez el cero está medido con cinco consultas y con el sentido de la palabra separado — el hueco es REAL, no es del instrumento**
+
+🔴 **El cero, con sus consultas al lado** (obligación 59, y obligación 57 para no repetir el error de
+`pix` del pase 54):
+
+| Consulta | `total_count` |
+|---|---|
+| `model signing location:brazil` | **0** |
+| `model signing location:mexico` | **0** |
+| `model signing location:argentina` | **0** |
+| `sigstore location:brazil` | **0** |
+| `model provenance location:chile` | **0** |
+
+🥇 **Y el control que lo vuelve honesto: en castellano la palabra SÍ da resultados, y NINGUNO es del
+plano.** `firma de modelo in:name,description` = **23**, y leída la cabeza, **`firma` resulta tener
+CUATRO sentidos distintos**, ninguno criptográfico salvo uno adyacente:
+
+- **DESPACHO / EMPRESA** — `BD_firma_juridica` (*«base de datos … para una firma jurídica»*).
+  🥇 **Éste es el sentido que ningún pase anterior había visto: `firma` = *firm*, la compañía.**
+- **BIOMÉTRICO** — `signature-detector` (*«detección de firmas manuscritas»*),
+  `Clasificador_Emociones_Firmas`.
+- **BLOQUE DE CORREO** — `my-email-signature` (*«el modelo de firma para mi email»*).
+- **CRIPTOGRÁFICO ADYACENTE, y es 1★** — `rlases/SecureQR-ID`, validación de credenciales QR:
+  **cripto sí, modelo de IA no.**
+
+**`modelo firmado in:name,description` = 2 · `procedencia del modelo in:name,description` = 1.**
+⇒ 📌 **El hueco LATAM de este plano NO es un artefacto del idioma ni del instrumento: se buscó en
+los dos idiomas, con cuatro países y con el sentido de la palabra desambiguado, y el plano no está.**
+
+**El marco de la región:** ningún país tiene un régimen de IA **maduro y armonizado**; **Brasil** y
+**Perú** encabezan, con el marco general brasileño **aún en tramitación** y el peruano ya con
+estructura **basada en riesgo**, prácticas prohibidas y **supervisión humana obligatoria** para alto
+riesgo. El BID señala el hueco de **protección de datos** como el freno. **Nada de eso menciona la
+procedencia del peso.**
+
+🔵 **La oportunidad, y es de las pocas honestas de este plano:** como **no hay deber en ninguna
+región**, LATAM **no está retrasada en cumplimiento — está retrasada en PRÁCTICA DE INGENIERÍA**. Un
+encargo aquí no compite contra incumbentes locales (**no los hay: cinco consultas a cero**) y la pila
+es **Apache-2.0 íntegra**. ⚠️ **Pero el argumento de venta NO puede ser regulatorio**, porque no lo
+es en ningún sitio; es **riesgo de proveedor**. **Se dice así, o el cliente descubre el farol.**
 
 ## Posicionamiento Globant
 
@@ -10348,3 +10480,80 @@ MIDE al cerrar y nunca se hereda.**
   seis piezas de la Receta 126 lo trae. Unidad: capacidad. Denominador: **6 piezas inspeccionadas**,
   no el ecosistema. Signo: **podría existir fuera de las seis** ⇒ **se lee como «no está en la ruta
   recomendada», no como «no existe».**
+
+## Market size — addendum del pase 55 (2026-12-19): **el plano NO tiene cifra de mercado propia, y lo que tiene es un RATIO INTERNO reproducible**
+
+🔴 **Se declara antes que nada: «mercado de la firma de modelos» NO EXISTE como categoría medida.**
+No hay casa de análisis que lo dimensione, y **no se inventa una cifra ni se deriva de otra mayor.**
+Lo que sí se puede publicar, porque se midió y se puede re-ejecutar, es la **partición interna del
+plano en estrellas**, con sus consultas:
+
+| Piso | Cabeza | ★ | Consulta |
+|---|---|---|---|
+| Formato | `safetensors/safetensors` | **4.086** | `safetensors in:name` = 279 |
+| Escáner | `protectai/modelscan` + `mmaitre314/picklescan` | **1.256** | `modelscan in:name` = 47 · `picklescan in:name` = 3 |
+| Firma | `sigstore/model-transparency` + `ossf/model-signing-spec` | **285** | `model-transparency in:name` = 35 · `model signing in:name` = 21 |
+
+**Ratios: formato/firma = ×16,1 · escáner/firma = ×4,4 · formato/escáner = ×3,3.**
+⚠️ **Son estrellas, no dinero**, y la estrella es un indicador de atención, no de gasto. **Se publica
+como lo que es: una partición de atención dentro de un plano, re-ejecutable con cinco consultas.**
+
+**Las cifras de contexto que SÍ tienen fuente, citadas y no fusionadas:** MarketsandMarkets proyecta
+el mercado de IA de **North America en 254,86 B$ en 2026** hacia **1,36 T$ en 2031** (**27,0 % CAGR**);
+BCC Research cita *guidance* de capex de hiperescalares de **~190 B$ (Microsoft FY2026)**, **220 B$
+(Amazon)** y **195–205 B$ (Alphabet)**. 🔴 **Eso es capex de empresa, no tamaño de mercado, y mezclar
+las dos cosas es el error que esta KB lleva evitando 55 pases.** GitHub Octoverse cuenta **>4,3
+millones de repositorios relacionados con IA**.
+
+## Regional-insert pointer — pase 55
+
+Los cuatro bloques regionales de este pase están **DENTRO** de `## Opportunities by region`
+(aseverado **ÚNICO como línea completa**, línea **204**), uno por región y **sin bloque `Global`**:
+**North America** (herramienta + especificación, **y celda de regulador VACÍA tras verificar que el
+mandato citado por OWASP no existe**), **EMEA** (**plataforma por TERCERA vez — la regla de
+cumplimiento queda refutada, no retirada**), **APAC** (🥇 **clase nueva: auditoría de la afirmación
+de apertura de un programa de Estado**) y **LATAM** (**0 con cinco consultas, y con los cuatro
+sentidos de `firma` separados**).
+
+⚠️ **Líneas MEDIDAS al cerrar este pase, no heredadas**, cada una verificada **caminando hacia arriba
+hasta su `### <Región>`** — censo **1/1/1/1**:
+
+| Región | Línea del empalme | Sube a `### <Región>` en |
+|---|---|---|
+| North America | **1913** | 206 |
+| EMEA | **4030** | 1944 |
+| APAC | **5903** | 4058 |
+| LATAM | **8065** | 5935 |
+
+🔴 **Las cabeceras regionales se movieron otra vez respecto del pase 54** (que midió 206 · 1913 ·
+3999 · 5844): ahora son **206 · 1944 · 4058 · 5935**, porque los empalmes se insertaron **de abajo
+arriba** y cada bloque desplaza a los de debajo. **Por eso el puntero se MIDE al cerrar y nunca se
+hereda** — y el pase 80 de `travel` documentó un desvío heredado de entre 44 y 66 líneas.
+
+## Citability & gaps — addendum del pase 55 (2026-12-19): **6 brechas, `G55-1..G55-6`, cada una con unidad, denominador y signo del error**
+
+- **`G55-1` — la afirmación de que existe un mandato NSA/CISA de firma de modelos NO se sostiene, y
+  la fuente que la hace es un borrador de OWASP.** Unidad: documento. Denominador: **0 de 1
+  documento primario localizado**. Signo del error: **la fuente secundaria SOBREAFIRMA** — lo que hay
+  (`PP-26-4956`, 1–2/12/2026) es post-cuántico y cubre **software y firmware**, no modelos.
+  **Se publica el hueco, no la afirmación.**
+- **`G55-2` — la cuota de licencias del plano se midió sobre 13 filas, no sobre el censo.** Unidad:
+  repositorio. Denominador: **13 de 279+47+35+21+3**. Signo: **la cabeza SOBREESTIMA la higiene de
+  licencia de la cola**. No se afirma que el censo entero sea 69 % permisivo.
+- **`G55-3` — la atribución regional de la fila de APAC sale del CONTENIDO, no de metadatos.**
+  Unidad: repositorio. Denominador: **1 de 1 fila regional de APAC**. Signo: **la ausencia de
+  metadatos no es ausencia de región** ⇒ cota superior. **Causa raíz: `gh api users/{login}`
+  DENEGADO, 14.º pase consecutivo.**
+- **`G55-4` — el calendario del AI Act queda en discrepancia declarada.** Hito de alto riesgo
+  **2026-08-02** con sanciones de **35 M€ / 7 %**, y señales de **aplazamiento de fases** recogidas
+  en prensa jurídica. Unidad: fecha. Denominador: **0 de 1 verificación contra el Diario Oficial**.
+  Signo: **las secundarias tienden a ADELANTAR la vigencia**. **Se publican las dos, no un promedio.**
+- **`G55-5` — el salto CUANTIZACIÓN→CARGA no está cubierto por ninguna pieza y la afirmación se
+  apoya en 8 piezas inspeccionadas, no en el ecosistema.** Unidad: capacidad. Denominador: **8
+  piezas de substrato**. Signo: **podría existir fuera de las ocho** ⇒ se lee como **«no está en la
+  ruta recomendada»**, no como «no existe». Fuente del problema: arXiv **2610.19498**, **no leído en
+  el PDF primario**, sólo su enunciado.
+- **`G55-6` — `55-P8` (firmantes ≫ verificadores) quedó NO EJECUTABLE y por tanto NO RESUELTA.**
+  Unidad: repositorio. Denominador: **0 de 2 censos utilizables** — `model verification in:name`
+  (484) es ingeniería de control y `model signature verification in:name` (41) es firma manuscrita.
+  Signo: **desconocido en ambos sentidos**. **No se publica el ratio contaminado como respuesta.**

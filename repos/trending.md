@@ -4,6 +4,45 @@ region: Global
 updated: 2026-12-19
 ---
 
+## 2026-12-19 (pase 55) — **el censo del plano da 279 bajo un token acuñado y la cabeza es limpia, pero el nombre de la cabeza CAMBIÓ: el instrumento que falla esta semana es el que la flota llevaba 2 pases dando por bueno**
+
+**Censo del plano, cada cifra con su consulta** (obligación 59): `safetensors in:name` **279** ·
+`modelscan in:name` **47** · `model provenance in:name` **56** · `model-transparency in:name` **35** ·
+`model signing in:name` **21** · `picklescan in:name` **3**.
+**Controles negativos inventados antes de registrar nada:** `zorblax model signing in:name` **0** ·
+`qwertzuiop model in:name` **0**.
+
+🥇 **`55-P5` ACERTADO y re-ejecutado, no heredado:** el token **acuñado** (`safetensors`) da el censo
+más limpio del plano —cabeza **4.086★ Apache-2.0 genuina**— y las palabras del idioma general
+(`sign`, `signature`, `verification`) son **inservibles**: **2.044**, **41** y **484**
+respectivamente, las tres contaminadas y las tres medidas.
+
+⚠️ **Cota honesta, la misma que `G54-5`: el censo se validó por la CABEZA, no por la cola.**
+Se leyeron **6 de 279** filas de `safetensors` (**2,2 %**) y **13 del plano entero**. **La limpieza
+medida en la cabeza SOBREESTIMA la del censo completo.** No se afirma que las 279 sean del plano.
+
+### 🔴 Lo que cambió de verdad esta semana: la puerta del nombre, y el fallo era MÍO
+
+La flota lleva desde el pase 53 publicando nombres con **dos** instrumentos. **Hoy esa puerta
+produjo una etiqueta falsa** (`securesign/model-transparency` marcado `NOMBRE_CADUCADO` siendo un
+**fork**) porque **colapsaba `total_count = 0` con `HTTP 422`**. Corregido y ejecutado:
+
+| Estado | `ls-remote` | `repo:` | `repo:… fork:true` | Caso real medido |
+|---|---|---|---|---|
+| `NOMBRE_VIGENTE` | VIVO | **OK (1)** | — | 13 filas |
+| `FORK_NO_INDEXADO` | VIVO | **ZERO (0)** | **OK (1), `fork=True`** | `securesign/model-transparency` |
+| `NOMBRE_CADUCADO` | VIVO | **422** | **422** | `huggingface/safetensors` |
+| `NO_EXISTE` | MUERTO | **422** | **422** | 2 controles inventados |
+
+🥇 **Y la confirmación fuerte del caducado no es el redirect: es el HEAD.**
+`huggingface/safetensors` y `safetensors/safetensors` devuelven **el mismo
+`8e8e522e58371d7ea7590d51810481b890b6bd62`** ⇒ **mismo repositorio, nombre nuevo. Probado.**
+
+🔴 **`git ls-remote` queda confirmado como INSUFICIENTE POR SÍ SOLO por tercer pase** (§375): dio
+**VIVO** a las dos caras del renombrado y **no vio** la diferencia con el fork.
+🔴 **Y `curl` queda RETIRADO del todo: `-sI` da 200 a un repo inventado y `-L` da 403 a uno vivo.
+Los dos sentidos de fallo, el mismo host, la misma sesión — el veredicto es del FLAG.**
+
 ## 2026-12-19 (pase 54) — **el censo del plano da 5.968 bajo un token alfanumérico y la cabeza es 100 % limpia: por primera vez en varios pases el INSTRUMENTO NO ES EL HALLAZGO… salvo en LATAM, donde lo es del todo**
 
 **Censos `in:name`, ejecutados hoy** (no heredados):

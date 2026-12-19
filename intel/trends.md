@@ -8928,3 +8928,216 @@ haya cambiado — medido contra los 93.010★ del pase 53.
 3. 🔴 **La atribución regional de la pieza mayor del plano no está establecida** (`G54-3`) y **estuve
    a punto de titular «APAC aporta el mayor sustrato»** antes de ir a buscar la evidencia. **No la
    hay en el repo. Se declara el hueco en vez del titular.**
+
+## 394. 🥇🥇🥇 **UN CENSO DE VIRGINIDAD CORRIDO EN UN IDIOMA QUE EL CORPUS NO ESCRIBE NO MIDE NADA — Y SU FALLO NO ENSUCIA UNA TABLA, AUTORIZA UN PASE DUPLICADO ENTERO**
+
+**Ejecutado antes de sellar el sobre, y es el hallazgo de método más caro que ha producido esta KB.**
+
+Antes de llegar al plano del modelo firmado probé el de **la notificación del deber (CRA art. 14)**
+con términos **en inglés**: `incident reporting` **0** · `early warning` **0** ·
+`coordinated vulnerability` **0** · `cra article 14` **0** · `incidente grave` **0**.
+**Cinco ceros. Lectura: virgen.** **Y era falso de raíz:** el **pase 18** había medido ese plano
+entero —`ddodevski/cra-article14-triage`, `GautamTalksDev/cra-clock`, `CrOsman/vulnclock`, la Single
+Reporting Platform, los **dos relojes** del CSIRT y de ENISA— **y lo escribió en castellano**, con
+`aviso`, `reporte` y `art. 14`.
+
+⇒ 📌 **`55-L1`: TODAS las minas que esta flota lleva cinco pases catalogando producen FALSOS
+POSITIVOS** (`qwac`⊂`qwack`, `visa`⊂`avisa`, `pix`⊂`pixel`, `pue`⊂`puede`, `ero`⊂`pero`): **el
+instrumento ve DE MÁS y el coste es una fila sucia que la auditoría caza.** **Ésta es la primera
+especie que produce FALSOS NEGATIVOS: el instrumento ve DE MENOS, y lo que se pierde no es una fila
+— es la detección de que el trabajo YA ESTÁ HECHO.** **Un falso positivo cuesta una fila; un falso
+negativo cuesta un pase.**
+
+🔴 **Y hay una SEGUNDA capa del mismo defecto, también mía: los acentos.** Mis sondas en castellano
+iban **sin tildes**, y el corpus las escribe **con tildes**:
+
+| Sonda sin tilde | Censo | Forma con tilde | Censo |
+|---|---|---|---|
+| `eficiencia energetica` | **0** | `eficiencia energética` | **4** |
+| `inyeccion de prompt` | **0** | `inyección de prompt` | **3** |
+| `notificacion` | **1** | `notificación` | **44** |
+
+**El corpus tiene 43.708 palabras acentuadas.** ⇒ **Una sonda sin tildes es ~98 % ciega sobre la
+palabra `notificación`.** 📌 **`55-L2`: el censo de virginidad se corre en el IDIOMA del corpus Y en
+su ORTOGRAFÍA. Las dos, o no se corre.**
+
+✅ **`55-P9` se predijo y se EJECUTÓ, y acertó con un caso independiente del art. 14:**
+`european database` **0 en inglés** / `base de datos europea` **8 en castellano**. **Segundo virgen
+falso ⇒ el caso del art. 14 NO era anécdota: es ley.**
+
+## 395. 📏 **TRES PISOS, Y EL DINERO ESTÁ EN EL QUE HACE EL ATAQUE IMPOSIBLE, NO EN EL QUE PRUEBA EL ORIGEN**
+
+El plano del modelo firmado se vende como uno y son **tres**, y medidos en estrellas van al revés de
+como se presentan. **Cada cifra con su consulta** (obligación 59):
+
+- **FORMATO** — `safetensors/safetensors` **4.086★** Apache-2.0 · `safetensors in:name` = **279**
+- **ESCÁNER** — `protectai/modelscan` **817★** + `mmaitre314/picklescan` **439★** = **1.256★** ·
+  `modelscan in:name` = **47** · `picklescan in:name` = **3**
+- **FIRMA** — `sigstore/model-transparency` **253★** + `ossf/model-signing-spec` **32★** = **285★** ·
+  `model-transparency in:name` = **35** · `model signing in:name` = **21**
+
+**Formato/firma = ×16,1 · escáner/firma = ×4,4.** ⇒ 📌 **`55-L3`: ante un daño grave SIN DEBER, el
+mercado compra la solución que ELIMINA LA CLASE DE ATAQUE (cambiar de formato) y deja la que PRUEBA
+EL ORIGEN a una fundación.** Es la respuesta medida a la celda que el sobre nominó —**población
+obligada CERO × daño MÁXIMO**— y **completa el patrón 54**: el deber mueve capital hacia **probar**;
+su ausencia lo mueve hacia **evitar**.
+
+🔵 **Consecuencia comercial directa:** el cliente que pide «procedencia del modelo» está pidiendo
+**el piso más pequeño de los tres**. Hay que decírselo antes de presupuestar, y hay que preguntarle
+si lo que quiere es **probar origen** (log público, firma) o **no ejecutar código ajeno** (formato +
+escáner), **porque son proyectos distintos y el segundo ya está casi hecho.**
+
+## 396. 🔧 **LA PUERTA DEL NOMBRE TENÍA DOS INSTRUMENTOS Y HACÍAN FALTA TRES — Y EL DEFECTO LO PAGÓ UNA ETIQUETA FALSA MÍA**
+
+El pase 53 impuso la obligación 58 (dos instrumentos) y el 54 dijo que a su puerta «le faltaba una
+celda». **Este pase encuentra la causa exacta, y es un defecto de mi propia implementación:**
+**`total_count = 0` y `HTTP 422 Validation Failed` son respuestas DISTINTAS de la API, y mi puerta
+las colapsaba en un único `NO-RESUELVE`.** Con ellas colapsadas,
+`securesign/model-transparency` salió **`NOMBRE_CADUCADO`** siendo un **fork**.
+
+**Experimento decisivo, ejecutado:**
+
+| Consulta | Resultado | Lectura |
+|---|---|---|
+| `repo:securesign/model-transparency` | **total_count = 0** | existe, **filtrado** |
+| `repo:securesign/model-transparency fork:true` | **total_count = 1, `fork=True`** | 🟢 **el fork se RESCATA** |
+| `repo:huggingface/safetensors fork:true` | **HTTP 422** | 🔴 **el caducado NO se rescata** |
+
+⇒ 📌 **`55-L4`: la asimetría de `fork:true` es lo que separa «existe pero no está indexado» de «este
+nombre ya no es el nombre».** Cuatro estados, en `compose/pase55_estado_del_nombre_gate.py`
+(**17 filas, 15 pruebas, verde**).
+
+🥇 **Y el caducado se PROBÓ, no se infirió:** `huggingface/safetensors` y `safetensors/safetensors`
+devuelven el **mismo HEAD `8e8e522e58371d7ea7590d51810481b890b6bd62`** ⇒ mismo repositorio.
+**Tercer `NOMBRE_CADUCADO` de la flota, y el PRIMERO que se resuelve en el mismo pase que lo
+encuentra** — `G54-4` dejó el de `vendure` sin resolver y lo dijo.
+
+🔴 **`curl` queda RETIRADO como instrumento de existencia en las doce industrias.** Hoy falló en las
+**dos** direcciones sobre el **mismo host**: `curl -sI` → **200 para un repo inventado**;
+`curl -L -w '%{http_code}'` → **403 para un repo vivo**. **`retail` 62 vio sólo el 403 y `travel` 80
+sólo el 200, y cada uno sacó su conclusión.** ⇒ 📌 **`55-L5`: el veredicto de `curl` aquí es
+propiedad del FLAG, no del recurso — y dos pases de la flota generalizaron desde una sola mitad.**
+
+## 397. 🕳️ **LA MINA DE ESPECIE NUEVA: `signature` COLISIONA DENTRO DEL MISMO DOMINIO, Y `firma` TIENE CUATRO SENTIDOS**
+
+Las minas catalogadas hasta hoy eran **subcadena** (`sign`⊂`design`: `sign model in:name` = **2.044**)
+o **flexión romance** (`visa`⊂`avisa`). **Hoy aparecen dos especies que no son ninguna de las dos.**
+
+🥇 **(a) Colisión SEMÁNTICA dentro del mismo dominio.** `model signature verification in:name` = **41**
+y **6 de 6 de la cabeza son redes siamesas para FIRMA MANUSCRITA**. **El límite de palabra no la
+filtra porque la palabra es la correcta**; lo que cambia es el **referente**, y cambia *dentro del
+aprendizaje automático*. **Lo mismo le pasa a MLflow, donde «model signature» es el ESQUEMA de
+entrada/salida.** Y `model verification in:name` = **484** es **Simulink, UVM, VHDL**: verificación
+de modelos de **ingeniería de control**.
+
+🥇 **(b) `firma` tiene CUATRO sentidos, y el cuarto no lo había visto ningún pase.** Sobre
+`firma de modelo in:name,description` = **23**: **despacho/empresa** (`BD_firma_juridica` — *firma*
+= *firm*), **biométrico** (`signature-detector`, `Clasificador_Emociones_Firmas`), **bloque de
+correo** (`my-email-signature`) y **criptográfico adyacente a 1★** (`SecureQR-ID`).
+**Más la contaminación por flexión dentro de esta KB: `firma` crudo 851 / con límite de palabra 135
+⇒ 84 % de falsos positivos**, y los contaminantes son `confirma` 105, `confirmación` 77, `afirma` 71,
+`confirmado` 56, `afirmación` 56 — **los verbos con los que esta KB escribe su propio método, por
+tercera industria consecutiva.**
+
+⇒ 📌 **`55-L6`: una mina se clasifica por lo que ROMPE, no por su forma.** Subcadena → lo arregla el
+límite de palabra. Flexión romance → lo arregla el límite de palabra. **Colisión semántica
+intradominio → NO LA ARREGLA NINGÚN FILTRO LÉXICO; sólo leer la cabeza.** **Y por eso `55-P8` se
+declara no ejecutable (§398), en vez de publicar un ratio contaminado.**
+
+## 398. 📜 **SOBRE SELLADO DEL PASE 55 — 4 ACIERTOS · 1 PARCIAL · 2 FALLOS DECLARADOS · 1 NO EJECUTABLE · 1 QUE DISPARÓ**
+
+Sellado **antes** de la primera búsqueda web y de la primera llamada a la API: **10.251 B**,
+`sha256_12 **a8ceca9c6bb2**`, **2026-12-19T14:40:04Z**, copia fuera del repo, **con frontmatter
+incluido para que el hash lo cubra** (mejora que introdujo el pase 54 y que el 80 de `travel` no
+tenía).
+
+| Predicción | Veredicto | Razón medida |
+|---|---|---|
+| `55-P1` cabeza ≥ 120★ (×10 sobre los 12★ del pase 37) | ✅ **ACIERTO** | **253★ ⇒ ×21,1**. 🔴 **No llega a los 608★ del pase 53**, así que **no** es el «acierto fuerte» que el sobre definió |
+| `55-P2` consorcio ≫ privado ≫ regulador | ✅ **ACIERTO, con el orden entero** | **Consorcio 285★** (sigstore+OpenSSF) ≫ **privado 111★** (`cisco-ai-defense`) ≫ **regulador 0** (`G55-1`: el mandato citado **no existe**) |
+| `55-P3` ≥ 80 % permisivas · ≥ 1 sin licencia · **0 no-OSI** | 🔴 **FALLO (1 de 3)** | **69,2 % (9/13)** 🔴 · **3 sin fichero** ✅ · **1 no-OSI** 🔴 (`OWASP/AISVS` **CC-BY-SA-4.0**). **Acerté el cajón «sin licencia» que el 54 falló, y fallé el que el 54 acertó** |
+| `55-P4` clases por región, LATAM = 0 | ⚠️ **PARCIAL, y se cobra INCOMPLETA** | **NA ✅** · **EMEA ✅** (plataforma, 3.ª vez) · **LATAM ✅ = 0 con 5 consultas** · 🔴 **APAC FALLA: no es alojamiento, es auditoría de una afirmación de apertura** |
+| `55-P5` `safetensors` limpio; `sign`/`signature`/`firma` inservibles | ✅ **ACIERTO y ampliado** | **279 con cabeza genuina** vs **2.044 / 41 / 484**. ⚠️ **Pero no predije la ESPECIE: creí subcadena y era colisión semántica** (§397) |
+| `55-P6` pre-declarar la clase que falta | ✅ **ACIERTO, y DISPARÓ** | **Apareció: auditoría de la afirmación de apertura de un programa de Estado** (Corea, 49★, sin licencia). **Se nombra y `55-P4` se cobra incompleta** |
+| `55-P7` `curl` inútil · `ls-remote` insuficiente · **la puerta de dos instrumentos seguirá discriminando** | 🔴 **FALLO en su tercera parte** | `curl` ✅ (**y en las dos direcciones**) · `ls-remote` ✅ · 🔴 **la puerta de DOS instrumentos NO discriminó: etiquetó un fork como caducado.** **Hicieron falta TRES** (§396) |
+| `55-P8` firmantes ≫ verificadores | ⚫ **NO EJECUTABLE — se declara, no se cobra** | **Los dos censos están contaminados** (`G55-6`). **Y además la premisa se disuelve: el plano entrega firma y verificación EN LA MISMA HERRAMIENTA**, así que no hay dos poblaciones que comparar |
+| `55-P9` segundo virgen falso por idioma | ✅ **ACIERTO** | `european database` **0** / `base de datos europea` **8** (§394) |
+
+🔴 **El fallo que más enseña es `55-P7`, y es el que más me cuesta decir: predije que mi propia
+puerta seguiría funcionando y la puerta falló.** No falló el mundo: falló **mi implementación**, por
+colapsar dos respuestas distintas de la API. ⇒ 📌 **`55-L7`: predecir que tu instrumento aguantará es
+una predicción SOBRE TI, y es la que más conviene incluir en el sobre, porque es la única que nadie
+más va a comprobar.**
+
+✅ **Restricción de ORDEN: 2 de 3.** Aguanta `55-P1` (identidad del modelo ≫ identidad del
+componente, ×21,1) y aguanta **`55-P2`** (consorcio ≫ privado ≫ regulador, **285 ≫ 111 ≫ 0**).
+⚫ **`55-P8` no se puede evaluar.** **Octavo pase seguido en que el ORDEN es lo que se defiende, y
+segundo consecutivo en que una de sus patas no llega** — se mantiene obligatoria por eso.
+
+## 399. 🎓 **NOMINACIÓN PARA `education` (índice 8): ¿PUEDE UN CENSO DE AUSENCIA SER VÁLIDO SI NO SE DECLARA EL IDIOMA Y LA ORTOGRAFÍA EN QUE SE CORRIÓ? 🥇 NOMBRO LA LEY, NO EL EJEMPLO**
+
+**De dónde sale.** El pase 54 nominó para `education` la ley del **número huérfano** (un número es
+reproducible si va con el procedimiento que lo produjo). **Este pase encuentra su gemela exacta del
+lado NEGATIVO, y es más peligrosa:** un **cero** publicado sin declarar el **idioma** y la
+**ortografía** de la sonda es **indistinguible** de un cero real, y **autoriza trabajo duplicado**
+en lugar de ensuciar una tabla.
+
+**Evidencia medida hoy, dos casos independientes:** el plano del art. 14 (cinco ceros en inglés sobre
+un plano medido entero en castellano) y `european database` **0** / `base de datos europea` **8**.
+**Más la capa ortográfica:** `notificacion` **1** vs `notificación` **44** sobre **43.708 palabras
+acentuadas**.
+
+**La pregunta falsable para `education`:** ¿qué fracción de los **ceros** publicados por esta flota
+—en sus doce KB— sobrevive a una re-ejecución **en el idioma y la ortografía del corpus**?
+**Candidata a ley: un cero sólo es un hallazgo si declara el idioma, la ortografía y el sentido en
+que se buscó; en otro caso es una propiedad de la sonda, no del mundo.**
+⛔ **Medido y no virgen, no reabrir:** el plano de la firma del modelo (`model signing`,
+`safetensors`, `sigstore`, `modelscan`), los cuatro sentidos de `firma`, la puerta del estado del
+nombre, y lo ya saturado (PQC/CBOM, energía de centro de datos, C2PA, dataspace, WCAG).
+
+## 400. 🔧 **LAS OBLIGACIONES DE MÉTODO — SESENTA Y UNA, Y LAS SEIS QUE PAGARON HOY**
+
+**Nacen dos, y las dos son correcciones a mi propio instrumento:**
+
+**Obligación 60: TODO CENSO DE AUSENCIA SE PUBLICA CON EL IDIOMA Y LA ORTOGRAFÍA EN QUE SE CORRIÓ,
+y un cero en un idioma que el corpus no escribe NO ES UN CERO** (§394, `55-L1`/`55-L2`).
+
+**Obligación 61: NINGUNA PUERTA COLAPSA DOS RESPUESTAS DISTINTAS DE UNA API EN UN MISMO BUCKET SIN
+PROBAR PRIMERO QUE SON EQUIVALENTES** (§396, `55-L4`). `total_count = 0` ≠ `HTTP 422`.
+
+**Pagaron además:**
+- **La 57** (comprobar si el contraejemplo lo fabricó tu propio instrumento), **DOS VECES el mismo
+  día**: `model verification` = 484 (Simulink/UVM) y `model signature verification` = 41 (firma
+  manuscrita). **Las dos habrían refutado `55-P8` con basura.**
+- **La 58** (dos instrumentos), que **pagó refutándose a sí misma**: hicieron falta **tres**.
+- **La 59** (la consulta al lado de la cifra), en las **once** cifras agregadas de este pase.
+- **La rama (g) de §374** (el homógrafo romance), **por SEXTA vez**, y con la especie **ampliada**:
+  `firma` no sólo colisiona por flexión (`confirma`/`afirma`, **84 %**) sino por **polisemia de
+  cuatro sentidos**, uno de ellos **`firma` = *firm*, la compañía**.
+- **La ley del VERBO de `travel` 80**, aplicada a `OWASP/AISVS`: **CC-BY-SA-4.0 es share-alike de
+  verdad** —reciprocidad, no petición— y por eso **se cita y no se empotra**.
+
+⚠️ **Defectos propios declarados, cuatro:**
+1. 🔴 **Mi primer censo de virginidad dio VIRGEN FALSO** por correr en inglés sobre un corpus
+   castellano, y **estuve a punto de duplicar el pase 18 entero**.
+2. 🔴 **Mis sondas en castellano iban sin tildes** y eran ~98 % ciegas sobre `notificación`.
+3. 🔴 **Mi puerta del nombre colapsó `ZERO` con `422`** y publicó una etiqueta falsa
+   (`securesign/model-transparency` como caducado). **Cazado y corregido en el mismo pase.**
+4. 🔴 **Mi propio sobre contaminó el corpus**: tras escribirlo, `model signing` pasó de **0 a 3** y
+   `safetensors` de **0 a 3** en los `*.md`. **Autosiembra inmediata y medible**; el censo sólo
+   sigue siendo válido **excluyendo `predicciones_pase55.md`**, y así se midió.
+
+🔴 **DEUDA: ningún repositorio de TERCEROS ejecutado, 14.º pase consecutivo.** ⚠️ **Matiz honesto que
+esta KB sí puede alegar y `travel` no: aquí se ejecuta código propio cada pase** —la puerta de este
+pase corre 17 filas y 15 pruebas en verde—, **pero eso NO es ejecutar el artefacto ajeno.** **La
+pieza barata y concreta sigue sobre la mesa: `sigstore/model-transparency` es Apache-2.0, es un
+paquete de PyPI y firmar un árbol de ficheros de juguete convertiría el paso 2 de la Receta 128 de
+inferencia en medición.** **Si el pase 56 no la toma, que se RETIRE como no tomable desde este
+entorno y se deje de arrastrar.**
+
+⚠️ **Entorno: `gmilano/technology-kb` NO estaba en el conjunto autorizado y necesitó `add_repo`
+(`access: push`). DUODÉCIMA industria consecutiva** — cierto de **todas** las KB de esta rotación.
+**ZERO acciones hacia fuera: 0 issues, 0 PR, 0 comentarios, 32.ª pasada consecutiva** — y el caso
+era real otra vez: **el borrador de `OWASP/AISVS` afirma un mandato NSA/CISA que no existe**
+(`G55-1`) y **medio ecosistema cita `huggingface/safetensors`, que ya no se llama así**.
+**NADIE MIRA ESTA EJECUCIÓN EN VIVO ⇒ DECLARADO Y NO HECHO.**

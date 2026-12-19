@@ -6210,3 +6210,97 @@ suministro: allí la barrera cerraba **la publicación**; aquí cierra **la oper
 publicación, porque el obligado necesita software para cumplir.
 🔑 **La variable que distingue los dos casos no es la alta cerrada: es si el obligado puede CUMPLIR
 con software propio.** En pagos puede (Hyperswitch, auto-hospedado, PCI). En PSD2/AISP no podía.
+
+## Receta 128 — **Admitir un modelo de terceros en producción probando QUIÉN lo publicó y QUE EL FIRMANTE ESTABA AUTORIZADO**
+
+**Para cuándo:** el cliente descarga pesos de un hub público y los carga en un servidor de
+inferencia. Quiere «cadena de custodia del modelo». **Antes de presupuestar, decide con él cuál de
+los tres pisos quiere** (§395): evitar ejecución ajena (**barato, casi hecho**) o probar origen
+(**caro, es esta receta**).
+
+**Piezas, todas verificadas con `NOMBRE_VIGENTE` por la puerta de tres instrumentos:**
+
+| # | Pieza | Licencia | Papel |
+|---|---|---|---|
+| 1 | [safetensors/safetensors](https://github.com/safetensors/safetensors) | Apache-2.0 | Exigir **formato que no ejecuta código**. 🔴 **NO lo escribas como `huggingface/safetensors`: ese nombre es `NOMBRE_CADUCADO`** |
+| 2 | [protectai/modelscan](https://github.com/protectai/modelscan) | Apache-2.0 | Escaneo de admisión del artefacto |
+| 3 | [mmaitre314/picklescan](https://github.com/mmaitre314/picklescan) | MIT | Segundo escáner para lo que llegue en `pickle` |
+| 4 | [sigstore/model-transparency](https://github.com/sigstore/model-transparency) | Apache-2.0 | **Firmar/verificar el manifiesto del árbol** |
+| 5 | [sigstore/cosign](https://github.com/sigstore/cosign) | Apache-2.0 | Firmar el modelo como **artefacto OCI** si va a registro |
+| 6 | [ossf/model-signing-spec](https://github.com/ossf/model-signing-spec) | Apache-2.0 | La especificación a la que conformarse |
+| 7 | [OWASP/AISVS](https://github.com/OWASP/AISVS) | ⚠️ **CC-BY-SA-4.0** | El **checklist C03-01**. **Cítalo; no lo empotres** en el anexo cerrado |
+
+**Cómo se cablea, en orden:**
+
+1. **Puerta de formato.** Rechaza en la admisión todo lo que no sea `safetensors`. Esto **solo** ya
+   cubre la clase de ataque que motivó el plano, y es el 90 % del valor por el 10 % del coste.
+2. **Firma en el origen.** Si el modelo lo produce el cliente:
+   `model_signing sign <dir_modelo> --signature model.sig` en modo *keyless* (OIDC del *runner* de
+   CI). Si viene de fuera, **re-fírmalo tú al entrar** y guarda la firma del tercero como evidencia,
+   no como garantía.
+3. **Verificación en la carga.** `model_signing verify` **contra la identidad esperada**, no contra
+   «cualquier firma válida».
+4. 🥇 **El paso que NINGUNA de las 7 piezas trae, y es el que hay que escribir:** la **política de
+   publicación**. AISVS C03-01 exige atar la firma **a la revisión aprobada** y comprobar que **el
+   firmante estaba autorizado para esa publicación**. La librería te dice *quién firmó estos bytes*;
+   **no** te dice si tenía derecho a publicar esa versión. **Son ~200 líneas y es el entregable
+   diferencial del encargo.**
+5. **Escaneo igualmente** (pasos 2–3 no sustituyen al escáner): una firma válida **de un atacante
+   autorizado** sigue siendo válida. **Firmar no prueba que el modelo sea benigno.**
+
+🔴 **El agujero que hay que presupuestar aparte (`G55-5`):** lo que firmas **no es lo que ejecutas**.
+En producción el árbol se **cuantiza** (GGUF/AWQ/GPTQ) y el fichero que carga el servidor **ya no
+lleva la firma** (arXiv **2610.19498**). **Cierre práctico:** firmar **también el artefacto
+cuantizado**, en el mismo *pipeline* que lo produce, y verificar **ése** en la carga. **Si no se hace,
+la promesa de cadena de custodia se rompe en el último metro.**
+
+## Receta 129 — **Comprobar, antes de escribir un repositorio en una propuesta, si ese nombre sigue siendo su nombre**
+
+**Para cuándo:** siempre, y especialmente cuando el repo es famoso — **los famosos son justo los que
+se renombran y los que todo el mundo sigue citando por el nombre viejo**.
+
+**Pieza:** `compose/pase55_estado_del_nombre_gate.py` de esta KB (y su test, 15 pruebas).
+
+1. **Instrumento 1 — existencia:** `git ls-remote https://github.com/<slug> HEAD` → `VIVO`/`MUERTO`.
+   🔴 **Por sí solo NO basta: devuelve `VIVO` también para un nombre renombrado**, porque sigue el
+   *redirect* en silencio.
+2. **Instrumento 2 — buscabilidad:** `gh api -X GET search/repositories -f q="repo:<slug>"`.
+   **Distingue TRES respuestas y no se colapsan** (obligación 61): `total_count=1`, `total_count=0`,
+   `HTTP 422`.
+3. **Instrumento 3 — rescate de fork:** si salió `total_count=0`, repite con
+   `-f q="repo:<slug> fork:true"`. **Si ahí aparece con `fork=True`, es un FORK NO INDEXADO, no un
+   nombre caducado.**
+4. **Confirmación del renombrado (opcional pero concluyente):** compara el `HEAD` del nombre viejo
+   con el del candidato canónico. **Idéntico ⇒ mismo repositorio.** Así se probó
+   `huggingface/safetensors` → `safetensors/safetensors` (`8e8e522e…` en ambos).
+5. **Sólo se escribe en la propuesta el estado `NOMBRE_VIGENTE`.**
+
+⛔ **No uses `curl` para esto, en ninguna invocación.** Medido en este mismo entorno: `curl -sI`
+devuelve **200 a un repositorio inventado** y `curl -L -w '%{http_code}'` devuelve **403 a uno vivo**.
+**El veredicto es del flag, no del recurso.**
+
+## Patrón 55 — **Qué pasa cuando el daño es máximo y la población obligada es CERO**
+
+El patrón 54 ordenó cuatro celdas por **organismo × obligación × alta**. **Esta es la quinta, y el
+sobre del pase 55 la nominó antes de medirla: daño MÁXIMO (un peso manipulado se carga y ejecuta),
+población obligada CERO (ningún regulador lo exige — `G55-1` lo verificó y el mandato citado no
+existe), alta ABIERTA (cualquiera firma).**
+
+**Lo medido:**
+
+| Pregunta | Respuesta medida |
+|---|---|
+| ¿Hay suministro abierto sin deber? | ✅ **Sí, y de la mejor calidad jurídica de la flota**: Apache-2.0 con organización y *spec* separada |
+| ¿Es grande? | 🔴 **No: 285★ en la capa de firma.** El deber del pase 54 movilizó **6.877★** |
+| ¿Hacia dónde va el capital sin deber? | 🥇 **Hacia EVITAR, no hacia PROBAR: ×16,1 más en el formato que elimina la clase de ataque** |
+| ¿Quién lo escribe? | **Una FUNDACIÓN** (consorcio 285★ ≫ privado 111★ ≫ regulador 0) |
+
+⇒ 📌 **La ley que sale del patrón, y es la aportación de este pase:** **el DAÑO basta para que exista
+código abierto; el DEBER es lo que decide su TAMAÑO y su DIRECCIÓN.** Sin deber, el mercado compra la
+solución que hace el ataque imposible y deja la que prueba el origen a quien no tiene que venderla.
+**Con deber (pase 54), el capital se va a probar, porque probar es lo que se audita.**
+
+🔵 **Uso comercial del patrón:** cuando un cliente pida «procedencia» en un dominio **sin deber**,
+la pregunta que ordena la reunión es **«¿quieres probar el origen, o quieres no ejecutar código
+ajeno?»**. En este plano la segunda está casi resuelta por 4.086★ de formato y la primera cuesta un
+proyecto. **Confundirlas es cobrar lo caro para entregar lo barato, o al revés.**

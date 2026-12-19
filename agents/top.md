@@ -2656,3 +2656,64 @@ VIGENTE**; los dos `NOMBRE_CADUCADO` que aparecieron se publican aparte, como tr
    por estrellas** (`bitrefill/awesome-agentic-payments` 30★ CC0-1.0;
    `tsubasakong/awesome-agent-payments-protocol` 16★ CC0-1.0). **§381 lo vio con `in:readme`; aquí
    pasa con `in:name`** ⇒ en un plano joven, **la lista gana al artefacto en los DOS instrumentos**.
+
+## Pase 55 (2026-12-19) — el plano del **MODELO FIRMADO**: la capa que PRUEBA EL ORIGEN del peso existe, es de FUNDACIÓN y es **16 veces más pequeña que la que hace el ataque imposible por formato**
+
+🔴 **Primero el aviso que ordena la tabla: este plano tiene tres pisos y el dinero NO está en el
+que prueba.** Buscando "quién prueba que este fichero de pesos es el que publicó su autor" aparecen
+**tres capas distintas que la industria suele confundir en una**, y medidas en estrellas van al revés
+de como se cuentan en las presentaciones:
+
+| Piso | Qué hace | Cabeza medida | Consulta que lo produjo |
+|---|---|---|---|
+| **1. FORMATO** | Elimina la clase de ataque **por construcción** (no ejecuta código al cargar) | **4.086★** `safetensors/safetensors` | `safetensors in:name` = **279** |
+| **2. ESCÁNER** | Busca código malicioso **dentro** del artefacto | **817★** `protectai/modelscan` + **439★** `mmaitre314/picklescan` | `modelscan in:name` = **47**, `picklescan in:name` = **3** |
+| **3. FIRMA / PROCEDENCIA** | Prueba **QUIÉN** publicó **EXACTAMENTE ESTOS BYTES** | **253★** `sigstore/model-transparency` | `model-transparency in:name` = **35**, `model signing in:name` = **21** |
+
+🥇 **El ratio, con sus dos cifras y sus dos consultas al lado: formato / firma = 4.086 / 253 =
+×16,1. Escáner / firma = 1.256 / 285 = ×4,4.** ⇒ **La industria paga dieciséis veces más por hacer
+el ataque imposible que por probar el origen**, y eso es una decisión de ingeniería defendible —
+pero significa que **el cliente que pide «cadena de custodia del modelo» está comprando el piso más
+pequeño de los tres**, y hay que decírselo antes de presupuestar.
+
+### La tabla del plano — 13 filas, TODAS con `NOMBRE_VIGENTE` por la puerta de tres instrumentos
+
+⚠️ **Ninguna fila se publica con un solo instrumento** (obligación 58). Las 13 pasaron
+`compose/pase55_estado_del_nombre_gate.py`; **4 nombres más quedaron FUERA y se dicen abajo.**
+
+| Agente / artefacto | Repo | Licencia | ★ | Dueño | Qué hace en el plano |
+|---|---|---|---|---|---|
+| **safetensors** | [safetensors/safetensors](https://github.com/safetensors/safetensors) | **Apache-2.0** | 4.086 | Organization | El formato que **no ejecuta nada al cargar**. 🔴 **Su nombre cambió: ver abajo.** No firma ni verifica: **suprime la clase de ataque de `pickle`** |
+| **ModelScan** | [protectai/modelscan](https://github.com/protectai/modelscan) | **Apache-2.0** | 817 | Organization | Escanea artefactos (pickle, H5, SavedModel) buscando **ejecución de código**. Es el que de verdad corre en los *pipelines* hoy |
+| **OWASP AISVS** | [OWASP/AISVS](https://github.com/OWASP/AISVS) | ⚠️ **CC-BY-SA-4.0** | 667 | Organization | La **norma** de verificación de seguridad de IA. Su cap. C03-01 exige atar la firma a la **revisión aprobada** y comprobar que **el firmante estaba autorizado para esa publicación** |
+| **picklescan** | [mmaitre314/picklescan](https://github.com/mmaitre314/picklescan) | **MIT** | 439 | User | Detector de `pickle` malicioso. **Es de autor único y pesa 1,7 veces más que toda la capa de firma** |
+| **model-transparency** | [sigstore/model-transparency](https://github.com/sigstore/model-transparency) | **Apache-2.0** | 253 | Organization | 🥇 **LA CABEZA REAL DEL PLANO.** Hashea cada fichero del árbol del modelo, firma el manifiesto, y mete el evento en un **log público**. *Keyless* con OIDC, o claves/X.509 |
+| **model-provenance-kit** | [cisco-ai-defense/model-provenance-kit](https://github.com/cisco-ai-defense/model-provenance-kit) | **Apache-2.0** | 111 | Organization | Procedencia de modelo del lado **PRIVADO**. Creado 2026-04-14: **es la pieza corporativa más nueva y la 2.ª del plano** |
+| **korea-ai-foundation-model-verification** | [serithemage/korea-ai-foundation-model-verification](https://github.com/serithemage/korea-ai-foundation-model-verification) | 🔴 **SIN FICHERO DE LICENCIA** | 49 | User | 🥇 **APAC, y es una CLASE QUE NO ESTABA EN MI LISTA:** comprueba si los **5 modelos fundacionales nacionales** coreanos (Upstage, NAVER, SKT, NC, LG) **son realmente abiertos**. No verifica una firma: **verifica una AFIRMACIÓN DE APERTURA de un programa de Estado** |
+| **model-signing-spec (OMS)** | [ossf/model-signing-spec](https://github.com/ossf/model-signing-spec) | **Apache-2.0** | 32 | Organization | La **especificación** OpenSSF Model Signing, **agnóstica de PKI**: claves desnudas, cadenas de certificados o *keyless* Sigstore |
+| **modelscan-inspect** | [METR/modelscan-inspect](https://github.com/METR/modelscan-inspect) | 🔴 **SIN FICHERO DE LICENCIA** | 2 | Organization | De un instituto de evaluación. **Sin licencia ⇒ no embarcable** |
+| **model-transparency-go** | [sampras343/model-transparency-go](https://github.com/sampras343/model-transparency-go) | **Apache-2.0** | 1 | User | Reimplementación en Go de la librería de Python. **La pieza que hace falta si el *pipeline* no es Python** |
+| **model-signing-conformance** | [sampras343/model-signing-conformance](https://github.com/sampras343/model-signing-conformance) | 🔴 **SIN FICHERO DE LICENCIA** | 1 | User | Suite de **conformidad** de la especificación. **Lo que normalmente no existe en un plano joven, aquí existe — y sin licencia** |
+| **carabiner-dev/model-signing** | [carabiner-dev/model-signing](https://github.com/carabiner-dev/model-signing) | **Apache-2.0** | 0 | Organization | Push **2026-12-14**: vivo, diminuto |
+| **open-component-model/signing-server** | [open-component-model/signing-server](https://github.com/open-component-model/signing-server) | **Apache-2.0** | 0 | Organization | **EMEA**: servidor de firma del Open Component Model. Push **2026-12-18**, 0★ |
+
+**Licencias de las 13: Apache-2.0 ×8 · MIT ×1 · CC-BY-SA-4.0 ×1 · SIN FICHERO ×3.**
+⇒ **Permisivas 9/13 = 69,2 %.** 🔴 **Por debajo del 80 % que predije: ver el fallo de `55-P3` en
+`intel/trends.md`.**
+
+### 🔴 Las CUATRO filas que NO se publican, y por qué — cada una con su veredicto de puerta
+
+| Nombre | Veredicto | Qué pasó |
+|---|---|---|
+| `huggingface/safetensors` | **`NOMBRE_CADUCADO`** | 🥇 **El nombre con el que TODO EL MUNDO lo cita ya no es el suyo.** `git ls-remote` lo da **VIVO** (sigue el redirect) pero `repo:` da **HTTP 422**. **Probado, no inferido: su HEAD y el de `safetensors/safetensors` son el MISMO — `8e8e522e58371d7ea7590d51810481b890b6bd62`** |
+| `securesign/model-transparency` | **`FORK_NO_INDEXADO`** | ⚠️ **Mi primera puerta lo etiquetó CADUCADO y era MENTIRA.** `repo:` da **total=0**, pero `repo:… fork:true` lo devuelve con **`fork=True`**. Es el *downstream* de Red Hat, **0★**, HEAD `dedbda93…` **distinto** del de sigstore |
+| `gmilano/control-inventado-55a` | **`NO_EXISTE`** | Control inventado por mí, muerto por construcción |
+| `gmilano/control-inventado-55b` | **`NO_EXISTE`** | Segundo control, idem |
+
+🔵 **Lectura para el estudio.** La capa de firma **ya es adoptable**: `sigstore/model-transparency`
+es Apache-2.0, tiene organización detrás y *spec* separada. Lo que **no** está resuelto y hay que
+escribir en un encargo es **la política de verificación**: la librería te dice *quién firmó estos
+bytes*, y **no** te dice si el firmante estaba autorizado a publicar esa versión — eso lo exige
+AISVS C03-01 y **no lo trae ninguna de las 13 filas**. ⇒ **La pieza que se construye es el
+verificador de política de publicación**; la que se adopta es la de firma. Receta 128 en
+`compose/patterns.md`.

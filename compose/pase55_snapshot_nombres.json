@@ -1,0 +1,34 @@
+{
+  "_comment": "Pase 55 (2026-12-19) — estado del nombre de repositorio, TRES instrumentos. Capturado en vivo.",
+  "_instrumentos": {
+    "ls_remote": "git ls-remote https://github.com/{slug} HEAD -> VIVO | MUERTO",
+    "repo_q": "gh api search/repositories q=repo:{slug} -> OK1 (total_count=1) | ZERO (total_count=0) | E422 (Validation Failed)",
+    "fork_q": "gh api search/repositories q='repo:{slug} fork:true' -> OK1 | ZERO | E422 | NA (no ejecutado)",
+    "head": "SHA de HEAD, para comparar contra el candidato canonico"
+  },
+  "_hallazgo": "ZERO y E422 son respuestas DISTINTAS. La primera version de esta puerta las colapso en 'NO-RESUELVE' y etiqueto securesign/model-transparency como NOMBRE_CADUCADO cuando es un FORK NO INDEXADO. Defecto propio, cazado y corregido en el mismo pase.",
+  "filas": [
+    {"slug": "sigstore/model-transparency", "ls_remote": "VIVO", "repo_q": "OK1", "fork_q": "NA", "head": "a8f6a4f143ac4b5da663d005f27f66b953d54dba", "esperado": "NOMBRE_VIGENTE"},
+    {"slug": "protectai/modelscan", "ls_remote": "VIVO", "repo_q": "OK1", "fork_q": "NA", "head": null, "esperado": "NOMBRE_VIGENTE"},
+    {"slug": "mmaitre314/picklescan", "ls_remote": "VIVO", "repo_q": "OK1", "fork_q": "NA", "head": null, "esperado": "NOMBRE_VIGENTE"},
+    {"slug": "safetensors/safetensors", "ls_remote": "VIVO", "repo_q": "OK1", "fork_q": "NA", "head": "8e8e522e58371d7ea7590d51810481b890b6bd62", "esperado": "NOMBRE_VIGENTE"},
+    {"slug": "huggingface/safetensors", "ls_remote": "VIVO", "repo_q": "E422", "fork_q": "E422", "head": "8e8e522e58371d7ea7590d51810481b890b6bd62", "canonico_candidato": "safetensors/safetensors", "esperado": "NOMBRE_CADUCADO"},
+    {"slug": "securesign/model-transparency", "ls_remote": "VIVO", "repo_q": "ZERO", "fork_q": "OK1", "head": "dedbda93d8203fd7d6b958ec2111587cd75e8205", "canonico_candidato": "sigstore/model-transparency", "esperado": "FORK_NO_INDEXADO"},
+    {"slug": "ossf/model-signing-spec", "ls_remote": "VIVO", "repo_q": "OK1", "fork_q": "NA", "head": null, "esperado": "NOMBRE_VIGENTE"},
+    {"slug": "cisco-ai-defense/model-provenance-kit", "ls_remote": "VIVO", "repo_q": "OK1", "fork_q": "NA", "head": null, "esperado": "NOMBRE_VIGENTE"},
+    {"slug": "carabiner-dev/model-signing", "ls_remote": "VIVO", "repo_q": "OK1", "fork_q": "NA", "head": null, "esperado": "NOMBRE_VIGENTE"},
+    {"slug": "open-component-model/signing-server", "ls_remote": "VIVO", "repo_q": "OK1", "fork_q": "NA", "head": null, "esperado": "NOMBRE_VIGENTE"},
+    {"slug": "sampras343/model-transparency-go", "ls_remote": "VIVO", "repo_q": "OK1", "fork_q": "NA", "head": null, "esperado": "NOMBRE_VIGENTE"},
+    {"slug": "sampras343/model-signing-conformance", "ls_remote": "VIVO", "repo_q": "OK1", "fork_q": "NA", "head": null, "esperado": "NOMBRE_VIGENTE"},
+    {"slug": "serithemage/korea-ai-foundation-model-verification", "ls_remote": "VIVO", "repo_q": "OK1", "fork_q": "NA", "head": null, "esperado": "NOMBRE_VIGENTE"},
+    {"slug": "METR/modelscan-inspect", "ls_remote": "VIVO", "repo_q": "OK1", "fork_q": "NA", "head": null, "esperado": "NOMBRE_VIGENTE"},
+    {"slug": "OWASP/AISVS", "ls_remote": "VIVO", "repo_q": "OK1", "fork_q": "NA", "head": null, "esperado": "NOMBRE_VIGENTE"},
+    {"slug": "gmilano/control-inventado-55a", "ls_remote": "MUERTO", "repo_q": "E422", "fork_q": "E422", "head": null, "esperado": "NO_EXISTE"},
+    {"slug": "gmilano/control-inventado-55b", "ls_remote": "MUERTO", "repo_q": "E422", "fork_q": "E422", "head": null, "esperado": "NO_EXISTE"}
+  ],
+  "_curl": {
+    "comment": "curl NO discrimina en NINGUNA direccion, y el sentido del fallo depende del FLAG, no del recurso.",
+    "curl -sI (tunel del proxy)": "200 Connection Established para repo VIVO y para repo INVENTADO por igual",
+    "curl -L -o /dev/null -w %{http_code}": "403 para repo VIVO y para repo INVENTADO por igual"
+  }
+}

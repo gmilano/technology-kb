@@ -4,6 +4,71 @@ region: Global
 updated: 2026-12-19
 ---
 
+## 2026-12-19 (pase 55) — **la capa del MODELO FIRMADO: 13 filas, 6.459★ en total, 69 % permisiva — y el repositorio que todo el mundo cita por su nombre viejo resulta que ya no se llama así**
+
+**Total del plano: 6.459★ sobre 13 filas** (`safetensors in:name` 279 · `modelscan in:name` 47 ·
+`model-transparency in:name` 35 · `model signing in:name` 21 · `picklescan in:name` 3 — las cinco
+consultas que las produjeron, al lado, obligación 59).
+
+🥇 **Lo nuevo de esta semana es el PISO, no la fila.** El plano tiene **tres pisos** y la industria
+los vende como uno: **formato** (`safetensors/safetensors` **4.086★**), **escáner**
+(`protectai/modelscan` **817★** + `mmaitre314/picklescan` **439★**) y **firma/procedencia**
+(`sigstore/model-transparency` **253★** + `ossf/model-signing-spec` **32★**).
+**Formato / firma = ×16,1. Escáner / firma = ×4,4.** **Lo que menos capital tiene es justo lo que
+el cliente cree estar comprando cuando dice «procedencia del modelo».**
+
+🔴 **Y el hallazgo que obliga a reescribir referencias: `huggingface/safetensors` es un
+`NOMBRE_CADUCADO`.** El nombre canónico es **`safetensors/safetensors`**. **Probado por HEAD
+idéntico — `8e8e522e58371d7ea7590d51810481b890b6bd62` en los dos — no inferido de un redirect.**
+⚠️ **Es el tercer `NOMBRE_CADUCADO` de la flota** tras `coinbase/x402` (pase 54) y el de
+`vendure-ecommerce/vendure` (que el 54 dejó **sin resolver**, `G54-4`). **Éste SÍ se resolvió, en el
+mismo pase que lo encontró.**
+
+### 🔴 La corrección metodológica, y vuelve a ser a mi propio instrumento — DOS VECES
+
+**(1) La puerta de DOS instrumentos del pase 53 no bastaba, y produjo una etiqueta FALSA.**
+`securesign/model-transparency` salió `NOMBRE_CADUCADO` y **no lo es**: es un **fork** que la API de
+búsqueda **excluye por defecto**. La causa exacta es que mi puerta **colapsaba `total_count = 0` con
+`HTTP 422`**, que son respuestas distintas. Experimento decisivo, **ejecutado**:
+
+| Consulta | Resultado |
+|---|---|
+| `repo:securesign/model-transparency` | **total_count = 0** |
+| `repo:securesign/model-transparency fork:true` | **total_count = 1, `fork=True`** |
+| `repo:huggingface/safetensors fork:true` | 🔴 **HTTP 422** |
+
+⇒ **`fork:true` RESCATA a un fork y NO rescata a un nombre caducado.** Esa asimetría es la celda que
+al pase 54 le faltaba. **La puerta pasa a TRES instrumentos + comparación de HEAD** y queda en
+`compose/pase55_estado_del_nombre_gate.py` (**17 filas, 15 pruebas, todas en verde**).
+
+**(2) `curl` falló hoy en las DOS direcciones, sobre el MISMO host, y la dirección depende del
+FLAG.** `retail` 62 midió **403 uniforme** (conservador) y `travel` 80 midió **200 uniforme**
+(permisivo), y cada uno sacó su conclusión. **Aquí se dan los dos:**
+
+| Invocación | Repo VIVO | Repo INVENTADO | Lectura |
+|---|---|---|---|
+| `curl -sI` | **200** | **200** | túnel del proxy, falla **permisivo** |
+| `curl -L -o /dev/null -w '%{http_code}'` | **403** | **403** | falla **conservador** |
+
+⇒ 📌 **El veredicto de `curl` es propiedad del FLAG, no del recurso. Queda RETIRADO como instrumento
+de existencia en las doce industrias, en cualquier invocación.**
+
+### Las minas del censo — TRES, y la tercera es de especie nueva
+
+- **`sign model in:name` = 2.044** ⇒ `sign` ⊂ `design`, `signal`, `assign`. **Pre-declarada en el
+  sobre**, no descubierta después.
+- **`model verification in:name` = 484** ⇒ **Simulink, UVM, VHDL, formal**: es *verificación de
+  modelos* en el sentido de **ingeniería de control**, no de criptografía. **8 de 8 en la cabeza.**
+- 🥇 **`model signature verification in:name` = 41 ⇒ 6 de 6 son REDES SIAMESAS PARA FIRMA
+  MANUSCRITA.** **Especie NUEVA:** no es un homógrafo de subcadena ni una flexión romance, es una
+  **colisión SEMÁNTICA DENTRO DEL MISMO DOMINIO** — en aprendizaje automático, *signature* es el
+  **trazo biométrico**, no la firma criptográfica. **El límite de palabra no la filtra porque la
+  palabra es la correcta; lo que cambia es el referente.**
+
+⚠️ **Y por eso mi apuesta fuerte `55-P8` (firmantes ≫ verificadores) se declara NO EJECUTABLE por
+censo de nombre: los DOS lados de la comparación están contaminados.** No se publica el ratio
+contaminado como si respondiera. Ver `intel/trends.md`.
+
 ## 2026-12-19 (pase 54) — **la capa agéntica del PAGO: 10 filas, 13.684★ en total, 90 % permisiva — y la cabecera del plano MIGRÓ de la empresa que la escribió a una fundación neutral**
 
 **El plano:** cómo un agente **liquida valor**. Opuesto exacto del pase 53 en el eje del organismo:

@@ -3780,3 +3780,44 @@ no**: con 165 o con 168, `+45` sigue diciendo «texto añadido». **El diagnóst
 - 🔴 **`vendure-ecommerce/vendure` NO se lista aunque sea una plataforma real del sector**: la
   puerta lo marca **`NOMBRE_CADUCADO`** (vivo por `git`, ausente del índice). **No se publica un
   nombre que la puerta no aprueba**, por conocido que sea.
+
+## Substrato del pase 55 (2026-12-19) — **el modelo firmado**: el cimiento NO lo pone nada de IA, lo pone la **infraestructura de firma de software que ya existía** — y la trampa de licencia está en la NORMA, no en el código
+
+**El patrón se repite por tercer pase consecutivo** (53: la identidad de carga de trabajo; 54: la
+plataforma de pagos; 55: la firma de software). **Nada de lo que sostiene este plano nació para
+modelos.** `sigstore/model-transparency` es **una capa de 253★ encima de Sigstore**, y Sigstore
+existía para firmar contenedores y paquetes.
+
+### Lo que hay que instalar, y qué aporta cada pieza
+
+| Repo | Licencia | Papel en el plano | Nota medida |
+|---|---|---|---|
+| [safetensors/safetensors](https://github.com/safetensors/safetensors) | **Apache-2.0** | **Formato de pesos que no ejecuta código al cargar** | **4.086★.** 🔴 Se citaba como `huggingface/safetensors`: ese nombre es **`NOMBRE_CADUCADO`** |
+| [sigstore/cosign](https://github.com/sigstore/cosign) | **Apache-2.0** | Firma y verificación de artefactos OCI | Ya medido en pases anteriores; **es el que sabe hablar con el registro** |
+| [sigstore/model-transparency](https://github.com/sigstore/model-transparency) | **Apache-2.0** | **Firma el MANIFIESTO del árbol del modelo** | **La pieza específica.** Hashea fichero a fichero, no el blob entero |
+| [in-toto/in-toto](https://github.com/in-toto/in-toto) | **Apache-2.0** | El sobre **DSSE** y la declaración que viaja firmada | El formato del enunciado, no de la clave |
+| [slsa-framework/slsa](https://github.com/slsa-framework/slsa) | **CC-BY-4.0** ⚠️ | Los niveles de procedencia de la construcción | ⚠️ **Es DOCUMENTO, no código: `CC-BY-4.0`** |
+| [protectai/modelscan](https://github.com/protectai/modelscan) | **Apache-2.0** | Escaneo del artefacto antes de admitirlo | **817★**, el que de verdad corre hoy en los *pipelines* |
+| [mmaitre314/picklescan](https://github.com/mmaitre314/picklescan) | **MIT** | Detección de `pickle` malicioso | **439★ y de autor único** |
+| [OWASP/AISVS](https://github.com/OWASP/AISVS) | 🔴 **CC-BY-SA-4.0** | **La norma de verificación** (cap. C03-01) | ⚠️ **Ver la trampa abajo** |
+
+### 🔴 La trampa de licencia de este plano NO está en el código: está en la NORMA
+
+**Las ocho piezas de código son Apache-2.0 o MIT. Sin excepción. Lo que NO es permisivo es el texto
+que te dice QUÉ verificar:** `OWASP/AISVS` es **`CC-BY-SA-4.0`** y `slsa-framework/slsa` es
+**`CC-BY-4.0`**.
+
+⇒ 📌 **Cuarto plano consecutivo de la flota en que el DATO es más restrictivo que el código que lo
+sirve** —tras `purldb` (pase 37, `Apache-2.0 AND CC-BY-SA-4.0`), GS1 en `retail` y la WASG en
+`travel`. **`CC-BY-SA-4.0` es *share-alike*: el requisito se puede CITAR y SEGUIR, y un entregable
+cerrado que **incorpore** el articulado de AISVS hereda la reciprocidad.** **Se consulta en runtime
+y se cita; no se empotra en el anexo de un contrato sin leer la licencia.**
+
+### 🔴 El hueco real del substrato, y es de DISEÑO, no de madurez
+
+**Lo que la pila firma no es lo que la pila ejecuta.** La librería firma el árbol de pesos tal y
+como lo publicó el autor; en producción ese árbol se **cuantiza** (GGUF, AWQ, GPTQ) y el fichero que
+carga el servidor **ya no es el que se firmó**. La investigación de 2026 lo nombra explícitamente
+(*«What You Sign Is Not What You Run: The Verifiability Gap in Quantized LLM Supply Chains»*,
+arXiv **2610.19498**). ⇒ **Ninguna de las ocho piezas cubre el salto cuantización→carga**, y ése es
+el punto donde un encargo real se rompe. **Se declara como `G55-5`, no se disimula.**
