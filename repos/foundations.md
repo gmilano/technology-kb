@@ -3921,3 +3921,50 @@ recuento crudo añade es **la longitud del nombre del titular**, que no forma pa
 Apache-2.0 a secas**. La excepción releva al usuario de las obligaciones de aviso del §4 sobre los
 binarios enlazados — **es más permisiva, no menos**, y **el campo de la API no sabe decirlo**: lo
 publica como `NOASSERTION`, que un comprador corporativo lee como «sin licencia».
+
+## Pase 59 (2026-12-19) — **el sustrato de la reescritura determinista: 22 filas reales, y la fractura de licencia parte el espacio de nombres DEL PROPIO FABRICANTE en tres**
+
+**Lo que hay DEBAJO de cualquier promesa de modernización**: el motor que parsea, el que empareja y el
+que reescribe. **Todas las filas verificadas con `git ls-remote` (VIVO), licencia leída del fichero
+cuando la API dice `NOASSERTION`, y fecha de último push de `search/repositories`.**
+
+| Repo | Licencia (fuente) | ★ | Último push | Papel en el plano |
+|---|---|---|---|---|
+| [semgrep/semgrep](https://github.com/semgrep/semgrep) | **LGPL-2.1** | 18.389 | 2026-12-18 | Analizador estructural multi-lenguaje. **Cabeza del plano por estrellas, y NO es un reescritor** |
+| [ast-grep/ast-grep](https://github.com/ast-grep/ast-grep) | **MIT** | 17.141 | 2026-12-19 | Búsqueda, *lint* y reescritura sobre AST vía `tree-sitter`. **La pieza permisiva más capaz del plano** |
+| [rectorphp/rector](https://github.com/rectorphp/rector) | **MIT** | 10.534 | 2026-12-19 | Reescritor de PHP con *rule sets* de actualización de versión y de framework |
+| [meta/jscodeshift](https://github.com/meta/jscodeshift) | **MIT** | 10.056 | 2026-12-16 | Corredor de *codemods* de JavaScript. 🔴 **`facebook/jscodeshift` es REDIRECCIONAMIENTO** (misma `HEAD` `e44815232acb`) |
+| [google/error-prone](https://github.com/google/error-prone) | **Apache-2.0** | 7.292 | 2026-12-19 | Analizador de Java con parches sugeridos; incluye **Refaster**, plantillas de reescritura antes/después |
+| [dsherret/ts-morph](https://github.com/dsherret/ts-morph) | **MIT** | 6.240 | 2026-12-19 | API navegable sobre el compilador de TypeScript. El sustrato de casi todo *codemod* de TS |
+| [biomejs/gritql](https://github.com/biomejs/gritql) | **MIT** | 4.638 | 2026-12-17 | Lenguaje de consulta y reescritura. 🔴 **`getgrit/gritql` es REDIRECCIONAMIENTO** (`b9e923aa431c`) y ⚠️ **`gritql/gritql` (5★) es OTRO repositorio distinto** (`9080a2889d27`) que ocupa el nombre limpio |
+| [reactjs/react-codemod](https://github.com/reactjs/react-codemod) | **MIT** | 4.403 | 2026-02-22 | El juego de *codemods* de referencia: cómo se empaqueta una migración de API |
+| [facebookarchive/codemod](https://github.com/facebookarchive/codemod) | **Apache-2.0** | 4.131 | 2020-11-28 | 🔴 **ARCHIVADO (`archived: true`) desde hace seis años** y aun así **3,6× más estrellado que el `codemod` VIVO** |
+| [openrewrite/rewrite](https://github.com/openrewrite/rewrite) | **Apache-2.0** | 4.045 | 2026-12-19 | **El motor.** Árbol sin pérdidas (LST) + ejecución de recetas. La mitad del plano que SÍ se puede usar en un servicio |
+| [comby-tools/comby](https://github.com/comby-tools/comby) | **Apache-2.0** | 2.701 | 2026-11-06 | Emparejamiento estructural agnóstico de lenguaje. Útil donde no hay gramática |
+| [uber/piranha](https://github.com/uber/piranha) | **Apache-2.0** | 2.553 | 2026-10-20 | Borra código muerto de *feature flags*. **El caso de uso más vendible y el menos glamuroso** |
+| [Instagram/LibCST](https://github.com/Instagram/LibCST) | **MIT + PSF** (fichero `LICENSE`; API dice `NOASSERTION`) | 1.979 | 2026-12-18 | CST de Python que conserva comentarios y formato. ⚠️ `NOASSERTION` aquí es **fichero COMPUESTO, no concesión recortada** |
+| [INRIA/spoon](https://github.com/INRIA/spoon) | **CeCILL-C + MIT** (`LICENSE-CECILL-C.txt`; API dice `NOASSERTION`) | 1.968 | 2026-12-19 | Metamodelo de Java para analizar y transformar. **Segundo artefacto jurídico específicamente EMEA de esta KB tras TypeCobol** |
+| [codemod/codemod](https://github.com/codemod/codemod) | **Apache-2.0** | 1.149 | 2026-12-15 | Plataforma de *codemods* viva. 🔴 **`codemod-com/codemod` es REDIRECCIONAMIENTO** (`ae5f2a011b79`) |
+| [coccinelle/coccinelle](https://github.com/coccinelle/coccinelle) | **GPL-2.0** | 832 | 2026-09-02 | Parche semántico (SmPL) para C. **El abuelo del plano**, usado en el kernel de Linux |
+| [openrewrite/rewrite-spring](https://github.com/openrewrite/rewrite-spring) | 🔴 **Moderne Source Available** (`LICENSE/moderne-source-available-license.md`) | 407 | 2026-12-19 | **Las recetas de Spring. ASF Category X.** Spring Tools 5.0 dejó de incluirlo |
+| [openrewrite/rewrite-maven-plugin](https://github.com/openrewrite/rewrite-maven-plugin) | ⚠️ **SIN FICHERO DE LICENCIA** (probados: `LICENSE`, `LICENSE.md`, `LICENSE.txt`, `COPYING`, `LICENCE`) | 188 | 2026-12-19 | **El plugin con el que se EJECUTAN las recetas en un build Maven, y no declara licencia** |
+| [openrewrite/rewrite-migrate-java](https://github.com/openrewrite/rewrite-migrate-java) | 🔴 **Moderne Source Available** | 167 | 2026-12-19 | **Las recetas de «súbeme a Java 21». La pieza exacta que un cliente cree estar comprando** |
+| [SpoonLabs/astor](https://github.com/SpoonLabs/astor) | **GPL-2.0** | 214 | 2026-05-19 | Reparación automática de programas sobre Spoon. Investigación EMEA aplicada |
+| [openrewrite/rewrite-static-analysis](https://github.com/openrewrite/rewrite-static-analysis) | 🔴 **Moderne Source Available** | 63 | 2026-12-19 | Recetas de limpieza estática |
+| [erfan-arvan/reu-equivalence-verifier](https://github.com/erfan-arvan/reu-equivalence-verifier) | ⚠️ **SIN FICHERO DE LICENCIA** (mismos cinco nombres probados) | **0** | 2026-12-17 | 🥇 **La pieza que PRUEBA que la reescritura no cambió el comportamiento. Cero estrellas, viva hace dos días, sin licencia** |
+
+**22 filas, 22 `git ls-remote` VIVO, 18 dueños distintos ⇒ dueños/filas = 0,818.**
+
+🥇🥇🥇 **EL HALLAZGO DEL SUSTRATO: LA FRACTURA NO ESTÁ ENTRE FABRICANTES, ESTÁ DENTRO DE UNO.**
+Censo del espacio de nombres del fabricante, **con su total sin filtrar al lado** (obligación 66):
+**`org:openrewrite` = 73 repositorios** ⇒ **33 Apache-2.0 · 23 `NOASSERTION` · 17 `NONE`.**
+⇒ **Sólo el 45 % del espacio de nombres del propio fabricante está limpiamente bajo Apache-2.0.**
+**Las 23 `NOASSERTION` son Moderne Source Available** (comprobado por fichero en las tres mayores) y
+**las 17 `NONE` no tienen fichero de licencia en absoluto** — entre ellas
+`rewrite-maven-plugin` (188★) y `rewrite-gradle-plugin` (89★), **es decir, los dos plugins con los que
+se ejecuta cualquier receta en un build real**.
+
+📌 **Regla de compra que sale de aquí, y es accionable el lunes:** *el motor se puede adoptar; el
+CATÁLOGO no.* Un estudio puede construir sobre `openrewrite/rewrite` (Apache-2.0) y **escribir sus
+propias recetas**; lo que no puede es **facturar la ejecución del catálogo de Moderne**, ni asumir que
+los plugins de build vienen con permiso explícito, **porque no declaran ninguno**.

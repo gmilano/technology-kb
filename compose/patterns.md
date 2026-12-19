@@ -6577,3 +6577,141 @@ ZLUDA, el renombrado de `ROCm/ROCm`, y los plugins de dispositivo de Kubernetes.
 🔴 **SATURADOS como instrumento:** `opencl` (66.405, **prefijo de `openclaw`**), `hip` (35.926, chip),
 `cann` (22.238, cannon), `ascend` (13.640, el verbo). **No volver a sondearlos desnudos.**
 **HUECOS `G58-1`–`G58-5` en `intel/market.md`.**
+
+## Pase 59 (2026-12-19) — recetas de **la reescritura determinista**: cómo prometer modernización sin que la licencia la tumbe, y la única frase de esta familia que se puede firmar
+
+## Receta 136 — **Prometer «te subimos el parque de Java» sin que una auditoría de licencia lo tumbe**
+
+**Cuándo:** el cliente tiene un estado Java/Spring y pide actualización de versión o salida de una
+librería. **Es el encargo más vendido de un estudio de modernización y el que tiene la trampa peor
+documentada.**
+
+**Lo que NO se puede hacer, y es lo que casi todo el mundo propone:** facturar la ejecución del
+catálogo de recetas de Moderne. `rewrite-spring` (407★), `rewrite-migrate-java` (167★) y
+`rewrite-static-analysis` (63★) están bajo **Moderne Source Available License**, que prohíbe
+literalmente *«offering a product or service, the value of which derives to any extent from the value
+of the Software»*. **La ASF la clasifica Category X** (`apache/wicket#2115`) y **Spring Tools 5.0
+retiró por ella el soporte de actualización de Spring** (`spring-projects/spring-tools#1443`, cerrada
+el 2026-01-26).
+
+**Las piezas, todas verificadas VIVAS por `git ls-remote`:**
+
+| Papel | Repo | Licencia | Por qué ésta |
+|---|---|---|---|
+| Motor de reescritura | [openrewrite/rewrite](https://github.com/openrewrite/rewrite) | **Apache-2.0** (4.045★) | **La mitad que SÍ se puede usar en un servicio facturado** |
+| Recetas | **ESCRITAS POR EL ESTUDIO** sobre la API del motor | **del cliente** | Son obra derivada del motor Apache-2.0, **no del catálogo** |
+| Análisis previo (qué hay que tocar) | [google/error-prone](https://github.com/google/error-prone) | **Apache-2.0** (7.292★) | Incluye **Refaster**: plantillas antes/después, ideal para inventariar |
+| Reescritura fuera de Java | [ast-grep/ast-grep](https://github.com/ast-grep/ast-grep) | **MIT** (17.141★) | Reglas YAML, sin build Java, sin ninguna de las tres trampas |
+
+**Cómo se cablea:**
+1. **Inventario con `error-prone`/Refaster** sobre el árbol del cliente: produce la lista de patrones
+   reales, **no la lista de recetas que el catálogo ofrece**. Esto invierte el orden habitual y es el
+   paso que justifica el precio.
+2. **Escribir las recetas** contra la API de `openrewrite/rewrite` (Apache-2.0). Son del cliente,
+   quedan en su repositorio y **se pueden facturar**.
+3. ⚠️ **NO declarar `rewrite-maven-plugin` ni `rewrite-gradle-plugin` como dependencia sin avisar:**
+   **no tienen fichero de licencia** (cinco nombres probados). Donde el inventario del cliente sea
+   estricto, **invocar el motor directamente** en vez del plugin.
+4. **Verificar con la receta 137** antes de entregar.
+
+**Esfuerzo:** 3-4 semanas para el inventario y las primeras 5-10 recetas propias sobre un parque de
+tamaño medio; **el catálogo de Moderne habría tardado días y no se puede facturar** — ésa es
+exactamente la diferencia que hay que explicarle al cliente en la primera reunión.
+
+**Lo que NO se promete aquí:** que las recetas propias cubran lo que cubre el catálogo. **No lo
+cubren.** Se promete **cobertura de los patrones inventariados en el paso 1**, que es un conjunto
+cerrado y medible, **no «migración completa»**.
+
+## Receta 137 — **Entregar una migración CON prueba de equivalencia: lo único de esta familia que ningún competidor puede comprar hecho**
+
+**Cuándo:** el cliente pregunta —y siempre pregunta— *«¿cómo sé que no rompiste nada?»*.
+
+**El hecho que la hace posible, medido en este pase:** **la clase que prueba la preservación de
+comportamiento está vacía.** `erfan-arvan/reu-equivalence-verifier` es la cabeza mundial y tiene
+**0★ y ningún fichero de licencia**; `equivalence checking in:name` = **31** frente a
+`mutation testing in:name` = **1.029**. ⇒ **No hay producto que comprar. Hay que construirlo, y por eso
+es un diferenciador real y no una característica.**
+
+| Papel | Repo / fuente | Licencia | Función |
+|---|---|---|---|
+| Metamodelo para saber **qué métodos tocó** la reescritura | [INRIA/spoon](https://github.com/INRIA/spoon) | **CeCILL-C + MIT** (1.968★) | La rama **MIT** deja la concesión intacta para un integrador |
+| Evidencia por pruebas sobre **sólo los métodos afectados** | Generación dirigida + mutación | — | **El diseño de SafeRefactorImpact (UFCG, Brasil, 2014)**: generar pruebas únicamente para lo que el análisis de impacto marcó |
+| Verificación formal donde se pueda | [erfan-arvan/reu-equivalence-verifier](https://github.com/erfan-arvan/reu-equivalence-verifier) | ⚠️ **SIN LICENCIA** (0★) | Sólida pero incompleta: dice «equivalente» con prueba, o «no concluyente» |
+
+**Cómo se cablea:**
+1. **Diff de la reescritura → conjunto de métodos afectados**, con Spoon.
+2. **Generar pruebas sólo para ese conjunto** (el aporte de la UFCG: no se prueba el sistema entero, se
+   prueba el delta). **Ejecutarlas contra ANTES y DESPUÉS.**
+3. **Mutación sobre el mismo conjunto** para medir si las pruebas generadas distinguen de verdad.
+4. **Donde el método sea simple, intentar la prueba formal**; donde devuelva «no concluyente»,
+   **decirlo en el informe**, no esconderlo.
+5. **Entregable:** un informe por receta con «métodos tocados / probados / con prueba formal / no
+   concluyentes». **Eso es lo que se firma.**
+
+⚠️ **Dos avisos que hay que dar por delante:** (a) `reu-equivalence-verifier` **no declara licencia** ⇒
+antes de meterlo en una entrega hay que **pedirle al autor que la declare**, o usarlo sólo como
+herramienta interna de diagnóstico, **no redistribuirlo**. (b) **Safira/SafeRefactorImpact no tiene
+repositorio vivo** (`G59-5`): **se reimplementa su diseño, no se instala su código.**
+
+**Esfuerzo:** 6-10 semanas para la primera versión utilizable. **Es caro y por eso se vende: es el único
+paso del plano que nadie más está ofreciendo.**
+
+## Receta 138 — **Comprobar en 60 segundos que el repositorio que vas a citar es el CANÓNICO, y no un redireccionamiento ni un homónimo**
+
+**Cuándo:** **siempre, antes de pegar un `github.com/...` en una propuesta.** Este pase cazó **cuatro
+redireccionamientos y un impostor** en una sola tanda.
+
+**Por qué las comprobaciones obvias no sirven:**
+- 🔴 `curl -sI https://github.com/<OWNER>/<REPO>` devuelve **`200 Connection Established` para
+  TODO**, incluidos repositorios inventados: es la respuesta del túnel del proxy. **Inservible.**
+- 🔴 `git ls-remote` **sigue redireccionamientos** ⇒ un nombre obsoleto da **VIVO**.
+
+**La comprobación que sí funciona, tres órdenes:**
+1. `gh api -X GET search/repositories -f q="repo:<OWNER>/<REPO>" --jq '.total_count'`
+   → **`422` significa que el nombre es un REDIRECCIONAMIENTO**, no que falte permiso (obligación 69).
+2. Buscar el nombre canónico: `gh api -X GET search/repositories -f q="<REPO> in:name" -f sort=stars`
+3. **Confirmar que son el mismo repositorio comparando `HEAD`** (obligación 68/70):
+   `git ls-remote https://github.com/<OWNER>/<REPO> HEAD`
+
+**Lectura del resultado:**
+- **`HEAD` IGUAL con nombres distintos** ⇒ **mismo repositorio, el canónico es el que la búsqueda
+  indexa.** Ejemplos medidos hoy: `facebook/jscodeshift` = `meta/jscodeshift` (`e44815232acb`) ·
+  `getgrit/gritql` = `biomejs/gritql` (`b9e923aa431c`) · `All-Hands-AI/OpenHands` =
+  `OpenHands/OpenHands` (`ef8cc0d4707a`) · `codemod-com/codemod` = `codemod/codemod` (`ae5f2a011b79`).
+- 🔴 **`HEAD` DISTINTA con nombre casi idéntico** ⇒ **OTRO proyecto.** `gritql/gritql` tiene **5★** y
+  `HEAD` `9080a2889d27`: **no es GritQL.**
+- ⚠️ **Y mirar siempre `archived` y `pushed_at`** (obligación 71): `facebookarchive/codemod` tiene
+  **4.131★** y lleva **archivado desde 2020-11-28**, **3,6× más estrellas que el `codemod` vivo**.
+
+**Coste:** tres órdenes, menos de un minuto. **Lo que evita: citar en una propuesta un nombre que ya no
+existe, un proyecto que no es el que crees, o uno muerto hace seis años.**
+
+## Patrón 58 — **Qué pasa cuando el fabricante abre el MOTOR y cierra el CATÁLOGO**
+
+**El patrón, enunciado para que se pueda reconocer en otros planos:** un fabricante publica bajo
+licencia permisiva **la pieza que da credibilidad** (el motor, la especificación, el SDK) y bajo
+licencia restrictiva **la pieza que da valor de uso** (el catálogo, las reglas, el contenido). **Las
+dos llevan la misma marca y el comprador no distingue.**
+
+**Los cuatro puntos medidos hoy:**
+
+| Capa | Artefacto | Licencia | Quién la necesita de verdad |
+|---|---|---|---|
+| **Motor** | `openrewrite/rewrite` | **Apache-2.0**, 4.045★ | El que CONSTRUYE herramientas |
+| **Plugin de build** | `openrewrite/rewrite-maven-plugin` | ⚠️ **ninguna declarada**, 188★ | **Todo el mundo que EJECUTA algo** |
+| **Catálogo** | `openrewrite/rewrite-spring` | 🔴 **Source Available / Category X**, 407★ | **El cliente que PAGA la migración** |
+| **Prueba de que funcionó** | — | 🔴 **nadie la publica** (0★) | **El que FIRMA la entrega** |
+
+🔑 **La regla general: el permisivismo decrece según te acercas a donde está el dinero.** El motor es
+abierto porque su valor es la adopción; el catálogo es cerrado porque su valor es el encargo; la
+prueba no existe porque **nadie la cobra**.
+
+**Cómo se detecta en un plano nuevo, sin leer ninguna licencia:** censar el espacio de nombres del
+fabricante y **mirar el reparto, no el total**. Hoy: **`org:openrewrite` = 73 ⇒ 33 Apache-2.0 / 23
+`NOASSERTION` / 17 `NONE`.** 📌 **Un espacio de nombres con TRES regímenes distintos es el síntoma.
+Un proyecto honestamente permisivo tiene UNO.**
+
+**Qué hacer con él en una propuesta:** **nunca decir «usamos OpenRewrite»** —no significa nada
+jurídicamente— sino **nombrar el artefacto y su licencia**. La frase que se puede firmar es:
+*«construimos sobre el motor Apache-2.0 y escribimos las recetas, que quedan en tu repositorio»*.
+**La que no se puede firmar es «aplicamos el catálogo de recetas estándar».**

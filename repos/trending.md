@@ -4,6 +4,76 @@ region: Global
 updated: 2026-12-19
 ---
 
+## 2026-12-19 (pase 59) — **`spoon in:name` da 26.406 y la cabeza es el repositorio-TUTORIAL DE GITHUB: el peor homónimo del plano lo pone la propia plataforma que lo mide**
+
+**Censo del plano, cada cifra con su cadena de consulta literal** (obligación 59; los cocientes se
+enuncian con **las dos** cadenas, obligación 63):
+
+| Consulta literal | Total | Lectura |
+|---|---|---|
+| `semgrep in:name` | **1.789** | Analizador: el término más poblado del plano |
+| `codemod in:name` | **1.763** | **Sustantivo común** ⇒ se puebla solo |
+| `rector in:name` | **1.035** | Cabeza limpia (`rectorphp/rector`), **mina en la cola** (rectores académicos) |
+| `openrewrite in:name` | **339** | **Nombre de producto** ⇒ se puebla poco |
+| `ast-grep in:name` | **197** | |
+| `coccinelle in:name` | **161** | |
+| `jscodeshift in:name` | **150** | |
+| `comby in:name` | **144** | ⚠️ Colisiona con `combyne` (plantillas, 141★) |
+| `ts-morph in:name` | **99** | |
+| `libcst in:name` | **62** | |
+| `refaster in:name` | **20** | El término más limpio y el más pequeño |
+| `spoon in:name` | **26.406** | 🔴 **100 % ruido en la cabeza. Ver abajo** |
+
+🔴🔴🔴 **LA MINA #261, Y ES LA PRIMERA DE LA FLOTA QUE PONE LA PROPIA PLATAFORMA.**
+`spoon in:name` = **26.406**, y la cabeza por estrellas es:
+
+| ★ | Repo | Qué es |
+|---|---|---|
+| 14.361 | `octocat/Spoon-Knife` | 🔴 **El repositorio de ejemplo de GitHub para enseñar a hacer *fork*.** No es software |
+| 2.681 | `square/spoon` | Ejecutor de pruebas de Android. Nada que ver |
+| **1.968** | **`INRIA/spoon`** | ✅ **El único miembro real del plano, y es TERCERO** |
+| 1.830 | `mogenson/PaperWM.spoon` | Extensión de Hammerspoon (macOS) |
+| 785 | `dbalatero/VimMode.spoon` | Ídem |
+| 578 | `Hammerspoon/Spoons` | El ecosistema que usa `.spoon` como **EXTENSIÓN DE FICHERO** |
+
+⇒ 📌 **Tres contaminaciones distintas en una sola consulta:** (1) el **repo didáctico de la propia
+GitHub**, (2) un **homónimo comercial** (Square), (3) una **extensión de fichero** (`.spoon` de
+Hammerspoon) que convierte un ecosistema entero en falsos positivos. **El límite de palabra no filtra
+ninguna de las tres**, porque las tres usan la palabra exacta. **Único discriminador: co-ocurrencia
+con `java|ast|metamodel`.**
+
+🥇🥇 **CUATRO RENOMBRADOS EN UNA SOLA TANDA, Y SALE UN DETECTOR NUEVO.**
+`search/repositories` con `repo:OLD/NAME` devolvió **422 «cannot be searched»** para cinco
+repositorios que `git ls-remote` da **VIVOS**. **Cuatro de los cinco son renombrados PROBADOS por
+`HEAD` idéntica** (obligación 68):
+
+| Nombre citado | Nombre canónico | `HEAD` compartida |
+|---|---|---|
+| `facebook/jscodeshift` | **`meta/jscodeshift`** | `e44815232acb` |
+| `getgrit/gritql` | **`biomejs/gritql`** | `b9e923aa431c` |
+| `All-Hands-AI/OpenHands` | **`OpenHands/OpenHands`** | `ef8cc0d4707a` |
+| `codemod-com/codemod` | **`codemod/codemod`** | `ae5f2a011b79` |
+
+⇒ 🔑 **LEY NUEVA: el 422 de `repo:` NO es un fallo de acceso, es señal POSITIVA de renombrado.**
+`git ls-remote` sigue el redireccionamiento y **no puede distinguirlos**; el índice de búsqueda sólo
+conoce el nombre canónico. **4 de 5 casos.** ⚠️ **El quinto, `sourcegraph/scip`, NO se resolvió y se
+declara como hueco (`G59-4`), no se cuenta como acierto.**
+
+⚠️ **Y el reverso, que es la trampa de verdad:** `gritql/gritql` existe, tiene **5★** y **`HEAD`
+`9080a2889d27`, DISTINTA** ⇒ **no es el proyecto, es un homónimo que ocupa el nombre limpio.**
+**La misma prueba que identifica un renombrado identifica un impostor: `HEAD` igual = mismo repo;
+`HEAD` distinta con nombre parecido = otro proyecto.**
+
+🔴 **EL EPÓNIMO DEL PLANO LLEVA SEIS AÑOS MUERTO Y SIGUE GANANDO.** `facebookarchive/codemod`
+(**4.131★**, Apache-2.0) está **`archived: true` con último push el 2020-11-28**, y aun así tiene
+**3,6× las estrellas** del `codemod/codemod` **VIVO** (1.149★, push 2026-12-15).
+⇒ **Un censo ordenado por estrellas pone un repositorio muerto hace seis años por encima de la
+herramienta viva.** Tercera vez que esta KB mide esta patología (pases 53 y 58) y **la primera en que
+el muerto es el EPÓNIMO de todo el plano**.
+
+**Controles inventados, SIN URL:** `control-inventado-59a`, `reescritor-que-no-existe-59b`,
+`equivalencia-fantasma-59c` ⇒ **los tres MUERTOS.** **25 slugs reales VIVOS en la misma tanda.**
+
 ## 2026-12-19 (pase 58) — **`opencl in:name` da 66.405 y es MÁS que `cuda in:name`: el 100 % de la cabeza es ruido, y el ruido lo pone el repositorio más grande de 2026**
 
 **Censo del plano, cada cifra con su cadena de consulta literal** (obligación 59, y obligación 63

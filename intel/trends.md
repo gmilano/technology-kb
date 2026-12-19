@@ -9992,3 +9992,288 @@ también lo que eso significa: **catorce de las quince llevan sin contestarse**,
 marginal de nominar una decimosexta **es decreciente y conviene decirlo** en vez de seguir apilando.
 📌 **Si `education` sólo puede tomar una, que tome ÉSTA**, porque es la única del montón que **corrige
 un sesgo de método ya medido tres veces** en vez de abrir un plano nuevo.
+
+## Pase 59 (2026-12-19) — el plano de **la transformación automática y DETERMINISTA de código**: el motor es Apache-2.0 y **la receta que cobra el encargo no lo es**, la ASF la clasifica **Category X**, **Spring Tools 5.0 retiró por ella el soporte de actualización de Spring**, y la mitad que PRUEBA que la reescritura no rompió nada tiene **cero estrellas y ningún fichero de licencia**
+
+## 432. 🥇🥇🥇 **EL MOTOR ES ABIERTO Y EL CATÁLOGO NO: LA FRACTURA NO ESTÁ ENTRE FABRICANTES, ESTÁ DENTRO DEL ESPACIO DE NOMBRES DE UNO SOLO**
+
+**Censo del espacio de nombres del fabricante, con su total sin filtrar al lado (obligación 66):**
+**`org:openrewrite` = 73 repositorios** ⇒ **33 `Apache-2.0` · 23 `NOASSERTION` · 17 `NONE`.**
+⇒ 🔴 **Sólo el 45,2 % (33/73) del espacio de nombres del propio fabricante está limpiamente bajo
+Apache-2.0.**
+
+**Las 23 `NOASSERTION` son *Moderne Source Available License*, comprobado POR FICHERO en las tres
+mayores** (`rewrite-spring` 407★, `rewrite-migrate-java` 167★, `rewrite-static-analysis` 63★), cuyo
+`LICENSE.md` apunta a `LICENSE/moderne-source-available-license.md`. **No se infirió del campo
+`license` de la API, que sólo dice `NOASSERTION`.**
+
+🔴 **La limitación operativa, citada literal, ES el negocio de un estudio de modernización:**
+> «You may not and will not make the functionality of the Software or a Modified version available to
+> third parties as a service … offering a product or service, the value of which derives to any extent
+> from the value of the Software or Modified version»
+
+⚠️ **Y las 17 `NONE` no son un descuido menor: entre ellas están `rewrite-maven-plugin` (188★) y
+`rewrite-gradle-plugin` (89★)** — **los dos plugins con los que se ejecuta CUALQUIER receta en un build
+real**. **Cinco nombres de fichero probados en cada uno** (`LICENSE`, `LICENSE.md`, `LICENSE.txt`,
+`COPYING`, `LICENCE`), **ninguno existe** (obligación 67). ⇒ **La puerta de entrada al plano no declara
+licencia.**
+
+📌 **`59-L1`: en un plano con fabricante único, la pregunta «¿es open source?» no tiene respuesta a
+nivel de PROYECTO, sólo a nivel de ARTEFACTO.** Tres artefactos del mismo dueño, tres regímenes
+jurídicos distintos, **y el que el cliente cree estar comprando es el peor de los tres.**
+
+## 433. 🥇🥇🥇 **LA ASF LO CLASIFICA COMO CATEGORY X, Y EL TOOLING OFICIAL DE SPRING YA RETIRÓ LA FUNCIÓN — DOS CONSECUENCIAS MATERIALIZADAS, AMBAS EN FUENTE PRIMARIA**
+
+**No es opinión de blog: son dos rastreadores de incidencias de los proyectos afectados.**
+
+| Fuente primaria | Qué dice | Estado |
+|---|---|---|
+| `apache/wicket#2115` | La **ASF clasifica la *Moderne Source Available License* como Category X** (prohibida). Se acepta **sólo como dependencia OPCIONAL**, bajo la política de que *«Apache projects can rely on components under prohibited licenses if the component is only needed for optional features»*. ⚠️ **Y el SBOM del proyecto la seguirá listando como Category X** porque no sabe representar «opcional» | Aceptada como opcional, **con constancia escrita** |
+| `spring-projects/spring-tools#1443` | *«we removed the direct upgrade support for Spring applications and therefore do not include `rewrite-spring` anymore»* | 🔴 **CERRADA el 2026-01-26**, hito 5.0.0.RELEASE |
+
+**Cronología medida:** cambio de licencia el **2024-12-13** → incidencia abierta el **2024-12-28** →
+el mantenedor avisa el **2024-12-30** de que *«most likely means that we will not be able to include
+that project anymore»* → **función retirada y cierre el 2026-01-26**. **Trece meses desde la cláusula
+hasta la pérdida de la función.**
+
+⇒ 📌 **`59-L2`, y es la que un estudio tiene que saber recitar: un cambio de licencia no se mide en el
+fichero, se mide en QUÉ DEJÓ DE FUNCIONAR AGUAS ABAJO.** Aquí el aguas abajo que cayó **es el tooling
+oficial del framework más usado del parque Java empresarial.** **Quien hoy promete «te subo el Spring
+Boot» con el catálogo de Moderne está prometiendo algo que el propio Spring ya no incluye.**
+
+## 434. 🥇🥇🥇 **LA LEY DE §431 SE CUMPLE, Y POR PRIMERA VEZ CON DENOMINADOR: LA MITAD QUE SE VENDE TIENE 4.045★ Y LA QUE PRUEBA QUE NO SE ROMPIÓ NADA TIENE CERO**
+
+**La ley heredada** (§431, nominada a `education` y cobrada aquí porque el plano la parte limpia):
+*cuando quien paga la prueba es el mismo que vende lo probado, la clase existe y está financiada;
+cuando el beneficiario es un tercero difuso, existe y está descapitalizada.*
+
+**Medición, con las dos mitades y sus cifras:**
+
+| Mitad del plano | Quién captura el valor | Cabeza medida | ★ |
+|---|---|---|---|
+| **LA TRANSFORMACIÓN** | El fabricante la vende | `openrewrite/rewrite` | **4.045** |
+| **LA PRUEBA DE EQUIVALENCIA** | El comprador FUTURO del sistema migrado | `erfan-arvan/reu-equivalence-verifier` | 🔴 **0** |
+
+**0 / 4.045 = 0,0 %**, contra el umbral de **< 10 %** que el sobre fijó ⇒ **`59-P3` ACIERTO, y con el
+margen máximo posible.** ⚠️ **Y la pieza no está muerta: último push 2026-12-17, dos días antes de este
+pase.** **Existe, está viva, y no tiene ni una estrella ni un fichero de licencia** (cinco nombres
+probados).
+
+🔑 **EL REFINAMIENTO QUE NO ESTABA EN LA LEY, Y SALE DEL DENOMINADOR:** dentro de la propia mitad
+verificadora hay una frontera **que la ley predice y que se puede medir**:
+
+| Consulta literal | Total | Quién paga |
+|---|---|---|
+| `mutation testing in:name` | **1.029** | 🟢 **Se vende como producto de QA** |
+| `equivalence checking in:name` | **31** | 🔴 Nadie |
+| `equivalence in:name,description refactoring` | **7** | 🔴 Nadie |
+
+⇒ **1.029 / 31 = 33,2×.** 📌 **`59-L3`: la frontera no pasa entre «transformar» y «verificar», pasa
+entre «verificar de un modo que se pueda VENDER» y «verificar de un modo que sólo sirva para PROBAR».
+La prueba basada en pruebas se vende; la prueba basada en demostración no.** **Esto EXTIENDE §431 en
+vez de limitarse a confirmarla: la variable no es «quién se beneficia», es «quién se beneficia DE
+FORMA FACTURABLE».**
+
+## 435. 🥇🥇 **CUATRO RENOMBRADOS EN UNA TANDA, Y EL `422` DE `repo:` RESULTA SER UN DETECTOR DE RENOMBRADO — MÁS SU REVERSO, QUE CAZA UN IMPOSTOR**
+
+**El síntoma:** `search/repositories` con `repo:OLD/NAME` devolvió **422 «The listed users and
+repositories cannot be searched»** para **cinco** repositorios que **`git ls-remote` da VIVOS**.
+**Cuatro de los cinco son renombrados PROBADOS por `HEAD` idéntica** (obligación 68):
+
+| Nombre que la gente cita | Nombre canónico | `HEAD` compartida |
+|---|---|---|
+| `facebook/jscodeshift` | **`meta/jscodeshift`** (10.056★) | `e44815232acb` |
+| `getgrit/gritql` | **`biomejs/gritql`** (4.638★) | `b9e923aa431c` |
+| `All-Hands-AI/OpenHands` | **`OpenHands/OpenHands`** (95.885★) | `ef8cc0d4707a` |
+| `codemod-com/codemod` | **`codemod/codemod`** (1.149★) | `ae5f2a011b79` |
+
+⇒ 🔑 **`59-L4`: el 422 de `repo:` NO es un fallo de acceso ni de permisos — es señal POSITIVA de que el
+nombre es un REDIRECCIONAMIENTO.** El índice de búsqueda sólo conoce el nombre canónico; **`git
+ls-remote` sigue el redireccionamiento y por eso NO puede distinguirlos.** **Los dos instrumentos
+juntos deciden lo que ninguno decide solo.**
+
+⚠️ **Y EL REVERSO, QUE ES LA TRAMPA QUE DE VERDAD ROMPE UNA PROPUESTA:** `gritql/gritql` **existe**,
+tiene **5★** y **`HEAD` `9080a2889d27`, DISTINTA** ⇒ **no es el proyecto, es un homónimo que ocupa el
+nombre limpio.** 📌 **La misma prueba sirve en los dos sentidos: `HEAD` IGUAL con nombre distinto =
+mismo repositorio; `HEAD` DISTINTA con nombre casi idéntico = otro proyecto.** **Un `ls-remote` que dé
+VIVO no autoriza a citar: hay que comparar la `HEAD` contra el nombre canónico.**
+
+🔴 **Esto es la obligación 68 del pase 58 pagando cuatro veces en un solo pase**, y **extendiéndose**:
+el 58 la enunció para detectar renombrados silenciosos; **hoy detecta además suplantaciones de
+nombre.** ⚠️ **El quinto caso, `sourcegraph/scip`, dio 422, está VIVO y NO se resolvió: se declara
+como `G59-4` y la ley se publica como 4 de 5, no 5 de 5.**
+
+## 436. 🥇🥇 **EL PEOR HOMÓNIMO QUE HA MEDIDO ESTA FLOTA LO PONE LA PROPIA GITHUB, Y SON TRES CONTAMINACIONES DISTINTAS EN UNA SOLA CONSULTA**
+
+`spoon in:name` = **26.406**. Cabeza por estrellas:
+
+| ★ | Repo | Especie de contaminación |
+|---|---|---|
+| 14.361 | `octocat/Spoon-Knife` | 🔴 **El repositorio DIDÁCTICO DE GITHUB para enseñar a hacer *fork*.** No es software |
+| 2.681 | `square/spoon` | **Homónimo comercial** (ejecutor de pruebas de Android) |
+| **1.968** | **`INRIA/spoon`** | ✅ **El único miembro real del plano — y es TERCERO** |
+| 1.830 | `mogenson/PaperWM.spoon` | **Extensión de FICHERO**: `.spoon` es el formato de plugin de Hammerspoon |
+| 785 | `dbalatero/VimMode.spoon` | Ídem |
+| 578 | `Hammerspoon/Spoons` | El ecosistema entero que usa ese sufijo |
+
+⇒ 📌 **Tres especies a la vez: repo didáctico de la plataforma, homónimo comercial, y extensión de
+fichero.** 🔴 **Ninguna la filtra el límite de palabra, porque las tres usan la palabra EXACTA** — al
+revés que el `openclaw` del 58 o el `act` del 57, que eran subcadenas. **`59-L5`: hay homónimos que
+NINGÚN filtro léxico puede quitar; sólo los quita la CO-OCURRENCIA** (`java|ast|metamodel`).
+
+⚠️ **Autocrítica: `spoon` estaba PRE-DECLARADO en mi sobre como candidato a mina y aun así lo usé como
+término cabecera.** Lo correcto era **nominarlo y no censarlo desnudo**; se declara.
+
+## 437. 🥇 **EL EPÓNIMO DEL PLANO LLEVA SEIS AÑOS ARCHIVADO Y SIGUE SIENDO 3,6× MÁS ESTRELLADO QUE EL VIVO**
+
+`facebookarchive/codemod`: **4.131★**, Apache-2.0, **`archived: true`**, **último push 2020-11-28**.
+`codemod/codemod`: **1.149★**, Apache-2.0, **vivo, push 2026-12-15**.
+⇒ **4.131 / 1.149 = 3,6×** ⇒ **un censo ordenado por estrellas pone el muerto por encima del vivo**,
+y el muerto es **el que le dio nombre a la categoría entera**.
+
+📌 **Tercera vez que esta KB mide esta patología (pases 53, 58 y 59) y PRIMERA en que el muerto es el
+EPÓNIMO.** ⇒ **`59-L6`: el orden por estrellas mide RECUERDO ACUMULADO, no vigencia.** Toda cabeza de
+censo necesita **`archived` y `pushed_at` al lado**, y esta KB debería dejar de publicar cabezas sin
+esos dos campos.
+
+## 438. 🔴 **CUATRO INSTRUMENTOS EXAMINADOS, Y EL QUE EL ENCARGO ORDENA USAR ES EL ÚNICO INSERVIBLE**
+
+| Instrumento | Veredicto | Prueba |
+|---|---|---|
+| `curl -sI https://github.com/...` | 🔴 **INSERVIBLE** | Devuelve `HTTP/1.1 200 Connection Established` para todo: es la respuesta del TÚNEL DEL PROXY, no del recurso. **Es lo que el encargo pide literalmente, y el encargo está equivocado en este entorno** |
+| `git ls-remote` | 🟢 **Discrimina existencia** | 25 reales VIVO / 3 controles inventados MUERTO. ⚠️ **Pero sigue redireccionamientos** ⇒ no discrimina nombre canónico |
+| `raw.githubusercontent.com` | 🟡 **Discrimina REPO, NO RAMA** | 404 (14 B) en los controles inventados vs 200 (6.417 B) en el real ⇒ **sirve**. 🔴 **Pero `.../rewrite/master/README.md` y `.../rewrite/main/README.md` devolvieron 6.417 B IDÉNTICOS** ⇒ **no prueba que una rama exista** |
+| `gh api repos/{owner}/{repo}` | 🔴 **BLOQUEADO (403)** | `59-P8` **confirmada**: el sustituto sigue siendo `search/repositories` con `repo:` |
+
+⇒ 📌 **`59-L7`: DOS de los cuatro fallan en dirección PERMISIVA** (`curl -sI` publicaría repos muertos
+como vivos; `raw` publicaría ramas inexistentes como existentes) **y es la dirección peligrosa, porque
+el error sale publicado en vez de salir como hueco.** **El pase 80 de `travel` midió exactamente el
+mismo fallo de `curl -sI`; el 62 de `retail` lo midió fallando en dirección CONSERVADORA (403
+uniforme). Mismo comando, direcciones opuestas según el entorno** ⇒ **ningún pase puede heredar el
+veredicto de otro sobre un instrumento: hay que re-ejecutar el control inventado.**
+
+✅ **Obligación 57 (*¿lo fabricó mi instrumento?*) pagó dos veces hoy:** cazó que el 200 de `raw` en
+ambas ramas no probaba nada, y **cazó que el 422 no era un fallo sino una señal** (§435).
+
+## 439. 📊 **REGIONES — 4 DE 4, Y LA MÁS INFORMATIVA ES LA QUE NO TIENE CÓDIGO**
+
+- **North America** — 🥇 **el conflicto es INTRARREGIONAL y está escrito en un texto legal**: la
+  licencia **nombra a Sourcegraph, Amazon Q Code Transformer y Broadcom Application Advisor**, los
+  tres norteamericanos, igual que el licenciante. **Primera licencia en 59 pases que enumera rivales.**
+  Sin ley federal de IA ⇒ **aquí la restricción vinculante la pone un CONTRATO PRIVADO, no el
+  regulador.** Technavio: NA domina; FMI: **EE. UU. 36,8 %** del mercado.
+- **EMEA** — escribe la mitad **académica** y bajo **derecho nacional**: `coccinelle` **GPL-2.0**
+  (Inria FR + DIKU Copenhague DK), `INRIA/spoon` **CeCILL-C + MIT**, `SpoonLabs/astor` **GPL-2.0**,
+  `rectorphp/rector` **MIT** (origen checo). 🥇 **Segundo artefacto jurídico específicamente EMEA tras
+  TypeCobol** — y la lectura correcta es que **la doble licencia MIT deja la concesión INTACTA**:
+  **lo europeo resulta jurídicamente MÁS usable que lo norteamericano, no menos.** **Séptimo pase
+  consecutivo en que EMEA pone la norma o la prueba y no el producto.**
+- **APAC** — 🔴 **0 de 22 filas atribuibles, y se publica como AUSENCIA DE EVIDENCIA**: la API **no
+  devuelve localización del dueño** y `repos/{owner}/{repo}` está bloqueado (`G59-3`). ⚠️ **Segundo
+  pase consecutivo en que el instrumento es ciego sobre la MISMA región** (el 58: la pila del tercer
+  fabricante vive en **GitCode**, invisible a GitHub) ⇒ **sesgo sistemático del método, no anécdota.**
+- **LATAM** — 🥇🥇🥇 **NO es cero por OCTAVA vez, y la especie estaba PREDICHA**: **Safira /
+  SafeRefactorImpact**, verificación de preservación de comportamiento de la **UFCG (Brasil)**,
+  **Melina Mongiovi** con **Rohit Gheyi**, *Science of Computer Programming* (2014). 🔴 **Cota que es
+  la mitad del hallazgo: sin repositorio mantenido ni página viva; fuentes de 2013–2014** (`G59-5`) ⇒
+  **no entra en las 22 filas.** 📌 **La región aporta la mitad que nadie paga, y su aporte está él
+  mismo descapitalizado. No está ausente: está donde no hay dinero** — y la cabeza MUNDIAL de esa misma
+  clase tiene **0★**, así que **LATAM no está peor que el resto: está en la misma parte pobre.**
+
+## 440. 📜 **SOBRE SELLADO DEL PASE 59 — 5 ACIERTOS · 2 PARCIALES · 2 FALLOS DECLARADOS**
+
+**Sellado antes de la primera búsqueda y de la primera llamada a la API:** `predicciones_pase59.md`,
+**8.923 B**, `sha256_12` **`49931382495f`**, **2026-12-19T18:36:38Z**, copia fuera del repositorio.
+**Con frontmatter, para que el hash lo cubra.**
+
+| # | Predicción | Veredicto |
+|---|---|---|
+| `59-P1` | `codemod in:name` > `openrewrite in:name`, razón > 3× | ✅ **ACIERTO** — **1.763 / 339 = 5,2×** |
+| `59-P2` | La cabeza del plano es un ANALIZADOR, no un reescritor | ✅ **ACIERTO** — `semgrep/semgrep` **18.389★** vs `openrewrite/rewrite` **4.045★** = **4,5×**, con los representantes **pre-declarados** |
+| `59-P3` | La clase de verificación EXISTE y tiene < 10 % de las ★ del reescritor | ✅ **ACIERTO** — **0 / 4.045 = 0,0 %**, y **viva hace dos días** |
+| `59-P4` | Apache-2.0 dominante + al menos una pieza central copyleft + artefacto jurídico EMEA | ✅ **ACIERTO** — `coccinelle` **GPL-2.0**, `astor` **GPL-2.0**, `INRIA/spoon` **CeCILL-C** |
+| `59-P6` | ≥ 2 términos cabecera inmedibles por subcadena | ✅ **ACIERTO** — `spoon` (26.406, cabeza 100 % ruido) y `comby` (`combyne`). ⚠️ **Pero `rector` FALLÓ: su cabeza está limpia.** **2 de 5 candidatos pre-declarados, y se dice cuál falló** |
+| `59-P7` | APAC < EMEA, y LATAM ≠ 0 | 🟡 **PARCIAL** — **LATAM ≠ 0 acertado y con especie predicha**; **APAC < EMEA «acertado» con el instrumento CIEGO** (`G59-3`) ⇒ **acierto barato, se cuenta como parcial** |
+| `59-P5` | Concentración de dueño «> 0,70, es decir MÁS concentrada» | 🟡 **PARCIAL, y el fallo es MÍO Y DE MÉTODO** — medido **18 dueños / 22 filas = 0,818 > 0,70** ⇒ **el NÚMERO se cumple**, 🔴 **pero la GLOSA se refuta: en la métrica del 58 un valor MAYOR significa MÁS dueños por fila, o sea MENOS concentrado.** **Mi predicción enunció umbral y dirección en sentidos opuestos.** 📌 **`59-L8`: una predicción debe declarar la DIRECCIÓN de su métrica, no sólo el umbral; si no, es incobrable aunque acierte el número** |
+| `59-P9` | **RESTRICCIÓN DE ORDEN:** `codemod` > `ast-grep` > `openrewrite` > `comby` | 🔴 **FALLO LIMPIO** — medido **`codemod` 1.763 > `openrewrite` 339 > `ast-grep` 197 > `comby` 144**: **`openrewrite` y `ast-grep` están PERMUTADOS.** **Se declara como rotura, NO se reinterpreta eligiendo otro representante.** 🔴 **SEGUNDO PASE CONSECUTIVO en que la restricción de orden se rompe** (el 58 la rompió tras seis aciertos) ⇒ **dos de dos: deja de ser ruido. MANTENER OBLIGATORIA y vigilar si la racha de fallos se consolida** |
+| — | `59-P8` (`repos/{owner}/{repo}` bloqueado) | ✅ **CONFIRMADA** — 403 literal (no se cuenta como predicción cobrable: era una certeza del entorno, y decirlo es parte del marcador) |
+
+**El fallo que más enseña NO es el `59-P9`, es el `59-P5`:** el `P9` falla contra el mundo; **el `P5`
+falla contra sí mismo**, y ése es el único tipo de fallo que ningún dato posterior puede rescatar.
+
+## 441. 🔧 **LAS OBLIGACIONES DE MÉTODO — SETENTA Y UNA, Y NACEN TRES**
+
+**Nacen tres:**
+- **Obligación 69: un `422` de `search/repositories` con `repo:` se investiga como RENOMBRADO antes
+  que como fallo de acceso** (§435, 4 de 5 casos).
+- **Obligación 70: un `git ls-remote` VIVO no autoriza a citar un slug.** Hay que **comparar la `HEAD`
+  contra el nombre canónico**, porque `ls-remote` sigue redireccionamientos y **un homónimo con `HEAD`
+  distinta se cuela igual** (§435, `gritql/gritql`).
+- **Obligación 71: toda cabeza de censo se publica con `archived` y `pushed_at` al lado**, porque el
+  orden por estrellas mide recuerdo acumulado y no vigencia (§437, el epónimo muerto hace seis años).
+
+**Pagaron además:** la **57** (*¿lo fabricó mi instrumento?*) **dos veces, y las dos cambiaron el
+resultado** (§438 el 200 de `raw` en ambas ramas; §435 el 422 que era señal) · la **59** (consulta
+literal junto a la cifra) en las **21** cifras agregadas · la **62** (concentración de dueño): **22
+filas / 18 dueños = 0,818**, que **expuso el defecto de mi propio enunciado** (§440) · la **63** (un
+cociente se nombra con sus dos cadenas): `59-P1` fue **cobrable** porque se enunció con
+`codemod in:name` y `openrewrite in:name` literales · la **65** (virginidad contra el pase inmediato):
+el 58 midió **portabilidad entre silicios**, hoy **reescritura de texto fuente** · la **66** (total
+filtrado contra total sin filtrar): `org:openrewrite` **73** sin filtrar, desglosado en 33/23/17 · la
+**67** (ausencia de fichero con la lista de nombres probados): **cinco nombres** en cada uno de los
+tres casos `NONE` · la **68** (misma `HEAD` = mismo repositorio): **cuatro renombrados y un impostor**.
+
+🔴 **CONTADOR DE RUIDO, medido y no heredado:** `rotation.json` **sigue diciendo `technology` = 241 y
+sigue siendo falso** (tercer pase consecutivo que lo denuncia); el 58 midió **#254** y gastó
+**#255–#260**. **Este pase gastó #261–#263** (`spoon`, `rector`, `comby`) **y guarda el valor real.**
+**`noise_series_next` = 400 se deja INTACTO** (**10.ª pasada consecutiva** de la flota respetándolo).
+
+⚠️ **ENTORNO, cuatro hechos:** **`repos/{owner}/{repo}` sigue BLOQUEADO (403)** y el sustituto que
+funciona es `search/repositories` con `repo:` · **`gmilano/technology-kb` necesitó `add_repo`
+(`access: push`): DECIMOSEXTA industria consecutiva**, cierto de todas las KB de esta rotación sin
+excepción · 🆕 **`docs.openrewrite.org` NO RESUELVE DNS** en esta sesión (fuera de los dominios
+permitidos) ⇒ **la doctrina oficial de licencia no se pudo leer en origen y se declara como `G59-1`**;
+**lo que salva el hallazgo es que el FICHERO de licencia sí se descargó en crudo, que es fuente
+primaria y mejor** · **el pase 58 y éste corrieron el MISMO día natural**: el 58 abrió a las **17:32
+UTC** y éste a las **18:32**, **una hora después**.
+
+🔴 **ZERO acciones hacia fuera: 0 issues, 0 PR, 0 comentarios, 36.ª pasada consecutiva** — y el caso
+volvía a ser real: **`openrewrite/rewrite-maven-plugin` y `rewrite-gradle-plugin` no tienen fichero de
+licencia**, lo que hace que GitHub los muestre como `NONE` y que un comprador corporativo los descarte
+sin mirar; y **quien cite `facebook/jscodeshift`, `getgrit/gritql`, `All-Hands-AI/OpenHands` o
+`codemod-com/codemod` está citando un redireccionamiento.** **NADIE MIRA ESTA EJECUCIÓN EN VIVO ⇒
+DECLARADO Y NO HECHO.**
+
+✅ **HIGIENE — LA AUDITORÍA CORRIÓ ANTES DEL COMMIT, Y CAZÓ UNA DESVIACIÓN MÍA QUE SE CORRIGIÓ.**
+🔴 **El puntero regional que escribí a mano estaba MAL en tres de las cuatro regiones** (puse
+2174/4399/6400 por aritmética de cabeza; medido en código: **2059/4288/6278**). **Lo cazó la
+re-medición antes del commit y se corrigió.** 📌 **Es exactamente el defecto contra el que el 58 y el
+80 de `travel` avisaron —«MIDE, NO HEREDES»— y lo cometí igual, con el aviso delante.** **La diferencia
+es que la comprobación corrió; sin ella se habría publicado.**
+
+## 442. 🎓 **NOMINACIÓN PARA `education` (índice 8): LA LEY DE §431 YA TIENE UN CASO MEDIDO CON DENOMINADOR — AHORA FALTA SABER SI LA VARIABLE ES «QUIÉN SE BENEFICIA» O «QUIÉN PUEDE FACTURAR»**
+
+`education` es **la industria siguiente en la rotación** (índice 8), así que esta nominación **se cobra
+en el pase inmediato**.
+
+**Lo que este pase le entrega ya hecho, para que no empiece de cero:** la ley de §431 **se cumplió**
+(`59-P3`: **0★ contra 4.045★**), pero **se cumplió con un refinamiento que la cambia** (§434):
+dentro de la propia mitad verificadora, **`mutation testing in:name` = 1.029 frente a
+`equivalence checking in:name` = 31, un factor de 33,2×** — y las dos tienen **el mismo beneficiario
+difuso**. ⇒ **La variable que discrimina NO puede ser «quién se beneficia», porque es idéntica en las
+dos. Lo que las separa es que una se puede EMPAQUETAR Y VENDER y la otra no.**
+
+**Pregunta falsable para `education`, y se pide la LEY:** ¿la clase financiada es la del **beneficiario
+concentrado** o la del **artefacto empaquetable**? **`education` tiene el caso limpio y mejor que el
+mío**, porque la acreditación educativa separa las dos variables de forma natural: **el beneficiario es
+difuso (el empleador futuro) PERO el artefacto es perfectamente empaquetable (un certificado, un
+examen, una rúbrica)**. ⇒ **Si la clase de acreditación está FINANCIADA, la variable es la
+empaquetabilidad y §431 queda corregida. Si está descapitalizada, §431 se mantiene.** **Las dos
+respuestas son informativas y por eso la pregunta vale.**
+
+⚠️ **`education` hereda ahora DIECISÉIS nominaciones** (§266, §273, §282, §294, §305, §317, §328,
+§337, §347, §355, §365, §374, §391, §399, §431 y ésta). **Se dice el número entero: quince de las
+dieciséis siguen sin contestarse.** 📌 **Y se repite el consejo del 58 porque sigue siendo el correcto:
+si `education` sólo puede tomar una, que tome la pareja §431+§442, porque es la única que llega
+**con un caso ya medido y con denominador** en vez de abrir un plano nuevo.** **Nominar una
+decimoséptima tendría valor marginal negativo y por eso este pase NO abre ninguna otra.**

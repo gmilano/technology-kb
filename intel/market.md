@@ -2023,6 +2023,39 @@ es la única parte que de verdad se puede mover.
 (`G58-2`), así que la región se asigna por **la sede conocida del titular corporativo**, no por
 medición de geografía. Para `antirez/ds4` la atribución regional **no se afirma**.
 
+### Actualización del pase 59 (2026-12-19) — **North America en el plano de la reescritura determinista: la región escribe el MOTOR ABIERTO y el CERROJO, y los TRES competidores que el cerrojo prohíbe POR SU NOMBRE son también norteamericanos**
+
+**Lo que la región pone, medido:** de las **22 filas** del sustrato, **North America es dueña de la
+mayoría de las comerciales**: `openrewrite/*` (Moderne, Inc., 73 repos en su espacio de nombres),
+`google/error-prone` (Apache-2.0, 7.292★), `meta/jscodeshift` (MIT, 10.056★),
+`uber/piranha` (Apache-2.0, 2.553★), `Instagram/LibCST` (MIT+PSF, 1.979★),
+`facebookarchive/codemod` (Apache-2.0, 4.131★, **archivado desde 2020-11-28**).
+
+🥇🥇🥇 **EL HALLAZGO REGIONAL, Y ES ÚNICO EN 59 PASES: EL CONFLICTO ESTÁ DENTRO DE LA REGIÓN Y ESTÁ
+ESCRITO EN UN TEXTO LEGAL.** La *Moderne Source Available License* —leída en su fichero, no inferida—
+**enumera a sus competidores prohibidos por su nombre comercial**:
+
+| Tercero prohibido NOMBRADO en la licencia | Quién es | Región |
+|---|---|---|
+| **Sourcegraph** y Sourcegraph Batch Changes | Plataforma de búsqueda y cambio masivo de código | **North America** |
+| **Amazon Q Code Transformer** | Servicio de actualización de Java de AWS | **North America** |
+| **Broadcom Application Advisor** | Herramienta de modernización de cartera | **North America** |
+
+⇒ 📌 **Los tres son norteamericanos, igual que el licenciante.** Esto **NO es una asimetría
+regional**: es **una guerra intrarregional por el mercado de la modernización, librada con cláusulas
+en vez de con producto.** **Primera vez que esta KB registra una licencia que nombra rivales.**
+
+**Regulación, y por qué aquí NO es el factor:** EE. UU. sigue **sin ley federal de IA**, con las
+legislaturas estatales como arquitecto principal y un plan ejecutivo orientado a **habilitar** la
+adopción; Canadá mantiene **AIDA como propuesta**. ⇒ **En este plano la restricción vinculante para un
+encargo norteamericano no la pone el regulador: la pone un CONTRATO PRIVADO**, y por eso muerde antes.
+
+**Oportunidad concreta para un encargo NA:** el cliente típico ya tiene **Amazon Q o Copilot** en
+evaluación. **La pregunta que gana la reunión no es «qué herramienta» sino «qué puedes facturar»:**
+el motor Apache-2.0 es facturable, el catálogo de Moderne no lo es, y **si el cliente usa Amazon Q
+está usando precisamente a uno de los tres nombrados.** **Recetas propias sobre motor Apache-2.0 es
+la única configuración que sobrevive a una auditoría de licencia en esta región.**
+
 ### EMEA
 
 > **Actualización del pase 10 (2026-11-23).**
@@ -4214,6 +4247,44 @@ Fuente: páginas de la propia UXL y de Intel ⇒ **clase de fuente: parte intere
 está **descapitalizado** (237★ y 76★). **Eso es exactamente una oportunidad de servicio**: correr la
 CTS por el cliente es trabajo cualificado que nadie está vendiendo.
 
+### Actualización del pase 59 (2026-12-19) — **EMEA en el plano de la reescritura determinista: la región escribe la mitad ACADÉMICA y la licencia bajo DERECHO NACIONAL — segundo artefacto jurídico específicamente EMEA de esta KB tras TypeCobol**
+
+**Lo que la región pone, con nombre y fichero:**
+
+| Pieza | Repo | Licencia | ★ | Origen declarado |
+|---|---|---|---|---|
+| Parche semántico para C | [coccinelle/coccinelle](https://github.com/coccinelle/coccinelle) | **GPL-2.0** | 832 | **Inria (FR) + DIKU, Universidad de Copenhague (DK)**, según su propio aviso de copyright |
+| Metamodelo de Java | [INRIA/spoon](https://github.com/INRIA/spoon) | **CeCILL-C + MIT** | 1.968 | **Inria (FR)** |
+| Reparación automática de programas | [SpoonLabs/astor](https://github.com/SpoonLabs/astor) | **GPL-2.0** | 214 | Laboratorio derivado de Spoon |
+| Reescritor de PHP | [rectorphp/rector](https://github.com/rectorphp/rector) | **MIT** | 10.534 | Proyecto de origen checo |
+
+🥇🥇 **EL ARTEFACTO JURÍDICO, Y ES EL SEGUNDO DE SU ESPECIE EN 59 PASES.** `INRIA/spoon` se publica
+bajo **CeCILL-C**, licencia **redactada bajo derecho francés** y que su propio README describe como
+*«French equivalent to LGPL»*, **en doble licencia con MIT**. ⇒ **Tras TypeCobol (CeCILL-C), es el
+segundo artefacto específicamente EMEA que esta KB registra**, y la lectura correcta **no** es
+«licencia rara»: **la doble licencia MIT deja la concesión INTACTA para un integrador.** ⚠️ **Y por eso
+la API dice `NOASSERTION`: el fichero se llama `LICENSE-CECILL-C.txt`, nombre NO canónico.** **Cinco
+nombres probados** (`LICENSE`, `LICENSE.md`, `LICENSE.txt`, `COPYING`, `licenses/…`) **antes de
+afirmarlo** (obligación 67).
+
+🔴 **LA ASIMETRÍA QUE IMPORTA: EMEA ESCRIBE LA HERRAMIENTA Y NORTH AMERICA ESCRIBE EL CERROJO.** Las
+cuatro piezas EMEA son **copyleft o doble-licencia nacional**, ninguna *source available*. **La única
+concesión recortada del plano entero la pone un licenciante norteamericano.** ⇒ **Séptimo pase
+consecutivo en que EMEA aporta la norma o la prueba y no el producto comercial** — hoy con el matiz de
+que **lo que aporta es jurídicamente MÁS usable que lo norteamericano**, no menos.
+
+**Regulación:** el **AI Act se despliega por fases y con retrasos** —coberturas de 2026 apuntan a que
+las obligaciones de alto riesgo podrían correrse de **agosto de 2026 a finales de 2027 o más allá**—
+y **Reino Unido y UE divergen** explícitamente. ⚠️ **Fuente secundaria (consultoras y despachos), no
+texto oficial: se declara como `G59-2` y no se publica como fecha firme.**
+
+**Oportunidad concreta para un encargo EMEA:** es la región donde **el inventario de licencias es un
+requisito de contrato, no una buena práctica**. **La determinación Category X de la ASF
+(`apache/wicket#2115`) es munición directa**: permite argumentar ante un comité de arquitectura
+europeo **por qué el catálogo de recetas no entra**, y vender en su lugar **recetas propias sobre
+motor Apache-2.0 + `ast-grep` (MIT)**. **Spoon y Coccinelle dan además credibilidad académica local**
+para un cliente público.
+
 ### APAC
 
 > **Actualización del pase 10 (2026-11-23) — el mapa regulatorio, por país y con fechas.**
@@ -6169,6 +6240,40 @@ mide**, y **el signo del error se declara NEGATIVO**: lo que publico sobre APAC 
 inferior**, y no sé de qué tamaño.
 ⚠️ **Lo que NO se afirma:** que CANN esté «completo», que iguale a CUDA, ni el 61 %. **Son cifras de
 fabricante.** Los analistas citados por la prensa esperaban **años** para igualar el ecosistema.
+
+### Actualización del pase 59 (2026-12-19) — **APAC en el plano de la reescritura determinista: 0 de 22 filas atribuibles a un dueño APAC, y se publica como AUSENCIA DE EVIDENCIA, no como evidencia de ausencia**
+
+🔴 **La cifra, con su denominador:** de las **22 filas** del sustrato medido hoy, **NINGUNA pudo
+atribuirse a un dueño con sede declarada en APAC**. **Y la cota se dice antes que la conclusión:
+`search/repositories` NO devuelve la localización del dueño**, y `repos/{owner}/{repo}` —que sí
+devolvería más metadatos— **está bloqueado en esta sesión (403, `59-P8` confirmada)**. ⇒ **Lo medido
+es que NO HAY EVIDENCIA de propiedad APAC en estas 22 filas, no que no exista.** Se registra como
+hueco **`G59-3`**.
+
+⚠️ **Esto CONFIRMA la predicción `59-P7` (APAC por debajo de EMEA) por la razón equivocada**, y se
+dice: predije un plano «de Java empresarial y academia europea», pero **el instrumento no puede medir
+la variable que la predicción nombra**. **Un acierto con el instrumento ciego es un acierto barato y
+se contabiliza como PARCIAL.**
+
+**Lo que sí es medible y es relevante para un encargo:** APAC es, según el 58, **la única región con
+una pila alternativa completa de impulso estatal que el censo de GitHub NO PUEDE VER porque vive en
+GitCode**. **La misma ceguera se aplica aquí**: un reescritor publicado en Gitee o GitCode sería
+invisible a todas las cifras de esta sección. ⇒ 📌 **Dos pases seguidos midiendo la MISMA ceguera
+estructural del instrumento sobre la MISMA región. Deja de ser anécdota: es un sesgo sistemático del
+método de esta KB.**
+
+**Regulación y adopción (fuente secundaria, declarada):** aceleración real del marco normativo, con
+**Corea del Sur y Vietnam** citados como ejemplos de leyes vinculantes basadas en riesgo, y
+**Singapur** consultando sobre uso de IA en entidades financieras; IDC describe el paso de la
+experimentación a la **industrialización**. **Confluent: el 49 % de las empresas APAC señala
+infraestructura insuficiente** para datos en tiempo real.
+
+**Oportunidad concreta para un encargo APAC:** la región industrializa rápido y **sin la fricción de
+licencia que domina NA y EMEA**, porque **el catálogo de Moderne no está en el centro de su pila**.
+⇒ **Aquí la venta no es «te saco de Category X», es «te doy reescritura reproducible en CI»**:
+`ast-grep` (MIT) + `rector` (MIT) + reglas propias, **sin dependencia de ningún licenciante único**.
+**Y antes de afirmar cobertura regional, un encargo serio debe CENSAR GITCODE Y GITEE a mano**, cosa
+que esta KB todavía no sabe hacer.
 
 ### LATAM
 
@@ -8455,6 +8560,49 @@ hiperescalares en vez de poseerlo, **la portabilidad entre silicios deja de ser 
 compilador, es la suite de conformidad, que **nadie está corriendo** (§EMEA).
 ⚠️ **Cota de atribución, igual que en las otras tres regiones:** `repos/{owner}` y `users/{login}`
 están bloqueados (`G58-2`); lo medido es **el idioma del artefacto**, no la geografía del dueño.
+
+### Actualización del pase 59 (2026-12-19) — **LATAM en el plano de la reescritura determinista: NO es cero por OCTAVA vez, la especie estaba PREDICHA, y lo que la región aporta es exactamente la mitad DESCAPITALIZADA del plano**
+
+🥇🥇🥇 **EL HALLAZGO, Y CIERRA EL CÍRCULO DE LA LEY QUE ESTE PASE VINO A PROBAR.** LATAM aparece en
+este plano, **y aparece precisamente en la mitad que la ley de §431 predice descapitalizada: la
+PRUEBA de que una transformación no cambió el comportamiento.**
+
+**Lo concreto, con institución y personas:** **Safira** y **SafeRefactorImpact**, análisis de impacto
+de cambios y verificación de preservación de comportamiento para refactorizaciones de Java, salidos de
+la **Universidade Federal de Campina Grande (UFCG, Brasil)** — **Melina Mongiovi** con
+**Rohit Gheyi** como orientador, publicado en *Science of Computer Programming* (2014) y en una
+disertación de maestría de la UFCG (2013). El trabajo **encontró cambios de comportamiento que habían
+pasado desapercibidos**.
+
+🔴 **Y la cota honesta, que es la mitad del hallazgo:** **no se localizó repositorio mantenido ni
+página viva del proyecto**; las fuentes son **publicaciones de 2013–2014**. ⇒ **LATAM aporta la
+especie correcta y la aporta MUERTA.** **No se publica como fila de tabla** —no hay slug que
+verificar— **y por eso NO entra en las 22 filas del sustrato.** Hueco **`G59-5`**.
+
+📌 **LA LECTURA QUE VALE, Y ES LA MÁS FUERTE DEL PASE:** la región que contribuye a este plano
+contribuye **a la mitad que nadie paga**, y su contribución **está ella misma descapitalizada**
+(académica, sin mantenimiento, sin repositorio). **No es que LATAM esté ausente: es que LATAM está
+donde no hay dinero.** Combinado con la cabeza mundial de esa misma clase
+—`erfan-arvan/reu-equivalence-verifier`, **0★ y sin fichero de licencia**— **la clase entera, en todas
+las regiones, es un yermo. LATAM no está peor que el resto: está en la misma parte pobre del plano.**
+
+⚠️ **`59-P7` se cobra como ACIERTO en su mitad LATAM (octava vez consecutiva que no es cero) y se
+declara que la especie estaba predicha**: el sobre dijo «predigo la clase de verificación presente y
+descapitalizada», y lo que LATAM aporta es exactamente eso.
+
+**Regulación y adopción (fuente secundaria):** ningún país de la región tiene **un régimen de IA
+plenamente maduro y armonizado**; **Chile** tiene proyecto en el Congreso y **Uruguay** fue el primero
+de la región en firmar el Convenio Marco del Consejo de Europa (2025). **El BID midió un 85 % de uso
+de IA generativa entre startups** y el WEF estima **+1,9–2,3 % anual de productividad**;
+**Thomson Reuters sitúa a la región en el 1,12 % del gasto mundial en IA (2025)**.
+
+**Oportunidad concreta para un encargo LATAM:** aquí **el argumento de licencia no vende** (el
+inventario estricto es raro) pero **el de coste sí**: la región tiene **talento académico probado en
+verificación de refactorizaciones** y **ninguna herramienta viva que lo explote**. ⇒ **La jugada es
+reconstruir SafeRefactorImpact sobre piezas vivas y permisivas** —`INRIA/spoon` (MIT) para el
+metamodelo, generación de pruebas sobre los métodos afectados— y **ofrecer «migración CON prueba de
+equivalencia» como diferenciador**, que es justo lo que ningún competidor puede comprar hecho porque
+**no existe en el mercado**.
 
 ## Posicionamiento Globant
 
@@ -11104,3 +11252,76 @@ Bloque `## Opportunities by region`: líneas **204–8459**, **aseverado ÚNICO 
   propio** (`compose/pase58_portabilidad_gate.py`, **12/12 OK**), **26 `git ls-remote`**, **11
   ficheros de licencia descargados y medidos byte a byte** y **24 consultas a `search/repositories`**.
   **Es limitación declarada del entorno, no deuda abierta.**
+
+## Market size — addendum del pase 59 (2026-12-19): **el plano SÍ tiene cifra y la dispersión es 1,25× entre cuatro analistas mayores para el MISMO año — y, como en el 58, lo raro no es el rango sino que NO HAY TABLA AUDITADA**
+
+**Cada cifra con su emisor y SIN PROMEDIAR** (la media de cuatro metodologías distintas no es una
+cifra, es un artefacto):
+
+| Emisor | Mercado de *application modernization services* | Año | Base anterior |
+|---|---|---|---|
+| **Future Market Insights** | **24,35 B USD** | 2026 | 21,90 B USD (2025) |
+| **GII Research** | **26,43 B USD** | 2026 | — |
+| **Mordor Intelligence** | **27,46 B USD** | 2026 | 22,91 B USD (2025) |
+| **Fortune Business Insights** | **30,36 B USD** | 2026 | — (⚠️ llega por entrada secundaria que la cita, no por el informe) |
+
+🔴 **Dispersión = 30,36 / 24,35 = 1,25× entre el mayor y el menor para EL MISMO AÑO.** Comparable al
+**1,23×** que el pase 58 midió en su plano. ⇒ 📌 **Dos planos seguidos con dispersión ~1,25× entre
+analistas mayores: el rango NO es señal de mercado inmaduro, es el ancho normal del instrumento.**
+
+**Horizonte largo, también sin promediar:** MarketsandMarkets **51,45 B USD para 2031** (CAGR 14,6 %) ·
+Polaris **81,24 B USD para 2034** (desde 20,55 B en 2025) · Fortune **92,08 B USD para 2034** ·
+Technavio **+24,97 B USD de incremento 2025–2030** (CAGR 16,2 %).
+⚠️ **Polaris y Fortune difieren en 10,84 B USD para el MISMO año terminal (2034): 1,13×.**
+
+**Reparto regional, y concuerda con lo medido en código:** Technavio dice que **North America domina**
+y Future Market Insights que **EE. UU. es el mayor mercado nacional con el 36,8 %**. ⇒ **La región que
+escribe el motor y el cerrojo es también la que más paga por el servicio**, lo que explica **por qué
+el cerrojo se redacta contra competidores norteamericanos y no contra nadie más.**
+
+⚠️ **Cota de método, repetida del 58 porque sigue siendo cierta: NINGUNO de estos emisores publica
+tabla auditada ni metodología abierta.** Son resúmenes comerciales de informes de pago. **No se ha
+comprobado una sola metodología subyacente** y se dice.
+
+## Regional-insert pointer — pase 59
+
+**MEDIDO EN CÓDIGO AL CERRAR, no heredado** (el 58 avisó de que el puntero del 57 estaba desviado, y
+el 80 de `travel` cazó el suyo con 44–66 líneas de desvío).
+
+| Región | `###` de la región | Empalme del pase 59 | Comprobación |
+|---|---|---|---|
+| North America | 206 | **2026** | caminando hacia arriba hasta su `###` |
+| EMEA | 2059 | **4250** | ídem |
+| APAC | 4288 | **6244** | ídem |
+| LATAM | 6278 | **8564** | ídem |
+
+**`^## Opportunities by region$` aseverado ÚNICO como línea completa: 1 ocurrencia.**
+**Cuatro regiones, cuatro empalmes, censo 1/1/1/1. Insertados DE ABAJO ARRIBA** para que los números
+de línea de los anteriores siguieran siendo válidos durante la propia inserción.
+
+## Citability & gaps — addendum del pase 59 (2026-12-19): **6 brechas, `G59-1` … `G59-6`, cada una con unidad, denominador y signo del error**
+
+- **`G59-1` — la doctrina oficial de licencia NO se pudo leer en origen.** `docs.openrewrite.org` **no
+  resuelve DNS en esta sesión** (está fuera de los dominios permitidos de la política de red). ⇒ Lo
+  que esta KB publica sobre el reparto Apache-2.0 / *source available* **viene del FICHERO DE LICENCIA
+  descargado en crudo** (`raw.githubusercontent.com`, fuente primaria) **y de resúmenes de búsqueda**,
+  **no de la página de doctrina**. **Signo del error: desconocido.** La página podría matizar casos que
+  aquí se enuncian sin matiz.
+- **`G59-2` — las fechas del AI Act son SECUNDARIAS.** El corrimiento de agosto de 2026 a «finales de
+  2027 o más allá» procede de consultoras y despachos, **no del texto oficial**. **No se publica como
+  fecha firme.** Signo del error: probablemente **optimista** sobre la firmeza del calendario.
+- **`G59-3` — la atribución regional por dueño es CIEGA.** `search/repositories` **no devuelve
+  localización del dueño** y `repos/{owner}/{repo}` está **bloqueado (403)**. ⇒ El «0 de 22 filas
+  APAC» es **ausencia de evidencia**, con denominador 22. Signo del error: **subestima APAC**, igual
+  que el 58 subestimó APAC por vivir su pila en GitCode. **Segundo pase consecutivo con el mismo sesgo
+  y la misma región.**
+- **`G59-4` — la ley del 422 es 4 de 5, no 5 de 5.** `facebook/jscodeshift`, `getgrit/gritql`,
+  `All-Hands-AI/OpenHands` y `codemod-com/codemod` **se probaron renombrados por `HEAD` idéntica**;
+  **`sourcegraph/scip` dio 422, está VIVO y NO se resolvió.** **No se cuenta como quinto acierto.**
+- **`G59-5` — la pieza LATAM no tiene repositorio verificable.** Safira / SafeRefactorImpact (UFCG,
+  Brasil) se sostiene en **publicaciones de 2013–2014**; **no se localizó repositorio mantenido ni
+  página viva**. ⇒ **No entra en las 22 filas del sustrato** y la afirmación regional se publica
+  **como aporte académico sin código vivo**, no como herramienta adoptable.
+- **`G59-6` — la cifra de mercado no tiene tabla auditada.** Cuatro emisores, **1,25× de dispersión
+  para 2026**, **cero metodologías comprobadas**. Unidad: **B USD**. Signo del error: desconocido y
+  **probablemente al alza**, porque son resúmenes comerciales de informes de pago.

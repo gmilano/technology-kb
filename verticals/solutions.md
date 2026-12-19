@@ -2138,3 +2138,39 @@ la que nunca aparece en la estimación**.
 intacta (`certbot`), prohibición en vigor (`mattermost-plugin-legal-hold`), excepción no
 representable (`llvm/llvm-project`) y, desde hoy, **concesión DOBLE nombrada a medias** (`ZLUDA`).
 **`NOASSERTION` no es una licencia: es un fallo del emparejador. Pide el fichero.**
+
+## Pase 59 (2026-12-19) — **dónde ATERRIZA la reescritura: la plataforma que el cliente ya opera es su BUILD, y ahí la trampa no es la licencia del motor sino la del PLUGIN**
+
+**Un encargo de modernización no se entrega en un repositorio: se entrega dentro del `pom.xml` o del
+`build.gradle` que el cliente ya tiene.** Por eso el «vertical» de este plano **no es un ERP ni un
+CRM**: es la **herramienta de construcción** y el **servidor de CI** que ya están en producción.
+
+| Plataforma real que ya opera el cliente | Repo / artefacto | Licencia | Cómo se le monta la capa de reescritura encima | Trampa medida |
+|---|---|---|---|---|
+| **Build Maven** | [openrewrite/rewrite-maven-plugin](https://github.com/openrewrite/rewrite-maven-plugin) | ⚠️ **SIN FICHERO DE LICENCIA** (188★) | `mvn rewrite:run` con la receta en el `pom.xml` | 🔴 **La puerta de entrada al plano no declara licencia.** Cinco nombres de fichero probados, ninguno existe |
+| **Build Gradle** | [openrewrite/rewrite-gradle-plugin](https://github.com/openrewrite/rewrite-gradle-plugin) | ⚠️ **SIN FICHERO DE LICENCIA** (89★) | Tarea `rewriteRun` | Misma patología que el de Maven |
+| **Cualquier CI, sin build Java** | [ast-grep/ast-grep](https://github.com/ast-grep/ast-grep) | **MIT** (17.141★) | Reglas YAML en el repo + `sg scan` como paso de CI | ✅ **Sin trampa.** La opción limpia cuando el cliente no es Java |
+| **Monorepo JS/TS** | [meta/jscodeshift](https://github.com/meta/jscodeshift) + [dsherret/ts-morph](https://github.com/dsherret/ts-morph) | **MIT** / **MIT** | *Codemod* como script versionado junto al código | ⚠️ Citar `facebook/jscodeshift` es citar un **redireccionamiento** |
+| **Parque PHP (Laravel / Symfony / Drupal)** | [rectorphp/rector](https://github.com/rectorphp/rector) | **MIT** (10.534★) | `rector process` con *set lists* por versión | ✅ Permisivo de punta a punta, **el plano más sano de todos los lenguajes medidos** |
+| **Kernel / C embebido** | [coccinelle/coccinelle](https://github.com/coccinelle/coccinelle) | **GPL-2.0** (832★) | Parche semántico `.cocci` aplicado en el árbol | ⚠️ **GPL-2.0: es una HERRAMIENTA, no se enlaza** ⇒ no contagia el código del cliente, **pero sí el pipeline si se redistribuye** |
+| **Estado Java empresarial (Spring)** | [openrewrite/rewrite-spring](https://github.com/openrewrite/rewrite-spring) | 🔴 **Moderne Source Available — ASF Category X** (407★) | Recetas de actualización de Spring Boot | 🔴🔴 **NO FACTURABLE como servicio.** Y **Spring Tools 5.0 lo retiró** (`spring-projects/spring-tools#1443`, cerrado 2026-01-26) |
+
+**Siete filas, todas con repositorio real y `git ls-remote` VIVO.** No se inventan ERPs: **este plano
+no aterriza en un ERP y decirlo es más útil que rellenar la tabla con Odoo.**
+
+🥇🥇 **LA ASIMETRÍA QUE DECIDE EL PROYECTO, Y VA AL REVÉS DE LO QUE UN COMPRADOR SUPONE.**
+El comprador supone que **el motor** es la pieza cara y el **plugin** un detalle. Medido es al revés:
+- **El motor** (`openrewrite/rewrite`, 4.045★) es **Apache-2.0** ⇒ **adoptable sin fricción.**
+- **El plugin de build**, que es lo único que el cliente realmente ejecuta, **no declara licencia.**
+- **El catálogo de recetas**, que es lo que el cliente cree estar comprando, es **Category X.**
+
+⇒ 📌 **Receta de entrega:** usar el motor Apache-2.0, **escribir recetas propias** (que son del
+cliente y se pueden facturar), y **sustituir el plugin de Moderne por invocación directa del motor**
+donde el inventario de licencias del cliente sea estricto. **Donde el cliente no sea Java, `ast-grep`
+(MIT) hace el mismo trabajo sin ninguna de las tres trampas.**
+
+⚠️ **`NOASSERTION` no es una licencia: es un fallo del emparejador. Pide el fichero.** Se confirma por
+tercer pase seguido, y hoy con las **dos** direcciones en la misma tanda: en `INRIA/spoon` y en
+`Instagram/LibCST` esconde una concesión **permisiva** (CeCILL-C+MIT; MIT+PSF), y en los tres
+`rewrite-*` esconde una concesión **recortada**. **El campo es idéntico; la consecuencia jurídica es
+opuesta.**

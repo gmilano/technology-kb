@@ -4,6 +4,55 @@ region: Global
 updated: 2026-12-19
 ---
 
+## 2026-12-19 (pase 59) — **el motor es Apache-2.0 y la receta que cobra el encargo NO lo es: la ASF la clasifica como Category X y Spring Tools 5.0 retiró por ella el soporte de actualización de Spring**
+
+**Lo nuevo de esta semana en la capa agéntica del plano de la reescritura determinista**, y lo
+primero es que **la capa agéntica casi no existe**: lo que el censo llama «agente de refactor» son
+**paquetes de instrucciones**. Dos de las seis filas agénticas reales **no contienen programa**.
+
+**Censo agéntico, cada cifra con su cadena literal** (obligación 59):
+
+| Consulta literal | Total | Qué hay de verdad en la cabeza |
+|---|---|---|
+| `refactoring agent in:name,description` | **1.047** | 🔴 La 1.ª por estrellas es `ciembor/agent-rules-books` (3.527★), **un libro de reglas de prompt sin relación con refactorizar** |
+| `code migration agent in:name,description` | **612** | La 1.ª es `AvdLee/Swift-Concurrency-Agent-Skill` (1.744★), **una `SKILL.md`** |
+| `modernization agent in:name,description` | **596** | Cabeza compartida con material de taller de Microsoft |
+
+🥇🥇🥇 **EL MOVIMIENTO QUE DECIDE UN ENCARGO, Y ESTÁ EN FUENTE PRIMARIA, NO EN PRENSA.**
+`openrewrite/rewrite` —el motor— es **Apache-2.0** (4.045★). Pero **las recetas que ejecutan la
+migración que un cliente paga NO lo son**: `rewrite-spring` (407★), `rewrite-migrate-java` (167★) y
+`rewrite-static-analysis` (63★) llevan **Moderne Source Available License**, leída en su propio
+fichero (`LICENSE/moderne-source-available-license.md`), **no inferida del campo `license` de la
+API**, que sólo dice `NOASSERTION`.
+
+🔴 **Y la limitación operativa, citada literal, es exactamente el negocio de un estudio:**
+> «You may not and will not make the functionality of the Software or a Modified version available to
+> third parties as a service … offering a product or service, the value of which derives to any
+> extent from the value of the Software»
+
+⚠️ **El fichero NOMBRA A TRES COMPETIDORES POR SU NOMBRE** como ejemplos de terceros prohibidos:
+**Sourcegraph Batch Changes · Amazon Q Code Transformer · Broadcom Application Advisor.** **Primera
+licencia que esta KB registra en 59 pases que enumera a sus rivales dentro del texto legal.**
+
+🥇🥇 **DOS CONSECUENCIAS YA MATERIALIZADAS, AMBAS EN EL RASTREADOR DEL PROYECTO AFECTADO:**
+- **`spring-projects/spring-tools#1443`, CERRADO el 2026-01-26:** *«we removed the direct upgrade
+  support for Spring applications and therefore do not include `rewrite-spring` anymore»*. **El
+  tooling oficial de Spring RETIRÓ el soporte de actualización de Spring por la licencia.** El cambio
+  de licencia fue el **2024-12-13**.
+- **`apache/wicket#2115`:** la **ASF clasifica la Moderne Source Available License como Category X**
+  (prohibida) y sólo la acepta como dependencia **opcional**; y **el SBOM del proyecto la seguirá
+  listando como Category X** porque no sabe distinguir «opcional».
+
+⇒ 📌 **Para Globant esto NO es una nota de licencia, es una restricción de ENTREGA:** se puede usar el
+motor Apache-2.0 y escribir recetas propias; **no se puede facturar la ejecución de las recetas de
+Moderne como servicio al cliente.** Y si el cliente genera SBOM —cosa que esta KB ya mide en otro
+plano— **aparecerá Category X en su inventario.**
+
+**Controles negativos inventados, escritos SIN URL a propósito** (la auditoría del 58 cazó uno propio
+escrito CON URL): `control-inventado-59a`, `reescritor-que-no-existe-59b`,
+`equivalencia-fantasma-59c`. **Los tres dan MUERTO por `git ls-remote`.**
+**25 repositorios VIVOS por `git ls-remote` en la misma tanda.**
+
 ## 2026-12-19 (pase 58) — **el segundo fabricante financió la portabilidad y después la mandó retirar; el nombre canónico de su pila es un repositorio `legacy` ARCHIVADO que `ls-remote` da por vivo**
 
 **Controles negativos inventados antes de registrar nada, escritos SIN URL a propósito** para que

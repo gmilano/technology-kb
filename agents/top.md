@@ -2844,3 +2844,36 @@ vez escribe el log y se puede licenciar tiene 9★.**
 **Citarla en una propuesta es citar un repositorio renombrado a «legacy» y archivado.**
 ✅ **Lo vigente, medido hoy:** `ROCm/TheRock` **1.495★ MIT** · `ROCm/aiter` **642★ MIT** ·
 `ROCm/rocm-systems` **600★ SIN fichero de licencia** · `ROCm/rocm-libraries` **501★ SIN fichero**.
+
+## Pase 59 (2026-12-19) — **el plano de la reescritura determinista: 6 filas agénticas reales, y la capa agéntica de este plano son PAQUETES DE PROMPT, no ejecutables**
+
+**El plano de hoy es deliberadamente NO agéntico** (la transformación mecánica de código a escala), así
+que la pregunta honesta no es «cuántos agentes hay» sino **qué forma tiene lo agéntico cuando el
+trabajo ya lo hace una herramienta determinista**. La respuesta medida: **la mayoría de lo que el
+censo devuelve como «agente de refactor» es una COLECCIÓN DE INSTRUCCIONES, no un binario.**
+
+| Agente / pieza | Repo | Licencia | ★ | Último push | Qué es REALMENTE |
+|---|---|---|---|---|---|
+| OpenHands | [OpenHands/OpenHands](https://github.com/OpenHands/OpenHands) | **MIT** | 95.885 | 2026-12-16 | Agente de ingeniería de software de propósito general. 🔴 **El nombre `All-Hands-AI/OpenHands` es un REDIRECCIONAMIENTO** (misma `HEAD` `ef8cc0d4707a`): citarlo en una propuesta es citar un nombre que ya no es el canónico |
+| Swift Concurrency Agent Skill | [AvdLee/Swift-Concurrency-Agent-Skill](https://github.com/AvdLee/Swift-Concurrency-Agent-Skill) | **MIT** | 1.744 | 2026-12-14 | **NO es un agente: es una `SKILL.md`.** Migración a concurrencia estricta de Swift 6 escrita como instrucciones. Es la fila agéntica más estrellada del plano y **no ejecuta nada por sí sola** |
+| Taller de migración con Copilot agent mode | [microsoft/aitour26-WRK541-real-world-code-migration-with-github-copilot-agent-mode](https://github.com/microsoft/aitour26-WRK541-real-world-code-migration-with-github-copilot-agent-mode) | **MIT** | 538 | 2026-06-22 | **Material de taller de Microsoft**, no producto. Útil como guion de preventa; inútil como dependencia |
+| Jules (extensión Gemini CLI) | [gemini-cli-extensions/jules](https://github.com/gemini-cli-extensions/jules) | **Apache-2.0** | 422 | 2026-06-17 | Extensión que delega tareas de código a un agente remoto. **Única fila agéntica Apache-2.0 del plano** |
+| Legacy Modernization Agents | [Azure-Samples/Legacy-Modernization-Agents](https://github.com/Azure-Samples/Legacy-Modernization-Agents) | **MIT** | 240 | 2026-12-13 | **Ya estaba en esta KB** (`README.md:81`, receta 22). Se re-mide y se declara como FRONTERA del plano, no como hallazgo nuevo |
+| smell-check | [Zhen-Bo/smell-check](https://github.com/Zhen-Bo/smell-check) | **MIT** | 242 | 2026-08-29 | Detector de *code smells* orientado a agente. Detecta; **no reescribe** |
+
+**Seis filas, todas con repo real, licencia real y `git ls-remote` VIVO.** No se rellena hasta diez:
+**el plano no tiene diez agentes reales y decirlo es el dato.**
+
+🥇 **EL HALLAZGO DE ESTA TABLA, Y CONTRADICE LA FORMA DE LAS 58 ANTERIORES.** En los planos de
+autoridad (53–57) la capa agéntica **consumía** una primitiva cerrada. Aquí **no hay primitiva que
+consumir**: la herramienta determinista ya hace el trabajo, y lo agéntico se reduce a **decirle a un
+modelo cómo usarla**. ⇒ 📌 **Cuando el trabajo es mecánicamente decidible, la capa agéntica degenera
+en DOCUMENTACIÓN EJECUTABLE.** Dos de las seis filas (`Swift-Concurrency-Agent-Skill`, el taller de
+Microsoft) **no contienen programa alguno**, y entre las dos suman **2.282★** — más que las otras
+cuatro sin contar OpenHands.
+
+⚠️ **Cota honesta sobre el censo agéntico:** `refactoring agent in:name,description` da **1.047** y
+`code migration agent in:name,description` da **612**, pero **la cabeza de ambos está dominada por
+colecciones de reglas de prompt** (`ciembor/agent-rules-books`, 3.527★, es la primera por estrellas
+de la primera consulta y **no tiene nada que ver con refactorizar**). **El censo de este plano por la
+palabra «agent» NO MIDE AGENTES.**
