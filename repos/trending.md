@@ -1,8 +1,52 @@
 ---
 industry: technology
 region: Global
-updated: 2026-12-17
+updated: 2026-12-19
 ---
+
+## 2026-12-19 (pase 53) — **el censo del plano da 229 y la cabeza real son 10 filas: el instrumento que falla esta semana no es el buscador, es el VERIFICADOR que esta KB llevaba 2 pases recomendando**
+
+**Censo por nombre, ejecutado:** `agent authorization in:name` **229** · `agent delegation in:name`
+**160** · `agent identity in:name` **884** · `workload identity in:name` **470** · `spiffe in:name`
+**412** · `model context protocol in:name` **954**. 🔴 **Y `mcp in:name` = 395.931**, que **no mide
+nada**: `mcp` es una sigla colisionada (Minecraft, *microcontroller*, *master control program*…).
+**La magnitud del censo no ordena la importancia del plano** — por novena vez en esta KB.
+
+### 🔴🔴 LA MINA DE ESTE PASE ES EL PROPIO VERIFICADOR (ver §375)
+
+| Nombre probado | `git ls-remote` | Índice `repo:` | Veredicto |
+|---|---|---|---|
+| `kagenti/kagenti` | **ALIVE** (`e2e0cb1f…`) | **422** | 🔴 **RENOMBRADO** → [`rossoctl/rossoctl`](https://github.com/rossoctl/rossoctl) (307★) — **mismo SHA exacto** |
+| `All-Hands-AI/OpenHands` | **ALIVE** (`ef8cc0d4…`) | **422** | 🔴 **RENOMBRADO** → [`OpenHands/OpenHands`](https://github.com/OpenHands/OpenHands) (95.867★, MIT) |
+| `oso/oso` | **DEAD** | **422** | ✅ **DESAPARECIDO de verdad** |
+| `gmilano/repo-que-no-existe-53` | **DEAD** | — | ✅ control inventado, muerto por construcción |
+
+⇒ 📌 **El discriminador es la pareja, no el instrumento: `422 + ALIVE` = nombre CADUCADO;
+`422 + DEAD` = repo INEXISTENTE.** Un solo instrumento no distingue esas dos celdas, y la KB
+llevaba dos pases (`retail` 62, `travel` 80) coronando `git ls-remote` **a solas**.
+
+### Minas de censo adicionales, medidas
+
+- **#242 `ai agent authorization in:readme stars:>50` = 4.951 y la cabeza es
+  [`sindresorhus/awesome`](https://github.com/sindresorhus/awesome) (555.026★) y
+  [`public-apis/public-apis`](https://github.com/public-apis/public-apis) (505.462★).** 🔴 **Una
+  consulta `in:readme` sobre un plano joven devuelve LISTAS DE LISTAS, no el plano.** Barrada.
+- **#243 `apoderado in:name` = 43**, cabeza **1★**: en Chile un «apoderado» es el **tutor de un
+  alumno**, no un mandatario. Homógrafo romance, **y es el 4.º del aviso (g) de §374**.
+- **#244 `agente identidad in:name` = 3** y **las tres filas que devuelve están en PORTUGUÉS**
+  (`Gest-o-de-identidade-para-agentes-inteligentes`, `identidade-cognitiva-port-vel`). La consulta
+  en castellano **trajo portugués**: `agente`/`identidade` cruzan las dos lenguas. **Las tres: 0★.**
+- **#245 `delegacion agente in:name` = 0.** Limpio y **vacío** — ver el hueco LATAM en `intel/market.md`.
+- **#246 `latam-gpt in:name` = 11**, org real y medible (abajo).
+- **Controles inventados #247 `delegacionagentica53` y #248 `attestixcontrol53`: 0 y 0.** ✅
+
+### 🔴 LATAM, medido y no supuesto
+
+La organización [`latam-gpt`](https://github.com/latam-gpt/llm-data-eval) **existe**: 6 repos,
+cabeza `llm-data-eval` **16★**. **Pero 5 de 6 son `NOASSERTION`** (sólo `anonymization-filter`,
+1★, es MIT) **y el empuje más reciente de toda la organización es `2025-07-09`** — **17 meses
+parada** a fecha de este pase. Es el artefacto abierto insignia de la región en IA **y no es del
+plano de la delegación**: es datos y modelo.
 
 ## 2026-12-17 (pase 52) — **la etiqueta da 10.719 y el vocabulario de práctica da 58: factor 184,8× — y la cabeza de `epo` no tiene NI UNA oficina de patentes**
 

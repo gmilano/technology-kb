@@ -1,7 +1,7 @@
 ---
 industry: technology
 region: Global
-updated: 2026-12-17
+updated: 2026-12-19
 ---
 
 # 📡 Tendencias — Technology
@@ -8601,3 +8601,133 @@ EJEMPLO.** §365 ató su pregunta al **texto libre con derecho restringido**; **
 un plano que ella no imaginaba —la patente, donde publicar ES la contraprestación— se descubrió
 que su variable (el derecho) no explicaba nada y que la que mandaba era otra (el canal).**
 🥇 **La libertad paga por decimonoveno pase seguido.**
+
+## 375. 🔴🔴 **`git ls-remote` DEVUELVE «VIVO» PARA NOMBRES QUE YA NO EXISTEN — Y ESTA KB LLEVABA DOS PASES RECOMENDÁNDOLO A SOLAS**
+
+**Ejecutado, no heredado.** El pase 62 de `retail` descubrió que `curl -sI` da **403 uniforme**; el
+pase 80 de `travel` que da **`200 Connection Established` uniforme** (falla en dirección
+**permisiva**) y coronó `git ls-remote` como el discriminador bueno. **Hoy se mide el límite de esa
+corona.**
+
+| Nombre | `git ls-remote` | Índice `repo:` | Realidad |
+|---|---|---|---|
+| `kagenti/kagenti` | **ALIVE**, SHA `e2e0cb1f0bc5d67be196dab20058ba225c7ce285` | **422** | **RENOMBRADO** a [`rossoctl/rossoctl`](https://github.com/rossoctl/rossoctl) |
+| `All-Hands-AI/OpenHands` | **ALIVE**, SHA `ef8cc0d4707a153ca2a7eb3a642c6682bac441ae` | **422** | **RENOMBRADO** a [`OpenHands/OpenHands`](https://github.com/OpenHands/OpenHands) |
+| `oso/oso` | **DEAD** | **422** | **INEXISTENTE** |
+
+🔑 **La prueba es el SHA: `kagenti/kagenti` y `rossoctl/rossoctl` devuelven el MISMO HEAD exacto**
+(`e2e0cb1f…`). GitHub **redirige en la capa `git`** los repositorios renombrados, y `ls-remote`
+sigue la redirección **sin decirlo**.
+
+⇒ 📌 **`53-L3`: EL DISCRIMINADOR ES LA PAREJA, NO EL INSTRUMENTO.**
+**`422 + ALIVE` = nombre CADUCADO** (el repo vive con otro nombre) · **`422 + DEAD` = INEXISTENTE** ·
+**`200 + ALIVE` = vigente** · y **`curl` no distingue ninguna de las cuatro**.
+🔴 **Tasa medida: 2 de 12 nombres conocidos tomados de blogs y de memoria estaban caducados =
+16,7 %.** Publicar desde `ls-remote` a solas habría metido **dos nombres muertos** en la KB — y
+habrían pasado la auditoría de «URL viva» de los 52 pases anteriores.
+
+## 376. 📏 **LA CAPA QUE TRANSPORTA AL AGENTE ES 153 VECES MAYOR QUE LA QUE PRUEBA SU AUTORIDAD**
+
+Fila 1 de **transporte**: [`modelcontextprotocol/servers`](https://github.com/modelcontextprotocol/servers)
+**93.010★**. Fila 1 de **delegación**: [`VibeTensor/attestix`](https://github.com/VibeTensor/attestix)
+**608★**. **Ratio 0,0065 ⇒ 153×.** Toda la capa de delegación junta (10 filas) suma **1.139★**:
+sigue siendo **81× menor** que la sola fila 1 del transporte. **`53-P1` se cobra ACIERTO** contra un
+suelo declarado de 0,10.
+
+## 377. 🥇 **EL CIMIENTO DEL PLANO NO ES AGÉNTICO Y ES 4,2× MAYOR QUE TODO LO AGÉNTICO JUNTO**
+
+[`spiffe/spire`](https://github.com/spiffe/spire) **2.675★** + [`spiffe/spiffe`](https://github.com/spiffe/spiffe)
+**1.936★** + [`spiffe/go-spiffe`](https://github.com/spiffe/go-spiffe) **227★** = **4.838★,
+Apache-2.0 los tres, un solo dueño.** Contra **1.139★** de la capa agéntica de delegación: **4,2×**.
+⇒ **`53-P2` ACIERTO en sus dos mitades** (mayor **y** Apache-2.0). 📌 **La consecuencia comercial:
+el plano no se empieza escribiendo protocolo, se empieza CONFIGURANDO SPIRE.**
+
+## 378. 🥇🥇 **LA CUARTA CLASE APARECIÓ, Y MI PROPIO SOBRE SE HABÍA OBLIGADO A BUSCARLA**
+
+`53-P4` repartió el plano en cuatro clases regionales (protocolo / cumplimiento / *runtime* /
+adopción). `53-P6` se obligó a **pre-declarar que podía faltar una clase**. **Faltaba, y es:
+EL VOCABULARIO Y LA EQUIVALENCIA.**
+[`NOSAI-Federation/agent-governance-vocabulary`](https://github.com/NOSAI-Federation/agent-governance-vocabulary)
+(15★, Apache-2.0) **no implementa delegación ni la regula: mapea cómo la nombran sistemas
+independientes y registra DÓNDE DIFIEREN.**
+⇒ 📌 **`53-L4`: la clase «vocabulario» es el marcador de un plano con muchos borradores y ningún
+ganador.** No aparece en planos maduros (nadie escribe un diccionario del TLS) ni en planos vacíos
+(no hay qué mapear). **Aparece exactamente en el pico de fragmentación** — y §382 la confirma desde
+el otro lado.
+
+## 379. ⚠️ **EL 33 % DE LAS ETIQUETAS DE LICENCIA DE LOS LISTADOS DE BLOG ESTABA MAL**
+
+Seis plataformas contrastadas listado-vs-API: **2 mal**. «Huly es Apache-2.0» →
+[`hcengineering/platform`](https://github.com/hcengineering/platform) es **EPL-2.0**. «Odoo es
+LGPL-3.0» → [`odoo/odoo`](https://github.com/odoo/odoo) devuelve **`NOASSERTION`**. Las otras
+cuatro coinciden. ⇒ **Ninguna licencia de esta KB procede de un listado.** Y nótese la dirección
+del error: Huly se publicitaba **más permisivo de lo que es**, que es la dirección peligrosa.
+
+## 380. 🔴 **LATAM: EL ARTEFACTO INSIGNIA DE LA REGIÓN PUBLICA SIN LICENCIA Y LLEVA 17 MESES PARADO**
+
+La organización [`latam-gpt`](https://github.com/latam-gpt/llm-data-eval) **existe y se midió**:
+6 repos, cabeza **16★**, **5 de 6 `NOASSERTION`** (sólo `anonymization-filter`, 1★, es MIT), y el
+empuje **más reciente de toda la organización es 2025-07-09**. **No es del plano de la delegación**
+(es datos y modelo). **`delegacion agente in:name` = 0.** ⇒ **La región no escribe este plano, y se
+escribe el hueco en vez de callarlo.** Misma patología que `org:ec-europa` (pase 79 de `travel`) y
+`OpenBanking-Brasil` (pase 80): **el proyecto público regional publica sin fichero de licencia.**
+
+## 381. 🪤 **UNA CONSULTA `in:readme` SOBRE UN PLANO JOVEN DEVUELVE LISTAS DE LISTAS**
+
+`ai agent authorization in:readme stars:>50` = **4.951**, y la cabeza es
+[`sindresorhus/awesome`](https://github.com/sindresorhus/awesome) (**555.026★**) y
+[`public-apis/public-apis`](https://github.com/public-apis/public-apis) (**505.462★**). 🔴 **El
+`README` de una lista curada menciona TODO, así que `in:readme` mide la curaduría, no el plano.**
+Barrada. ⇒ En planos jóvenes, **`in:name,description` o nada**.
+
+## 382. 📜 **EL QUE NORMALIZA ESTO NO ES UN REGULADOR, Y TODO LO QUE SÉ DE ÉL ES SECUNDARIO**
+
+Hay **al menos cuatro** esfuerzos simultáneos, y **ninguno es estatal**: el **WG WIMSE del IETF**
+(borrador `draft-ietf-wimse-aims`, el único **adoptado por grupo de trabajo** de los que aparecen),
+el **WG OAuth del IETF** (recarterizado en junio de 2026 con «agentes actuando en nombre de
+usuarios» explícitamente en alcance), la **OpenID Foundation** (grupo de identidad de IA, borrador
+**AIMS** que compone WIMSE + SPIFFE + OAuth) y **CoSAI** (borrador **ODIS** de interoperabilidad de
+identidad y delegación con alcance). Compiten además varios borradores individuales
+(`draft-klrc-aiagent-auth`, `draft-ni-wimse-ai-agent-identity`,
+`draft-sweeney-wimse-credential-delegation`). ⇒ **`53-P5` ACIERTO: consorcio/fundación, no
+regulador, y sin certificación de pago** (los borradores del IETF son gratuitos).
+🔴🔴 **COTA DECLARADA ENTERA: `datatracker.ietf.org` NO RESUELVE en este entorno (34.º pase
+consecutivo sin host primario). NINGUNO de esos borradores se leyó. Todo este párrafo es
+SECUNDARIO y su signo de error es DESCONOCIDO.** Ver `G53-1`.
+
+## 383. 📜 **SOBRE SELLADO DEL PASE 53 — 4 ACIERTOS · 2 PARCIALES · 1 NO EJECUTABLE COMO SE ESCRIBIÓ**
+
+Sellado **antes** de la primera búsqueda web y de la primera llamada a la API: **3.405 B**,
+`sha256_12 cf9a930df2a0`, **2026-12-19T12:35:23Z**, copia fuera del repo. ⚠️ **Esta vez el sobre SÍ
+lleva frontmatter** — el pase 80 de `travel` lo publicó sin él y lo declaró como defecto; **aquí se
+añadió ANTES de sellar, así que el hash lo cubre.**
+
+| Predicción | Veredicto | Razón medida |
+|---|---|---|
+| `53-P1` ratio delegación/transporte < 0,10 | ✅ **ACIERTO** | **0,0065** (608 / 93.010) |
+| `53-P2` sustrato no agéntico > todo lo agéntico, y Apache-2.0 | ✅ **ACIERTO** | **4.838★ vs 1.139★ = 4,2×**, Apache-2.0 3/3 |
+| `53-P3` sin copyleft > 1.000★ y ≥ 80 % permisivas | ⚠️ **PARCIAL** | 🔴 **El umbral no es medible: NO EXISTE ningún repo del plano por encima de 1.000★** (techo 608). La 2.ª mitad **sí**: **10/10 = 100 %** permisivas |
+| `53-P4` clase dominante por región | ⚠️ **PARCIAL** | NA ✅ (protocolo/*runtime*) · LATAM ✅ (0 repos > 100★) · **EMEA FALLA: Zalando escribe IMPLEMENTACIÓN, no cumplimiento** · **APAC SIN EVIDENCIA, se declara y no se rellena** |
+| `53-P5` normaliza un consorcio, no un regulador | ✅ **ACIERTO** | IETF WIMSE/OAuth, OpenID Foundation, CoSAI — **cota: todo secundario** |
+| `53-P6` pre-declarar la clase que falta | ✅ **ACIERTO, y pagó** | Apareció la **4.ª clase: vocabulario/equivalencia** (§378) |
+| `53-P7` `curl` inútil, `ls-remote` discrimina | ✅ **ACIERTO y CORREGIDO AL ALZA** | `curl` da **200 a un repo inventado**; pero **`ls-remote` resultó insuficiente** (§375) — **la predicción se quedó corta en la dirección buena** |
+
+🔴 **El fallo que más enseña es `53-P3`, y no por la cifra: por el UMBRAL.** Predije «ningún
+copyleft **por encima de 1.000★**» dando por supuesto que el plano **tendría** filas ahí. **No las
+tiene.** ⇒ 📌 **`53-L5`: un umbral absoluto presupone el tamaño de la población y por eso puede ser
+INCONTESTABLE en vez de falso.** Los umbrales se declaran **relativos a la cabeza medida**, no en
+estrellas absolutas. **Extiende `80-L2` de `travel`** (que descubrió que la variable buena tiene
+denominador) **al caso del UMBRAL**.
+✅ **Restricción de ORDEN: 3 de 3** (transporte ≫ sustrato ≫ agéntico; LATAM al fondo).
+**Sexto pase seguido en que el ORDEN aguanta mientras las magnitudes fallan — MANTENER OBLIGATORIA.**
+
+## 384. 🔧 **LAS OBLIGACIONES DE MÉTODO — CINCUENTA Y OCHO, Y LAS CUATRO QUE PAGARON HOY**
+
+**Nace la obligación 58: VERIFICAR UN NOMBRE CON DOS INSTRUMENTOS, no con uno** (§375). Pagaron
+además: **la 51** (ninguna regla de longitud decide qué es un objeto) · **la 57** (comprobar si el
+contraejemplo lo fabricó tu propio instrumento — §381, la lista curada **era** artefacto del
+instrumento) · y **la rama (g) de §374**, el homógrafo romance, **por cuarta vez**: `apoderado` es
+el tutor de un alumno en Chile, y una consulta en castellano **devolvió portugués** (§repos/trending).
+⚠️ **Defecto propio declarado: no probé `gh api users/{login}` hasta después de necesitarlo, y
+sigue DENEGADO (12.º pase) — la atribución regional de este pase es por EVIDENCIA EN EL REPO y es
+COTA SUPERIOR, nunca ausencia.**

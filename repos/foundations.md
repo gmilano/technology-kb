@@ -1,7 +1,7 @@
 ---
 industry: technology
 region: Global
-updated: 2026-12-17
+updated: 2026-12-19
 ---
 
 # 🏗️ Repos fundacionales — Technology
@@ -3678,3 +3678,57 @@ acusación falsa contra un repo limpio.** La salvó mirar el **segundo locus** (
 - [`cverluise/patentcity`](https://github.com/cverluise/patentcity) (75★): su rama por defecto es
   **`nightly`**. 🔴 **Leer `main` habría devuelto un falso «sin licencia»** — el `LICENSE.md`
   (1.075 B, MIT) sólo existe en `nightly`. **Tercer caso de la flota y la obligación (j) paga.**
+
+## Substrato del pase 53 (2026-12-19) — **la delegación**: el cimiento NO lo pone nada agéntico, lo pone la identidad de carga de trabajo que ya existía, y la trampa de licencia está en el motor, no en el agente
+
+**Trece repos, los trece verificados con DOS instrumentos** (`git ls-remote` **y** `repo:` en el
+índice; ver §375). **Nada de esto se predijo: se ejecutó.**
+
+### Capa 0 — identidad de carga de trabajo (el cimiento real del plano)
+
+| Repo | ★ | Licencia | Papel |
+|---|---|---|---|
+| [spiffe/spire](https://github.com/spiffe/spire) | 2.675 | Apache-2.0 | Entorno de ejecución SPIFFE: emite **X.509-SVID de vida corta**; es el emisor que el resto da por supuesto |
+| [spiffe/spiffe](https://github.com/spiffe/spiffe) | 1.936 | Apache-2.0 | La especificación SPIFFE |
+| [spiffe/go-spiffe](https://github.com/spiffe/go-spiffe) | 227 | Apache-2.0 | Biblioteca Go; la que enlaza `atlas` con SPIRE |
+
+**Subtotal 4.838★, Apache-2.0 en los tres, un solo dueño (CNCF).**
+
+### Capa 1 — motores de identidad y autorización que un encargo envuelve
+
+| Repo | ★ | Licencia | ⚠️ Riesgo para producto cerrado |
+|---|---|---|---|
+| [keycloak/keycloak](https://github.com/keycloak/keycloak) | 38.453 | Apache-2.0 | Ninguno. **Es la ruta por defecto**: ya trae *token exchange* (RFC 8693) |
+| [goauthentik/authentik](https://github.com/goauthentik/authentik) | 26.704 | **NOASSERTION** | 🔴 La etiqueta no resuelve; **hay que leer los bytes antes de prometerlo** |
+| [zitadel/zitadel](https://github.com/zitadel/zitadel) | 15.859 | **AGPL-3.0** | 🔴🔴 **Copyleft fuerte de red**: ofrecerlo como servicio **arrastra el servicio entero**. La trampa más cara del plano |
+| [casdoor/casdoor](https://github.com/casdoor/casdoor) | 15.127 | Apache-2.0 | Ninguno |
+| [ory/hydra](https://github.com/ory/hydra) | 17.732 | Apache-2.0 | Ninguno; ⚠️ última escritura **2026-07-29** |
+| [openbao/openbao](https://github.com/openbao/openbao) | 9.728 | **MPL-2.0** | Copyleft **por fichero**: tolerable, pero no es MIT |
+| [openfga/openfga](https://github.com/openfga/openfga) | 6.295 | Apache-2.0 | Ninguno. Autorización de grano fino (estilo Zanzibar) |
+| [cerbos/cerbos](https://github.com/cerbos/cerbos) | 4.696 | Apache-2.0 | Ninguno. Autorización desacoplada por política |
+
+### Capa 2 — plataforma agéntica con identidad de carga como objetivo declarado
+
+| Repo | ★ | Licencia | Nota |
+|---|---|---|---|
+| [rossoctl/rossoctl](https://github.com/rossoctl/rossoctl) | 307 | Apache-2.0 | 🔴 **ANTES SE LLAMABA `kagenti/kagenti`** (§375). `MAINTAINERS.md` asigna explícitamente «**Workload Identity & Security**» y «AuthBridge & Rosso Cortex» a un líder técnico |
+| [rossoctl/cortex](https://github.com/rossoctl/cortex) | 38 | Apache-2.0 | *Proxy* programable para agentes: «ve, asegura y optimiza todo lo que tu agente toca» |
+| [aws/eks-pod-identity-agent](https://github.com/aws/eks-pod-identity-agent) | 100 | Apache-2.0 | Identidad de *pod* en EKS; el equivalente propietario-pero-abierto del escalón 0 |
+
+### 🥇 La ley del substrato de este plano
+
+**El cimiento es Apache-2.0 y NO es agéntico.** De los 13 repos: **Apache-2.0 = 9**, y las tres
+excepciones (`authentik` NOASSERTION, `zitadel` AGPL-3.0, `openbao` MPL-2.0) **están todas en la
+capa de MOTOR, ninguna en la capa de agente**. ⇒ 📌 **`53-L1`: en este plano el riesgo de licencia
+NO vive donde el cliente lo busca.** Mira el agente (100 % permisivo, §agents/top) y se tranquiliza;
+el que le puede arrastrar el servicio entero es **el IdP que ya tenía instalado**.
+
+### 🔴 Un dato de fuente secundaria que la medición DESMIENTE
+
+Una búsqueda web de este mismo pase afirmó que **Huly Platform es Apache-2.0**. Medido:
+[`hcengineering/platform`](https://github.com/hcengineering/platform) = **EPL-2.0** (28.357★).
+**No es Apache y no es equivalente** (EPL-2.0 es copyleft débil con cláusula de patente propia).
+⇒ **Ninguna licencia de esta KB procede de un listado de blog; todas salen de `search/repositories`
+o de los bytes.** Mismo aviso para [`odoo/odoo`](https://github.com/odoo/odoo) (56.576★), que el
+blog da como LGPL-3.0 y la API devuelve **`NOASSERTION`**: el desacuerdo **localiza el error**, no
+lo resuelve, y aquí se publica el desacuerdo.

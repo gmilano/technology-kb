@@ -1,7 +1,7 @@
 ---
 industry: technology
 region: Global
-updated: 2026-12-17
+updated: 2026-12-19
 ---
 
 # 🧩 Patrones de composición — Technology
@@ -6029,3 +6029,78 @@ aciertos).
 6. **Publica ancla + regla + fichero de control** (obligación 18): **11.357 B /
    `sha256 c71d239df917`**, bytes crudos sin normalizar, controles
    `patsnap/patent-literature-search-mcp` y `JIBSN/epo-ops-mcp-server`.
+
+## Pase 53 (2026-12-19) — recetas del plano de **la delegación**: piezas nombradas, y **dónde el copyleft entra por el motor y no por el agente**
+
+## Receta 124 — **Dar a un agente autoridad PROBABLE sobre los sistemas del cliente, sin que arrastre el servicio**
+
+**Problema real de encargo:** el cliente ya tiene un IdP y quiere que un agente actúe «en nombre
+de» empleados concretos, con alcance limitado y auditoría. No quiere un `sudo` con buena prensa.
+
+**Piezas, todas verificadas con dos instrumentos y con licencia medida:**
+
+| Escalón | Pieza | Licencia | Función exacta |
+|---|---|---|---|
+| 0. Identidad de la **carga** | [`spiffe/spire`](https://github.com/spiffe/spire) (2.675★) | Apache-2.0 | Emite **X.509-SVID de vida corta** al proceso del agente. Responde «**qué** es esto», no «de parte de quién» |
+| 1. Identidad del **usuario** y delegación | [`keycloak/keycloak`](https://github.com/keycloak/keycloak) (38.453★) | Apache-2.0 | **Token exchange RFC 8693**: canjea el token del usuario por uno que el agente puede presentar aguas abajo |
+| 2. **Alcance** de lo delegado | [`openfga/openfga`](https://github.com/openfga/openfga) (6.295★) | Apache-2.0 | Modelo de autorización de grano fino: **aquí vive «puede leer facturas, no emitirlas»** |
+| 3. **Prueba portable** y recibos | [`VibeTensor/attestix`](https://github.com/VibeTensor/attestix) (608★) | Apache-2.0 | Credenciales firmadas de **autoridad delegada** + **verificador offline** |
+| 4. Transporte al sistema destino | [`modelcontextprotocol/servers`](https://github.com/modelcontextprotocol/servers) (93.010★) | ⚠️ `NOASSERTION` | Los servidores MCP que tocan el sistema real |
+
+**Cableado:** SPIRE atesta el proceso → el agente presenta su SVID a Keycloak y hace *token
+exchange* con el token del usuario → el token resultante lleva el **sujeto delegado** → antes de
+cada acción, OpenFGA responde sí/no sobre **ese** sujeto y **ese** objeto → `attestix` firma el
+recibo, que un tercero verifica **sin llamar a nadie**.
+
+🔴 **Los dos cuidados que deciden si esto se puede vender:**
+1. **No metas Zitadel en el escalón 1 sin licencia comercial.**
+   [`zitadel/zitadel`](https://github.com/zitadel/zitadel) (15.859★) es **AGPL-3.0**: como servicio,
+   **arrastra el servicio entero**. Keycloak y Casdoor (Apache-2.0) son las rutas limpias.
+2. **El escalón 4 es `NOASSERTION`.** `modelcontextprotocol/servers` es el repo más grande de todo
+   el montaje **y su etiqueta no resuelve**: hay que leer los bytes **por servidor** antes de
+   redistribuir. **No se promete a un cliente desde la insignia.**
+
+## Receta 125 — **Verificar que un repositorio que vas a escribir en una KB (o en una propuesta) EXISTE CON ESE NOMBRE**
+
+**Por qué existe esta receta:** este pase descubrió que `git ls-remote` devuelve **ALIVE** para
+nombres **renombrados**, con SHA válido, siguiendo la redirección de GitHub **en silencio** (§375).
+**2 de 12 nombres de blog estaban caducados.**
+
+```bash
+check_repo() {           # uso: check_repo owner/name
+  local r="$1" ls idx
+  git ls-remote --exit-code "https://github.com/$r" HEAD >/dev/null 2>&1 \
+      && ls=ALIVE || ls=DEAD
+  idx=$(gh api -X GET search/repositories -f q="repo:$r" \
+        --jq '.items[0].full_name' 2>/dev/null)
+  if   [ "$ls" = ALIVE ] && [ -n "$idx" ]; then echo "$r VIGENTE"
+  elif [ "$ls" = ALIVE ] && [ -z "$idx" ]; then echo "$r 🔴 NOMBRE CADUCADO (renombrado) — busca el actual"
+  else echo "$r 🔴 INEXISTENTE"; fi
+}
+```
+
+**Y para encontrar el nombre nuevo cuando sale «CADUCADO»:** clona superficialmente y **lee las
+insignias del README**, que apuntan al nombre canónico —
+`grep -oE 'github\.com/[A-Za-z0-9._-]+/[A-Za-z0-9._-]+' README.md | sort | uniq -c | sort -rn`.
+Así salió `kagenti/kagenti` → **`rossoctl/rossoctl`**, confirmado porque **ambos nombres devuelven
+el MISMO HEAD** (`e2e0cb1f…`).
+
+⛔ **NO uses `curl -sI` para esto en este entorno:** devuelve
+**`HTTP/1.1 200 Connection Established`** tanto para un repo vivo como para uno **inventado**
+(ejecutado de nuevo este pase contra `gmilano/repo-que-no-existe-53`). Es la respuesta del **túnel
+del proxy**, no del recurso, y **falla en dirección permisiva**.
+
+## Patrón 53 — **Cuándo un plano produce «diccionarios» y qué significa para un encargo**
+
+**Regla, nacida de §378 y confirmada por §382:** cuando en un plano aparecen repos cuyo objeto es
+**mapear cómo otros nombran las mismas cosas** —
+[`NOSAI-Federation/agent-governance-vocabulary`](https://github.com/NOSAI-Federation/agent-governance-vocabulary)
+(15★, Apache-2.0) — **el plano está en su pico de fragmentación**: hay muchos borradores
+compitiendo (aquí **cuatro** esfuerzos de normalización simultáneos y varios borradores
+individuales) y **ninguno ha ganado**.
+
+📌 **Consecuencia operativa para el estudio, no filosófica:** en un plano con diccionario,
+**no se compromete el protocolo en el contrato.** Se compromete la **función** (probar autoridad
+delegada, con alcance y recibo) y se deja el **formato** detrás de una capa de adaptación — porque
+el formato va a cambiar. El coste de esa capa es la prima de seguro, y **el diccionario es la señal
+de que hay que pagarla**.

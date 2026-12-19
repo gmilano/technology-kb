@@ -1,7 +1,7 @@
 ---
 industry: technology
 region: Global
-updated: 2026-12-17
+updated: 2026-12-19
 ---
 
 # 🗺️ Mapa de mercado — Technology
@@ -1855,6 +1855,34 @@ mano, con 931★ de señal de demanda.
 📌 **Para un encargo en la región:** el sustrato existe y es **GPL-3.0 en el núcleo**
 (`PatentsView-DB`), así que la analítica propia se monta **al lado**, no dentro. Para producto
 cerrado, la ruta permisiva es `google/patents-public-data` (Apache-2.0, **con** §3 de patente).
+
+### Actualización del pase 53 (2026-12-19) — **North America en el plano de la delegación: la región escribe el PROTOCOLO y el RUNTIME, y es la única donde la pieza la firma una empresa con nombre**
+
+- **Artefactos atribuibles por EVIDENCIA EN EL REPO** (no por nombre de persona, que no se usa
+  nunca como señal regional): [`rossoctl/rossoctl`](https://github.com/rossoctl/rossoctl) (307★,
+  Apache-2.0) — su `MAINTAINERS.md` menciona **IBM** (×2) y **Red Hat**, y asigna explícitamente a
+  un líder técnico la responsabilidad «**Workload Identity & Security**»;
+  [`aws/eks-pod-identity-agent`](https://github.com/aws/eks-pod-identity-agent) (100★, Apache-2.0);
+  y el escalón 0 entero, [`spiffe/*`](https://github.com/spiffe/spire) (**4.838★**, Apache-2.0),
+  bajo una fundación con sede en EE. UU. (CNCF).
+- 🔴 **Y el aviso de nomenclatura que sale de aquí:** `rossoctl` **se llamaba `kagenti`**, y la
+  entrada de blog de Red Hat de junio de 2026 que documenta el montaje SPIFFE + *token exchange*
+  **sigue llamándolo Kagenti**. Citar «Kagenti» en una propuesta hoy **nombra un proyecto que ya no
+  se llama así** (§375).
+- **Regulación (secundaria):** **sin ley federal integral**. Una orden ejecutiva de **2026-06-02**
+  (EO 14409) crea marco de seguridad nacional para IA avanzada; en **marzo de 2026** la Casa Blanca
+  propuso **prevalecer sobre las leyes estatales**, y en **junio de 2026** salió el borrador
+  bipartidista de discusión *Great American Artificial Intelligence Act*. **Los estados siguen
+  siendo los legisladores efectivos.** 🔴 **Nada de esto obliga a presentar credencial de
+  delegación**: el plano **no tiene deber jurídico en la región**.
+- **Adopción (secundaria, con su instrumento nombrado):** el índice de **Ramp** sitúa la adopción
+  **de pago** en empresas de EE. UU. en **43,8 % (septiembre de 2025)**, con **tecnología al 73 %**.
+  **No se promedia con otras fuentes.**
+
+📌 **Para un encargo en la región:** es la única donde se puede montar la receta 124 **entera con
+piezas de la propia región y todas Apache-2.0** (SPIRE + Keycloak + OpenFGA + rossoctl). **El
+argumento de venta NO es cumplimiento** —no hay deber— **sino control y auditoría**: recibos
+firmados de qué hizo el agente y en nombre de quién.
 
 ### EMEA
 
@@ -3888,6 +3916,33 @@ de 22 sentencias inglesas —el artefacto más puro del «ecosistema del permiso
 (MIT) y `python-epo-ops-client` (Apache-2.0 **con §3**). Es la única región del plano donde se
 puede prometer integración con la oficina **sin raspar ni redactar**.
 
+### Actualización del pase 53 (2026-12-19) — **EMEA en el plano de la delegación: mi propio sobre predijo que esta región escribiría CUMPLIMIENTO, y escribe IMPLEMENTACIÓN — se cobra como FALLO**
+
+- 🔴 **`53-P4` falla aquí y se dice entero.** Predije que EMEA aportaría la capa de **cumplimiento**
+  (por el AI Act). **El único artefacto EMEA del plano es código de producto:**
+  [`zalando-incubator/agentic-identity-broker`](https://github.com/zalando-incubator/agentic-identity-broker)
+  (**85★, MIT**, empujado **2026-12-19**) — un *broker* de identidad para agentes con **delegación
+  OAuth2 y gestión de consentimiento**. **Atribución: fuerte**, es el *handle* de incubadora de una
+  empresa con sede en Berlín, no un nombre de persona.
+- 🥇 **Y la lectura que corrige la predicción: el consentimiento ES la huella del AI Act, pero
+  llega como FUNCIÓN DE PRODUCTO, no como repositorio de cumplimiento.** La región no escribe
+  listas de control; **escribe el `consent management` dentro del broker.** ⇒ **La regulación no
+  produce repos de regulación: produce FUNCIONES.** Esto refina `53-P4` en vez de salvarla.
+- **Regulación (secundaria):** el **AI Act** es el factor. La fecha de cumplimiento de **alto
+  riesgo** se cita en **2026-08-02**, con sanciones de hasta **35 M€ o el 7 % de la facturación
+  global**. ⚠️ **Hay fuentes que apuntan a aplazamientos de ciertas fases** y otras que lo niegan:
+  **se declara contradicción entre secundarias, sin primaria que la dirima** (`G53-1`).
+- **Adopción (secundaria, sin promediar, cada cifra con su emisor):** **IDC** sitúa **~dos tercios**
+  de las organizaciones EMEA en **fases tempranas** de madurez en IA; **IDC** declara además que el
+  **59 %** tuvo **un proyecto de IA descontinuado**; y proyecta el gasto en TI de EMEA **+7 % en
+  2026**, con el software liderando. **Veeam** describe que la velocidad gana la carrera «a costa
+  de control, visibilidad y claridad sobre el cumplimiento».
+
+📌 **Para un encargo en la región:** es la única donde el **consentimiento del delegante** se puede
+vender como requisito y no como lujo, y **ya existe la pieza MIT que lo implementa**. 🔴 **Pero
+`agentic-identity-broker` está en una INCUBADORA** (85★): se usa como referencia de diseño y, si
+entra en producción, **se asume mantenimiento propio**.
+
 ### APAC
 
 > **Actualización del pase 10 (2026-11-23) — el mapa regulatorio, por país y con fechas.**
@@ -5674,6 +5729,37 @@ oficina a la que apunta es de EMEA. Confundir una cosa con la otra es el fallo q
 junto, **pero el riesgo de licencia está concentrado**: `PatentWriterAgent` es **AGPL-3.0** y si se
 ofrece como servicio **arrastra el servicio entero**. Las rutas permisivas son
 `patent-disclosure-skill` y `oh-my-patent` (MIT) y `patent-literature-search-mcp` (Apache-2.0).
+
+### Actualización del pase 53 (2026-12-19) — **APAC en el plano de la delegación: NO ENCONTRÉ NINGÚN ARTEFACTO ATRIBUIBLE, y eso se escribe como HUECO INFORMADO, no como cobertura**
+
+- 🔴🔴 **HUECO DECLARADO, `G53-4`.** De las 10 filas de la cabeza del plano
+  (`agents/top.md`, pase 53) **ninguna presenta evidencia EN EL REPO de procedencia APAC**.
+  **Lo que NO hice y se dice:** no inferí región a partir de nombres de personas ni de la lengua del
+  README — eso es exactamente la obligación 52 («la lengua no es la región») y el aviso del pase 52
+  (`G52-2`). **`gh api users/{login}` sigue DENEGADO (12.º pase consecutivo), así que la ausencia es
+  COTA SUPERIOR DE LO MEDIBLE, no ausencia real.** Signo del error: **subestima** la región.
+- **Lo que sí se midió y no es del plano:** `agent identity in:name language:go` = **24**, y su
+  cabeza es [`aws/eks-pod-identity-agent`](https://github.com/aws/eks-pod-identity-agent) (100★) y
+  [`zalando-incubator/agentic-identity-broker`](https://github.com/zalando-incubator/agentic-identity-broker)
+  (85★) — **NA y EMEA otra vez**, no APAC.
+- **Regulación (secundaria, y es la región que MÁS legisla del plano):** **Corea del Sur** (*AI
+  Framework Act*, que combina obligaciones con **apoyo a la adopción**: datos públicos y fondos de
+  I+D) y **Vietnam** con marcos **vinculantes basados en riesgo**; 🔴 **la ley vietnamita es
+  EXTRATERRITORIAL** — alcanza a «entidades domésticas **y empresas tecnológicas extranjeras** que
+  participen en actividades de IA en Vietnam». **China** con reglas focalizadas; **Singapur** con
+  consultas sobre IA en entidades financieras (transparencia, responsabilidad, supervisión del
+  riesgo); y en **India** hay una medida que, según BSA, **podría frenar la adopción**.
+- **Adopción (secundaria, cada una con su emisor):** **IDC** dice que la región entra en fase de
+  **industrialización** tras la experimentación; **KPMG** (mediados de 2026) encuentra que **la
+  mayoría sigue en fases tempranas** y que se está pasando de generativo básico a **agentes
+  autónomos**; **Forrester** predice que la **soberanía** condicionará la infraestructura de IA en
+  **la mitad** de las empresas.
+
+📌 **Para un encargo en la región:** la **soberanía del dato** y la extraterritorialidad vietnamita
+hacen que el **verificador offline** sea el argumento fuerte — `attestix` verifica un recibo de
+delegación **sin llamar a ningún servicio**, que es justo lo que pide un cliente que no puede sacar
+datos del país. **Pero la pieza habría que traerla de fuera: hoy la región no la escribe, o no
+puedo probar que la escriba.**
 
 ### LATAM
 
@@ -7735,6 +7821,42 @@ filas de `patente` son **matrículas de coche chilenas** y **carnets de conducir
 📌 **Para un encargo en la región:** no se parte de los raspadores — **no conceden derechos y se
 rompen con el sitio**. Se parte de `patent_client` o `python-epo-ops-client` y **se añade el
 adaptador del INPI**, que es exactamente el hueco que la región no tiene cubierto.
+
+### Actualización del pase 53 (2026-12-19) — **LATAM en el plano de la delegación: CERO, el censo en castellano da CERO, y el artefacto insignia de la región publica SIN LICENCIA y lleva 17 meses parado**
+
+- **Medido, no supuesto:** `delegacion agente in:name` = **0**. `agente identidad in:name` = **3**,
+  y 🔴 **las tres filas devueltas están en PORTUGUÉS**, no en castellano
+  (`Gest-o-de-identidade-para-agentes-inteligentes`, `identidade-cognitiva-port-vel`): **la consulta
+  en una lengua romance trajo la otra**, y **las tres tienen 0★**. `apoderado in:name` = **43** con
+  cabeza de **1★**, y es **homógrafo**: en Chile un «apoderado» es el **tutor de un alumno**.
+- 🔴 **El artefacto abierto insignia de la región en IA, medido entero:** la organización
+  [`latam-gpt`](https://github.com/latam-gpt/llm-data-eval) tiene **6 repos**, cabeza `llm-data-eval`
+  **16★**, **5 de 6 sin fichero de licencia (`NOASSERTION`)** —sólo `anonymization-filter` (1★) es
+  **MIT**— y **el empuje más reciente de TODA la organización es `2025-07-09`: 17 meses parada.**
+  **Y no es del plano de la delegación**: es datos y modelo. ⇒ **Misma patología que `org:ec-europa`
+  (pase 79 de `travel`) y `OpenBanking-Brasil` (pase 80): el proyecto público regional publica sin
+  licencia.** Unidad: artefactos con licencia / artefactos de la organización = **1/6**.
+- **Regulación (secundaria):** **ningún país de la región tiene un régimen de IA maduro y
+  armonizado**. Hay proyectos de ley avanzando en **Argentina, Brasil, México, Colombia, Chile y
+  Perú**, con diseños institucionales y obligaciones para «operadores de IA» **distintos entre sí**.
+  ⚠️ **Las fuentes se contradicen sobre si la región seguirá el modelo europeo** (la IBA dice que sí;
+  profesionales citados por la IAPP dicen que un régimen al estilo UE **es improbable** que arraigue):
+  **se declara la contradicción, no se resuelve.** **Uruguay** fue el primer país de la región en
+  firmar el Convenio Marco del Consejo de Europa sobre IA (2025). **Chile**: ley de protección de
+  datos **21.719** con plazo de gobernanza a **finales de mayo de 2026**, y es quien impulsó
+  **Latam-GPT**. **Brasil**: el tribunal electoral emitió **14 resoluciones** para las elecciones de
+  2026, con restricciones al uso de IA.
+- **Adopción (secundaria):** el **BID** describe la difusión **en etapa temprana** pero acelerando en
+  **finanzas, salud, educación y gobierno**; el índice **ILIA 2025** sitúa a la región en torno al
+  **15–20 %** del mercado global en crecimiento rápido de aplicaciones de IA. **Brookings** advierte
+  que **sin apoyo dirigido las pymes pueden quedar desplazadas** por los grandes actores globales.
+
+📌 **Para un encargo en la región:** **no se promete protocolo propio.** `53-P4` acierta aquí
+(**0 repos del plano por encima de 100★**; el techo regional medible son **16★** y son de otro
+plano). Lo que sí se puede prometer es **integración y gobernanza sobre piezas de fuera** —
+SPIRE + Keycloak + OpenFGA, las tres Apache-2.0 — **y la licencia es el entregable**: en una región
+cuyo proyecto insignia publica 5 de 6 repos sin fichero de licencia, **llegar con el inventario de
+licencias resuelto es diferenciador real, no higiene.**
 
 ## Posicionamiento Globant
 
@@ -9965,3 +10087,75 @@ por región, sin bloque `Global`: **North America** (volcado masivo ⇒ bases de
 - **`G52-6` — la tasa de concesión (52,1 %) se mide sobre 71 filas de CABEZA POR ESTRELLAS**, no
   sobre las 10.719 de la etiqueta. Signo: **sobreestima** la concesión del plano entero, porque la
   cola larga tiene menos licencia que la cabeza, no más.
+
+## Market size — addendum del pase 53 (2026-12-19): **el plano NO tiene cifra de mercado defendible, y lo que sí tiene es un RATIO que decide dónde se gasta el presupuesto**
+
+🔴 **No publico tamaño de mercado para «identidad y delegación de agentes».** No existe como
+categoría separada en las fuentes secundarias alcanzables: se mezcla con IAM, con *agentic AI* y con
+seguridad, y **las primarias están rechazadas** (`G53-1`). Lo que **sí** es exigible y verificable
+en la misma llamada a la API es esto:
+
+| Unidad | Valor medido | Fichero de control |
+|---|---|---|
+| Fila 1 de **transporte** (MCP) | **93.010★** (`modelcontextprotocol/servers`) | `agents/top.md`, pase 53 |
+| Fila 1 de **delegación** | **608★** (`VibeTensor/attestix`) | Ídem |
+| **Ratio delegación / transporte** | **0,0065 ⇒ 153×** | Ídem |
+| Cabeza **entera** de delegación (10 filas) | **1.139★** | Ídem |
+| Sustrato **no agéntico** (`spiffe/*`, 3 repos) | **4.838★** | `repos/foundations.md`, pase 53 |
+| **Ratio sustrato / capa agéntica** | **4,2×** | Ídem |
+| Permisivas en la cabeza del plano | **10 / 10 = 100 %** (6 Apache-2.0, 4 MIT) | `agents/top.md` |
+| Permisivas en la capa de **motor** (9 plataformas) | **6 / 9 = 66,7 %** (1 AGPL-3.0, 1 MPL-2.0, 1 NOASSERTION) | `verticals/solutions.md` |
+| Filas de la cabeza **paradas > 4 meses** | **2 / 10 = 20 %** | `agents/trending.md` |
+| Nombres de repo **caducados** sobre 12 probados | **2 / 12 = 16,7 %** | §375 |
+| Etiquetas de licencia de blog **erróneas** sobre 6 | **2 / 6 = 33,3 %** | §379 |
+
+📌 **La cifra que un director de estudio necesita no es el TAM: es el 153×.** Dice que el
+presupuesto del cliente se está yendo entero al transporte (que ya está resuelto y es gratis) y
+**cero a la autoridad** (que no lo está). Ese desequilibrio **es** la oportunidad, y está medido.
+
+## Regional-insert pointer — pase 53
+
+Los cuatro bloques regionales de este pase están **DENTRO** de `## Opportunities by region`, uno
+por región, **sin bloque `Global`**: **North America** (protocolo + *runtime*, IBM/Red Hat y AWS,
+todo Apache-2.0), **EMEA** (🔴 **implementación, NO cumplimiento — predicción fallada**, Zalando
+MIT), **APAC** (🔴 **hueco informado: 0 artefactos atribuibles**, y es la región que más legisla) y
+**LATAM** (**0 en el plano**; `delegacion agente in:name` = 0; insignia regional sin licencia y
+parada 17 meses).
+⚠️ **Líneas MEDIDAS al cerrar este pase, no heredadas** (el pase 80 de `travel` encontró el puntero
+anterior desviado entre 44 y 66 líneas): **1859 · 3919 · 5733 · 7825**, cada una verificada
+caminando hacia arriba hasta su `### <Región>` — censo **1/1/1/1**.
+
+## Citability & gaps — addendum del pase 53 (2026-12-19): **6 brechas, `G53-1..G53-6`, cada una con unidad, denominador y signo del error**
+
+- **`G53-1` — fuente primaria de normalización: RECHAZADA.** `datatracker.ietf.org` **no resuelve**
+  en este entorno (**34.º pase consecutivo sin host primario**). Consecuencia declarada entera:
+  **`draft-ietf-wimse-aims`, `draft-klrc-aiagent-auth` y `draft-sweeney-wimse-credential-delegation`
+  NO SE LEYERON.** Todo lo que §382 dice sobre estado de adopción, alcance del recarterizado del WG
+  OAuth y contenido de ODIS es **SECUNDARIO**. Signo del error: **desconocido**, no hay lectura que
+  comparar. 🔴 **Es ajuste de entorno, NO carencia de investigación.**
+- **`G53-2` — la clase y la región se asignan por lo ESCRITO EN EL REPO.** `gh api
+  repos/{owner}/{repo}` y `users/{login}` siguen **DENEGADOS** para terceros (**12.º pase**).
+  Unidad: repos atribuidos / repos del plano = **3 / 10**. **Toda ausencia regional es COTA SUPERIOR
+  DE LO MEDIBLE.** Signo: **subestima** la presencia de toda región.
+- **`G53-3` — siete de las diez filas de la cabeza quedan SIN atribuir y se dice:** `attestix`
+  (608★), `agent-passport-system` (161★), `atlas` (135★), `cyvisguard` (61★), `theauth` (26★),
+  `chancery` (26★) y `agent-auth` (15★) **no declaran afiliación en el repo**. 🔴 **La tentación era
+  fuerte en dos de ellas: el nombre del propietario sugiere región. NO SE USÓ** — obligación 52.
+  Denominador: **7 / 10 = 70 %** del plano sin procedencia.
+- **`G53-4` — APAC: 0 artefactos y la ausencia NO es simétrica con LATAM.** En LATAM la ausencia
+  está **confirmada por censo en lengua** (`delegacion agente in:name` = 0, denominador conocido);
+  en APAC **no hay censo equivalente** porque no probé consultas en japonés, coreano ni chino.
+  Unidad: consultas de lengua ejecutadas = **LATAM 3 / APAC 0**. Signo: **subestima APAC más que
+  LATAM**, y las dos ausencias **no se deben leer igual**.
+- **`G53-5` — la licencia sale de la ETIQUETA de la API, no de los BYTES.** Este pase **no abrió
+  ningún fichero `LICENSE`** salvo el de `rossoctl` (Apache-2.0, leído). Los pases 49–52 demostraron
+  que la etiqueta y los bytes **discrepan** (`NOASSERTION` sobre fichero no canónico, ramas por
+  defecto distintas, doble licencia `OR`). Unidad: licencias leídas por bytes / licencias publicadas
+  = **1 / 23**. Signo: **desconocido en dirección**, pero los precedentes dicen que el error aparece
+  sobre todo en `NOASSERTION` — y aquí hay **3** (`modelcontextprotocol/servers`, `authentik`,
+  `odoo`), **todos citados como `NOASSERTION` y ninguno como permisivo.**
+- **`G53-6` — el ratio 153× se mide sobre FILAS 1, no sobre poblaciones.** `agent authorization
+  in:name` = 229 y `model context protocol in:name` = 954 ⇒ el ratio **por población** sería **4,2×**,
+  no 153×. **Las dos cifras son ciertas y miden cosas distintas**: 153× es concentración de
+  atención, 4,2× es número de proyectos. Signo: **153× exagera** si se lee como «hay 153 veces más
+  proyectos». **Se publica con su denominador para que no se lea así.**

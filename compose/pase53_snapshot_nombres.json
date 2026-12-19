@@ -1,0 +1,25 @@
+{
+  "pase": 53,
+  "fecha": "2026-12-19",
+  "instrumentos": {
+    "ls_remote": "git ls-remote --exit-code https://github.com/<slug> HEAD",
+    "indice": "gh api -X GET search/repositories -f q=repo:<slug> --jq .total_count",
+    "curl_prohibido": "curl -sI devuelve 200 Connection Established tambien para repos inventados: respuesta del tunel del proxy, no del recurso"
+  },
+  "observaciones": [
+    {"slug": "kagenti/kagenti", "ls_remote_alive": true, "en_indice": false, "veredicto": "NOMBRE_CADUCADO",
+     "head_sha": "e2e0cb1f0bc5d67be196dab20058ba225c7ce285", "nombre_vigente": "rossoctl/rossoctl",
+     "nota": "mismo HEAD exacto que rossoctl/rossoctl: esa igualdad ES la prueba del renombrado"},
+    {"slug": "All-Hands-AI/OpenHands", "ls_remote_alive": true, "en_indice": false, "veredicto": "NOMBRE_CADUCADO",
+     "head_sha": "ef8cc0d4707a153ca2a7eb3a642c6682bac441ae", "nombre_vigente": "OpenHands/OpenHands"},
+    {"slug": "oso/oso", "ls_remote_alive": false, "en_indice": false, "veredicto": "INEXISTENTE"},
+    {"slug": "gmilano/repo-que-no-existe-53", "ls_remote_alive": false, "en_indice": false, "veredicto": "INEXISTENTE",
+     "nota": "control inventado por mi: muerto por construccion"},
+    {"slug": "rossoctl/rossoctl", "ls_remote_alive": true, "en_indice": true, "veredicto": "VIGENTE"},
+    {"slug": "OpenHands/OpenHands", "ls_remote_alive": true, "en_indice": true, "veredicto": "VIGENTE"},
+    {"slug": "spiffe/spire", "ls_remote_alive": true, "en_indice": true, "veredicto": "VIGENTE"},
+    {"slug": "VibeTensor/attestix", "ls_remote_alive": true, "en_indice": true, "veredicto": "VIGENTE"},
+    {"slug": "zalando-incubator/agentic-identity-broker", "ls_remote_alive": true, "en_indice": true, "veredicto": "VIGENTE"}
+  ],
+  "tasa_nombres_caducados": {"caducados": 2, "probados": 12, "fraccion": 0.1667}
+}

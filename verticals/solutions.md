@@ -1,7 +1,7 @@
 ---
 industry: technology
 region: Global
-updated: 2026-12-17
+updated: 2026-12-19
 ---
 
 # 🏭 Verticales de partida — Technology
@@ -1948,3 +1948,40 @@ así que la concesión **no se puede prometer** salvo que el contrato fije la ra
 | Agente redactor chino | `patent-disclosure-skill` (MIT) | **Sí** · ⚠️ **No** si se elige `PatentWriterAgent` (AGPL-3.0) |
 | Medir si el agente mejora | `PatentAgentBench` (MIT) | **Sí** |
 | Datos del INPI brasileño | — | 🔴 **No hay pieza con licencia. Es el hueco de LATAM.** |
+
+## Pase 53 (2026-12-19) — plataformas reales del plano de **la delegación**: lo que ya opera un equipo, y **cuál de ellas le puede arrastrar el servicio entero**
+
+Aquí no hay «el Odoo de la delegación» porque el plano es joven. Lo que sí hay son **motores de
+identidad en producción** que un cliente **ya tiene instalados** y sobre los que se monta la capa
+agéntica. **Las tres columnas de riesgo son lo que un estudio necesita antes de prometer nada.**
+
+| Plataforma | Repo | ★ | Licencia | ¿Se puede envolver con capa agéntica y vender cerrado? |
+|---|---|---|---|---|
+| **Keycloak** | [keycloak/keycloak](https://github.com/keycloak/keycloak) | 38.453 | Apache-2.0 | ✅ **Sí, y es la ruta por defecto.** Ya implementa *token exchange* RFC 8693, que es el mecanismo exacto con el que se transporta la delegación del usuario |
+| **authentik** | [goauthentik/authentik](https://github.com/goauthentik/authentik) | 26.704 | **NOASSERTION** | ⚠️ **Hay que leer los bytes primero.** La etiqueta no resuelve; no se promete sin abrir el fichero |
+| **Zitadel** | [zitadel/zitadel](https://github.com/zitadel/zitadel) | 15.859 | **AGPL-3.0** | 🔴 **NO sin licencia comercial.** Copyleft de red: ofrecerlo como servicio **arrastra el servicio entero** |
+| **Casdoor** | [casdoor/casdoor](https://github.com/casdoor/casdoor) | 15.127 | Apache-2.0 | ✅ Sí |
+| **Ory Hydra** | [ory/hydra](https://github.com/ory/hydra) | 17.732 | Apache-2.0 | ✅ Sí; ⚠️ último empuje **2026-07-29** |
+| **OpenBao** | [openbao/openbao](https://github.com/openbao/openbao) | 9.728 | **MPL-2.0** | ✅ Sí con cuidado: copyleft **por fichero**, no por servicio |
+| **OpenFGA** | [openfga/openfga](https://github.com/openfga/openfga) | 6.295 | Apache-2.0 | ✅ Sí. Autorización de grano fino estilo Zanzibar — **el sitio natural donde vive el «alcance» de una delegación** |
+| **Cerbos** | [cerbos/cerbos](https://github.com/cerbos/cerbos) | 4.696 | Apache-2.0 | ✅ Sí |
+| **Rossoctl** (ex-Kagenti) | [rossoctl/rossoctl](https://github.com/rossoctl/rossoctl) | 307 | Apache-2.0 | ✅ Sí. **La única de la lista cuyo objeto declarado ya incluye «Workload Identity & Security»** |
+
+🥇 **`53-L2` — LA TRAMPA ESTÁ EN EL MOTOR, NO EN EL AGENTE.** La capa agéntica del plano es
+**100 % permisiva** (10/10, ver `agents/top.md`). El riesgo de licencia vive **entero** en esta
+tabla: **1 AGPL-3.0, 1 MPL-2.0 y 1 `NOASSERTION` sobre 9 plataformas.** Un cliente que audite «el
+agente» y no «el IdP» audita **el lado limpio**.
+
+### ⚠️ Dos plataformas de negocio que esta KB arrastra mal citadas, y se corrigen aquí
+
+| Plataforma | Lo que dice el listado de blog | **Lo que devuelve la API** |
+|---|---|---|
+| [hcengineering/platform](https://github.com/hcengineering/platform) (Huly) | «Apache-2.0» | **EPL-2.0** (28.357★) |
+| [odoo/odoo](https://github.com/odoo/odoo) | «LGPL-3.0» | **`NOASSERTION`** (56.576★) |
+| [apache/ofbiz-framework](https://github.com/apache/ofbiz-framework) | Apache-2.0 | **Apache-2.0** (1.186★) ✅ coincide |
+| [krayin/laravel-crm](https://github.com/krayin/laravel-crm) | MIT | **MIT** (24.378★) ✅ coincide |
+| [frappe/erpnext](https://github.com/frappe/erpnext) | — | **GPL-3.0** (42.272★) 🔴 copyleft fuerte |
+| [twentyhq/twenty](https://github.com/twentyhq/twenty) | — | **`NOASSERTION`** (62.431★) |
+
+📌 **Dos de seis etiquetas de blog estaban mal (33 %).** Ninguna licencia de esta KB se toma de un
+listado; **todas salen de `search/repositories` o de los bytes del fichero.**

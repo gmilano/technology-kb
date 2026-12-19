@@ -1,8 +1,38 @@
 ---
 industry: technology
 region: Global
-updated: 2026-12-17
+updated: 2026-12-19
 ---
+
+## 2026-12-19 (pase 53) — **la capa agéntica de la DELEGACIÓN: 10 filas, 1.139★ en total, 100 % permisiva y 153 veces más pequeña que el transporte que la lleva**
+
+🥇 **El hallazgo de la semana no es un repo: es que `git ls-remote` MIENTE por omisión.**
+`kagenti/kagenti` y `All-Hands-AI/OpenHands` devuelven **ALIVE** y un SHA válido, y **ninguno de
+los dos nombres existe ya**: GitHub redirige los repos renombrados en la capa `git`. Los nombres
+vigentes son [`rossoctl/rossoctl`](https://github.com/rossoctl/rossoctl) (307★, Apache-2.0) y
+[`OpenHands/OpenHands`](https://github.com/OpenHands/OpenHands) (95.867★, MIT). **2 de 12 nombres
+tomados de blogs y de memoria estaban caducados = 16,7 %.** Ver §375.
+
+**Nuevo esta semana en el plano** (todo verificado con DOS instrumentos):
+
+| Repo | ★ | Licencia | Último empuje |
+|---|---|---|---|
+| [VibeTensor/attestix](https://github.com/VibeTensor/attestix) | 608 | Apache-2.0 | 2026-12-18 |
+| [agent-passport-system/agent-passport-system](https://github.com/agent-passport-system/agent-passport-system) | 161 | Apache-2.0 | 2026-12-18 |
+| [Raj-glitch-max/atlas](https://github.com/Raj-glitch-max/atlas) | 135 | Apache-2.0 | 2026-12-18 |
+| [zalando-incubator/agentic-identity-broker](https://github.com/zalando-incubator/agentic-identity-broker) | 85 | MIT | 2026-12-19 |
+| [NOSAI-Federation/agent-governance-vocabulary](https://github.com/NOSAI-Federation/agent-governance-vocabulary) | 15 | Apache-2.0 | 2026-12-19 |
+
+⚠️ **Y lo que NO se mueve, dicho igual de alto:**
+[`flankerhqd/cyvisguard`](https://github.com/flankerhqd/cyvisguard) (61★) lleva parado desde
+**2026-07-27** y [`chanceryhq/chancery`](https://github.com/chanceryhq/chancery) (26★) desde
+**2026-07-21**. **Casi 5 meses.** En un plano de 10 filas, **2 paradas es el 20 % de la cabeza**.
+
+🥇 **La CUARTA CLASE que mi propio sobre se obligó a buscar** (`53-P6`) apareció y se nombra:
+**el VOCABULARIO Y LA EQUIVALENCIA.** `agent-governance-vocabulary` no implementa delegación ni la
+regula: **mapea cómo la nombran sistemas independientes y registra dónde difieren.** No es
+protocolo, ni cumplimiento, ni *runtime*, ni adopción. **Es la clase que aparece cuando hay muchos
+borradores compitiendo y ninguno ha ganado** — exactamente el estado del plano (§382).
 
 ## 2026-12-17 (pase 52) — **la capa agéntica del plano de la patente: 75 filas leídas, y el 75 % de las estrellas está del lado de FABRICAR la exclusividad, no de consumir el texto libre**
 

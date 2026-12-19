@@ -1,7 +1,7 @@
 ---
 industry: technology
 region: Global
-updated: 2026-12-17
+updated: 2026-12-19
 ---
 
 # 🎯 Agentes AI — Technology
@@ -2554,3 +2554,51 @@ Es la primera clase de la flota que **se pone del lado de la exclusividad** en v
 🔴 **`patente` es un homógrafo romance TRIPLE** —patente de invención · permiso de conducir (IT) ·
 matrícula (CL/AR)— y es exactamente el fallo que §365 rama (g) dejó anotado con `domotica` (#234).
 **Se leyeron las filas; 5 de las 20 se descartaron por LECTURA, no por heurística.**
+
+## Pase 53 (2026-12-19) — el plano de **la delegación**: la capa que prueba EN NOMBRE DE QUIÉN actúa un agente **existe, es permisiva y es 153 veces más pequeña que la capa que la transporta**
+
+**Plano:** cómo un agente autónomo demuestra **en nombre de quién** actúa. A diferencia de los
+pases 44–52, aquí **no hay organismo que abra el canal**: ninguna ley obliga hoy a presentar
+credencial de delegación. El canal lo abre un **par privado**.
+
+**Censo ejecutado con `gh api search/repositories` (estrellas y SPDX en la misma llamada).**
+Las 10 filas siguientes están **verificadas con DOS instrumentos**: `git ls-remote` (alcanzable) y
+`repo:` en el índice de búsqueda (**el nombre es VIGENTE** — ver §375, que es la razón por la que
+un solo instrumento ya no basta en esta KB).
+
+| Agente / artefacto | Repo | ★ | Licencia | Qué hace en el plano |
+|---|---|---|---|---|
+| attestix | [VibeTensor/attestix](https://github.com/VibeTensor/attestix) | 608 | Apache-2.0 | Identidad de agente, credenciales firmadas, **autoridad delegada** y evidencia de gobernanza portable; núcleo Python + verificador *offline* |
+| agent-passport-system | [agent-passport-system/agent-passport-system](https://github.com/agent-passport-system/agent-passport-system) | 161 | Apache-2.0 | Protocolo abierto + SDK TypeScript: identidad, **delegación con alcance**, aplicación **antes** de la acción y recibos firmados |
+| atlas | [Raj-glitch-max/atlas](https://github.com/Raj-glitch-max/atlas) | 135 | Apache-2.0 | Delegación de capacidades con *tokens* **atenuables** atados a identidad de carga SPIFFE, verificables **100 % offline**; Go, SPIRE, gRPC, MCP |
+| agentic-identity-broker | [zalando-incubator/agentic-identity-broker](https://github.com/zalando-incubator/agentic-identity-broker) | 85 | MIT | *Broker* de identidad para agentes con **delegación OAuth2 y gestión de consentimiento** |
+| cyvisguard | [flankerhqd/cyvisguard](https://github.com/flankerhqd/cyvisguard) | 61 | Apache-2.0 | Guardia de visibilidad; última escritura **2026-07-27** (⚠️ 4,8 meses parado) |
+| theauth | [glincker/theauth](https://github.com/glincker/theauth) | 26 | MIT | Auth para agentes **y** humanos: identidad de agente de primera clase, **MCP OAuth 2.1**, delegación, auditoría |
+| chancery | [chanceryhq/chancery](https://github.com/chanceryhq/chancery) | 26 | Apache-2.0 | Autoridad delegada; última escritura **2026-07-21** (⚠️ parado) |
+| agent-auth | [kanoniv/agent-auth](https://github.com/kanoniv/agent-auth) | 15 | MIT | Identidad **criptográfica** y delegación para agentes |
+| agent-governance-vocabulary | [NOSAI-Federation/agent-governance-vocabulary](https://github.com/NOSAI-Federation/agent-governance-vocabulary) | 15 | Apache-2.0 | **Vocabulario neutral + registro de equivalencias**: mapea cómo sistemas independientes nombran identidad, delegación, revocación y recibos, **y registra dónde difieren** |
+| aaip-spec | [krisdiallo/aaip-spec](https://github.com/krisdiallo/aaip-spec) | 7 | Apache-2.0 | Especificación de protocolo de identidad de agente: verificación, autorización y delegación |
+
+**Son DIEZ filas reales y se dice que son diez**, no cinco rellenadas: la cabeza entera del plano
+cabe en esta tabla. **Suma: 1.139★.** Permisivas **10/10 (100 %)** — Apache-2.0 **6**, MIT **4**.
+🔴 **CERO copyleft y CERO `NOASSERTION` en la cabeza.** (El 11.º,
+[`DrishtantKaushal/AgentCommons`](https://github.com/DrishtantKaushal/AgentCommons), 9★, **sí** es
+`NOASSERTION`, y por eso se cita aquí fuera de tabla y no dentro.)
+
+### 🥇 La asimetría que decide un encargo: 153 a 1
+
+| Capa | Fila 1 por estrellas | ★ |
+|---|---|---|
+| **TRANSPORTE** (que el agente hable) | [`modelcontextprotocol/servers`](https://github.com/modelcontextprotocol/servers) | **93.010** |
+| **DELEGACIÓN** (en nombre de quién habla) | [`VibeTensor/attestix`](https://github.com/VibeTensor/attestix) | **608** |
+
+**Ratio 0,0065 ⇒ 153×.** Y el contraste con el **sustrato preexistente y NO agéntico** es el que
+manda de verdad: [`spiffe/spire`](https://github.com/spiffe/spire) **2.675★** +
+[`spiffe/spiffe`](https://github.com/spiffe/spiffe) **1.936★** +
+[`spiffe/go-spiffe`](https://github.com/spiffe/go-spiffe) **227★** = **4.838★ Apache-2.0**,
+es decir **4,2× toda la capa agéntica de delegación junta (1.139★)**.
+
+📌 **Para el estudio:** la pieza que un cliente cree que le falta (el protocolo del agente) ya está
+resuelta y masificada; **la que de verdad le falta —probar la autoridad— tiene 608★ en su mejor
+fila y la mitad de sus artefactos lleva meses parado.** Eso no es un hueco de mercado teórico: es
+un hueco con repos nombrables y licencia permisiva sobre los que se puede construir hoy.
