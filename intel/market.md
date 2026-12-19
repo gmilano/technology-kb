@@ -1884,6 +1884,32 @@ piezas de la propia región y todas Apache-2.0** (SPIRE + Keycloak + OpenFGA + r
 argumento de venta NO es cumplimiento** —no hay deber— **sino control y auditoría**: recibos
 firmados de qué hizo el agente y en nombre de quién.
 
+### Actualización del pase 54 (2026-12-19) — **North America en el plano del pago agéntico: la región escribe el PROTOCOLO por cuarto pase seguido, pero esta vez lo ENTREGA — y es la única que ya tiene una REGLA PRIVADA en vigor que reparte la culpa**
+
+- **Medido en el repo:** la región firma la cabeza del plano. `x402-foundation/x402` **6.877★
+  Apache-2.0** (empujado 2026-12-18), `google-agentic-commerce/AP2` **3.305★ Apache-2.0**,
+  `agentic-commerce-protocol/agentic-commerce-protocol` **1.619★ Apache-2.0**,
+  `google-agentic-commerce/a2a-x402` **574★**, `NVIDIA-AI-Blueprints/Retail-Agentic-Commerce`
+  **93★**, `Merit-Systems/x402scan` **409★**, `dabit3/x402-starter-kit` **180★**.
+- 🥇🥇 **EL HALLAZGO REGIONAL ES UNA CESIÓN DE PROPIEDAD, Y SE MIDIÓ CON LA PUERTA, NO CON UN BLOG.**
+  `coinbase/x402` → **`NOMBRE_CADUCADO`** (git devuelve SHA `0e6e8c55d86b…`, el índice no lo tiene).
+  El nombre vivo es **`x402-foundation/x402`**. ⇒ **La empresa que escribió el protocolo lo sacó de su
+  propia organización y lo puso bajo una fundación neutral.** Lo mismo se observa en ACP, que vive
+  bajo `agentic-commerce-protocol` y no bajo la organización de sus autores.
+  🔴 **Esto REFUTA mi `54-P2`**, que predijo autoría privada **invirtiendo** `53-P5`. **No la
+  invierte: la confirma.** El par privado **escribe y después cede**.
+- **Regla en vigor, y es PRIVADA, no estatal.** Estados Unidos **no tiene marco federal de IA**; las
+  legislaturas estatales son hoy las redactoras principales. Quien ya ha legislado de hecho sobre
+  agentes que pagan son **las redes**: las *Core Rules* de **Visa** (edición de octubre de 2026)
+  harían **responsable al titular** de las operaciones de su agente **como si las hubiera iniciado
+  él**, y exigen que un proveedor de agente que use credencial almacenada **obtenga el token de Visa
+  o de un «Agentic Payment Enabler»**; **Mastercard Agent Pay** (abril de 2025) ata la credencial a
+  un agente concreto. ⚠️ **Cota de fuente: todo esto es SECUNDARIO** (comentario jurídico y prensa);
+  **no se verificó contra el texto de las Core Rules**, que no es público. **Grado C.**
+- 📌 **La asimetría que decide un encargo aquí:** la región **regala el protocolo** (Apache-2.0,
+  fundación neutral) y **se queda la regla** (reglamento de red, privado y de pago). ⇒ **El código es
+  gratis y la admisión al riel no lo es.**
+
 ### EMEA
 
 > **Actualización del pase 10 (2026-11-23).**
@@ -3943,6 +3969,33 @@ vender como requisito y no como lujo, y **ya existe la pieza MIT que lo implemen
 `agentic-identity-broker` está en una INCUBADORA** (85★): se usa como referencia de diseño y, si
 entra en producción, **se asume mantenimiento propio**.
 
+### Actualización del pase 54 (2026-12-19) — **EMEA en el plano del pago agéntico: mi sobre volvió a predecir CUMPLIMIENTO y la región volvió a escribir PLATAFORMA — SEGUNDO FALLO CONSECUTIVO, y por eso el que falla es la REGLA REGIONAL, no el pase**
+
+- **Medido en el repo:** `saleor/saleor` **23.672★ BSD-3-Clause** (Python),
+  `medusajs/medusa` **37.768★ 🔴 NOASSERTION** (TypeScript, se anuncia «for agents»),
+  `x402-rs/x402-rs` **295★ Apache-2.0** (Rust), `forter/trusted-agentic-commerce-protocol`
+  **180★ MIT**, `bitrefill/awesome-agentic-payments` **30★ CC0-1.0**.
+- 🔴 **`54-P4` FALLA EN EMEA Y SE COBRA COMO FALLO.** Predije «EMEA escribe el **cumplimiento**
+  (PSD2/PSR)». **No hay un solo artefacto de cumplimiento atribuible a la región en este plano.**
+  Lo que hay son **plataformas de comercio** y una **implementación en Rust**. ⚠️ **Y lo predije
+  sabiendo que había fallado igual en `53-P4`**, apostando a que allí no había obligación y aquí sí.
+  ⇒ 📌 **Dos fallos seguidos con la obligación presente y ausente: la regla «EMEA = cumplimiento» no
+  se sostiene y queda RETIRADA como predictor por defecto.** EMEA escribe **lo que se vende**, no lo
+  que se le exige.
+- **El estado real de la norma, con sus fechas y su incertidumbre:** para hoy **sigue rigiendo PSD2**,
+  y **PSD2 no contiene ninguna disposición específica de pago agéntico**. El **PSR** tenía acuerdo
+  provisional de noviembre de 2025, confirmado por **Coreper en abril de 2026**, con plenario del
+  Parlamento señalado para el **14 de diciembre de 2026** — 🔴 **cinco días antes de este pase — y
+  NO consta adoptado.** ⚠️ **Cota: fuentes secundarias en desacuerdo entre sí sobre el calendario;
+  no se verificó contra el Diario Oficial. Grado C.** **Se publica la discrepancia, no un promedio.**
+- 🔴 **El riesgo de licencia más caro del plano entero es EUROPEO y está a 37.768★.** `medusajs/medusa`
+  excluye sus materiales *Enterprise Edition* de la concesión MIT con verbo **operativo**
+  (`are not licensed` / `are governed by`). **La plataforma que mejor se vende como «for agents» es
+  la única de su tabla que no se puede prometer en marca blanca entera.**
+- 📌 **Para un encargo en la región:** se parte de **Saleor** (BSD-3-Clause limpia) o de Hyperswitch,
+  **no de Medusa**, salvo que el cliente ya la opere — y entonces se enumeran sus ficheros Enterprise
+  **antes** de firmar el alcance.
+
 ### APAC
 
 > **Actualización del pase 10 (2026-11-23) — el mapa regulatorio, por país y con fechas.**
@@ -5760,6 +5813,33 @@ hacen que el **verificador offline** sea el argumento fuerte — `attestix` veri
 delegación **sin llamar a ningún servicio**, que es justo lo que pide un cliente que no puede sacar
 datos del país. **Pero la pieza habría que traerla de fuera: hoy la región no la escribe, o no
 puedo probar que la escriba.**
+
+### Actualización del pase 54 (2026-12-19) — **APAC en el plano del pago agéntico: aquí está el repositorio MÁS GRANDE de todo el plano, y 🔴 NO PUEDO ATRIBUÍRSELO A LA REGIÓN CON LOS INSTRUMENTOS DE ESTE ENTORNO — se declara como hueco de ATRIBUCIÓN, no de suministro**
+
+- **La pieza:** [`juspay/hyperswitch`](https://github.com/juspay/hyperswitch) — **47.056★,
+  Apache-2.0, Rust, PCI, auto-hospedable, empujada 2026-12-19 (hoy)**. **Es 6,8 veces la cabeza del
+  protocolo** (`x402`, 6.877★) y **el cimiento más grande que esta KB ha medido en el plano.**
+- 🔴 **Y aquí está el defecto propio del pase, declarado y no disimulado.** Quise titular «APAC
+  aporta el mayor sustrato del plano» y **fui a buscar la evidencia EN EL REPO, como obliga esta KB
+  desde que `gh api users/{login}` está DENEGADO (13.º pase consecutivo)**. **No la hay:** el
+  `README.md` **no contiene** las cadenas `Bangalore`, `India` ni `Singapore`, y el `LICENSE` es un
+  Apache-2.0 **sin línea de titular** que nombre a la empresa. **El único indicio dentro del repo es
+  el nombre de la organización, `juspay`.** ⇒ 📌 **La atribución regional de la pieza más importante
+  del plano NO ESTÁ ESTABLECIDA por evidencia de repositorio, y por eso NO se cuenta como punto de
+  APAC.** Se registra como brecha `G54-3`.
+- **Lo que SÍ es medible de la región, y es poco:** el cruce agéntico del riel asiático es ~cero.
+  `upi agentic` = **5** y `agentic upi` = **5**; los genuinos (`5andeepNambiar/AgenticUPI`,
+  `deeplearningera/Agentic-UPI`, `Shubham19-bit/agentic-upi-dispute-resolution`) son **todos 0★,
+  todos `User` y todos sin licencia**. 🪤 **Y la cabeza de `upi agentic` ni siquiera es UPI**:
+  es `JoahanMorales/upiixia-agentic-kit` (24★), porque **`upi` ⊂ `upiixia`**.
+- **Regulación, con su cota:** la región **acelera y diverge** — marcos vinculantes basados en riesgo
+  (Corea del Sur, Vietnam), reglas dirigidas (China), estrategia antes que ley (Japón); Singapur
+  consulta sobre IA en entidades financieras. En septiembre de 2026, **Ant International, Mastercard
+  y Visa** habrían empezado a trabajar en un marco común de interoperabilidad **KYA**. ⚠️ **Todo
+  secundario, de despachos y prensa. Grado C. No se verificó contra fuente primaria.**
+- 📌 **Lectura honesta de la región:** **APAC tiene el riel y probablemente el sustrato, y esta KB no
+  puede PROBAR lo segundo desde este entorno.** Es un **hueco de instrumento**, y es distinto del
+  hueco de suministro que fue APAC en el pase 53.
 
 ### LATAM
 
@@ -7857,6 +7937,39 @@ plano). Lo que sí se puede prometer es **integración y gobernanza sobre piezas
 SPIRE + Keycloak + OpenFGA, las tres Apache-2.0 — **y la licencia es el entregable**: en una región
 cuyo proyecto insignia publica 5 de 6 repos sin fichero de licencia, **llegar con el inventario de
 licencias resuelto es diferenciador real, no higiene.**
+
+### Actualización del pase 54 (2026-12-19) — **LATAM en el plano del pago agéntico: CERO en el plano, y era mi apuesta contraria fuerte — pero el RIEL existe, con 117 repos genuinos, techo de 15★ y casi todo parado en 2024**
+
+- 🔴 **`54-P4` FALLA EN SU MITAD LATAM, QUE ERA LA APUESTA FUERTE DEL SOBRE.** Predije, contra seis
+  pases de hueco regional, que **«LATAM NO SERÁ CERO en este plano»** porque la región tiene **PIX**,
+  un riel de clase mundial. **Medido: es cero.** `pix agent payment` = **0**,
+  `pagamento agentico` = **1**, `agente de pagamento` = **1**, `pix agentic` = **10 y son `pixel`**.
+  **La predicción decía «en este plano» y en el plano es cero. Se cobra FALLO.**
+- 🥇 **Lo que sí hay, y no rescata la predicción: el RIEL, en código abierto y real.**
+  Con el discriminador de co-ocurrencia, `pix pagamento` = **117**, `pix qrcode` = **166**,
+  `pix cob` = **36**, `pix psp` = **16**, `pix bacen` = **13**. Cabeza genuina:
+  `LuisSilvah/pagamento-pix` **15★**, `Kramergg/Api-de-pagamento-Pix-Mercado-Pago-2024` **14★**,
+  `FabioSilva11/Bot-de-Pagamentos-PIX-com-MercadoPago-e-Telegram` **6★**,
+  `denisdev-cepedi/Cepedi.BancoCentral.PagamentosPix` **3★**.
+  🔴 **Pero la forma del hallazgo es mala: techo 15★, 5 de 6 `NOASSERTION`, 6 de 6 `User`, y la
+  mayoría empujada en 2024.** ⇒ **Es la misma figura que `icp-brasil` en el pase 80 de `travel`: la
+  plomería la escribe el INDIVIDUO, sin licencia y sin mantenimiento.**
+- 🪤 **Y la región se lleva la peor mina de instrumento que esta KB ha medido: `pix` ⊂ `pixel`.**
+  `pix mcp` = **223** con **10 de 10 de la cabeza en arte de píxeles** (`ATH-MaaS/Pixelle-MCP`
+  **1.135★**, `pixel-mcp`, `Pixelorama-MCP`, `pixinsight-mcp`, `pixabay-mcp-server`).
+  **Cero son el riel brasileño.** Ni límite de palabra ni caso la filtran.
+  ⇒ 📌 **El término más importante de la región es inservible como término de censo**, y mi propio
+  sobre **predijo que fallarían `visa`, `checkout` y `mandate` y NO predijo el que de verdad
+  importaba.** Se declara: **acerté la especie de la trampa y fallé su objetivo.**
+- **Regulación, con la discrepancia a la vista:** ningún país de la región tiene régimen de IA
+  maduro y armonizado; hay proyectos en Argentina, Brasil, México, Colombia, Chile y Perú con
+  diseños institucionales distintos. 🔴 **Las fuentes se contradicen sobre la dirección**: el IBA
+  dice que la región **sigue el modelo de la UE**, mientras que profesionales citados por la IAPP
+  dicen que una regulación **al estilo UE es improbable** que arraigue. ⚠️ **Se publica la
+  contradicción, no un promedio** (`G52-4`). **Grado C.**
+- 📌 **Para un encargo en la región:** el riel está resuelto y **mal empaquetado**. La oportunidad
+  concreta no es escribir un protocolo —ya existe y es Apache-2.0— sino **publicar un adaptador PIX
+  mantenido y CON LICENCIA** para Hyperswitch, que es justo lo que los 117 repos no son.
 
 ## Posicionamiento Globant
 
@@ -10159,3 +10272,79 @@ caminando hacia arriba hasta su `### <Región>` — censo **1/1/1/1**.
   no 153×. **Las dos cifras son ciertas y miden cosas distintas**: 153× es concentración de
   atención, 4,2× es número de proyectos. Signo: **153× exagera** si se lee como «hay 153 veces más
   proyectos». **Se publica con su denominador para que no se lea así.**
+
+## Market size — addendum del pase 54 (2026-12-19): **el plano tiene una cifra de transacciones que circula mucho y NO es verificable; lo que sí tiene es un RATIO interno reproducible**
+
+- 🔴 **La cifra que todo el mundo cita y que aquí NO se da por buena:** que x402 habría procesado
+  **165 millones de transacciones de agente** a mediados de 2026. **Fuente secundaria única, sin
+  denominador, sin definición de «transacción» y sin método.** ⚠️ **No se publica como dato de
+  mercado; se publica como CITA con su defecto.** **Grado C.**
+- 🔴 **Segunda cifra, igual de circulada e igual de floja:** que una fundación con Visa, Mastercard y
+  Stripe respalda el protocolo, **y a la vez** que el protocolo pasó a la **Linux Foundation** en
+  julio de 2026. **Las dos afirmaciones vienen de fuentes distintas y son difíciles de conciliar.**
+  🟢 **Lo que SÍ se midió, y es el único dato duro de gobernanza de este pase:** `coinbase/x402` es
+  **`NOMBRE_CADUCADO`** y el nombre vigente es **`x402-foundation/x402`**. **El traspaso a una
+  entidad neutral está medido; CUÁL entidad, no.**
+- 🟢 **Lo reproducible, y es lo que debe usarse en una propuesta — RATIOS INTERNOS, no dólares:**
+  - Cabeza del plano **6.877★** frente a cabeza de la delegación (pase 53) **608★** ⇒ **×11,3**.
+  - Cabeza del sustrato **47.056★** (`hyperswitch`) frente a cabeza del protocolo **6.877★** ⇒
+    **×6,8**: **el cimiento preexistente es casi siete veces el protocolo nuevo.**
+  - Token (`x402`, cabeza 6.877★) frente a nombre en prosa (`agentic payment`, cabeza 30★) ⇒ **×229**.
+- ⚠️ **Y la advertencia de método que deja este pase sobre los propios números de esta KB:** los
+  `total_count` del pase 53 **reproducen exactos** y la cabeza **por repositorio** también
+  (`VibeTensor/attestix` = 608★ hoy; `chanceryhq/chancery` = 26★ hoy), **pero el agregado de 93.010★
+  que el pase 53 atribuyó al transporte NO se reproduce desde la consulta que dejó anotada.**
+  ⇒ **Un agregado de estrellas sin su consulta al lado no es un dato, es una anécdota.** Obligación 59.
+
+## Regional-insert pointer — pase 54
+
+Los cuatro bloques regionales de este pase están **DENTRO** de `## Opportunities by region`
+(aseverado **ÚNICO como línea completa**, línea **204**), uno por región y **sin bloque `Global`**:
+**North America** (protocolo entregado a fundación neutral + regla privada de red),
+**EMEA** (🔴 **plataforma, NO cumplimiento — predicción fallada por segunda vez consecutiva**),
+**APAC** (🔴 **hueco de ATRIBUCIÓN, no de suministro: la pieza mayor del plano no es atribuible por
+evidencia de repositorio**) y **LATAM** (**0 en el plano**, riel real de 117 repos mal empaquetado).
+
+⚠️ **Líneas MEDIDAS al cerrar este pase, no heredadas**, cada una verificada **caminando hacia arriba
+hasta su `### <Región>`** — censo **1/1/1/1**:
+
+| Región | Línea del empalme | Sube a `### <Región>` en |
+|---|---|---|
+| North America | **1887** | 206 |
+| EMEA | **3972** | 1913 |
+| APAC | **5817** | 3999 |
+| LATAM | **7941** | 5844 |
+
+🔴 **Nótese que las líneas de las CABECERAS regionales se movieron respecto del pase 53** (que midió
+206 · 1887 · 3946 · 5764): ahora son **206 · 1913 · 3999 · 5844**, porque los empalmes de este pase
+se insertaron **de abajo arriba** y cada bloque desplaza a los de debajo. **Por eso el puntero se
+MIDE al cerrar y nunca se hereda.**
+
+## Citability & gaps — addendum del pase 54 (2026-12-19): **6 brechas, `G54-1..G54-6`, cada una con unidad, denominador y signo del error**
+
+- **`G54-1` — las dos reglas privadas de red NO se verificaron contra su texto.** Las *Core Rules* de
+  Visa (octubre de 2026) y Mastercard Agent Pay se citan **sólo por comentario jurídico y prensa**.
+  Unidad: cláusula. Denominador: **0 de 2 textos primarios leídos**. Signo del error: **desconocido**,
+  porque el texto **no es público** ⇒ **no es una brecha cerrable desde aquí**. **Grado C.**
+- **`G54-2` — el calendario del PSR queda en discrepancia declarada.** Acuerdo provisional 11/2025,
+  Coreper 04/2026, plenario señalado **14/12/2026**, **sin constancia de adopción**. Unidad: fecha.
+  Denominador: **0 de 1 verificación contra el Diario Oficial**. Signo: **las fuentes secundarias
+  tienden a ADELANTAR** la vigencia. **Se publican las tres fechas, no un promedio.**
+- **`G54-3` — la pieza MÁS GRANDE del plano no tiene atribución regional.** `juspay/hyperswitch`
+  (47.056★) no da evidencia de región **dentro del repo**: `README.md` sin `Bangalore`/`India`/
+  `Singapore`, `LICENSE` Apache-2.0 **sin línea de titular**. Unidad: repositorio. Denominador:
+  **1 de 1 pieza cabecera sin atribuir**. Signo: **la ausencia de evidencia NO es evidencia de
+  ausencia** ⇒ cualquier conteo regional que la incluya es **cota superior**. **Causa raíz:
+  `gh api users/{login}` DENEGADO, 13.º pase consecutivo.**
+- **`G54-4` — el nombre vigente de `vendure-ecommerce/vendure` NO se resolvió.** La puerta dice
+  `NOMBRE_CADUCADO` y este pase **no buscó a dónde se movió**. Unidad: repositorio. Denominador:
+  **1 de 2 caducados resueltos** (`coinbase/x402` sí, éste no). Signo: **falta un dato, no sobra**.
+- **`G54-5` — el censo de `x402` se validó por la CABEZA, no por la cola.** Se leyeron **15 de 5.968**
+  filas y las 15 son del plano. Unidad: repositorio. Denominador: **15/5.968 = 0,25 %**. Signo:
+  **la limpieza medida en la cabeza SOBREESTIMA la limpieza del censo entero**; un plano joven
+  acumula ruido en la cola. **No se afirma que las 5.968 sean limpias.**
+- **`G54-6` — «el reembolso y la disputa no existen en el plano» es una afirmación NEGATIVA y por
+  tanto la más débil del pase.** Se apoya en que x402 declara no cubrirlo y en que ninguna de las
+  seis piezas de la Receta 126 lo trae. Unidad: capacidad. Denominador: **6 piezas inspeccionadas**,
+  no el ecosistema. Signo: **podría existir fuera de las seis** ⇒ **se lee como «no está en la ruta
+  recomendada», no como «no existe».**

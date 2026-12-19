@@ -3732,3 +3732,51 @@ Una búsqueda web de este mismo pase afirmó que **Huly Platform es Apache-2.0**
 o de los bytes.** Mismo aviso para [`odoo/odoo`](https://github.com/odoo/odoo) (56.576★), que el
 blog da como LGPL-3.0 y la API devuelve **`NOASSERTION`**: el desacuerdo **localiza el error**, no
 lo resuelve, y aquí se publica el desacuerdo.
+
+## Substrato del pase 54 (2026-12-19) — **el pago agéntico**: el cimiento NO lo pone nada agéntico, lo pone la **plataforma de pagos que ya existía** — y el riesgo de licencia está en la PLATAFORMA, no en el protocolo
+
+**Regla que sale de medir este plano:** los protocolos de pago agéntico son **ligeros y permisivos**
+(Apache-2.0 / MIT, 22 meses de vida). Lo que de verdad sostiene un encargo es la **plataforma de
+pagos o de comercio** sobre la que se montan, y **ahí es donde aparece la cláusula que muerde**.
+
+| Repo | Licencia | ★ | Lenguaje | Qué aporta al plano |
+|---|---|---|---|---|
+| [juspay/hyperswitch](https://github.com/juspay/hyperswitch) | **Apache-2.0** | 47.056 | Rust | 🥇 **El cimiento más grande del plano.** Pasarela componible, **PCI**, auto-hospedable. Empujada **2026-12-19** (hoy) |
+| [medusajs/medusa](https://github.com/medusajs/medusa) | 🔴 **NOASSERTION** | 37.768 | TypeScript | Plataforma de comercio que **se anuncia «for agents»**. ⚠️ **MIT con EXCLUSIÓN operativa** — ver abajo |
+| [saleor/saleor](https://github.com/saleor/saleor) | **BSD-3-Clause** | 23.672 | Python | API de comercio *headless*, componible. Permisiva limpia |
+| [spree/spree](https://github.com/spree/spree) | **BSD-3-Clause** | 15.896 | Ruby | DTC / B2B / *marketplace* con APIs REST y SDK TypeScript. Empujada 2026-12-19 |
+| [killbill/killbill](https://github.com/killbill/killbill) | **Apache-2.0** | 5.900 | Java | Facturación por suscripción y pagos: **el lado del cobro recurrente**, que ningún protocolo cubre |
+| [x402-foundation/x402](https://github.com/x402-foundation/x402) | **Apache-2.0** | 6.877 | TypeScript | El protocolo. Se lista aquí porque **es sustrato de los otros cuatro**, no competencia |
+
+**Seis repos reales y se dicen seis.** Todos verificados `VIGENTE` con la puerta de dos instrumentos.
+
+### 🔴 La cláusula que decide si Globant puede construir encima — **medida, no inferida**
+
+`medusajs/medusa` sale `NOASSERTION` a 37.768★. **Clasificado POR EL VERBO**, que es la ley que
+dejó el pase 80 de `travel`:
+
+> «Except for the Enterprise Edition materials identified in ENTERPRISE-LICENSE.md, the repository
+> is licensed under the MIT License below. The Enterprise Edition materials **are not licensed
+> under the MIT License and are governed by** ENTERPRISE-LICENSE.md…»
+
+⚖️ **El verbo es `are not licensed` + `are governed by`: EXCLUYENTE Y OPERATIVO.** No es el caso de
+`LetsFG` en `travel` 80 («we ask that you contact us» ⇒ MIT intacta): aquí **se recorta un
+subconjunto del repositorio fuera de la concesión MIT**. ⇒ 📌 **La desviación SÍ es operativa, y hay
+que saber qué ficheros son «Enterprise» antes de prometer nada.**
+
+🔑 **Y la magnitud lo adelantó, ejecutando y sin predecir** (prohibición vigente): **214 palabras
+normalizadas** frente a **168–169 del MIT limpio bajo ESTE normalizador** ⇒ **+45/+46 = TEXTO
+AÑADIDO**, que es exactamente lo que resultó ser. **`80-L3` reproduce en una tercera industria.**
+⚠️ **Pero la CONSTANTE no reproduce: aquí el MIT limpio da 168 · 169 · 169, no los 165 de `travel`.**
+⇒ **`80-L4` confirmado: la constante es propiedad del PAR (licencia, normalizador), no de la
+licencia.** 🥇 **Lo fuerte es que la ESPECIE sobrevive al cambio de normalizador aunque la CONSTANTE
+no**: con 165 o con 168, `+45` sigue diciendo «texto añadido». **El diagnóstico es robusto; el número no.**
+
+### Dónde NO está el cimiento
+
+- **No hay fundación agéntica propia del pago.** Las seis piezas de arriba son **preexistentes** al
+  plano o son el protocolo mismo. **Quinta vez en seis pases** que el sustrato lo pone algo que ya
+  estaba, y ningún pase ha encontrado todavía lo contrario.
+- 🔴 **`vendure-ecommerce/vendure` NO se lista aunque sea una plataforma real del sector**: la
+  puerta lo marca **`NOMBRE_CADUCADO`** (vivo por `git`, ausente del índice). **No se publica un
+  nombre que la puerta no aprueba**, por conocido que sea.

@@ -6104,3 +6104,109 @@ individuales) y **ninguno ha ganado**.
 delegada, con alcance y recibo) y se deja el **formato** detrás de una capa de adaptación — porque
 el formato va a cambiar. El coste de esa capa es la prima de seguro, y **el diccionario es la señal
 de que hay que pagarla**.
+
+## Pase 54 (2026-12-19) — recetas del **pago agéntico**: piezas nombradas, y **la única ruta medida que no toca un `NOASSERTION`**
+
+## Receta 126 — **Dar a un agente capacidad de PAGAR sin perder la concesión abierta ni salirse del riel regulado**
+
+**Cuándo.** El cliente quiere que un agente compre, contrate o liquide por su cuenta, y hay un
+auditor o un banco detrás. **Este plano tiene alta cerrada: no se entra al riel sin licencia**, así
+que la arquitectura tiene que dejar al cliente **del lado de dentro** y a Globant **del lado del
+software**.
+
+**Piezas, todas verificadas `VIGENTE` y todas permisivas:**
+
+1. **Riel y cumplimiento — [`juspay/hyperswitch`](https://github.com/juspay/hyperswitch)**
+   (Apache-2.0, 47.056★, Rust, **PCI**, auto-hospedable). Es el escalón que habla con adquirentes y
+   redes. **Auto-hospedado**, la licencia PCI y la relación con el adquirente **se quedan del lado
+   del cliente**, que es donde el regulador las quiere.
+2. **Autorización — [`google-agentic-commerce/AP2`](https://github.com/google-agentic-commerce/AP2)**
+   (Apache-2.0, 3.305★). Emite **Intent Mandate → Cart Mandate → Payment Mandate** como credenciales
+   verificables. **Es la prueba de que el humano autorizó ESTE carrito, no «compras en general».**
+3. **Liquidación — [`x402-foundation/x402`](https://github.com/x402-foundation/x402)**
+   (Apache-2.0, 6.877★) y, si el servidor es Rust,
+   [`x402-rs/x402-rs`](https://github.com/x402-rs/x402-rs) (Apache-2.0, 295★) para **verificar y
+   liquidar** del lado servidor.
+4. **Agente↔agente — [`google-agentic-commerce/a2a-x402`](https://github.com/google-agentic-commerce/a2a-x402)**
+   (Apache-2.0, 574★) **sólo si hay dos agentes**. Es el empalme con el plano del pase 53.
+5. **Confianza y fraude — [`forter/trusted-agentic-commerce-protocol`](https://github.com/forter/trusted-agentic-commerce-protocol)**
+   (MIT, 180★). Autentica y cifra entre agente, comercio y proveedor.
+6. **Cobro recurrente — [`killbill/killbill`](https://github.com/killbill/killbill)**
+   (Apache-2.0, 5.900★) si hay suscripción. **Ningún protocolo agéntico cubre la renovación.**
+
+**Cableado.** El agente obtiene un **Cart Mandate** de AP2 → lo presenta al comercio → el comercio lo
+valida con **TACP** → el pago se ejecuta por **x402** contra **Hyperswitch**, que es quien habla con
+el adquirente → **Kill Bill** registra el asiento si es recurrente.
+
+⚖️ **Lo que esta receta compra, y es el punto:** **ningún escalón es `NOASSERTION`.** Apache-2.0 ×5 +
+MIT ×1. **Se puede entregar a un cliente sin cláusula que recorte la marca blanca.**
+
+🔴 **Lo que NO hace, dicho antes de que lo pregunte el cliente.** x402 **no** define compromiso
+comercial, verificación de cumplimiento, disputa ni devolución. **El reembolso y la disputa no están
+en ninguna de las seis piezas** y hoy se resuelven **fuera**, con las reglas de la red de tarjetas.
+**Es el hueco más grande del plano y hay que presupuestarlo aparte.**
+
+⛔ **No se parte de `medusajs/medusa`** aunque se anuncie «for agents»: su Enterprise Edition está
+**fuera de la concesión MIT** con verbo excluyente. Si el cliente ya la opera, se envuelve; **no se
+promete marca blanca sobre esa parte.**
+⛔ **No se parte de `Merit-Systems/x402scan`** (409★): **no tiene fichero de licencia** en ninguno de
+los seis nombres probados ⇒ **todos los derechos reservados**. Sirve para **mirar** el ecosistema,
+no para construir.
+
+## Receta 127 — **Comprobar que un nombre de repositorio sigue siendo el nombre vigente antes de escribirlo en una propuesta**
+
+**Por qué existe.** Este pase encontró **dos** nombres que `git ls-remote` da por vivos y que **ya no
+son el nombre del proyecto**: `coinbase/x402` (el vivo es `x402-foundation/x402`) y
+`vendure-ecommerce/vendure`. **Una propuesta con un repo renombrado se lee como trabajo viejo.**
+
+**Cómo, en este entorno y con sus límites medidos:**
+
+```bash
+# Instrumento 1 — alcanzabilidad por git. NO basta: redirige en renombrados.
+git ls-remote --exit-code https://github.com/OWNER/REPO HEAD >/dev/null 2>&1; echo $?
+
+# Instrumento 2 — presencia en el indice. gh api repos/{slug} esta DENEGADO aqui
+# para repos fuera del alcance de la sesion; search/repositories SI funciona.
+gh api -X GET search/repositories -f 'q=repo:OWNER/REPO' --jq '.total_count'
+```
+
+**Lectura, con las SEIS celdas** (`compose/pase54_quinta_celda_gate.py`, 14 tests en verde):
+
+| `git` | índice | Veredicto | ¿Publicable? |
+|---|---|---|---|
+| vivo | `>= 1` | `VIGENTE` | ✅ **sí, y sólo éste** |
+| vivo | `0` | `NOMBRE_CADUCADO` | ❌ busca el nombre nuevo |
+| vivo | **422** | `VIGENTE_NO_INDEXABLE` | ❌ **pendiente, no hallazgo** |
+| muerto | `0` | `INEXISTENTE` | ❌ |
+| muerto | **422** | `INEXISTENTE_O_INVISIBLE` | ❌ **puede existir y ser privado** |
+| muerto | `>= 1` | `INCOHERENTE` | ❌ se marca, no se asume |
+
+⛔ **NO uses `curl -sI`.** Medido hoy: devuelve **lo mismo** (`200 Connection Established` + `403`)
+para un repo vivo y para uno inventado. Y su modo de fallo **cambia entre pases**: 403 uniforme en
+`retail` 62, 200 uniforme en `travel` 80, túnel-200 + 403 aquí.
+🔴 **El 422 NO se colapsa a «no existe»:** GitHub dice *«do not exist **or you do not have permission
+to view them**»*. **Colapsarlo es el defecto que tenía la puerta del pase 53**, que acertaba por
+accidente del manejo de errores.
+
+## Patrón 54 — **Qué pasa cuando el canal de máquina tiene organismo, obligación y ALTA CERRADA**
+
+Esta KB venía midiendo planos por **quién abre el canal de máquina** (§366). Los pases 44–52 lo
+midieron donde lo abre **un organismo**; el 53, donde **no hay organismo ninguno**. Este pase cierra
+la serie midiendo **el máximo de organismo y obligación de toda la flota**, y además con **alta
+cerrada**. Lo medido:
+
+| Plano | Organismo | Obligación | Alta | Cabeza medida | Dueño dominante |
+|---|---|---|---|---|---|
+| Delegación (pase 53) | ninguno | ninguna | abierta | **608★** | `User` / mixto |
+| **Pago agéntico (pase 54)** | **muchos** | **pesada** | 🔒 **cerrada** | **6.877★** | **`Organization` 9/10** |
+| Certificado TLS (pase 49) | CA/navegadores | pesada | cerrada | obligado permisivo y enorme | emisor copyleft |
+| Patente (pase 52) | oficina | ninguna propia | abierta | 75 filas leídas | mixto |
+
+📌 **Lo que sale, y es acumulable:** **la obligación y el organismo NO cierran el suministro abierto;
+lo AGRANDAN y lo cambian de MANO.** El plano con alta cerrada tiene **×11,3** la cabeza del plano sin
+organismo, y pasa de escribirlo individuos a escribirlo organizaciones (**9 de 10**).
+⇒ **Corrige la intuición del pase 80 de `travel`**, donde la autorización AISP/PISP **aplastaba** el
+suministro: allí la barrera cerraba **la publicación**; aquí cierra **la operación** y **empuja** la
+publicación, porque el obligado necesita software para cumplir.
+🔑 **La variable que distingue los dos casos no es la alta cerrada: es si el obligado puede CUMPLIR
+con software propio.** En pagos puede (Hyperswitch, auto-hospedado, PCI). En PSD2/AISP no podía.

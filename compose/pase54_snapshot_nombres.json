@@ -1,0 +1,52 @@
+{
+  "pase": 54,
+  "fecha": "2026-12-19",
+  "plano": "el pago agentico",
+  "instrumento": "pase54_quinta_celda_gate.py",
+  "nota": "Veredictos MEDIDOS con dos instrumentos independientes (obligacion 58). gh api repos/{slug} esta DENEGADO en este entorno para repos fuera del alcance de la sesion, de modo que la sonda de indice es search/repositories con q=repo:<slug>.",
+  "verificados": [
+    {"slug": "x402-foundation/x402", "ls_remote": true, "indice": "SI", "veredicto": "VIGENTE", "estrellas": 6877, "licencia": "Apache-2.0", "dueno": "Organization", "creado": "2025-02-21", "empujado": "2026-12-18"},
+    {"slug": "google-agentic-commerce/AP2", "ls_remote": true, "indice": "SI", "veredicto": "VIGENTE", "estrellas": 3305, "licencia": "Apache-2.0", "dueno": "Organization", "creado": "2025-05-30", "empujado": "2026-06-17"},
+    {"slug": "agentic-commerce-protocol/agentic-commerce-protocol", "ls_remote": true, "indice": "SI", "veredicto": "VIGENTE", "estrellas": 1619, "licencia": "Apache-2.0", "dueno": "Organization", "creado": "2025-09-29", "empujado": "2026-07-18"},
+    {"slug": "google-agentic-commerce/a2a-x402", "ls_remote": true, "indice": "SI", "veredicto": "VIGENTE", "estrellas": 574, "licencia": "Apache-2.0", "dueno": "Organization", "creado": "2025-06-10", "empujado": "2026-12-14"},
+    {"slug": "Merit-Systems/x402scan", "ls_remote": true, "indice": "SI", "veredicto": "VIGENTE", "estrellas": 409, "licencia": "NOASSERTION", "dueno": "Organization", "creado": "2025-09-23", "empujado": "2026-12-01", "licencia_nota": "SIN FICHERO DE LICENCIA: 404 en LICENSE, LICENSE.md, LICENSE.txt, COPYING, LICENCE y license sobre la rama por defecto (main). Control positivo: el mismo camino sobre x402-foundation/x402 devuelve 200 y 'Apache License Version 2.0'."},
+    {"slug": "x402-rs/x402-rs", "ls_remote": true, "indice": "SI", "veredicto": "VIGENTE", "estrellas": 295, "licencia": "Apache-2.0", "dueno": "Organization", "creado": "2025-05-08", "empujado": "2026-07-13"},
+    {"slug": "forter/trusted-agentic-commerce-protocol", "ls_remote": true, "indice": "SI", "veredicto": "VIGENTE", "estrellas": 180, "licencia": "MIT", "dueno": "Organization", "creado": "2025-08-21", "empujado": "2026-12-02", "mit_palabras_normalizadas": 168},
+    {"slug": "dabit3/x402-starter-kit", "ls_remote": true, "indice": "SI", "veredicto": "VIGENTE", "estrellas": 180, "licencia": "MIT", "dueno": "User", "creado": "2025-10-27", "empujado": "2026-03-02", "mit_palabras_normalizadas": 169},
+    {"slug": "vybenetwork/x402-client", "ls_remote": true, "indice": "SI", "veredicto": "VIGENTE", "estrellas": 152, "licencia": "MIT", "dueno": "Organization", "creado": "2026-05-11", "empujado": "2026-05-13", "mit_palabras_normalizadas": 169},
+    {"slug": "NVIDIA-AI-Blueprints/Retail-Agentic-Commerce", "ls_remote": true, "indice": "SI", "veredicto": "VIGENTE", "estrellas": 93, "licencia": "Apache-2.0", "dueno": "Organization", "creado": "2026-01-05", "empujado": "2026-12-16"},
+    {"slug": "bitrefill/awesome-agentic-payments", "ls_remote": true, "indice": "SI", "veredicto": "VIGENTE", "estrellas": 30, "licencia": "CC0-1.0", "dueno": "Organization", "creado": "2026-03-10", "empujado": "2026-12-14"}
+  ],
+  "nombres_caducados": [
+    {"slug": "coinbase/x402", "ls_remote": true, "indice": "NO", "veredicto": "NOMBRE_CADUCADO", "sha_que_devuelve_git": "0e6e8c55d86b4f14234fb6e49a4052074fb93e57", "nombre_vivo": "x402-foundation/x402", "por_que_importa": "Un solo instrumento (git ls-remote) lo habria publicado como VIVO. Es el caso exacto de §375."},
+    {"slug": "vendure-ecommerce/vendure", "ls_remote": true, "indice": "NO", "veredicto": "NOMBRE_CADUCADO", "por_que_importa": "Segundo caso en el MISMO pase. La patologia no es rara."}
+  ],
+  "controles_inventados": [
+    {"slug": "gmilano/repo-inventado-pase54-control", "ls_remote": false, "indice": "INDETERMINADO", "veredicto": "INEXISTENTE_O_INVISIBLE", "nota": "El indice devuelve HTTP 422, NO total_count=0. Es la QUINTA CELDA. La puerta del pase 53 acertaba aqui por accidente del manejo de errores, no por diseno."}
+  ],
+  "curl_si": {
+    "repo_inventado": ["HTTP/1.1 200 Connection Established", "HTTP/1.1 403 Forbidden"],
+    "repo_vivo": ["HTTP/1.1 200 Connection Established", "HTTP/1.1 403 Forbidden"],
+    "veredicto": "INUTIL: identico para un repo vivo y uno inventado. TERCER modo de fallo distinto observado en la flota para el mismo comando (retail 62: 403 uniforme; travel 80: 200 uniforme; technology 54: 200-tunel + 403 uniforme)."
+  },
+  "plataformas_verticales": [
+    {"slug": "juspay/hyperswitch", "estrellas": 47056, "licencia": "Apache-2.0", "lenguaje": "Rust", "empujado": "2026-12-19", "region_por_evidencia": "APAC"},
+    {"slug": "medusajs/medusa", "estrellas": 37768, "licencia": "NOASSERTION", "lenguaje": "TypeScript", "empujado": "2026-12-19", "licencia_nota": "MIT con EXCLUSION operativa: 'Except for the Enterprise Edition materials identified in ENTERPRISE-LICENSE.md... The Enterprise Edition materials are NOT licensed under the MIT License'. 214 palabras normalizadas frente a 168-169 del MIT limpio bajo ESTE normalizador."},
+    {"slug": "saleor/saleor", "estrellas": 23672, "licencia": "BSD-3-Clause", "lenguaje": "Python", "empujado": "2026-12-18"},
+    {"slug": "spree/spree", "estrellas": 15896, "licencia": "BSD-3-Clause", "lenguaje": "Ruby", "empujado": "2026-12-19"},
+    {"slug": "killbill/killbill", "estrellas": 5900, "licencia": "Apache-2.0", "lenguaje": "Java", "empujado": "2026-12-18"}
+  ],
+  "censos_in_name": {
+    "x402": 5968, "agentic commerce": 1357, "agent payment": 1391, "agentic payment": 318,
+    "ap2 mandate": 12, "agent payments protocol": 8, "payment mandate": 8, "cart mandate": 1,
+    "pix mcp": 223, "pix agent": 552, "pix pagamento": 117, "pix agentic": 10,
+    "pix agent payment": 0, "pagamento agentico": 1, "upi agentic": 5, "agentic upi": 5,
+    "model context protocol": 954, "agent authorization": 229
+  },
+  "minas_de_subcadena": {
+    "pix": "SUBCADENA DE 'pixel'. `pix mcp` = 223 y la cabeza por estrellas es 10/10 arte de pixeles (Pixelle-MCP 1.135*, pixel-mcp, Pixelorama-MCP, pixinsight-mcp, pixabay-mcp-server). Discriminador unico: co-ocurrencia con pagamento|bacen|qrcode|cob|psp.",
+    "upi": "SUBCADENA DE 'upiixia'. La cabeza de `upi agentic` es `JoahanMorales/upiixia-agentic-kit` (24*), que no es UPI.",
+    "visa": "SUBCADENA DE FLEXIONES VERBALES CASTELLANAS. En los *.md de esta KB: 71 crudo / 2 con limite de palabra; lo generan avisa(20), revisar(12), avisar(8), revisa(7), revisado(3), supervisa(2), revisao(2).",
+    "checkout": "29 apariciones en esta KB, 100 % en sentido git (--filter=blob:none --no-checkout), 0 en sentido pago."
+  }
+}

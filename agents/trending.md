@@ -4,6 +4,61 @@ region: Global
 updated: 2026-12-19
 ---
 
+## 2026-12-19 (pase 54) — **la capa agéntica del PAGO: 10 filas, 13.684★ en total, 90 % permisiva — y la cabecera del plano MIGRÓ de la empresa que la escribió a una fundación neutral**
+
+**El plano:** cómo un agente **liquida valor**. Opuesto exacto del pase 53 en el eje del organismo:
+allí sin organismo y sin obligación; aquí **redes de tarjetas + PSD2/PSR + PCI + bancos centrales**
+y **alta cerrada**. Es la celda que el pase 80 de `travel` dejó nominada.
+
+🥇🥇 **EL HALLAZGO DE LA SEMANA ES UN CAMBIO DE DUEÑO, NO UN REPO NUEVO.** `coinbase/x402` responde a
+`git ls-remote` con SHA válido (`0e6e8c55d86b…`) y **está FUERA del índice**: el nombre vivo es
+**`x402-foundation/x402` (6.877★, Apache-2.0, empujado 2026-12-18)**. El protocolo **no cambió de
+código: cambió de PROPIETARIO**, de la empresa que lo escribió a una **fundación neutral**.
+🔴 **Y eso REFUTA mi propio sobre**: `54-P2` predijo que la autoría se quedaría PRIVADA e
+**invertiría** la ley del pase 53 (`53-P5`: normaliza un consorcio, no un regulador). **No la
+invierte: la CONFIRMA.** Se cobra **FALLO en la mitad importante** y se escribe aquí arriba.
+
+| Repo | ★ | Licencia | Dueño | Empujado | Nota medida |
+|---|---|---|---|---|---|
+| [x402-foundation/x402](https://github.com/x402-foundation/x402) | 6.877 | Apache-2.0 | Organization | 2026-12-18 | Cabecera del plano. **Nombre anterior `coinbase/x402` = CADUCADO** |
+| [google-agentic-commerce/AP2](https://github.com/google-agentic-commerce/AP2) | 3.305 | Apache-2.0 | Organization | 2026-06-17 | Mandatos verificables de intención / carrito / pago |
+| [agentic-commerce-protocol/…](https://github.com/agentic-commerce-protocol/agentic-commerce-protocol) | 1.619 | Apache-2.0 | Organization | 2026-07-18 | ACP. **También bajo org NEUTRAL, no bajo su autor** |
+| [google-agentic-commerce/a2a-x402](https://github.com/google-agentic-commerce/a2a-x402) | 574 | Apache-2.0 | Organization | 2026-12-14 | Empalme pago ↔ A2A: **une este plano con el del pase 53** |
+| [Merit-Systems/x402scan](https://github.com/Merit-Systems/x402scan) | 409 | 🔴 NOASSERTION | Organization | 2026-12-01 | **Sin fichero de licencia en 6 nombres probados** |
+| [x402-rs/x402-rs](https://github.com/x402-rs/x402-rs) | 295 | Apache-2.0 | Organization | 2026-07-13 | Verificar/liquidar en Rust |
+| [forter/trusted-agentic-commerce-protocol](https://github.com/forter/trusted-agentic-commerce-protocol) | 180 | MIT | Organization | 2026-12-02 | 🥇 **Cuarta clase: CONFIANZA/FRAUDE** |
+| [dabit3/x402-starter-kit](https://github.com/dabit3/x402-starter-kit) | 180 | MIT | **User** | 2026-03-02 | Única fila de individuo en la cabeza |
+| [vybenetwork/x402-client](https://github.com/vybenetwork/x402-client) | 152 | MIT | Organization | 2026-05-13 | USDC por llamada + crédito prepago |
+| [NVIDIA-AI-Blueprints/Retail-Agentic-Commerce](https://github.com/NVIDIA-AI-Blueprints/Retail-Agentic-Commerce) | 93 | Apache-2.0 | Organization | 2026-12-16 | Referencia ACP + UCP |
+
+**Diez filas reales, y se dicen diez.** Suma **13.684★**. Permisivas **9/10 = 90 %**
+(Apache-2.0 6 · MIT 3). Dueños **9 `Organization` / 1 `User`**.
+
+🥇 **`54-P1` ACIERTA Y POR MUCHO: 6.877★ de cabeza contra los 608★ de la capa de delegación del
+pase 53 ⇒ ×11,3.** El canal **con** organismo y **con** obligación moviliza mucho más capital que el
+que no tiene ninguno de los dos. ⚠️ **Pero el denominador tiene una pega que se declara**: los
+`total_count` del pase 53 **reproducen exactos** (`agent authorization in:name` = **229**,
+`model context protocol in:name` = **954**, idénticos a `G53-6`) y la cabeza por repo **también**
+(`VibeTensor/attestix` = **608★** hoy, clavado), **pero los 93.010★ que el pase 53 atribuyó al
+transporte NO se reproducen desde la consulta que dejó anotada**: `model context protocol in:name`
+da hoy una cabeza de **425★**. ⇒ 📌 **El agregado de estrellas no lleva su consulta al lado, y por
+eso no se puede re-ejecutar. Nace la obligación 59.**
+
+🔴 **`54-P4` FALLA EN LATAM, que era mi apuesta contraria fuerte.** Predije «LATAM **no será cero**
+en este plano». **Lo es.** `pix agent payment` = **0**, `pagamento agentico` = **1**,
+`pix agentic` = **10 y es `pixel`**. Lo que LATAM **sí** tiene es el **riel**: `pix pagamento` = 117
+con cabeza genuina (`LuisSilvah/pagamento-pix` 15★, APIs de Mercado Pago, Banco Central), pero
+**techo 15★, 5 de 6 `NOASSERTION`, 6 de 6 `User`, y la mayoría empujada en 2024**. ⇒ **El riel
+existe y la capa agéntica sobre él no. El hallazgo del riel NO rescata la predicción.**
+
+🪤 **MINA NUEVA Y ES LA PEOR MEDIDA HASTA AHORA: `pix` ⊂ `pixel`.** `pix mcp` = **223** y la cabeza
+por estrellas es **10 de 10 arte de píxeles** — `ATH-MaaS/Pixelle-MCP` **1.135★**, `pixel-mcp`,
+`Pixelorama-MCP`, `pixinsight-mcp`, `pixabay-mcp-server`. **Cero son el riel brasileño.**
+Ni el límite de palabra ni la sensibilidad a caso la filtran. **Único discriminador: co-ocurrencia
+con `pagamento|bacen|qrcode|cob|psp`** — y con él el censo pasa a **117 filas genuinas**.
+⚠️ **Y `upi` repite la especie**: la cabeza de `upi agentic` es `upiixia-agentic-kit` (24★), que no
+es UPI; los `AgenticUPI` genuinos son **todos 0★, `User` y sin licencia**.
+
 ## 2026-12-19 (pase 53) — **la capa agéntica de la DELEGACIÓN: 10 filas, 1.139★ en total, 100 % permisiva y 153 veces más pequeña que el transporte que la lleva**
 
 🥇 **El hallazgo de la semana no es un repo: es que `git ls-remote` MIENTE por omisión.**

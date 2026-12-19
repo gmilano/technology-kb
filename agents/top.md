@@ -2602,3 +2602,57 @@ es decir **4,2× toda la capa agéntica de delegación junta (1.139★)**.
 resuelta y masificada; **la que de verdad le falta —probar la autoridad— tiene 608★ en su mejor
 fila y la mitad de sus artefactos lleva meses parado.** Eso no es un hueco de mercado teórico: es
 un hueco con repos nombrables y licencia permisiva sobre los que se puede construir hoy.
+
+## Pase 54 (2026-12-19) — el plano del **pago agéntico**: la capa EXISTE, es **11,3 veces mayor que la de delegación del pase 53**, y su repositorio cabecera **cambió de dueño sin cambiar de código**
+
+**Qué se midió.** El pase 53 midió *en nombre de quién* actúa un agente. Este mide **cómo liquida
+valor**. Es el **opuesto exacto en el eje del organismo**: allí no había organismo ni obligación;
+aquí hay redes de tarjetas, PSD2/PSR, PCI y bancos centrales, y además **alta cerrada** (nadie entra
+al riel sin licencia). Es la celda **población obligada GRANDE × ALTA CERRADA** que el pase 80 de
+`travel` nominó como la que faltaba de su patrón 91.
+
+🔑 **Todas las filas verificadas con la puerta de DOS INSTRUMENTOS** (`git ls-remote` + índice de
+`search/repositories`), **obligación 58**. Veredicto exigido para publicar: `VIGENTE`. **11 de 11
+VIGENTE**; los dos `NOMBRE_CADUCADO` que aparecieron se publican aparte, como trampa, **no como fila**.
+
+| Agente / pieza | Repo | Licencia | ★ | Dueño | Qué hace, medido |
+|---|---|---|---|---|---|
+| x402 | [x402-foundation/x402](https://github.com/x402-foundation/x402) | Apache-2.0 | 6.877 | Organization | Protocolo de pago sobre **HTTP 402**. Cabecera del plano entero. Empujado 2026-12-18 |
+| AP2 | [google-agentic-commerce/AP2](https://github.com/google-agentic-commerce/AP2) | Apache-2.0 | 3.305 | Organization | *Intent / Cart / Payment Mandates* como credenciales verificables: la **autorización**, no el transporte |
+| ACP | [agentic-commerce-protocol/agentic-commerce-protocol](https://github.com/agentic-commerce-protocol/agentic-commerce-protocol) | Apache-2.0 | 1.619 | Organization | Estándar abierto de interacción comprador–comercio. Creado 2025-09-29 |
+| A2A × x402 | [google-agentic-commerce/a2a-x402](https://github.com/google-agentic-commerce/a2a-x402) | Apache-2.0 | 574 | Organization | Extensión que mete pago en Agent-to-Agent: **el empalme entre los dos planos**. Empujado 2026-12-14 |
+| x402scan | [Merit-Systems/x402scan](https://github.com/Merit-Systems/x402scan) | 🔴 **NOASSERTION** | 409 | Organization | Explorador del ecosistema x402. ⚠️ **SIN FICHERO DE LICENCIA** — ver trampa abajo |
+| x402-rs | [x402-rs/x402-rs](https://github.com/x402-rs/x402-rs) | Apache-2.0 | 295 | Organization | Verificar, liquidar y monitorizar pagos 402 **en Rust**: el lado servidor del riel |
+| TACP | [forter/trusted-agentic-commerce-protocol](https://github.com/forter/trusted-agentic-commerce-protocol) | MIT | 180 | Organization | Autenticación y cifrado entre agente, comercio y proveedor. 🥇 **Es la CUARTA CLASE** (ver `54-P6`) |
+| x402 starter kit | [dabit3/x402-starter-kit](https://github.com/dabit3/x402-starter-kit) | MIT | 180 | **User** | Plantilla de arranque. **Única fila de la cabeza escrita por un individuo** |
+| x402-client | [vybenetwork/x402-client](https://github.com/vybenetwork/x402-client) | MIT | 152 | Organization | SDK cliente: USDC por llamada sobre HTTP + crédito prepago por WebSocket |
+| Retail ACP | [NVIDIA-AI-Blueprints/Retail-Agentic-Commerce](https://github.com/NVIDIA-AI-Blueprints/Retail-Agentic-Commerce) | Apache-2.0 | 93 | Organization | Implementación de referencia de **ACP + UCP**. Empujado 2026-12-16 |
+
+**Son diez filas reales y se dicen diez.** No hay relleno; la cabeza del plano **no llega a más**.
+
+### Lo que decide un encargo, y no está en la tabla
+
+- 🥇 **Licencias: 9 de 10 permisivas (90 %).** Apache-2.0 **6**, MIT **3**, NOASSERTION **1**.
+  **Ejecutado, no predicho** (prohibición vigente desde el pase 53 de `travel`).
+- 🥇 **Dueños: 9 `Organization` / 1 `User`.** El contraste importa: el plano de la **delegación**
+  (pase 53) y el de `icp-brasil` en `travel` 80 estaban dominados por `User` (**85 %** allí).
+  ⇒ 📌 **Donde hay población obligada y alta cerrada, escribe la ORGANIZACIÓN.**
+- **Edad del plano:** el repo más viejo es `x402` (**2025-02-21**). **El plano entero tiene 22 meses.**
+
+### ⚠️ Trampas medidas este pase — **ninguna es heredada**
+
+1. 🔴 **`coinbase/x402` está CADUCADO y `git ls-remote` lo da por VIVO.** Devuelve el SHA
+   `0e6e8c55d86b4f14234fb6e49a4052074fb93e57` y **no está en el índice**. El nombre vivo es
+   `x402-foundation/x402`. **Un curador con un solo instrumento lo publica como repo vigente.**
+2. 🔴 **`vendure-ecommerce/vendure` también está CADUCADO.** Segundo caso **en el mismo pase**:
+   la patología de §375 **no es rara**, y por eso la obligación 58 no es ceremonia.
+3. 🔴 **`Merit-Systems/x402scan` (409★) NO TIENE FICHERO DE LICENCIA.** Comprobados **seis** nombres
+   (`LICENSE`, `LICENSE.md`, `LICENSE.txt`, `COPYING`, `LICENCE`, `license`): **404 los seis**, sobre
+   la rama por defecto `main`. **Control positivo en el mismo camino**: `x402-foundation/x402/LICENSE`
+   devuelve **200** y «Apache License Version 2.0» ⇒ **el 404 no es artefacto de la ruta.**
+   ⚖️ **Sin fichero de licencia no hay concesión: todos los derechos reservados.** Es la especie de
+   `NOASSERTION` **más cara de las tres**, y está a 409★ en la cabeza de un plano de PAGOS.
+4. 🪤 **`agentic payment` y `agent payments protocol` devuelven una lista `awesome-` como fila #1
+   por estrellas** (`bitrefill/awesome-agentic-payments` 30★ CC0-1.0;
+   `tsubasakong/awesome-agent-payments-protocol` 16★ CC0-1.0). **§381 lo vio con `in:readme`; aquí
+   pasa con `in:name`** ⇒ en un plano joven, **la lista gana al artefacto en los DOS instrumentos**.

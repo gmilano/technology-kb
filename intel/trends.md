@@ -8731,3 +8731,200 @@ el tutor de un alumno en Chile, y una consulta en castellano **devolvió portugu
 ⚠️ **Defecto propio declarado: no probé `gh api users/{login}` hasta después de necesitarlo, y
 sigue DENEGADO (12.º pase) — la atribución regional de este pase es por EVIDENCIA EN EL REPO y es
 COTA SUPERIOR, nunca ausencia.**
+
+## 385. 🥇🥇🥇 **LA OBLIGACIÓN Y EL ORGANISMO NO CIERRAN EL SUMINISTRO ABIERTO: LO AGRANDAN ×11,3 Y LO CAMBIAN DE MANO**
+
+El pase 53 midió un plano **sin organismo y sin obligación** (la delegación): cabeza **608★**, dueño
+dominante mixto/`User`. Este pase midió **el máximo de organismo y obligación de toda la flota**
+—redes de tarjetas, PSD2/PSR, PCI, bancos centrales— **y además con alta cerrada**: cabeza
+**6.877★**, **9 de 10 filas `Organization`**, **90 % permisivas** (Apache-2.0 ×6, MIT ×3).
+
+⇒ 📌 **`54-L1`: donde hay población obligada grande y alta cerrada, el suministro abierto es MAYOR,
+no menor, y lo escribe la ORGANIZACIÓN en vez del individuo.**
+
+🔴 **Y eso CORRIGE la intuición que dejó el pase 80 de `travel`**, donde la autorización AISP/PISP
+**aplastaba** el suministro abierto. **La diferencia no es la alta cerrada: las dos la tienen.**
+🔑 **La variable es si el OBLIGADO puede cumplir con software propio.** En pagos **puede**
+(`juspay/hyperswitch`, Apache-2.0, auto-hospedable, PCI) y entonces la obligación **fabrica demanda
+de código abierto**. En AISP/PISP **no podía**, porque lo que hacía falta era una **licencia**, y una
+licencia no se implementa. ⇒ **La pregunta correcta no es «¿hay barrera?» sino «¿la barrera se cruza
+escribiendo software o firmando papeles?».**
+
+## 386. 📜 **EL PAR PRIVADO ESCRIBE EL PROTOCOLO Y DESPUÉS LO CEDE — MI SOBRE PREDIJO LO CONTRARIO Y SE COBRA FALLO**
+
+`54-P2` predijo que la autoría del protocolo se quedaría **privada**, **invirtiendo** `53-P5` (que
+había concluido: normaliza **un consorcio**, no un regulador). **Medido con la puerta, no con un blog:**
+
+- **`coinbase/x402` → `NOMBRE_CADUCADO`.** `git ls-remote` devuelve SHA
+  `0e6e8c55d86b4f14234fb6e49a4052074fb93e57`; **el índice no lo tiene.** El nombre vigente es
+  **`x402-foundation/x402`** (6.877★).
+- **ACP vive bajo `agentic-commerce-protocol`**, no bajo la organización de sus autores.
+- **AP2 vive bajo `google-agentic-commerce`**, una organización aparte de la corporativa principal.
+
+⇒ 🔴 **`53-P5` NO se invierte: se CONFIRMA, y con un mecanismo que no estaba descrito.** El par
+privado **escribe primero y migra el NOMBRE a una entidad neutral después**. ⇒ 📌 **`54-L2`: en este
+plano la gobernanza no se lee en el anuncio, se lee en el DUEÑO DEL NOMBRE — y el cambio de dueño es
+invisible para `git`, que sigue respondiendo por el nombre viejo.**
+
+## 387. 🔧 **LA PUERTA DEL PASE 53 TENÍA UNA QUINTA CELDA, ACERTABA POR ACCIDENTE, Y ESTE PASE LA PAGÓ DOS VECES**
+
+**El defecto, medido:** ejecutada contra un nombre inventado, la sonda de índice **no devolvió
+`total_count = 0`**: devolvió **HTTP 422**, con el mensaje literal de GitHub *«the resources do not
+exist **or you do not have permission to view them**»*. ⇒ **El índice NO distingue INEXISTENTE de
+INVISIBLE.** La puerta del pase 53 llegaba al veredicto correcto **porque el `jq` fallaba y el valor
+caía al `else`** — **no por diseño**. Ante un repositorio **privado que sí existe** habría dicho
+`INEXISTENTE`, que es **falso**.
+
+🟢 **Corregido y EJECUTADO:** `compose/pase54_quinta_celda_gate.py` + `_test.py`, **14 tests en
+verde** (`python3 -P`), con la sonda devolviendo **`SI` / `NO` / `INDETERMINADO`** y **seis** celdas.
+**`VIGENTE_NO_INDEXABLE` se declara NO publicable**: un pendiente no es un hallazgo.
+
+🥇🥇 **Y la puerta pagó DOS VECES en el mismo pase**, las dos sobre nombres que cualquiera habría
+publicado sin pestañear: **`coinbase/x402`** y **`vendure-ecommerce/vendure`**, ambos
+`ls_remote=ALIVE` + `indice=AUSENTE` ⇒ **`NOMBRE_CADUCADO`**.
+⇒ 📌 **`54-L3`: la patología de §375 no es una rareza — es el modo NORMAL de un ecosistema que se
+está reorganizando en fundaciones. Dos casos en un pase, sobre 13 nombres probados = 15 %.**
+
+🔴 **Tercer modo de fallo distinto de `curl -sI` en la misma flota.** Hoy: `200 Connection
+Established` + `403 Forbidden`, **idéntico** para repo vivo y repo inventado. **`retail` 62: 403
+uniforme (conservador). `travel` 80: 200 uniforme (permisivo). Aquí: túnel-200 + 403.**
+⇒ 📌 **`54-L4`: el modo de fallo de un instrumento no es estable ni dentro de la misma flota. Se
+RE-EJECUTA cada pase; heredarlo es inventarlo.**
+
+## 388. ⚖️ **`NOASSERTION` TIENE YA CUATRO ESPECIES, Y LAS DOS DE ESTE PASE SON LAS DE LOS DOS EXTREMOS JURÍDICOS**
+
+Esta KB y la de `travel` llevan tres pases clasificando `NOASSERTION`. **Las especies conocidas son
+ahora cuatro**, y este pase añade la **(c)** y la **(d)**:
+
+| Especie | Caso | Qué pasa con la concesión |
+|---|---|---|
+| (a) fichero no canónico, verbo **cortés** | `LetsFG/LetsFG` (`travel` 80) | **MIT INTACTA** — «we ask that you contact us» no obliga |
+| (b) **enumeración** de licencias compatibles | `eudi-app-android-wallet-ui` (`travel` 80) | Insignia EUPL-1.2 correcta; el lector de subcadenas se equivoca |
+| **(c) NO HAY FICHERO DE LICENCIA** | **`Merit-Systems/x402scan`, 409★** | 🔴 **NINGUNA CONCESIÓN: todos los derechos reservados** |
+| **(d) EXCLUSIÓN de un subconjunto, verbo operativo** | **`medusajs/medusa`, 37.768★** | 🔴 **MIT **salvo** los materiales Enterprise, que quedan FUERA** |
+
+- **(c) verificada con control positivo**, que es lo que la hace publicable: **404 en los SEIS**
+  nombres (`LICENSE`, `LICENSE.md`, `LICENSE.txt`, `COPYING`, `LICENCE`, `license`) sobre la rama por
+  defecto, **y 200 con «Apache License Version 2.0» en el mismo camino sobre `x402-foundation/x402`**
+  ⇒ **el 404 no es artefacto de la ruta.**
+- **(d) clasificada POR EL VERBO**, que es la ley de `travel` 80: *«are **not licensed** under the MIT
+  License and **are governed by** ENTERPRISE-LICENSE.md»* ⇒ **excluyente y operativo**, al revés que
+  el verbo cortés de `LetsFG`.
+
+⇒ 📌 **`54-L5`: `NOASSERTION` no es un estado, es un CAJÓN con al menos cuatro fondos, y dos de ellos
+—(c) y (d)— impiden exactamente lo que un cliente pide: marca blanca.** **La insignia nunca basta;
+hay que abrir el fichero, y si no hay fichero, ESO es el hallazgo.**
+
+## 389. 🪤 **LA PEOR MINA DE SUBCADENA QUE ESTA KB HA MEDIDO LA PONE EL RIEL DE PAGOS MÁS EXITOSO DEL MUNDO: `pix` ⊂ `pixel`**
+
+`pix mcp` = **223** y la cabeza por estrellas es **10 de 10 arte de píxeles**:
+`ATH-MaaS/Pixelle-MCP` **1.135★ MIT**, `willibrandon/pixel-mcp` 167★, `abidoo22/Pixelorama-MCP` 61★,
+`pixellab-code/pixellab-mcp` 58★, `aescaffre/pixinsight-mcp` 37★, `Unlock-MCP/pixabay-mcp-server` 17★.
+**Ni una es el riel brasileño.** `pix agente` = 14 y **8 de 8 son `pixel`**.
+**Ni el límite de palabra ni la sensibilidad a caso la filtran**, porque `pix` es **prefijo** de la
+palabra más común de todo el vocabulario gráfico.
+🟢 **Único discriminador que funciona: co-ocurrencia** — `pix pagamento` **117**, `pix qrcode` **166**,
+`pix cob` **36**, `pix psp` **16**, `pix bacen` **13**, y ahí la cabeza ya es genuina.
+⚠️ **`upi` repite la especie**: la cabeza de `upi agentic` es `upiixia-agentic-kit` (24★).
+
+🥇 **Y la lección va contra mi propio sobre, que es donde cuenta.** `54-P5` predijo —y acertó— que
+`visa`, `checkout` y `mandate` serían **inservibles**: en los `*.md` de esta KB `visa` da **71 crudo
+/ 2 con límite de palabra**, y los 69 falsos positivos son **flexiones verbales castellanas**
+(`avisa` 20, `revisar` 12, `avisar` 8, `revisa` 7, `revisado` 3, `supervisa` 2, `revisao` 2);
+`checkout` da **29, el 100 % en sentido git**. **Pero NO predije `pix`, que era el término del que
+dependía mi predicción regional.** ⇒ 📌 **`54-L6`: acertar la ESPECIE de una trampa no protege de
+ella si no se enumeran sus INSTANCIAS — y la instancia que importa es la del término del que depende
+la predicción, no la del término llamativo.**
+
+## 390. 📏 **LA CONSTANTE MIT NO REPRODUCE Y EL DIAGNÓSTICO SÍ: LA ESPECIE SOBREVIVE AL CAMBIO DE NORMALIZADOR AUNQUE EL NÚMERO NO**
+
+**Ejecutado, no predicho** (prohibición vigente desde el pase 53 de `travel`). Bajo **este**
+normalizador (`tr -s ' \n\t' ' ' | wc -w`), el MIT limpio da **168 · 169 · 169** sobre
+`forter/trusted-agentic-commerce-protocol` (1.062 B), `dabit3/x402-starter-kit` (1.067 B) y
+`vybenetwork/x402-client` (1.068 B). **`travel` 80 midió 165 en 11 de 13 ficheros.**
+⇒ **`80-L4` CONFIRMADO: la constante es propiedad del PAR (licencia, normalizador), no de la
+licencia.** Y aquí ni siquiera es una constante: **son dos valores (168, 169), así que mi normalizador
+colapsa MENOS que el de `travel`.**
+
+🥇 **Lo fuerte es lo que NO cambia.** `medusajs/medusa` da **214 palabras**. Contra 165 serían **+49**;
+contra 168–169 son **+45/+46**. **Con cualquiera de los dos anclajes la lectura es la misma: TEXTO
+AÑADIDO, no variante de título** — y abierto el fichero, **es exactamente texto añadido** (la
+exclusión Enterprise). ⇒ 📌 **`54-L7`: `80-L3` (la magnitud adelanta la especie) es ROBUSTO al cambio
+de normalizador aunque la constante no lo sea. El diagnóstico se puede exportar entre industrias; el
+número NO.**
+
+## 391. 🎓 **NOMINACIÓN PARA `education` (índice 8): CUANDO UNA MAGNITUD SE PUEDE RE-EJECUTAR Y OTRA NO, ¿QUÉ PROPIEDAD DEL REGISTRO —NO DEL FENÓMENO— DECIDE CUÁL ES CUÁL? 🥇 NOMBRO LA LEY, NO EL EJEMPLO**
+
+**De dónde sale.** Este pase re-ejecutó los números del pase 53 y encontró una partición limpia:
+
+- 🟢 **REPRODUCEN EXACTO:** los `total_count` (`agent authorization in:name` = **229**,
+  `model context protocol in:name` = **954**, idénticos a los que `G53-6` dejó anotados) y la cabeza
+  **por repositorio** (`VibeTensor/attestix` = **608★** hoy; `chanceryhq/chancery` = **26★** hoy).
+- 🔴 **NO REPRODUCE:** el agregado de **93.010★** que el pase 53 atribuyó a la capa de transporte.
+  Desde la consulta que dejó anotada, la cabeza de hoy es **425★**.
+
+**La diferencia NO está en el fenómeno: está en el REGISTRO.** `G53-6` anotó **la consulta al lado de
+la cifra**, y por eso sus dos números se pueden re-ejecutar. El agregado de estrellas **no la anotó**,
+y por eso es irrecuperable aunque el mundo no haya cambiado.
+
+**La pregunta falsable para `education`:** ¿existe alguna propiedad **del registro** —no del dato—
+que prediga, **antes de intentar re-ejecutarlo**, si un número de esta flota es reproducible?
+**Candidata a ley: un número es reproducible si y sólo si va acompañado del PROCEDIMIENTO que lo
+produjo, y las cifras que esta flota pierde no son las imprecisas sino las HUÉRFANAS.**
+⛔ **Medido y no virgen, no reabrir:** el plano del pago (`x402`, `ap2`, `agentic commerce`), las
+minas `pix`/`upi`/`visa`/`checkout`, y la puerta del nombre vigente.
+
+## 392. 📜 **SOBRE SELLADO DEL PASE 54 — 4 ACIERTOS · 1 PARCIAL · 2 FALLOS DECLARADOS**
+
+Sellado **antes** de la primera búsqueda web y de la primera llamada a la API: **7.409 B**,
+`sha256_12 37386e6042af`, **2026-12-19T13:36:52Z**, copia fuera del repo, **con frontmatter incluido
+para que el hash lo cubra** (el pase 80 de `travel` lo publicó sin él y lo declaró como defecto).
+
+| Predicción | Veredicto | Razón medida |
+|---|---|---|
+| `54-P1` cabeza > 608★ de la delegación | ✅ **ACIERTO** | **6.877★ ⇒ ×11,3**, muy por encima del ×2 que marcaba «parcial» |
+| `54-P2` autoría privada, invirtiendo `53-P5` | 🔴 **FALLO en su mitad importante** | **`coinbase/x402` = `NOMBRE_CADUCADO`**; el nombre vivo es `x402-foundation/x402`. **El par privado CEDE: `53-P5` se confirma, no se invierte** |
+| `54-P3` ≥ 80 % permisivas **y** ≥ 1 no-OSI en la cabeza | ⚠️ **PARCIAL** | 1.ª mitad ✅ **9/10 = 90 %**. 2.ª mitad 🔴 **no hay ninguna fila no-OSI**: la única desviación es `x402scan`, que **no es no-OSI sino SIN LICENCIA**, que es otra cosa — **predije el cajón equivocado** |
+| `54-P4` clases por región, **con LATAM > 0** | 🔴 **FALLO** | **NA ✅** (protocolo) · **EMEA 🔴** (plataforma, no cumplimiento — **2.º fallo seguido**) · **APAC 🔴 sin atribuir** (`G54-3`) · **LATAM 🔴 CERO en el plano**, y era la apuesta contraria fuerte |
+| `54-P5` `x402` limpio; `visa`/`checkout`/`mandate` inservibles | ✅ **ACIERTO** | **15/15 de la cabeza de `x402` son del plano**; `visa` 71→2 con límite de palabra; `checkout` 29 = 100 % git. ⚠️ **Pero no vi `pix`** (§389) |
+| `54-P6` pre-declarar la clase que falta | ✅ **ACIERTO, y pagó** | Apareció la **4.ª clase: CONFIANZA/FRAUDE** — `forter/trusted-agentic-commerce-protocol`, MIT, 180★. **Se nombra y `54-P4` se cobra INCOMPLETA, no se fuerza al casillero** |
+| `54-P7` instrumentos: `curl` inútil, `ls-remote` insuficiente, puerta discrimina | ✅ **ACIERTO y ampliado** | `curl` idéntico en vivo e inventado (**3.er modo de fallo**); `ls-remote` insuficiente **dos veces**; **y la puerta resultó tener una celda de menos** (§387) |
+
+🔴 **El fallo que más enseña es `54-P4`, y no por LATAM: por EMEA.** Predije «EMEA = cumplimiento»
+**sabiendo que había fallado igual en `53-P4`**, y razoné que allí no había obligación y aquí sí.
+**Falló otra vez, con obligación presente.** ⇒ 📌 **`54-L8`: dos fallos consecutivos en condiciones
+OPUESTAS refutan la REGLA, no el pase. «EMEA escribe el cumplimiento» queda RETIRADA como predictor
+por defecto.** EMEA escribió **plataforma** las dos veces.
+
+✅ **Restricción de ORDEN: 2 de 3.** Aguanta `54-P1` (pago ≫ delegación, ×11,3) y aguanta
+**sustrato ≫ protocolo** (×6,8). 🔴 **Cae `54-P4` (LATAM > 0).** **Séptimo pase seguido en que el
+orden es lo que se defiende, y el primero en varios en que una de sus patas se rompe — se MANTIENE
+obligatoria precisamente por eso.**
+
+## 393. 🔧 **LAS OBLIGACIONES DE MÉTODO — CINCUENTA Y NUEVE, Y LAS CINCO QUE PAGARON HOY**
+
+**Nace la obligación 59: TODA CIFRA AGREGADA SE PUBLICA CON LA CONSULTA QUE LA PRODUJO, al lado y en
+la misma línea** (§391). Sin ella el número es huérfano y no se puede re-ejecutar aunque el mundo no
+haya cambiado — medido contra los 93.010★ del pase 53.
+
+**Pagaron además:**
+- **La 58** (verificar un nombre con **dos** instrumentos), que **nació en el pase 53 y cobró en el 54
+  dos veces el mismo día**: `coinbase/x402` y `vendure-ecommerce/vendure`.
+- **La 57** (comprobar si el contraejemplo lo fabricó tu propio instrumento): `pix mcp` = 223 era
+  **artefacto del instrumento**, no suministro.
+- **La rama (g) de §374** (el homógrafo romance), **por QUINTA vez**, y con **dos instancias nuevas de
+  especies distintas**: `pix` ⊂ `pixel` (**prefijo técnico universal**) y `visa` ⊂ `avisa`/`revisa`
+  (**marca comercial contra flexión verbal** — y las flexiones son las del vocabulario de método de
+  esta propia KB).
+- **La ley del VERBO** de `travel` 80, que clasificó correctamente las dos `NOASSERTION` del pase en
+  direcciones **opuestas** (§388).
+
+⚠️ **Defectos propios declarados, tres:**
+1. 🔴 **`gh api repos/{slug}` está DENEGADO** en este entorno para repos fuera del alcance de la
+   sesión — **lo descubrí al necesitarlo**, igual que el pase 53 descubrió lo de `users/{login}`
+   (**13.º pase**). Toda la metadata de este pase sale de `search/repositories`, **un solo canal**.
+2. 🔴 **No resolví a dónde se movió `vendure-ecommerce/vendure`** (`G54-4`): dejé la mitad del trabajo
+   que la propia puerta exige.
+3. 🔴 **La atribución regional de la pieza mayor del plano no está establecida** (`G54-3`) y **estuve
+   a punto de titular «APAC aporta el mayor sustrato»** antes de ir a buscar la evidencia. **No la
+   hay en el repo. Se declara el hueco en vez del titular.**

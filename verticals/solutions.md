@@ -1985,3 +1985,42 @@ agente» y no «el IdP» audita **el lado limpio**.
 
 📌 **Dos de seis etiquetas de blog estaban mal (33 %).** Ninguna licencia de esta KB se toma de un
 listado; **todas salen de `search/repositories` o de los bytes del fichero.**
+
+## Pase 54 (2026-12-19) — plataformas reales del **pago agéntico**: lo que ya opera un equipo, y **cuál de ellas le puede recortar la concesión por debajo**
+
+**Criterio de esta sección, como en los pases anteriores:** no listo protocolos, listo **sistemas que
+un equipo ya opera en producción** y a los que se les puede poner una capa agéntica encima.
+Todas verificadas `VIGENTE` con la puerta de dos instrumentos.
+
+| Plataforma | Repo | Licencia | ★ | Qué es, y qué escalón ocupa |
+|---|---|---|---|---|
+| **Hyperswitch** | [juspay/hyperswitch](https://github.com/juspay/hyperswitch) | **Apache-2.0** | 47.056 | 🥇 **La recomendación por defecto.** Pasarela componible en Rust, **PCI**, SaaS **o auto-hospedada**: es la que te deja quedarte del lado de dentro del riel cerrado |
+| **Kill Bill** | [killbill/killbill](https://github.com/killbill/killbill) | **Apache-2.0** | 5.900 | Facturación por suscripción y pagos en Java. **El cobro recurrente, que ningún protocolo agéntico cubre** |
+| **Saleor** | [saleor/saleor](https://github.com/saleor/saleor) | **BSD-3-Clause** | 23.672 | Comercio *headless* en Python. Permisiva limpia, API primero |
+| **Spree** | [spree/spree](https://github.com/spree/spree) | **BSD-3-Clause** | 15.896 | DTC / B2B / *marketplace* en Ruby, con SDK TypeScript |
+| **Medusa** | [medusajs/medusa](https://github.com/medusajs/medusa) | 🔴 **NOASSERTION** | 37.768 | Se anuncia literalmente **«for agents»** y es la más tentadora. ⚠️ **Léase la exclusión antes de proponerla** |
+
+**Cinco plataformas reales y se dicen cinco.**
+
+### ⚠️ Lo que no conviene tomar sin leer — **medido este pase**
+
+🔴 **Medusa es la trampa comercial del plano, precisamente porque es la que mejor se vende.** Su
+descripción dice *«the world's most flexible commerce platform **for agents** and developers»*, y su
+fichero de licencia dice que **los materiales de Enterprise Edition NO están bajo MIT** y se rigen
+por `ENTERPRISE-LICENSE.md` «and, where applicable, a separate commercial agreement with MedusaJS,
+Inc.». **El verbo es excluyente y operativo** (`are not licensed` / `are governed by`), no una
+petición cortés ⇒ **hay un subconjunto del repositorio fuera de la concesión abierta.**
+📌 **Para un encargo:** se puede usar, **pero hay que enumerar qué ficheros son «Enterprise» antes de
+comprometer una entrega**, y no se puede prometer marca blanca sobre esa parte.
+
+🔴 **`vendure-ecommerce/vendure` NO está en la tabla**, aunque es una plataforma real y conocida del
+sector: la puerta la marca **`NOMBRE_CADUCADO`** (viva por `git ls-remote`, **ausente del índice**).
+⇒ **No se publica un nombre que la puerta no aprueba.** Si un cliente la pide, **primero se localiza
+su nombre vigente**, que este pase no resolvió y se declara como pendiente.
+
+### Cómo se le pone la capa agéntica encima — **la combinación concreta**
+
+**Hyperswitch (Apache-2.0, PCI, auto-hospedada) + AP2 (mandatos verificables) + x402 (liquidación
+sobre HTTP 402) + TACP de Forter (confianza agente↔comercio).** Las cuatro son permisivas y ninguna
+obliga a abrir el código del cliente. **Es la única ruta medida de este pase que no toca un
+`NOASSERTION` en ningún escalón.** Receta detallada en `compose/patterns.md` (Receta 126).

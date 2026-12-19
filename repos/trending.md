@@ -4,6 +4,71 @@ region: Global
 updated: 2026-12-19
 ---
 
+## 2026-12-19 (pase 54) — **el censo del plano da 5.968 bajo un token alfanumérico y la cabeza es 100 % limpia: por primera vez en varios pases el INSTRUMENTO NO ES EL HALLAZGO… salvo en LATAM, donde lo es del todo**
+
+**Censos `in:name`, ejecutados hoy** (no heredados):
+
+| Consulta | `total_count` | Cabeza por ★ | ¿Limpio? |
+|---|---|---|---|
+| `x402` | **5.968** | 6.877★ `x402-foundation/x402` | ✅ **15/15 de la cabeza son del plano** |
+| `agent payment` | **1.391** | — | mezcla |
+| `agentic commerce` | **1.357** | 3.305★ `google-agentic-commerce/AP2` | ✅ cabeza limpia |
+| `agentic payment` | **318** | 30★ `bitrefill/awesome-agentic-payments` | 🪤 **la #1 es una lista** |
+| `ap2 mandate` | **12** | — | ruido |
+| `agent payments protocol` | **8** | 16★ `tsubasakong/awesome-…` | 🪤 **la #1 es una lista** |
+| `payment mandate` | **8** | — | ruido |
+| `cart mandate` | **1** | — | — |
+
+🥇 **`54-P5` ACIERTA: el token alfanumérico es el instrumento limpio del plano.** `x402` da 5.968 y
+**las quince primeras filas por estrellas son todas x402 de verdad**. Frente a eso, **el NOMBRE del
+plano en prosa** (`agentic payment`, 318) devuelve **una lista `awesome-` como fila #1**.
+⇒ 📌 **En un plano de 22 meses, el token resiste y la prosa no.** Es el reverso exacto de la mina de
+`qwac` en `travel` 80, donde el token **colisionaba** con una onomatopeya: **un token sólo es limpio
+si no es palabra en ninguna lengua ni subcadena de una.** `x402` cumple; `pix` y `upi` no.
+
+🔴 **FACTOR 229× ENTRE EL TOKEN Y EL NOMBRE DEL PLANO.** Cabeza de `x402` = **6.877★**; cabeza de
+`agentic payment` = **30★**. **Las dos cifras son ciertas y miden cosas distintas**: la primera es el
+protocolo, la segunda es cómo la gente nombra la categoría. **Quien censa por el nombre de la
+categoría no ve el plano.** Reproduce lo que el pase 50 vio con el pasaporte digital de producto
+(nombre del plano 243 repos / 6★ de techo frente al vocabulario, con intersección cero).
+
+🪤 **LA MINA DEL PASE, Y ES LA PEOR QUE ESTA KB HA MEDIDO: `pix` ⊂ `pixel`.**
+`pix mcp` = **223**. Cabeza por estrellas, **10 de 10 arte de píxeles**: `ATH-MaaS/Pixelle-MCP`
+**1.135★ MIT**, `willibrandon/pixel-mcp` 167★, `abidoo22/Pixelorama-MCP` 61★,
+`pixellab-code/pixellab-mcp` 58★, `aescaffre/pixinsight-mcp` 37★, `Unlock-MCP/pixabay-mcp-server`
+17★… **Ni una sola es el riel brasileño.** `pix agente` = 14 y **8 de 8 son `pixel`** otra vez
+(`AgentesPixel`, `agente-pixel`, `Pixel_2048_AgentesGoogle`).
+**Ni el límite de palabra ni el caso la filtran.** 🟢 **Discriminador que SÍ funciona: co-ocurrencia**
+— `pix pagamento` **117**, `pix qrcode` **166**, `pix cob` **36**, `pix psp` **16**, `pix bacen` **13**,
+y ahí la cabeza ya es genuina.
+⚠️ **`upi` repite la especie en APAC**: cabeza de `upi agentic` = `JoahanMorales/upiixia-agentic-kit`
+(24★), **`upi` ⊂ `upiixia`**; los `AgenticUPI` reales son **0★ todos**.
+
+🔴 **EL INSTRUMENTO QUE FALLA ESTA SEMANA ES EL MISMO QUE ESTA KB LLEVA DOS PASES ARREGLANDO, Y LE
+FALTABA UNA CELDA.** La puerta del pase 53 modela un 2×2. Ejecutada hoy contra un nombre inventado,
+la sonda de índice **no devolvió `total_count = 0`: devolvió HTTP 422**, y el mensaje de GitHub dice
+literalmente *«the resources do not exist **or you do not have permission to view them**»*.
+⇒ **El índice no distingue INEXISTENTE de INVISIBLE.** La puerta del 53 acertó **por accidente del
+manejo de errores** (el `jq` fallaba y caía al `else`), **no por diseño**: ante un repo **privado que
+sí existe** habría dicho `INEXISTENTE`, que es falso.
+🟢 **Corregido y ejecutado en este pase:** `compose/pase54_quinta_celda_gate.py`, **14 tests en
+verde**, con la sonda de índice devolviendo **SI / NO / INDETERMINADO** en vez de un booleano, y
+**`VIGENTE_NO_INDEXABLE` declarado NO publicable** (un pendiente no es un hallazgo).
+
+🥇🥇 **Y la puerta PAGÓ DOS VECES en el mismo pase, las dos sobre nombres que cualquiera habría
+publicado:**
+- **`coinbase/x402`** → `ls_remote` **VIVO** (SHA `0e6e8c55d86b4f14234fb6e49a4052074fb93e57`) +
+  índice **AUSENTE** ⇒ **`NOMBRE_CADUCADO`**. El nombre vivo es `x402-foundation/x402`.
+- **`vendure-ecommerce/vendure`** → mismo patrón ⇒ **`NOMBRE_CADUCADO`**.
+⇒ 📌 **Dos en un pase. La patología de §375 no es una rareza; es el modo normal de un ecosistema que
+se está reorganizando en fundaciones.**
+
+🔴 **`curl -sI` INÚTIL POR TERCERA VEZ Y CON UN TERCER MODO DE FALLO DISTINTO.** Hoy devuelve
+`HTTP/1.1 200 Connection Established` seguido de `HTTP/1.1 403 Forbidden` **idéntico** para el repo
+vivo y para el inventado. **`retail` 62 midió 403 uniforme (conservador); `travel` 80 midió 200
+uniforme (permisivo); aquí es túnel-200 + 403.** ⇒ 📌 **El modo de fallo de un instrumento no es
+estable ni dentro de la misma flota: hay que RE-EJECUTARLO cada pase, nunca heredarlo.**
+
 ## 2026-12-19 (pase 53) — **el censo del plano da 229 y la cabeza real son 10 filas: el instrumento que falla esta semana no es el buscador, es el VERIFICADOR que esta KB llevaba 2 pases recomendando**
 
 **Censo por nombre, ejecutado:** `agent authorization in:name` **229** · `agent delegation in:name`
