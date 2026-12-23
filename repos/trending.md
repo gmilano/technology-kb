@@ -1,8 +1,67 @@
 ---
 industry: technology
 region: Global
-updated: 2026-12-19
+updated: 2026-12-23
 ---
+
+## 2026-12-23 (pase 63) — **`ls-remote` dice ✅ sobre un repositorio que la API dice que NO EXISTE, y la API tiene razón: 30 pases de esta KB han usado el oráculo equivocado**
+
+🥇🥇🥇 **EL HALLAZGO MÁS CARO DEL PASE, Y ES SOBRE EL INSTRUMENTO DE ESTA KB, NO SOBRE EL MUNDO.**
+
+Buscando el documento canónico de `AGENTS.md` medí `openai/agents.md` y obtuve esto:
+
+| Canal | Respuesta sobre `openai/agents.md` |
+|---|---|
+| `git ls-remote https://github.com/openai/agents.md HEAD` | ✅ **`d001185d79…`** |
+| `GET /search/code?q=repo:openai/agents.md <término>` | **0**, en silencio, sin error |
+| `GET /search/repositories?q=repo:openai/agents.md` | 🔴 **HTTP 422** — «the resources do not exist» |
+| `GET https://github.com/openai/agents.md/info/refs?service=git-upload-pack` | **200, sin redirección** |
+
+**Mi primera hipótesis fue el punto en el nombre y ERA FALSA:** `socketio/socket.io` responde
+`search/code`=304 y `search/repos`=1 sin problema. Control limpio ⇒ el punto no es la causa.
+**La causa real:** el proyecto fue **TRANSFERIDO** de `openai` a la organización `agentsmd`.
+`agentsmd/agents.md` da **HEAD `d001185d79…` — EL MISMO SHA**, 26.183★, **MIT**, no es un fork.
+
+🔑 **La lección, y es de método, no de este repo:** **`git ls-remote` resuelve la ruta VIEJA de un
+repositorio transferido sin emitir NI UNA redirección a nivel git.** Por tanto **un `ls-remote` que
+responde NO prueba que la ruta sea la casa actual del proyecto — sólo prueba que resuelve.**
+🔴 **Esta KB lleva ~30 pases usando `ls-remote` como su oráculo de existencia y publicando
+«✅ VERIFICADO VIVO» con él.** Cada una de esas filas puede estar apuntando a un dueño obsoleto,
+y **el canal que lo detecta es justamente el que esta KB trata como poco fiable** (`search/repositories`,
+que aquí «miente» diciendo que no existe y **acierta** diciendo que ese nombre ya no es el suyo).
+
+✅ **GATE NUEVO, ESCRITO Y CORRIDO EN ESTE MISMO PASE:** las 22 rutas de este censo se pasaron por
+**los DOS canales**; **22/22 concuerdan**, y el **control positivo del gate (`openai/agents.md`)
+dispara correctamente**. Sin ese control el gate no valdría nada.
+
+🔴 **Y confirma el defecto de `path:` del pase 62 por tercera vía:**
+`repo:modelcontextprotocol/modelcontextprotocol path:specification` → **0**, mientras
+`…filename:index.mdx` → **31** y `…extension:mdx` → **362** sobre el mismo repo. **`path:` con un
+nombre de directorio suelto no es una consulta: es un cero.**
+
+### Censo del pase (22 rutas, dos canales, 4 controles negativos muertos)
+**Vivos y confirmados por ambos canales:** `agentsmd/agents.md` (26.183★, MIT),
+`modelcontextprotocol/modelcontextprotocol` (9.988★, `NOASSERTION`),
+`google/robotstxt` (3.482★, Apache-2.0), `AnswerDotAI/llms-txt` (2.749★, Apache-2.0),
+`securitytxt/security-txt` (1.892★, `NOASSERTION`), `composer/spdx-licenses` (1.384★, MIT),
+`editorconfig-checker/editorconfig-checker` (665★, MIT),
+`citation-file-format/citation-file-format` (571★, CC-BY-4.0), `codemeta/codemeta` (357★, Apache-2.0),
+`sbom-tool/sbom-tools` (279★, MIT, push **hoy**), `seomoz/reppy` (196★, MIT, **parado desde 2024-01**),
+`samclarke/robots-parser` (170★, MIT), `citation-file-format/cffconvert` (143★, Apache-2.0),
+`jimsmart/grobotstxt` (115★, Apache-2.0, **parado desde 2022**), `editorconfig/specification` (101★, BSD-2-Clause),
+`editorconfig-checker/editorconfig-checker.python` (56★, **`NOASSERTION`**),
+`jdillard/sphinx-llms-txt` (36★, MIT), `NyxFoundation/docs2formalspec` (20★, MIT),
+`dieghernan/cff-validator` (14★, MIT), `awslabs/j2119` (11★, Apache-2.0, **parado**),
+`spaze/security-txt` (8★, MIT), `wmfs/j2119` (**1★**, MIT, **vivo**).
+**Controles negativos muertos 4/4:** `agentsmd/agents-md`, `google/robots-txt`,
+`citation-file-format/cff-convert`, `editorconfig/spec`.
+
+🔴 **ESPECIE DE CONTAMINACIÓN DE `retail` 63 (`63-R4`, el repositorio-volcado) REPRODUCIDA AQUÍ, FUERA
+DE SU INDUSTRIA:** `jettbrains/-L-` (**180★**) apareció en DOS censos distintos de este pase
+(`conformance test suite specification` y `normative`) y **no es software: es el «W3C Strategic
+Highlights» de septiembre de 2019 volcado en un repositorio.** Un texto largo contiene casi
+cualquier frase moderadamente común, y los volcados acumulan estrellas. **Primera confirmación
+fuera de muestra de `63-R4`, y la predijo otra industria.**
 
 ## 2026-12-19 (pase 62) — **`filename:AGENTS.md` da 1.421.312 y `path:AGENTS.md` da 150: factor 9.475× entre dos consultas que parecen la MISMA pregunta — y mi propio sobre sellado eligió la mala**
 

@@ -1,7 +1,7 @@
 ---
 industry: technology
 region: Global
-updated: 2026-12-19
+updated: 2026-12-23
 ---
 
 # 🏗️ Repos fundacionales — Technology
@@ -4163,3 +4163,53 @@ la capa de HERRAMIENTA sí la tienen y todas son permisivas.** ⇒ **La patolog�
 plano está en las COLECCIONES, no en los programas.** Para Globant eso es una buena noticia con
 filo: **se puede construir sobre las herramientas, y NO se puede reutilizar el contenido de las
 colecciones** — que es justo lo que un consultor tendería a copiar en una plantilla de cliente.
+
+## Pase 63 (2026-12-23) — **el sustrato de la densidad normativa: 8 documentos canónicos medidos palabra por palabra, y DOS de los ocho tienen un `LICENSE` QUE NO ES UNA LICENCIA**
+
+> **Qué es este censo:** los documentos canónicos de ocho planos que esta KB ya midió, con su
+> **densidad normativa contada en código** (`grep -ow 'MUST'`, mayúsculas, palabra completa — sin
+> `-i`, para no contar `must` en prosa) frente a la **adopción de su artefacto**
+> (`search/code`, `filename:`, pre-registrada en el sobre). **Los dos textos RFC se tomaron de DOS
+> espejos independientes de GitHub y se comprobó que son BYTE-IDÉNTICOS** (`rfc-editor.org`,
+> `ietf.org` y `datatracker.ietf.org` están **bloqueados por la política de red de esta sesión**,
+> así que no hay fuente primaria directa y se dice).
+
+| Documento canónico | Repo | ★ | Licencia **leída del fichero** | `MUST` | Palabras | Artefacto | Adopción (`filename:`) |
+|---|---|---|---|---|---|---|---|
+| MCP, revisión `2026-07-28` | https://github.com/modelcontextprotocol/modelcontextprotocol | 9988 | 🔴 **NO ES UNA CONCESIÓN** — aviso de transición (ver abajo) | **437** | 75.206 | `mcp.json` + `.mcp.json` | 287.744 + 109.312 |
+| RFC 9116 (`security.txt`) | https://github.com/securitytxt/security-txt | 1892 | 🔴 **NO ES UNA CONCESIÓN** — 270 B por referencia (ver abajo) | **41** | 5.639 | `security.txt` | 37.632 |
+| RFC 9309 (`robots.txt`) | https://github.com/google/robotstxt | 3482 | Apache-2.0 | **23** | 2.964 | `robots.txt` | 1.095.680 |
+| EditorConfig specification | https://github.com/editorconfig/specification | 101 | BSD-2-Clause | **2** | 2.747 | `.editorconfig` | 2.699.264 |
+| Citation File Format (guía de esquema) | https://github.com/citation-file-format/citation-file-format | 571 | CC-BY-4.0 | **0** | 10.487 | `CITATION.cff` | 135.680 |
+| CodeMeta | https://github.com/codemeta/codemeta | 357 | Apache-2.0 | **0** | 790 | `codemeta.json` | 5.048 |
+| llms.txt | https://github.com/AnswerDotAI/llms-txt | 2749 | Apache-2.0 | **0** | 1.896 | `llms.txt` | 238.592 |
+| AGENTS.md | https://github.com/agentsmd/agents.md | 26183 | **MIT** | **0** | **323** | `AGENTS.md` | **1.460.224** |
+
+**Las 8 filas existen por `ls-remote` Y están confirmadas por `search/repositories`** (los dos
+canales, por la razón de `63-R1`). **Controles negativos muertos 4/4:** `agentsmd/agents-md`,
+`google/robots-txt`, `citation-file-format/cff-convert`, `editorconfig/spec`.
+
+### 🔴 Los dos `LICENSE` que no conceden nada — y los dos `NOASSERTION` de la API son CORRECTOS
+
+**1. `modelcontextprotocol` — UN FICHERO, TRES LICENCIAS, Y LA DEL FICHERO CONCRETO NO ESTÁ EN EL
+ÁRBOL.** Su `LICENSE` (12.227 B) es un **aviso de transición**, no una concesión. Literal: el
+proyecto pasa de MIT a Apache-2.0; el código y las **especificaciones** nuevas son Apache-2.0; la
+**documentación que no sea especificación** es CC-BY-4.0; y **las aportaciones cuyos autores no han
+dado permiso de relicencia SIGUEN SIENDO MIT**. ⇒ **La licencia de una frase `MUST` concreta del
+spec depende de QUIÉN la escribió y de si ha consentido — dato que NO está en el repositorio.**
+Su `package.json` dice `"license": "SEE LICENSE IN LICENSE"`, que es **por qué** la API reporta
+`NOASSERTION`. **La API acierta.** Para Globant: **este spec no se puede vendorizar bajo una sola
+licencia**, y ningún escáner lo dirá.
+
+**2. `securitytxt/security-txt` — 270 BYTES QUE NO CONCEDEN NADA, Y SUS TÉRMINOS SON ILEGIBLES DESDE
+AQUÍ.** El fichero entero remite a los términos IPR del IETF en **tres URLs**. Anclado por palabra:
+`Permission is hereby granted` **0**, `Apache License` **0**, `redistribut*` **0**,
+`Creative Commons` **0**, `WITHOUT WARRANTY` **0**. 🔴 **Y dos de esas tres URLs están en
+`rfc-editor.org` y `trustee.ietf.org`, que esta sesión NO puede abrir** ⇒ el texto operativo no es
+sólo externo, es **inalcanzable desde el entorno que tiene que cumplirlo**. Es la **quinta especie de
+licencia** que `retail` nombró en su pase 63 (instrumento vinculante que no es licencia),
+**REPRODUCIDA AQUÍ EN UNA SEGUNDA INDUSTRIA Y SOBRE UN RFC.**
+
+📌 **El número que importa: un chequeo de «¿existe `LICENSE`?» da 8/8 LIMPIO. Las concesiones
+realmente usables son 6/8 = 75 %.** Presencia del fichero: 100 %. Concesión utilizable: 75 %.
+**El 25 % de diferencia es invisible a cualquier auditoría que cuente ficheros.**

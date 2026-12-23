@@ -1,7 +1,7 @@
 ---
 industry: technology
 region: Global
-updated: 2026-12-19
+updated: 2026-12-23
 ---
 
 # 🧩 Patrones de composición — Technology
@@ -7016,3 +7016,77 @@ no explica los planos donde la adopción la fuerza un cliente grande por contrat
 el método es denso **y** el obligado paga — **esa celda sigue sin medirse** y §457 la mandó a
 `education`. **La nominación §465 propone la prueba barata: contar `MUST` frente a adopción sobre
 ≥ 5 planos que esta KB ya midió.** Si la correlación no sale negativa, **este patrón cae.**
+
+## Receta 145 — **Montar la capa de conformidad por especificación que ninguna plataforma trae, en el CI que el cliente ya tiene**
+
+**Problema real:** el cliente tiene 400 repos y nadie sabe cuáles de sus `security.txt`,
+`robots.txt`, `CITATION.cff` y `.editorconfig` son conformes. Ninguna plataforma lo dice.
+
+**Piezas (todas verificadas vivas el 2026-12-23, por `ls-remote` Y `search/repositories`):**
+- `https://github.com/editorconfig-checker/editorconfig-checker` — MIT, Go, 665★, push 2026-12-22
+- `https://github.com/samclarke/robots-parser` — MIT, JS, 170★, push 2026-12-20
+- `https://github.com/spaze/security-txt` — MIT, PHP, 8★, push 2026-12-05
+- `https://github.com/dieghernan/cff-validator` — MIT, R, 14★ (ya es una GitHub Action)
+
+**Cableado:** un job por especificación en el CI existente, **no un agente**. `editorconfig-checker`
+y `robots-parser` corren como binario/paquete; `cff-validator` se consume como Action tal cual;
+`spaze/security-txt` necesita un runtime PHP, así que en un pipeline Node/Go conviene envolverlo en
+un contenedor en vez de meter PHP en la imagen base.
+🔴 **Las cuatro licencias son MIT ⇒ esta receta es la ÚNICA de las tres de este pase sin fricción de
+licencia.** Dicho explícitamente porque las otras dos sí la tienen.
+
+**Qué NO prometer:** que el conjunto cubre los ocho planos. Cubre **cuatro**. Para `AGENTS.md`,
+`llms.txt`, `codemeta.json` y MCP **no existe verificador de conformidad** (y para tres de ellos no
+puede existir: su documento canónico tiene 0 `MUST`).
+
+## Receta 146 — **Convertir un `MUST` en prosa en una aserción que falla el build, sin escribir un parser propio**
+
+**Problema real:** el cliente quiere «conformidad con el RFC X» en el pipeline, y el RFC es prosa.
+
+**Piezas:**
+- `https://github.com/wmfs/j2119` — **MIT**, JavaScript, 1★, push **2026-12-21 (VIVO)**
+- `https://github.com/awslabs/j2119` — Apache-2.0, Ruby, 11★, push 2024-06-15 (**PARADO**)
+
+**Cableado:** `j2119` toma un documento con aserciones RFC 2119 redactadas en su gramática y produce
+un validador de JSON Schema. Se escribe el `.md` de aserciones a partir del RFC, se genera el
+validador, y el CI lo corre contra los documentos del cliente.
+
+🔴 **El riesgo hay que ponerlo en la propuesta, no en la letra pequeña: el plano entero depende de un
+repositorio de UNA ESTRELLA.** `awslabs/j2119` es el de dueño corporativo y lleva **parado desde
+junio de 2024**; `wmfs/j2119` es el que está vivo y tiene **1★**. **Asúmase que hay que adoptarlo
+(fork + mantenimiento) y preséntese así desde el principio**, porque es lo honesto y porque el coste
+de mantenerlo es menor que el de descubrirlo a mitad del proyecto.
+
+## Receta 147 — **Decidir si se puede vendorizar un spec, antes de copiarlo al repo del cliente**
+
+**Problema real:** el equipo quiere copiar el texto de una especificación al monorepo (para generar
+tipos, tests o documentación) y el abogado pregunta bajo qué licencia queda.
+
+**Procedimiento, tres comprobaciones en este orden — y la tercera es la que nadie hace:**
+1. `git ls-remote <url> HEAD` → **sólo prueba que la RUTA resuelve.** No prueba que sea la casa
+   actual del proyecto (ver `63-R1`).
+2. `gh api -X GET search/repositories -f q='repo:<slug>'` → si **niega** el repo que `ls-remote`
+   confirma, **la ruta está transferida y el slug que ibas a escribir es el viejo.**
+3. **LEE EL `LICENSE` ENTERO, no su presencia.** Anclado por palabra:
+   `grep -c 'Permission is hereby granted'`, `'Apache License'`, `'redistribut'`.
+   **Si los tres dan 0 y el fichero existe, NO TIENES UNA LICENCIA: tienes un aviso.**
+
+**Las dos capturas reales de este pase, para calibrar:** `modelcontextprotocol` (9.988★) concede
+**tres licencias a la vez** repartidas por tipo de aportación y por consentimiento del autor ⇒
+**no vendorizable bajo una sola**; `securitytxt/security-txt` (1.892★) concede **nada** en 270 bytes
+y remite a URLs **que esta sesión no puede abrir**.
+**Coste de saltarse el paso 3: 2 de 8 (25 %) de los specs canónicos medidos.**
+
+## Patrón 62 — **La densidad normativa NO ordena la adopción, y la razón es que la clase de densidad CERO no es una clase**
+
+Medido sobre **8 planos** (el umbral que §465 fijó era ≥ 5): **Spearman `rho = +0,140`**,
+**Kendall `tau = +0,091`** entre el recuento de `MUST` del documento canónico y la adopción
+`filename:` de su artefacto. **No es negativa: es indistinguible de cero, y de signo contrario al
+previsto.** ⇒ **`62-L1` queda REFUTADA en la prueba que su propio autor especificó.**
+
+🔑 **Y el por qué es más útil que el número.** La clase de **`MUST` = 0** contiene a la vez
+`codemeta.json` (**5.048**) y `AGENTS.md` (**1.460.224**): **un factor 289× DENTRO de la clase.**
+La clase de `MUST` > 0 se dispersa 72×. **La variación intraclase es CUATRO VECES la interclase**
+⇒ saber que un método tiene cero palabras normativas **no te dice nada** sobre si se adoptará.
+**«Ralo» no es una condición que produzca adopción; es simplemente una variable sin poder
+predictivo** — y por eso el pase 62, con dos puntos, vio una ley donde había una coincidencia.

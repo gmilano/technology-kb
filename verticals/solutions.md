@@ -1,7 +1,7 @@
 ---
 industry: technology
 region: Global
-updated: 2026-12-19
+updated: 2026-12-23
 ---
 
 # 🏭 Verticales de partida — Technology
@@ -2320,3 +2320,34 @@ normativa** (§459). **No hay nada que implantar.**
 `NOASSERTION` —la señal que esta KB lleva dos pases leyendo como «licencia recortada»— **y su
 fichero es CC0 1.0, es decir la concesión MÁS PERMISIVA QUE EXISTE.** Ver §461. **Descartar por
 `NOASSERTION` habría tirado la única colección del censo que se puede copiar sin pedir permiso.**
+
+## Pase 63 (2026-12-23) — **dónde ATERRIZA la densidad normativa: en el CI del cliente, y el tier de plataforma vertical está VACÍO por tercer plano consecutivo**
+
+**No hay plataforma vertical para este plano, y es el tercer plano seguido con esa forma.** Ninguna
+plataforma del catálogo de esta KB (Backstage, GitLab, Gitea, Forgejo, SonarQube, Renovate) **trae una
+tabla de conformidad por especificación**: ninguna sabe, de fábrica, si el `CITATION.cff` del repo
+valida, si el `security.txt` cumple el RFC 9116, o si el `robots.txt` es conforme al RFC 9309.
+🔴 **`retail` 62 y 63 midieron exactamente esta forma en pagos y horarios comerciales (ningún
+vertical trae la tabla de reglas por jurisdicción). Aquí el eje no es la jurisdicción sino la
+ESPECIFICACIÓN, y el hueco es idéntico ⇒ es una propiedad del catálogo de plataformas, no del plano.**
+
+### Dónde se monta de verdad, con las piezas medidas de este pase
+
+| Capa | Pieza real | Licencia | Qué resuelve |
+|---|---|---|---|
+| Plataforma de desarrollo que el cliente YA opera | Backstage / GitLab / Forgejo | Apache-2.0 / MIT / MIT | El inventario de repos. **No trae conformidad.** |
+| Verificación por especificación | `editorconfig-checker` + `cffconvert` + `samclarke/robots-parser` + `spaze/security-txt` | MIT / Apache-2.0 / MIT / MIT | **La capa que falta.** Cuatro binarios, cuatro planos. |
+| Aserciones RFC 2119 sobre JSON | `wmfs/j2119` (vivo, 1★) o `awslabs/j2119` (parado) | MIT / Apache-2.0 | Lo único que convierte un `MUST` en prosa en una aserción ejecutable. |
+| Inventario de licencias del resultado | `composer/spdx-licenses` (1.384★) + `sbom-tool/sbom-tools` (279★) | MIT / MIT | Resuelve el `NOASSERTION` **como pregunta**, no como respuesta. |
+
+🔴 **La unidad de cobro de este plano NO es el repositorio ni el fichero: es el VERIFICADOR.** Cada
+especificación necesita el suyo, no se comparten, y **cuatro de los ocho planos medidos no tienen
+ninguno vivo** (`codemeta`, `llms.txt`, `AGENTS.md` y el propio MCP no tienen verificador de
+conformidad con estrellas de dos cifras). Para una propuesta: lo que se vende aquí es **escribir el
+verificador que no existe**, no integrar uno que sí.
+
+⚠️ **Y la advertencia que hay que decirle al cliente antes de firmar:** de los 8 documentos canónicos,
+**4 tienen CERO palabras normativas**. Prometer «conformidad con AGENTS.md», «con llms.txt», «con
+CodeMeta» o «con la guía CFF» es prometer conformidad con un documento **que no obliga a nada**:
+no hay criterio contra el que fallar. Se puede prometer *adopción del formato*; **no se puede
+prometer conformidad**, y la diferencia es contractual.

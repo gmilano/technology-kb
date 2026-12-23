@@ -1,8 +1,34 @@
 ---
 industry: technology
 region: Global
-updated: 2026-12-19
+updated: 2026-12-23
 ---
+
+## 2026-12-23 (pase 63) — **el validador del documento con 41 `MUST` tiene 8★, y el del plano RFC 2119 entero tiene UNA ESTRELLA: la densidad normativa no recluta verificadores**
+
+🥇 **Lo que este pase añade al tier de agentes es un CERO, y es un cero informativo.**
+Se censó el plano de la verificación de conformidad y **no contiene ni un agente**: las diez piezas
+reales son parsers, linters y Actions deterministas. Cero LLM, cero bucles de decisión.
+
+| Probe | `total_count` | Lectura |
+|---|---|---|
+| `rfc2119` | **21** | El vocabulario que gobierna casi todo estándar de internet tiene **21 repos**, techo **20★**. |
+| `normative requirements linter` | **0** | Cero. |
+| `conformance` | 15.558 | En sentido, pero agnóstico de industria (`test262`, `epubcheck`, `sonobuoy`). |
+| `security.txt generator validator` | **3** | **Tres repos para un RFC con 41 `MUST`**; el mayor, 8★. |
+
+🥇🥇 **EL CONTRASTE QUE ORDENA EL PASE.** `RFC 9116` (`security.txt`) tiene **41 `MUST`** y
+**3 validadores, máximo 8★**. `AGENTS.md` tiene **0 `MUST`** y **1.460.224 ficheros**.
+**Y el plano de aserciones RFC 2119 — el metaplano, el que convierte un `MUST` en código —
+depende de `wmfs/j2119`, MIT, VIVO (push 2026-12-21) y con 1★**, porque el de AWS
+(`awslabs/j2119`, Apache-2.0, 11★) **lleva parado desde junio de 2024.**
+
+🔴 **Trampa de familia, medida y no heredada:** `editorconfig-checker` publica cuatro
+implementaciones por el mismo dueño; **las de Go, PHP y JS leen `MIT` y la de Python lee
+`NOASSERTION`.** Mismo gremio, misma organización, y una pierde la concesión. **No se incluyó como
+fila usable y se dice por qué.**
+
+⛔ **Saturado, no reabrir:** todo el plano de instrucción de agente (§465 del pase 62).
 
 ## 2026-12-19 (pase 62) — **el «estándar» que gobierna 1.421.312 ficheros no dice `MUST` ni una vez: 323 palabras, cero RFC 2119, y aun así tiene más herramientas ejecutables que el plano que SÍ tiene definición formal**
 

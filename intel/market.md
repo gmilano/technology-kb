@@ -1,7 +1,7 @@
 ---
 industry: technology
 region: Global
-updated: 2026-12-19
+updated: 2026-12-23
 ---
 
 # 🗺️ Mapa de mercado — Technology
@@ -2137,6 +2137,36 @@ repositorios) está encabezado por `deusyu/harness-engineering`, **6.364★**, d
 modo que la asignación regional de arriba se apoya en la **identidad corporativa conocida del
 fabricante** (OpenAI, Anthropic, GitHub, Google, Cursor) y **no** en la localización declarada de
 cada dueño. Para los repositorios de `User` individuales **no se atribuye región**. Ver `G62-3`.
+### Actualización del pase 63 (2026-12-23) — **North America en el plano de la densidad normativa: la región escribe SIETE de los OCHO documentos canónicos, y el único con 437 `MUST` es también el único que no se puede vendorizar**
+
+**La región no compite en este plano: lo redacta.** De los ocho documentos canónicos medidos,
+**siete salen de organizaciones con sede en Estados Unidos**: MCP (Anthropic, hoy bajo la Agentic AI
+Foundation), AGENTS.md (nacido en OpenAI y **transferido a la organización `agentsmd`** — ver
+`63-R1`), RFC 9309 (redactado por Google, que además publica la implementación de referencia,
+`google/robotstxt`, 3.482★, Apache-2.0), CodeMeta, llms.txt (Answer.AI), EditorConfig y el metaplano
+RFC 2119 (`awslabs/j2119`). **El octavo, RFC 9116, es el único de autoría no-estadounidense del
+conjunto.**
+
+🔴 **Y la pieza más densa de la región es la de licencia más frágil.** El spec de MCP acumula
+**437 `MUST`** — 10,7× el segundo — y su `LICENSE` **no es una concesión sino un aviso de
+transición** (Apache-2.0 / CC-BY-4.0 / **MIT para las aportaciones sin consentimiento de
+relicencia**). ⇒ **la región produce el documento normativamente más exigente del plano y, a la vez,
+el único cuya licencia por fichero no se puede determinar leyendo el repositorio.**
+
+**Lado regulatorio, y es flojo a propósito:** **NIST/CAISI lanzó en febrero de 2026 la AI Agent
+Standards Initiative** (tres pilares: estándares de agentes liderados por la industria, desarrollo
+de protocolos abiertos, e investigación en seguridad e identidad de agentes) — es decir, **el Estado
+entra a FACILITAR el estándar, no a imponerlo**. No hay ley federal horizontal de IA; las
+legislaturas estatales han sido el arquitecto principal y **una orden ejecutiva busca desplazar
+buena parte de esas medidas estatales**. 📌 **Para este plano concreto la consecuencia es nítida:
+CERO obligación estatutaria de conformidad con ninguno de los ocho documentos. La adopción de
+`robots.txt` (1.095.680) y `AGENTS.md` (1.460.224) ocurre sin un solo obligado legal.**
+
+🔴 **Límite de atribución, declarado igual que en el pase 62:** `gh api users/{login}` sigue
+**rechazado** en esta sesión, de modo que la asignación regional se apoya en la **identidad
+corporativa conocida** del editor del documento y **no** en la localización declarada de cada dueño.
+**A los 22 repositorios del censo de herramientas NO se les atribuye región.** Ver `G63-3`.
+
 ### EMEA
 
 > **Actualización del pase 10 (2026-11-23).**
@@ -4471,6 +4501,37 @@ de IA por empresas de la UE estaba en el **20 % en 2025**, y el gasto europeo en
 soberana se proyecta de **6,9 mM USD (2025) a 12,6 mM USD (2026)** (Gartner, citado por Cloud
 Security Alliance). **Ninguna de esas dos cifras es del plano de este pase**; se traen porque
 enmarcan el presupuesto del cliente, no la convención del fichero.
+### Actualización del pase 63 (2026-12-23) — **EMEA en el plano de la densidad normativa: la región que más regula la IA aporta UN solo documento canónico — y es el que concede NADA en 270 bytes**
+
+**Primera asimetría limpia del plano.** EMEA es, con diferencia, la jurisdicción con el régimen de IA
+más denso del mundo, y en este plano aporta **exactamente un documento canónico de ocho**:
+**RFC 9116 (`security.txt`)**, con **41 `MUST`** — el segundo más denso del conjunto.
+🔴 **Y su repositorio (`securitytxt/security-txt`, 1.892★) publica un `LICENSE` de 270 bytes que no
+concede nada**, remitiendo a los términos IPR del IETF en tres URLs — **dos de ellas en
+`rfc-editor.org` y `trustee.ietf.org`, que esta sesión no puede abrir.** La región que escribe las
+reglas más exigentes del mundo publica su único artefacto del plano **sin una concesión legible**.
+
+**Y la adopción no la acompaña:** `security.txt` lee **37.632** ficheros, **la segunda más baja de
+los ocho planos** y **38,8× por debajo de `AGENTS.md`**, que no tiene ni un `MUST`. El único
+validador con estrellas visibles es `spaze/security-txt` (**8★**, MIT, PHP).
+**41 `MUST` → 3 validadores → 8★ de techo.**
+
+**Lado regulatorio, que es donde la región sí pesa:** el **AI Omnibus**, que enmienda el AI Act, se
+firmó el **8 de julio de 2026**, se publicó en el DOUE el **24 de julio de 2026** y entró en vigor
+tres días después. Los plazos de alto riesgo quedan escalonados: sistemas autónomos de alto riesgo
+(identificación biométrica, herramientas de empleo) **al 2 de diciembre de 2027**; IA de alto riesgo
+en productos regulados (p. ej. productos sanitarios) **al 2 de agosto de 2028**. Los deberes de
+transparencia sobre contenido generado por IA **son vinculantes desde el 2 de agosto de 2026**, con
+transición para proveedores existentes **hasta el 2 de diciembre de 2026**. Más de **100 empresas**
+han firmado el AI Pact (Amazon, Google, Microsoft, OpenAI, y europeas como Airbus, Nokia, Orange).
+⚠️ **Las fuentes se contradicen sobre las multas** (35 M€ / 7 % frente a 15 M€ / 3 %); la explicación
+probable es que el tope alto cubra prácticas prohibidas y el bajo los deberes de divulgación,
+**pero NO se verificó y se escribe como no verificado.**
+
+📌 **La lectura para una propuesta en EMEA:** el AI Act **no obliga a conformidad con ninguno de los
+ocho documentos de este plano**. Son planos distintos. Vender «conformidad AI Act» apoyándose en
+`security.txt` o `AGENTS.md` sería unir dos cosas que no se tocan.
+
 ### APAC
 
 > **Actualización del pase 10 (2026-11-23) — el mapa regulatorio, por país y con fechas.**
@@ -6572,6 +6633,36 @@ sistemas de alto impacto); China tiene el marco más detallado, con las medidas 
 contenido de IA **efectivas desde septiembre de 2025**; Japón mantiene un enfoque voluntario; India
 pasó de la guía de noviembre de 2025 a **señalar en julio de 2026 que podría legislar**.
 **Ninguno de los cuatro regula el fichero de instrucciones de un repositorio.**
+### Actualización del pase 63 (2026-12-23) — **APAC en el plano de la densidad normativa: CERO documentos canónicos de ocho, y el cero se publica sin atenuarlo — mientras la región tiene el ÚNICO régimen horizontal vinculante del mundo en vigor**
+
+🔴 **CERO. Ninguno de los ocho documentos canónicos medidos sale de APAC.** Se dice sin rodeos y sin
+convertirlo en hallazgo: no es una ausencia interesante, es una ausencia.
+
+**Y el contraste con su lado regulatorio es el dato del bloque.** APAC tiene, hoy, **el régimen
+horizontal de IA más vinculante que está EN VIGOR en el mundo**: la **AI Framework Act de Corea del
+Sur, vigente desde el 22 de enero de 2026**, que además **alcanza a organizaciones extranjeras que
+presten sistemas de IA a usuarios en Corea**. **China** regula por instrumentos dirigidos más que por
+una ley única: sus **reglas de etiquetado de contenido generado por IA** se publicaron en marzo de
+2025 y rigen desde septiembre de 2025, con registro obligatorio y sanciones. **Japón** es el extremo
+ligero: ley marco que fija la estructura de la política nacional, con **cumplimiento voluntario** y
+principios centrados en la persona. **India** publicó guía nacional de gobernanza de IA en noviembre
+de 2025 (MeitY), con el etiquetado aún en consulta y la **DPDP Act** gobernando el uso de datos
+personales para entrenar modelos.
+
+📌 **Por tanto el plano contradice aquí a `62-L1` por una segunda vía, independiente de la
+correlación:** la región con **la obligación legal más dura y efectivamente vigente** aporta
+**cero** documentos canónicos y **cero** verificadores al censo. **Si el contenido normativo
+reclutara construcción, esta región sería la cabeza del plano. Es el cero.**
+
+⚠️ **Dato de adopción, de origen de fabricante y marcado como tal:** Microsoft informa que la vía de
+APAC diverge de la occidental — difusión **«de abajo arriba», liderada por el consumidor**, no por
+despliegues corporativos descendentes — y que el **85 %** de las organizaciones de la región ve la
+adopción amplia de IA como imperativo estratégico. **Fuente de proveedor; no se trata como medición.**
+
+**Hueco declarado:** no se censó si existe tooling de conformidad de estos ocho planos alojado en
+forjas no-GitHub de la región (Gitee en particular), que es exactamente donde podría estar escondido
+un no-cero. **Sin medir ⇒ no se afirma ni se niega.**
+
 ### LATAM
 
 > **Actualización del pase 10 (2026-11-23) — el estado legislativo, corregido por país.**
@@ -9008,6 +9099,40 @@ desarrollo; México tiene enmiendas de IA a la LFDA, la LFT y la ley de cine **p
 pendientes de publicación** a principios de 2026; Chile impulsó **Latam-GPT**, lanzado en febrero.
 **Ninguno regula el fichero de instrucciones de un repositorio**, y el pase 61 ya documentó que la
 tubería de datos de Latam-GPT se publica **sin licencia y archivada**.
+### Actualización del pase 63 (2026-12-23) — **LATAM en el plano de la densidad normativa: CERO de ocho, por segundo pase consecutivo el cero se publica sin venderlo — y el artefacto insignia de la región es, otra vez, un modelo y no una especificación**
+
+🔴 **CERO documentos canónicos de los ocho. CERO de los 22 verificadores atribuibles a la región.**
+Igual que en el pase 62, **se publica como cero y no se atenúa.** No se buscó un sustituto en
+castellano para fabricar un no-cero: el plano se define por documentos canónicos en inglés y la
+región no los escribe.
+
+**Lo que la región SÍ produce sigue siendo de otra capa, y conviene no confundirla.** Chile lanzó en
+**febrero de 2026 `Latam-GPT`**, presentado como el primer modelo de lenguaje open source entrenado
+con datos de América Latina — **un MODELO, no un método ni un artefacto de conformidad.**
+📌 **Tercera vez que esta KB registra la misma forma para LATAM: la región aporta modelos, corpus y
+capacidad de cómputo, y no aporta especificaciones.** Eso no es un defecto de la región; es dónde
+está puesta su inversión, y una propuesta de Globant debería partir de ahí en vez de proponerle a un
+cliente de la región que lidere un estándar.
+
+**Lado regulatorio, que avanza por la vía institucional y no por la de la IA:**
+**Brasil** es el más avanzado en instituciones — una ley convirtió a la **ANPD en agencia reguladora
+plena**, con mayor autoridad técnica, administrativa y financiera, **en febrero de 2026**, mientras
+su marco general de IA sigue en desarrollo; el **Decreto 12.975/2026** exige a los proveedores de
+aplicaciones representante legal y sede en Brasil, canal de denuncia y medidas contra redes
+artificiales de distribución. **México** no tiene aún ley específica: en **septiembre de 2026** la
+presidenta Claudia Sheinbaum anunció un plan para fijar límites a la IA mediante un comité de
+expertos; entretanto México y Colombia aplican reglas civiles, de copyright y de protección de datos
+a preguntas para las que no fueron escritas. **Chile** no tiene ley de IA en vigor —hay un proyecto
+en el Congreso— y su **Ley 21.719 de protección de datos entra en vigor el 1 de diciembre de 2026**.
+
+⚠️ **Fuentes en conflicto, declarado:** la lectura dominante es que la región **sigue el modelo de la
+UE**, pero un panel de practicantes sostiene lo contrario — que **una regulación de IA al estilo
+europeo es improbable que arraigue en América Latina**. **No se resuelve: se registran las dos.**
+
+**Huecos declarados:** Argentina, Perú, Uruguay y Colombia **sin censar** en este plano;
+y no se midió si alguna agencia de la región exige `security.txt` en sus portales públicos,
+que sería el único punto donde este plano tocaría una obligación LATAM.
+
 ## Posicionamiento Globant
 
 | Palanca | Por qué es defendible |
@@ -11940,3 +12065,57 @@ cualquier inserción anterior las desplaza. MIDE, NO HEREDES.**
 | `G62-4` | **`arxiv.org` NO RESUELVE desde esta sesión** (`getaddrinfo ENOTFOUND`) ⇒ la fuente PRIMARIA sobre el efecto de `AGENTS.md` en la eficiencia de los agentes (y su cifra de «más de 60.000 repositorios») **no se pudo abrir ni verificar, y por eso NO se cita como dato** | 1 artículo | **conservador** — se omite una cifra en vez de citarla sin verificar |
 | `G62-5` | La cifra de **1.421.312** y la de «**1,4 millones al 27-11-2026**» de una fuente secundaria **coinciden**, lo que sugiere que esa fuente usó `filename:` — pero **no se pudo confirmar** qué operador usó | 2 cifras | **permisivo** — una coincidencia no es una confirmación |
 | `G62-6` | **Las 9 herramientas del plano NO se ejecutaron** (ver `62-P12`, fallo declarado): su comportamiento real, su cobertura y sus falsos positivos **son desconocidos**; lo publicado es su metadato y su README | 0 de 9 ejecutadas | **permisivo** — un README promete más de lo que un binario cumple |
+
+
+## Regional-insert pointer — pase 63
+
+**Medido en código al cerrar, no heredado** (el pase 62 dejó escrito que sus cuatro líneas no debían
+copiarse, y no se copiaron: se volvieron a medir desde cero sobre el fichero ya escrito).
+
+| Región | Cabecera regional | Línea del empalme `### Actualización del pase 63` | Verificado caminando hacia ARRIBA |
+|---|---|---|---|
+| North America | 206 | **2140** | ✅ 1/1 |
+| EMEA | 2170 | **4504** | ✅ 1/1 |
+| APAC | 4535 | **6636** | ✅ 1/1 |
+| LATAM | 6666 | **9102** | ✅ 1/1 |
+
+**`^## Opportunities by region$` aseverado ÚNICO como línea completa.** Las cuatro cabeceras
+regionales siguen siendo **4 y sólo 4**, y **este plano NO tiene bloque `Global`**.
+**Censo ejecutado: 1/1/1/1**, cada empalme verificado caminando hacia ARRIBA hasta su `###`
+regional **en código**, con control negativo fuera de span.
+🔴 **Estas cuatro líneas son válidas en el commit de este pase y NO deben copiarse en el pase 64.**
+
+🔴 **DEFECTO DE COLOCACIÓN EN UN PREDECESOR, ENCONTRADO Y DELIBERADAMENTE NO REPARADO.**
+El bloque LATAM del **pase 49** está en la **línea 10551**, es decir **DESPUÉS de
+`## Posicionamiento Globant`** y por tanto **fuera del span de `### LATAM`**; sus otros tres bloques
+(1736 / 4071 / 6201) están correctos. **Es el mismo defecto que `media` 126 nombró (`C10`) y que
+`retail` 63 halló en su propio predecesor ⇒ TERCERA industria con la misma rotura, lo que lo
+convierte en una propiedad de la FORMA DEL FICHERO (`###` plano, donde el siguiente `###` no es una
+frontera de región) y no del descuido de un pase.** Se deja donde está, porque el historial es
+append-only, y se reporta.
+
+## Citability & gaps — addendum del pase 63 (2026-12-23): **6 brechas, `G63-1` … `G63-6`, cada una con unidad, denominador y signo del error**
+
+- **`G63-1` — Fidelidad de los textos RFC. Unidad: bytes.** `rfc-editor.org`, `www.ietf.org`,
+  `datatracker.ietf.org` **bloqueados por la política de red de esta sesión** (403 del proxy).
+  RFC 9309 y RFC 9116 se leyeron de **dos espejos de GitHub independientes**, **byte-idénticos**
+  (`f633915daaa1`, `79d19ce7a4a3`). **Signo del error: desconocido.** Dos espejos concordantes
+  acreditan consistencia, **no** fidelidad al original. Los recuentos de `MUST` (23 y 41) quedan
+  marcados «medidos sobre espejo concordante».
+- **`G63-2` — Tamaño de la muestra de correlación. Unidad: planos. Denominador: 8.** §465 pedía ≥ 5 y
+  hay 8, **pero ocho puntos no admiten inferencia**: no se calculó valor-p y **no se afirma
+  significación estadística**, sólo signo (`+0,140`) y dispersión intraclase (289× vs 72×).
+- **`G63-3` — Atribución regional de los dueños. Denominador: 22 repos.** `gh api users/<login>`
+  **rechazado** ⇒ **a NINGUNO de los 22 repositorios del censo de herramientas se le atribuye
+  región.** La atribución regional del bloque de arriba cubre **sólo los 8 documentos canónicos** y se
+  apoya en identidad corporativa conocida del editor. **Signo del error: sobre-atribuye a
+  North America** si algún editor no estadounidense redactó un documento que aquí se le asigna.
+- **`G63-4` — Adopción como `filename:`. Unidad: ficheros, no repositorios.** `filename:` cuenta
+  FICHEROS; un monorepo con 40 `.editorconfig` aporta 40. **Signo del error: sobreestima** la
+  adopción de los artefactos que se replican por subdirectorio (`.editorconfig`, `AGENTS.md`) frente
+  a los que viven uno por dominio (`robots.txt`, `security.txt`). **Esto NO se corrigió y pesa
+  directamente sobre §466.**
+- **`G63-5` — Multas del AI Act. Unidad: euros.** Fuentes en conflicto: 35 M€ / 7 % frente a
+  15 M€ / 3 %. Hipótesis (tope alto = prácticas prohibidas; bajo = divulgación) **NO verificada**.
+- **`G63-6` — Forjas no-GitHub. Denominador: desconocido.** El cero de APAC y el de LATAM se miden
+  **sólo sobre GitHub**. Gitee en particular **no se censó**. **Signo del error: subestima** APAC.

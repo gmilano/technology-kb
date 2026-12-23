@@ -1,7 +1,7 @@
 ---
 industry: technology
 region: Global
-updated: 2026-12-19
+updated: 2026-12-23
 ---
 
 # 🎯 Agentes AI — Technology
@@ -3026,3 +3026,34 @@ inexistente (hallazgo de la pasada 80 de `travel`, **re-ejecutado y reproducido 
   porque no hay especificación.** Todos comprueban coherencia interna. **Un cliente que pida
   «certifíqueme que mi `AGENTS.md` es conforme» está pidiendo algo que no existe** — y eso hay
   que decírselo en la primera reunión, no en la tercera.
+
+## Pase 63 (2026-12-23) — **el plano de la DENSIDAD NORMATIVA: 10 filas reales, y el documento con 41 `MUST` tiene TRES validadores en todo GitHub, el de más estrellas con 8★**
+
+> **Plano:** las herramientas que COMPRUEBAN la conformidad con los métodos que esta KB lleva
+> midiendo desde el pase 35. No el artefacto, no la especificación: **el verificador**.
+> **Censo propio del 2026-12-23**, existencia por `git ls-remote` **Y** confirmación por
+> `search/repositories` (ver la trampa `63-R1`), estrellas y `pushed_at` por `search/repositories`,
+> **licencia leída del fichero**, no del badge. **10 filas reales, cero filas de ejemplo.**
+
+| Herramienta | Repo | ★ | Licencia (leída) | Plano que verifica | Lenguaje | Último push | Nota medida |
+|---|---|---|---|---|---|---|---|
+| editorconfig-checker | https://github.com/editorconfig-checker/editorconfig-checker | 665 | MIT | `.editorconfig` | Go | 2026-12-22 | El verificador más vivo del conjunto. Su documento canónico tiene **2** `MUST`. |
+| cffconvert | https://github.com/citation-file-format/cffconvert | 143 | Apache-2.0 | `CITATION.cff` | Python | 2025-10-01 | **Parado 14 meses.** Valida contra el ESQUEMA, no contra prosa normativa: la guía CFF tiene **0** `MUST` en 108 KB. |
+| robots-parser | https://github.com/samclarke/robots-parser | 170 | MIT | `robots.txt` (RFC 9309) | JavaScript | 2026-12-20 | Vivo. El parser JS de referencia práctica en Node. |
+| reppy | https://github.com/seomoz/reppy | 196 | MIT | `robots.txt` (RFC 9309) | Python | 2024-01-12 | **Parado desde enero de 2024** y sigue siendo el más estrellado en Python. |
+| grobotstxt | https://github.com/jimsmart/grobotstxt | 115 | Apache-2.0 | `robots.txt` (RFC 9309) | Go | 2022-03-16 | Port en Go del parser de Google. **Parado 4 años**; úsese leyendo antes. |
+| robotstxt (Google) | https://github.com/google/robotstxt | 3482 | Apache-2.0 | `robots.txt` (RFC 9309) | C++ | 2026-04-01 | La implementación de referencia del RFC que Google mismo redactó. |
+| j2119 (AWS) | https://github.com/awslabs/j2119 | 11 | Apache-2.0 | **RFC 2119 sobre JSON Schema** | Ruby | 2024-06-15 | **El único validador de aserciones RFC 2119 con dueño corporativo — y lleva parado desde junio de 2024.** |
+| j2119 (wmfs) | https://github.com/wmfs/j2119 | 1 | MIT | **RFC 2119 sobre JSON Schema** | JavaScript | 2026-12-21 | **La reimplementación VIVA del anterior, con 1★.** El plano entero depende de un repo de una estrella. |
+| cff-validator | https://github.com/dieghernan/cff-validator | 14 | MIT | `CITATION.cff` | R | 2026-11-04 | GitHub Action lista para CI. |
+| security-txt (spaze) | https://github.com/spaze/security-txt | 8 | MIT | `security.txt` (RFC 9116) | PHP | 2026-12-05 | **El validador más estrellado del RFC 9116 — y tiene 8★ para un documento con 41 `MUST`.** |
+
+🔴 **LO QUE ESTA TABLA NO TIENE, Y SE DICE EN VEZ DE RELLENARLO: no hay NI UN AGENTE en este plano.**
+Las diez filas son verificadores deterministas — parsers, linters, Actions. **Cero agentes, cero
+bucles de decisión, cero LLM.** Se buscó (`conformance` = 15.558 repos, `normative` = 1.387,
+`rfc2119` = **21**, `normative requirements linter` = **0**) y el tier agéntico de este plano **está
+vacío**. Rellenarlo con frameworks genéricos sería inventar cobertura.
+
+⚠️ **TRAMPA DE ESTE CENSO, medida: `editorconfig-checker/editorconfig-checker.python` (56★) lee
+`NOASSERTION`** mientras sus hermanos Go/PHP/JS leen `MIT`. **Misma familia, mismo dueño, cuatro
+repos, y uno pierde la concesión.** No se incluye como fila usable por eso.
