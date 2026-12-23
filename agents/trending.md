@@ -4,6 +4,81 @@ region: Global
 updated: 2026-12-23
 ---
 
+## 2026-12-23 (pase 64) — **el censo de doble canal encontró 4 transferencias confirmadas por SHA idéntico, y de paso pilló a MI PROPIO instrumento declarando muerto al repo nº3 del vertical**
+
+🥇🥇🥇 **TITULAR — LA NOMINACIÓN DE §472 SE EJECUTÓ ENTERA Y SU UMBRAL SE CUMPLIÓ, PERO EL HALLAZGO
+MÁS CARO ES SOBRE EL INSTRUMENTO DE ESTE PASE, NO SOBRE EL MUNDO.**
+
+Se extrajeron **1.707 slugs distintos** de los 8 ficheros canónicos y se pasó **el 100 %** por el
+canal A (`git ls-remote`). El censo tardó **35 s con paralelismo 14**. Resultado crudo: 1.696 vivos,
+11 muertos. **Y uno de esos 11 era `NousResearch/hermes-agent`, publicado en `agents/top.md` como
+fila viva MIT con 265.593★ y rotulado «el #3 del vertical por estrellas».**
+
+🔴 **Era un FALSO NEGATIVO MÍO.** Re-medido con 3 reintentos secuenciales: **`A1:ALIVE A2:ALIVE
+A3:ALIVE`, `B:total=1`, 275.712★, `pushed_at` = hoy.** El repo está perfectamente vivo; lo que falló
+fue **mi censo de un solo disparo a 14 hilos en paralelo**.
+
+| Lección | Medida |
+|---|---|
+| Un `ls-remote` paralelo de un disparo | **≥ 1 falso MUERTO en 1.707** (tasa ≥ 0,06 %) |
+| El mismo slug con 3 reintentos secuenciales | **3/3 vivo** |
+| Coste si se hubiera publicado | habría marcado muerto **el repo de 275.712★ del vertical** |
+
+⇒ **`64-L1`: un veredicto de MUERTE exige reintento secuencial; un veredicto de VIDA no.** El error
+es asimétrico y sólo se equivoca en una dirección. **La prisa del censo sólo mata, nunca resucita.**
+
+## Las 4 transferencias, confirmadas por SHA idéntico
+
+De una **muestra aleatoria declarada de 200** de los 1.696 vivos, **5 dieron discordancia A✅/B422**.
+Cuatro se resolvieron como **TRANSFERENCIA**, comparando el HEAD de las dos rutas **en la misma
+ventana**:
+
+| Ruta publicada en esta KB | Casa actual | Veredicto |
+|---|---|---|
+| `All-Hands-AI/OpenHands` | [OpenHands/OpenHands](https://github.com/OpenHands/OpenHands) | ✅ **mismo HEAD** — MIT, 96.192★ |
+| `Egonex-AI/Understand-Anything` | [KnowifyLab/Understand-Anything](https://github.com/KnowifyLab/Understand-Anything) | ✅ **mismo HEAD** — MIT, 97.478★ |
+| `CycloneDX/cdxgen` | [cdxgen/cdxgen](https://github.com/cdxgen/cdxgen) | ✅ **mismo HEAD** — Apache-2.0, 1.165★ |
+| `openwallet-foundation/askar` | [digital-credential-frameworks/askar](https://github.com/digital-credential-frameworks/askar) | ✅ **mismo HEAD** — Apache-2.0, 89★ |
+| `GreenAlgorithms/green-algorithms-tool` | **no hallada** (el dueño vive y tiene 1 repo, `GreenMetaData`) | ⚠️ sin resolver |
+
+**Control negativo corrido:** `CycloneDX/cdxgen` contra `OpenHands/OpenHands` ⇒ **HEAD distinto**,
+como debe ser. El discriminante no dice «sí» a cualquier par.
+
+🔴 **`64-P3` SALE REFUTADA, y es la que enseña.** Sellé que *la mayoría de los discordantes serían
+MUERTES, no transferencias* — y es **4 de 5 transferencias**. **La obligación de método 75 está bien
+nombrada y yo estaba equivocado.** El pase 63 la nació con un solo caso y la nominación pedía
+falsarla; la falsación salió a favor del pase 63.
+
+⚠️ **REFINAMIENTO OBLIGATORIO DE LA LEY DE `travel` 82 («el discriminante barato es COMPARAR EL
+HEAD»): el HEAD SE MUEVE.** Medido en vivo: `CycloneDX/cdxgen` dio `918a3f76159e` al principio del
+pase y `a4686f5f8aa4` veinte minutos después — **un push real a mitad de medición**. Las dos rutas
+siguen coincidiendo porque **se leen en la misma ventana**. ⇒ **`64-L2`: comparar HEADs es válido
+sólo si se leen SIMULTÁNEAMENTE; una discrepancia entre ventanas distintas NO es prueba de identidad
+distinta.** (4 lecturas seguidas después: estable 4/4.)
+
+## Altas reales de este pase: 4 filas, todas con licencia leída del fichero
+
+| Agente | Repo | Licencia (del FICHERO) | ★ | Región | Por qué entra |
+|---|---|---|---|---|---|
+| **OpenHands** | [OpenHands/OpenHands](https://github.com/OpenHands/OpenHands) | **MIT** — 1.096 B, título «The MIT License (MIT)» | 96.192 | Global | Agente de codificación autónomo. **Es la casa ACTUAL de la fila que esta KB publicaba como `All-Hands-AI/OpenHands`** |
+| **Understand-Anything** | [KnowifyLab/Understand-Anything](https://github.com/KnowifyLab/Understand-Anything) | **MIT** — 1.111 B, **DOS titulares** | 97.478 | Global | `pushed_at` = hoy. **Encontrado por la AUDITORÍA, no por los listicles** |
+| **OpenAI Agents SDK (Python)** | [openai/openai-agents-python](https://github.com/openai/openai-agents-python) | **MIT** — 1.063 B | 31.515 | Global | **Única alta que SÍ vino de las 4 búsquedas globales del encargo** |
+| **vn-law-check** | [mhfed/vn-law-check](https://github.com/mhfed/vn-law-check) | **MIT** — 1.356 B, **la API dice `NOASSERTION`** | 550 | **APAC** | Verificador de cumplimiento legal vietnamita. **Es el sustrato APAC que `64-P7` predijo inexistente** |
+
+🔴 **SEGUNDA INSTANCIA EN ESTA KB DE «FICHERO DICE MIT / API DICE `NOASSERTION`»** (`vn-law-check`
+se suma a `hermes-agent`, ya documentado). **Dos de dos veces la API es la que se equivoca.**
+Leer la licencia del fichero no es purismo: es el único canal que ha acertado siempre aquí.
+
+## El cero que vale más que las altas
+
+🥇 **`stale github url checker` = 0 repos. Cero.** La herramienta que habría encontrado las ~42 rutas
+rancias que esta KB publica **no existe en GitHub**. `link rot checker` = 12, y su cabeza tiene
+**2★**. ⇒ El verificador de doble canal que este pase corrió **es IP publicable de Globant**, no una
+utilidad interna: ver `Receta 148`.
+
+---
+*Append-only. No reescribir las secciones de arriba: agregar una nueva fechada.*
+
 ## 2026-12-23 (pase 63) — **el validador del documento con 41 `MUST` tiene 8★, y el del plano RFC 2119 entero tiene UNA ESTRELLA: la densidad normativa no recluta verificadores**
 
 🥇 **Lo que este pase añade al tier de agentes es un CERO, y es un cero informativo.**

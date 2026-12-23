@@ -2167,6 +2167,43 @@ CERO obligación estatutaria de conformidad con ninguno de los ocho documentos. 
 corporativa conocida** del editor del documento y **no** en la localización declarada de cada dueño.
 **A los 22 repositorios del censo de herramientas NO se les atribuye región.** Ver `G63-3`.
 
+
+### Actualización del pase 64 (2026-12-23) — **la región donde el regulador compite consigo mismo, y donde el patrón de código es «mudarse a tu propia organización»**
+
+**Regulación (fuente SECUNDARIA: bufetes y consultoras vía buscador).** EE. UU. sigue **sin ley
+federal unificada de IA**, y las legislaturas estatales son *«the primary architects of U.S. AI
+regulation»*. La política federal empuja en sentido **habilitador** (*America's AI Action Plan*,
+julio 2025), y hay una **orden ejecutiva federal que pretende desplazar medidas estatales**,
+descrita por sus críticos como invasión de competencias estatales en protección al consumidor.
+En Canadá, **AIDA sigue siendo propuesta**, y el resumen de consulta de **febrero de 2026** apunta a
+enfoques «coherentes y basados en riesgo».
+
+🔑 **Lectura para una propuesta: en NA el riesgo regulatorio no es «cumplir una norma», es
+«cumplir cincuenta y una que no concuerdan», y además con un pleito de preeminencia federal encima.**
+Dentons mide el síntoma: muchas organizaciones aplican la gobernanza **selectivamente** y **pocas**
+tienen un sistema de gestión de IA **auditable**; se despliega más rápido de lo que se define
+**quién responde cuando algo sale mal**. KPMG espera para 2026 un **aumento de evaluaciones de
+riesgo y pruebas de sistemas** — es decir, **demanda de aseguramiento**, que es trabajo de estudio.
+
+**MEDICIÓN PROPIA (PRIMARIA) — el patrón de código de la región.** De las 4 transferencias
+confirmadas por HEAD idéntico en este pase, **tres son el mismo movimiento NA**: el proyecto
+**abandona la organización del patrocinador y se muda a una organización propia homónima**.
+
+| Ruta vieja (publicada aquí) | Casa nueva | Movimiento |
+|---|---|---|
+| `All-Hands-AI/OpenHands` | `OpenHands/OpenHands` (MIT, 96.192★) | empresa → **org homónima del producto** |
+| `CycloneDX/cdxgen` | `cdxgen/cdxgen` (Apache-2.0, 1.165★) | fundación → **org propia** |
+| `Egonex-AI/Understand-Anything` | `KnowifyLab/Understand-Anything` (MIT, 97.478★) | empresa → **otra empresa** |
+
+⇒ **Consecuencia operativa, no anecdótica: en NA, cuanto MÁS éxito tiene un proyecto, MÁS probable es
+que su URL publicada caduque**, porque el éxito es justo lo que motiva la mudanza a organización
+propia. **Toda URL de GitHub en un entregable para cliente NA tiene fecha de caducidad silenciosa.**
+
+**Oportunidad concreta.** `Receta 148` (auditoría de identidad de rutas) + `Receta 149` (decisión de
+licencia) se venden en NA como **aseguramiento de IA**, que es exactamente la partida que KPMG dice
+que crece. **No se vende como limpieza de enlaces: se vende como trazabilidad del inventario de
+terceros**, que es lo que un auditor pide y lo que ningún link-checker responde.
+
 ### EMEA
 
 > **Actualización del pase 10 (2026-11-23).**
@@ -4532,6 +4569,42 @@ probable es que el tope alto cubra prácticas prohibidas y el bajo los deberes d
 ocho documentos de este plano**. Son planos distintos. Vender «conformidad AI Act» apoyándose en
 `security.txt` o `AGENTS.md` sería unir dos cosas que no se tocan.
 
+
+### Actualización del pase 64 (2026-12-23) — **la región que financió la ambición y no la capacidad: 59 % de proyectos descontinuados y 7 % que se siente preparado**
+
+**Adopción y escala (fuente SECUNDARIA: IDC, Accenture, Veeam vía buscador).** IDC sitúa a EMEA
+pasando de la experimentación al **despliegue operativo**, con un gasto TI regional que crecería
+**7 % en 2026**, sobre todo en software. Pero la cifra que ordena la región es otra: en una encuesta
+IDC a **673 organizaciones EMEA**, **el 59 % había descontinuado algún proyecto de IA**. La
+formulación de analista que mejor lo resume: *«European organizations are not struggling to build AI.
+They are struggling to absorb it.»* Accenture añade que **el 56 % de las grandes europeas** aún no ha
+escalado una inversión de IA verdaderamente transformadora.
+
+🔴 **Y la tenaza de gobernanza, medida por Veeam: 88 % ya opera agentes de IA y sólo el 7 % se
+considera plenamente preparado para gestionarlos.** Entre esas dos cifras —88 y 7— está el mercado
+de este vertical en EMEA, y no es un mercado de construcción: **es de control.**
+
+**Regulación.** El **AI Act** fija gobernanza, transparencia y clasificación de riesgo, y está
+empujando a las empresas a repensar **dónde** se ejecuta la IA (soberanía del dato). ⚠️ **Dato de
+incertidumbre, no de certeza:** hay **retrasos en ciertas fases de implementación** y dudas abiertas
+sobre si la UE mantendrá el ritmo de su agenda regulatoria. **No se le promete a un cliente una fecha
+del AI Act sin leer el texto vigente: este pase NO leyó fuente primaria legal** (ver `G64-5`).
+
+**MEDICIÓN PROPIA (PRIMARIA).** La cuarta transferencia del pase es **del plano EMEA**:
+`openwallet-foundation/askar` → [`digital-credential-frameworks/askar`](https://github.com/digital-credential-frameworks/askar)
+(**Apache-2.0**, fichero de **10.776 B**, 89★, `pushed_at` 2026-12-18), confirmada por **HEAD
+idéntico**. Es la pieza de almacenamiento cifrado de credenciales del plano de identidad digital
+europeo. 📌 **El contraste con NA es exacto: en NA se mudan los proyectos GRANDES por éxito; aquí se
+mudó uno de 89★ por REORGANIZACIÓN DE GOBERNANZA de la fundación que lo aloja.** Mismo síntoma
+—URL caducada—, **causa distinta**, y por tanto distinta frecuencia esperada.
+
+**Oportunidad concreta.** El `59 %` de proyectos descontinuados y el `7 %` de preparación hacen de
+EMEA el mejor mercado de la `Receta 149` (**decisión de licencia antes del pitch**): en una región
+con copyleft europeo muy presente —**EPL-2.0 en Huly, AGPL-3.0 en EspoCRM**— y con obligación de
+publicar el fuente modificado, **la licencia es un riesgo de cumplimiento, no una preferencia de
+ingeniería.** Y el error ya documentado de este pase —un listicle afirmando que Huly es Apache-2.0
+cuando el fichero dice **EPL-2.0**— **es precisamente el error que en EMEA se paga en auditoría.**
+
 ### APAC
 
 > **Actualización del pase 10 (2026-11-23) — el mapa regulatorio, por país y con fechas.**
@@ -6662,6 +6735,48 @@ adopción amplia de IA como imperativo estratégico. **Fuente de proveedor; no s
 **Hueco declarado:** no se censó si existe tooling de conformidad de estos ocho planos alojado en
 forjas no-GitHub de la región (Gitee en particular), que es exactamente donde podría estar escondido
 un no-cero. **Sin medir ⇒ no se afirma ni se niega.**
+
+
+### Actualización del pase 64 (2026-12-23) — **el cero de APAC se ROMPIÓ: hay 550★ de código legal vietnamita, y el cero se mudó a Singapur**
+
+🥇 **ESTE BLOQUE REFUTA UNA PREDICCIÓN SELLADA DE ESTA MISMA KB.** El sobre del pase 64 (`64-P7`)
+predijo, citando el sesgo ya declarado en `G63-6`, que **APAC volvería a dar cero sustrato de código
+abierto**. **No lo dio.**
+
+**MEDICIÓN PROPIA (PRIMARIA), cada cero con su control intra-región en la misma frase:**
+
+| Sonda (`search/repositories`) | `total_count` | Cabeza |
+|---|---|---|
+| `vietnam ai law compliance` | **5** | 🥇 [`mhfed/vn-law-check`](https://github.com/mhfed/vn-law-check) — **550★, MIT leído del fichero (1.356 B)** |
+| `korea ai framework act` | **3** | `Krishita17/global-threat-policy-tracker`, 6★ (**y es un rastreador global, no coreano**) |
+| **`singapore ai governance testing`** | 🔴 **0** | — |
+| `sovereign ai` (control de magnitud) | **6.509** | `trustgraph-ai/trustgraph`, 3.626★ |
+
+🔑 **El cero no desapareció: se MUDÓ.** Vietnam tiene **un repositorio real de 550★** que comprueba
+cumplimiento contra normativa local; **Singapur, que es la jurisdicción con más actividad
+consultiva de la región, da CERO** bajo la sonda de gobernanza. ⚠️ **Y el contraste se refuerza con
+un hallazgo lateral de la auditoría: `GovTechSG/singpass-myinfo-oidc-helper` (32★, MIT) —código de la
+agencia tecnológica del gobierno singapurense— está ARCHIVADO.** La presencia institucional
+singapurense en GitHub **existe y se está congelando**, mientras la vietnamita **crece desde abajo**.
+
+**Regulación (fuente SECUNDARIA).** Latham & Watkins describe la divergencia APAC en categorías:
+marcos **vinculantes y basados en riesgo** con obligaciones escalonadas (**Corea del Sur, Vietnam**)
+y regulación **focalizada** (**China**). ⚠️ **Dato con consecuencia directa de contratación: la ley
+vietnamita tiene ALCANCE EXTRATERRITORIAL** — obliga fuera de Vietnam. Singapur consulta sobre uso de
+IA en instituciones financieras (transparencia y responsabilidad). KPMG: la mayoría de las empresas
+ASPAC siguen **temprano** en su recorrido y migran de generativa básica a **agentes autónomos**, con
+el gasto concentrado en **infraestructura (56 %)** y **seguridad (49 %)**. Forrester: la **soberanía**
+condicionará la infraestructura de IA de **la mitad** de las firmas.
+
+⇒ **Y aquí el `sovereign ai` = 6.509 deja de ser ruido y pasa a ser el dato:** la soberanía que los
+analistas anuncian **ya tiene 6.509 repositorios**, con cabeza de 3.626★. **La demanda que Forrester
+proyecta a futuro tiene sustrato HOY**, y es el único plano de este pase donde la magnitud del código
+acompaña a la magnitud del discurso.
+
+**Oportunidad concreta.** `mhfed/vn-law-check` (MIT, permisiva) **es forkeable** y es el punto de
+partida natural para cumplimiento vietnamita con alcance extraterritorial — un encargo que, por esa
+extraterritorialidad, **no es sólo para clientes de Vietnam**. 🔴 **Pero no se promete sobre la API:
+la API lo marca `NOASSERTION` y el fichero dice `MIT License`.** Léase el fichero (`Receta 149`).
 
 ### LATAM
 
@@ -9132,6 +9247,53 @@ europeo es improbable que arraigue en América Latina**. **No se resuelve: se re
 **Huecos declarados:** Argentina, Perú, Uruguay y Colombia **sin censar** en este plano;
 y no se midió si alguna agencia de la región exige `security.txt` en sus portales públicos,
 que sería el único punto donde este plano tocaría una obligación LATAM.
+
+
+### Actualización del pase 64 (2026-12-23) — **el modelo que la región presenta como su buque insignia NO TIENE SUSTRATO HALLABLE EN GITHUB, y eso se escribe en vez de callarse**
+
+**MEDICIÓN PROPIA (PRIMARIA), y es un hueco informado, no un silencio.** La búsqueda global de este
+pase afirma que Chile *«spearheaded the launch of Latam-GPT, the first open-source AI language model
+trained on data from Latin America»*. **Se fue a buscar el código:**
+
+| Sonda (`search/repositories`) | `total_count` | Cabeza real |
+|---|---|---|
+| `latam gpt` | **7** | 🔴 `alura-es-cursos/2250-IA-para-Desarrolladores-…` (**19★**) — **es un repo de CURSO** |
+| | | `alura-es-cursos/2134-gpt-python` (6★) — **otro curso** |
+| **`latam-gpt spanish llm`** | 🔴 **0** | — |
+
+⇒ **Bajo estas dos sondas, el modelo abierto insignia de la región no aparece: lo que aparece es
+material de formación.** ⚠️ **Lo que esto acredita y lo que NO:** acredita que **estas sondas no lo
+encuentran**; **no** acredita que no exista. Puede estar bajo otro nombre, en otra forja, o
+distribuido como pesos y no como repositorio. **Se declara como hueco de CANAL** (`G64-2`: GitLab,
+Gitee y Codeberg sin censar; además esta KB sólo extrae rutas `github.com`). **Signo del error:
+subestima LATAM.** 🔑 **Pero el contraste intra-región sí es limpio y se mide en la misma frase: APAC
+produjo `vn-law-check` con 550★ bajo una sonda equivalente de normativa local, y LATAM produjo dos
+repos de curso.**
+
+**Adopción (fuente SECUNDARIA: BID, CEPAL, foros).** Una encuesta del **BID de mayo de 2026** a
+startups cuya actividad principal **no** es tecnológica halló que **el 85 % ya usa herramientas de IA
+generativa** — un número de adopción **altísimo**. Las barreras citadas son **infraestructura, coste
+de implantación, retención de talento e incertidumbre regulatoria**, y la adopción de alto perfil
+está **concentrada en el sector financiero**. AWS, Microsoft y Google amplían centros de datos en
+**Argentina, Brasil y México**.
+
+🔑 **La tensión que un estudio debe saber nombrar: 85 % de adopción declarada y un buque insignia sin
+código hallable son el mismo hecho visto por dos lados — LATAM CONSUME IA mucho más de lo que
+PUBLICA IA.** Esa asimetría es la oportunidad: **el trabajo no es llevar IA a la región, es convertir
+en activo reutilizable lo que la región ya está usando sin publicar.**
+
+**Regulación.** Ningún país latinoamericano tiene hoy un régimen de IA **plenamente maduro y
+armonizado**. **Perú es el más avanzado**: publicó en **septiembre de 2025** el Reglamento de la
+**Ley N.º 31814**. **México** acumula **más de 60 iniciativas desde 2020 y ninguna aprobada**. La
+región tiende a **mirar el modelo europeo**. ⚠️ **Todo este párrafo es SECUNDARIO** (`G64-5`): este
+pase **no leyó ni la Ley 31814 ni su reglamento**.
+
+**Oportunidad concreta.** Con **60 iniciativas sin aprobar en México** y un reglamento **ya vigente
+en Perú**, el entregable que se vende no es «cumplimiento» sino **portabilidad de cumplimiento**:
+una capa de control que **no se reescriba** cuando cada país apruebe lo suyo. `Receta 148`
+(inventario con cuatro estados) es la base barata, porque **lo primero que pide cualquiera de esos
+regímenes es saber QUÉ componentes de terceros hay dentro** — y esta KB acaba de medir que, sin
+auditar, **≈ 5,5 % de ese inventario apunta a sitios que ya no son lo que dicen ser.**
 
 ## Posicionamiento Globant
 
@@ -12119,3 +12281,85 @@ append-only, y se reporta.
   15 M€ / 3 %. Hipótesis (tope alto = prácticas prohibidas; bajo = divulgación) **NO verificada**.
 - **`G63-6` — Forjas no-GitHub. Denominador: desconocido.** El cero de APAC y el de LATAM se miden
   **sólo sobre GitHub**. Gitee en particular **no se censó**. **Signo del error: subestima** APAC.
+
+## Market size — addendum del pase 64 (2026-12-23): **el plano cuyo mercado NO EXISTE como categoría y cuyo único número duro es una TASA DE DEFECTO medida sobre esta propia KB**
+
+**No doy un tamaño de mercado para «verificación de identidad de repositorio», y la razón es que
+medí que la categoría no existe:** la sonda `stale github url checker` devuelve **0 repositorios**.
+Un plano sin un solo proyecto no tiene informe de analista, y cualquier cifra que publicara aquí
+sería inventada.
+
+**Lo que SÍ tengo es primario, reproducible y propio** — una tasa de defecto sobre un inventario real
+de 1.707 rutas publicadas:
+
+| Magnitud | Valor | Grado |
+|---|---|---|
+| Rutas publicadas auditadas en canal A | **1.707 (100 %)** | **PRIMARIO** |
+| Rutas vivas | **1.696** | **PRIMARIO** |
+| Discordantes A✅/B422, sobre muestra de 200 | **5 = 2,5 %** | **PRIMARIO, de muestra** |
+| **Archivadas** (verde en AMBOS canales), sobre 195 | **6 = 3,1 %** | **PRIMARIO, de muestra** |
+| **Rancidez total de filas publicadas** | **≈ 5,5 %** | **PRIMARIO, de muestra** |
+| Coste de medirlo | **35 s** (canal A, 1.707 rutas, paralelismo 14) + **~1 llamada/slug a 30/min** (canal B) | **PRIMARIO** |
+
+🔑 **El número que se le lleva a un cliente no es un TAM: es «uno de cada dieciocho enlaces de
+repositorio de tu documentación apunta a algo que ya no es lo que dice ser, y medirlo cuesta una
+tarde».** Eso se cierra; un tamaño de mercado inventado, no.
+
+**Cifras regionales de este pase — TODAS SECUNDARIAS y en conflicto declarado:** EMEA **+7 %** de
+gasto TI 2026 (IDC) frente a **59 %** de proyectos descontinuados (IDC, n=673) y **88 % opera agentes
+/ 7 % preparado** (Veeam); APAC con gasto en **infraestructura 56 % / seguridad 49 %** (KPMG); LATAM
+con **85 %** de startups no-tecnológicas usando IA generativa (BID, mayo 2026). ⚠️ **Estas cuatro
+fuentes son encuestas propias de sus autores, con denominadores y definiciones distintas, y NO se
+suman ni se comparan entre sí.**
+
+## Regional-insert pointer — pase 64
+
+**Medido en código AL CERRAR sobre el fichero ya escrito, no heredado** (el pase 63 dejó escrito que
+sus cuatro líneas no debían copiarse, **y no se copiaron**).
+
+| Región | Cabecera regional | Línea del empalme `### Actualización del pase 64` | Verificado caminando hacia ARRIBA |
+|---|---|---|---|
+| North America | **206** | **2171** | ✅ 1/1 |
+| EMEA | **2207** | **4573** | ✅ 1/1 |
+| APAC | **4608** | **6740** | ✅ 1/1 |
+| LATAM | **6781** | **9252** | ✅ 1/1 |
+
+**`^## Opportunities by region$` aseverado ÚNICO como línea completa** (`grep -c` = 1). Las cuatro
+cabeceras regionales siguen siendo **4 y sólo 4**, **únicas**, y **este plano NO tiene bloque
+`Global`**. **Censo ejecutado 1/1/1/1**, cada empalme verificado **en código** caminando hacia arriba
+hasta su `###` regional, **con control negativo fuera de span** (una línea posterior a
+`## Posicionamiento Globant`, línea **9298**, se clasifica correctamente como FUERA).
+
+✅ **El defecto de colocación del pase 49 que el pase 63 denunció NO se reprodujo aquí:** el bloque
+LATAM de este pase está en **9252**, es decir **ANTES** de `## Posicionamiento Globant` (9298) y por
+tanto **dentro** del span de `### LATAM`. **Medido, no supuesto.**
+🔴 **El defecto del pase 49 sigue donde estaba y NO se reparó**, por append-only, y se vuelve a
+reportar aquí para que no se pierda.
+
+🔴 **Estas cuatro líneas son válidas en el commit de este pase y NO deben copiarse en el pase 65.**
+
+## Citability & gaps — addendum del pase 64 (2026-12-23): **5 brechas, `G64-1` … `G64-5`, cada una con unidad, denominador y signo del error**
+
+- 🔴 **`G64-1` — Denominador del canal B. Unidad: slugs.** Sólo **200 de 1.696** rutas vivas pasaron
+  por `search/repositories`; las tasas **2,5 %** y **3,1 %** son **de muestra, no de censo**.
+  **Signo del error: desconocido.** Sospecha concreta de sesgo, declarada ex ante para el pase 65:
+  `agents/top.md` y `repos/foundations.md` concentran repos **grandes**, y **los grandes se
+  transfieren más** (3 de las 4 transferencias son «éxito ⇒ organización propia»).
+- 🔴 **`G64-2` — Forjas no-GitHub. Denominador: desconocido. HEREDADO de `G63-6` y NO corregido.**
+  GitLab, Gitee y Codeberg **sin censar**; el extractor sólo cosecha `github.com`. **Signo del error:
+  subestima**, y afecta sobre todo a **APAC** (Gitee) y a **LATAM** (el caso Latam-GPT).
+- 🔴 **`G64-3` — `GreenAlgorithms/green-algorithms-tool`: sin resolver.** Discordante A✅/B422, dueño
+  vivo con **un** repo (`GreenMetaData`, 4★), **sin casa nueva hallada por nombre**. **No se afirma
+  transferencia ni muerte.** Es **1 de 5**, y por eso la mayoría de transferencias se publica como
+  **4/5 y no 5/5**.
+- ⚠️ **`G64-4` — Falsos positivos del extractor. Unidad: slugs. Medido: 2 de 11.** `OWNER/NAME` y
+  `OWNER/REPO` son **plantillas de comando de esta misma KB**, usadas correctamente dentro de bloques
+  de código. **El regex cosecha la documentación de su propio método.** Corregido en `Receta 148`.
+  **Signo del error: sobreestima la mortandad.**
+- 🔴 **`G64-5` — Fuente primaria legal: CERO en este pase. Unidad: documentos.** Todo el material
+  regulatorio regional (AI Act y sus retrasos, AIDA, Ley peruana 31814 y su reglamento, ley
+  vietnamita y su extraterritorialidad, marco coreano) viene de **analistas y bufetes vía buscador**.
+  **Ninguna norma se leyó en su texto.** **Signo del error: desconocido**; en particular **no se
+  afirma ninguna FECHA de entrada en vigor**. La única medición propia del párrafo APAC es
+  `singapore ai governance testing` = **0**.
+

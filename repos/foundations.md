@@ -4213,3 +4213,74 @@ licencia** que `retail` nombró en su pase 63 (instrumento vinculante que no es 
 📌 **El número que importa: un chequeo de «¿existe `LICENSE`?» da 8/8 LIMPIO. Las concesiones
 realmente usables son 6/8 = 75 %.** Presencia del fichero: 100 %. Concesión utilizable: 75 %.
 **El 25 % de diferencia es invisible a cualquier auditoría que cuente ficheros.**
+
+---
+
+## Pase 64 (2026-12-23) — el plano de la **IDENTIDAD Y VIGENCIA DE UNA RUTA**: 6 filas nuevas, y la herramienta que faltaba NO EXISTE
+
+> **Por qué este plano y no otro.** La nominación de §472 obligaba a re-auditar los 1.707 slugs ya
+> publicados. Al hacerlo quedó claro que esta KB —y cualquier KB de ingeniería— depende de un
+> artefacto que **nunca había censado: la herramienta que comprueba que una URL publicada sigue
+> siendo la casa del proyecto.** Se censó, y el resultado es un cero con cola.
+
+| Repo | Licencia (leída del FICHERO, con su RUTA) | ★ | `pushed_at` | Para qué sirve en este plano |
+|---|---|---|---|---|
+| [lycheeverse/lychee](https://github.com/lycheeverse/lychee) | **Apache-2.0** — `master/LICENSE-APACHE`, **10.842 B** | 4.237 | 2026-12-21 | Verificador de enlaces rápido en Rust. **El más capaz del censo**; acepta Markdown, HTML y texto |
+| [raviqqe/muffet](https://github.com/raviqqe/muffet) | **MIT** — `main/LICENSE`, 1.063 B | 2.618 | 2026-12-23 | Rastreador de enlaces rotos paralelo, un binario Go. Bueno para CI |
+| [tcort/markdown-link-check](https://github.com/tcort/markdown-link-check) | **ISC** — `master/LICENSE.md`, **753 B**, **sin línea de título** | 722 | 2026-10-22 | Comprueba enlaces **dentro de Markdown**, que es el formato de esta KB |
+| [filiph/linkcheck](https://github.com/filiph/linkcheck) | **MIT** — `master/LICENSE`, 1.068 B | 468 | 2026-02-16 | Verificador de sitios en Dart. **El único del censo cuyo `pushed_at` tiene 10 meses** |
+| [cdxgen/cdxgen](https://github.com/cdxgen/cdxgen) | **Apache-2.0** — `master/LICENSE`, **11.357 B** | 1.165 | 2026-12-23 | Generador de SBOM multi-lenguaje. **Casa actual de `CycloneDX/cdxgen`** |
+| [digital-credential-frameworks/askar](https://github.com/digital-credential-frameworks/askar) | **Apache-2.0** — `main/LICENSE`, **10.776 B** | 89 | 2026-12-18 | Almacén cifrado de secretos de credenciales. **Casa actual de `openwallet-foundation/askar`** |
+
+⚠️ **UNA PIEZA DEL CENSO QUE NO SE PUBLICA COMO FILA USABLE:** `thp/urlwatch` (3.153★) — su fichero
+es `master/COPYING` (1.408 B) y **empieza por `Copyright (c) 2008-2026 … All rights reserved`, sin
+nombre de licencia en la primera línea**; la API dice `NOASSERTION`. **Vivo y popular, pero la
+concesión no se leyó con certeza ⇒ no se promete.** (Mismo criterio que aplicó el pase 12 con
+`editorconfig-checker.python`.)
+
+### 🔬 La huella de Apache-2.0 tiene COLA, no cuatro valores — y el nombre del fichero lo decide
+
+`travel` (pase 82) midió **cuatro** pesos distintos de Apache-2.0 (11.358 · 11.357 · 11.340 · 10.769)
+y propuso un tercer eje («si el apéndice se ejecutó»). **Este pase añade dos valores más, de una
+industria distinta:**
+
+| Fichero | Ruta | Bytes | Nota |
+|---|---|---|---|
+| `cdxgen/cdxgen` | `master/LICENSE` | **11.357** | **reproduce el canónico de `travel` al byte** |
+| `digital-credential-frameworks/askar` | `main/LICENSE` | **10.776** | **a 7 B** del 10.769 de `eudi-dev` |
+| `lycheeverse/lychee` | **`master/LICENSE-APACHE`** | **10.842** | 🔴 **no existe `LICENSE` a secas: `LICENSE` da 404** |
+
+🥇 **Lo que esto cambia: la huella de Apache-2.0 no es un conjunto de cuatro valores, es una
+DISTRIBUCIÓN CON COLA**, y dos ficheros que difieren en **7 B** conceden exactamente lo mismo.
+⇒ **El peso no es un identificador de licencia.** Sirve para detectar *modificación*, nunca para
+decidir *qué licencia es*.
+
+🔑 **Y `lychee` re-confirma la nota de método del pase 9 fuera de muestra: hay que RESOLVER EL NOMBRE
+DEL FICHERO ANTES de leerlo.** Un auditor que pruebe sólo `LICENSE` concluye «sin licencia» sobre un
+repo de 4.237★ **que es Apache-2.0 perfectamente concedido**. **Presencia de `LICENSE` ≠ concesión;
+ausencia de `LICENSE` ≠ ausencia de concesión.** Esto completa por el otro extremo el `75 %` que
+midió el pase 63 (presencia 100 %, concesión utilizable 75 %).
+
+### 🥇 EL CERO QUE ORDENA ESTE PLANO
+
+| Sonda (`search/repositories`) | `total_count` | Cabeza |
+|---|---|---|
+| **`stale github url checker`** | 🔴 **0** | — |
+| `link rot checker` | **12** | `Protocol-zero-0/link-rot-scanner`, **2★** |
+| `canonical repository url` | **11** | `alferov/get-github-url`, **3★** |
+| `repository transferred redirect` | **5** | `ellenhamaker/RI-CLPM`, 13★ (**ruido: es estadística**) |
+| `repo moved notice` | **17** | `nolanlawson/pouchdb-find`, 431★ (**ruido: es una BD**) |
+| `ls-remote` | **122** | `npm/npm-remote-ls`, 91★ |
+
+**Hay verificadores de ENLACES (miles de estrellas) y no hay ni uno de IDENTIDAD DE REPOSITORIO.**
+La diferencia no es cosmética: `lychee` y `muffet` preguntan *¿responde esta URL?*, y **las cuatro
+transferencias de este pase responden 200 en ambos canales HTTP**. Un verificador de enlaces las
+habría dado **todas por buenas**. ⇒ La pregunta *¿sigue siendo esta ruta la casa del proyecto?*
+**no tiene herramienta**, y su respuesta requiere **comparar HEADs entre dos rutas**, que es
+justo lo que ningún link-checker hace.
+
+📌 **Consecuencia para Globant, cuantificada sobre esta KB:** 5 discordantes en una muestra de 200
+⇒ **~2,5 %**, que escalado a los 1.696 slugs vivos son **≈ 42 rutas rancias publicadas**. En el
+repositorio de un cliente con 400 repos y un `AGENTS.md` por repo, **ese 2,5 % es IP de verificación,
+no una tarea de limpieza.** Receta ejecutable: **`Receta 148`**.
+

@@ -7090,3 +7090,143 @@ La clase de `MUST` > 0 se dispersa 72×. **La variación intraclase es CUATRO VE
 ⇒ saber que un método tiene cero palabras normativas **no te dice nada** sobre si se adoptará.
 **«Ralo» no es una condición que produzca adopción; es simplemente una variable sin poder
 predictivo** — y por eso el pase 62, con dos puntos, vio una ley donde había una coincidencia.
+
+---
+
+## Receta 148 — **Auditar las URLs de repositorio que un cliente ya publicó, y separar TRANSFERENCIA de MUERTE, de VACÍO y de ARCHIVO, en una tarde**
+
+**Cuándo se usa.** El cliente tiene documentación, un catálogo de servicios, un portal de
+desarrollador, un `AGENTS.md` por repo o un inventario de dependencias **con URLs de GitHub escritas
+a mano**. Nadie sabe cuáles siguen siendo válidas. Esta receta lo mide; **no lo estima**.
+
+**Por qué no sirve un verificador de enlaces.** Medido en el pase 64: las **4 transferencias
+confirmadas** responden **200 en ambos canales HTTP**. `lychee` y `muffet` las dan **todas por
+buenas**. Un link-checker responde *¿contesta la URL?*; la pregunta real es *¿sigue siendo esta ruta
+la casa del proyecto?*, y **esa herramienta no existe** (`stale github url checker` = **0 repos**).
+
+### Las piezas, todas verificadas
+
+| Pieza | Licencia | Papel |
+|---|---|---|
+| [`lycheeverse/lychee`](https://github.com/lycheeverse/lychee) | Apache-2.0 (`LICENSE-APACHE`, 10.842 B) | Extrae y comprueba enlaces de Markdown/HTML — **capa 1, barata** |
+| [`raviqqe/muffet`](https://github.com/raviqqe/muffet) | MIT (1.063 B) | Alternativa Go de un binario, buena en CI |
+| [`tcort/markdown-link-check`](https://github.com/tcort/markdown-link-check) | ISC (753 B) | Si las fuentes son Markdown puro |
+| `git` + `gh` | — | **Capa 2: identidad. Es la que no existe como producto** |
+| [`cdxgen/cdxgen`](https://github.com/cdxgen/cdxgen) | Apache-2.0 (11.357 B) | Si el inventario sale de dependencias, genera el SBOM del que extraer rutas |
+
+### El cableado, en cuatro estados y no en dos
+
+```bash
+# CAPA 1 — extraer las rutas. No las inventes: sácalas del material del cliente.
+grep -ohE 'github\.com/[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+' docs/**/*.md \
+  | sed -E 's#github\.com/##; s/[.,)]+$//' | sort -u > slugs.txt
+
+# ⚠️ CONTROL OBLIGATORIO: este grep TAMBIÉN cosecha las plantillas de comando del
+# propio cliente (OWNER/REPO, OWNER/NAME, <owner>/<repo>). En el pase 64 produjo
+# 2 falsos positivos de 11. Fíltralos ANTES de llamarlos datos.
+grep -vE '^(OWNER|<owner>|USER|ORG)/' slugs.txt > slugs.clean.txt
+
+# CAPA 2 — los CUATRO estados. Nunca dos.
+while read s; do
+  out=$(timeout 20 git ls-remote "https://github.com/$s" 2>&1); rc=$?
+  refs=$(echo "$out" | grep -c $'\t')
+  if   [ $rc -eq 0 ] && [ "$refs" -gt 0 ]; then a=SIRVE_REFS
+  elif [ $rc -eq 0 ] && [ "$refs" -eq 0 ]; then a=EXISTE_PERO_VACIO     # <- rc=0 y CERO refs
+  else a=AUSENTE_O_PRIVADO; fi                                          # <- rc=128, pide usuario
+  echo -e "$s\t$a"
+done < slugs.clean.txt > capa2.tsv
+
+# 🔴 REINTENTO OBLIGATORIO SOBRE LAS MUERTES, NUNCA SOBRE LAS VIDAS.
+# En el pase 64 un censo paralelo de un disparo declaro muerto un repo de 275.712 estrellas.
+# El error es ASIMETRICO: la prisa solo mata, nunca resucita.
+awk -F'\t' '$2=="AUSENTE_O_PRIVADO"{print $1}' capa2.tsv | while read s; do
+  for i in 1 2 3; do
+    timeout 25 git ls-remote --exit-code "https://github.com/$s" HEAD >/dev/null 2>&1 && { echo "$s FALSO_NEGATIVO"; break; }
+  done
+done
+
+# CAPA 3 — identidad, vigencia y nombre canonico, en UNA sola llamada por slug.
+# archived y full_name vienen GRATIS aqui: no leerlos es el error del pase 64.
+gh api -X GET search/repositories -f q="repo:$s" \
+  --jq '.items[0] | {canonico: .full_name, archivado: .archived, spdx: .license.spdx_id, empujado: .pushed_at}'
+```
+
+### Cómo se prueba una TRANSFERENCIA, que es el caso que nadie detecta
+
+```bash
+# 1) Discordancia: canal A sirve refs pero search/repositories da 422.
+# 2) Busca el nombre por 'in:name' y ordena por estrellas.
+# 3) 🔑 Compara los DOS HEAD *EN LA MISMA VENTANA*. El HEAD SE MUEVE:
+#    en el pase 64, cdxgen cambio de HEAD a mitad de la medicion (push real).
+so=$(git ls-remote "https://github.com/$VIEJA" HEAD | cut -f1)
+sn=$(git ls-remote "https://github.com/$NUEVA" HEAD | cut -f1)
+[ -n "$so" ] && [ "$so" = "$sn" ] && echo "TRANSFERENCIA CONFIRMADA"
+# CONTROL NEGATIVO, siempre: el mismo test sobre dos repos que NO son el mismo
+# proyecto debe dar HEAD distinto. Si da igual, tu instrumento esta roto.
+```
+
+### Cómo se leen los dos errores de la API, que están al revés de lo que dicen
+
+| Respuesta a `q=repo:<owner>/<name>` | Qué significa de verdad | Severidad |
+|---|---|---|
+| **HTTP 422** «the resources do not exist» | el **repo** se fue, **el dueño sigue vivo** | **la menor** |
+| **`total=0`**, silencioso, sin error | 🔴 **el DUEÑO entero desapareció** | **la mayor** |
+
+**Confírmalo siempre con un segundo canal de dueño:** `q=user:<owner>`.
+
+### Lo que se entrega y lo que NO se promete
+
+✅ Se entrega: inventario con **cuatro estados**, nombre canónico por fila, `archived`, SPDX,
+`pushed_at`, y **las transferencias probadas por HEAD con control negativo**.
+🔴 **NO se promete**: ni «todas las URLs están bien» (un repo **archivado da verde en los dos
+canales**: ≈ 3,1 % medido), ni que la ausencia de `LICENSE` signifique ausencia de licencia
+(`lychee` es Apache-2.0 en `LICENSE-APACHE` y `LICENSE` da 404), ni cobertura fuera de GitHub
+(**GitLab, Gitee y Codeberg quedan sin censar; signo del error: subestima**).
+
+**Tamaño real:** 1.707 rutas se midieron en el canal A en **35 s** con paralelismo 14. El coste
+no está en la capa 1, está en la capa 3, que es **1 llamada de API por slug a ~30/min**.
+**Presupuesta por la capa 3 y muestrea si el inventario pasa de ~2.000.**
+
+---
+
+## Receta 149 — **Decidirle a un cliente si puede forkear y cerrar una plataforma vertical, antes de que el pitch lo prometa**
+
+**El error que evita, medido en el pase 64.** La búsqueda global de este mismo pase afirmó que
+**Huly es «fully open-source under the Apache License 2.0»**. El fichero dice **EPL-2.0** (14.197 B).
+Entre una cosa y la otra hay una obligación de **publicar el fuente modificado** que Apache-2.0 no
+impone. **El pitch ya estaba escrito con el dato malo.**
+
+### El procedimiento, en el orden que importa
+
+```bash
+# 1) RESUELVE EL NOMBRE DEL FICHERO ANTES DE LEERLO. No asumas LICENSE.
+for br in main master; do for f in LICENSE LICENSE.md LICENSE.txt LICENSE-APACHE COPYING; do
+  curl -sf -o lic.txt "https://raw.githubusercontent.com/$SLUG/$br/$f" && echo "ENCONTRADO: $br/$f" && break 2
+done; done
+
+# 2) LEE LA PRIMERA LINEA, que es donde esta el nombre de la licencia...
+head -1 lic.txt
+# ...salvo cuando NO lo esta: markdown-link-check (ISC) y urlwatch empiezan por "Copyright".
+#    Si la linea 1 empieza por Copyright, la licencia esta MAS ABAJO. Sigue leyendo.
+
+# 3) NO uses el PESO como identificador. Apache-2.0 tiene cola medida:
+#    11.358 / 11.357 / 11.340 / 10.842 / 10.776 / 10.769 -- seis valores, misma concesion.
+#    El peso detecta MODIFICACION; jamas decide QUE licencia es.
+sha256sum lic.txt
+```
+
+### La tabla de decisión que se le enseña al cliente
+
+| Lectura del fichero | ¿Forkear y cerrar? | Qué se le dice |
+|---|---|---|
+| **MIT / Apache-2.0 / BSD / ISC** | ✅ sí | Base segura. Apache-2.0 además trae cláusula de patentes |
+| **EPL-2.0** (Huly) | ⚠️ con condiciones | Copyleft **de fichero**: lo modificado se publica. La capa AI **nueva y separada** puede ser propietaria |
+| **GPL-3.0** (Dolibarr) | ⚠️ derivado completo abierto | Sirve de plataforma, no de base cerrada |
+| **AGPL-3.0** (EspoCRM) | 🔴 no, si es SaaS | Obliga **también en uso como servicio de red**. Es el caso que mata un pitch de SaaS |
+| **`NOASSERTION`** (NocoBase) | 🔴 no se promete nada | Vivo y popular **no es lo mismo que concedido**. Léelo o no lo prometas |
+
+🔑 **Y el cierre que vale más que la tabla:** cuando la API y el fichero se contradicen,
+**ha ganado el fichero las dos veces que ha pasado en esta KB** (`hermes-agent` y `mhfed/vn-law-check`,
+ambos `NOASSERTION` en la API y `MIT License` en el fichero). **Si sólo vas a leer un canal, lee el
+fichero.**
+

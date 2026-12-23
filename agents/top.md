@@ -3057,3 +3057,79 @@ vacío**. Rellenarlo con frameworks genéricos sería inventar cobertura.
 ⚠️ **TRAMPA DE ESTE CENSO, medida: `editorconfig-checker/editorconfig-checker.python` (56★) lee
 `NOASSERTION`** mientras sus hermanos Go/PHP/JS leen `MIT`. **Misma familia, mismo dueño, cuatro
 repos, y uno pierde la concesión.** No se incluye como fila usable por eso.
+
+---
+
+## Pase 64 (2026-12-23) — 4 filas nuevas, y una RE-AUDITORÍA de las 1.707 rutas que esta KB ya publicaba
+
+> **Las 4 filas de abajo son las únicas altas del pase, y son 4 porque son 4 las que pasaron los tres
+> filtros** (vivo en `ls-remote` con reintento · presente en `search/repositories` · **licencia leída
+> del FICHERO**). **Cero filas de ejemplo, cero relleno.** Las 4 búsquedas globales del encargo
+> aportaron **exactamente una** de las cuatro; las otras tres salieron de la auditoría y del probe
+> regional.
+
+| Agente | Repo | Licencia (leída del fichero) | ★ | `pushed_at` | Región | Qué es |
+|---|---|---|---|---|---|---|
+| **OpenHands** | [OpenHands/OpenHands](https://github.com/OpenHands/OpenHands) | **MIT** — 1.096 B, título `The MIT License (MIT)`, 1 titular | 96.192 | 2026-12-23 | Global | Agente de codificación autónomo (ex-OpenDevin). **Es la casa ACTUAL de lo que esta KB publicaba como `All-Hands-AI/OpenHands`** |
+| **Understand-Anything** | [KnowifyLab/Understand-Anything](https://github.com/KnowifyLab/Understand-Anything) | **MIT** — 1.111 B, **DOS líneas de titular** (`Yuxiang Lin` + `Infinite Universe, Inc.`) | 97.478 | 2026-12-23 | Global | Agente multimodal de comprensión de documentos/medios. **Casa actual de `Egonex-AI/Understand-Anything`** |
+| **OpenAI Agents SDK (Python)** | [openai/openai-agents-python](https://github.com/openai/openai-agents-python) | **MIT** — 1.063 B, 1 titular (`2025 OpenAI`) | 31.515 | 2026-12-23 | Global | SDK de orquestación de agentes con handoffs y guardrails. **La ÚNICA alta que vino de los listicles** |
+| **vn-law-check** | [mhfed/vn-law-check](https://github.com/mhfed/vn-law-check) | **MIT** — 1.356 B † | 550 | 2026-12-14 | **APAC** | Verificador de cumplimiento contra normativa vietnamita. **El único sustrato APAC real del pase** |
+
+† 🔴 **`vn-law-check`: el fichero dice `MIT License`; la API dice `NOASSERTION`.** **Segunda
+instancia en esta KB del mismo desacuerdo** (la primera, `NousResearch/hermes-agent`, ya documentada).
+**Dos de dos veces, el canal que acierta es el FICHERO.**
+
+### 🔬 Descomposición EXACTA de MIT — y por qué `travel 82-L2` queda INCOMPLETA fuera de su muestra
+
+`travel` (pase 82) cerró que *«la constante de MIT es `1.038 B + la línea de copyright»*, sobre cinco
+repos. Medido aquí sobre cuatro **de otra industria**, normalizando (quitando las líneas que
+contienen «copyright») y hasheando el resto:
+
+| Repo | Total | Cuerpo normalizado | `sha256` del cuerpo | Líneas de titular |
+|---|---|---|---|---|
+| `openai/openai-agents-python` | 1.063 B | **887 B** | `40f274c27dc2` | 1 |
+| `langchain-ai/langgraph` | 1.072 B | **887 B** | `40f274c27dc2` | 1 |
+| `KnowifyLab/Understand-Anything` | 1.111 B | **887 B** | `40f274c27dc2` | **2** |
+| `crewAIInc/crewAI` | 1.055 B | **874 B** | `87db098c5738` | 1 |
+
+🥇 **Tres de cuatro cuerpos son BYTE-IDÉNTICOS: 887 B, `40f274c27dc2`, 18 líneas.** El cuarto,
+`crewAI`, difiere en **exactamente** el título `MIT License` más su línea en blanco (**14 B**): no
+lo trae.
+
+🔑 **Y el `+43 B` de `Understand-Anything` se explica al byte: tiene DOS titulares**
+(`Copyright (c) 2026 Infinite Universe, Inc.` = 42 caracteres + salto = **43 B**).
+⇒ **`travel 82-L2` no es errónea: es INCOMPLETA.** Dice «+ **la** línea de copyright», en singular,
+y **la cardinalidad de titulares no es siempre 1**. Su muestra de cinco tenía uno cada uno.
+
+⇒ **`64-L5`: la unidad estable de un fichero MIT es el CUERPO de 887 B (`40f274c27dc2`); todo lo que
+va encima es una CABECERA DE CARDINALIDAD VARIABLE** (0-1 línea de título × N ≥ 1 titulares).
+**El peso del fichero no identifica la licencia; el hash del cuerpo sí.**
+
+### 🔴 RE-AUDITORÍA DE DOBLE CANAL — ERRATA SOBRE FILAS YA PUBLICADAS
+
+**Censo: los 1.707 slugs distintos de los 8 ficheros canónicos, el 100 % por el canal A.**
+Esta KB es **append-only**, y su propio pase 63 fijó el precedente al hallar un defecto de
+colocación en un predecesor: *«se deja donde está, porque el historial es append-only, y se
+reporta»*. **Se sigue ese precedente: las filas de arriba NO se reescriben; la corrección se publica
+aquí abajo, nombrando fila por fila.** ⚠️ **Se declara la tensión: §472 pedía anotar «en la fila»,
+y el append-only lo impide. Esta errata es el cumplimiento parcial, y la parte incumplida se nombra.**
+
+**Filas MUERTAS publicadas en este fichero** (verificadas con 3 reintentos secuenciales):
+
+| Fila publicada aquí | Estado real | Canal B | Diagnóstico |
+|---|---|---|---|
+| `Zalayetha/Carbon-Scout` (ya se publicó como «sin licencia, 0★») | 🔴 **MUERTA** (rc=128) | **422** | repo borrado; **el dueño vive, 7 repos** |
+| `mahmudul-islam32/carbon-aware-k8s-scheduler` (publicada como **MIT, 1★**) | 🔴 **MUERTA** (rc=128) | **422** | repo borrado; **el dueño vive, 47 repos** |
+
+**Fila cuya RUTA cambió de casa** (el contenido vive; la URL publicada ya no es la suya):
+
+| Fila publicada aquí | Casa actual | Prueba |
+|---|---|---|
+| `All-Hands-AI/OpenHands` | [OpenHands/OpenHands](https://github.com/OpenHands/OpenHands) | **HEAD idéntico**, leído en la misma ventana |
+| `Egonex-AI/Understand-Anything` | [KnowifyLab/Understand-Anything](https://github.com/KnowifyLab/Understand-Anything) | **HEAD idéntico**, leído en la misma ventana |
+
+✅ **DESMENTIDO DE UNA ALARMA PROPIA:** el censo de un disparo marcó muerta la fila
+`NousResearch/hermes-agent` (**275.712★, el #3 del vertical**). **Es FALSO: 3/3 vivo con reintento,
+`B:total=1`, `pushed_at` hoy.** La fila es correcta y **el fallo era de mi instrumento**.
+**Ninguna fila se marca muerta en esta KB con un solo disparo de `ls-remote` paralelo.**
+

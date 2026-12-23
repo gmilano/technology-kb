@@ -2351,3 +2351,66 @@ verificador que no existe**, no integrar uno que sí.
 CodeMeta» o «con la guía CFF» es prometer conformidad con un documento **que no obliga a nada**:
 no hay criterio contra el que fallar. Se puede prometer *adopción del formato*; **no se puede
 prometer conformidad**, y la diferencia es contractual.
+
+---
+
+## Pase 64 (2026-12-23) — **`archived` es un tercer estado que NINGUNO de los dos canales ve, y esta KB publica una plataforma congelada en 2020 como si fuera de partida**
+
+🥇🥇🥇 **EL HALLAZGO DE VERTICALES DE ESTE PASE ES UNA ERRATA PROPIA, Y ES LA MÁS CARA DE TODAS
+PORQUE AFECTA A LO QUE SE LE PROPONE A UN CLIENTE COMO PUNTO DE PARTIDA.**
+
+Este fichero publica **`apache/ofbiz` cuatro veces** como vertical de partida (ERP/CRM). Medido hoy:
+
+| Ruta | Canal A (`ls-remote`) | Canal B | ★ | `pushed_at` | `archived` |
+|---|---|---|---|---|---|
+| **`apache/ofbiz`** (la publicada 4×) | ✅ **viva** | ✅ **total=1** | 805 | **2020-04-27** | 🔴 **`True`** |
+| [`apache/ofbiz-framework`](https://github.com/apache/ofbiz-framework) (también publicada, 3×) | ✅ viva | ✅ total=1 | **1.189** | **2026-12-22** | `False` |
+
+🔴 **Las dos rutas dan VERDE en los dos canales del gate de doble canal.** Una lleva **seis años y
+ocho meses** sin un push y está **archivada**; la otra se actualizó **ayer**. ⇒ **El gate de doble
+canal que este pase construyó NO detecta esto**, y por eso nace el tercer eje:
+
+⇒ **`64-L6`: existencia (canal A) y presencia en el índice (canal B) son ortogonales a VIGENCIA.
+Un repositorio archivado responde ✅✅ y es un callejón sin salida.** El discriminante es gratis:
+`archived` viene **en la misma respuesta de `search/repositories`** que ya se está pidiendo.
+**No cuesta una llamada más; cuesta leer un campo más.**
+
+### Cuánto pesa, medido sobre muestra aleatoria declarada
+
+| Defecto de fila publicada | Medido | Escalado a los 1.696 slugs vivos |
+|---|---|---|
+| Ruta transferida o muerta (A✅/B 422) | **5 / 200 = 2,5 %** | **≈ 42 rutas** |
+| **Repositorio ARCHIVADO** (A✅/B✅ y aun así congelado) | **6 / 195 = 3,1 %** | **≈ 52 rutas** |
+| **Total de filas con algún grado de rancidez** | **≈ 5,5 %** | **≈ 94 rutas** |
+
+**Los seis archivados de la muestra** (ninguno marcado como tal en esta KB):
+`dagger/container-use` (**4.123★**, Apache-2.0) · `Fraudmarc/fraudmarc-ce` (161★, Apache-2.0) ·
+`EasyDynamics/oscal-react-library` (65★, MIT) · `GovTechSG/singpass-myinfo-oidc-helper` (32★, MIT) ·
+`eclipse-basyx/basyx-pdf-to-aas` (16★, MIT) · `TheRestartProject/Fixometer` (10★, GPL-3.0).
+
+📌 **El más caro es `dagger/container-use`: 4.123★ y archivado.** Las estrellas son un activo
+HISTÓRICO; no dicen nada sobre si el proyecto sigue vivo. **Ordenar candidatos por estrellas sin
+leer `archived` es exactamente cómo se recomienda un callejón sin salida a un cliente.**
+
+### Plataformas verificadas este pase — y una corrección de licencia sobre lo que dicen los listicles
+
+| Plataforma | Repo | Licencia (**medida**) | ★ | `pushed_at` | Capa AI que admite encima |
+|---|---|---|---|---|---|
+| **Huly** | [hcengineering/platform](https://github.com/hcengineering/platform) | 🔴 **EPL-2.0** — fichero de **14.197 B**, 1.ª línea `Eclipse Public License - v 2.0` | 28.380 | 2026-11-09 | Gestión de proyecto/CRM/HR todo-en-uno. Copiloto sobre issues y documentos |
+| **Krayin CRM** | [krayin/laravel-crm](https://github.com/krayin/laravel-crm) | **MIT** | 24.414 | 2026-12-21 | CRM Laravel. Enriquecimiento y scoring de leads por agente |
+| **Apache OFBiz** | [apache/ofbiz-framework](https://github.com/apache/ofbiz-framework) | **Apache-2.0** | 1.189 | **2026-12-22** | ERP/CRM/cadena de suministro. **Usar ESTA ruta, no `apache/ofbiz`** |
+| **NocoBase** | [nocobase/nocobase](https://github.com/nocobase/nocobase) | ⚠️ **`NOASSERTION`** en la API — **no se promete** | 25.358 | 2026-12-23 | Constructor no-code. Vivo y muy activo, **pero la concesión no se leyó** |
+
+🔴 **CORRECCIÓN DE LICENCIA, CONTRA LA FUENTE SECUNDARIA DE ESTE MISMO PASE.** La búsqueda global
+devolvió literalmente que *«Huly Platform is listed as fully open-source under the Apache License
+2.0»*. **Es FALSO, y se refuta con los bytes:** el fichero es **EPL-2.0**, 14.197 B, y la primera
+línea lo dice. **La diferencia es contractual, no cosmética:** EPL-2.0 es copyleft débil con
+obligación de publicar el fuente modificado y cláusula de patentes; **Apache-2.0 no obliga a eso.**
+Prometerle a un cliente «Huly es Apache-2.0, lo forkeamos y lo cerramos» es prometer algo que
+**la licencia no concede.**
+
+⚠️ **AGPL-3.0 descartada deliberadamente, no omitida:** `espocrm/espocrm` (3.749★, muy vivo) es un CRM
+excelente y **queda fuera de las filas usables** porque AGPL-3.0 obliga a liberar el fuente también
+en uso como servicio de red. **Se nombra para que nadie lo «descubra» dentro de tres pases como si
+fuera un hueco.** Lo mismo con `Dolibarr/dolibarr` (GPL-3.0, 8.001★).
+

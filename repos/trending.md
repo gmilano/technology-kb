@@ -4,6 +4,98 @@ region: Global
 updated: 2026-12-23
 ---
 
+## 2026-12-23 (pase 64) — **el error 422 ruidoso de la API significa el problema PEQUEÑO y su `total=0` silencioso significa el GRANDE: está exactamente al revés de lo que dice su propio mensaje**
+
+🥇🥇🥇 **TITULAR — EL MENSAJE DE ERROR DE GITHUB MIENTE SOBRE SU PROPIA SEVERIDAD, Y SE REPRODUJO
+DOS VECES.**
+
+El pase 63 descubrió que `search/repositories` devuelve **HTTP 422** sobre rutas que `ls-remote`
+sirve. Este pase midió **qué significa cada respuesta**, cruzando el canal de repo con un canal de
+DUEÑO (`q=user:<owner>`), y el resultado invierte la lectura intuitiva:
+
+| `q=repo:<owner>/<name>` | `q=user:<owner>` | Significado REAL | Casos medidos |
+|---|---|---|---|
+| **422** «cannot be searched… do not exist» | dueño **VIVO**, N repos | **El repo se fue; el dueño sigue ahí** | `PrismorSec` (5 repos), `Zalayetha` (7), `jsnk07` (8), `mahmudul-islam32` (47) |
+| **`total=0`**, en silencio, sin error | **422** | 🔴 **EL DUEÑO ENTERO DESAPARECIÓ** | `dspl1236`, `jakka351` |
+
+⇒ **`64-L3`: en `search/repositories`, el 422 locuaz es el daño MENOR y el cero mudo es el daño
+MAYOR.** El texto del 422 dice literalmente «*the resources do not exist*» y se dispara justo cuando
+el dueño **sí** existe. **Reproducido en una segunda corrida, celda por celda, 4/4.**
+
+## El canal C que yo mismo pre-registré está CIEGO en esta sesión, y se declara en vez de cambiarlo en silencio
+
+El sobre de este pase pre-registró **tres** canales e insistió en que el tercero —`curl -sI`, para
+leer la redirección 301 que firma una transferencia— era *«el único que puede separar transferido de
+inexistente»*. **Medido: devuelve `403` para TODO.**
+
+| Sonda | `curl -sI` |
+|---|---|
+| `torvalds/linux` (vivo, 257.695★) | **403** |
+| `gmilano/no-existe-pase64-control` (inventado hace 10 min) | **403** |
+| `openai/agents.md` | «200 Connection Established» — **que es la respuesta del PROXY, no de GitHub** |
+
+⇒ El canal C **no discrimina nada aquí**: es el proxy de la sesión, no GitHub. **Se declara muerto y
+NO se sustituye por otra métrica a escondidas** (el defecto que el pase 62 cometió y documentó).
+La transferencia acabó probándose por **SHA idéntico**, que no es el canal que el sobre eligió.
+🔑 **Un sobre sellado sirve precisamente para esto: para que el cambio de instrumento quede visible.**
+
+## El dueño de esta KB mató su propia hipótesis barata antes de creerse la cara
+
+Antes de aceptar «transferencia» para `openai/agents.md`, se probó la explicación mecánica: **que el
+cualificador `repo:` se atragante con un PUNTO en el nombre.** Esta KB publica **21 slugs con punto**.
+
+| Sonda con punto | Canal A | Canal B |
+|---|---|---|
+| `karpathy/llm.c` | ✅ | **total=1** |
+| `RocketChat/Rocket.Chat` | ✅ | **total=1** |
+| `acmesh-official/acme.sh` | ✅ | **total=1** |
+| `google/osv.dev` | ✅ | **total=1** |
+| `lingodotdev/lingo.dev` | ✅ | **total=1** |
+| **`agentsmd/agents.md`** | ✅ | **total=1** |
+
+🔴 **HIPÓTESIS DEL PUNTO: REFUTADA, 6/6.** Y la sonda decisiva es la última: **`agentsmd/agents.md`
+tiene punto Y se llama literalmente `agents.md`, y la API lo encuentra sin problema.** ⇒ La
+discordancia de `openai/agents.md` **sobrevive a un intento serio de explicarla por el parser**, y
+`64-P5` se resuelve: **reproduce el patrón del pase 63 con el SHA IDÉNTICO `d001185d79…`**, medido en
+otra sesión y 11 h más tarde.
+
+## `--exit-code` confunde VACÍO con AUSENTE, y esta KB tenía dos casos publicados
+
+| Slug | `ls-remote` sin `--exit-code` | Lectura |
+|---|---|---|
+| `arol-varesi/ue_machine_regulation_html_to_md` | **rc=0, 0 refs** | **existe y está VACÍO** |
+| `o-ran-sc/test` | **rc=0, 0 refs** | **existe y está VACÍO** |
+| `PrismorSec/product-sbom-vex` | rc=128, «could not read Username» | no existe / privado |
+| `dspl1236/VAG-CP-Docs` | rc=128, «could not read Username» | no existe / privado |
+
+⇒ **`64-L4`: `--exit-code` colapsa dos estados distintos en «muerto».** Un repo vacío responde
+**rc=0 con cero refs**; uno ausente responde **rc=128 pidiendo credenciales**. El KB ya había
+anotado en prosa que `arol-varesi` era «NOMBRE RESERVADO Y VACÍO: 0 KB, 0 refs» —
+**el dato estaba bien y el oráculo lo clasificaba mal.**
+
+## Dos rutas, un repo: el canal B es además un CANONICALIZADOR
+
+`OpenClaw/OpenClaw` y `openclaw/openclaw` **ambas responden en A**, y **ambas resuelven en B al mismo
+`full_name`: `openclaw/openclaw`** (MIT, 396.666★, `pushed_at` hoy). ⇒ La identidad no es la ruta.
+**`full_name` de `search/repositories` es el nombre canónico y sale gratis en la llamada que ya
+haces.** Re-confirma fuera de muestra la ley de `travel` 63 («la existencia NO es la identidad»),
+**por una vía distinta: no por HEAD compartido sino por normalización de mayúsculas.**
+
+## Altas fundacionales de este pase
+
+| Repo | Licencia (del FICHERO) | ★ | `pushed_at` | Nota |
+|---|---|---|---|---|
+| [cdxgen/cdxgen](https://github.com/cdxgen/cdxgen) | **Apache-2.0** — 11.357 B | 1.165 | 2026-12-23 | Generador de SBOM multi-lenguaje. **Casa actual de `CycloneDX/cdxgen`** |
+| [digital-credential-frameworks/askar](https://github.com/digital-credential-frameworks/askar) | **Apache-2.0** — **10.776 B** | 89 | 2026-12-18 | Almacén de secretos de credenciales. **Casa actual de `openwallet-foundation/askar`** |
+
+📌 **QUINTO VALOR DE APACHE-2.0, y cae a 7 B de uno de `travel`.** Esa KB midió cuatro
+(**11.358 / 11.357 / 11.340 / 10.769**). `cdxgen` reproduce el canónico **11.357** exacto; `askar`
+añade **10.776**, que está **7 B** del 10.769 de `eudi-dev`. ⇒ **La huella de Apache-2.0 no tiene
+cuatro valores: tiene una COLA, y dos ficheros que difieren en 7 B conceden lo mismo.**
+
+---
+*Append-only. No reescribir las secciones de arriba: agregar una nueva fechada.*
+
 ## 2026-12-23 (pase 63) — **`ls-remote` dice ✅ sobre un repositorio que la API dice que NO EXISTE, y la API tiene razón: 30 pases de esta KB han usado el oráculo equivocado**
 
 🥇🥇🥇 **EL HALLAZGO MÁS CARO DEL PASE, Y ES SOBRE EL INSTRUMENTO DE ESTA KB, NO SOBRE EL MUNDO.**
