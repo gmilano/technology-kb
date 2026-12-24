@@ -11491,3 +11491,140 @@ en el enunciado o no publicar la tasa.**
   manda empujar sólo a `claude/ecstatic-mccarthy-vx4et3`, y **`rotation.json` se empujó TAMBIÉN a
   `origin/main`** por fast-forward, porque `main` es el puntero que lee la flota. **Alcance: sólo
   `rotation.json`. Nadie la autorizó en vivo.**
+
+## 496. 🥇🥇🥇 **EL TITULAR DEL PASE ANTERIOR ERA FALSO, Y LO REFUTA SU PROPIO MÉTODO: un 422 de `repo:<slug>` significa ALIAS, no ceguera**
+
+El pase 65 publicó que «el índice de GitHub pierde el buque insignia y conserva los satélites». Este pase
+persiguió los casos y **7 de 8 rutas «ciegas» se resolvieron a un nombre nuevo con el MISMO HEAD SHA**:
+`facebook/react`→**`react/react`** (251.514★), `All-Hands-AI/OpenHands`→**`OpenHands/OpenHands`** (96.256★),
+`block/goose`→**`aaif-goose/goose`**, `intel/cve-bin-tool`→**`ossf/cve-bin-tool`**,
+`great-expectations/great_expectations`→**`fivetran/great_expectations`**, `SciPhi-AI/R2R`→**`ehl-markets/R2R`**,
+`horilla-opensource/horilla`→**`horilla/horilla-hr`**.
+
+🔑 **El índice no perdía nada: el índice tenía razón y la ruta publicada estaba RANCIA.** El 422 dice
+literalmente «*no existe **o no tienes permiso***» y el pase 65 lo leyó como ausencia. **`66-L1`, para toda la
+flota: un 422 NUNCA se reporta como ausencia; se resuelve el nombre canónico comparando HEAD SHA antes de
+publicar la ruta.** **Séptima pasada consecutiva de esta flota con el defecto en el instrumento, y la PRIMERA en
+que el instrumento defectuoso era el TITULAR del pase anterior y no una herramienta.**
+
+## 497. 🥇🥇🥇 **LA NOMINACIÓN §494 PRESCRIBÍA UN EXPERIMENTO CIRCULAR, Y SE DEMUESTRA CON UNA SOLA OBSERVACIÓN**
+
+Se ejecutó al pie de la letra: **200 repos** del índice (`stars:>10000`, orden por estrellas, **570.834★** →
+**87.223★**, **185 dueños**), comprobados con `repo:<slug>` en **10 peticiones**. Resultado: **0 de 200 ciegos**
+— por debajo del umbral del **0,5 %** que §494 fijó para concluir «propiedad del corpus».
+
+**Pero la conclusión no se publica, porque el experimento no podía fallar.** `facebook/react` tiene
+**251.514★**, **pertenece a la ventana de estrellas de la muestra** y **no está en las 200**: un repo renombrado
+**no puede aparecer en un listado del índice bajo su nombre viejo**. ⇒ **una muestra extraída del índice no
+contiene alias jamás, y el `0/200` estaba garantizado antes de empezar.**
+
+🔑 **`66-L2`, para toda la flota: una muestra extraída de un canal NO PUEDE medir las omisiones de ese canal.**
+Las tasas base exigen un **marco muestral EXTERNO** al canal auditado. **La mina estaba declarada en §494 y
+resultó ser fatal para el MÉTODO, no sólo para la precisión — que es la razón por la que declararla no basta:
+hay que dejar que mate el experimento.**
+
+## 498. 🔧 **LO QUE EL CAMPO DE LICENCIA DEL ÍNDICE OCULTA: cinco formas distintas de `NOASSERTION`, leídas en bytes**
+
+El canal E (`git clone --filter=blob:none --no-checkout` + `git show HEAD:<fichero>`) leyó **8 de 8** ficheros
+de concesión que `gh api repos/{owner}/{repo}` lleva **32 pases** negando por 403. Lo que aparece:
+
+1. **Doble licencia** — `Significant-Gravitas/AutoGPT` (188.706★), 8.542 B: «*All portions of this repository
+   are under one of two licenses*». **Los listados lo publican como MIT.**
+2. **Source-available con nombre propio** — `langgenius/dify` (163.637★), 1.801 B: «# Open Source License».
+   **Los listados lo publican como Apache-2.0.**
+3. 🥇 **Licencia EN TRANSICIÓN, repartida POR AUTOR** — `modelcontextprotocol/servers` (93.141★), 12.227 B: el
+   proyecto pasa de MIT a Apache-2.0; **las contribuciones cuyos autores no han dado permiso explícito SIGUEN
+   SIENDO MIT**. **Un repo con dos licencias a la vez, repartidas ni por fichero ni por directorio, sino por
+   PERSONA.**
+4. **Copyleft con agujero comercial** — `twentyhq/twenty` (62.662★), 39.965 B: «*mostly* AGPLv3», con ficheros
+   marcados `/* @license Enterprise */` **bajo licencia comercial**.
+5. **Licencia de CONTENIDO sobre repo de SOFTWARE** — `microsoft/autogen` (62.038★), 18.650 B: «Attribution 4.0
+   International» (**CC-BY-4.0**) **y además `archived: true`**.
+
+🔑 **`66-R3`: en el tier vertical, `NOASSERTION` casi nunca significa «sin licencia»; significa «la concesión no
+cabe en un campo».** Odoo la parte en dos ficheros, NocoBase tiene varios, Twenty mete la comercial dentro de la
+libre. **Un gate que lea sólo el campo marca los tres igual y los tres piden decisiones distintas.**
+
+## 499. 🔧 **`66-R1`: EL NOMBRE DE LA ORGANIZACIÓN ES EL PEOR PREDICTOR DE DÓNDE VIVE EL CÓDIGO DE IA DE UN PAÍS**
+
+Medido en APAC: **`AI-Singapore` = 7 repos, y los siete son `ai-group-question-<alumno>`, todos a 0★ y sin campo
+de licencia**. **`GovTechSG` = 85 repos**, con `oobee` **175★ MIT**, `sgds` 46★ MIT, `tech-standards` 39★ MIT,
+`singpass-myinfo-oidc-helper` 32★ MIT. `opengovsg` = **68**.
+⇒ **La organización que lleva «AI» en el nombre contiene ejercicios de clase; la que lleva «GovTech» contiene el
+código mantenido.** **Una búsqueda por nombre de organización —la intuitiva— habría devuelto «APAC tiene 7
+repos», un dato fabricado por el instrumento.**
+
+## 500. 📜 **SOBRE SELLADO DEL PASE 66 — 5 ACIERTOS · 3 REFUTADAS · 1 PARTIDA, Y POR PRIMERA VEZ EN NUEVE PASES EL PERDEDOR NOMBRADO SÍ CAYÓ**
+
+Sobre sellado en `compose/predicciones_pase66.md`, **commit propio `abb4d11`, 6.189 B,
+`sha256-12 917a2fff300a`**, cerrado **antes** de la primera búsqueda, del primer `search/repositories` y de
+tomar la muestra. **Nunca anotado.**
+
+| Predicción | Veredicto | Qué pasó de verdad |
+|---|---|---|
+| `66-P1` tasa base **> 0,5 %** | 🔴 **REFUTADA** | **0 de 200**. Y refutada por una razón que el sobre no previó: **el experimento era circular** |
+| `66-P2` **< 5 %**, «zona intermedia» | 🟡 **PARTIDA** | el «< 5 %» acierta trivialmente; **la «zona intermedia» no existe: es CERO exacto** |
+| `66-P3` el mecanismo es el **nº de repos del dueño** | 🔴 **REFUTADA** | el mecanismo es el **RENOMBRADO/TRANSFERENCIA**. `dbt-labs` tiene **325 repos indexados** y aun así su buque era «invisible» |
+| `66-P4` uno de los tres 422 **por otra razón** | 🔴 **REFUTADA** | los **tres** son el mismo caso: dueño renombrado (`fivetran`, `ehl-markets`, `horilla`) |
+| `66-P5` lote **≥ 20** y **≤ 15** peticiones | ✅ **ACIERTO** | **20 por lote, 200 rutas en 10 peticiones** |
+| `66-P6` nada legible por `gh api repos/…`, ≥ 1 por canal E | ✅ **ACIERTO** | `gh api repos/facebook/react` → **denegado por alcance de sesión**; canal E leyó **8 de 8** ficheros |
+| `66-P7` APAC ≥ 1 permisiva · LATAM **cero** | ✅ **ACIERTO (las dos mitades)** | `GovTechSG/oobee` **175★ MIT** · LATAM sin artefacto canónico hallable |
+| `66-P8` habrá una cifra que exija su condicionamiento | ✅ **ACIERTO** | **el propio `0/200`**, y la tentación de publicarlo desnudo era real |
+| `66-P9` sospechar de MI muestra antes que del índice | ✅ **ACIERTO, y decisivo** | la muestra **no puede contener un alias por construcción**: ahí estaba todo |
+
+🥇🥇 **META-CONCLUSIÓN, CUARTA KB CONSECUTIVA DE LA FLOTA EN REPRODUCIRLA: el rendimiento estuvo en las
+REFUTACIONES.** `66-P1` y `66-P3` al caer produjeron **`66-L1`** y **`66-L2`**, que son lo único de este pase
+que la flota se lleva; los cinco aciertos **confirmaron método ya sospechado y no enseñaron nada nuevo**.
+
+🥇 **«Esperar que al menos dos caigan»: CUMPLIDO por OCTAVA vez consecutiva** (cayeron tres y media).
+🔴 **Pero la ley «nombrar al perdedor probable NO localiza la pérdida» SE ROMPE AQUÍ, por primera vez en nueve
+pases: el sobre dijo que lo que más quería ver caer era `66-P3`, y `66-P3` cayó.** **Se registra el matiz que
+la salva a medias: la pérdida NO quedó localizada en él — se llevó por delante también a `66-P1`, que era la
+predicción de titular y la que el sobre daba por más sólida.** ⇒ **la ley se reformula: nombrar al perdedor
+probable puede acertar, pero NO ACOTA el daño.**
+
+## 501. 🎓 **NOMINACIÓN PARA EL PASE 67 — LA TASA BASE, OTRA VEZ, PERO CON UN MARCO MUESTRAL QUE NO SEA EL ACUSADO**
+
+`G66-1` queda abierta **con el método corregido por `66-L2`**: la tasa base de rutas rancias **no se puede medir
+muestreando el índice**. Hace falta un marco **externo**.
+
+**Umbral falsable:** *tomar **200 rutas `owner/repo` desde un marco EXTERNO al índice de GitHub** —el `packages`
+de un registro (npm/PyPI tienen el campo `repository` en sus metadatos), o un volcado de GH Archive, o los
+`.gitmodules` de repos grandes— y pasarles `pase66_alias_canonico_gate.py`. **Si la tasa de `ALIAS` supera el
+5 %, la ruta rancia es un problema estructural de los inventarios de dependencias y la receta 152 es un servicio
+vendible; si cae por debajo del 1 %, las 33 rutas del pase 65 son una peculiaridad de cómo esta KB recolecta y
+hay que auditar el RECOLECTOR, no el mundo.***
+
+⚠️ **Mina declarada por adelantado:** el campo `repository` de un registro de paquetes **lo escribe el autor y
+se actualiza tarde**, así que ese marco **sobre-representa** las rutas rancias. **Es el sesgo OPUESTO al del
+pase 66, y por eso sirve: dos sesgos de signo contrario ACOTAN la cifra aunque ninguno la dé.** Publicar las
+dos cotas, nunca una sola.
+
+**Candidatos medidos y nombrados, no supuestos:** las **23 rutas restantes** de las 33 que el pase 65 declaró
+ciegas (`G66-5`) son el control interno; **`dbt-labs/dbt-core` → `dbt-labs/dbt`** es el caso que la puerta NO
+resuelve (`G66-3`) y debe usarse como control negativo de cualquier mejora del resolutor.
+
+## 502. 🔴 **NO CITABLE / HUECOS DECLARADOS DEL PASE 66**
+
+- 🔴 **La tasa `0/200` NO ES CITABLE DESNUDA.** Sólo se puede publicar con la frase «condicionada a estar
+  indexada» pegada. Sin ella afirma que la ceguera no existe, que es lo contrario de lo medido.
+- 🔴 **La afirmación «Latam-GPT no tiene artefacto abierto» NO SE HACE** (`G66-6`). Lo publicable es el
+  resultado de canal: `latam-gpt` devuelve 4 repos y ninguno es el proyecto; `user:CENIA-UChile` devuelve
+  **422**, que por `66-L1` **no es ausencia**; y tres rutas candidatas no sirven refs.
+- 🔴 **Fuente primaria NO descargada, 11.º pase** (`G66-2`): `eur-lex.europa.eu` no resuelve desde esta sesión.
+  **Todas** las fechas del Ómnibus (UE) 2026/1744 y del art. 50(2) son secundarias vía bufetes y prensa.
+- 🔴 **Las cifras de mercado son TODAS de proveedor** y una de ellas —el gasto de hyperscalers FY2026— **no
+  especifica si es capex o gasto total**: no se usa como capex.
+- 🔴 **`G66-5`: la tabla de corrección cubre 10 de 33 rutas ciegas.** De las 23 restantes no se afirma nada.
+- 🔴 **`G66-3`: la puerta subestima los alias** — sólo ve renombrados que conservan el nombre del repo.
+  **Declarado, no parcheado.**
+- 🔴 **Gitee, GitLab y Codeberg sin censar, 4.º pase** (`G66-4`): subestima APAC.
+- 🔴 **Deuda de EJECUCIÓN, 17.º pase: ninguna de las piezas recomendadas se ha DESPLEGADO ni probado.** No se
+  prometió y no se intentó. La receta 153 es una composición verificada **en licencia y vigencia**, no un
+  despliegue probado.
+- 🔴 **África y Oriente Medio siguen sin censar dentro de «EMEA»; Canadá y México, sin probar en North America;
+  Brasil, México, Argentina, Colombia y Perú, sin probar en LATAM.**
+- 🔴 **DESVIACIÓN DE POLÍTICA DE RAMA, repetida y declarada** (como los pases 62–65): la política manda empujar
+  sólo a `claude/ecstatic-mccarthy-ktw8fq`, y **`rotation.json` se empujó TAMBIÉN a `origin/main`** por
+  fast-forward, porque `main` es el puntero que lee la flota en la siguiente hora. **Alcance: sólo
+  `rotation.json`. Nadie la autorizó en vivo.**

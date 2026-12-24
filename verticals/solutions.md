@@ -2457,3 +2457,42 @@ directamente:
 pushes de 2026; `meta-llama/llama3` está archivado **y** en `NOASSERTION`. **Se nombran para que nadie
 los «descubra» dentro de tres pases como si fueran de partida.** Lo mismo con `matrix-org/synapse`
 (Apache-2.0, 12.085★): archivado desde **2024-04-26**, su continuación vive en otra organización.
+
+## Pase 66 (2026-12-24) — **dónde ATERRIZA el alias: en el `package.json` del cliente — y el tier de plataforma vertical se llena con DOS piezas MIT reales, no con las que los listados recomiendan**
+
+**El plano del alias no es una curiosidad de catálogo: aterriza en el fichero de dependencias.** Una ruta
+rancia sigue funcionando —GitHub redirige los `git clone` indefinidamente— **hasta que el dueño retira el
+redirect o reutiliza el nombre viejo**. Mientras tanto: los avisos de seguridad llegan al nombre NUEVO, el
+`repo:` de cualquier auditoría devuelve 422, y **el inventario del cliente dice «no encontrado» sobre algo que
+está vivo**. Es la forma más barata de que un informe de dependencias mienta.
+
+### Plataformas verticales verificadas en este pase (licencia leída en BYTES, no del campo del índice)
+
+| Plataforma | Repo canónico | ★ | Licencia real | Veredicto para el estudio |
+|---|---|---|---|---|
+| **Krayin CRM** | [krayin/laravel-crm](https://github.com/krayin/laravel-crm) | 24.417 | **MIT** (campo y repo concuerdan) | ✅ **La más limpia del tier.** CRM Laravel, MIT sin cláusulas: se puede customizar y entregar sin conversación jurídica |
+| **Apache OFBiz** | [apache/ofbiz-framework](https://github.com/apache/ofbiz-framework) | 1.190 | **Apache-2.0** | ✅ ERP+CRM+SCM en un solo marco, con patente expresa. Pocas estrellas para su alcance: es viejo y es de fundación, no de moda |
+| **ERPNext** | [frappe/erpnext](https://github.com/frappe/erpnext) | 42.430 | **GPL-3.0** | ⚠️ Real y vivo, pero **copyleft fuerte**: sirve de base desplegada, no de código a vendorizar |
+| **Odoo** | [odoo/odoo](https://github.com/odoo/odoo) | 56.652 | campo **NOASSERTION**; `LICENSE` **43.529 B** remite a un fichero `COPYRIGHT` aparte | ⚠️ **La concesión NO está en el `LICENSE`**: hay que leer dos ficheros antes de prometer nada |
+| **Huly** | [hcengineering/platform](https://github.com/hcengineering/platform) | 28.384 | **EPL-2.0** (14.197 B) | ⚠️ **Los listados la publican como Apache-2.0 y es FALSO** |
+| **Twenty** | [twentyhq/twenty](https://github.com/twentyhq/twenty) | 62.662 | **AGPL-3.0 «mostly»** (39.965 B) | 🔴 **Ficheros marcados `/* @license Enterprise */` están bajo licencia COMERCIAL.** Grep obligatorio |
+| **NocoBase** | [nocobase/nocobase](https://github.com/nocobase/nocobase) | 25.369 | campo **NOASSERTION**; existe **`LICENSE-APACHE.txt`** (11.358 B) | ⚠️ El campo calla porque hay **varios** ficheros de licencia, no porque falte |
+| **EspoCRM** | [espocrm/espocrm](https://github.com/espocrm/espocrm) | 3.750 | **AGPL-3.0** | ⚠️ AGPL: cuidado con el despliegue en red como servicio |
+| **Dolibarr** | [Dolibarr/dolibarr](https://github.com/Dolibarr/dolibarr) | 8.009 | **GPL-3.0** | ⚠️ ERP/CRM maduro, copyleft fuerte |
+
+🥇 **`66-R3` — el patrón que ordena esta tabla: en el tier vertical, `NOASSERTION` casi nunca significa «sin
+licencia»; significa «la concesión no cabe en un campo».** Tres de los nueve lo son, y en los tres el motivo es
+distinto: **Odoo la parte en dos ficheros, NocoBase tiene varios ficheros de licencia, y Twenty mete una
+licencia comercial DENTRO del fichero de la libre.** **Un gate que lea sólo el campo del índice marca los tres
+igual, y los tres necesitan decisiones distintas.**
+
+### Cómo customizar con AI encima, sin romper la licencia
+
+- **Krayin (MIT) y OFBiz (Apache-2.0)** son las dos únicas de la tabla donde el código del estudio **puede
+  mantenerse cerrado** si el cliente lo exige. **Empezar siempre por aquí.**
+- **ERPNext / Dolibarr / EspoCRM (GPL/AGPL):** poner la IA **al lado**, no dentro — un servicio aparte que
+  hable por API. Así el copyleft no alcanza al código del estudio.
+- **Twenty:** antes de cualquier presupuesto, `grep -rn '@license Enterprise'` y contar. **Lo que salga está
+  fuera del AGPL.**
+- **En los tres `NOASSERTION`:** fijar un commit y leer el fichero de concesión **por el canal `git`**, que es
+  el único que esta sesión tiene abierto (`gh api repos/{owner}/{repo}` lleva 32 pases dando 403).

@@ -1,0 +1,62 @@
+[
+ {
+  "slug": "facebook/react",
+  "clase": "ALIAS",
+  "canonico": "react/react",
+  "sha": "599f5cd016e1"
+ },
+ {
+  "slug": "block/goose",
+  "clase": "ALIAS",
+  "canonico": "aaif-goose/goose",
+  "sha": "bdaead165409"
+ },
+ {
+  "slug": "intel/cve-bin-tool",
+  "clase": "ALIAS",
+  "canonico": "ossf/cve-bin-tool",
+  "sha": "ce602bee5fe4"
+ },
+ {
+  "slug": "dbt-labs/dbt-core",
+  "clase": "VIVO_SIN_RESOLVER",
+  "canonico": null,
+  "sha": "93b0767d112d"
+ },
+ {
+  "slug": "All-Hands-AI/OpenHands",
+  "clase": "ALIAS",
+  "canonico": "OpenHands/OpenHands",
+  "sha": "23d9f411025a"
+ },
+ {
+  "slug": "great-expectations/great_expectations",
+  "clase": "ALIAS",
+  "canonico": "fivetran/great_expectations",
+  "sha": "8af0e83b93a5"
+ },
+ {
+  "slug": "SciPhi-AI/R2R",
+  "clase": "ALIAS",
+  "canonico": "ehl-markets/R2R",
+  "sha": "9c5a94d151f9"
+ },
+ {
+  "slug": "horilla-opensource/horilla",
+  "clase": "ALIAS",
+  "canonico": "horilla/horilla-hr",
+  "sha": "6f5811b7f039"
+ },
+ {
+  "slug": "mistralai/mistral-inference",
+  "clase": "CANONICO",
+  "canonico": "mistralai/mistral-inference",
+  "sha": "9eaeb91c1745"
+ },
+ {
+  "slug": "matrix-org/synapse",
+  "clase": "CANONICO",
+  "canonico": "matrix-org/synapse",
+  "sha": "be65a8ec0195"
+ }
+]

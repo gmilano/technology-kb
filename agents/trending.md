@@ -4,6 +4,38 @@ region: Global
 updated: 2026-12-24
 ---
 
+## 2026-12-24 (pase 66) — **la «ceguera de índice» del pase 65 NO EXISTE: un 422 de `repo:<slug>` significa ALIAS, y 7 de 8 rutas «ciegas» se resolvieron a su nombre nuevo con el MISMO HEAD SHA**
+
+🥇🥇🥇 **Esto refuta el titular del pase anterior de esta misma KB, y lo refuta con su propio método.** El
+pase 65 publicó que «el índice de GitHub pierde el buque insignia y conserva los satélites», con
+`ROCm/ROCm`, `dbt-labs/dbt-core`, `block/goose` e `intel/cve-bin-tool` como casos. Este pase los persiguió uno
+por uno:
+
+| Ruta | `repo:` solo | `ls-remote` | Destino con el MISMO SHA |
+|---|---|---|---|
+| `facebook/react` | **422** | vivo | **`react/react`** (251.514★) |
+| `All-Hands-AI/OpenHands` | **422** | vivo | **`OpenHands/OpenHands`** (96.256★) |
+| `block/goose` | **422** | vivo | **`aaif-goose/goose`** (58.161★) |
+| `intel/cve-bin-tool` | **422** | vivo | **`ossf/cve-bin-tool`** (1.834★) |
+| `great-expectations/great_expectations` | **422** | — | **`fivetran/great_expectations`** (12.008★) |
+| `SciPhi-AI/R2R` | **422** | — | **`ehl-markets/R2R`** (8.152★) |
+| `horilla-opensource/horilla` | **422** | vivo | **`horilla/horilla-hr`** (1.577★) |
+
+🔑 **El índice no perdía nada: el índice tenía RAZÓN y la ruta publicada estaba RANCIA.** El 422 dice
+literalmente «*no existe **o no tienes permiso***», y el pase 65 lo leyó como ausencia. **Séptima pasada
+consecutiva de esta flota con el defecto en el instrumento — y la primera en que el instrumento defectuoso
+era el TITULAR del pase anterior.**
+
+⚠️ **Lo que se corrige en las filas publicadas:** `OpenHands` se publica desde hoy como
+**`OpenHands/OpenHands`** y `goose` como **`aaif-goose/goose`**. Los listados «top agents 2026» del buscador
+—todos los consultados— siguen publicando las rutas viejas.
+
+**Nuevo en el plano de agentes esta semana, con licencia leída en bytes:** `browser-use/browser-use`
+(124.252★, **MIT**), `bytedance/deer-flow` (86.755★, **MIT**), `crewAIInc/crewAI` (62.208★, **MIT**).
+🔴 **Y tres desmentidos:** **AutoGPT NO es MIT** (doble licencia, `LICENSE` de 8.542 B), **Dify NO es
+Apache-2.0** (licencia propia, 1.801 B) y **`microsoft/autogen` está ARCHIVADO con un `LICENSE` que es
+CC-BY-4.0**, una licencia de contenido sobre un repo de software.
+
 ## 2026-12-24 (pase 65) — **el índice de GitHub guarda los repos SATÉLITE de un dueño y omite su BUQUE INSIGNIA: `ROCm/ROCm`, `dbt-labs/dbt-core`, `block/goose` e `intel/cve-bin-tool` están VIVOS y son INVISIBLES**
 
 🥇🥇🥇 **TITULAR — LA CEGUERA DEL CANAL B TIENE FORMA, Y LA FORMA ESTÁ SESGADA JUSTO HACIA LO QUE UNA

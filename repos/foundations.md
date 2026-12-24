@@ -4338,3 +4338,47 @@ fichero 143 · AGPL-3.0 64 · GPL-3.0 59 · BSD-3-Clause 45 · CC-BY-4.0 18.**
 ⇒ **386 de 1.679 = 23,0 % de lo que esta KB publica NO TIENE CONCESIÓN LEGIBLE** por el canal que la
 plataforma expone. **No se afirma que no tengan licencia: se afirma que el campo no la da**, y el pase
 63 ya midió dos casos de `LICENSE` que no es una licencia.
+
+## Pase 66 (2026-12-24) — **el sustrato del alias: 6 repos fundacionales con nombre canónico verificado, y la tabla de corrección de las 10 rutas rancias que esta KB y el resto del mundo publicaban**
+
+**Las seis filas pasaron la puerta `pase66_alias_canonico_gate.py` como `CANONICO`, con HEAD SHA registrado.**
+Ninguna es un alias; ninguna está archivada.
+
+| Repo (canónico) | ★ | Licencia | HEAD SHA | Para qué es el cimiento |
+|---|---|---|---|---|
+| [ollama/ollama](https://github.com/ollama/ollama) | 191.252 | **MIT** | `e26e8ad74e54` | Servir modelos locales con una API estable; el camino corto a un despliegue soberano |
+| [huggingface/transformers](https://github.com/huggingface/transformers) | 170.190 | **Apache-2.0** | `c23aa74ff043` | La capa de modelos; Apache-2.0 con patente expresa, que es lo que un cliente corporativo pide |
+| [ggml-org/llama.cpp](https://github.com/ggml-org/llama.cpp) | 140.479 | **MIT** | `0e0a8c2e4f41` | Inferencia en CPU/edge; la pieza cuando el dato no puede salir del país |
+| [vllm-project/vllm](https://github.com/vllm-project/vllm) | 99.506 | **Apache-2.0** | `2ba22bad3798` | Servido de alto rendimiento; el estándar de facto para producción con GPU |
+| [apache/airflow](https://github.com/apache/airflow) | 48.062 | **Apache-2.0** | `a9da6a0c2e9f` | Orquestación de datos sobre la que se cuelga todo lo agentic que deba ser auditable |
+| [GovTechSG/oobee](https://github.com/GovTechSG/oobee) | 175 | **MIT** | `17f2f0a0bc86` | Accesibilidad automatizada publicada por un organismo PÚBLICO de APAC; raro y reutilizable |
+
+**Son 6 filas reales y se dice que son 6.**
+
+### 🥇 Tabla de corrección de rutas — **lo que esta KB publicaba y dónde vive de verdad**
+
+**Producida en UNA ejecución de `pase66_alias_canonico_gate.py` sobre 10 rutas. La prueba de identidad es el
+MISMO HEAD SHA en las dos rutas, no el parecido del nombre.**
+
+| Ruta publicada (RANCIA) | Clase | Nombre canónico hoy | ★ del destino | Licencia del destino |
+|---|---|---|---|---|
+| `facebook/react` | **ALIAS** | [react/react](https://github.com/react/react) | 251.514 | MIT (`LICENSE` 1.088 B) |
+| `All-Hands-AI/OpenHands` | **ALIAS** | [OpenHands/OpenHands](https://github.com/OpenHands/OpenHands) | 96.256 | MIT |
+| `block/goose` | **ALIAS** | [aaif-goose/goose](https://github.com/aaif-goose/goose) | 58.161 | Apache-2.0 |
+| `great-expectations/great_expectations` | **ALIAS** | [fivetran/great_expectations](https://github.com/fivetran/great_expectations) | 12.008 | — |
+| `SciPhi-AI/R2R` | **ALIAS** | [ehl-markets/R2R](https://github.com/ehl-markets/R2R) | 8.152 | — |
+| `intel/cve-bin-tool` | **ALIAS** | [ossf/cve-bin-tool](https://github.com/ossf/cve-bin-tool) | 1.834 | GPL-3.0 |
+| `horilla-opensource/horilla` | **ALIAS** | [horilla/horilla-hr](https://github.com/horilla/horilla-hr) | 1.577 | — |
+| `dbt-labs/dbt-core` | **`VIVO_SIN_RESOLVER`** | **`dbt-labs/dbt` (14.343★), resuelto A MANO por SHA `93b0767d112d`** | 14.343 | — |
+| `mistralai/mistral-inference` | CANÓNICO | se confirma la ruta; **sigue archivado** (pase 65) | — | — |
+| `matrix-org/synapse` | CANÓNICO | se confirma la ruta; **sigue archivado** desde 2024-04-26 | 12.085 | Apache-2.0 |
+
+🔴 **El fallo de la fila 8 es del INSTRUMENTO y se declara en vez de parchearse.** La puerta busca candidatos
+por **el último segmento del nombre** (`dbt-core`), y el renombrado **cambió el nombre además del dueño**
+(`dbt-core` → `dbt`), así que ningún candidato casaba. **La puerta devolvió `VIVO_SIN_RESOLVER`, que es
+exactamente lo que debe devolver cuando no sabe: no adivinó.** El destino se halló comparando SHA a mano.
+⇒ **`G66-3`: la puerta SUBESTIMA los alias, y el sesgo tiene una forma conocida — sólo ve los renombrados que
+conservan el nombre del repo.**
+
+⚠️ **Y lo que NO se afirma:** esta tabla cubre **10 de las 33 rutas** que el pase 65 declaró ciegas. **De las
+23 restantes no se afirma nada** — ni muerte, ni alias, ni vigencia. Es `G66-5`.

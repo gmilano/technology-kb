@@ -4,6 +4,34 @@ region: Global
 updated: 2026-12-24
 ---
 
+## 2026-12-24 (pase 66) — **la tasa base que pedía la nominación da `0/200`, y da cero PORQUE LA MUESTRA SALE DEL ÍNDICE QUE SE AUDITA: §494 prescribía un método que no podía fallar**
+
+🥇🥇🥇 **El resultado más útil del pase es que el experimento nominado era circular, y se demuestra con una
+sola observación.** Se ejecutó al pie de la letra: **200 repos** del índice (`stars:>10000`, orden por
+estrellas, de **570.834★** a **87.223★**, **185 dueños**), comprobados con `repo:<slug>` **en 10 peticiones**
+(lotes de 20 términos). Resultado: **200 de 200 visibles, 0 ciegos**.
+
+> **La tasa es `0,0 %` y está CONDICIONADA A ESTAR INDEXADA. Publicada desnuda diría «la ceguera no existe».
+> Con su condicionamiento dice lo único que puede decir: nada sobre el mundo.**
+
+🔑 **La observación que lo cierra:** `facebook/react` tiene **251.514★** en su nombre canónico y **pertenece a
+la ventana de estrellas de la muestra**, pero **no está en las 200**. **Un repo renombrado NO PUEDE aparecer
+en un listado del índice bajo su nombre viejo** ⇒ **una muestra extraída del índice no contiene alias jamás,
+y el 0/200 estaba garantizado antes de empezar.**
+⇒ **`66-L2`, para toda la flota: una muestra extraída de un canal NO PUEDE medir las omisiones de ese canal.
+Las tasas base necesitan un marco muestral EXTERNO** (volcado de GH Archive, el índice de un gestor de
+paquetes, o el fichero de dependencias de un cliente). **`G66-1` queda abierta con el método corregido.**
+
+✅ **Lo que SÍ se confirmó del presupuesto heredado:** `repo:` **se lotea hasta 20 términos** y las 200 rutas
+caben en **10 peticiones** —la nominación del pase 64 las presupuestó en ~50 minutos de API—, y **un lote con
+un término inválido NO devuelve 422: descarta el término en silencio y responde con el resto.** Por eso el
+lote mide **por diferencia de conjuntos** y nunca por el código de error.
+
+**Trending medido, no copiado:** `ollama/ollama` **191.252★ MIT**, `huggingface/transformers` **170.190★
+Apache-2.0**, `ggml-org/llama.cpp` **140.479★ MIT**, `vllm-project/vllm` **99.506★ Apache-2.0**,
+`modelcontextprotocol/servers` **93.141★** 🔴 **en TRANSICIÓN de licencia de MIT a Apache-2.0, con las
+contribuciones no reconsentidas AÚN BAJO MIT** (leído en sus 12.227 B de `LICENSE`).
+
 ## 2026-12-24 (pase 65) — **el censo que la nominación presupuestó en ~50 minutos de API se hizo en 23 peticiones: `repo:` se puede LOTEAR, y lotear además ELIMINA el 422 que generó toda la taxonomía del pase 64**
 
 🥇🥇🥇 **TITULAR — EL COSTE SELLADO ERA UN ARTEFACTO DE PREGUNTAR DE UNO EN UNO.**

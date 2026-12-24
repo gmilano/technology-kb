@@ -7303,3 +7303,84 @@ Enunciado, medido tres veces en esta KB sobre tres objetos distintos:
 fue tomar **la condición del medidor** por **una propiedad del campo** — sexta pasada consecutiva de
 esta flota con el defecto en el instrumento, y la **segunda** en que el instrumento defectuoso era el
 que la nominación mandaba ejecutar a escala.
+
+## Receta 152 — **Auditar el inventario de dependencias de un cliente y devolverle las rutas RANCIAS con su nombre nuevo, probado por SHA**
+
+**Para cuándo:** arranque de engagement, *due diligence* técnica, o cualquier informe de dependencias. Es la
+receta más barata de esta KB y la que más rápido produce un hallazgo que el cliente no tenía.
+
+**Qué se le entrega:** una tabla con tres columnas — *ruta que usas* / *clase* / *nombre canónico hoy* — donde
+cada fila `ALIAS` está probada por **HEAD SHA idéntico**, no por parecido de nombre.
+
+**Piezas, todas concretas:**
+1. **Entrada:** el fichero de dependencias real del cliente — `package.json`, `go.mod`, `requirements.txt`,
+   `pom.xml`, o el `.gitmodules`, que es donde más alias se acumulan.
+2. **Extractor:** cualquier `grep` que saque pares `owner/repo` de URLs de github.com.
+3. **Puerta:** [`compose/pase66_alias_canonico_gate.py`](pase66_alias_canonico_gate.py) de esta KB.
+   `python3 -I pase66_alias_canonico_gate.py owner/repo [owner/repo …]` → JSON con
+   `CANONICO` / `ALIAS` / `VIVO_SIN_RESOLVER` / `SIN_REFS`, y sale con código **1** si halló algún alias, para
+   poder colgarla de un CI.
+4. **Lote:** para inventarios grandes, agrupar en consultas de **20 términos `repo:`** (medido en el pase 66:
+   200 rutas = **10 peticiones**) y calcular los ciegos **por diferencia de conjuntos**, nunca por el código de
+   error: **un lote con un término inválido descarta el término en silencio y responde con el resto.**
+5. **Confirmación:** `git ls-remote --exit-code https://github.com/<slug> HEAD` en las dos rutas y comparar el
+   SHA. **Mismo SHA = la misma ruta. Es la única prueba que se acepta aquí.**
+6. **Licencia del destino:** `git clone --filter=blob:none --no-checkout` + `git show HEAD:LICENSE`. **Hace
+   falta porque la licencia puede CAMBIAR con el dueño** — `intel/cve-bin-tool` → `ossf/cve-bin-tool` cambió de
+   fabricante a fundación.
+
+🔴 **Las dos trampas, medidas en el pase 66:** (1) la puerta **sólo resuelve renombrados que conservan el
+nombre del repo** — `dbt-core` → `dbt` se le escapa y devuelve `VIVO_SIN_RESOLVER`, que hay que resolver a mano;
+(2) **nunca reportar un 422 como «no existe»** en el entregable: significa «no existe **o no tienes permiso**»,
+y confundirlos es el fallo que esta receta existe para evitar.
+
+## Receta 153 — **Montar un agente de ingeniería autoalojado 100 % MIT, con la ruta canónica y no la que publican los listados**
+
+**Para cuándo:** el cliente quiere agentes de codificación dentro de su perímetro, sin dependencia de SaaS y
+sin sorpresa de licencia.
+
+**Pila, toda verificada `CANONICO` y con licencia leída en bytes en este pase:**
+
+| Capa | Pieza | Licencia | Por qué ésta |
+|---|---|---|---|
+| Agente | [`OpenHands/OpenHands`](https://github.com/OpenHands/OpenHands) 96.256★ | **MIT** | ⚠️ **NO `All-Hands-AI/OpenHands`, que es un alias** |
+| Navegador | [`browser-use/browser-use`](https://github.com/browser-use/browser-use) 124.252★ | **MIT** | para el trámite que sólo existe como web |
+| Orquestación | [`crewAIInc/crewAI`](https://github.com/crewAIInc/crewAI) 62.208★ | **MIT** | roles con responsabilidades separadas |
+| Modelo local | [`ollama/ollama`](https://github.com/ollama/ollama) 191.252★ | **MIT** | el dato no sale del perímetro |
+| Inferencia edge | [`ggml-org/llama.cpp`](https://github.com/ggml-org/llama.cpp) 140.479★ | **MIT** | CPU, sin GPU |
+| Producción GPU | [`vllm-project/vllm`](https://github.com/vllm-project/vllm) 99.506★ | **Apache-2.0** | cuando hay GPU y hay carga |
+
+**Cómo se cablea:** `ollama` (o `vllm` con carga real) expone la API de modelo → `OpenHands` apunta ahí como
+*endpoint* → `crewAI` reparte los roles → `browser-use` se engancha como herramienta del agente para lo que
+sólo exista en web. **Las seis piezas son MIT salvo `vllm`, que es Apache-2.0: el conjunto se puede entregar con
+el código del estudio cerrado si el cliente lo pide.**
+
+🔴 **Lo que NO se mete en esta pila, y por qué, medido:** **AutoGPT** (doble licencia), **Dify**
+(licencia propia source-available), **`microsoft/autogen`** (archivado + `LICENSE` CC-BY-4.0), **Twenty**
+(ficheros `@license Enterprise`). **Y si la pila usa MCP: fijar un commit de
+`modelcontextprotocol/servers`**, porque el proyecto está **en transición de MIT a Apache-2.0 y las
+contribuciones no reconsentidas siguen siendo MIT** — la licencia está repartida **por AUTOR**, no por fichero.
+
+## Patrón 64 — **Un identificador que resuelve no es un identificador VIGENTE, y la diferencia sólo la da el contenido**
+
+**Enunciado.** Cuando un sistema mantiene *redirects* indefinidos —GitHub, los DOI, las URL canónicas, los DNS
+con CNAME—, **una ruta obsoleta sigue respondiendo correctamente para siempre**. El canal de acceso (`git
+clone`, `ls-remote`, HTTP) **no puede distinguir «vigente» de «redirigido»**, porque ambos devuelven el mismo
+contenido bueno. **La vigencia sólo aparece al comparar el CONTENIDO entre dos identificadores (el HEAD SHA),
+o al preguntar a un índice que, a diferencia del canal de acceso, sí tiene opinión sobre el nombre.**
+
+**Por qué importa y por qué engaña.** Es la razón por la que el pase 65 de esta KB publicó un titular falso: vio
+que las rutas **servían refs** (canal de acceso: vivo) y que el **índice no las veía** (opinión sobre el
+nombre), y concluyó que el índice estaba ciego. **La conclusión correcta era la contraria: el índice era el
+único de los dos que sabía algo que el canal de acceso no puede saber.**
+
+**Relación con los patrones 62 y 63.** El 62 dijo que la ausencia en un canal es una **pregunta**; el 63, que
+la visibilidad de índice **no ordena la existencia**. El 64 cierra la serie por el otro lado: **cuando dos
+canales discrepan, el que parece roto puede ser el que mide la variable buena.** En los tres casos el error de
+base es el mismo —tomar **la condición del medidor** por **una propiedad del campo**—, pero aquí con un giro
+nuevo: **esta vez el medidor defectuoso era la CONCLUSIÓN DEL PASE ANTERIOR, no una herramienta.** Séptima
+pasada consecutiva de esta flota con el defecto en el instrumento.
+
+**Regla operativa.** Ante una discrepancia entre canales sobre una ruta: **no publicar ni «vivo» ni «muerto»
+hasta haber comparado contenido entre los dos identificadores candidatos.** Y **jamás** convertir un 422 —«no
+existe *o no tienes permiso*»— en una afirmación de ausencia.

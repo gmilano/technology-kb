@@ -2225,6 +2225,34 @@ primarios y acción ejecutiva como instrumento. **Ninguna fuente primaria leída
 (`Aryia-Behroziuan/References`, `paralleledlives/AI-Plan-Defensive-Publication-v1.0`,
 `Earth224/Verdict-App`): **precisión de página 0 %**, y por eso no se publica como cobertura.
 
+### Actualización del pase 66 (2026-12-24) — **la región cuyos buques insignia cambian de DUEÑO, y cuya mudanza sólo es legible por SHA: `intel`→`ossf` es una cesión a fundación y `great-expectations`→`fivetran` es una adquisición**
+
+**Medido, no supuesto.** El pase 65 publicó que el índice de GitHub «pierde el buque insignia» de esta
+región. Este pase resolvió los siete casos y **ninguno estaba perdido: todos habían cambiado de nombre**,
+y la prueba es el **MISMO HEAD SHA** en las dos rutas.
+
+| Ruta que esta KB publicaba | Nombre canónico hoy | Prueba | Qué clase de mudanza es |
+|---|---|---|---|
+| `facebook/react` | **`react/react`** (251.514★, MIT) | mismo HEAD SHA | salida del paraguas corporativo a organización propia |
+| `block/goose` | **`aaif-goose/goose`** (58.161★, Apache-2.0) | mismo HEAD SHA | cambio de dueño del proyecto |
+| `intel/cve-bin-tool` | **`ossf/cve-bin-tool`** (1.834★, GPL-3.0) | mismo HEAD SHA | **cesión de un fabricante a una FUNDACIÓN (OpenSSF)** |
+| `great-expectations/great_expectations` | **`fivetran/great_expectations`** (12.008★) | resolución por nombre | **ADQUISICIÓN: el proyecto pasó a una empresa** |
+| `All-Hands-AI/OpenHands` | **`OpenHands/OpenHands`** (96.256★, MIT) | mismo HEAD SHA | organización propia |
+
+🔑 **La especie dominante de North America en este plano es la TRANSFERENCIA DE GOBERNANZA, y tiene dos
+signos opuestos que la misma herramienta no distingue:** `intel`→`ossf` **abre** (fabricante → fundación),
+`great-expectations`→`fivetran` **cierra** (comunidad → empresa). **Para un estudio, el segundo caso es
+riesgo de hoja de ruta y el primero es lo contrario, y ambos se ven igual desde el índice.**
+
+**Regulación (fuente secundaria vía buscador, sin fuente primaria).** No hay un reglamento federal único:
+en ausencia de uniformidad federal **son las legislaturas estatales las que redactan** la regulación de IA
+de EE. UU., mientras la política federal empuja la adopción (*America's AI Action Plan*, julio de 2025). Una
+encuesta de Dentons a organizaciones norteamericanas halla que **muchas aplican guías de gobernanza de forma
+selectiva y pocas han implantado un sistema de gestión de IA integrado y AUDITABLE** — que es exactamente el
+hueco donde cabe el instrumento de este pase.
+
+⚠️ **Canadá y México siguen sin probar en este plano** (hueco heredado, no cerrado).
+
 ### EMEA
 
 > **Actualización del pase 10 (2026-11-23).**
@@ -4649,6 +4677,32 @@ viene de **BCLP, IDC, Lenovo y WEF vía buscador**, **sin leer una sola fuente p
 `eur-lex.europa.eu` sigue **sin resolver** desde esta sesión. **África y Oriente Medio, dentro de
 «EMEA», siguen SIN CENSAR: este bloque es un bloque de la UE.**
 
+### Actualización del pase 66 (2026-12-24) — **EMEA en el plano del alias: la región aporta la LICENCIA RARA del plano (EPL-2.0) y es la única cuyo calendario normativo SE MOVIÓ otra vez, ahora por un Ómnibus**
+
+**Normativa, fuente secundaria vía buscador (`eur-lex.europa.eu` sigue SIN RESOLVER desde esta sesión,
+décimo-primer pase de deuda de fuente primaria).** El **Ómnibus de IA, Reglamento (UE) 2026/1744**, entró en
+vigor el **2026-07-27** y **movió los plazos de alto riesgo a diciembre de 2027 (Anexo III) y agosto de 2028
+(Anexo I)**. Las obligaciones de **transparencia** aplican desde el **2026-08-02**, y el periodo de gracia del
+**art. 50(2)** para sistemas de IA generativa preexistentes **termina el 2026-12-02** — es decir, **ya venció
+hace 22 días a fecha de este pase**.
+
+🔑 **Segundo pase consecutivo en que el calendario de esta región se mueve, y la dirección es siempre la
+misma: HACIA ADELANTE.** El pase 57 midió un desplazamiento de 16 meses; éste mide otro. **Para un estudio
+esto NO es una buena noticia disfrazada: un plazo que se mueve dos veces es un plazo que no se puede usar
+como ancla de proyecto, y el que SÍ venció (art. 50(2)) es el que nadie estaba mirando.**
+
+**Código: la región pone la licencia que ninguna otra pone.** `hcengineering/platform` (Huly, 28.384★) está
+bajo **EPL-2.0**, leída en bytes por el canal E (`LICENSE`, 14.197 B, primera línea «Eclipse Public License -
+v 2.0»). **Los listados de terceros la publican como «Apache 2.0» y es FALSO** — tercer artefacto
+jurídicamente específico de EMEA de esta KB, tras TypeCobol y la licencia permisiva propia del pase 48.
+
+**Frenos de adopción (secundario).** La mitad de las pymes encuestadas cita la **escasez de competencias**
+como barrera principal (OCDE); el **37 %** de las empresas EMEA señala **seguridad y privacidad**; IDC sitúa a
+**dos tercios de las organizaciones EMEA en fases tempranas** de madurez de IA. **Ninguna de las tres cifras
+tiene fuente primaria leída: se publican con su grado.**
+
+⚠️ **África y Oriente Medio, dentro de «EMEA», siguen SIN CENSAR: este bloque sigue siendo un bloque de la UE.**
+
 ### APAC
 
 > **Actualización del pase 10 (2026-11-23) — el mapa regulatorio, por país y con fechas.**
@@ -6858,6 +6912,38 @@ propuesta de gobernanza de IA, **la pila de partida es singapurense** (`Receta 1
 🔴 **No medido:** la vigencia y el alcance de la Basic Act coreana vienen de **Latham & Watkins, Baker
 McKenzie, IAPP y Forrester vía buscador**, **sin fuente primaria**. **Gitee sigue sin censar
 (`G65-4`), así que la cobertura de China está SUBESTIMADA por construcción.**
+
+### Actualización del pase 66 (2026-12-24) — **APAC: la organización que se LLAMA «AI» no es donde está el código, y la que lo tiene no lo llama así — 85 repos en `GovTechSG` contra 7 ejercicios de alumno en `AI-Singapore`**
+
+**Medido en el índice, no supuesto.** La región vuelve a aportar la única pieza pública permisiva del plano,
+y el pase midió **dónde NO buscarla**:
+
+| Dueño | Repos en el índice | Qué hay de verdad |
+|---|---|---|
+| **`GovTechSG`** | **85** | `GovTechSG/oobee` **175★ MIT** (accesibilidad), `sgds` 46★ MIT, `tech-standards` 39★ MIT, `singpass-myinfo-oidc-helper` 32★ MIT |
+| `opengovsg` | **68** | segundo organismo del mismo país, también público |
+| **`AI-Singapore`** | **7** | **los siete son `ai-group-question-<alumno>`, TODOS a 0★ y SIN campo de licencia** |
+
+🔑 **`66-R1` — el nombre de la organización es el PEOR predictor de dónde vive el código de IA de un país.**
+La org que lleva «AI» en el nombre contiene siete ejercicios de clase; la que lleva «GovTech» contiene 85
+repos MIT mantenidos. **Una búsqueda por nombre de organización —que es como se buscaría intuitivamente—
+habría devuelto «APAC tiene 7 repos» y habría sido un dato inventado por el instrumento.**
+
+**`GovTechSG/oobee` pasó la puerta de este pase como `CANONICO`** (visible por `repo:`, sirve refs, SHA
+`17f2f0a0bc86`): es publicable tal cual y no es un alias.
+
+**Regulación (secundario vía Latham & Watkins, Baker McKenzie, CX Network, IDC, KPMG, Forrester —
+sin fuente primaria).** Los enfoques de la región caen en **tres grupos**: marcos vinculantes basados en
+riesgo (**Corea del Sur** y **Vietnam**), reglas dirigidas como las de **China**, y una tercera categoría.
+**La ley de Vietnam tiene alcance EXTRATERRITORIAL** y cubre a tecnológicas extranjeras activas allí — dato
+accionable para cualquier despliegue de estudio en la región. Singapur mantiene consultas sobre uso de IA en
+entidades financieras. IDC describe el paso de **experimentación a industrialización**; KPMG sitúa a la
+mayoría de empresas ASPAC aún en fases tempranas con giro hacia **agentes autónomos**; Confluent reporta que
+cerca de la mitad cita **infraestructura de datos en tiempo real insuficiente** como freno.
+
+⚠️ **Gitee y GitLab siguen sin censar (`G65-4`), así que la cobertura de China está SUBESTIMADA por
+construcción.** `ja`, `th`, `vi`, `hi`, `id` y `zh` **siguen sin probar como idioma de búsqueda**, y la flota
+ya tiene medido el precio de no probarlos: **~6 repos por idioma** (`travel 83-R5`).
 
 ### LATAM
 
@@ -9413,6 +9499,46 @@ está **leída en bytes**, no inferida de un badge.
 (`Tefyman2050/Ley-N-31814`, `AlexisPortocarrero/ley-ia-peru`): **existe el texto, no la
 implementación**. Lo demás del párrafo regional (BID, CEPAL, WEF, Thomson Reuters, J.P. Morgan) es
 **secundario vía buscador**. **Brasil y México siguen sin probar en este plano.**
+
+### Actualización del pase 66 (2026-12-24) — **LATAM: la iniciativa INSIGNIA de la región no tiene artefacto hallable por NINGUNO de los dos canales, y eso se publica como RESULTADO DE CANAL, no como inexistencia**
+
+**Lo que se buscó y lo que devolvió, literal.** Latam-GPT —presentado como el primer modelo de lenguaje de
+código abierto entrenado con datos de América Latina, impulsado desde Chile y recogido por el WEF y prensa
+regional— se probó por **los dos canales de esta KB**:
+
+| Sonda | Canal | Resultado |
+|---|---|---|
+| `latam-gpt` | B (índice) | **4 repos**; el mayor con **6★**; **ninguno tiene campo de licencia**; **ninguno es el proyecto** (son `desafio_latam_GPT`, `latam-gpt2-from-scratch`, `latam-GPT-2`, un curso de Alura) |
+| `latam gpt` / `LatamGPT in:name` | B | 7 / 2, mismo cuadro |
+| `user:CENIA-UChile` | C | **422** |
+| `CENIA-UChile/latam-gpt`, `cenia-uchile/latam-gpt`, `latamgpt/latam-gpt` | D (`ls-remote`) | **no sirven refs** |
+
+🔴 **Y AQUÍ SE APLICA LA LECCIÓN DE ESTE MISMO PASE A MI PROPIA CONCLUSIÓN.** El **422** de
+`user:CENIA-UChile` significa, literalmente, «*no existe o no tienes permiso*» — y `66-L1` prohíbe leerlo
+como ausencia. **Por eso la afirmación publicable NO es «Latam-GPT no tiene código abierto», sino: «los dos
+canales de esta sesión no devuelven ningún artefacto canónico de Latam-GPT, y el canal C devuelve un 422 que
+NO distingue inexistencia de renombrado».** La diferencia no es retórica: **si el pase 65 hubiera aplicado
+esta regla, su titular no habría existido.**
+
+🔑 **`66-R2` — la región no aparece en el plano del alias, y la razón medida es que NO TIENE RUTAS QUE
+RENOMBRAR: para que un proyecto cambie de dueño, primero tiene que tener dueño en el índice.** La ausencia de
+LATAM aquí **no es un fallo de cobertura de este pase, es la forma que toma la ausencia de masa de código
+regional** — y es el tercer pase seguido en que la región no aporta pieza al plano de método.
+
+**Regulación (secundario vía Baker McKenzie, BID/IADB, CEPAL, IAPP, IBA, Brookings, EC IP Helpdesk, WEF, RSM
+— sin fuente primaria leída).** **Ningún país de la región tiene un régimen de IA plenamente maduro y
+armonizado** entre sectores. **Uruguay** fue el primero de la región en firmar el tratado vinculante de IA del
+**Consejo de Europa** (2025). **Brasil** lidera en privacidad y regulación de IA, y su **tribunal electoral
+emitió resoluciones sobre IA para las elecciones de 2026**. CEPAL publica el **ILIA 2025**. **RSM halla que
+menos de 1 de cada 5 organizaciones declara tener marcos FORMALES de gobernanza de IA** — la cifra regional
+más accionable del bloque, y la que mejor casa con la oportunidad de abajo.
+
+💼 **La oportunidad de LATAM en este plano ES el hueco, y por una vez es un hueco barato de llenar:** publicar
+el artefacto **canónico y con licencia legible** de un modelo o dataset regional cuesta un `LICENSE` y un
+nombre de organización estable. **La región tiene el relato y no tiene la ruta.**
+
+⚠️ **Brasil y México siguen sin probar en este plano** (`SENASICA` dio 20 y `gob.br inteligencia artificial`
+dio **0**; ninguno se persiguió). **Argentina, Colombia y Perú, sin probar.**
 
 ## Posicionamiento Globant
 
@@ -12545,3 +12671,74 @@ Enumeradas en `intel/trends.md` §495. En resumen, y sin repetir lo que allí es
   particular subestima APAC.
 - **`G65-5`** — el 4,50 % de archivadas se midió **sólo sobre las 1.679 indexadas**; para las 33 ciegas
   no hay dato. **La tasa real puede ser mayor, nunca menor.**
+
+## Market size — addendum del pase 66 (2026-12-24): **el plano sigue sin ser una categoría de mercado, y su única cifra propia es una TASA DE CERO sobre 200 repos que NO SE PUEDE PUBLICAR DESNUDA**
+
+**La cifra dura del pase es `0/200`, y se publica siempre con su condicionamiento pegado, porque sin él
+MIENTE.** La nominación §494 pedía la tasa base de «ceguera de índice»: se tomaron **200 repos del propio
+índice** (`search/repositories`, `stars:>10000`, orden por estrellas descendente, de **570.834★** a
+**87.223★**, **185 dueños distintos**) y se comprobó con `repo:<slug>` cuántos no se encontraban a sí mismos.
+
+> **`0 de 200` — y esa tasa está CONDICIONADA A ESTAR INDEXADO, porque la muestra salió del índice. No mide
+> la ceguera absoluta. Mide cero por construcción, y por eso NO es un hallazgo sobre el mundo.**
+
+🔑 **Lo que sí es una cifra del mundo:** `facebook/react`, con **251.514★** en su nombre canónico, **pertenece
+a esa ventana de estrellas y NO está en las 200**. **Un repo renombrado no puede aparecer en un listado del
+índice bajo su nombre viejo** — luego una muestra extraída del índice **no puede contener un alias jamás**.
+
+**Cifras de mercado del vertical (todas de fuente SECUNDARIA vía buscador, ninguna con fuente primaria
+leída, y se citan con su grado):**
+
+| Cifra | Valor | Fuente / grado | Advertencia |
+|---|---|---|---|
+| Mercado IA North America 2026 | **254.860 M USD** | MarketsandMarkets, **estimación de un solo proveedor** | proyección a 1.359.550 M para 2031 |
+| Inversión global en IA | **> 4 billones USD** (umbral) | BCC Research, nota de prensa | el titular no define el agregado |
+| Capex/gasto hyperscalers FY2026 | Microsoft ~190.000 M · Amazon ~220.000 M · Alphabet 195.000–205.000 M | BCC Research | 🔴 **el extracto NO dice si es capex o gasto total: no se usa como capex** |
+| Productividad IA en LATAM | **+1,9 %–2,3 % anual** | McKinsey / WEF | agregado regional, no por país |
+| Gobernanza formal de IA en LATAM | **< 1 de cada 5 organizaciones** | RSM, informe de madurez 2026 | la cifra más accionable del bloque LATAM |
+| Madurez de IA en EMEA | **~2 de cada 3 organizaciones en fase temprana** | IDC | sin denominador publicado |
+
+⚠️ **NINGUNA de estas cifras mide el plano de este pase.** El coste de una ruta rancia en un inventario de
+dependencias **no existe como categoría de informe** — sexto plano consecutivo de esta KB sin mercado propio.
+**Lo que sí se puede presupuestar es el trabajo:** las **200** rutas del censo se resolvieron en **10
+peticiones** de API, y las **10** rutas de la tabla de corrección en **una ejecución** del instrumento.
+
+## Regional-insert pointer — pase 67
+
+**El ancla canónica de este fichero es `## Opportunities by region` (una sola, verificada en código en este
+pase) y contiene CUATRO bloques `### `: North America, EMEA, APAC, LATAM.** El pase 67 inserta su
+`### Actualización del pase 67 (fecha) — <Región>: …` **al FINAL de cada uno de los cuatro**, y los inserta
+**DE ABAJO ARRIBA** (LATAM → APAC → EMEA → North America) para que los números de línea de los bloques de
+arriba sigan siendo válidos mientras se escribe.
+
+**Medido en este pase, para que el 67 no tenga que volver a medirlo:** los cuatro bloques empezaban en las
+líneas **206 / 2228 / 4652 / 6862** y el ancla terminaba en `## Posicionamiento Globant` (línea **9417**);
+cada bloque acababa en una **línea en blanco**. Tras los cuatro insertos de este pase esos números se han
+movido: **el 67 debe volver a localizarlos con `grep -n`, NO reutilizar estas cifras.**
+
+🔴 **`region` es vocabulario CERRADO: `North America` | `EMEA` | `APAC` | `LATAM` | `Global`.** El país va en
+la prosa; la región, en el campo. **Nunca una sección sólo-LATAM.**
+
+## Citability & gaps — addendum del pase 66 (2026-12-24): **6 brechas, `G66-1` … `G66-6`, cada una con unidad, denominador y signo del error**
+
+- **`G66-1`** — 🥇 **La tasa base que pedía §494 NO ES MEDIBLE POR EL MÉTODO QUE §494 PRESCRIBÍA.** Unidad:
+  repos ciegos / repos muestreados. Denominador: 200. Signo del error: **subestima SIEMPRE, y el sesgo es del
+  100 %**, porque la muestra se extrae del mismo canal que se audita. **Para medirla de verdad hace falta un
+  marco muestral EXTERNO al índice** (un volcado de GH Archive, el `packages` de un gestor, o el fichero de
+  dependencias de un cliente). **No se intentó en este pase: queda abierta.**
+- **`G66-2`** — **fuente primaria NO descargada, pase 11.º consecutivo.** `eur-lex.europa.eu` **no resuelve**
+  desde esta sesión; las fechas del Ómnibus (UE) 2026/1744 y del art. 50(2) son **secundarias vía bufetes y
+  prensa**. Signo: **las fechas podrían estar desplazadas; la DIRECCIÓN del desplazamiento (hacia adelante) la
+  corroboran fuentes independientes.** No retirable sin que el dueño del entorno permita el host.
+- **`G66-3`** — **`dbt-labs/dbt-core` quedó `VIVO_SIN_RESOLVER` por el instrumento y se resolvió A MANO** a
+  `dbt-labs/dbt` (mismo SHA `93b0767d112d`). Unidad: alias resueltos / alias existentes. **Signo: la puerta
+  SUBESTIMA los alias**, porque sólo resuelve renombrados que **conservan el nombre del repo**. **Declarado,
+  no parcheado.**
+- **`G66-4`** — **Gitee, GitLab y Codeberg sin censar, cuarto pase.** Signo: **subestima, y subestima sobre
+  todo APAC.**
+- **`G66-5`** — **la tabla de corrección tiene 10 filas**, no las 33 rutas ciegas que el pase 65 declaró.
+  Unidad: rutas resueltas / rutas ciegas conocidas = **10/33**. Signo: **hay alias de esta KB sin resolver**;
+  las 23 restantes **no se afirman muertas ni vivas**.
+- **`G66-6`** — **la afirmación «Latam-GPT no tiene artefacto abierto» NO SE HACE.** Lo que se publica es el
+  resultado de canal. Unidad: ninguna. **Signo del error: desconocido, y ésa es exactamente la razón de no
+  publicar la cifra.**

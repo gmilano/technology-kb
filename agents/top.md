@@ -3184,3 +3184,50 @@ no la cite.**
 `Zalayetha/Carbon-Scout`, `dspl1236/VAG-CP-Docs`, `jakka351/Opium-Den-OEM`, `jsnk07/latamgpt-sv` y
 `mahmudul-islam32/carbon-aware-k8s-scheduler` quedan en **INDETERMINADA**, que es un estado del
 instrumento y no del mundo.
+
+## Pase 66 (2026-12-24) — **6 filas nuevas, TODAS con nombre canónico verificado por la puerta de alias, y la corrección de la fila que TODOS los listados del mundo publican mal (`All-Hands-AI/OpenHands`)**
+
+**Todas las filas de abajo pasaron `compose/pase66_alias_canonico_gate.py` con clase `CANONICO`** (el índice
+las devuelve a sí mismas *y* sirven refs *y* no son alias de nada). **La licencia se leyó en BYTES por el
+canal E (`git clone --filter=blob:none --no-checkout` + `git show HEAD:<fichero>`), no por el campo del
+índice**, porque este pase volvió a medir que el campo miente por omisión.
+
+| Agente | Repo (nombre CANÓNICO) | ★ | Licencia | Qué hace y por qué está aquí |
+|---|---|---|---|---|
+| LangChain | [langchain-ai/langchain](https://github.com/langchain-ai/langchain) | 151.138 | **MIT** | El sustrato de composición más citado; MIT limpio, sin cláusulas añadidas |
+| browser-use | [browser-use/browser-use](https://github.com/browser-use/browser-use) | 124.252 | **MIT** | Agente que maneja un navegador real; la pieza que falta cuando el trámite del cliente sólo existe como web |
+| OpenHands | [OpenHands/OpenHands](https://github.com/OpenHands/OpenHands) | 96.256 | **MIT** | Agente de ingeniería de software autoalojable. ⚠️ **Publicado en todos los listados como `All-Hands-AI/OpenHands`, que es un ALIAS** |
+| DeerFlow | [bytedance/deer-flow](https://github.com/bytedance/deer-flow) | 86.755 | **MIT** | Harness de investigación profunda multiagente |
+| CrewAI | [crewAIInc/crewAI](https://github.com/crewAIInc/crewAI) | 62.208 | **MIT** | Orquestación por roles; el camino corto a un equipo de agentes con responsabilidades separadas |
+| goose | [aaif-goose/goose](https://github.com/aaif-goose/goose) | 58.161 | **Apache-2.0** | Agente de escritorio/CLI extensible por MCP. ⚠️ **Era `block/goose`: cambió de DUEÑO, mismo HEAD SHA** |
+
+**Son 6 filas reales y se dice que son 6.** Las estrellas vienen del índice el 2026-12-24; la clase canónica
+y el SHA, de la puerta de este pase.
+
+## ⚠️ Trampas del plano del alias — **pase 66**: lo que los listados de terceros publican MAL, medido uno por uno
+
+Este pase cruzó los listados «top open source AI agents 2026» del buscador contra los dos canales. **Cinco
+afirmaciones repetidas en varios listados son falsas, y se nombran para que nadie las vuelva a copiar:**
+
+| Lo que dicen los listados | Lo medido en este pase | Consecuencia para un estudio |
+|---|---|---|
+| «OpenHands → `All-Hands-AI/OpenHands`» | **ALIAS**; canónico `OpenHands/OpenHands`, mismo SHA `8aca120728e0` | un `go get`/submódulo contra la ruta vieja depende de un redirect que el dueño puede retirar |
+| «AutoGPT es MIT» | [Significant-Gravitas/AutoGPT](https://github.com/Significant-Gravitas/AutoGPT) 188.706★, campo **NOASSERTION**; `LICENSE` **8.542 B** empieza «All portions of this repository are under one of two licenses» → **DOBLE LICENCIA** | **no es MIT**: hay que mirar fichero por fichero antes de vendorizar |
+| «Dify es Apache-2.0» | [langgenius/dify](https://github.com/langgenius/dify) 163.637★, `LICENSE` **1.801 B**, «# Open Source License» → **licencia propia con condiciones añadidas** | **source-available, no permisiva**: revisar el límite multi-tenant |
+| «Huly es Apache-2.0» | [hcengineering/platform](https://github.com/hcengineering/platform) 28.384★, `LICENSE` **14.197 B**, «Eclipse Public License - v 2.0» → **EPL-2.0** | copyleft débil de fichero: compatible, pero NO es Apache |
+| «AutoGen de Microsoft» (como pieza viva) | [microsoft/autogen](https://github.com/microsoft/autogen) 62.038★ está **`archived: true`** y su `LICENSE` **18.650 B** dice «Attribution 4.0 International» → **CC-BY-4.0, una licencia de CONTENIDO sobre un repo de SOFTWARE** | 🔴 **doble aviso: archivado Y sin concesión de software legible.** Se cita como evidencia, nunca como base |
+
+🥇 **Y la trampa más cara del plano, porque afecta a todo lo que se construya sobre MCP:**
+[modelcontextprotocol/servers](https://github.com/modelcontextprotocol/servers) (93.141★) aparece como
+**NOASSERTION** en el índice, y su `LICENSE` de **12.227 B** dice, literalmente, que **«el proyecto MCP está
+en TRANSICIÓN de licencia de MIT a Apache-2.0»**: el código nuevo es Apache-2.0, la documentación CC-BY-4.0,
+y **las contribuciones de autores que aún no han dado permiso explícito SIGUEN SIENDO MIT**, sin que se
+transmita ningún derecho más allá del de la licencia original de cada contribución.
+⇒ **Un repo puede tener DOS licencias a la vez repartidas por AUTOR, no por fichero ni por directorio.** Para
+un estudio esto no bloquea nada, pero **obliga a fijar un commit** y a no afirmar «MCP es Apache-2.0» en un
+entregable.
+
+⚠️ **`twentyhq/twenty` (62.662★) merece la misma lectura:** su `LICENSE` de 39.965 B dice «mostly licensed
+under the AGPLv3», y la palabra **«mostly»** significa que **ciertos ficheros marcados
+`/* @license Enterprise */` están bajo licencia COMERCIAL**. **Un grep de esa marca es obligatorio antes de
+tocarlo.**
