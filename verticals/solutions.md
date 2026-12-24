@@ -1,7 +1,7 @@
 ---
 industry: technology
 region: Global
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 # 🏭 Verticales de partida — Technology
@@ -2414,3 +2414,46 @@ excelente y **queda fuera de las filas usables** porque AGPL-3.0 obliga a libera
 en uso como servicio de red. **Se nombra para que nadie lo «descubra» dentro de tres pases como si
 fuera un hueco.** Lo mismo con `Dolibarr/dolibarr` (GPL-3.0, 8.001★).
 
+
+## Pase 65 (2026-12-24) — **dónde ATERRIZA la ceguera de índice: en el INVENTARIO de rutas que el cliente ya publicó — y el tier de plataforma vertical se LLENA, por primera vez en cuatro planos, con un organismo público de APAC**
+
+### El tier vertical deja de estar vacío: **AI Verify Foundation (Singapur)**
+
+Los pases 62, 63 y 64 declararon el tier de plataforma vertical **VACÍO**. Este plano lo llena, y con
+una pieza que esta KB **nunca había registrado**:
+
+| Plataforma | Repo | ★ | Concesión | `pushed_at` |
+|---|---|---|---|---|
+| **AI Verify** (marco de testeo de gobernanza) | [`aiverify-foundation/aiverify`](https://github.com/aiverify-foundation/aiverify) | 118 | **Apache-2.0** | 2026-11-03 |
+| **Moonshot** (testeo de LLM: red-teaming + benchmarks) | [`aiverify-foundation/moonshot`](https://github.com/aiverify-foundation/moonshot) | 374 | **Apache-2.0** | 2026-06-10 |
+| **Moonshot Data** (conjuntos y recetas de evaluación) | [`aiverify-foundation/moonshot-data`](https://github.com/aiverify-foundation/moonshot-data) | 48 | **Apache-2.0** | 2026-02-05 |
+| **Evals Toolkit** | [`aiverify-foundation/aiverify-evals-toolkit`](https://github.com/aiverify-foundation/aiverify-evals-toolkit) | 18 | **Apache-2.0** | **2026-12-23** |
+
+**Censo del dueño: `user:aiverify-foundation` = 11 repos, y los medidos son Apache-2.0.**
+**Apariciones previas de `aiverify` en esta KB: CERO.**
+
+🔴 **Y eso es una ERRATA GRAVE sobre el pase 64, no un hallazgo neutro.** El pase 64 publicó
+`singapore ai governance testing` = **0** como *«la única medición propia del párrafo APAC»*. Este pase
+**reproduce ese mismo cero** (sigue siendo 0, medido hoy) **y demuestra que el cero era del TÉRMINO,
+no del mundo**: el organismo de gobernanza de IA de Singapur mantiene 11 repos, uno empujado **ayer**.
+⇒ **`65-L5`: un cero de búsqueda libre no se publica como cobertura regional hasta haber probado el
+CENSO DE DUEÑO.** `user:<organismo>` cuesta **una** petición y habría evitado cuatro pases de cero.
+
+### Dónde aterriza de verdad: el inventario de rutas del cliente
+
+Una plataforma vertical no es el aterrizaje de este plano. El aterrizaje es **el inventario de
+dependencias y enlaces que el cliente ya publica** en su documentación, sus `README`, sus
+`AGENTS.md` y sus catálogos internos. Lo que este pase mide sobre **su propia KB** se traslada
+directamente:
+
+| hallazgo medido aquí | qué significa en el repositorio de un cliente |
+|---|---|
+| **4,50 %** de rutas publicadas están **archivadas** | 1 de cada 22 dependencias documentadas ya no se mantiene |
+| **23,0 %** sin concesión legible por API | casi un cuarto del inventario no se puede despachar con un badge |
+| **81,82 %** de los «muertos» están **vivos** | **un barrido con un solo canal produce un informe de bajas FALSO** |
+
+⚠ **Lo que NO conviene tomar de este plano:** `microsoft/autogen` (62.042★) **está archivado y es
+`CC-BY-4.0`**; `mistralai/mistral-inference` y `tensorzero/tensorzero` están **archivados** pese a
+pushes de 2026; `meta-llama/llama3` está archivado **y** en `NOASSERTION`. **Se nombran para que nadie
+los «descubra» dentro de tres pases como si fueran de partida.** Lo mismo con `matrix-org/synapse`
+(Apache-2.0, 12.085★): archivado desde **2024-04-26**, su continuación vive en otra organización.

@@ -1,7 +1,7 @@
 ---
 industry: technology
 region: Global
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 # 🗺️ Mapa de mercado — Technology
@@ -2203,6 +2203,27 @@ propia. **Toda URL de GitHub en un entregable para cliente NA tiene fecha de cad
 licencia) se venden en NA como **aseguramiento de IA**, que es exactamente la partida que KPMG dice
 que crece. **No se vende como limpieza de enlaces: se vende como trazabilidad del inventario de
 terceros**, que es lo que un auditor pide y lo que ningún link-checker responde.
+
+### Actualización del pase 65 (2026-12-24) — **la región cuyos buques insignia son los que el índice pierde: `dbt-labs/dbt-core`, `block/goose`, `intel/cve-bin-tool` y `facebook/react`, todos vivos y todos invisibles**
+
+**Medición propia, no de analista.** De las **27** rutas que este pase encontró **vivas pero invisibles**
+al canal B, la **mayoría tiene dueño norteamericano**: `dbt-labs` (325 repos indexados), `block` (143),
+`intel` (1.355), `openai` (251), `facebook` (**1**), `great-expectations` (**422 a nivel de dueño**),
+`laude-institute` (8), `invariantlabs-ai` (11), `ROCm` (303).
+⇒ **la región que más software de referencia publica es la que más expuesta está al defecto**, porque el
+fenómeno golpea **al repo raíz de cada familia**, y las familias grandes son suyas.
+
+**Qué se vende aquí con esto.** No «auditoría de enlaces». Se vende **el informe de tres estados** sobre
+el inventario que el cliente ya publica: `VIVA` / `CIEGA_EN_INDICE` / `INDETERMINADA`. Un competidor con
+un solo canal entrega **4 falsos muertos de cada 5** (27/33 medido), y el cliente lo descubre abriendo la
+primera URL.
+
+🔴 **Lo regional NO medido:** el marco de EE. UU. de este pase viene de **analistas y bufetes** (FTI,
+Dentons, TechTarget) vía buscador: sin ley federal integral a junio de 2026, estados como reguladores
+primarios y acción ejecutiva como instrumento. **Ninguna fuente primaria leída.** La cota propia es
+`ai action plan america` = **3**, y leyendo los nombres **ninguno de los tres es normativo**
+(`Aryia-Behroziuan/References`, `paralleledlives/AI-Plan-Defensive-Publication-v1.0`,
+`Earth224/Verdict-App`): **precisión de página 0 %**, y por eso no se publica como cobertura.
 
 ### EMEA
 
@@ -4605,6 +4626,29 @@ publicar el fuente modificado, **la licencia es un riesgo de cumplimiento, no un
 ingeniería.** Y el error ya documentado de este pase —un listicle afirmando que Huly es Apache-2.0
 cuando el fichero dice **EPL-2.0**— **es precisamente el error que en EMEA se paga en auditoría.**
 
+### Actualización del pase 65 (2026-12-24) — **la región con la regla más densa y, otra vez, sin el ejecutable: 1.405 repos dicen «eu ai act compliance» y los dos primeros no conceden nada**
+
+**Cota propia con su precisión de página, no con su ratio** (`travel 83-L1`): `eu ai act compliance` =
+**1.405**, y leyendo los 5 primeros nombres — `mjmirza/app-store-compliance` (12.306★,
+**NOASSERTION**), `Sushegaad/Claude-Skills-Governance-Risk-and-Compliance` (1.221★, MIT),
+`verifywise-ai/verifywise` (386★, **NOASSERTION**), `mukul975/Privacy-Data-Protection-Skills` (381★,
+Apache-2.0), `sbom-tool/sbom-tools` (279★, MIT) — **el líder de estrellas del plano no concede nada y
+no es del plano**: es cumplimiento de tiendas de aplicaciones. **Sexto pase consecutivo de esta flota
+en que el líder de estrellas de un plano regula otra cosa o no concede.**
+
+🔑 **Y el contraste con APAC es el dato del pase:** EMEA tiene el AI Act, el régimen más detallado del
+mundo, y **el organismo que publica un marco de testeo ejecutable con licencia permisiva es
+singapurense, no europeo** (ver el bloque APAC). **La densidad normativa no produce el ejecutable** —
+es el patrón 62 de esta KB, reproducido aquí por tercer plano.
+
+**Qué se vende aquí.** El expediente, no el conector: evidencia reproducible de testeo montada sobre
+piezas Apache-2.0 **de fuera de la región** (`Receta 151`), con el informe archivado junto al SBOM.
+
+🔴 **No medido:** el estado de la agenda regulatoria europea de este pase (retrasos de fases del AI Act)
+viene de **BCLP, IDC, Lenovo y WEF vía buscador**, **sin leer una sola fuente primaria**, y
+`eur-lex.europa.eu` sigue **sin resolver** desde esta sesión. **África y Oriente Medio, dentro de
+«EMEA», siguen SIN CENSAR: este bloque es un bloque de la UE.**
+
 ### APAC
 
 > **Actualización del pase 10 (2026-11-23) — el mapa regulatorio, por país y con fechas.**
@@ -6777,6 +6821,43 @@ acompaña a la magnitud del discurso.
 partida natural para cumplimiento vietnamita con alcance extraterritorial — un encargo que, por esa
 extraterritorialidad, **no es sólo para clientes de Vietnam**. 🔴 **Pero no se promete sobre la API:
 la API lo marca `NOASSERTION` y el fichero dice `MIT License`.** Léase el fichero (`Receta 149`).
+
+### Actualización del pase 65 (2026-12-24) — **el cero de APAC era del TÉRMINO: Singapur mantiene 11 repos Apache-2.0 de testeo de gobernanza de IA, uno empujado AYER, y esta KB tenía CERO apariciones**
+
+🥇🥇🥇 **ESTE BLOQUE CORRIGE UNA ERRATA DE ESTA MISMA KB, NO DEL MUNDO.**
+
+El pase 64 publicó `singapore ai governance testing` = **0** y lo presentó como *«la única medición
+propia del párrafo APAC»*. **Este pase reproduce ese cero exacto —sigue siendo 0, medido hoy— y
+demuestra que el cero era del término:**
+
+| censo | resultado |
+|---|---|
+| `singapore ai governance testing` (libre) | **0** |
+| `ai-verify` (libre) | 49.486, **precisión de página 0 % sobre 10 nombres LEÍDOS** |
+| **`user:aiverify-foundation`** (censo de dueño) | 🥇 **11 repos** |
+
+**Lo que había detrás del cero**, todo **Apache-2.0**:
+[`moonshot`](https://github.com/aiverify-foundation/moonshot) **374★**,
+[`aiverify`](https://github.com/aiverify-foundation/aiverify) **118★** (push 2026-11-03),
+[`moonshot-data`](https://github.com/aiverify-foundation/moonshot-data) 48★,
+[`aiverify-evals-toolkit`](https://github.com/aiverify-foundation/aiverify-evals-toolkit) 18★
+(**push 2026-12-23, ayer**). **Apariciones previas de `aiverify` en esta KB: CERO.**
+
+⇒ **`65-L5` / obligación 81: un cero de búsqueda libre no se publica como cobertura regional hasta
+haber probado `user:<organismo>`, que cuesta UNA petición.** Cuatro pases de cero evitables.
+
+**Y el resto de la región tampoco está vacío:** `korea ai basic act` = **8** con nombres reales leídos
+(`CSOAI-ORG/korea-ai-basic-act-mcp`, `onesip-ai/ai-label-kr` MIT, `artiordex/ai-audit` MIT,
+`brandonlacoste9-tech/Korean-basic-AI-act-` Apache-2.0); `AI 기본법` en coreano = **8** más, **todos
+sin licencia** y ninguno visible desde el inglés. La **Basic Act on AI** coreana está **vigente desde
+enero de 2026** y es, según los bufetes consultados, la primera ley integral vinculante de la región.
+
+🔑 **APAC es la única región de este plano que publica el EJECUTABLE y no sólo la norma.** Para una
+propuesta de gobernanza de IA, **la pila de partida es singapurense** (`Receta 151`).
+
+🔴 **No medido:** la vigencia y el alcance de la Basic Act coreana vienen de **Latham & Watkins, Baker
+McKenzie, IAPP y Forrester vía buscador**, **sin fuente primaria**. **Gitee sigue sin censar
+(`G65-4`), así que la cobertura de China está SUBESTIMADA por construcción.**
 
 ### LATAM
 
@@ -9294,6 +9375,44 @@ una capa de control que **no se reescriba** cuando cada país apruebe lo suyo. `
 (inventario con cuatro estados) es la base barata, porque **lo primero que pide cualquiera de esos
 regímenes es saber QUÉ componentes de terceros hay dentro** — y esta KB acaba de medir que, sin
 auditar, **≈ 5,5 % de ese inventario apunta a sitios que ya no son lo que dicen ser.**
+
+### Actualización del pase 65 (2026-12-24) — **el sustrato del buque insignia de la región SÍ existe y es hallable: son 8 repos, 27 estrellas en total, y el último commit de código es de julio de 2025**
+
+🥇 **Esto REFINA —no refuta— el bloque LATAM del pase 64**, que declaró que el modelo insignia de la
+región *«NO TIENE SUSTRATO HALLABLE EN GITHUB»*. **Hallado, con el censo de dueño en vez de la búsqueda
+libre:**
+
+| `user:latam-gpt` | ★ | concesión | último push |
+|---|---|---|---|
+| `latam-gpt/llm-data-eval` | 16 | **sin fichero** | 2024-12-03 |
+| `latam-gpt/toxicity-classifier` | 5 | **sin fichero** | 2024-12-26 |
+| `latam-gpt/language_identifier` | 3 | **sin fichero** | 2025-07-09 |
+| `latam-gpt/training-estimations` | 2 | **sin fichero** | 2024-11-29 |
+| [`latam-gpt/anonymization-filter`](https://github.com/latam-gpt/anonymization-filter) | 1 | 🥇 **MIT** (leída: 1.072 B → norma **1.020 B**, = ancla) | 2025-05-19 |
+| `latam-gpt/data-deduplication` | 0 | **sin fichero** | 2025-01-13 |
+| `latam-gpt/fasttext-classifiers` | 0 | **sin fichero** | 2025-05-19 |
+| `latam-gpt/.github` | 0 | **sin fichero** | 2026-10-28 |
+
+**Total: 8 repos, 27 estrellas sumadas, 1 de 8 con concesión.** 🔴 **El único push de 2026 es
+`.github`, que es el README de perfil de la organización: el último commit de CÓDIGO es de
+2025-07-09.** Se escribe así, con fecha, en vez de decir «activo» o «abandonado».
+
+🔑 **Y la búsqueda libre habría mentido en los dos sentidos:** `latam gpt` = **7** resultados y
+**ninguno** es la organización (son cursos de Alura y ejercicios de GPT-2) — **60 % de precisión por
+token y 0 % por referente** (`65-L4`). **El censo de dueño encontró 8 reales donde la búsqueda libre
+dio 7 falsos.**
+
+**Qué se vende aquí.** Lo caro de la región **no es el modelo**: es que el *pipeline* de datos que lo
+alimenta —deduplicación, identificación de idioma, anonimización, clasificación de toxicidad— **está
+publicado, es pequeño y 7 de 8 piezas no tienen concesión**. Un cliente que lo quiera usar necesita
+**que alguien le resuelva la licencia antes que el modelo**, y eso es trabajo de estudio, no de
+investigación. **`latam-gpt/anonymization-filter` es la única pieza directamente adoptable** y su MIT
+está **leída en bytes**, no inferida de un badge.
+
+🔴 **No medido:** `ley 31814` (Perú) = **2** repos, ambos de 0★ y **sin concesión**
+(`Tefyman2050/Ley-N-31814`, `AlexisPortocarrero/ley-ia-peru`): **existe el texto, no la
+implementación**. Lo demás del párrafo regional (BID, CEPAL, WEF, Thomson Reuters, J.P. Morgan) es
+**secundario vía buscador**. **Brasil y México siguen sin probar en este plano.**
 
 ## Posicionamiento Globant
 
@@ -12363,3 +12482,66 @@ reportar aquí para que no se pierda.
   afirma ninguna FECHA de entrada en vigor**. La única medición propia del párrafo APAC es
   `singapore ai governance testing` = **0**.
 
+
+## Market size — addendum del pase 65 (2026-12-24): **el plano no tiene mercado como categoría, y su única cifra dura es una TASA DE DEFECTO medida sobre esta propia KB**
+
+**No existe una categoría de analista llamada «verificación de identidad y vigencia de rutas de
+repositorio».** No se inventa un TAM. Lo que sí hay es **tasa de defecto medida**, con denominador:
+
+| magnitud | valor | denominador | unidad |
+|---|---|---|---|
+| rutas publicadas por esta KB | 1.713 | — | slugs distintos |
+| no halladas por el canal de índice | **1,93 %** | 1.713 | slugs |
+| **de ésas, VIVAS** | **81,82 %** | 33 | slugs |
+| ranciedad real, cota **superior** | **≤ 0,35 %** | 1.713 | slugs |
+| **archivadas** (mismo denominador, **no se suma**) | **4,50 %** | 1.713 | slugs |
+| sin concesión legible por API | **23,0 %** | 1.679 indexados | slugs |
+
+**Cómo se dimensiona un encargo con esto, sin TAM:** para un cliente con **400 repos y un inventario
+por repo**, las tasas de arriba proyectan **~18 rutas archivadas** y **~92 sin concesión legible** por
+cada 400 citadas — **unidades de trabajo contables**, no un porcentaje de un mercado imaginario.
+🔴 **Y la proyección se declara como proyección:** las tasas son de **este corpus**, no de GitHub
+(`G65-1`).
+
+**Las cifras regionales de este pase son SECUNDARIAS** (IDC, Forrester, FTI, Dentons, Baker McKenzie,
+Latham & Watkins, IAPP, BID, CEPAL, WEF, J.P. Morgan, vía buscador). **Las propias son de GitHub y van
+nombradas una a una en cada bloque regional.**
+
+## Regional-insert pointer — pase 65
+
+**Medido en código AL CERRAR sobre el fichero ya escrito, no heredado** (el pase 64 dejó escrito que
+sus cuatro líneas no debían copiarse, **y no se copiaron: se recalcularon**).
+
+| Región | Cabecera regional | Línea del empalme `### Actualización del pase 65` | Verificado caminando hacia ARRIBA |
+|---|---|---|---|
+| North America | **206** | **2207** | ✅ 1/1 |
+| EMEA | **2228** | **4629** | ✅ 1/1 |
+| APAC | **4652** | **6825** | ✅ 1/1 |
+| LATAM | **6862** | **9379** | ✅ 1/1 |
+
+**Censo ejecutado 1/1/1/1.** `^## Opportunities by region$` en la línea **204**, `## Posicionamiento Globant` en la **9417**: los cuatro empalmes caen **dentro** de ese span, aseverado por `assert`. **Control negativo fuera de span:** la línea **9422**, posterior a `## Posicionamiento Globant`, se clasifica correctamente como **FUERA**.
+
+✅ **El defecto de colocación del pase 49 que el pase 63 denunció NO se reprodujo:** el bloque LATAM de este pase está en **9379**, es decir **ANTES** de `## Posicionamiento Globant` (9417) y por tanto **dentro** del span de `### LATAM` (6862). **Medido, no supuesto.** 🔴 **El defecto del pase 49 sigue donde estaba y NO se reparó**, por append-only, y se vuelve a reportar aquí para que no se pierda.
+
+**`^## Opportunities by region$` aseverado ÚNICO como línea completa** por `assert` en el propio
+escritor, **antes** de insertar. Las cuatro cabeceras regionales se aseveraron **únicas y en orden**
+(`i_na < i_em < i_ap < i_la < i_pos`), y **este plano NO tiene bloque `Global`**. Las inserciones se
+hicieron **BOTTOM-UP** (LATAM → APAC → EMEA → North America) para que ningún índice se desplazara antes
+de usarse.
+
+🔴 **Estas cuatro líneas son válidas en el commit de este pase y NO deben copiarse en el pase 66.**
+
+## Citability & gaps — addendum del pase 65 (2026-12-24): **5 brechas, `G65-1` … `G65-5`, cada una con unidad, denominador y signo del error**
+
+Enumeradas en `intel/trends.md` §495. En resumen, y sin repetir lo que allí está con más detalle:
+
+- **`G65-1`** — tasa base de ceguera del índice en GitHub: **NO MEDIDA**. Unidad: repos. Signo:
+  desconocido. Nominada en §494.
+- **`G65-2`** — **la causa de la ceguera es desconocida**. Se midió el patrón con control
+  discriminante, **no el mecanismo**. Se publica como hecho sin explicación.
+- **`G65-3`** — 6 rutas **INDETERMINADAS**: `could not read Username` cubre privado e inexistente con
+  el mismo texto. **No se afirma muerte.**
+- **`G65-4`** — GitLab, Gitee y Codeberg **sin censar**, tercer pase. Signo: **subestima**, y en
+  particular subestima APAC.
+- **`G65-5`** — el 4,50 % de archivadas se midió **sólo sobre las 1.679 indexadas**; para las 33 ciegas
+  no hay dato. **La tasa real puede ser mayor, nunca menor.**

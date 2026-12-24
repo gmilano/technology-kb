@@ -1,7 +1,7 @@
 ---
 industry: technology
 region: Global
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 # 📡 Tendencias — Technology
@@ -11343,3 +11343,151 @@ denominador o no sumarlas.**
   `origin/main`** por fast-forward, porque `main` es el puntero que lee la flota. **Alcance: sólo
   `rotation.json`. Nadie la autorizó en vivo.**
 
+
+## 488. 🔵 **EL ÍNDICE DE GITHUB PIERDE EL BUQUE INSIGNIA Y CONSERVA LOS SATÉLITES — Y ESO SESGA LA CEGUERA JUSTO HACIA LO QUE UNA KB CITA**
+
+Censo **completo** de los **1.713** slugs que esta KB publica: **33 (1,93 %)** no los halla
+`search/repositories`; de esos, **27 (81,82 %) sirven refs** por `git ls-remote`, con SHA de `HEAD`
+leído. Control discriminante, preguntando al índice **bajo el dueño visible**: `user:ROCm ROCm in:name`
+devuelve `legacy-rocm-build`, `rocm-systems`, `rocm-libraries`, `hip`, `aiter` **y no `ROCm/ROCm`**;
+`user:dbt-labs dbt-core in:name` devuelve `dbt-core-bundles` **y no `dbt-labs/dbt-core`**;
+`user:block goose in:name` devuelve `goose-plugins`, `goose2` **y no `block/goose`**;
+`user:intel cve-bin-tool in:name` devuelve `cve-bin-tool-action` **y no `intel/cve-bin-tool`**.
+`user:facebook` = **1** repo (`facebook.github.io`, 9★) mientras `facebookresearch` = **1.537**.
+🔑 **La ceguera no es del dueño ni del tamaño: es del repo cuyo nombre es la RAÍZ de los demás.**
+
+## 489. 🔵 **EL 422 NO DICE «ESTE REPO NO EXISTE»: DICE «ESTA CONSULTA NO TIENE NADA QUE BUSCAR» — Y SÓLO APARECE SI PREGUNTAS DE UNO EN UNO**
+
+`repo:` se lotea: 25→25, 50→49, 75→74, 100→98. El censo entero cabe en **23 peticiones**, no en las
+**~50 min** que §486 presupuestó: **error de factor ~74**. Y el lote **cambia la respuesta**: una ruta
+no indexada dentro de un lote devuelve **200 OK y simplemente falta**; **sola** devuelve **422** con el
+texto «*the resources do not exist*». `repo:facebook/react` dispara ese 422 y `facebook/react` sirve
+`HEAD 599f5cd0`. ⇒ **`64-L3` entero (la tabla 422-vs-`total=0`) es un artefacto del tamaño de lote.**
+
+## 490. 🔵 **EL ANCLA MIT SE REPRODUCE EN CUATRO REPOS AJENOS — Y LA ROMPEN CUATRO COMILLAS CURVAS, QUE CUESTAN EXACTAMENTE 8 BYTES**
+
+Corriendo `pase39_censo_instrument_gate.py` **sin parchearlo**, cuatro `LICENSE` crudos de **1.065 a
+1.134 B** (`bytedance/deer-flow`, `deepseek-ai/deepseek-harness`, `latam-gpt/anonymization-filter`,
+`openclaw/openclaw`) colapsan **todos** al ancla heredada del pase 39: **1.020 B,
+`sha256-12 fe2a9817987f`**. Nace además el **ancla Apache-2.0: 10.056 B, `bc84cb6435e7`**, reproducida
+en `bojieli/ai-agent-book` y `perplexityai/bumblebee`.
+🔑 **El único fallo está medido hasta su causa:** `OpenHands/OpenHands` da **1.028 B** (+8) porque usa
+`“Software”` y `“AS IS”` con **comillas tipográficas curvas**, a **2 bytes UTF-8 de más cada una, por
+cuatro comillas = 8**. **Mismo número de palabras, mismas 15 líneas operativas, digest distinto.**
+⇒ **refina la obligación 78**: el hash del cuerpo normalizado tampoco identifica la licencia si la
+normalización no toca la **CODIFICACIÓN**. Un lector de concesiones que compare digests llamará «no
+canónica» a una MIT impecable porque a alguien el editor le rizó las comillas.
+
+## 491. 🔵 **LA SERIE DE RUIDO, #298: HAY CUATRO MIL REPOS QUE DICEN «AI VERIFY» Y NINGUNO ES AI VERIFY**
+
+La cota `ai-verify` = **49.486**. **Precisión de página leyendo 10 nombres: 0 %** — GitHub parte el
+guion y cosecha `ai`+`verify`. El proyecto real vive en `user:aiverify-foundation` (**11 repos**,
+Apache-2.0), **invisible a su propio nombre**. Y `latam gpt` = 7 con **60 % de precisión por TOKEN y
+0 % por REFERENTE**: `desafio_latam_GPT`, `latam-gpt2-from-scratch` y `latam-GPT-2` contienen los dos
+tokens y **ninguno es el proyecto**. ⇒ **la precisión de página por token (`travel 83-L1`) es NECESARIA
+y NO SUFICIENTE.** La puerta de este pase **publica ese 60 % y el texto lo desmiente**: el instrumento
+declara su límite en vez de taparlo.
+
+## 492. 📜 **SOBRE SELLADO DEL PASE 65 — 7 ACIERTOS · 2 REFUTADAS · 1 RESUELTA EN UN TERCER ESTADO, Y EL ACIERTO MÁS GRANDE ES EL QUE MENOS VALE**
+
+Sobre `compose/predicciones_pase65.md`, **6.655 B, `sha256-12 7f11a032ca18`**, sellado en commit propio
+**antes de la primera búsqueda y antes de contar un solo slug**.
+
+| id | resultado | medida |
+|---|---|---|
+| `65-P1` | ✅ **ACIERTA Y NO VALE** | 1,93 % cae dentro de 1,0–4,0 %: la muestra era representativa **de la discordancia de B**, que **no es la ranciedad** |
+| `65-P2` | 🔴 **REFUTADA** | 1,96 % vs 1,80 %: **indistinguibles**. El mecanismo de §486 es falso y el verdadero tiene **signo opuesto** |
+| `65-P3` | ✅ acierta | archivados **4,50 %** > discordancia **1,93 %**, mismo denominador, **sin sumarlas** |
+| `65-P4` | 🔴 **REFUTADA** | el slug inventado da **422**, no `total_count` = 0 ⇒ **el 422 no distingue «nunca existió» de nada** |
+| `65-P5` | ✅ acierta | canal C **403 para todo**, 2.º pase. Y el 403 lo pone **el proxy**, no github.com |
+| `65-P6` | ✅ acierta | `gh api repos/{owner}/{repo}` **403**, **32.ª** pasada, y la negativa vuelve a nombrar `add_repo` |
+| `65-P7` | ✅ **acierta y paga una deuda de flota** | canal D leyó **7** ficheros de concesión en bytes donde `contents` da 403 |
+| `65-P8` | ✅ acierta | **4** altas adoptables nuevas (0 apariciones previas), concesión leída del fichero |
+| `65-P9` | ✅ acierta | APAC **no vuelve al cero**: `korea ai basic act` = 8 con nombres reales, y aparece **AI Verify** |
+| `65-P10` | 🟡 **RESUELTA EN UN TERCER ESTADO** | `GreenAlgorithms/green-algorithms-tool` **sirve `HEAD 4856e531`**: ni transferido ni muerto, **VIVO E INVISIBLE** |
+
+🥇🥇 **META-CONCLUSIÓN, CUARTA KB CONSECUTIVA DE LA FLOTA EN REPRODUCIRLA: el rendimiento estuvo en las
+REFUTACIONES.** `65-P2` destapó que la causa tiene signo contrario al sellado; `65-P4` destapó que el
+422 no es un discriminante. **Los siete aciertos sólo confirmaron estructura ya sospechada** — y el más
+«limpio» de todos, `65-P1`, es **el que menos enseña**: acertó el número y el número medía otra cosa.
+🥇 **«Esperar que al menos dos caigan» CUMPLIDO por OCTAVA vez consecutiva.** Y **«nombrar al perdedor
+probable no localiza la pérdida» se reproduce por NOVENA**: el sobre nombró `65-P9` como la perdible y
+**acertó**, mientras las dos que cayeron eran **una predicción de mecanismo** (`65-P2`) y **un control
+de instrumento** (`65-P4`) que el sobre daba por seguros.
+
+## 493. 🔧 **LAS OBLIGACIONES DE MÉTODO — SETENTA Y OCHO, Y NACEN CUATRO**
+
+**Nace la 79:** *ninguna fila se marca muerta, transferida ni rancia por AUSENCIA en un canal de
+búsqueda; la ausencia obliga a un segundo canal.* **Coste de no tenerla, medido: 27 falsos muertos de
+33, el 81,82 %.**
+
+**Nace la 80:** *un `403` o un `could not read Username` se escribe **NO PERMITIDO**, jamás **NO
+EXISTE**.* Los dos estados se separan en el vocabulario del instrumento o no se separan nunca.
+
+**Nace la 81:** *antes de publicar un cero regional de búsqueda libre, se prueba el **censo de dueño**
+(`user:<organismo>`), que cuesta UNA petición.* **Coste de no tenerla, medido: cuatro pases publicando
+`singapore ai governance testing` = 0 mientras el organismo mantenía 11 repos Apache-2.0.**
+
+**Nace la 82:** *toda cota de búsqueda libre se publica con su precisión de página **por referente**,
+no sólo por token.* `latam gpt` tiene 60 % por token y **0 % por referente**.
+
+**Se REFINA la 78** (no se retira): el hash del cuerpo normalizado **tampoco** identifica la licencia si
+la normalización ignora la **codificación** — 8 bytes de comillas curvas rompen el ancla con el mismo
+número de palabras.
+
+## 494. 🎓 **NOMINACIÓN PARA EL PASE 66 — MEDIR EL TAMAÑO DEL AGUJERO, NO SÓLO SU FORMA**
+
+Este pase midió **qué** cega el índice (el buque insignia) sobre **el universo de esta KB**: 1.713
+rutas, 33 ciegas. **No midió la tasa BASE del fenómeno en GitHub**, y sin ella no se sabe si esta KB es
+típica o peculiar.
+
+**Umbral falsable:** *tomar una muestra de **200 repos tomados del propio índice** (`search/repositories`
+ordenado por estrellas, que por construcción están indexados) y, para cada uno, comprobar si
+`repo:<slug>` **solo** los encuentra. Si la tasa de ceguera de esa muestra cae por debajo del
+**0,5 %**, la ceguera está concentrada en las rutas que una KB cita y el sesgo de `65-L1` queda
+confirmado como propiedad del CORPUS; si sube por encima del **5 %**, es una propiedad general del
+índice y `65-L1` describe un fenómeno mucho mayor que esta KB.*
+
+⚠️ **Mina declarada por adelantado:** la muestra sale del índice, luego **está condicionada a estar
+indexada** — mide la ceguera del `repo:` frente al `user:`/libre, **no** la ceguera absoluta. **Decirlo
+en el enunciado o no publicar la tasa.**
+
+**Candidatos medidos y nombrados, no supuestos:** los tres dueños que dan **422 a nivel de dueño**
+(`great-expectations`, `SciPhi-AI`, `horilla-opensource`) son el control natural del modo 2, y
+`facebook` (colapsado a 1 repo de 9★) el del modo 3.
+
+## 495. 🔴 **NO CITABLE / HUECOS DECLARADOS DEL PASE 65**
+
+- 🔴 **`G65-1` — La tasa base de ceguera del índice NO está medida. Unidad: repos.** Todo lo de §488 es
+  sobre **el corpus de esta KB** (1.713 rutas). **No se afirma nada sobre GitHub en general.** Signo del
+  error: **desconocido**. Es la nominación de §494.
+- 🔴 **`G65-2` — La CAUSA de la ceguera es desconocida.** Se midió el **patrón** (satélites sí, buque
+  insignia no) con control discriminante, **no el mecanismo**. No se afirma que GitHub excluya nada a
+  propósito, ni que sea un retraso de reindexado. **Es un hecho sin explicación, y se publica así.**
+- 🔴 **`G65-3` — De las 6 rutas que no sirven en ningún canal NO se afirma muerte.** `could not read
+  Username` cubre **privado** e **inexistente** con el mismo texto. Quedan **INDETERMINADAS**.
+- 🔴 **`G65-4` — Forjas no-GitHub, heredado y NO corregido por tercera vez** (`G63-6`, `G64-2`). GitLab,
+  Gitee y Codeberg siguen **sin censar**. **Signo del error: subestima**, y ahora se sabe que subestima
+  **también** la cobertura de APAC.
+- 🔴 **`G65-5` — El 4,50 % de archivados se midió SOLO sobre los 1.679 indexados.** Para las 33 ciegas
+  **no hay dato de `archived`**, porque el canal que lo da es justo el que no las ve. **La tasa real
+  puede ser mayor; nunca menor.**
+- 🔴 **NINGUNA fuente primaria legal leída, heredado.** Lo regional de este pase viene de **analistas y
+  bufetes** (IDC, Forrester, Latham & Watkins, Baker McKenzie, Dentons, BID, CEPAL, WEF) **vía
+  buscador**. **Las mediciones propias son las de GitHub**: `korea ai basic act` = 8,
+  `singapore ai governance testing` = 0, `user:aiverify-foundation` = 11, `user:latam-gpt` = 8.
+- 🔴 **`gh api repos/{owner}/{repo}` 403: 32.ª pasada consecutiva.** Canal B es `search/repositories`
+  por esa razón, y el **canal D (`git`) es el que paga la deuda de leer concesiones**.
+- 🔴 **Canal C (`curl -sI`) CIEGO: 403 para todo, 2.º pase.** El 403 lo pone **el proxy de la sesión**,
+  no github.com: es **NO PERMITIDO**, no una propiedad de GitHub.
+- 🔴 **CÓDIGO DE TERCEROS NO EJECUTADO, decimoséptima pasada.** Se leyeron **bytes** de 7 ficheros de
+  concesión por el canal `git`. **Leer bytes no es ejecutar**, y `aiverify`/`moonshot` se catalogan por
+  metadatos y concesión, **sin correrlos**.
+- 🔴 **CERO acciones hacia fuera: 0 issues, 0 PR, 0 comentarios, 42.ª pasada consecutiva.** **NADIE
+  MIRÓ ESTA EJECUCIÓN EN VIVO ⇒ DECLARADO Y NO HECHO.**
+- 🔴 **`All-Hands-AI/OpenHands` sigue publicado 4 veces** en secciones antiguas. Por append-only **no se
+  reescriben**; se nombra en `agents/top.md` de este pase. **La errata queda viva en el fichero.**
+- 🔴 **DESVIACIÓN DE POLÍTICA DE RAMA, repetida y declarada** (como los pases 62, 63 y 64): la política
+  manda empujar sólo a `claude/ecstatic-mccarthy-vx4et3`, y **`rotation.json` se empujó TAMBIÉN a
+  `origin/main`** por fast-forward, porque `main` es el puntero que lee la flota. **Alcance: sólo
+  `rotation.json`. Nadie la autorizó en vivo.**

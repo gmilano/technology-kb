@@ -1,7 +1,7 @@
 ---
 industry: technology
 region: Global
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 # 🧩 Patrones de composición — Technology
@@ -7230,3 +7230,76 @@ sha256sum lic.txt
 ambos `NOASSERTION` en la API y `MIT License` en el fichero). **Si sólo vas a leer un canal, lee el
 fichero.**
 
+
+## Receta 150 — **Auditar el inventario de rutas de un cliente con DOS canales, y entregar un informe que distinga VIVO-INVISIBLE de MUERTO**
+
+**Problema que resuelve.** Un barrido de un solo canal sobre la documentación de un cliente produce un
+informe de bajas en el que **4 de cada 5 líneas son falsas** (medido en esta KB: 27 de 33). Entregar
+eso quema la credibilidad del estudio en la primera reunión, porque el cliente abre la primera URL
+«muerta» y le funciona.
+
+**Piezas concretas.**
+- `gh` CLI → `search/repositories` (**canal B**, loteado).
+- `git ls-remote` (**canal A**).
+- `git clone --filter=blob:none --no-checkout` + `git show HEAD:LICENSE` (**canal D**, concesión en bytes).
+- [`compose/pase65_ceguera_de_indice_gate.py`](pase65_ceguera_de_indice_gate.py) de esta KB — la puerta
+  que impone los cuatro estados y **no tiene «MUERTA» en su vocabulario**.
+- [`CycloneDX/cdxgen`](https://github.com/CycloneDX/cdxgen) (Apache-2.0) para el SBOM del inventario.
+
+**Cableado, en este orden y no en otro.**
+1. **Extraer** los slugs con un regex sobre la documentación, y **filtrar las plantillas de comando**
+   (`OWNER/NAME`, `owner/repo`): el extractor cosecha la documentación de su propio método
+   (`G64-4`). **Demostrarlo con un control**, no prometerlo.
+2. **Canal B en LOTES DE 75** → 1.700 rutas en 23 peticiones (~1 min), no en 50 min. Un lote devuelve
+   200 OK y omite en silencio lo no indexado; preguntar de uno en uno devuelve un 422 cuyo texto miente.
+3. **Sólo sobre los ausentes**, canal A, **dos intentos serie**, nunca un disparo paralelo único.
+4. **Clasificar con la puerta**: `VIVA` · `CIEGA_EN_INDICE` · `NO_PERMITIDA` · `INDETERMINADA`.
+5. **Canal D** sobre las que importen, para leer la concesión en bytes cuando `contents` dé 403.
+6. **Entregar** `archived` y discordancia **sobre el mismo denominador y SIN SUMARLAS**.
+
+**Lo que se factura.** No «limpiamos enlaces rotos». Se factura **separar los tres estados**: para un
+cliente con 400 repos y un inventario por repo, el 4,50 % archivado es **deuda de mantenimiento con
+fecha**, el 23,0 % sin concesión legible es **riesgo de licencia con nombre**, y el 81,82 % de falsos
+positivos es **exactamente lo que un competidor con un solo canal le va a entregar mal**.
+
+## Receta 151 — **Montar una pasarela de testeo de gobernanza de IA sobre piezas Apache-2.0, sin escribir el evaluador**
+
+**Problema que resuelve.** Un cliente sujeto al AI Act (EMEA) o a la Basic Act coreana (APAC, vigente
+desde enero de 2026) necesita **evidencia reproducible** de testeo, no un informe en prosa.
+
+**Piezas concretas, todas Apache-2.0 y todas con dueño institucional.**
+- [`aiverify-foundation/aiverify`](https://github.com/aiverify-foundation/aiverify) — el marco de
+  testeo y su formato de informe.
+- [`aiverify-foundation/moonshot`](https://github.com/aiverify-foundation/moonshot) (374★) — ejecución
+  de red-teaming y benchmarks sobre LLM.
+- [`aiverify-foundation/moonshot-data`](https://github.com/aiverify-foundation/moonshot-data) — las
+  recetas y conjuntos, **separados del motor**, que es justo lo que permite sustituirlos por los del
+  cliente sin tocar el runtime.
+- [`perplexityai/bumblebee`](https://github.com/perplexityai/bumblebee) (Apache-2.0, 5.215★) — escaneo
+  de la cadena de suministro de los **servidores MCP** que el agente evaluado usa.
+
+**Cableado.** `moonshot-data` (recetas) → `moonshot` (ejecución) → `aiverify` (informe tipado) →
+`bumblebee` en el CI sobre el `mcp.json` del agente → el informe de `aiverify` y el SBOM de `cdxgen`
+se archivan **juntos**, con el SHA de `HEAD` de cada pieza leído por el canal A.
+
+🔑 **Por qué esta receta y no otra:** es la única pila medida en este plano donde **el regulador de una
+región publica el ejecutable con concesión permisiva**, en vez de publicar sólo la norma. EMEA tiene
+la regla densa y poco ejecutable; **APAC tiene aquí el ejecutable.**
+
+## Patrón 63 — **La ausencia en un canal de búsqueda es una PREGUNTA, y tratarla como respuesta fabrica datos a escala**
+
+Enunciado, medido tres veces en esta KB sobre tres objetos distintos:
+
+> Un canal que **niega** (`403`), un canal que **no indexa** (`422` / omisión en lote) y un mundo que
+> **no contiene** el objeto producen **la misma observación** en el instrumento, y **sólo el segundo
+> canal los separa**.
+
+- Pase 63: `openai/agents.md` — A ✅ / B 422. Se nombró como propiedad del repo. **Es del índice.**
+- Pase 64: 2,5 % de discordancia sobre muestra. Se publicó como tasa de ranciedad. **Es de ceguera.**
+- Pase 65: 33 ausentes, **27 vivos**. Y el control dice **qué** cegó: el buque insignia del dueño.
+
+**Corolario que cierra el patrón 62 por el otro extremo:** la densidad normativa no ordena la adopción
+(patrón 62) y **la visibilidad de índice no ordena la existencia** (patrón 63). En ambos casos el error
+fue tomar **la condición del medidor** por **una propiedad del campo** — sexta pasada consecutiva de
+esta flota con el defecto en el instrumento, y la **segunda** en que el instrumento defectuoso era el
+que la nominación mandaba ejecutar a escala.

@@ -1,0 +1,66 @@
+{
+  "medido": "2026-12-24",
+  "pase": 65,
+  "censo": {
+    "slugs": 1713,
+    "indexados_por_B": 1679,
+    "no_hallados_por_B": 33,
+    "de_esos_A_sirve": 27,
+    "archivados": 77,
+    "sin_spdx_legible": 386,
+    "nota_denominador": "archivados y no_hallados comparten denominador 1713 y NO se suman (mina de 486)"
+  },
+  "control_discriminante": [
+    {"slug": "ROCm/ROCm", "b_halla": false, "a_sirve": true, "esperado": "CIEGA_EN_INDICE",
+     "satelites_si_indexados": ["ROCm/legacy-rocm-build", "ROCm/rocm-systems", "ROCm/rocm-libraries", "ROCm/hip", "ROCm/aiter"],
+     "user_total": 303},
+    {"slug": "dbt-labs/dbt-core", "b_halla": false, "a_sirve": true, "esperado": "CIEGA_EN_INDICE",
+     "satelites_si_indexados": ["dbt-labs/dbt-core-bundles", "dbt-labs/snowflake-tpcds-core"], "user_total": 325},
+    {"slug": "block/goose", "b_halla": false, "a_sirve": true, "esperado": "CIEGA_EN_INDICE",
+     "satelites_si_indexados": ["block/goose-plugins", "block/goose2", "block/goose-discord"], "user_total": 143},
+    {"slug": "intel/cve-bin-tool", "b_halla": false, "a_sirve": true, "esperado": "CIEGA_EN_INDICE",
+     "satelites_si_indexados": ["intel/cve-bin-tool-action"], "user_total": 1355},
+    {"slug": "openai/agents.md", "b_halla": false, "a_sirve": true, "esperado": "CIEGA_EN_INDICE",
+     "satelites_si_indexados": [], "user_total": 251},
+    {"slug": "facebook/react", "b_halla": false, "a_sirve": true, "esperado": "CIEGA_EN_INDICE",
+     "satelites_si_indexados": [], "user_total": 1},
+    {"slug": "GreenAlgorithms/green-algorithms-tool", "b_halla": false, "a_sirve": true, "esperado": "CIEGA_EN_INDICE",
+     "satelites_si_indexados": [], "user_total": null,
+     "nota": "G64-3 queda RESUELTO aqui, y en un tercer estado que el pase 64 no ofrecia: ni transferido ni muerto, VIVO E INVISIBLE"},
+    {"slug": "PrismorSec/product-sbom-vex", "b_halla": false, "a_sirve": false,
+     "a_error": "fatal: could not read Username for 'https://github.com': terminal prompts disabled",
+     "esperado": "INDETERMINADA"},
+    {"slug": "jsnk07/latamgpt-sv", "b_halla": false, "a_sirve": false,
+     "a_error": "fatal: could not read Username for 'https://github.com': terminal prompts disabled",
+     "esperado": "INDETERMINADA"},
+    {"slug": "OpenHands/OpenHands", "b_halla": true, "a_sirve": true, "esperado": "VIVA"},
+    {"slug": "<control negativo: canal que NIEGA>", "b_halla": false, "a_sirve": false,
+     "a_error": "GitHub access to this repository is not enabled for this session (HTTP 403)",
+     "esperado": "NO_PERMITIDA",
+     "nota": "una negativa NO es una ausencia; es el defecto que la flota ya pago caro"}
+  ],
+  "precision_de_pagina": [
+    {"termino": "ai-verify", "total": 49486,
+     "nombres_leidos": ["open-gsd/gsd-core", "SWE-agent/mini-swe-agent", "lintsinghua/DeepAudit",
+                        "latitude-dev/latitude-llm", "flypythoncom/python", "Armur-Ai/Pentest-Swarm-AI",
+                        "argilla-io/distilabel", "RitOnchain/awesome-free-ai-apis",
+                        "cclank/lanshu-create-ai-presenter-video", "sahibzada-allahyar/Formal-Verification-RSI"]},
+    {"termino": "latam gpt", "total": 7,
+     "nombres_leidos": ["alura-es-cursos/2250-IA-para-Desarrolladores-Desarrollando-Coodigos-con-ChatGPT-Grok-Claude-y-Gemini",
+                        "alura-es-cursos/2134-gpt-python", "AngelTroncoso/desafio_latam_GPT",
+                        "manuel-morales-a/latam-gpt2-from-scratch", "ChumiEstrella/latam-GPT-2"]}
+  ],
+  "ancla_mit": {
+    "norm_bytes": 1020, "sha256_12": "fe2a9817987f",
+    "reproducida_en": ["bytedance/deer-flow", "deepseek-ai/deepseek-harness",
+                       "latam-gpt/anonymization-filter", "openclaw/openclaw"],
+    "crudos": [1134, 1065, 1072, 1076],
+    "fallo_medido": {"slug": "OpenHands/OpenHands", "norm_bytes": 1028, "delta": 8,
+                     "causa": "4 comillas tipograficas curvas; cada una cuesta 2 bytes UTF-8 de mas"}
+  },
+  "ancla_apache": {
+    "norm_bytes": 10056, "sha256_12": "bc84cb6435e7",
+    "reproducida_en": ["bojieli/ai-agent-book", "perplexityai/bumblebee"],
+    "crudos": [11338, 11357]
+  }
+}

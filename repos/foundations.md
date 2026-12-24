@@ -1,7 +1,7 @@
 ---
 industry: technology
 region: Global
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 # 🏗️ Repos fundacionales — Technology
@@ -4284,3 +4284,57 @@ justo lo que ningún link-checker hace.
 repositorio de un cliente con 400 repos y un `AGENTS.md` por repo, **ese 2,5 % es IP de verificación,
 no una tarea de limpieza.** Receta ejecutable: **`Receta 148`**.
 
+
+## Pase 65 (2026-12-24) — **el sustrato de la ceguera de índice: 6 filas nuevas, y 77 rutas ARCHIVADAS que esta KB publica como si fueran de partida, encabezadas por un framework de 62.042★**
+
+### Altas fundacionales — concesión leída del fichero por el canal `git`, no del badge
+
+| Repo | ★ | Concesión (bytes leídos) | `pushed_at` | Papel |
+|---|---|---|---|---|
+| [`openclaw/openclaw`](https://github.com/openclaw/openclaw) | 396.699 | **MIT** 1.076 B → **1.020** | 2026-12-24 | Asistente agéntico de propósito general |
+| [`deepseek-ai/deepseek-harness`](https://github.com/deepseek-ai/deepseek-harness) | 299.597 | **MIT** 1.065 B → **1.020** | 2026-12-23 | Harness de ejecución de agentes |
+| [`OpenHands/OpenHands`](https://github.com/OpenHands/OpenHands) | 96.249 | **MIT** 1.096 B → **1.028** ⚠ | 2026-12-24 | Agente de ingeniería de software |
+| [`bytedance/deer-flow`](https://github.com/bytedance/deer-flow) | 86.753 | **MIT** 1.134 B → **1.020** | 2026-12-24 | Orquestación de investigación multi-agente |
+| [`bojieli/ai-agent-book`](https://github.com/bojieli/ai-agent-book) | 62.062 | **Apache-2.0** 11.338 B → **10.056** | 2026-12-16 | Currículo ejecutable de agentes |
+| [`perplexityai/bumblebee`](https://github.com/perplexityai/bumblebee) | 5.215 | **Apache-2.0** 11.357 B → **10.056** | 2026-12-22 | Escáner de suministro para servidores MCP |
+
+⚠ `OpenHands/OpenHands` es el **único** de los cinco MIT que no casa con el ancla: **+8 B por cuatro
+comillas curvas**. Se publica el fallo junto al acierto.
+
+🥇 **DOS ANCLAS, no una.** El ancla **MIT** heredada del pase 39 (**1.020 B / `fe2a9817987f`**) se
+reprodujo en 4 repos sin relación entre sí. Y nace el **ancla Apache-2.0: 10.056 B / `bc84cb6435e7`**,
+reproducida en dos repos tan distintos como un libro de texto chino y el escáner de Perplexity.
+**Ambas se obtuvieron corriendo `pase39_censo_instrument_gate.py` SIN PARCHEARLO.**
+
+### 🔴 Las 77 rutas ARCHIVADAS que esta KB publica — **4,50 % del censo de 1.713**
+
+`archived` es el tercer estado que el pase 64 nombró y no censó. Censado aquí **entero**. Las 12 de
+más estrellas:
+
+| Repo archivado | ★ | Concesión | último `push` |
+|---|---|---|---|
+| [`microsoft/autogen`](https://github.com/microsoft/autogen) | **62.042** | 🔴 **CC-BY-4.0** | 2026-11-12 |
+| [`facebookresearch/fairseq`](https://github.com/facebookresearch/fairseq) | 32.198 | MIT | 2025-09-30 |
+| [`meta-llama/llama3`](https://github.com/meta-llama/llama3) | 29.105 | 🔴 NOASSERTION | 2025-01-26 |
+| [`vanna-ai/vanna`](https://github.com/vanna-ai/vanna) | 23.768 | MIT | 2026-02-02 |
+| [`matrix-org/synapse`](https://github.com/matrix-org/synapse) | 12.085 | Apache-2.0 | 2024-04-26 |
+| [`tensorzero/tensorzero`](https://github.com/tensorzero/tensorzero) | 11.704 | Apache-2.0 | 2026-06-11 |
+| [`mistralai/mistral-inference`](https://github.com/mistralai/mistral-inference) | 10.826 | Apache-2.0 | 2026-06-16 |
+| [`ROCm/legacy-rocm-build`](https://github.com/ROCm/legacy-rocm-build) | 6.796 | MIT | 2026-10-14 |
+| [`microsoft/TaskWeaver`](https://github.com/microsoft/TaskWeaver) | 6.152 | MIT | 2026-03-23 |
+| [`matrix-org/dendrite`](https://github.com/matrix-org/dendrite) | 5.604 | Apache-2.0 | 2024-11-25 |
+| [`amundsen-io/amundsen`](https://github.com/amundsen-io/amundsen) | 4.778 | Apache-2.0 | 2026-09-10 |
+| [`YosysHQ/picorv32`](https://github.com/YosysHQ/picorv32) | 4.397 | ISC | 2026-09-07 |
+
+🥇 **`microsoft/autogen`, uno de los frameworks de agentes más citados del mundo, está ARCHIVADO y su
+concesión es `CC-BY-4.0`** — una licencia de **documentación** sobre un repositorio de **código**, que
+no concede patente ni permiso de obra derivada en los términos que un cliente espera de un
+«Apache-2.0». **Dos trampas en la misma fila.**
+**Mediana de estrellas de los 77 archivados: 216** ⇒ la cola es pequeña; **el daño está en la cabeza.**
+
+### 🔴 La cota de concesión del censo entero
+De los **1.679** slugs que el índice sí tiene: **Apache-2.0 547 · MIT 454 · NOASSERTION 243 · sin
+fichero 143 · AGPL-3.0 64 · GPL-3.0 59 · BSD-3-Clause 45 · CC-BY-4.0 18.**
+⇒ **386 de 1.679 = 23,0 % de lo que esta KB publica NO TIENE CONCESIÓN LEGIBLE** por el canal que la
+plataforma expone. **No se afirma que no tengan licencia: se afirma que el campo no la da**, y el pase
+63 ya midió dos casos de `LICENSE` que no es una licencia.

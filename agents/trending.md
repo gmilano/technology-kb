@@ -1,8 +1,61 @@
 ---
 industry: technology
 region: Global
-updated: 2026-12-23
+updated: 2026-12-24
 ---
+
+## 2026-12-24 (pase 65) — **el índice de GitHub guarda los repos SATÉLITE de un dueño y omite su BUQUE INSIGNIA: `ROCm/ROCm`, `dbt-labs/dbt-core`, `block/goose` e `intel/cve-bin-tool` están VIVOS y son INVISIBLES**
+
+🥇🥇🥇 **TITULAR — LA CEGUERA DEL CANAL B TIENE FORMA, Y LA FORMA ESTÁ SESGADA JUSTO HACIA LO QUE UNA
+KB MÁS QUIERE CITAR.**
+
+El pase 64 publicó una tabla 2×2 (`64-L3`) que leía el **422** de `search/repositories` como *«el repo
+se fue; el dueño sigue ahí»*. Este pase la **refuta con el contraejemplo más limpio posible** y después
+mide **por qué**.
+
+**El contraejemplo:** `repo:facebook/react` → **422**. `git ls-remote` de esa misma ruta → **sirve
+`HEAD` 599f5cd0**. Un repositorio de 240.000 estrellas, en su casa canónica, invisible al canal B.
+
+**El control discriminante que separa «renombrado» de «ausente del índice»** — se pregunta al índice
+por el nombre **bajo su propio dueño visible**:
+
+| consulta | el índice devuelve | y **NO** devuelve |
+|---|---|---|
+| `user:ROCm ROCm in:name` | `legacy-rocm-build`, `rocm-systems`, `rocm-libraries`, `hip`, `aiter` | **`ROCm/ROCm`** |
+| `user:dbt-labs dbt-core in:name` | `dbt-core-bundles`, `snowflake-tpcds-core`, `core-cloud-coalesce-24` | **`dbt-labs/dbt-core`** |
+| `user:block goose in:name` | `goose-plugins`, `goose2`, `goose-discord`, `goose-mobile-demo…` | **`block/goose`** |
+| `user:intel cve-bin-tool in:name` | `cve-bin-tool-action` | **`intel/cve-bin-tool`** |
+| `user:openai agents.md in:name` | **VACÍO** | — |
+| `user:facebook react in:name` | **VACÍO** (`user:facebook` = **1** repo, de **9** estrellas) | — |
+| `user:deltachat deltachat-core-rust in:name` | **VACÍO** | — |
+
+⇒ **`65-L1`: en todos los casos medidos el índice conserva los DERIVADOS y pierde el ORIGINAL — el
+repo cuyo nombre es la raíz de los otros.** Los dueños están vivos y bien indexados
+(`intel` = 1.355 repos, `dbt-labs` = 325, `ROCm` = 303, `block` = 143, `openai` = 251): **la ceguera no
+es del dueño, es del buque insignia.**
+
+🥇🥇 **Y eso INVIERTE la sospecha sellada en §486.** La nominación supuso *«los grandes se TRANSFIEREN
+más, porque se mudan a organización propia»*. Medido: los grandes **DESAPARECEN DEL ÍNDICE** más.
+**Mismo observable, causa opuesta** — y por eso `65-P2` falló: la discordancia de
+`agents/top.md`+`repos/foundations.md` (**1,96 %**) y la del resto (**1,80 %**) son **indistinguibles**,
+porque los dos grupos citan buques insignia por igual.
+
+### Tres modos de ceguera, no uno
+| modo | señal | ejemplo medido |
+|---|---|---|
+| **repo invisible, dueño visible** | `repo:` 422 · `user:` N grande | `ROCm/ROCm` (dueño: 303 repos) |
+| **dueño entero en 422** | `user:` **422** | `great-expectations`, `SciPhi-AI`, `horilla-opensource` |
+| **dueño colapsado a 1** | `user:` = 1 y es un pecio | `facebook` → `facebook.github.io`, 9★ |
+
+### `G64-3` queda RESUELTO, y en un estado que el pase 64 no ofrecía
+`GreenAlgorithms/green-algorithms-tool` **sirve `HEAD` 4856e531**. No está transferido ni muerto:
+está **VIVO E INVISIBLE**. El pase 64 ofrecía dos casillas y la realidad usó una tercera.
+
+### Lo que esto obliga
+🔑 **`65-L2` — PARA TODA LA FLOTA: ninguna fila se marca muerta, transferida ni rancia por AUSENCIA en
+un canal de búsqueda. La ausencia es una PREGUNTA.** Instrumento que lo impone:
+`compose/pase65_ceguera_de_indice_gate.py`, **VERDE 14/0**, con controles negativos que exigen que la
+puerta **jamás** devuelva «MUERTA» — su vocabulario de estados ni siquiera contiene esa palabra.
 
 ## 2026-12-23 (pase 64) — **el censo de doble canal encontró 4 transferencias confirmadas por SHA idéntico, y de paso pilló a MI PROPIO instrumento declarando muerto al repo nº3 del vertical**
 

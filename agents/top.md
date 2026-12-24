@@ -1,7 +1,7 @@
 ---
 industry: technology
 region: Global
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 # 🎯 Agentes AI — Technology
@@ -3133,3 +3133,54 @@ y el append-only lo impide. Esta errata es el cumplimiento parcial, y la parte i
 `B:total=1`, `pushed_at` hoy.** La fila es correcta y **el fallo era de mi instrumento**.
 **Ninguna fila se marca muerta en esta KB con un solo disparo de `ls-remote` paralelo.**
 
+
+## Pase 65 (2026-12-24) — **el plano de la CEGUERA DE ÍNDICE: 5 filas nuevas con concesión leída en bytes, y el descubrimiento de que 4 de cada 5 «filas rancias» de esta KB estaban VIVAS**
+
+**Cierre de la nominación de §486.** El pase 64 midió 200 de 1.696 slugs y publicó «discordancia A/B =
+2,5 %». Este pase pasó el **censo COMPLETO: 1.713 slugs** por el canal B en **23 lotes de 75** (no en
+1.713 peticiones: ver `repos/trending.md` de este pase) y después pasó **cada discordante** por el canal A.
+
+| medición | valor | denominador |
+|---|---|---|
+| slugs publicados por esta KB | **1.713** | — |
+| no hallados por canal B | **33** | **1,93 %** de 1.713 |
+| **de esos 33, el canal A SIRVE refs** | **27** | **81,82 %** de 33 |
+| de esos 33, A no sirve (y pide credencial) | 6 | 18,18 % de 33 |
+| archivados (**mismo** denominador, **no se suma**) | **77** | **4,50 %** de 1.713 |
+
+🥇🥇🥇 **La tasa de 2,5 % del pase 64 es REPRODUCIBLE (1,93 % cae dentro del intervalo sellado
+1,0 %–4,0 %) y NO ES UNA TASA DE RANCIEDAD.** Cuatro de cada cinco rutas que el canal B no encuentra
+**sirven refs ahora mismo, con SHA de `HEAD` leído**. La ranciedad real de esta KB, por ausencia en
+ambos canales, es **como mucho 6 / 1.713 = 0,35 %** — y ni siquiera eso se afirma como muerte, porque
+`could not read Username` es lo que GitHub responde **igual** para privado y para inexistente.
+
+### Altas de este pase — 5 filas, **todas con la concesión leída del FICHERO por el canal `git`**
+
+| Agente / repo | Estrellas | Concesión (leída en bytes) | `pushed_at` | Para qué sirve |
+|---|---|---|---|---|
+| [`openclaw/openclaw`](https://github.com/openclaw/openclaw) | 396.699 | **MIT** (`LICENSE` 1.076 B → norma 1.020 B) | 2026-12-24 | Asistente personal agéntico; el proyecto de crecimiento más rápido del año |
+| [`deepseek-ai/deepseek-harness`](https://github.com/deepseek-ai/deepseek-harness) | 299.597 | **MIT** (`LICENSE` 1.065 B → norma 1.020 B) | 2026-12-23 | Harness de agentes de DeepSeek; **alta nueva, 0 apariciones previas en esta KB** |
+| [`bojieli/ai-agent-book`](https://github.com/bojieli/ai-agent-book) | 62.062 | **Apache-2.0** (`LICENSE` 11.338 B → norma 10.056 B) | 2026-12-16 | Libro de texto ejecutable de agentes, en chino; **0 apariciones previas** |
+| [`perplexityai/bumblebee`](https://github.com/perplexityai/bumblebee) | 5.215 | **Apache-2.0** (`LICENSE` 11.357 B → norma 10.056 B) | 2026-12-22 | Escáner de cadena de suministro para **servidores MCP** y dependencias; **0 apariciones previas** |
+| [`aiverify-foundation/aiverify`](https://github.com/aiverify-foundation/aiverify) | 118 | **Apache-2.0** | 2026-11-03 | Marco de **testeo de gobernanza de IA** de Singapur; ver el titular de APAC abajo |
+
+🔑 **El ancla MIT de esta KB (pase 39: norma **1.020 B**, `sha256-12 fe2a9817987f`) se reprodujo
+EXACTA en CUATRO ficheros crudos distintos de 1.065 a 1.134 B** — 69 B de dispersión en crudo, cero
+en norma. **Y se publica también el único fallo:** `OpenHands/OpenHands` da **1.028 B** (+8) y la causa
+está medida, no supuesta: **cuatro comillas tipográficas curvas, a 2 bytes UTF-8 de más cada una.**
+⇒ **una licencia MIT perfectamente estándar deja de casar con su propia huella porque a alguien el
+editor le rizó las comillas.** El recuento de PALABRAS de los dos ficheros es idéntico (15 líneas
+operativas); sólo el de BYTES los separa.
+
+### ⚠️ Errata obligatoria de este pase
+**`All-Hands-AI/OpenHands` sigue publicado 4 veces en esta KB y es una RUTA TRANSFERIDA**
+(la casa actual es `OpenHands/OpenHands`, 96.249★, MIT, `pushed_at` hoy). El canal A **sí** la sirve
+—por eso 31 pases no la pillaron— y el canal B **no** la encuentra, que es justo la señal correcta.
+**No se reescriben las secciones antiguas (append-only); se nombra aquí para que la siguiente lectura
+no la cite.**
+
+### 🔴 Lo que este pase NO afirma
+**De las 6 rutas que no sirven en ningún canal NO se afirma muerte.** `PrismorSec/product-sbom-vex`,
+`Zalayetha/Carbon-Scout`, `dspl1236/VAG-CP-Docs`, `jakka351/Opium-Den-OEM`, `jsnk07/latamgpt-sv` y
+`mahmudul-islam32/carbon-aware-k8s-scheduler` quedan en **INDETERMINADA**, que es un estado del
+instrumento y no del mundo.

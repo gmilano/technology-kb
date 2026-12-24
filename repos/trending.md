@@ -1,8 +1,65 @@
 ---
 industry: technology
 region: Global
-updated: 2026-12-23
+updated: 2026-12-24
 ---
+
+## 2026-12-24 (pase 65) — **el censo que la nominación presupuestó en ~50 minutos de API se hizo en 23 peticiones: `repo:` se puede LOTEAR, y lotear además ELIMINA el 422 que generó toda la taxonomía del pase 64**
+
+🥇🥇🥇 **TITULAR — EL COSTE SELLADO ERA UN ARTEFACTO DE PREGUNTAR DE UNO EN UNO.**
+
+§486 presupuestó *«canal B sobre los 1.496 slugs vivos restantes, a ~30/min son ≈ 50 min de API, el
+gasto más previsible que esta KB tiene por delante»*. **Medido: `search/repositories` acepta MUCHOS
+`repo:` en una sola `q` y los trata como OR.**
+
+| tamaño de lote | caracteres de `q` | `total_count` devuelto |
+|---|---|---|
+| 25 | 783 | 25 |
+| 50 | 1.576 | 49 |
+| 75 | 2.322 | 74 |
+| 100 | 3.176 | 98 |
+
+⇒ **el censo COMPLETO de 1.713 slugs son 23 lotes de 75**, no 1.713 peticiones. **Factor ~74 de
+ahorro**, y el presupuesto de la nominación estaba equivocado por ese factor. (Se usó 75 y no 100 para
+que todo lote quepa en una página de `per_page=100` con margen.)
+
+🥇🥇 **Y el lote cambia la SEMÁNTICA de la respuesta, que es lo que de verdad importa.**
+
+| forma de preguntar | qué devuelve una ruta no indexada |
+|---|---|
+| `q=repo:<slug>` **sola** | **HTTP 422** con el texto «*the resources do not exist*» |
+| `q=repo:<a> repo:<b> …` **en lote** | **200 OK**, y la ruta simplemente **falta de `items`** |
+
+El 422 **sólo se dispara cuando NINGUNO** de los `repo:` de la consulta es buscable. ⇒ **`65-L3`: toda
+la taxonomía 422-vs-`total=0` que el pase 64 elevó a `64-L3` es un artefacto de preguntar de uno en
+uno.** Lo que el 422 dice no es «este repo no existe», es «**esta consulta entera no tiene nada que
+buscar**» — y su texto, que afirma la inexistencia de recursos, **es sencillamente falso**:
+`repo:facebook/react` lo dispara, y `facebook/react` sirve `HEAD`.
+
+### La cota que se publica con su PRECISIÓN DE PÁGINA, no con su ratio (`travel 83-L1`)
+
+| término | `total_count` | precisión de página (**nombres LEÍDOS**) |
+|---|---|---|
+| `ai-verify` | **49.486** | **0 % sobre 10 nombres leídos** |
+| `latam gpt` | 7 | 60 % por **token**, **0 % por REFERENTE** |
+
+`ai-verify` cosecha `ai`+`verify` por separado: los 10 primeros son `open-gsd/gsd-core`,
+`SWE-agent/mini-swe-agent`, `lintsinghua/DeepAudit`, `latitude-dev/latitude-llm`,
+`flypythoncom/python`, `Armur-Ai/Pentest-Swarm-AI`, `argilla-io/distilabel`,
+`RitOnchain/awesome-free-ai-apis`, `cclank/lanshu-create-ai-presenter-video` y
+`sahibzada-allahyar/Formal-Verification-RSI`. **Ni uno es AI Verify.**
+
+🔑 **Y `latam gpt` obliga a afinar `83-L1` un escalón más:** su precisión de página por **token** es
+**60 %** (`desafio_latam_GPT`, `latam-gpt2-from-scratch`, `latam-GPT-2` contienen los dos tokens),
+pero **ninguno de los tres es el proyecto**: son ejercicios y cursos. ⇒ **`65-L4`: la precisión de
+página por TOKEN es NECESARIA y NO SUFICIENTE; hay que leer el REFERENTE, no sólo el nombre.** La
+propia puerta de este pase publica ese 60 % y el texto lo desmiente: **el instrumento declara su
+límite en vez de taparlo.**
+
+### Altas fundacionales de este pase
+Ver `repos/foundations.md` — 6 filas, cada una con la concesión **leída del fichero por el canal
+`git`** (`git clone --filter=blob:none --no-checkout` + `git show HEAD:LICENSE`), porque
+`gh api repos/{owner}/{repo}/contents` sigue dando **403** en esta sesión.
 
 ## 2026-12-23 (pase 64) — **el error 422 ruidoso de la API significa el problema PEQUEÑO y su `total=0` silencioso significa el GRANDE: está exactamente al revés de lo que dice su propio mensaje**
 
